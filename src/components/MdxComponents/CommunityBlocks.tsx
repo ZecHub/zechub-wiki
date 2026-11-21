@@ -73,7 +73,7 @@ function ResourceRow(props: Record<string, unknown>) {
       </span>
       {href && (
         <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 imd:max-w-[45%]">
-          <span className="truncate font-mono">{linkTarget(href)}</span>
+          <span className="min-w-0 break-all font-mono imd:break-normal imd:truncate">{linkTarget(href)}</span>
           {external ? (
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
           ) : (
