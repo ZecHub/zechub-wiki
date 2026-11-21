@@ -43,6 +43,11 @@ function linkTarget(href: string): string {
       const [owner, repo] = u.pathname.split("/").filter(Boolean);
       return repo ? `${host}/${owner}/${repo}` : owner ? `${host}/${owner}` : host;
     }
+    // Social profiles: the handle says more than a bare "x.com" repeated on every row.
+    if (["x.com", "twitter.com", "t.me", "instagram.com", "youtube.com", "linkedin.com"].includes(host)) {
+      const first = u.pathname.split("/").filter(Boolean)[0];
+      return first ? `${host}/${first}` : host;
+    }
     return host;
   } catch {
     return href;
@@ -65,7 +70,7 @@ function ResourceRow(props: Record<string, unknown>) {
         ) : null}
       </span>
       {href && (
-        <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 sm:max-w-[45%]">
+        <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 imd:max-w-[45%]">
           <span className="truncate font-mono">{linkTarget(href)}</span>
           {external ? (
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -77,7 +82,7 @@ function ResourceRow(props: Record<string, unknown>) {
     </>
   );
   const cls =
-    "group flex flex-col gap-1 py-3.5 no-underline sm:flex-row sm:items-center sm:justify-between sm:gap-6";
+    "group flex flex-col gap-1 py-3.5 no-underline imd:flex-row imd:items-center imd:justify-between imd:gap-6";
   if (!href) return <div className={cls}>{body}</div>;
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -92,17 +97,18 @@ function ResourceRow(props: Record<string, unknown>) {
 
 // Two-column grid that holds the community cards.
 export function CommunityGrid(props: Record<string, unknown> & { children?: React.ReactNode }) {
-  // A grid of nothing but generic link cards (default globe icon) reads better as a reference list than as tiles.
+  // A grid of nothing but generic link cards (the default globe, or a plain document icon) reads better as a reference
+  // list than as tiles. Grids with platform or topic icons keep the card layout.
   const items = Children.toArray(props.children).filter(isValidElement) as React.ReactElement<Record<string, unknown>>[];
   const allGenericLinks =
     items.length > 0 &&
     items.every((c) => {
       const p = c.props ?? {};
-      return Boolean(p.href) && Boolean(p.name) && (p.icon === undefined || p.icon === "globe");
+      return Boolean(p.href) && Boolean(p.name) && (p.icon === undefined || p.icon === "globe" || p.icon === "file");
     });
   if (allGenericLinks) {
     return (
-      <ul className="not-prose clear-both my-6 list-none divide-y divide-slate-200 border-y border-slate-200 p-0 dark:divide-white/10 dark:border-white/10">
+      <ul className="not-prose clear-both my-6 max-w-3xl list-none divide-y divide-slate-200 border-t border-slate-200 p-0 dark:divide-white/10 dark:border-white/10">
         {items.map((c, i) => (
           <li key={i} className="m-0 p-0">
             <ResourceRow {...c.props} />
