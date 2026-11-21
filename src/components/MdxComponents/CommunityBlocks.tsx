@@ -33,6 +33,8 @@ const ICONS: Record<string, React.ReactNode> = {
 const TILE =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand dark:text-brand-soft";
 
+const GENERIC_LINK_ICONS = new Set(["globe", "file", "code", "video", "cpu"]);
+
 // Where a resource link points, shown small on the right so readers see the destination before they click.
 function linkTarget(href: string): string {
   if (href.startsWith("/")) return "ZecHub wiki";
@@ -97,15 +99,16 @@ function ResourceRow(props: Record<string, unknown>) {
 
 // Two-column grid that holds the community cards.
 export function CommunityGrid(props: Record<string, unknown> & { children?: React.ReactNode }) {
-  // A grid of nothing but generic link cards (the default globe, or a plain document icon) reads better as a reference
-  // list than as tiles. Grids with platform or topic icons keep the card layout.
+  // A grid of plain link cards reads better as a reference list than as tiles. That is when every card links somewhere
+  // and either all the icons are generic link icons (globe, document, code, video, chip) or they are all the same, since
+  // an icon repeated on every card says nothing. Grids whose icons differ by topic or platform (Telegram, Discord,
+  // votes, ...) keep the card layout.
   const items = Children.toArray(props.children).filter(isValidElement) as React.ReactElement<Record<string, unknown>>[];
+  const icons = items.map((c) => c.props?.icon);
   const allGenericLinks =
     items.length > 0 &&
-    items.every((c) => {
-      const p = c.props ?? {};
-      return Boolean(p.href) && Boolean(p.name) && (p.icon === undefined || p.icon === "globe" || p.icon === "file");
-    });
+    items.every((c) => Boolean(c.props?.href) && Boolean(c.props?.name)) &&
+    (icons.every((i) => i === undefined || GENERIC_LINK_ICONS.has(String(i))) || icons.every((i) => i === icons[0]));
   if (allGenericLinks) {
     return (
       <ul className="not-prose clear-both my-6 max-w-3xl list-none divide-y divide-slate-200 border-t border-slate-200 p-0 dark:divide-white/10 dark:border-white/10">

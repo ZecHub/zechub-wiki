@@ -49,6 +49,7 @@ import { rewriteBuyingZecGuide } from "@/lib/pageOverrides/buyingZecGuide";
 import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
+import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -6778,6 +6779,7 @@ export default async function Page(props: {
             zcon: slug[0] === "zcash-community" && (slug[1] === "zcon-archive" ? "archive" : slug[1] === "zcon-vozes" ? "vozes" : false),
           },
         ],
+        rehypeLinkCardGrids,
         rehypePruneShortJumpNav,
       ],
   };
