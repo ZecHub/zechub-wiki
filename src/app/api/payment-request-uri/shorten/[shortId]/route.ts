@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveUri } from "../store";
+import { isValidZcashPaymentUri } from "../validate";
 
 // Short ids are produced by nanoid's default URL-safe alphabet
 // (A-Za-z0-9_-). Reject anything else before touching storage.
@@ -24,11 +25,15 @@ export async function GET(
     return notFound();
   }
 
-  // Only redirect to the zcash: scheme we stored. Guards against the stored
-  // value being abused as an open redirect to an arbitrary destination.
-  if (!uri.toLowerCase().startsWith("zcash:")) {
+  // Only redirect to a well-formed zcash: payment URI. Guards against stored
+  // values being abused as an open redirect or crashing NextResponse.redirect.
+  if (!isValidZcashPaymentUri(uri)) {
     return notFound();
   }
 
-  return NextResponse.redirect(uri, 302);
+  try {
+    return NextResponse.redirect(uri, 302);
+  } catch {
+    return notFound();
+  }
 }
