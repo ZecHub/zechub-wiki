@@ -3,9 +3,14 @@
     "channelIcon": "https://yt3.ggpht.com/_i4r8T56T8HOHZk8w42FavaEagcFsK9DHohQvvMc-WbjblsFEG_yyzYeDXUEEGMgZ3B4LCdLtA=s800-c-k-c0x00ffffff-no-rj",
     "videos": [
         {
+            "title": "Balaji Srinivasan: seu nome real entrega demais",
+            "video_id": "2hYEq9lefVo",
+            "views": 19
+        },
+        {
             "title": "Gabriel Nunes: blockchain p\u00fablica \u00e9 meia privacidade",
             "video_id": "MILB29wrkEM",
-            "views": 3
+            "views": 7
         },
         {
             "title": "A conta fecha?",
@@ -20,12 +25,12 @@
         {
             "title": "Zcash direto na sua carteira #zcash #cipherpay #zcashbrasil",
             "video_id": "5C83Xw_5Q9k",
-            "views": 16
+            "views": 24
         },
         {
             "title": "Como aceitar Zcash na sua loja com a CipherPay",
             "video_id": "_KdSIi5L0ho",
-            "views": 23
+            "views": 26
         },
         {
             "title": "Victor Lac\u00f4rte: se o dinheiro n\u00e3o est\u00e1 dispon\u00edvel para mim, est\u00e1 para quem?",
@@ -40,7 +45,7 @@
         {
             "title": "Daira-Emma Hopwood podia ganhar o dobro em outra empresa. Ficou na Zcash.",
             "video_id": "xY7lOG-4KC8",
-            "views": 37
+            "views": 39
         },
         {
             "title": "Vota\u00e7\u00e3o da NU7.1, mineradores e ETF da Bitwise | Zec Insider",
@@ -50,7 +55,7 @@
         {
             "title": "Zeugh: n\u00e3o existe servidor do BOAR, os dados s\u00e3o teus",
             "video_id": "PRwqGwTTHsw",
-            "views": 16
+            "views": 15
         },
         {
             "title": "Como votar na NU7.1 da Zcash com a ZODL",
@@ -65,7 +70,7 @@
         {
             "title": "Como atacar uma hardware wallet comercial",
             "video_id": "h2KE2xeeXsQ",
-            "views": 290
+            "views": 291
         },
         {
             "title": "Quem pode vetar o voto dos coinholders da Zcash?",
@@ -75,7 +80,7 @@
         {
             "title": "Workshop Zodl em Portugu\u00eas | ZK AV Club x Zcash Brasil",
             "video_id": "sfl4z9AfOy0",
-            "views": 168
+            "views": 171
         },
         {
             "title": "A privacidade nunca foi t\u00e3o valiosa",
@@ -215,7 +220,7 @@
         {
             "title": "ZEC como garantia, USDT emprestado #zcash #defi #zec",
             "video_id": "KmJUqmyj7oQ",
-            "views": 104
+            "views": 105
         },
         {
             "title": "Como usar ZEC como garantia na RHEA Finance",
@@ -250,7 +255,7 @@
         {
             "title": "Facilitando cripto na real Victor CEO da Vellora",
             "video_id": "xOeiHqVk3dA",
-            "views": 290
+            "views": 291
         },
         {
             "title": "Como Buscar Seu Saldo Sem Revelar Quem Voc\u00ea \u00e9",
@@ -275,7 +280,7 @@
         {
             "title": "ZODL Vault: Como Proteger ZEC Shielded Sem Banco",
             "video_id": "xtTWNESY-I8",
-            "views": 108
+            "views": 109
         },
         {
             "title": "Um papo sobre autonomia, privacidade e o que significa ter a tecnologia realmente nas suas m\u00e3os.",
@@ -370,7 +375,7 @@
         {
             "title": "LiveZEC: doa\u00e7\u00f5es em Zcash na sua live (OBS) | Tutorial completo",
             "video_id": "NmfEKZtjQjY",
-            "views": 144
+            "views": 145
         },
         {
             "title": "Nas Trincheiras Web3",
@@ -385,7 +390,7 @@
         {
             "title": "Noir Wallet do zero: instalar, blindar e enviar ZEC",
             "video_id": "csSW8_3pBUw",
-            "views": 454
+            "views": 457
         },
         {
             "title": "IA, vigil\u00e2ncia e o case para Zcash",
@@ -435,7 +440,7 @@
         {
             "title": "Como Usar a Vizor Wallet Para Zcash",
             "video_id": "SqPIYvzsg5M",
-            "views": 402
+            "views": 406
         },
         {
             "title": "Aamandita: Sua Privacidade Financeira Deve Vir Primeiro",
@@ -780,7 +785,7 @@
         {
             "title": "Protocol Study #4: Transactions Unpacked: JoinSplit to Actions | Engineering #12",
             "video_id": "ZmA57p318rI",
-            "views": 44
+            "views": 45
         },
         {
             "title": "A Linha Esquecida da Cripto: Privacidade, Cypherpunks e Zcash.",
@@ -855,7 +860,7 @@
         {
             "title": "Special Edition: THERE IS NO BACKDOOR | Zcash Office Hours",
             "video_id": "jrWNz29nHKk",
-            "views": 107
+            "views": 109
         },
         {
             "title": "Key Derivation na Zcash: Como Sua Spending Key Vira Endere\u00e7o Shielded",
@@ -945,7 +950,7 @@
         {
             "title": "Zcash Protocol Walkthroug \u00a71.1\u20131.2 | Engineering #8",
             "video_id": "gLqT_0B4tSU",
-            "views": 63
+            "views": 64
         },
         {
             "title": "Edward Snowden, o sexto criador da Zcash | Zebra Talk",
@@ -1195,7 +1200,7 @@
         {
             "title": "Privacidade: O \u00daltimo Basti\u00e3o da Liberdade",
             "video_id": "gIjPVJicDdg",
-            "views": 28
+            "views": 29
         },
         {
             "title": "O Fim do Pseud\u00f4nimo? ChatGPT, On-chain e Doxxing",
@@ -1225,7 +1230,7 @@
         {
             "title": "Orchard Quantum Recoverability: Como a Zcash se Prepara para Amea\u00e7as Qu\u00e2nticas | Engineering #3",
             "video_id": "R6916H2IMKI",
-            "views": 89
+            "views": 90
         },
         {
             "title": "A Zcash criou o movimento de privacidade 2.0",
@@ -1365,7 +1370,7 @@
         {
             "title": "Privacy 101: Como a Zcash Protege Suas Transa\u00e7\u00f5es com Zero-Knowledge Proofs | Engineering #1",
             "video_id": "od1wNyX09fY",
-            "views": 36
+            "views": 37
         },
         {
             "title": "Privacidade em risco: quando seus dados viram dinheiro.",
@@ -1405,7 +1410,7 @@
         {
             "title": "Zcash na Cake Wallet - Tutorial Completo",
             "video_id": "ngzYYqcRa84",
-            "views": 505
+            "views": 511
         },
         {
             "title": "Chat criptografado precisa de dinheiro criptografado.",
@@ -1415,7 +1420,7 @@
         {
             "title": "Zcash Engineering Office Hours #2 Construindo Zcash Apps",
             "video_id": "orVPZOGAcW0",
-            "views": 47
+            "views": 50
         },
         {
             "title": "Risco e mudan\u00e7a de paradigma, por que precisamos de novidades.",
@@ -1695,7 +1700,7 @@
         {
             "title": "Zcash Community Call com a Meteora e ZECQuiz",
             "video_id": "MOkd8O8xZpU",
-            "views": 47
+            "views": 48
         },
         {
             "title": "Como voc\u00ea desenvolve produtos cripto de forma legal.",
@@ -1835,7 +1840,7 @@
         {
             "title": "Privacidade como escolha. #zcash",
             "video_id": "aGH7Dn8pOnw",
-            "views": 110
+            "views": 111
         },
         {
             "title": "Zebra Talk | A Fronteira Financeira liderada por elas. #DeFi",
@@ -2030,7 +2035,7 @@
         {
             "title": "O tripe do poder atual- governos, mega corpora\u00e7\u00f5es e bancos",
             "video_id": "MwWxvpJdQ6M",
-            "views": 64
+            "views": 65
         },
         {
             "title": "Zcash quer escalar para milh\u00f5es de pessoas.",
@@ -2080,7 +2085,7 @@
         {
             "title": "Manipula\u00e7\u00e3o nas redes sociais- O caso Kenbridge Analytics e elei\u00e7\u00e3o.",
             "video_id": "itqAsnBPUfI",
-            "views": 36
+            "views": 37
         },
         {
             "title": "Cripto e a crise do conhecimento econ\u00f4mico",
@@ -2160,7 +2165,7 @@
         {
             "title": "Educa\u00e7\u00e3o \u00e9 o novo ativo: como levar cripto para a realidade popular?",
             "video_id": "BQuaxqxp3KI",
-            "views": 71
+            "views": 72
         },
         {
             "title": "Tutorial Zashi Swaps pela Near Intents",
@@ -2200,7 +2205,7 @@
         {
             "title": "Tutorial Shielded Zcash na Metamask",
             "video_id": "Et8d-rM7YXQ",
-            "views": 234
+            "views": 237
         },
         {
             "title": "Impactos das guerras globais na economia brasileira",
@@ -2285,7 +2290,7 @@
         {
             "title": "A Guerra Mem\u00e9tica e o Controle Narrativo do Bitcoin",
             "video_id": "K1XKVT2mVHc",
-            "views": 49
+            "views": 50
         },
         {
             "title": "Rastreabilidade das criptomoedas e seguran\u00e7a contra crimes",
@@ -2645,7 +2650,7 @@
         {
             "title": "Mudan\u00e7a na Privacidade",
             "video_id": "lB_u8pYufWI",
-            "views": 71
+            "views": 75
         },
         {
             "title": "Zcash Arabia e Zcash Ukraine | ZecHub DAO",
@@ -2965,7 +2970,7 @@
         {
             "title": "Consequ\u00eancias reais da exposi\u00e7\u00e3o de dados. #consensus2025 #rastreabilidade   #zcash",
             "video_id": "-4aRsilpFx8",
-            "views": 1145
+            "views": 1149
         },
         {
             "title": "O que voc\u00ea acha do pior tweet de Zookos de todos os tempos?",
@@ -2995,7 +3000,7 @@
         {
             "title": "Quem realmente #inventou #zcash.",
             "video_id": "ptbaiIvXFS0",
-            "views": 413
+            "views": 414
         },
         {
             "title": "O futuro dist\u00f3pico da moeda digital",
@@ -3085,7 +3090,7 @@
         {
             "title": "A depend\u00eancia das universidades brasileiras do Google. #Privacidade #Cripto #Zcash #soberan\u00eda",
             "video_id": "Qj32hJx16Zo",
-            "views": 105
+            "views": 106
         },
         {
             "title": "A Venda de Informa\u00e7\u00f5es Acad\u00eamicas. #Privacidade #Cripto #Zcash #soberan\u00eda",
@@ -3150,7 +3155,7 @@
         {
             "title": "Aten\u00e7\u00e3o com a seguran\u00e7a das mensagens.  #ai #podcast #privacidade",
             "video_id": "U843cPCoLAo",
-            "views": 46
+            "views": 47
         },
         {
             "title": "Reflex\u00e3o sobre a depend\u00eancia da tecnologia. #ai #podcast #privacidade",
@@ -3680,7 +3685,7 @@
         {
             "title": "WEEKLYCALL  #29 -  NU6 Ativada na Testnet",
             "video_id": "QQcjCP0r2_Y",
-            "views": 21
+            "views": 22
         },
         {
             "title": "Integra\u00e7\u00e3o NYM x Zcash - WEEKLYCALL  #27",
@@ -4070,7 +4075,7 @@
         {
             "title": "Tutorial Ywallet - Carteira para Zcash",
             "video_id": "3bLcUI4XeII",
-            "views": 335
+            "views": 336
         },
         {
             "title": "Jack Gavigan - JP Morgan e Desintermedia\u00e7\u00e3o LEGENDADO",
@@ -4125,7 +4130,7 @@
         {
             "title": "WEEKLYCALL #1  - Zcash Sovereign ROLLUP?",
             "video_id": "DXUnpTD18yg",
-            "views": 37
+            "views": 38
         },
         {
             "title": "Peter Van Valkenburgh - Perspectivas da privacidade LEGENDADO",
@@ -4280,7 +4285,7 @@
         {
             "title": "O que \u00e9 a Implementa\u00e7\u00e3o Zebra? - Com Conrado Gouvea",
             "video_id": "hHi2TxHY2Ww",
-            "views": 125
+            "views": 127
         },
         {
             "title": "Zcash & ShapeShift DAO - Twitter Spaces",
@@ -4350,7 +4355,7 @@
         {
             "title": "Zcash -  Trazendo liberdade para todos.",
             "video_id": "4Z0KIcOij3M",
-            "views": 123
+            "views": 124
         }
     ]
 }
