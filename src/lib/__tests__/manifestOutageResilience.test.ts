@@ -1,4 +1,4 @@
-import { isKnownContentPath } from "../contentPaths";
+import { isKnownContentPath, sectionPagesFromManifest } from "../contentPaths";
 
 jest.mock("next/cache", () => ({
   unstable_cache: (fn: (...args: unknown[]) => unknown) => {
@@ -65,48 +65,21 @@ describe("Manifest outage resilience & scanner protection", () => {
     });
   });
 
-  describe("Decision logic during GitHub 403 listing failure", () => {
-    it("renders section landing when roots is empty but manifest is loaded", () => {
-      const roots: string[] = []; // GitHub listing failed (e.g. 403 rate limit)
-      const slug = ["zcash-tech"];
-      const manifestPaths = sampleManifestKeys;
-
-      const isManifestLoaded = manifestPaths.length > 0;
-      const shouldNotFound = isManifestLoaded
-        ? !isKnownContentPath(slug, manifestPaths)
-        : roots.length === 0;
-
-      // Was previously 404 because roots.length === 0; now renders (false means not 404)
-      expect(shouldNotFound).toBe(false);
-    });
-
-    it("still 404s unknown garbage paths without needing any directory listing", () => {
-      const slug = ["qwerty-nonsense"];
-      const manifestPaths = sampleManifestKeys;
-
-      const isManifestLoaded = manifestPaths.length > 0;
-      const isKnown = isKnownContentPath(slug, manifestPaths);
-
-      expect(isManifestLoaded).toBe(true);
-      expect(isKnown).toBe(false);
-      // Early guard short-circuits to 404 with zero listing API calls
-    });
-
-    it("degrades research listing from manifest when topLevel listing fails", () => {
-      const topLevelRoots: string[] = []; // GitHub listing 403
-      const manifestPaths = sampleManifestKeys;
-
-      let topLevel = topLevelRoots;
-      if (topLevel.length === 0 && manifestPaths.length > 0) {
-        topLevel = manifestPaths
-          .filter((k) => /^Research\/[^/]+\.md$/i.test(k.replace(/^site\//i, "")))
-          .map((k) => (k.startsWith("site/") ? k : `site/${k}`));
-      }
-
-      expect(topLevel).toEqual([
+  describe("sectionPagesFromManifest", () => {
+    it("returns a section's own pages the way a folder listing would", () => {
+      expect(sectionPagesFromManifest("research", sampleManifestKeys)).toEqual([
         "site/Research/Article_1.md",
         "site/Research/Article_2.md",
       ]);
+      expect(
+        sectionPagesFromManifest("zcash-tech", ["site/Zcash_Tech/NU5.md"]),
+      ).toEqual(["site/Zcash_Tech/NU5.md"]);
+    });
+
+    it("leaves out nested pages, unknown sections and an unloaded manifest", () => {
+      expect(sectionPagesFromManifest("guides", sampleManifestKeys)).toEqual([]);
+      expect(sectionPagesFromManifest("wp-admin", sampleManifestKeys)).toEqual([]);
+      expect(sectionPagesFromManifest("research", [])).toEqual([]);
     });
   });
 

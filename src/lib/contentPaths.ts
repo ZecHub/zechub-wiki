@@ -7,12 +7,9 @@
  * answers HTTP 200 with an empty placeholder instead of a 404.
  *
  * The menu-titles manifest lists every content file, so a URL is known if it
- * matches a file or any folder above one. When the English manifest is loaded,
- * it decides whether any route (articles, nested folders, or section landings)
- * is known content. That allows known section landings to keep rendering even
- * when directory listings fail during an upstream GitHub outage or rate limit.
- *
- * Only URLs the manifest has never heard of are treated as missing.
+ * matches a file or any folder above one. Being known is not enough to render:
+ * the route still needs an article or a folder listing to show. If a section's
+ * listing fails, sectionPagesFromManifest below can stand in for it.
  */
 
 /** Manifest keys are Title_Case_With_Underscores, URLs are kebab-case. */
@@ -62,4 +59,27 @@ export function isServableContentPath(
 ): boolean {
   if (isKnownContentPath(slug, manifestKeys)) return true;
   return slug.length > 1 && isKnownContentPath(slug.slice(0, -1), manifestKeys);
+}
+
+/**
+ * The pages directly inside a section, as a GitHub listing of its folder would
+ * return them. Stands in for that listing when it fails, e.g. on a rate limit.
+ *
+ * Nested pages are left out because the listing leaves them out too. A section
+ * whose pages are all nested (e.g. tutorials) therefore has none.
+ */
+export function sectionPagesFromManifest(
+  section: string,
+  manifestKeys: readonly string[],
+): string[] {
+  const target = norm(section);
+  return manifestKeys
+    .map((key) => key.replace(/^site\//i, ""))
+    .filter((key) => {
+      const parts = key.split("/");
+      return (
+        parts.length === 2 && norm(parts[0]) === target && /\.md$/i.test(parts[1])
+      );
+    })
+    .map((key) => `site/${key}`);
 }

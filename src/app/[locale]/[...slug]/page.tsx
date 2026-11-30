@@ -126,7 +126,11 @@ import ResearchIndexGrid from "@/components/Research/ResearchIndexGrid";
 import SideMenu from "@/components/SideMenu/SideMenu";
 import SectionIndex from "@/components/SectionIndex/SectionIndex";
 import { Link } from "@/i18n/navigation";
-import { isKnownContentPath, isServableContentPath } from "@/lib/contentPaths";
+import {
+  isKnownContentPath,
+  isServableContentPath,
+  sectionPagesFromManifest,
+} from "@/lib/contentPaths";
 import {
   getFileContentCached,
   getLocalizedFileContentCached,
@@ -6062,8 +6066,14 @@ export async function generateMetadata({
     });
   }
 
+  // Same check as Page below. Next runs generateMetadata separately, so without
+  // it here each made-up folder still costs a GitHub listing when the read
+  // misses. If the manifest can't be loaded, every path is allowed as before.
+  const enMenuTitles = await getMenuTitlesCached("en").catch(() => ({}));
+  const mayExist = isServableContentPath(slug, Object.keys(enMenuTitles ?? {}));
+
   let contentUrl = getDynamicRoute(slug);
-  if (isResearchArticle && !isResearchSeries) {
+  if (mayExist && isResearchArticle && !isResearchSeries) {
     const rootsRaw = await getRootCached(`/site/${slug[0]}`).catch(() => []);
     const roots = Array.isArray(rootsRaw) ? rootsRaw : [];
     contentUrl = resolveResearchArticleContentUrl(slug, roots);
@@ -6078,9 +6088,9 @@ export async function generateMetadata({
   const lastSegment = slug[slug.length - 1];
   const fallbackHeadline = slugToTitle(lastSegment);
 
-  const md = await getLocalizedFileContentCached(contentUrl, locale).catch(
-    () => null,
-  );
+  const md = mayExist
+    ? await getLocalizedFileContentCached(contentUrl, locale).catch(() => null)
+    : null;
 
   if (md) {
     const articleMeta = extractArticleMeta(
@@ -6154,8 +6164,9 @@ export default async function Page(props: {
   // If the English manifest is loaded and this path is not known content,
   // short-circuit to notFound() before any directory or file fetches.
   // This protects the shared GITHUB_TOKEN from scanner-induced rate-limit
-  // exhaustion: garbage paths 404 with zero API calls. A page in a known
-  // folder still proceeds, since the manifest omits a few live files.
+  // exhaustion: made-up folders 404 without a directory listing (see also
+  // generateMetadata). A page in a known folder still proceeds, since the
+  // manifest omits a few live files.
   if (manifestPaths.length > 0 && !isServableContentPath(slug, manifestPaths)) {
     return notFound();
   }
@@ -6189,10 +6200,8 @@ export default async function Page(props: {
     if (isResearchIndex) {
       const topLevelRaw = await getRootCached(urlRoot).catch(() => []);
       let topLevel = Array.isArray(topLevelRaw) ? topLevelRaw : [];
-      if (topLevel.length === 0 && manifestPaths.length > 0) {
-        topLevel = manifestPaths
-          .filter((k) => /^Research\/[^/]+\.md$/i.test(k.replace(/^site\//i, "")))
-          .map((k) => (k.startsWith("site/") ? k : `site/${k}`));
+      if (topLevel.length === 0) {
+        topLevel = sectionPagesFromManifest(slug[0], manifestPaths);
       }
       // Series cards come from RESEARCH_SERIES. Their article trees are only
       // needed on the individual series pages, not on this index.
@@ -6411,8 +6420,8 @@ export default async function Page(props: {
       markdown = md;
     }
   } catch (e) {
-    // Section listings already degrade above (getRootCached + the manifest
-    // fallback), so they never reach here. The research index and series
+    // getRootCached returns [] when a listing fails, so those failures never
+    // reach here (the manifest fallback is below). The research index and series
     // views still rethrow: falling through would render the generic browse
     // view of every Research file, or — with the manifest also down — 404 a
     // real series during an outage. The route error boundary is the honest
@@ -6421,6 +6430,15 @@ export default async function Page(props: {
     console.error("Failed to fetch and parse .md file: ", e);
     markdown = null;
     roots = [];
+  }
+
+  // A failed listing looks the same as an empty one. For a section landing,
+  // rebuild it from the manifest before the side menu is decided below, so the
+  // page has something to browse. A section with no pages directly in it, such
+  // as /tutorials, stays empty and is still a 404. Articles are left alone: if
+  // one can't be read, a section page at its URL would be the wrong answer.
+  if (!markdown && roots.length === 0 && slug.length === 1) {
+    roots = sectionPagesFromManifest(slug[0], manifestPaths);
   }
 
   // Preprocessing
@@ -6845,26 +6863,20 @@ export default async function Page(props: {
   });
 
   if (!markdown) {
-    // When the English manifest loaded and roots is empty from a listing failure,
-    // let the manifest decide: manifest-known paths keep rendering, unknown paths 404.
-    const isManifestLoaded = manifestPaths.length > 0;
-    if (isManifestLoaded ? !isKnownContentPath(slug, manifestPaths) : roots.length === 0) {
+    // A null `markdown` has two very different causes. Section landing pages
+    // (e.g. /guides, /start-here) have no single article file but DO have a
+    // populated `roots` folder listing (or the manifest copy built above), and
+    // correctly render the browse view below. A genuinely missing URL has
+    // neither an article NOR a folder to browse, so it is a real 404; return
+    // notFound() so the app stops serving HTTP 200 empty placeholder pages.
+    //
+    // A dead article URL under a real section (e.g. /zcash-tech/light-wallet-
+    // node) passes the `roots` check, because `roots` lists the section rather
+    // than the article. isKnownContentPath tells the two apart from the
+    // manifest: anything naming a real file or folder keeps the behaviour it
+    // has today, and only a URL the manifest has never heard of becomes a 404.
+    if (roots.length === 0 || !isKnownContentPath(slug, manifestPaths)) {
       return notFound();
-    }
-
-    // Degrade roots from the manifest if a listing failure emptied roots,
-    // so section landings and sidebars can still render their items.
-    if (roots.length === 0 && isManifestLoaded) {
-      const normPrefix = slug[0].toLowerCase().replace(/[-_ ]/g, "");
-      roots = manifestPaths
-        .filter((k) => {
-          const firstFolder = k.replace(/^site\//i, "").split("/")[0];
-          return (
-            firstFolder &&
-            firstFolder.toLowerCase().replace(/[-_ ]/g, "") === normPrefix
-          );
-        })
-        .map((k) => (k.startsWith("site/") ? k : `site/${k}`));
     }
     // Glossary & FAQs has a real index page instead of the banner and placeholder text.
     if (slug.length === 1 && slug[0] === "glossary-and-faqs" && locale === routing.defaultLocale) {
