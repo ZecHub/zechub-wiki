@@ -5878,5 +5878,12 @@
     "orchard": 18,
     "ironwood": 588,
     "timestamp": "11/28/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 107,
+    "orchard": 8,
+    "ironwood": 894,
+    "timestamp": "11/30/2026"
   }
 ]
