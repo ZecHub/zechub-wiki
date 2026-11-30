@@ -1,11 +1,17 @@
 /**
  * Tests for ZCG Sheets Server Action caching and rate-limit guard.
  *
- * Verifies that getZCGrantsData is protected by unstable_cache with a 3600s TTL:
- * - Sequential calls reuse cache and trigger only 1 upstream read.
- * - Rapid/concurrent calls (e.g. 50 rapid invocations) trigger only 1 upstream read.
- * - Upstream failures do not cache bad results, allowing retries.
+ * Verifies that getZCGrantsData is wrapped in unstable_cache with a 3600s TTL:
+ * - Once a result is saved, later calls (including 50 at once) reuse it.
+ * - Upstream failures are not saved, so the next call retries.
+ *
+ * Like the real unstable_cache, the mock saves a result only once it resolves.
+ * It does not merge simultaneous calls made before anything is saved: each of
+ * those reads upstream. It does not model expiry or background refreshes.
  */
+
+// Makes this file a module, so its names don't clash with authAndFetch.test.ts.
+export {};
 
 type CacheRec = {
   keyParts: string[];
@@ -14,7 +20,7 @@ type CacheRec = {
 };
 
 const cacheRecs: CacheRec[] = [];
-let cacheStore = new Map<string, Promise<unknown>>();
+const cacheStore = new Map<string, unknown>();
 
 jest.mock("next/cache", () => ({
   unstable_cache: (
@@ -36,14 +42,9 @@ jest.mock("next/cache", () => ({
         return cacheStore.get(k);
       }
 
-      const promise = (async () => fn(...args))();
-      const cachedPromise = promise.catch((err) => {
-        cacheStore.delete(k);
-        throw err;
-      });
-      cacheStore.set(k, cachedPromise);
-
-      return cachedPromise;
+      const result = await fn(...args);
+      cacheStore.set(k, result);
+      return result;
     };
   },
 }));
@@ -128,7 +129,10 @@ describe("getZCGrantsData caching and quota protection", () => {
     expect(mockSpreadsheetsGet).toHaveBeenCalledTimes(1);
   });
 
-  it("triggers exactly one upstream read for 50 rapid concurrent invocations", async () => {
+  it("makes no more upstream reads for 50 simultaneous calls once data is saved", async () => {
+    await getZCGrantsData();
+    expect(mockSpreadsheetsGet).toHaveBeenCalledTimes(1);
+
     const requests = Array.from({ length: 50 }, () => getZCGrantsData());
     const results = await Promise.all(requests);
 

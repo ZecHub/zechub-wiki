@@ -9,7 +9,8 @@ import { Grant } from "@/types/grants";
 
 /**
  * Fetches the raw Zcash Community Grants data from Google Sheets upstream.
- * Throws on error so unstable_cache will not cache failed or empty responses.
+ * Throws on a failed request or a response with no rows, so unstable_cache does
+ * not save either. A sheet with only a header row is saved as an empty list.
  */
 async function fetchZCGrantsDataFromSheets(): Promise<Grant[]> {
   const sheets = google.sheets({
@@ -69,10 +70,14 @@ const getCachedZCGrantsData = unstable_cache(
  * Fetches the Zcash Community Grants data
  * from a public Google Sheet using an API key.
  *
- * Cached for 1 hour via unstable_cache:
- * - Drops organic traffic to 1 upstream read/hour.
- * - Replays via Next-Action ID burn cache instead of the 60/min API quota.
- * - Background revalidation failures retain stale data instead of rendering blank tabs.
+ * Cached for 1 hour via unstable_cache. Once a copy is saved:
+ * - Calls within the hour, including replays via the Next-Action ID, use the
+ *   saved copy instead of the Sheets API quota.
+ * - After an hour, a call returns the saved copy and starts a refresh. If the
+ *   refresh fails, the copy is kept and the next call tries again.
+ *
+ * With nothing saved, simultaneous calls each read upstream, and a failed read
+ * returns undefined.
  */
 export async function getZCGrantsData(): Promise<Grant[] | undefined> {
   try {
