@@ -542,7 +542,7 @@ export default function CodePulse() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={linkTrendData}
-                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                  margin={{ top: 8, right: 8, left: -20, bottom: 24 }}
                 >
                   <CartesianGrid
                     strokeDasharray="4 4"
@@ -712,7 +712,7 @@ export default function CodePulse() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
                     data={trendData}
-                    margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                    margin={{ top: 8, right: 8, left: -20, bottom: 24 }}
                   >
                     <CartesianGrid
                       strokeDasharray="4 4"
