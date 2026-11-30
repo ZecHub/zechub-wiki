@@ -6,7 +6,6 @@ import { parseCommunityProjects } from "@/lib/parseCommunityProjects";
 import { attachImages } from "@/lib/communityProjectImages";
 import { buildAlternatesAllLocales } from "@/lib/localeCoverage";
 import { routing } from "@/i18n/routing";
-import { getFileContentCached } from "@/lib/authAndFetch";
 
 type Dictionary = {
   pages?: {
@@ -48,18 +47,22 @@ export async function generateMetadata({
   });
 }
 
-// Read through the repo's cached, rate-limit-degrading reader instead of a raw
-// fetch. A raw fetch here had no status check (a GitHub 404/429/500 body was
-// parsed as content, silently emptying the list) and no error handling (a
-// network or rate-limit failure threw, 500ing the page for every visitor). The
-// cached reader returns the content, or null on failure, so an upstream outage
-// degrades to an empty list rather than a crash — matching the payment-
-// processors and wallets pages.
+const SOURCE_URL =
+  "https://raw.githubusercontent.com/ZecHub/zechub/main/site/Zcash_Community/Community_Projects.md";
+
+// Keep Next's fetch cache here: its key does not change when the content repo
+// gets a new commit, so a saved copy still serves if GitHub fails right after a
+// push. The catch only matters when there is no saved copy, where a network
+// failure would otherwise fail the whole page.
 async function getMarkdown(): Promise<string> {
-  const md = await getFileContentCached(
-    "site/Zcash_Community/Community_Projects.md",
-  ).catch(() => null);
-  return md ?? "";
+  try {
+    const res = await fetch(SOURCE_URL, { next: { revalidate: 3600 } });
+    if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
+    return await res.text();
+  } catch (err) {
+    console.error("[community-projects] could not load the source:", err);
+    return "";
+  }
 }
 
 export default async function Page() {
