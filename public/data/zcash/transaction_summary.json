@@ -30589,5 +30589,60 @@
     "ironwood_filter": 654,
     "transactions": 716,
     "transactions_filter": 716
+  },
+  {
+    "height": 3623040,
+    "sapling": 58,
+    "sapling_filter": 58,
+    "orchard": 5,
+    "orchard_filter": 5,
+    "ironwood": 479,
+    "ironwood_filter": 479,
+    "transactions": 539,
+    "transactions_filter": 539
+  },
+  {
+    "height": 3624192,
+    "sapling": 77,
+    "sapling_filter": 77,
+    "orchard": 14,
+    "orchard_filter": 14,
+    "ironwood": 630,
+    "ironwood_filter": 630,
+    "transactions": 712,
+    "transactions_filter": 712
+  },
+  {
+    "height": 3625344,
+    "sapling": 68,
+    "sapling_filter": 68,
+    "orchard": 9,
+    "orchard_filter": 9,
+    "ironwood": 665,
+    "ironwood_filter": 665,
+    "transactions": 732,
+    "transactions_filter": 732
+  },
+  {
+    "height": 3626496,
+    "sapling": 54,
+    "sapling_filter": 54,
+    "orchard": 12,
+    "orchard_filter": 12,
+    "ironwood": 579,
+    "ironwood_filter": 579,
+    "transactions": 631,
+    "transactions_filter": 631
+  },
+  {
+    "height": 3627648,
+    "sapling": 98,
+    "sapling_filter": 98,
+    "orchard": 12,
+    "orchard_filter": 12,
+    "ironwood": 804,
+    "ironwood_filter": 804,
+    "transactions": 902,
+    "transactions_filter": 902
   }
 ]
