@@ -1,5 +1,4 @@
-// Zcash Monetary Policy (start-here/zcash-monetary-policy). The source page still says a block arrives every 75 seconds
-// and pays 1.5625 ZEC, which stopped being true when NU7 activated (block 3,543,405). Figures below come from
+// Fallback for the pre-NU7 revision of start-here/zcash-monetary-policy. Figures below come from
 // ZIP 259 (what NU7 deploys), ZIP 218 (25-second blocks), ZIP 235 (fee removal), ZIP 237 (NSM) and ZIP 214 (funding streams).
 // If the page structure does not match, the original markdown is returned untouched.
 const BODY = [
@@ -61,8 +60,9 @@ const BODY = [
 
 export function rewriteMonetaryPolicyGuide(original: string): string {
   if (!original.includes("What are the economics of Zcash?")) return original;
-  if (!original.includes("1.5625 ZEC")) return original;
-  const i = original.search(/^# /m);
+  // Updated guides retain 1.5625 ZEC in the history of the second halving.
+  if (!original.includes("a block reward of 1.5625 ZEC comes into circulation.")) return original;
+  const i = original.search(/^# Zcash Basics[ \t]*\r?$/m);
   if (i < 0) return original;
   return original.slice(0, i) + BODY;
 }
