@@ -47,12 +47,22 @@ export async function generateMetadata({
   });
 }
 
-async function getMarkdown() {
-  const res = await fetch(
-    "https://raw.githubusercontent.com/ZecHub/zechub/main/site/Zcash_Community/Community_Projects.md",
-    { next: { revalidate: 3600 } }
-  );
-  return res.text();
+const SOURCE_URL =
+  "https://raw.githubusercontent.com/ZecHub/zechub/main/site/Zcash_Community/Community_Projects.md";
+
+// Keep Next's fetch cache here: its key does not change when the content repo
+// gets a new commit, so a saved copy still serves if GitHub fails right after a
+// push. The catch only matters when there is no saved copy, where a network
+// failure would otherwise fail the whole page.
+async function getMarkdown(): Promise<string> {
+  try {
+    const res = await fetch(SOURCE_URL, { next: { revalidate: 3600 } });
+    if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
+    return await res.text();
+  } catch (err) {
+    console.error("[community-projects] could not load the source:", err);
+    return "";
+  }
 }
 
 export default async function Page() {
