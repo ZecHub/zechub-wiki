@@ -588,6 +588,8 @@ export const transformGithubFilePathToWikiLink = (path: string) => {
 
 export const formatString = {
   titleCase: (txt: string) => {
+    // `""[0]` is undefined, so an empty string would throw on toUpperCase().
+    if (!txt) return "";
     return txt[0].toUpperCase() + txt.slice(1);
   },
   removeUnderscore: (str: string) => {
