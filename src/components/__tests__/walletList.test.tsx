@@ -47,6 +47,34 @@ beforeEach(() => {
 });
 
 describe("WalletList", () => {
+  it("finds wallets with either spelling of the same feature", async () => {
+    const user = userEvent.setup();
+    const directory = parseMarkdown(`
+## [Singular](https://singular.example)
+- Features: Pool Transfer | Shielded Memo
+---
+## [Plural](https://plural.example)
+- Features: Pool Transfers
+---
+## [Memo only](https://memo.example)
+- Features: Shielded Memo
+`);
+    render(<WalletList allWallets={directory} />);
+    const sidebar = within(document.querySelector(".wl-sidebar") as HTMLElement);
+    const filter = await sidebar.findByRole("checkbox", { name: "Pool Transfer" });
+    expect(sidebar.queryByRole("checkbox", { name: "Pool Transfers" })).toBeNull();
+    await user.click(filter);
+
+    expect(screen.getByRole("heading", { name: "Singular" })).toBeInTheDocument();
+    const pluralCard = screen
+      .getByRole("heading", { name: "Plural" })
+      .closest(".wallet-item") as HTMLElement;
+    expect(within(pluralCard).getByRole("link", { name: "Pool Transfer" })).toHaveAttribute(
+      "href", "/using-zcash/shielded-pools",
+    );
+    expect(screen.queryByRole("heading", { name: "Memo only" })).toBeNull();
+  });
+
   it("lists a deprecated wallet only in the bottom section, with its reason", async () => {
     render(<WalletList allWallets={wallets} />);
 
@@ -302,7 +330,9 @@ describe("WalletList", () => {
 `);
     render(<WalletList allWallets={list} />);
 
-    const titles = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const titles = Array.from(document.querySelectorAll<HTMLElement>(".wallet-item"), (card) =>
+      within(card).getByRole("heading").textContent,
+    );
     expect(titles).toEqual([
       "Early",
       "Transp",
