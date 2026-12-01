@@ -2,8 +2,7 @@ import { config } from "@/app/[locale]/tools/zcash-payment-widget/config";
 import { readBoundedJsonBody } from "@/lib/apiRequestGuards";
 import { NextRequest, NextResponse } from "next/server";
 import { generateShortId, storeUri } from "./store";
-
-const MAX_URI_LENGTH = 4096;
+import { isValidZcashPaymentUri, MAX_URI_LENGTH } from "./validate";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": `${config.env.ACCESS_CONTROL_ALLOW_ORIGIN}`,
@@ -41,6 +40,9 @@ export async function POST(req: NextRequest) {
       { error: `uri exceeds maximum length of ${MAX_URI_LENGTH} characters` },
       413,
     );
+  }
+  if (!isValidZcashPaymentUri(uri)) {
+    return jsonWithCors({ error: "Invalid Zcash payment URI" }, 400);
   }
 
   const shortId = generateShortId();

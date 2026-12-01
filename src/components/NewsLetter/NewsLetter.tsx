@@ -228,5 +228,4 @@ const NewsLetter: React.FC = () => {
   );
 };
 
-function Info({ title, children }: { title: string; children: React.ReactNode }) { return <div className="rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800"><h2 className="mb-2 text-xl font-bold text-[#1984c7]">{title}</h2><p className="text-gray-700 dark:text-gray-300">{children}</p></div>; }
 export default NewsLetter;
