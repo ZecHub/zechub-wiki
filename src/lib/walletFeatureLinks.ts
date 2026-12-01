@@ -24,6 +24,26 @@ const PAYMENT_PROCESSORS = "/using-zcash/payment-processors";
 
 export const GLOSSARY_URL = "/glossary-and-faqs/zcash-library";
 
+const normalize = (feature: string) =>
+  feature.trim().replace(/\s+/g, " ").toLowerCase();
+
+// The first spelling is the public filter label and the dictionary key.
+const featureSpellings = new Map<string, string>();
+for (const spellings of [
+  ["Pool Transfer", "Pool Transfers"],
+  ["Payment Request", "Payment Requests"],
+  ["Cross-chain Swap", "Cross-chain Swaps"],
+  ["Testnet Support", "Testnet"],
+  ["NEAR Intents"],
+]) {
+  for (const spelling of spellings) {
+    featureSpellings.set(normalize(spelling), spellings[0]);
+  }
+}
+
+export const canonicalWalletFeature = (feature: string): string =>
+  featureSpellings.get(normalize(feature)) ?? feature.trim();
+
 const featureLinks: Record<string, string> = {
   // Pools
   orchard: SHIELDED_POOLS,
@@ -78,7 +98,6 @@ const featureLinks: Record<string, string> = {
 
   // Payments
   "payment request": PAYMENT_REQUESTS,
-  "payment requests": PAYMENT_REQUESTS,
   "flexa payments": PAYMENT_PROCESSORS,
   cipherpay: PAYMENT_PROCESSORS,
   crosspay: `${GLOSSARY_URL}#c`,
@@ -86,7 +105,6 @@ const featureLinks: Record<string, string> = {
   // Swaps and DeFi
   "dex swaps": DEX,
   "cross-chain swap": DEX,
-  "cross-chain swaps": DEX,
   "near intents": DEX,
   "maya dex": "/guides/maya-protocol",
   "lending & borrowing": DEFI,
@@ -94,7 +112,6 @@ const featureLinks: Record<string, string> = {
 
   // Network
   "testnet support": TESTNET,
-  testnet: TESTNET,
   "tor support": TOR_I2P,
   "i2p support": TOR_I2P,
   "dynamic fee (zip-317)": "/using-zcash/transactions",
@@ -105,12 +122,9 @@ const featureLinks: Record<string, string> = {
   "end-to-end encrypted messenger": "/privacy-tools/secure-messengers",
 };
 
-const normalize = (feature: string) =>
-  feature.trim().replace(/\s+/g, " ").toLowerCase();
-
 /** The ZecHub page for a feature, or undefined if there isn't one. */
 export const getWikiFeatureLink = (feature: string): string | undefined =>
-  featureLinks[normalize(feature)];
+  featureLinks[normalize(canonicalWalletFeature(feature))];
 
 /**
  * Link for a feature pill. Falls back to the wallet's own site, and to the
