@@ -32,6 +32,16 @@ const md = `
 describe("parseMarkdown", () => {
   const [active, gone, bare] = parseMarkdown(md);
 
+  it("deduplicates equivalent feature labels and preserves unfamiliar features", () => {
+    const [wallet] = parseMarkdown(`
+## [Example](https://example.com)
+- Features: Pool Transfers | Pool Transfer | Testnet | Testnet Support | NEAR Intents | Near Intents | Tide Pool
+    `);
+    expect(wallet.features).toEqual([
+      "Pool Transfer", "Testnet Support", "NEAR Intents", "Tide Pool",
+    ]);
+  });
+
   it("reads NU7 compatibility and the release stage", () => {
     expect(active.stage).toBe("Beta");
     expect(active.status).toBe("");

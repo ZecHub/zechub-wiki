@@ -15,6 +15,16 @@ Translating the wiki or working on multilingual support? See the
 [translation guide](/docs/translation-guide.md) — it explains the translation
 workflow and how to add a language without reading the whole codebase.
 
+### Editing wallet directory features
+
+The directory reads the `- Features:` line from each entry in
+[Wallets.md](https://github.com/ZecHub/zechub/blob/main/site/Using_Zcash/Wallets.md).
+Separate labels with ` | `, for example `- Features: Pool Transfer | Payment Request`.
+
+- Reuse the existing filter label when a wallet supports the same feature. To accept an older spelling, add it alongside its display label in [walletFeatureLinks.ts](src/lib/walletFeatureLinks.ts). The parser uses that label for the filter, card and dictionary lookup.
+- For a new feature, add its explanation under `wallets.filterInfo.items.Features` in [the English dictionary](dictionaries/en.json). When the wiki has a relevant article, add its path to `featureLinks` in the same TypeScript file. Other feature pills link to the wallet's own site when available.
+- Run `yarn test --runInBand parseMarkdown walletFeatureLinks walletList` to check the parser, resource links and directory filters.
+
 ## Join the conversation
 
 First, join the conversation in the [Zcash Discord](https://discord.gg/zcash). There's a ZecHub channel ( 💭┊zechub ) where we chat about all things ZecHub :smile:

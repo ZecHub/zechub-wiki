@@ -1,3 +1,4 @@
+import { canonicalWalletFeature } from "./walletFeatureLinks";
 
 export function parseMarkdown(md: string) {
   const cleanedMd = md
@@ -59,7 +60,7 @@ export function parseMarkdown(md: string) {
       }
       else if (line.startsWith('- Features:')) {
         const value = line.split(': ')[1];
-        if (value) features.push(...value.split(' | ').map(s => s.trim()));
+        if (value) features.push(...value.split(' | ').map(canonicalWalletFeature));
       }
       else if (line.startsWith('- NU7:')) {
         const value = line.split(': ')[1];
