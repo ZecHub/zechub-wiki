@@ -1277,7 +1277,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             {t.navigation?.back || "Back"}
           </button>
           <SheetClose
-            aria-label="Close menu"
+            aria-label={t.frontend?.accessible?.["Close menu"] ?? "Close menu"}
             className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-brand/10 hover:text-brand dark:text-slate-300"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -1340,7 +1340,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <Link href="/" onClick={closeMenu} aria-label="ZecHub home" className="flex items-center gap-3">
+        <Link href="/" onClick={closeMenu} aria-label={t.frontend?.accessible?.["ZecHub home"] ?? "ZecHub home"} className="flex items-center gap-3">
           {/* The blue logo disappears on the navy drawer, so dark mode gets the white one. */}
           <span className="dark:hidden"><Logo /></span>
           <span className="hidden dark:block"><Logo theme /></span>
@@ -1349,7 +1349,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           </span>
         </Link>
         <SheetClose
-          aria-label="Close menu"
+          aria-label={t.frontend?.accessible?.["Close menu"] ?? "Close menu"}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-brand/10 hover:text-brand dark:text-slate-300"
         >
           <X className="h-5 w-5" aria-hidden="true" />
@@ -1358,15 +1358,15 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
       <div className="grid grid-cols-2 gap-2">
         <Link prefetch href="/dashboard" onClick={closeMenu} className={shortcutCls}>
           <LayoutDashboard aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Dashboard
+          {t.frontend?.drawer?.Dashboard ?? "Dashboard"}
         </Link>
         <Link prefetch href="/visualizer" onClick={closeMenu} className={shortcutCls}>
           <Share2 aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Visualizer
+          {t.frontend?.drawer?.Visualizer ?? "Visualizer"}
         </Link>
         <Link prefetch href="/developers" onClick={closeMenu} className={shortcutCls}>
           <Code aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Builders
+          {t.frontend?.drawer?.Builders ?? "Builders"}
         </Link>
         <Link
           prefetch
@@ -1377,15 +1377,15 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           className={shortcutCls}
         >
           <Trophy aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Bounties
+          {t.frontend?.drawer?.Bounties ?? "Bounties"}
         </Link>
       </div>
-      <nav aria-label="Sections">
-        <p className={groupLabel}>Explore</p>
+      <nav aria-label={t.frontend?.accessible?.["Sections"] ?? "Sections"}>
+        <p className={groupLabel}>{t.frontend?.drawer?.Explore ?? "Explore"}</p>
         <div className="flex flex-col gap-1">{sections.map(renderRow)}</div>
       </nav>
-      <nav aria-label="Pages">
-        <p className={groupLabel}>Pages</p>
+      <nav aria-label={t.frontend?.drawer?.Pages ?? "Pages"}>
+        <p className={groupLabel}>{t.frontend?.drawer?.Pages ?? "Pages"}</p>
         <div className="flex flex-col gap-1">{pages.map(renderRow)}</div>
       </nav>
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 pb-8 dark:border-white/10">
@@ -1398,7 +1398,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             <Button
               variant="ghost"
               size="sm"
-              aria-label="Toggle theme"
+              aria-label={t.frontend?.accessible?.["Toggle theme"] ?? "Toggle theme"}
               onClick={() => setTheme(!isDark ? "dark" : "light")}
               className="cursor-pointer p-2"
             >
@@ -1501,9 +1501,11 @@ const IconTab = ({
 
 // The four icon shortcuts (Dashboard, Visualizer, Builders, Bounties). Shown in the top tabs on wide
 // screens and in a row under the header on small screens.
-const NavShortcuts = () => (
+const NavShortcuts = () => {
+  const { t } = useLanguage();
+  return (
   <div className="flex items-center gap-1">
-    <IconTab href="/dashboard" label="Dashboard">
+    <IconTab href="/dashboard" label={t.frontend?.drawer?.Dashboard ?? "Dashboard"}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
         <rect x="3.5" y="3.5" width="7" height="9" rx="1.6" />
         <rect x="13.5" y="3.5" width="7" height="5" rx="1.6" />
@@ -1511,7 +1513,7 @@ const NavShortcuts = () => (
         <rect x="3.5" y="15.5" width="7" height="5" rx="1.6" />
       </svg>
     </IconTab>
-    <IconTab href="/visualizer" label="Visualizer">
+    <IconTab href="/visualizer" label={t.frontend?.drawer?.Visualizer ?? "Visualizer"}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
         <circle cx="6" cy="17" r="2.3" />
         <circle cx="12" cy="6.5" r="2.3" />
@@ -1519,19 +1521,20 @@ const NavShortcuts = () => (
         <path d="m7.2 15 3.6-6.6M14 8.2l3.4 4.9M8.3 17.3l7.9-1.9" />
       </svg>
     </IconTab>
-    <IconTab href="/developers" label="Builders">
+    <IconTab href="/developers" label={t.frontend?.drawer?.Builders ?? "Builders"}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
         <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
       </svg>
     </IconTab>
-    <IconTab href="https://bounties.zechub.wiki/" label="Bounties" external>
+    <IconTab href="https://bounties.zechub.wiki/" label={t.frontend?.drawer?.Bounties ?? "Bounties"} external>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
         <path d="M12 3.5 5 6.2v5.6c0 4.4 2.9 7.6 7 9.2 4.1-1.6 7-4.8 7-9.2V6.2L12 3.5Z" />
         <circle cx="12" cy="11.5" r="2.6" />
       </svg>
     </IconTab>
   </div>
-);
+  );
+};
 
 const TopTabs = () => {
   const { t } = useLanguage();
@@ -1542,7 +1545,7 @@ const TopTabs = () => {
   const noop = () => {};
   return (
     <nav
-      aria-label="Main"
+      aria-label={t.frontend?.accessible?.["Main"] ?? "Main"}
       className="relative mx-4 hidden min-w-0 flex-1 items-center justify-center gap-3 font-[family-name:var(--font-heading)] text-sm min-[1180px]:flex xl:gap-6"
     >
       {menus.map((item) => (
@@ -1643,7 +1646,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                 have them in the menu drawer and the footer. */}
             <div className="hidden min-[1320px]:flex items-center gap-1">
               <DonationBtn />
-              <IconTab href="https://zechub.store/" label="Shop" external>
+              <IconTab href="https://zechub.store/" label={t.navigation?.shop ?? "Shop"} external>
                 <ShoppingBag aria-hidden="true" className="h-5 w-5" />
               </IconTab>
             </div>
@@ -1656,8 +1659,8 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <button
               type="button"
               onClick={() => setOpenSearch(true)}
-              aria-label="Search the wiki or ask ZecHub AI"
-              title={`Search (${isMac ? "⌘K" : "Ctrl K"})`}
+              aria-label={t.frontend?.accessible?.["Search the wiki or ask ZecHub AI"] ?? "Search the wiki or ask ZecHub AI"}
+              title={`${t.common?.search ?? "Search"} (${isMac ? "⌘K" : "Ctrl K"})`}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <Search aria-hidden="true" className="h-4 w-4" />
@@ -1665,7 +1668,9 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <button
               type="button"
               onClick={() => setTheme(!isDark ? "dark" : "light")}
-              aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={mounted && isDark
+                ? t.frontend?.accessible?.["Switch to light theme"] ?? "Switch to light theme"
+                : t.frontend?.accessible?.["Switch to dark theme"] ?? "Switch to dark theme"}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-[1180px]:hidden"
             >
               {mounted && isDark ? <Sun aria-hidden="true" className="h-4 w-4" /> : <Moon aria-hidden="true" className="h-4 w-4" />}
@@ -1683,7 +1688,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                     <Button
                       variant="ghost"
                       size="sm"
-                      aria-label="Open menu"
+                      aria-label={t.frontend?.accessible?.["Open menu"] ?? "Open menu"}
                       data-nav-menu-button
                       className="p-2 hover:bg-nav-hover-bg cursor-pointer hover:text-black dark:hover:text-white"
                     >
@@ -1702,7 +1707,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                   variant="ghost"
                   size="sm"
                   className="p-2"
-                  aria-label="Open menu"
+                  aria-label={t.frontend?.accessible?.["Open menu"] ?? "Open menu"}
                 >
                   <Menu className="h-6 w-6" />
                 </Button>

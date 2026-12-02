@@ -6881,6 +6881,7 @@ export default async function Page(props: {
               titles={menuTitles}
               enTitles={enMenuTitles}
               strings={dict?.sideMenu?.continueReading}
+              groupLabels={dict?.frontend?.readingNextGroup}
             />
           ) : null}
           <MdxReady />

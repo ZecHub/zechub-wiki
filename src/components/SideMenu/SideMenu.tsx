@@ -175,7 +175,7 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
               ) : (
                 <NavItem
                   href={`/${transformGithubFilePathToWikiLink(item)}`}
-                  label={folder === "zero-to-zero-knowledge" && seriesRank(item) === 0 ? "Overview" : item ? menuLabel(item) : ""}
+                  label={folder === "zero-to-zero-knowledge" && seriesRank(item) === 0 ? t?.frontend?.series?.Overview ?? "Overview" : item ? menuLabel(item) : ""}
                   pathname={pathname}
                 />
               )}
