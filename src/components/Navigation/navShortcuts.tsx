@@ -44,8 +44,9 @@ export const NAV_SHORTCUTS: NavShortcut[] = [
     label: "Builders",
     svg: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m16 18 6-6-6-6" />
-        <path d="m8 6-6 6 6 6" />
+        <path d="m8 7-5 5 5 5" />
+        <path d="m16 7 5 5-5 5" />
+        <path d="M13.5 5l-3 14" />
       </svg>
     ),
   },
