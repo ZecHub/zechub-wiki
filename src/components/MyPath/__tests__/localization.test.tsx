@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import english from "../../../../dictionaries/en.json";
 import french from "../../../../dictionaries/fr.json";
@@ -23,8 +23,8 @@ it("has the same nonempty keys and placeholders in every routed dictionary", () 
     return Object.fromEntries(Object.entries(value as Record<string, unknown>).flatMap(([key, child]) => Object.entries(flatten(child, `${prefix}.${key}`))));
   };
   const source = flatten(english.myPath);
-  for (const locale of "it fr es de pt ar zh hi ru ja ko tr uk sw yo ig ak ee id el fa".split(" ")) {
-    const dictionary = JSON.parse(readFileSync(join(process.cwd(), "dictionaries", `${locale}.json`), "utf8"));
+  for (const file of readdirSync(join(process.cwd(), "dictionaries")).filter((name) => name.endsWith(".json") && name !== "en.json")) {
+    const dictionary = JSON.parse(readFileSync(join(process.cwd(), "dictionaries", file), "utf8"));
     const translated = flatten(dictionary.myPath);
     expect(Object.keys(translated).sort()).toEqual(Object.keys(source).sort());
     for (const key of Object.keys(source)) {
