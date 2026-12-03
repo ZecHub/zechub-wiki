@@ -7,7 +7,8 @@
 // - "Practical Implications" becomes "Why run your own node", and the line that zcashd enables shielded
 //   coinbase mining is dropped because zcashd no longer runs.
 // The "Sync and requirements" table and NU7 note were added Nov 2026 from the Zebra and Zakura GitHub
-// releases pages, zakura.com and the existing Zebra / Zakura wiki pages.
+// releases pages, zakura.com and the existing Zebra / Zakura wiki pages. Latest-release row updated 3 Dec 2026 from the
+// GitHub releases pages (Zebra v7.2.0, published 1 Dec 2026; Zakura v1.9.0, published 27 Nov 2026).
 // If the page no longer has this shape, the original markdown is returned untouched.
 const GLANCE = JSON.stringify([
   { label: "Zebra · Recommended", text: "Zcash Foundation, written in Rust. Independent implementation. Wallet is separate (Zallet).", href: "/zcash-tech/zebra-full-node" },
@@ -48,7 +49,7 @@ A full node keeps a complete copy of the Zcash blockchain and checks every new b
 
 | | Zebra | Zakura |
 |---|---|---|
-| **Latest release** | 7.0.0 (30 Oct 2026) | 1.8.3 (5 Nov 2026) |
+| **Latest release** | 7.2.0 (1 Dec 2026) | 1.9.0 (27 Nov 2026) |
 | **Initial sync** | From genesis, about 20 hours per Zakura's own comparison | About 5x faster, per Zakura |
 | **Fast start** | None | Chain snapshots: archive in about 37 minutes, pruned in under 2 minutes |
 | **Disk (mainnet)** | About 300 GB and growing | About 11 GB with a pruned snapshot |
