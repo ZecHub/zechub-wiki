@@ -1,5 +1,7 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -8,8 +10,9 @@ type Video = { id: string; title: string; length?: string; when?: string };
 
 // A featured player plus a scrollable strip with every video of a YouTube playlist.
 export default function VideoCarousel(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const list = String(props.list ?? "");
-  const label = String(props.label ?? "All sessions");
+  const label = String(props.label ?? ui("allSessions", "All sessions"));
   // compact: no featured player until a card is clicked, and at most `max` cards (one rail per show).
   const compact = String(props.compact ?? "") === "true";
   const max = Number(props.max ?? 0) || 0;
@@ -95,7 +98,7 @@ export default function VideoCarousel(props: Record<string, unknown>) {
               key={d}
               type="button"
               onClick={() => scrollBy(d)}
-              aria-label={d === -1 ? "Scroll left" : "Scroll right"}
+              aria-label={d === -1 ? ui("scrollLeft", "Scroll left") : ui("scrollRight", "Scroll right")}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/50 text-brand transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft"
             >
               {d === -1 ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}

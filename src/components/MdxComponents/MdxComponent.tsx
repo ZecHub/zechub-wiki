@@ -1,3 +1,4 @@
+import { headingFragment, headingSlug, legacyHeadingSlug } from "@/lib/headingAnchors";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { Link } from "@/i18n/navigation";
@@ -66,18 +67,6 @@ const youTubeId = (src: string): string | null => {
   return q ? q[1] : null;
 };
 
-// Strong slugify for TOC links (handles parentheses, +, etc.)
-const slugify = (text: string): string => {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/[\(\)]/g, '')
-    .replace(/\+/g, '-and-')
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-};
-
 const getHeadingText = (children: React.ReactNode): string => {
   return React.Children.toArray(children)
     .map((child) =>
@@ -96,7 +85,9 @@ const LINK =
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-5 py-2.5 text-center text-[15px] font-semibold !text-on-brand no-underline transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:border-brand/40 dark:bg-brand/15 dark:!text-brand-soft dark:hover:border-brand/70 dark:hover:bg-brand/25 dark:hover:!text-white dark:focus-visible:ring-offset-slate-900";
 
-const MdxComponents = {
+export function createMdxComponents(strings: { linkToSection?: string } = {}, locale = "en") {
+  const slugify = locale === "ru" ? headingSlug : legacyHeadingSlug;
+  return {
   exchangevideo: ExchangeVideoCard,
   exchangelink: ExchangeLinkCard,
   exchangegrid: ({ children }: { children?: React.ReactNode }) => (
@@ -137,7 +128,7 @@ const MdxComponents = {
   a: (props: HTMLProps<HTMLAnchorElement>): JSX.Element => {
     let href = props.href || "";
     if (href.startsWith("#")) {
-      const normalized = "#" + slugify(href.slice(1));
+      const normalized = "#" + headingFragment(href.slice(1), locale);
       return (
         <HashLink
           normalized={normalized}
@@ -180,7 +171,7 @@ const MdxComponents = {
   },
   h2: ({ children, ...rest }: HTMLProps<HTMLHeadingElement>): JSX.Element => {
     const text = getHeadingText(children).trim();
-    const id = slugify(text);
+    const id = rest.id ?? slugify(text);
     const eyebrow = (rest as Record<string, unknown>)["data-eyebrow"];
     if (eyebrow === "tldr" || eyebrow === "warn") {
       // Summary label (e.g. "TL;DR"): small uppercase eyebrow above its callout.
@@ -220,7 +211,7 @@ const MdxComponents = {
         {children}
         <a
           href={`#${id}`}
-          aria-label="Link to this section"
+          aria-label={strings.linkToSection ?? "Link to this section"}
           className="ml-2 text-lg font-normal text-slate-400 opacity-0 transition-opacity hover:text-brand focus-visible:opacity-100 group-hover:opacity-100"
         >
           #
@@ -230,7 +221,7 @@ const MdxComponents = {
   },
   h3: (props: HTMLProps<HTMLHeadingElement>): JSX.Element => {
     const text = getHeadingText(props.children).trim();
-    const id = slugify(text);
+    const id = props.id ?? slugify(text);
     const step = (props as Record<string, unknown>)["data-step"];
     if (step) {
       // Numbered step inside a guide section: number badge + title.
@@ -471,6 +462,8 @@ const MdxComponents = {
   LinkButton,
   VideoCarousel,
   DvpnDiagram,
-} as MDXComponents;
+  } as MDXComponents;
+}
 
+const MdxComponents = createMdxComponents();
 export default MdxComponents;

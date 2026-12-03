@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
@@ -74,6 +76,7 @@ const BUTTON =
 // Logos are transparent versions of the files shipped in /public/dex-logos, with
 // a light variant for the dark theme where the original artwork is dark.
 export default function RecommendedExchanges() {
+  const { ui } = useArticleUi();
   return (
     <span className="my-6 block max-w-3xl">
       <span className="grid gap-4 imd:grid-cols-2">
@@ -107,34 +110,34 @@ export default function RecommendedExchanges() {
                     {x.name}
                   </span>
                   <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
-                    {x.type}
+                    {ui(`exchangeType${x.type}`, x.type)}
                   </span>
                 </span>
               </span>
               <span className="mt-2 block px-0.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-                {x.description}
+                {ui(`RecommendedExchangesDescription${x.name}`, x.description)}
               </span>
             </span>
             <a
               href={x.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${x.name} (opens in a new tab)`}
+              aria-label={ui("visitNamedSite", "Visit {name} (opens in a new tab)", { name: x.name })}
               className={BUTTON}
             >
-              Visit website
+              {ui("visitWebsite", "Visit website")}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </span>
         ))}
       </span>
       <span className="mt-4 block text-sm text-slate-600 dark:text-slate-400">
-        Looking for more options?{" "}
+        {ui("moreExchangeOptions", "Looking for more options?")}{" "}
         <Link
           href="/dex"
           className="font-medium text-brand underline decoration-brand/40 underline-offset-[3px] hover:decoration-brand dark:text-brand-soft"
         >
-          See all exchanges
+          {ui("allExchanges", "See all exchanges")}
         </Link>
         .
       </span>

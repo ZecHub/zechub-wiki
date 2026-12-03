@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 
 // Wallets recommended on the "Obtaining Zcash" page. Logos and links come from
@@ -57,6 +59,7 @@ const BUTTON =
 // Built from <span>s so it stays valid when the markdown renderer places it
 // inside a paragraph (a <div> there would be a hydration error).
 export default function RecommendedWallets() {
+  const { ui } = useArticleUi();
   return (
     <span className="my-6 grid max-w-3xl gap-4 imd:grid-cols-2">
       {WALLETS.map((w) => (
@@ -69,7 +72,7 @@ export default function RecommendedWallets() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={w.logo}
-                alt={`${w.name} logo`}
+                alt={ui("namedLogo", "{name} logo", { name: w.name })}
                 width={64}
                 height={64}
                 loading="lazy"
@@ -80,22 +83,22 @@ export default function RecommendedWallets() {
                   {w.name}
                 </span>
                 <span className="block text-xs text-slate-500 dark:text-slate-400">
-                  {w.platforms} · {w.team}
+                  {ui(`walletPlatforms${w.platforms}`, w.platforms)} · {ui(`walletTeam${w.team}`, w.team)}
                 </span>
               </span>
             </span>
             <span className="mt-3 block px-0.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-              {w.description}
+              {ui(`RecommendedWalletsDescription${w.name}`, w.description)}
             </span>
           </span>
           <a
             href={w.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit ${w.name} (opens in a new tab)`}
+            aria-label={ui("visitNamedSite", "Visit {name} (opens in a new tab)", { name: w.name })}
             className={BUTTON}
           >
-            Visit website
+            {ui("visitWebsite", "Visit website")}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
         </span>

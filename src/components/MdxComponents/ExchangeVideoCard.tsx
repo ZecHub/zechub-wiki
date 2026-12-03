@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 import LiteYouTube from "@/components/LiteYouTube";
 
@@ -13,10 +15,11 @@ const BUTTON =
 // info on the left, video on the right (stacked on small screens).
 // Produced by rehypeWikiPatterns when a bold link is directly followed by a video.
 export default function ExchangeVideoCard(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const name = String(props.exname ?? "");
   const url = String(props.exurl ?? "#");
   const videoId = String(props.exvideo ?? "");
-  const title = String(props.extitle ?? "") || `${name} tutorial`;
+  const title = String(props.extitle ?? "") || ui("namedTutorial", "{name} tutorial", { name });
   const logo = LOGOS[name.trim().toLowerCase()];
 
   return (
@@ -34,21 +37,21 @@ export default function ExchangeVideoCard(props: Record<string, unknown>) {
             </span>
             <span className="block min-w-0">
               <span className="block text-lg font-semibold leading-tight text-slate-900 dark:text-white">{name}</span>
-              <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Centralized exchange</span>
+              <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{ui("centralizedExchange", "Centralized exchange")}</span>
             </span>
           </div>
           <p className="mb-0 mt-4 px-0.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-            Watch the video guide to buy ZEC and shield it in your wallet.
+            {ui("buyAndShieldVideo", "Watch the video guide to buy ZEC and shield it in your wallet.")}
           </p>
         </div>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Visit ${name} (opens in a new tab)`}
+          aria-label={ui("visitNamedSite", "Visit {name} (opens in a new tab)", { name })}
           className={BUTTON}
         >
-          Visit website
+          {ui("visitWebsite", "Visit website")}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>
@@ -58,7 +61,7 @@ export default function ExchangeVideoCard(props: Record<string, unknown>) {
           title={title}
           className="w-full aspect-video overflow-hidden rounded-lg border border-slate-200 dark:border-white/10"
         />
-        <p className="mb-0 mt-2 px-0.5 text-xs text-slate-500 dark:text-slate-400">Video guide: {title}</p>
+        <p className="mb-0 mt-2 px-0.5 text-xs text-slate-500 dark:text-slate-400">{ui("videoGuideTitle", "Video guide: {title}", { title })}</p>
       </div>
     </div>
   );

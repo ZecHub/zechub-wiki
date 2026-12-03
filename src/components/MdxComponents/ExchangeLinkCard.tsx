@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 import VenueIcon from "@/components/VenueIcon";
 import { venueIcon } from "@/lib/venueIcons";
@@ -10,6 +12,7 @@ const BUTTON =
 // full-width "Visit website" button, so every entry looks the same.
 // Produced by rehypeWikiPatterns on the "Using Zcash" pages and grouped in a grid.
 export default function ExchangeLinkCard(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const name = String(props.exname ?? "");
   const url = String(props.exurl ?? "#");
   const text = String(props.extext ?? "");
@@ -27,10 +30,10 @@ export default function ExchangeLinkCard(props: Record<string, unknown>) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Visit ${name} (opens in a new tab)`}
+        aria-label={ui("visitNamedSite", "Visit {name} (opens in a new tab)", { name })}
         className={BUTTON}
       >
-        Visit website
+        {ui("visitWebsite", "Visit website")}
         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
       </a>
     </div>

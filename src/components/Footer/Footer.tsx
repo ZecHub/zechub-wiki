@@ -22,7 +22,7 @@ const Footer = () => {
           </span>
           <span className="text-slate-500 dark:text-slate-400">
             <Link href={"/sitemap"} className="inline-block px-1 py-2 hover:underline">
-              Sitemap
+              {t.menuLabels?.Sitemap ?? "Sitemap"}
             </Link>
             {" · "}
             <Link href={"/privacy"} className="inline-block px-1 py-2 hover:underline">

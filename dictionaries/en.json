@@ -242,7 +242,8 @@
     "languageSearch": "Search languages",
     "languageSuggested": "Suggested",
     "languageAll": "All languages",
-    "languageNone": "No language found"
+    "languageNone": "No language found",
+    "selectLanguage": "Select language"
   },
   "navigation": {
     "wallets": "Wallets",
@@ -601,7 +602,8 @@
     "followUs": "Follow Us",
     "allRightsReserved": "All rights reserved",
     "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "privacy": "Privacy"
   },
   "visualizer": {
     "title": "Zcash Visualizers",
@@ -1608,6 +1610,610 @@
     },
     "series": {
       "Overview": "Overview"
+    }
+  },
+  "articleUi": {
+    "editPage": "Edit this page",
+    "editPageSuffix": "on GitHub (opens in a new tab)",
+    "linkToSection": "Link to this section",
+    "breadcrumb": "Breadcrumb",
+    "wiki": "Wiki",
+    "research": "Research",
+    "zkDecoy": {
+      "atAGlance": "At a glance",
+      "zcashColumn": "Zcash (zero-knowledge proofs)",
+      "decoysColumn": "Decoy-based (e.g. Monero RingCT)",
+      "coreIdea": "Core idea",
+      "zcashCoreIdea": "A zk-SNARK proves a transaction is valid without revealing the sender, receiver or amount.",
+      "decoysCoreIdea": "Real inputs are mixed with decoys, and range proofs show the amount is spendable.",
+      "visible": "What stays visible",
+      "zcashVisible": "Shielded transaction details stay confidential.",
+      "decoysVisible": "Encrypted inputs stay visible, and the flow of transactions between users can still be gathered.",
+      "anonymitySet": "Anonymity set",
+      "zcashAnonymitySet": "All transactions that ever occurred in the same shielded pool.",
+      "decoysAnonymitySet": "Depends on the number of real users on the network.",
+      "moneroChanging": "Monero is changing",
+      "moneroUpdate": "This guide describes decoy-based privacy as Monero has used it so far. Monero has been developing FCMP++, a design that replaces ring signatures with a proof over the full set of outputs, so check the official Monero announcements for its current status before relying on this comparison.",
+      "importantNote": "Important note",
+      "poolTitle": "Shielded pools after NU6.3",
+      "poolUpdate": "Zcash now has more than one shielded pool. Ironwood, introduced by the NU6.3 upgrade (mainnet block 3,428,143), uses the Orchard shielded protocol but keeps its own value pool, and the anonymity set described above applies within a pool. Because Ironwood uses the same protocol as Orchard, it does not require a trusted setup either.",
+      "zcashLearn": "Zcash: Learn",
+      "zcashIntro": "Official introduction to Zcash",
+      "moneroTitle": "What is Monero?",
+      "moneroIntro": "Official introduction to Monero",
+      "ianTitle": "Ian Miers at Devcon4",
+      "ianDescription": "Talk quoted at the top of this guide",
+      "nu5Title": "NU5 activates on mainnet",
+      "eccBlog": "Electric Coin Company blog",
+      "zookoTitle": "Zooko at the Orchid (priv8) AMA",
+      "zookoDescription": "Live session on reducing information leaks",
+      "evolutionTitle": "The evolution of Zcash",
+      "metricsTitle": "Zcash metrics (archived)",
+      "metricsDescription": "Wayback Machine snapshot, March 2024",
+      "viewingKeysTitle": "Viewing keys and selective disclosure",
+      "references": "Reference links"
+    },
+    "labels": {
+      "scrollTable": "Swipe sideways to see more columns →",
+      "carousel": "carousel",
+      "videoTutorials": "Video tutorials",
+      "slide": "slide",
+      "videoPosition": "{position} of {total}: {title}",
+      "playVideo": "Play video: {title}",
+      "previousVideo": "Previous video",
+      "nextVideo": "Next video",
+      "allSessions": "All sessions",
+      "scrollLeft": "Scroll left",
+      "scrollRight": "Scroll right",
+      "playlist": "Playlist",
+      "editions": "Editions",
+      "securityUnavailable": "Live updates are unavailable right now. Use the official sources below.",
+      "securityAdvisory": "Security advisory",
+      "release": "Release",
+      "addressQr": "QR code for the {label} example address",
+      "startsWith": "Starts with {prefix}",
+      "characterCount": "{count} characters",
+      "addressCopied": "Address copied",
+      "copyAddress": "Copy address",
+      "termCount": "{count} terms",
+      "filteredTermCount": "{shown} of {total} terms",
+      "noTerms": "No terms match \"{query}\".",
+      "filterTerms": "Filter terms and definitions",
+      "jumpToLetter": "Jump to a letter",
+      "termsStartingWith": "Terms starting with {letter}",
+      "featuredVideos": "Featured videos",
+      "copied": "Copied",
+      "copyCode": "Copy code",
+      "copy": "Copy",
+      "sharePost": "Share post",
+      "shareX": "Share on X",
+      "shareLinkedIn": "Share on LinkedIn",
+      "shareReddit": "Share on Reddit",
+      "shareTelegram": "Share on Telegram",
+      "copyDiscordHint": "Copy page link to paste in Discord",
+      "copyDiscordLink": "Copy page link for Discord",
+      "linkCopied": "Link copied to clipboard!",
+      "writtenBy": "Written by",
+      "tags": "Tags",
+      "research": "Research",
+      "moreOnWiki": "More on the wiki",
+      "exploreTopics": "Explore topics",
+      "onThisPage": "On this page",
+      "visitWebsite": "Visit website",
+      "visitNamedSite": "Visit {name} (opens in a new tab)",
+      "namedTutorial": "{name} tutorial",
+      "centralizedExchange": "Centralized exchange",
+      "buyAndShieldVideo": "Watch the video guide to buy ZEC and shield it in your wallet.",
+      "videoGuideTitle": "Video guide: {title}",
+      "mainnet": "Mainnet",
+      "testnet": "Testnet",
+      "mainnetFaucetNote": "Sends real ZEC on the main network.",
+      "testnetFaucetNote": "Free test coins for developers and testing.",
+      "videoGuide": "Video guide",
+      "readDetails": "Read the details",
+      "verifiedDate": "Verified {date}",
+      "recoverySituation": "Jump to your situation",
+      "recoveryRoute0": "Restore with Zkool",
+      "recoveryHint0": "Seed phrase or private key",
+      "recoveryRoute1": "Recover with Argos",
+      "recoveryHint1": "ZecWallet Lite, wallet.dat, Sprout",
+      "recoveryRoute2": "No seed or key?",
+      "recoveryHint2": "Professional recovery",
+      "dvpnCaption": "In a decentralized VPN, traffic passes through several independent nodes, so no single node sees both who you are and where you are going.",
+      "dvpnStep0": "Your device",
+      "dvpnNote0": "Encrypts traffic before it leaves",
+      "dvpnStep1": "Entry node",
+      "dvpnNote1": "Knows you, not where you are going",
+      "dvpnStep2": "Relay node",
+      "dvpnNote2": "Knows neither end",
+      "dvpnStep3": "Exit node",
+      "dvpnNote3": "Knows the destination, not you",
+      "dvpnStep4": "Internet",
+      "dvpnNote4": "Sees the exit node, not your device",
+      "RecommendedWalletsDescriptionZodl": "Shielded wallet from Zcash Open Development Lab (ZODL), built by the former Electric Coin Company team, which formed ZODL in January 2026.",
+      "RecommendedWalletsDescriptionVizor": "Self-custodial wallet from the team behind the Keplr wallet, shielding funds by default. Supports multiple accounts and hardware wallets, including Keystone and Ledger.",
+      "RecommendedWalletsDescriptionZingo!": "Open-source wallet from Zingo Labs, the team behind the Zingolib SDK and the Zaino indexer. Runs on Android, iOS and desktop, with a command-line version for developers.",
+      "RecommendedWalletsDescriptionZkool": "Successor to YWallet. Adds multiple and hidden accounts, FROST multisig, Tor support and transparent address rotation. The interface is more basic than other wallets and it has no address book.",
+      "RecommendedExchangesDescriptionNEAR Intents": "Fast cross-chain exchange supported by NEAR. Deposit and swap a wide range of assets, including ZEC.",
+      "RecommendedExchangesDescriptionTHORChain": "Decentralized layer 1 exchange. Swap native assets such as ZEC, BTC and ETH without bridges, wrapped tokens or intermediaries.",
+      "RecommendedExchangesDescriptionLeoDex": "Cross-chain swaps into and out of ZEC, routed across THORChain, Maya Protocol, Chainflip, NEAR Intents and others. No account or KYC on supported routes.",
+      "RecommendedExchangesDescriptionBison Wallet": "Decentralized exchange built by the Decred project. Trade peer to peer with no trading fees and no KYC.",
+      "RecommendedExchangesDescriptionStealthEX": "Instant exchange that requires no registration and does not store users' funds on the platform.",
+      "RecommendedExchangesDescriptionChangelly": "Instant-execution crypto exchange covering a wide range of coins, advertising fees of up to 0.25%.",
+      "namedLogo": "{name} logo",
+      "walletPlatformsMobile": "Mobile",
+      "walletPlatformsDesktop · Mobile": "Desktop · Mobile",
+      "walletPlatformsMobile · Desktop": "Mobile · Desktop",
+      "walletTeamKeplr team": "Keplr team",
+      "exchangeTypeDEX · Cross-chain": "DEX · Cross-chain",
+      "exchangeTypeSwap aggregator": "Swap aggregator",
+      "exchangeTypeDEX · Decred Project": "DEX · Decred Project",
+      "exchangeTypeSwap service": "Swap service",
+      "moreExchangeOptions": "Looking for more options?",
+      "allExchanges": "See all exchanges",
+      "visitSite": "Visit site",
+      "youtubeVideo": "YouTube video",
+      "youtubeConsentShort": "Click to load from YouTube. Nothing is contacted until you tap.",
+      "youtubeConsent": "Click to load from YouTube — Google will receive your IP address and the video ID. Nothing is contacted until you tap.",
+      "linkCopiedAnnouncement": "Link copied to clipboard."
+    },
+    "loading": "Loading...",
+    "injected": {
+      "jumpTo": "Jump to",
+      "defiFeeFree": "Fee-free cross-chain swaps",
+      "defiNativeLiquidity": "Native ZEC liquidity",
+      "nymLead": "Nym is a decentralized mixnet that protects network metadata. It separates your source and destination IP addresses, so messaging, file transfers, payments and web browsing cannot easily be linked back to you. The software is free and open source, and the network is run by independent nodes around the world.",
+      "nymPayment": "NymVPN, built on the mixnet, accepts payment in shielded ZEC.",
+      "wikiDescription": "Guides, tutorials and documentation for Zcash.",
+      "recoverySafety": "Security and responsibility"
+    },
+    "notices": {
+      "guides/akash-network-zebra": [
+        {
+          "title": "Check before you deploy",
+          "paragraphs": [
+            "Akash tooling has changed. Akash's docs now describe two consoles: console.akash.network (managed, email sign-in and card billing) and Console Air (self-hosted, with your own Keplr wallet). Deposits there are held in ACT, and AKT pays transaction fees. Steps 1 to 3 below, including the 5 AKT deposit, follow the older wallet flow and may differ on screen.",
+            "Storage: Zebra's requirements page lists about 300 GB for mainnet (and growing) and 10 GB for testnet. Size your SDL accordingly.",
+            "Costs: the monthly figures are estimates. Provider bids and token prices change, so rely on the bids you see in the console."
+          ]
+        }
+      ],
+      "guides/brave-wallet-guide": [
+        {
+          "title": "Before you start",
+          "paragraphs": [
+            "Desktop only: shielded ZEC works in Brave on desktop. Brave's support page says Android and iOS are not available yet.",
+            "Version: Brave 1.77 or newer. Keep Brave updated, since support for the Ironwood (NU6.3) upgrade is being rolled out in newer releases."
+          ]
+        }
+      ],
+      "guides/zenith-installation": [
+        {
+          "title": "Before you start",
+          "paragraphs": [
+            "This guide builds Zenith on a Raspberry Pi (aarch64) against a local Zebra node, and it pins Zebra v2.1.0 and Zenith 0.7.2.0-beta. Zebra v2.1.0 is an old release: network upgrades since then, including NU6.2 and NU6.3 (Ironwood), need newer Zebra releases, so build a current Zebra release instead of the pinned tag. This guide has not been updated for Ironwood, so check the Zenith project for NU6.3 support before using it with real funds."
+          ]
+        }
+      ],
+      "guides/zingolib-and-zaino-tutorial": [
+        {
+          "title": "Check versions before you start",
+          "paragraphs": [
+            "The commands below pin Zebra v2.0.1, which predates the NU6.2 and NU6.3 (Ironwood) network upgrades, so build a current Zebra release instead. Zaino added Ironwood support in 0.6.0, and 0.10.1 is its latest release. zcashd has reached end of life, so Zebra is the node to run. The Z3 project packages Zebra and Zallet with Docker Compose, with Zaino as an optional indexer for light wallets. Whether zingo-cli, the config file name and the ports below match current releases has not been verified, so check each project's documentation."
+          ]
+        }
+      ],
+      "guides/zgo-payment-processor": [
+        {
+          "title": "Before you rely on it",
+          "paragraphs": [
+            "ZGo's WooCommerce plugin lists version 1.0 with a \"Development\" status in its README, tested up to WordPress 6.1.1 and WooCommerce 7.1. This guide has not been checked against the NU6.3 (Ironwood) upgrade, so run a small test payment end to end on your own store, and confirm the current plugin version with Vergara Tech, before accepting real orders."
+          ]
+        }
+      ],
+      "guides/avalanche-redbridge": [
+        {
+          "title": "Check the current status",
+          "paragraphs": [
+            "These updates describe plans the project stated at the time of writing, including a mainnet launch in December 2025 and a token airdrop in 2026. Confirm their current status with the red·bridge team before relying on them."
+          ]
+        }
+      ],
+      "guides/keystone-zashi": [
+        {
+          "title": "Never reuse a recovery phrase",
+          "paragraphs": [
+            "Do not import the recovery phrase of your Zodl wallet into the Keystone. A phrase that has touched a phone removes the security benefit of a hardware wallet."
+          ]
+        }
+      ]
+    },
+    "ironwood": [
+      {
+        "source": "Ironwood (NU6.3) for Node Operators",
+        "text": "Ironwood (NU6.3) for Node Operators"
+      },
+      {
+        "source": "Network Upgrade 6.3 (NU6.3) activated on mainnet at block 3,428,143 (about 28 July 2026) and introduced the Ironwood shielded pool; ZIP 258 specifies the height. Ironwood uses the Orchard shielded protocol but keeps a separate value pool, with its own note commitment tree, anchor and chain value pool balance. NU6.3 is a consensus upgrade, so a node that does not implement it stops following the chain.",
+        "text": "Network Upgrade 6.3 (NU6.3) activated on mainnet at block 3,428,143 (about 28 July 2026) and introduced the Ironwood shielded pool; ZIP 258 specifies the height. Ironwood uses the Orchard shielded protocol but keeps a separate value pool, with its own note commitment tree, anchor and chain value pool balance. NU6.3 is a consensus upgrade, so a node that does not implement it stops following the chain."
+      },
+      {
+        "source": "Nodes",
+        "text": "Nodes"
+      },
+      {
+        "source": " does not implement NU6.3. Zebra is expected to be the only full validator that follows the chain after activation.",
+        "text": " does not implement NU6.3. Zebra is expected to be the only full validator that follows the chain after activation."
+      },
+      {
+        "source": "NU6.3 uses network protocol version 170160 on mainnet and testnet, and NU6.3 nodes disconnect peers that use lower versions.",
+        "text": "NU6.3 uses network protocol version 170160 on mainnet and testnet, and NU6.3 nodes disconnect peers that use lower versions."
+      },
+      {
+        "source": "Run a current Zebra release. ",
+        "text": "Run a current Zebra release. "
+      },
+      {
+        "source": ", added in Zebra 6.3.0, reports the height and estimated time at which a release halts for end of support, in the ",
+        "text": ", added in Zebra 6.3.0, reports the height and estimated time at which a release halts for end of support, in the "
+      },
+      {
+        "source": " format. The ",
+        "text": " format. The "
+      },
+      {
+        "source": " object is present on mainnet only, where end of support is enforced.",
+        "text": " object is present on mainnet only, where end of support is enforced."
+      },
+      {
+        "source": "The original Orchard pool",
+        "text": "The original Orchard pool"
+      },
+      {
+        "source": "Since NU6.3, no new value can enter the original Orchard pool, and ordinary transfers within it are restricted; change outputs are still allowed.",
+        "text": "Since NU6.3, no new value can enter the original Orchard pool, and ordinary transfers within it are restricted; change outputs are still allowed."
+      },
+      {
+        "source": "Existing value can still leave the pool under the applicable consensus rules, including into Ironwood. Nothing was deleted and no funds disappeared.",
+        "text": "Existing value can still leave the pool under the applicable consensus rules, including into Ironwood. Nothing was deleted and no funds disappeared."
+      },
+      {
+        "source": "Moving value out needs wallet software that supports migration.",
+        "text": "Moving value out needs wallet software that supports migration."
+      },
+      {
+        "source": "RPC and Indexer Compatibility After NU6.3",
+        "text": "RPC and Indexer Compatibility After NU6.3"
+      },
+      {
+        "source": "Pair every component with a release that supports NU6.3 and read each project’s release notes before upgrading. Avoid pinning guidance to a specific historical version, because releases move quickly. Two documented examples:",
+        "text": "Pair every component with a release that supports NU6.3 and read each project’s release notes before upgrading. Avoid pinning guidance to a specific historical version, because releases move quickly. Two documented examples:"
+      },
+      {
+        "source": "Zaino 0.10.1 reports the transparent, lockbox and ironwood pools in ",
+        "text": "Zaino 0.10.1 reports the transparent, lockbox and ironwood pools in "
+      },
+      {
+        "source": ", and its ",
+        "text": ", and its "
+      },
+      {
+        "source": " is the total across all pools. See the ",
+        "text": " is the total across all pools. See the "
+      },
+      {
+        "source": "Zaino 0.10.1 release notes",
+        "text": "Zaino 0.10.1 release notes"
+      },
+      {
+        "source": "Zebra 6.3.0 rejects blocks whose total chain value pool balance would exceed ",
+        "text": "Zebra 6.3.0 rejects blocks whose total chain value pool balance would exceed "
+      },
+      {
+        "source": ". See the ",
+        "text": ". See the "
+      },
+      {
+        "source": "Zebra 6.3.0 release notes",
+        "text": "Zebra 6.3.0 release notes"
+      },
+      {
+        "source": "Do not rely on the exact field layout of RPC responses for pool balances across versions; check the response of the version you run.",
+        "text": "Do not rely on the exact field layout of RPC responses for pool balances across versions; check the response of the version you run."
+      },
+      {
+        "source": "Wallets, Unified Addresses, and Ironwood",
+        "text": "Wallets, Unified Addresses, and Ironwood"
+      },
+      {
+        "source": "Addresses",
+        "text": "Addresses"
+      },
+      {
+        "source": "Existing Orchard-protocol receivers remain compatible with Ironwood, so previously shared Unified Addresses can continue receiving payments through NU6.3-compatible wallet software (ZIP 229, ZIP 326).",
+        "text": "Existing Orchard-protocol receivers remain compatible with Ironwood, so previously shared Unified Addresses can continue receiving payments through NU6.3-compatible wallet software (ZIP 229, ZIP 326)."
+      },
+      {
+        "source": "Ironwood is a pool, not a fourth address format. ZIP 316 defines no separate Ironwood receiver type.",
+        "text": "Ironwood is a pool, not a fourth address format. ZIP 316 defines no separate Ironwood receiver type."
+      },
+      {
+        "source": "Balances",
+        "text": "Balances"
+      },
+      {
+        "source": "Address compatibility and balance migration are separate. An address can keep working while funds received earlier in the original Orchard pool still need to be migrated.",
+        "text": "Address compatibility and balance migration are separate. An address can keep working while funds received earlier in the original Orchard pool still need to be migrated."
+      },
+      {
+        "source": "Migration depends on the wallet implementation and on the protocol rules. Do not assume that every wallet migrates Orchard balances automatically.",
+        "text": "Migration depends on the wallet implementation and on the protocol rules. Do not assume that every wallet migrates Orchard balances automatically."
+      },
+      {
+        "source": "A transfer that crosses between pools reveals the transferred amount on chain. This does not make the rest of the transaction data public.",
+        "text": "A transfer that crosses between pools reveals the transferred amount on chain. This does not make the rest of the transaction data public."
+      },
+      {
+        "source": "Check Before You Rely on It",
+        "text": "Check Before You Rely on It"
+      },
+      {
+        "source": "Confirm the current release of Zebra, Zallet, Zaino and any lightwalletd-compatible server on each project’s release page.",
+        "text": "Confirm the current release of Zebra, Zallet, Zaino and any lightwalletd-compatible server on each project’s release page."
+      },
+      {
+        "source": "Treat the ports in this guide as Z3 defaults and confirm them against ",
+        "text": "Treat the ports in this guide as Z3 defaults and confirm them against "
+      },
+      {
+        "source": " for your network.",
+        "text": " for your network."
+      },
+      {
+        "source": "Zallet is beta software, and many legacy ",
+        "text": "Zallet is beta software, and many legacy "
+      },
+      {
+        "source": " wallet RPC methods may be missing. Check the Zallet documentation for the methods you need.",
+        "text": " wallet RPC methods may be missing. Check the Zallet documentation for the methods you need."
+      },
+      {
+        "source": "Sources",
+        "text": "Sources"
+      },
+      {
+        "source": "ZIP 258: Deployment of the NU6.3 Network Upgrade",
+        "text": "ZIP 258: Deployment of the NU6.3 Network Upgrade"
+      },
+      {
+        "source": "ZIP 229: Version 6 Transaction Format",
+        "text": "ZIP 229: Version 6 Transaction Format"
+      },
+      {
+        "source": " and ",
+        "text": " and "
+      },
+      {
+        "source": "ZIP 326: NU6.3 Consequences for Wallets",
+        "text": "ZIP 326: NU6.3 Consequences for Wallets"
+      },
+      {
+        "source": "ZIP 257: Orchard Temporary Vulnerability Mitigation and NU6.2",
+        "text": "ZIP 257: Orchard Temporary Vulnerability Mitigation and NU6.2"
+      },
+      {
+        "source": "Z3 port matrix (z3-contract.yaml)",
+        "text": "Z3 port matrix (z3-contract.yaml)"
+      },
+      {
+        "source": "Z3 regtest documentation",
+        "text": "Z3 regtest documentation"
+      },
+      {
+        "source": "The zcashd Book: End of Life",
+        "text": "The zcashd Book: End of Life"
+      },
+      {
+        "source": "Ironwood and Zcash Addresses",
+        "text": "Ironwood and Zcash Addresses"
+      },
+      {
+        "source": "Ironwood is the shielded pool activated by Network Upgrade 6.3 (NU6.3) on 28 July 2026, at block 3,428,143. It reuses the Orchard protocol and the same receiver structure, so the upgrade changed where shielded payments arrive without introducing a new address format. Ironwood is a pool, not a fourth type of address.",
+        "text": "Ironwood is the shielded pool activated by Network Upgrade 6.3 (NU6.3) on 28 July 2026, at block 3,428,143. It reuses the Orchard protocol and the same receiver structure, so the upgrade changed where shielded payments arrive without introducing a new address format. Ironwood is a pool, not a fourth type of address."
+      },
+      {
+        "source": "Orchard — Legacy Shielded Pool",
+        "text": "Orchard — Legacy Shielded Pool"
+      },
+      {
+        "source": "Restricted",
+        "text": "Restricted"
+      },
+      {
+        "source": "Introduced with NU5 in May 2022.",
+        "text": "Introduced with NU5 in May 2022."
+      },
+      {
+        "source": "A soundness vulnerability in its proof circuit was disclosed in 2026 (see below).",
+        "text": "A soundness vulnerability in its proof circuit was disclosed in 2026 (see below)."
+      },
+      {
+        "source": "Since NU6.3, new value can no longer enter the pool.",
+        "text": "Since NU6.3, new value can no longer enter the pool."
+      },
+      {
+        "source": "Existing funds can still be spent out of the pool; wallets are expected to move them into Ironwood.",
+        "text": "Existing funds can still be spent out of the pool; wallets are expected to move them into Ironwood."
+      },
+      {
+        "source": "Moving them needs wallet software that supports migration.",
+        "text": "Moving them needs wallet software that supports migration."
+      },
+      {
+        "source": "Ironwood — Current Shielded Pool",
+        "text": "Ironwood — Current Shielded Pool"
+      },
+      {
+        "source": "Active",
+        "text": "Active"
+      },
+      {
+        "source": "Activated with NU6.3 on 28 July 2026.",
+        "text": "Activated with NU6.3 on 28 July 2026."
+      },
+      {
+        "source": "Now receives new shielded payments sent to existing Orchard receivers.",
+        "text": "Now receives new shielded payments sent to existing Orchard receivers."
+      },
+      {
+        "source": "Existing unified addresses remain usable. No new address is needed.",
+        "text": "Existing unified addresses remain usable. No new address is needed."
+      },
+      {
+        "source": "Built on the Orchard protocol, with formal verification and additional independent audits.",
+        "text": "Built on the Orchard protocol, with formal verification and additional independent audits."
+      },
+      {
+        "source": "Keep your wallet software up to date.",
+        "text": "Keep your wallet software up to date."
+      },
+      {
+        "source": "Migration depends on your wallet.",
+        "text": "Migration depends on your wallet."
+      },
+      {
+        "source": " Activation did not move any coins, and the sources reviewed give no migration deadline. Some wallets migrate automatically, some ask you to start a manual migration, and some have not added Ironwood support. The amount crossing from Orchard to Ironwood is public on the blockchain, while senders and recipients stay private.",
+        "text": " Activation did not move any coins, and the sources reviewed give no migration deadline. Some wallets migrate automatically, some ask you to start a manual migration, and some have not added Ironwood support. The amount crossing from Orchard to Ironwood is public on the blockchain, while senders and recipients stay private."
+      },
+      {
+        "source": "Why was Ironwood introduced?",
+        "text": "Why was Ironwood introduced?"
+      },
+      {
+        "source": "In 2026, a critical soundness vulnerability was found in the original Orchard shielded pool and reported responsibly. It concerned the integrity of the money supply, not the confidentiality of shielded transaction data. The flaw was fixed in June 2026, and Ironwood was introduced as part of the network’s response. Here is what is, and is not, established:",
+        "text": "In 2026, a critical soundness vulnerability was found in the original Orchard shielded pool and reported responsibly. It concerned the integrity of the money supply, not the confidentiality of shielded transaction data. The flaw was fixed in June 2026, and Ironwood was introduced as part of the network’s response. Here is what is, and is not, established:"
+      },
+      {
+        "source": "The flaw",
+        "text": "The flaw"
+      },
+      {
+        "source": "A missing constraint in the Orchard proof circuit could, under certain conditions, have let an attacker create invalid shielded value without the proof system detecting it. It did not affect the privacy of funds in any pool.",
+        "text": "A missing constraint in the Orchard proof circuit could, under certain conditions, have let an attacker create invalid shielded value without the proof system detecting it. It did not affect the privacy of funds in any pool."
+      },
+      {
+        "source": "Exploitation",
+        "text": "Exploitation"
+      },
+      {
+        "source": "Public technical reports state that no exploitation has been found or confirmed. A vulnerability that could permit counterfeiting is not evidence that counterfeiting occurred.",
+        "text": "Public technical reports state that no exploitation has been found or confirmed. A vulnerability that could permit counterfeiting is not evidence that counterfeiting occurred."
+      },
+      {
+        "source": "Limits of verification",
+        "text": "Limits of verification"
+      },
+      {
+        "source": "Shielded transactions hide amounts and notes by design, so a past exploit of this kind may leave no definitive on-chain evidence. That is why the risk cannot be conclusively ruled out from the chain alone.",
+        "text": "Shielded transactions hide amounts and notes by design, so a past exploit of this kind may leave no definitive on-chain evidence. That is why the risk cannot be conclusively ruled out from the chain alone."
+      },
+      {
+        "source": "What NU6.3 adds",
+        "text": "What NU6.3 adds"
+      },
+      {
+        "source": "A new pool built on the corrected Orchard protocol, and a turnstile that stops the old pool from paying out more ZEC than verifiably entered it. This keeps total supply auditable whether or not everyone migrates.",
+        "text": "A new pool built on the corrected Orchard protocol, and a turnstile that stops the old pool from paying out more ZEC than verifiably entered it. This keeps total supply auditable whether or not everyone migrates."
+      },
+      {
+        "source": "Based on ZIPs 229, 257, 258, 316 and 326, the Zcash Foundation’s NU6.2 announcement, Zodl’s Ironwood documentation and BlockSec’s technical analysis of the Orchard bug.",
+        "text": "Based on ZIPs 229, 257, 258, 316 and 326, the Zcash Foundation’s NU6.2 announcement, Zodl’s Ironwood documentation and BlockSec’s technical analysis of the Orchard bug."
+      },
+      {
+        "source": "Receivers and pools are different things.",
+        "text": "Receivers and pools are different things."
+      },
+      {
+        "source": " A unified address holds one receiver per protocol it supports. The Orchard pool is the legacy shielded pool described below; an Orchard receiver is the part of an address that Orchard-compatible wallets use to receive shielded funds. ZIP 316 defines no separate Ironwood receiver type: Ironwood is an Orchard-protocol pool, and ZIP 229 states that address structures and encodings do not change. Existing unified addresses, including the four combinations above, keep working, and an Orchard receiver can receive funds in the Ironwood pool. New payments to it are expected to arrive there, so an Orchard receiver does not by itself mean a payment lands in the original, now restricted, Orchard pool.",
+        "text": " A unified address holds one receiver per protocol it supports. The Orchard pool is the legacy shielded pool described below; an Orchard receiver is the part of an address that Orchard-compatible wallets use to receive shielded funds. ZIP 316 defines no separate Ironwood receiver type: Ironwood is an Orchard-protocol pool, and ZIP 229 states that address structures and encodings do not change. Existing unified addresses, including the four combinations above, keep working, and an Orchard receiver can receive funds in the Ironwood pool. New payments to it are expected to arrive there, so an Orchard receiver does not by itself mean a payment lands in the original, now restricted, Orchard pool."
+      },
+      {
+        "source": "ZIP 258: Deployment of the NU6.3 network upgrade",
+        "text": "ZIP 258: Deployment of the NU6.3 network upgrade"
+      },
+      {
+        "source": "ZIP 257: NU6.2 and the Orchard mitigation",
+        "text": "ZIP 257: NU6.2 and the Orchard mitigation"
+      },
+      {
+        "source": "ZIP 316: Unified Addresses and typecodes",
+        "text": "ZIP 316: Unified Addresses and typecodes"
+      },
+      {
+        "source": "ZIP 326: NU6.3 consequences for wallets",
+        "text": "ZIP 326: NU6.3 consequences for wallets"
+      },
+      {
+        "source": "What is the Ironwood shielded pool?",
+        "text": "What is the Ironwood shielded pool?"
+      },
+      {
+        "source": "Ironwood is live on Zcash",
+        "text": "Ironwood is live on Zcash"
+      },
+      {
+        "source": "Ironwood: a new shielded pool for Zcash",
+        "text": "Ironwood: a new shielded pool for Zcash"
+      },
+      {
+        "source": "Zcash Orchard soundness bug analysis",
+        "text": "Zcash Orchard soundness bug analysis"
+      },
+      {
+        "source": "Ironwood migration",
+        "text": "Ironwood migration"
+      },
+      {
+        "source": "Status: Restricted",
+        "text": "Status: Restricted"
+      },
+      {
+        "source": "Status: Active",
+        "text": "Status: Active"
+      }
+    ]
+  },
+  "appearance": {
+    "title": "Appearance",
+    "interface": "Interface",
+    "mode": "Mode",
+    "light": "Light",
+    "dark": "Dark",
+    "colorTheme": "Color theme",
+    "themes": {
+      "default": "Default",
+      "ocean": "Ocean",
+      "sunset": "Sunset",
+      "forest": "Forest",
+      "ledger": "Ledger"
+    },
+    "interfaces": {
+      "classic": {
+        "name": "Classic",
+        "hint": "The standard ZecHub look"
+      },
+      "reader": {
+        "name": "Reader",
+        "hint": "Serif type, a calm column, less motion"
+      },
+      "text": {
+        "name": "Text",
+        "hint": "Plain text, keyboard first, no images"
+      },
+      "desktop": {
+        "name": "Desktop",
+        "hint": "The full wiki as a Mac-style desktop"
+      }
     }
   }
 }

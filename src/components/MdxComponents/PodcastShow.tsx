@@ -1,10 +1,13 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { ArrowUpRight, Mic } from "lucide-react";
 import VideoCarousel from "./VideoCarousel";
 
 // One podcast: logo + name + link to the full playlist, with a rail of its latest episodes.
 export default function PodcastShow(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const title = String(props.title ?? "");
   const logo = String(props.logo ?? "");
   const list = String(props.list ?? "");
@@ -27,7 +30,7 @@ export default function PodcastShow(props: Record<string, unknown>) {
           rel="noopener noreferrer"
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-brand/50 px-3 py-1.5 text-sm font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft dark:hover:text-white"
         >
-          Playlist
+          {ui("playlist", "Playlist")}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>

@@ -1,13 +1,16 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 // "Jump to" index for long pages. Items arrive as a JSON string: [{label, hint, href}].
 export default function JumpNav(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   let items: { label: string; hint?: string; href: string }[] = [];
   try {
     items = JSON.parse(String(props.items ?? "[]"));
   } catch {}
   return (
-    <nav aria-label="On this page" className="not-prose my-8 border-y border-slate-200 py-4 dark:border-white/10">
+    <nav aria-label={ui("onThisPage", "On this page")} className="not-prose my-8 border-y border-slate-200 py-4 dark:border-white/10">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-        {String(props.title || "On this page")}
+        {String(props.title || ui("onThisPage", "On this page"))}
       </p>
       <ul className="m-0 grid list-none gap-x-8 gap-y-2 p-0 imd:grid-cols-2 lg:grid-cols-3">
         {items.map((r) => (

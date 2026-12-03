@@ -1,10 +1,13 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import VideoCarousel from "./VideoCarousel";
 
 // One Zcon: edition chip, title, description, link to the playlist and a rail with its sessions.
 export function ZconEdition(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const label = String(props.label ?? "");
   const title = String(props.title ?? "");
   const desc = String(props.desc ?? "");
@@ -29,7 +32,7 @@ export function ZconEdition(props: Record<string, unknown>) {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-brand/50 px-3 py-1.5 text-sm font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft dark:hover:text-white"
           >
-            Playlist
+            {ui("playlist", "Playlist")}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
         )}
@@ -48,6 +51,7 @@ export function ZconEdition(props: Record<string, unknown>) {
 
 // Grid of edition cards ("ZconVI / 2025 / Virtual") that jump to each edition below.
 export function ChipNav(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   let items: { label: string; href: string; sub?: string }[] = [];
   try {
     items = JSON.parse(String(props.items ?? "[]"));
@@ -55,7 +59,7 @@ export function ChipNav(props: Record<string, unknown>) {
     items = [];
   }
   return (
-    <nav aria-label="Editions" className="not-prose my-8 grid grid-cols-2 gap-3 imd:grid-cols-4">
+    <nav aria-label={ui("editions", "Editions")} className="not-prose my-8 grid grid-cols-2 gap-3 imd:grid-cols-4">
       {items.map((i) => (
         <a
           key={i.href}

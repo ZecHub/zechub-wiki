@@ -1,3 +1,5 @@
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {}, locale: "en" }) }));
+
 import React, { ComponentType } from "react";
 import { render, screen } from "@testing-library/react";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";

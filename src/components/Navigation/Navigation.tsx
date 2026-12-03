@@ -472,7 +472,7 @@ const FlyoutLinkItem = ({
           prefetch
           href={link.path ?? "#"}
           onClick={onLinkClick}
-          className={`flex w-full items-center gap-2.5 ${ROW}`}
+          className={`flex min-w-0 w-full items-center gap-2.5 [overflow-wrap:anywhere] ${ROW}`}
           {...(link.newTab && { target: "_blank", rel: "noopener noreferrer" })}
         >
           {(link.icon || matchIcons(parentItem.name, link.name)) && (
@@ -522,7 +522,7 @@ const FlyoutLinkItem = ({
         }}
         className={`flex w-full cursor-pointer items-center justify-between gap-2 text-start ${ROW}`}
       >
-        <span className="flex items-center gap-2.5">
+        <span className="flex min-w-0 items-center gap-2.5 [overflow-wrap:anywhere]">
           {(link.icon || matchIcons(parentItem.name, link.name)) && (
             <Icon
               icon={link.icon ?? matchIcons(parentItem.name, link.name)}
@@ -547,7 +547,7 @@ const FlyoutLinkItem = ({
               key={`${child.name}-${idx}`}
               href={child.path ?? "#"}
               onClick={onLinkClick}
-              className={`flex w-full items-center gap-2.5 ${ROW}`}
+              className={`flex min-w-0 w-full items-center gap-2.5 [overflow-wrap:anywhere] ${ROW}`}
               {...(child.newTab && {
                 target: "_blank",
                 rel: "noopener noreferrer",
@@ -576,10 +576,12 @@ const GroupedLinks = ({
   item,
   t,
   onLinkClick,
+  singleColumn = false,
 }: {
   item: (typeof navigations)[number];
   t: any;
   onLinkClick: () => void;
+  singleColumn?: boolean;
 }) => {
   const links = item.links ?? [];
   const sections = menuSections[item.name];
@@ -632,6 +634,10 @@ const GroupedLinks = ({
   const rest = links.filter((l) => !used.has(l.name));
   if (rest.length > 0) blocks.push({ title: "More", links: rest });
   const shown = blocks.filter((b) => b.links.length > 0);
+
+  if (singleColumn) {
+    return <div className="flex min-w-0 flex-col gap-6">{shown.map(renderBlock)}</div>;
+  }
 
   if (shown.length === 1) {
     const b = shown[0];
@@ -1259,7 +1265,7 @@ const DRAWER_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 const ShortcutGlyph = ({ svg }: { svg: React.ReactNode }) => (
   <span
     aria-hidden="true"
-    className="block h-4 w-4 text-brand dark:text-brand-soft [&_svg]:h-full [&_svg]:w-full"
+    className="block h-4 w-4 shrink-0 text-brand dark:text-brand-soft [&_svg]:h-full [&_svg]:w-full"
   >
     {svg}
   </span>
@@ -1274,7 +1280,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   const rowCls =
     "flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2.5 text-left text-[15px] font-medium text-slate-800 transition-colors hover:border-brand/30 hover:bg-brand/10 dark:text-slate-100";
   const shortcutCls =
-    "flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
+    "flex min-w-0 items-center gap-2 [overflow-wrap:anywhere] rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
 
   if (active) {
     return (
@@ -1299,7 +1305,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           {getTranslatedLabel(active.name, active.label, t, active.label)}
         </p>
         <div className="flex flex-col gap-4 pb-8">
-          <GroupedLinks item={active} t={t} onLinkClick={closeMenu} />
+          <GroupedLinks item={active} t={t} onLinkClick={closeMenu} singleColumn />
         </div>
       </div>
     );

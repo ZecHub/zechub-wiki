@@ -1,5 +1,7 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ShieldAlert, ShieldCheck } from "lucide-react";
 
@@ -8,9 +10,9 @@ type Item = { id: string; source: string; kind: "advisory" | "release"; title: s
 const TILE =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand dark:text-brand-soft";
 
-function fmt(d: string) {
+function fmt(d: string, locale: string) {
   try {
-    return new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    return new Date(d).toLocaleDateString(locale === "ru" ? "ru" : "en-US", { year: "numeric", month: "short", day: "numeric" });
   } catch {
     return d;
   }
@@ -18,6 +20,7 @@ function fmt(d: string) {
 
 // Live list of the latest security advisories and security-related releases (zebra, zcashd, librustzcash).
 export default function SecurityFeed() {
+  const { ui, locale } = useArticleUi();
   const [items, setItems] = useState<Item[] | null>(null);
 
   useEffect(() => {
@@ -43,7 +46,7 @@ export default function SecurityFeed() {
   if (!items.length) {
     return (
       <p className="not-prose my-6 text-sm text-slate-600 dark:text-slate-400">
-        Live updates are unavailable right now. Use the official sources below.
+        {ui("securityUnavailable", "Live updates are unavailable right now. Use the official sources below.")}
       </p>
     );
   }
@@ -63,7 +66,7 @@ export default function SecurityFeed() {
           <span className="min-w-0 flex-1">
             <span className="block text-base font-semibold leading-tight text-slate-900 dark:text-white">{i.title}</span>
             <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">
-              {i.source} · {i.kind === "advisory" ? "Security advisory" : "Release"} · {fmt(i.date)}
+              {i.source} · {i.kind === "advisory" ? ui("securityAdvisory", "Security advisory") : ui("release", "Release")} · {fmt(i.date, locale)}
             </span>
           </span>
           <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-brand dark:text-brand-soft" />

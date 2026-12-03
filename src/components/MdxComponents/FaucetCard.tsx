@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 
 const NOTES: Record<string, string> = {
@@ -12,6 +14,7 @@ export function FaucetList({ children }: { children?: React.ReactNode }) {
 
 // One faucet entry: network label, site, short note and an outlined button.
 export default function FaucetCard(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const network = String(props.network ?? "");
   const href = String(props.href ?? "");
   let host = String(props.name ?? "");
@@ -28,11 +31,11 @@ export default function FaucetCard(props: Record<string, unknown>) {
             : "bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-300"
         }`}
       >
-        {network}
+        {ui(network.toLowerCase(), network)}
       </span>
       <div className="min-w-0">
         <h3 className="m-0 break-words text-lg font-semibold text-slate-900 dark:text-white">{host}</h3>
-        <p className="m-0 mt-1 text-sm text-slate-600 dark:text-slate-400">{NOTES[network.toLowerCase()] ?? ""}</p>
+        <p className="m-0 mt-1 text-sm text-slate-600 dark:text-slate-400">{ui(`${network.toLowerCase()}FaucetNote`, NOTES[network.toLowerCase()] ?? "")}</p>
       </div>
       {href && (
         <a
@@ -41,7 +44,7 @@ export default function FaucetCard(props: Record<string, unknown>) {
           rel="noopener noreferrer"
           className="mt-auto inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand/50 px-4 py-2 text-sm font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft dark:hover:text-white"
         >
-          Visit website
+          {ui("visitWebsite", "Visit website")}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
       )}
