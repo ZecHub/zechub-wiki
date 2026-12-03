@@ -1561,8 +1561,10 @@ const TopTabs = () => {
           {getTranslatedLabel(dao.name, dao.label, t, dao.label)}
         </Link>
       ) : null}
-      {/* The icon shortcuts only appear when the bar has room for them. */}
-      <div className="hidden min-[1440px]:flex items-center gap-3">
+      {/* The icon shortcuts only appear when the bar has room for them. 1240px
+          is the tightest gate where even the longest translated tab rows (ru/uk)
+          still leave room for the 169px shortcuts block. */}
+      <div className="hidden min-[1240px]:flex items-center gap-3">
         <span aria-hidden="true" className="h-5 w-px bg-slate-300 dark:bg-slate-600" />
         <NavShortcuts />
       </div>
