@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Conhecimento zero vs. sistemas de engodo"
     },
     "overview": "Visão geral",
-    "shop": "Loja"
+    "shop": "Loja",
+    "preferences": "Preferências"
   },
   "home": {
     "heroTitle": "Boas-vindas ao ZecHub",

@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Zero-knowledge vs Sistem Decoy"
     },
     "overview": "Ikhtisar",
-    "shop": "Toko"
+    "shop": "Toko",
+    "preferences": "Preferensi"
   },
   "home": {
     "heroTitle": "Selamat Datang di ZecHub",

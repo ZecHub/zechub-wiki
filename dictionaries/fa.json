@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "دانش صفر در برابر سیستم‌های طعمه"
     },
     "overview": "نمای کلی",
-    "shop": "فروشگاه"
+    "shop": "فروشگاه",
+    "preferences": "ترجیحات"
   },
   "home": {
     "heroTitle": "به ZecHub خوش آمدید",

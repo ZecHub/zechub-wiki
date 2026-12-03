@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Нульове розголошення знань проти систем-приманок"
     },
     "overview": "Огляд",
-    "shop": "Магазин"
+    "shop": "Магазин",
+    "preferences": "Налаштування"
   },
   "home": {
     "heroTitle": "Ласкаво просимо до ZecHub",

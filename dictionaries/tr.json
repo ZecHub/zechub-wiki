@@ -594,11 +594,7 @@
     "languageSearch": "Dil ara",
     "languageSuggested": "Önerilen",
     "languageAll": "Tüm diller",
-    "languageNone": "Dil bulunamadı",
-    "openMenu": "Menüyü aç",
-    "closeMenu": "Menüyü kapat",
-    "toggleTheme": "Temayı değiştir",
-    "sections": "Bölümler"
+    "languageNone": "Dil bulunamadı"
   },
   "navigation": {
     "wallets": "Cüzdanlar",
@@ -705,14 +701,6 @@
     },
     "overview": "Genel Bakış",
     "shop": "Mağaza",
-    "drawer": {
-      "Dashboard": "Gösterge paneli",
-      "Visualizer": "Görselleştirici",
-      "Builders": "Geliştiriciler",
-      "Bounties": "Ödüllü görevler",
-      "Explore": "Keşfet",
-      "Pages": "Sayfalar"
-    },
     "preferences": "Tercihler"
   },
   "home": {
@@ -1728,8 +1716,7 @@
       "previous": "Önceki",
       "next": "Sonraki",
       "nextStep": "Sonraki adım"
-    },
-    "overview": "Genel bakış"
+    }
   },
   "meta": {
     "title": "ZecHub Wiki",

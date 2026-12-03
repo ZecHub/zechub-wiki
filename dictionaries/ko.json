@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "영지식 증명과 디코이 시스템 비교"
     },
     "overview": "개요",
-    "shop": "상점"
+    "shop": "상점",
+    "preferences": "환경설정"
   },
   "home": {
     "heroTitle": "ZecHub에 오신 것을 환영합니다",

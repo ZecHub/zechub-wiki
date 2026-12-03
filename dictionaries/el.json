@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Μηδενική γνώση έναντι συστημάτων δολωμάτων"
     },
     "overview": "Επισκόπηση",
-    "shop": "Κατάστημα"
+    "shop": "Κατάστημα",
+    "preferences": "Προτιμήσεις"
   },
   "home": {
     "heroTitle": "Καλώς ήρθες στο ZecHub",

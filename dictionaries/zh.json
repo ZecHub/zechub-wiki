@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "零知识与诱饵系统对比"
     },
     "overview": "概览",
-    "shop": "商店"
+    "shop": "商店",
+    "preferences": "偏好设置"
   },
   "home": {
     "heroTitle": "欢迎来到 ZecHub",

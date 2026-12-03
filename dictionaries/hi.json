@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "ज़ीरो-नॉलेज बनाम डिकॉय सिस्टम"
     },
     "overview": "अवलोकन",
-    "shop": "शॉप"
+    "shop": "शॉप",
+    "preferences": "प्राथमिकताएँ"
   },
   "home": {
     "heroTitle": "ZecHub में आपका स्वागत है",

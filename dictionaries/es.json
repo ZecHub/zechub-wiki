@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Conocimiento cero vs sistemas señuelo"
     },
     "overview": "Resumen",
-    "shop": "Tienda"
+    "shop": "Tienda",
+    "preferences": "Preferencias"
   },
   "home": {
     "heroTitle": "Bienvenido a ZecHub",

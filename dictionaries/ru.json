@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Нулевое разглашение против систем-обманок"
     },
     "overview": "Обзор",
-    "shop": "Магазин"
+    "shop": "Магазин",
+    "preferences": "Настройки"
   },
   "home": {
     "heroTitle": "Добро пожаловать в ZecHub",

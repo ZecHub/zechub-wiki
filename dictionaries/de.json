@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Zero Knowledge vs Decoy Systems"
     },
     "overview": "Überblick",
-    "shop": "Shop"
+    "shop": "Shop",
+    "preferences": "Einstellungen"
   },
   "home": {
     "heroTitle": "Willkommen bei ZecHub",

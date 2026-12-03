@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Conoscenza zero vs sistemi a depistaggio"
     },
     "overview": "Panoramica",
-    "shop": "Negozio"
+    "shop": "Negozio",
+    "preferences": "Preferenze"
   },
   "home": {
     "heroTitle": "Benvenuto su ZecHub",

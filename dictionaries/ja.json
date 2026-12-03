@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "ゼロ知識とデコイシステムの比較"
     },
     "overview": "概要",
-    "shop": "ショップ"
+    "shop": "ショップ",
+    "preferences": "設定"
   },
   "home": {
     "heroTitle": "ZecHubへようこそ",

@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "Preuves à divulgation nulle de connaissance vs systèmes leurres"
     },
     "overview": "Aperçu",
-    "shop": "Boutique"
+    "shop": "Boutique",
+    "preferences": "Préférences"
   },
   "home": {
     "heroTitle": "Bienvenue sur ZecHub",

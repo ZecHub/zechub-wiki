@@ -663,7 +663,8 @@
       "zeroKnowledgeVsDecoys": "المعرفة الصفرية مقابل أنظمة التمويه"
     },
     "overview": "نظرة عامة",
-    "shop": "المتجر"
+    "shop": "المتجر",
+    "preferences": "التفضيلات"
   },
   "home": {
     "heroTitle": "مرحبًا بك في ZecHub",
