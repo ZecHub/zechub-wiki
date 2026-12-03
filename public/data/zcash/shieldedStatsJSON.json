@@ -2754,5 +2754,31 @@
         "Closing_Price": 797.44,
         "Shielded_Market_Cap": 3997987768.32,
         "Shielded_Transaction_Percentage": 0.27
+    },
+    {
+        "Dates": "2026/11/29",
+        "Transactions": 17597,
+        "Transparent_Transfer_TXs": 31856,
+        "Sapling_Transfer_TXs": 978,
+        "Orchard_Transfer_TXs": 370,
+        "Ironwood_Transfer_TXs": 11148,
+        "Total_Transfer_TXs": 44352,
+        "Total_Transparent_TXs": 12412,
+        "Coinbase_percent": 46.0,
+        "Total_Sapling_TXs": 446,
+        "Net_Sapling_Flow": 21177.21202965,
+        "Total_Orchard_TXs": 82,
+        "Net_Orchard_Flow": 74.52928526,
+        "Total_Ironwood_TXs": 4148,
+        "Net_Ironwood_Flow": -18331.55191899,
+        "Total_Shielded_Supply": 4959109.51276405,
+        "Total_Lockbox_Supply": 79516.12418757,
+        "Zebra_Nodes": 184,
+        "Zcashd_Nodes": 0,
+        "Zakura_Nodes": 126,
+        "Total_Node_Count": 310,
+        "Closing_Price": 751.81,
+        "Shielded_Market_Cap": 3728308120.71,
+        "Shielded_Transaction_Percentage": 0.29
     }
 ]
