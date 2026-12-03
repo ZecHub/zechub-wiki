@@ -1373,7 +1373,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           <X className="h-5 w-5" aria-hidden="true" />
         </SheetClose>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {NAV_SHORTCUTS.map((s) =>
           s.external ? (
             <Link
