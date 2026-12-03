@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import ContinueReading from "../ContinueReading";
-import ru from "../../../dictionaries/ru.json";
+import ru from "@/lib/russianUi";
 
 jest.mock("@/lib/authAndFetch", () => ({}));
 jest.mock("@/i18n/navigation", () => ({
@@ -18,6 +18,7 @@ describe("continue-reading localization", () => {
     expect(title.length).toBeGreaterThan(36);
     render(
       <ContinueReading
+        locale="ru"
         folder="guides"
         slug="zero-knowledge-vs-decoys"
         roots={roots}
@@ -35,5 +36,13 @@ describe("continue-reading localization", () => {
     render(<ContinueReading folder="guides" slug="zero-knowledge-vs-decoys" roots={roots} />);
     expect(screen.getByText("Next step · Wallets and hardware →")).toBeInTheDocument();
     expect(screen.getByRole("link")).toHaveAttribute("href", "/guides/zkool-multisig#content");
+  });
+
+  it.each(["en", "ar", "it"])("retains the shared filename fallback for long manifest titles in %s", (locale) => {
+    const title = "A long manifest title exceeding thirty-six characters";
+    render(<ContinueReading locale={locale} folder="guides" slug="zero-knowledge-vs-decoys" roots={roots}
+      titles={{ "Guides/Zkool_Multisig.md": title }} />);
+    expect(screen.getByRole("link", { name: /Zkool Multisig/ })).toBeInTheDocument();
+    expect(screen.queryByText(title)).not.toBeInTheDocument();
   });
 });

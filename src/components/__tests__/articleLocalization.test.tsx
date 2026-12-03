@@ -6,7 +6,7 @@ import ExchangeLinkCard from "../MdxComponents/ExchangeLinkCard";
 import EditPageLink from "../EditPageLink";
 import ColorThemePicker from "../ColorThemePicker";
 import LiteYouTube from "../LiteYouTube";
-import ru from "../../../dictionaries/ru.json";
+import ru from "@/lib/russianUi";
 
 jest.mock("@/context/LanguageContext", () => ({ useLanguage: jest.fn() }));
 jest.mock("next-themes", () => ({ useTheme: () => ({ resolvedTheme: "light", setTheme: jest.fn() }) }));

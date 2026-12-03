@@ -1,6 +1,6 @@
 'use client';
 import { getName, transformGithubFilePathToWikiLink } from "@/lib/helpers";
-import { menuLabelFor } from "@/lib/menuLabel";
+import { getSideMenuLabel } from "@/lib/sideMenuLabel";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { Fragment, useState } from "react";
@@ -58,16 +58,17 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
   const pathname = usePathname() ?? "";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   // Localized chrome label helper: prefer the curated menuLabels dict, fall
   // back to the English source name.
   const chromeLabel = (name: string) => t?.menuLabels?.[name] ?? name;
   // Localized display label for a side-menu item. `item` is the full item path
   // minus ".md" (e.g. "site/guides/Foo"); the manifest is keyed by the
   // site-relative path with ".md" (e.g. "guides/Foo.md"). Fallback order:
-  // localized manifest -> English manifest -> filename-derived name. getName
-  // stays the source of truth for icon/filter matching below.
-  const menuLabel = (item: string) => menuLabelFor(item, titles, enTitles);
+  // Russian keeps reviewed localized titles; other locales retain the shared
+  // 36-character filename fallback. getName stays the source of truth for
+  // icon/filter matching below.
+  const menuLabel = (item: string) => getSideMenuLabel(item, titles, enTitles, locale);
   // The "Zero to Zero Knowledge" series is meant to be read in order, not alphabetically.
   const SERIES_ORDER = ["zero_to_zero", "hash_functions", "mnemonic_seed", "zcash_addresses", "tees", "cryptonote", "lelantus"];
   const seriesRank = (item: string) => {

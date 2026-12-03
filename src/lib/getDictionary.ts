@@ -9,7 +9,7 @@ const dictionaries: Record<string, () => Promise<Dictionary>> = {
   fr: () => import('../../dictionaries/fr.json').then((m) => (m && m.default) || m),
   it: () => import('../../dictionaries/it.json').then((m) => (m && m.default) || m),
   ja: () => import('../../dictionaries/ja.json').then((m) => (m && m.default) || m),
-  ru: () => import('../../dictionaries/ru.json').then((m) => (m && m.default) || m),
+  ru: () => import('./russianUi').then((m) => m.default),
   zh: () => import('../../dictionaries/zh.json').then((m) => (m && m.default) || m),
   hi: () => import('../../dictionaries/hi.json').then((m) => (m && m.default) || m),
   ko: () => import('../../dictionaries/ko.json').then((m) => (m && m.default) || m),

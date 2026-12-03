@@ -1,6 +1,11 @@
 import { render } from "@testing-library/react";
 import ArboristCallsPage from "@/app/[locale]/arborist-calls/ArboristCallsPage";
 
+// Article widgets use the locale context; these archive fixtures exercise English.
+jest.mock("@/context/LanguageContext", () => ({
+  useLanguage: () => ({ t: {}, locale: "en" }),
+}));
+
 jest.mock("@/lib/helpers", () => ({ genMetadata: () => ({}) }));
 // The carousel loads the playlist from the network.
 jest.mock("@/components/MdxComponents/VideoCarousel", () => ({

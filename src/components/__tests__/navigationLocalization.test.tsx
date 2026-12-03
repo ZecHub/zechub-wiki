@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import Navigation from "../Navigation/Navigation";
 import FloatingExplore from "../FloatingExplore";
 import { useLanguage } from "@/context/LanguageContext";
-import ru from "../../../dictionaries/ru.json";
+import ru from "@/lib/russianUi";
 
 jest.mock("@/context/LanguageContext", () => ({ useLanguage: jest.fn() }));
 jest.mock("next/navigation", () => ({ usePathname: () => "/ru/guides" }));

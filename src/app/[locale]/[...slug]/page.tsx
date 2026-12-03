@@ -6907,6 +6907,7 @@ export default async function Page(props: {
           />
           {showSideMenu && slug.length === 2 ? (
             <ContinueReading
+              locale={locale}
               folder={slug[0]}
               slug={(slug[slug.length - 1] ?? "").toLowerCase()}
               roots={roots}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
-import ru from "../../../dictionaries/ru.json";
+import ru from "@/lib/russianUi";
 
 // Exercise the actual rehype transform without loading Next's server-only page
 // runtime. Extracting its declaration keeps these tests tied to production code.

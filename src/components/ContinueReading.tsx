@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { readingNeighbors, type TrailEntry } from "@/constants/readingPaths";
-import { menuLabelFor } from "@/lib/menuLabel";
+import { getSideMenuLabel } from "@/lib/sideMenuLabel";
 
 type Props = {
   folder: string;
@@ -10,16 +10,17 @@ type Props = {
   enTitles?: Record<string, string>;
   strings?: { heading?: string; previous?: string; next?: string; nextStep?: string };
   groupLabels?: Record<string, string>;
+  locale?: string;
 };
 
 // "Continue reading" cards at the end of a page that belongs to an ordered group of the side menu
 // (see src/constants/readingPaths.ts). Renders nothing for every other page.
-export default function ContinueReading({ folder, slug, roots, titles, enTitles, strings, groupLabels }: Props) {
+export default function ContinueReading({ folder, slug, roots, titles, enTitles, strings, groupLabels, locale = "en" }: Props) {
   const items = roots.filter((r) => typeof r === "string" && r.endsWith(".md")).map((r) => r.slice(0, -3));
   const { prev, next, step } = readingNeighbors(folder, items, slug);
   if (!prev && !next && !step) return null;
 
-  const label = (e: TrailEntry) => menuLabelFor(e.item, titles, enTitles);
+  const label = (e: TrailEntry) => getSideMenuLabel(e.item, titles ?? {}, enTitles ?? {}, locale);
   const card = (e: TrailEntry, caption: string, align: "start" | "end") => (
     <Link
       href={`${e.href}#content`}
