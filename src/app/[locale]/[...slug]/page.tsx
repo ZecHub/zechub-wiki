@@ -124,6 +124,7 @@ import { rewriteWhatIsZecHub, ZECHUB_MARKERS } from "@/lib/pageOverrides/whatIsZ
 import { rewritePaymentProcessorsGuide, PROCESSORS_MARKER, type ProcessorCardData } from "@/lib/pageOverrides/paymentProcessorsGuide";
 import ResearchIndexGrid from "@/components/Research/ResearchIndexGrid";
 import SideMenu from "@/components/SideMenu/SideMenu";
+import SectionIndex from "@/components/SectionIndex/SectionIndex";
 import { Link } from "@/i18n/navigation";
 import { isKnownContentPath } from "@/lib/contentPaths";
 import {
@@ -6659,6 +6660,31 @@ export default async function Page(props: {
         </MdxContainer>
       );
     }
+    // Zcash Tech has no index article: show its groups as a list of links instead of an empty page.
+    if (slug.length === 1 && slug[0] === "zcash-tech") {
+      return (
+        <MdxContainer
+          hasSideMenu={showSideMenu}
+          sideMenu={
+            showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
+          }
+          roots={roots}
+          hideBanner
+          breadcrumbs={breadcrumbTrail}
+        >
+          <div className="px-3 pt-8">
+            <h1 className="text-4xl font-bold tracking-tight">Zcash Tech</h1>
+          </div>
+          <SectionIndex
+            folder="zcash-tech"
+            roots={roots}
+            intro="Inside the technology powering Zcash: network upgrades, proofs and cryptography, shielded pools, keys, nodes and wallet software."
+            titles={menuTitles}
+            enTitles={enMenuTitles}
+          />
+        </MdxContainer>
+      );
+    }
     return (
       <MdxContainer
         hasSideMenu={showSideMenu}
@@ -6668,7 +6694,6 @@ export default async function Page(props: {
         roots={roots}
         liveHero={liveHero}
         heroImage={{ src: imgUrl, darkSrc: imgUrlDark }}
-        hideBanner={slug.length === 1 && slug[0] === "zcash-tech"}
         breadcrumbs={breadcrumbTrail}
       >
         <div className="px-6 py-12 text-center">
