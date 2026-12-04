@@ -167,11 +167,12 @@ export default function FloatingExplore() {
           >
             <div className="flex justify-between items-center mb-4 px-2 shrink-0">
               <div className="font-semibold text-foreground text-lg md:text-base">
-                Explore Zcash
+                {tx("Explore Zcash")}
               </div>
               {isMobile && (
                 <button
                   onClick={() => setOpen(false)}
+                  aria-label={t?.frontend?.accessible?.["Close menu"] ?? "Close menu"}
                   className="cursor-pointer text-2xl leading-none text-muted-foreground hover:text-foreground active:scale-90"
                 >
                   ✕
@@ -195,7 +196,7 @@ export default function FloatingExplore() {
                     >
                       <Image
                         src={iconSrc}
-                        alt={item.label}
+                        alt={tx(item.label)}
                         width={24}
                         height={24}
                         className="h-6 w-6 object-contain flex-shrink-0"

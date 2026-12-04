@@ -1,0 +1,291 @@
+{
+  "glossary-and-faqs/zechub-hackathon-builders-guide": {
+    "Поймите, что означает основная сеть": {"id":"understand-what-mainnet-means","aliases":["mainnet","поймите-что-означает-mainnet"]}
+  },
+  "privacy-tools/arti-tor": {
+    "Рекомендации по запросам на слияние:": {"id":"merge-request-guidelines","aliases":["merge-request","рекомендации-по-merge-request"]}
+  },
+  "privacy-tools/namada-protocol": {
+    "Вознаграждения за участие в защищённом множестве": {"id":"shielded-set-rewards","aliases":["shielded-set","вознаграждения-за-shielded-set"]},
+    "Транзакция защищённых активов": {"id":"shielded-assets-transaction","aliases":["shielded","транзакция-shielded-активов"]}
+  },
+  "privacy-tools/nym-zcash-anonymity": {
+    "Анонимность микснета Nym для Zcash": {"id":"nym-mixnet-anonymity-for-zcash","aliases":["mixnet-nym-zcash","анонимность-mixnet-от-nym-для-zcash"]}
+  },
+  "research/dash-zcash-orchard-integration": {
+    "Действия заменяют входы и выходы": {"id":"actions-replace-inputs-and-outputs","aliases":["actions","actions-заменяют-входы-и-выходы"]}
+  },
+  "research/frost-and-viewing-keys-zcash-dash-interop": {
+    "FROST и ключи просмотра: краткий отчёт об исследованиях интероперабельности Zcash/Dash": {"id":"frost-viewing-keys-zcashdash-interop-research-brief","aliases":["frost-viewing-keys-zcashdash","frost-viewing-keys-краткий-отчёт-об-исследованиях-интероперабельности-zcashdash"]}
+  },
+  "research/namada-privacy-and-best-practices": {
+    "3. Многоактивный защищённый пул (MASP)": {"id":"3-masp-multi-asset-shielded-pool","aliases":["masp-multi-asset-shielded-pool"]},
+    "Многоактивный защищённый пул (MASP)": {"id":"3-masp-multi-asset-shielded-pool","aliases":["masp-multi-asset-shielded-pool"]}
+  },
+  "research/track-early-onchain-and-social-signals-for-zcash": {
+    "Рисунок 1. Доля ZEC, хранящихся на защищённых адресах - июль 2025": {"id":"figure-1-share-of-zec-held-in-shielded-address-july-2025","aliases":["1-zec-shielded-address-2025","рисунок-1-доля-zec-хранящихся-на-shielded-address-июль-2025"]},
+    "Рисунок 2. Ежедневные активные адреса Zcash и объём средств в защищённых пулах - середина июля 2025": {"id":"figure-2-zcash-daily-active-addresses-and-shielded-supply-mid-july-2025","aliases":["2-zcash-shielded-supply-2025","рисунок-2-ежедневные-активные-адреса-zcash-и-shielded-supply-середина-июля-2025"]},
+    "Рисунок 3. Доля ZEC, хранящихся на защищённых адресах - июль 2025": {"id":"figure-3-share-of-zec-held-in-shielded-address-july-2025","aliases":["3-zec-shielded-address-2025","рисунок-3-доля-zec-хранящихся-на-shielded-address-июль-2025"]},
+    "Zcash как приватная криптовалюта": {"id":"zcash-as-a-privacy-coin","aliases":["zcash-privacy-coin","zcash-как-privacy-coin"]},
+    "Рисунок 4. Рост числа защищённых транзакций - июль 2025": {"id":"figure-4-shielded-transactions-growth-july-2025","aliases":["4-shielded-transactions-2025","рисунок-4-рост-shielded-transactions-июль-2025"]},
+    "Рисунок 5. Снимок трафика и регистраций на форуме Zcash после выхода Zashi 2.0 28 апреля 2025 года.": {"id":"figure-5-zcash-forum-traffic-and-signups-snapshot-since-zashi-20-was-released-april-28-2025","aliases":["5-zcash-forum-zashi-20-28-2025","рисунок-5-снимок-трафика-и-регистраций-на-zcash-forum-после-выхода-zashi-20-28-апреля-2025-года"]}
+  },
+  "research/what-25-second-blocks-actually-change": {
+    "Новые лимиты защищённых действий на блок": {"id":"new-limits-on-shielded-actions-per-block","aliases":["новые-лимиты-экранированных-действий-на-блок"]}
+  },
+  "research/confidentiality-compared": {
+    "Защищённые платежи": {"id":"shielding","aliases":["экранирование"]},
+    "Где в этой картине находятся защищённые платежи?": {"id":"where-does-shielding-fit","aliases":["где-в-этой-картине-находится-экранирование"]}
+  },
+  "research/zcash-foundations-series/article-0/article-0-shielded-transaction": {
+    "Как на самом деле работает защищённая транзакция Zcash": {"id":"how-a-shielded-zcash-transaction-actually-works","aliases":["shielded-zcash","как-на-самом-деле-работает-shielded-транзакция-zcash"]},
+    "Коммитмент note: скрыть содержимое, но сделать подделку невозможной": {"id":"the-note-commitment-hide-the-contents-but-make-forgery-impossible","aliases":["note-commitment","note-commitment-скрыть-содержимое-но-сделать-подделку-невозможной"]},
+    "Доказательство с нулевым разглашением: сам занавес": {"id":"the-zero-knowledge-proof-the-curtain-itself","aliases":["zero-knowledge-proof","zero-knowledge-proof-сам-занавес"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-1/article-1-finite-fields": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-2/article-2-elliptic-curves": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-3/article-3-hashing-commitments": {
+    "5. Тонкость, которая формирует весь Zcash: хеширование, подходящее для доказательств с нулевым разглашением": {"id":"5-a-subtlety-that-shapes-all-of-zcash-zk-friendly-hashing","aliases":["5-zcash-zk-friendly","5-тонкость-которая-формирует-весь-zcash-zk-friendly-хеширование","zcash-zk-friendly","тонкость-которая-формирует-весь-zcash-zk-friendly-хеширование","a-subtlety-that-shapes-all-of-zcash-zk-friendly-hashing"]},
+    "Тонкость, которая формирует весь Zcash: хеширование, подходящее для доказательств с нулевым разглашением": {"id":"5-a-subtlety-that-shapes-all-of-zcash-zk-friendly-hashing","aliases":["5-zcash-zk-friendly","5-тонкость-которая-формирует-весь-zcash-zk-friendly-хеширование","zcash-zk-friendly","тонкость-которая-формирует-весь-zcash-zk-friendly-хеширование","a-subtlety-that-shapes-all-of-zcash-zk-friendly-hashing"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-4/article-4-merkle-trees": {
+    "Как свести миллионы коммитментов к одному крошечному отпечатку": {"id":"summarizing-millions-of-commitments-in-one-tiny-fingerprint","aliases":["commitments","как-свести-миллионы-commitments-к-одному-крошечному-отпечатку"]},
+    "5. От дерева Меркла к дереву коммитментов note в Zcash": {"id":"5-from-a-merkle-tree-to-zcashs-note-commitment-tree","aliases":["5-note-commitments-zcash","5-от-дерева-меркла-к-дереву-note-commitments-в-zcash","note-commitments-zcash","от-дерева-меркла-к-дереву-note-commitments-в-zcash","from-a-merkle-tree-to-zcashs-note-commitment-tree"]},
+    "От дерева Меркла к дереву коммитментов note в Zcash": {"id":"5-from-a-merkle-tree-to-zcashs-note-commitment-tree","aliases":["5-note-commitments-zcash","5-от-дерева-меркла-к-дереву-note-commitments-в-zcash","note-commitments-zcash","от-дерева-меркла-к-дереву-note-commitments-в-zcash","from-a-merkle-tree-to-zcashs-note-commitment-tree"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-5/article-5-zero-knowledge-proofs": {
+    "4. От пещеры к любому утверждению: схемы и свидетельство (приватные входные данные)": {"id":"4-from-a-cave-to-any-statement-circuits-and-witnesses","aliases":["4-witness","4-от-пещеры-к-любому-утверждению-схемы-и-witness","witness","от-пещеры-к-любому-утверждению-схемы-и-witness","from-a-cave-to-any-statement-circuits-and-witnesses"]},
+    "От пещеры к любому утверждению: схемы и свидетельство (приватные входные данные)": {"id":"4-from-a-cave-to-any-statement-circuits-and-witnesses","aliases":["4-witness","4-от-пещеры-к-любому-утверждению-схемы-и-witness","witness","от-пещеры-к-любому-утверждению-схемы-и-witness","from-a-cave-to-any-statement-circuits-and-witnesses"]},
+    "6. Один нюанс: доверенная настройка": {"id":"6-the-one-catch-trusted-setup","aliases":["6-trusted-setup","6-один-нюанс-trusted-setup","trusted-setup","один-нюанс-trusted-setup","the-one-catch-trusted-setup"]},
+    "Один нюанс: доверенная настройка": {"id":"6-the-one-catch-trusted-setup","aliases":["6-trusted-setup","6-один-нюанс-trusted-setup","trusted-setup","один-нюанс-trusted-setup","the-one-catch-trusted-setup"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "research/zcash-foundations-series/article-6/article-6-shielded-protocol": {
+    "Защищённый протокол от начала до конца": {"id":"the-shielded-protocol-end-to-end","aliases":["shielded-protocol","shielded-protocol-от-начала-до-конца"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "start-here/using-this-wiki": {
+    "Как пользоваться этой вики": {"id":"using-this-wiki","aliases":["wiki","как-пользоваться-этой-wiki"]}
+  },
+  "using-zcash/encifher-swaps": {
+    "Шаг 5: Переведите свои ZEC в защищённый пул": {"id":"step-5-shield-your-zec","aliases":["5-zec","шаг-5-экранируйте-свои-zec"]}
+  },
+  "using-zcash/solana-zec-to-shielded": {
+    "Есть ZEC в Solana? Переместите его в защищённый Zcash": {"id":"got-zec-on-solana-move-it-to-shielded-zcash","aliases":["zec-solana-zcash","есть-zec-в-solana-переместите-его-в-экранированный-zcash"]},
+    "Переведите в защищённый пул и проверьте": {"id":"shield-it-and-check","aliases":["экранируйте-и-проверьте"]},
+    "Что делать с защищённым ZEC": {"id":"what-to-do-with-shielded-zec","aliases":["zec","что-делать-с-экранированным-zec"]}
+  },
+  "using-zcash/solswap": {
+    "Шаг 1: Откройте интерфейс обмена": {"id":"step-1-open-the-swap-interface","aliases":["1-swap","шаг-1-откройте-интерфейс-swap"]}
+  },
+  "using-zcash/testnet": {
+    "Тестовая сеть Zcash": {"id":"zcash-testnet","aliases":[]},
+    "Что такое тестовая сеть Zcash?": {"id":"what-is-the-zcash-testnet","aliases":["zcash-testnet","что-такое-zcash-testnet"]},
+    "Зачем существует тестовая сеть?": {"id":"why-does-testnet-exist","aliases":["testnet","зачем-существует-testnet"]},
+    "Варианты использования тестовой сети": {"id":"uses-of-testnet","aliases":["testnet","варианты-использования-testnet"]},
+    "Реальные сценарии использования тестовой сети": {"id":"real-testnet-use-cases","aliases":["testnet","реальные-сценарии-использования-testnet"]},
+    "Ключевые различия между основной и тестовой сетями": {"id":"key-differences-between-mainnet-and-testnet","aliases":["mainnet-testnet","ключевые-различия-между-mainnet-и-testnet"]},
+    "Включение тестовой сети в кошельках": {"id":"enabling-testnet-in-wallets","aliases":["testnet","включение-testnet-в-кошельках"]},
+    "После включения тестовой сети": {"id":"after-enabling-testnet","aliases":["testnet","после-включения-testnet"]}
+  },
+  "using-zcash/zimppy": {
+    "Почему защищённые платежи для ИИ-агентов?": {"id":"why-shielded-payments-for-ai-agents","aliases":["почему-экранированные-платежи-для-ии-агентов"]},
+    "Шаг 4: Отправка и перевод средств в защищённый пул": {"id":"step-4-send-and-shield-funds","aliases":["4","шаг-4-отправка-и-экранирование-средств"]},
+    "Сервер TypeScript — защищённый": {"id":"typescript-server-shielded","aliases":["typescript","сервер-typescript-экранированный"]},
+    "Полностью защищённые транзакции Zcash (Orchard)": {"id":"fully-shielded-zcash-transactions-orchard","aliases":["zcash-orchard","полностью-экранированные-транзакции-zcash-orchard"]}
+  },
+  "zfav-club/guides-for-creators/creating-zcon-highlights": {
+    "Быстрый старт: создание подборки лучших моментов Zcon": {"id":"quick-start-creating-zcon-highlights","aliases":["zcon-highlights","быстрый-старт-создание-zcon-highlights"]}
+  },
+  "zcash-community/community-links": {
+    "Mastodon / Децентрализованные социальные сети": {"id":"mastodon-decentralized-social","aliases":[]}
+  },
+  "zcash-organizations/obscura-labs": {
+    "Африканская инфраструктура обнаружения узлов через DNS": {"id":"african-dns-seeder-infrastructure","aliases":["dns-seeder","африканская-инфраструктура-dns-seeder"]}
+  },
+  "zcash-organizations/zcash-foundation": {
+    "Программа Zcash Community Grants": {"id":"zcash-community-grants-program","aliases":[]}
+  },
+  "zcash-tech/blossom": {
+    "Кратко": {"id":"tldr","aliases":[]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/canopy": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/frost-threshold-custody": {
+    "FROST и пороговое хранение защищённых ZEC": {"id":"frost-threshold-custody-for-shielded-zec","aliases":["frost-shielded-zec","frost-и-пороговое-хранение-shielded-zec"]},
+    "Чем это отличается от прозрачной мультиподписи?": {"id":"how-does-it-differ-from-transparent-multisig","aliases":["transparent-multisig","чем-это-отличается-от-transparent-multisig"]},
+    "Демонстрация FROST в YWallet": {"id":"ywallet-frost-demo","aliases":[]}
+  },
+  "zcash-tech/heartwood": {
+    "Защищённая транзакция вознаграждения за блок (coinbase)": {"id":"shielded-coinbase","aliases":[]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/ironwood": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/nu6": {
+    "Хранилище отложенного фонда разработки": {"id":"the-deferred-lockbox","aliases":["lockbox","отложенный-lockbox"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/nu6-1": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/overwinter": {
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/payment-disclosures": {
+    "Защищённое доказательство платежа и раскрытие сведений о платеже": {"id":"shielded-proof-of-payment-and-payment-disclosures","aliases":["экранированное-доказательство-платежа-и-раскрытие-сведений-о-платеже"]},
+    "Защищённые выводы средств": {"id":"shielded-withdrawals","aliases":["экранированные-выводы-средств"]},
+    "Могу ли я доказать защищённый платёж, имея только идентификатор транзакции?": {"id":"can-i-prove-a-shielded-payment-with-only-the-transaction-id","aliases":["могу-ли-я-доказать-экранированный-платёж-имея-только-идентификатор-транзакции"]}
+  },
+  "zcash-tech/post-quantum-security": {
+    "Кратко": {"id":"tldr","aliases":[]}
+  },
+  "zcash-tech/project-tachyon": {
+    "Проект Tachyon": {"id":"project-tachyon","aliases":[]}
+  },
+  "zcash-tech/sapling": {
+    "Доверенная настройка": {"id":"the-trusted-setup","aliases":["trusted-setup"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/shielded-coinholder-voting": {
+    "Голосование держателей защищённых монет": {"id":"shielded-coinholder-voting","aliases":["голосование-держателей-экранированных-монет"]}
+  },
+  "zcash-tech/shielded-cold-signing": {
+    "Что меняется, когда вы переводите ZEC в защищённый пул?": {"id":"what-changes-when-you-shield-zec","aliases":["zec","что-меняется-когда-вы-экранируете-zec"]}
+  },
+  "zcash-tech/sprout": {
+    "Первый защищённый пул": {"id":"first-shielded-pool","aliases":["первый-экранированный-пул"]},
+    "Частые вопросы": {"id":"faq","aliases":[]}
+  },
+  "zcash-tech/unified-addresses": {
+    "Проверка унифицированного адреса (ZIP-316)": {"id":"unified-address-zip-316-validation","aliases":["unified-address-zip-316","unified-address-zip-316-валидация"]}
+  },
+  "zcash-tech/z3-stack": {
+    "Локальная тестовая сеть (regtest): самый быстрый способ увидеть стек": {"id":"regtest-fastest-way-to-see-the-stack","aliases":["regtest","regtest-самый-быстрый-способ-увидеть-стек"]},
+    "Основная сеть (двухэтапный запуск)": {"id":"mainnet-two-phase-boot","aliases":["mainnet","mainnet-двухэтапный-запуск"]}
+  },
+  "zcash-tech/zecd": {
+    "zecd — сервер кошелька с приоритетом защищённых транзакций": {"id":"zecd-shielded-first-wallet-server","aliases":["zecd-shielded","zecd-сервер-кошелька-с-приоритетом-shielded"]},
+    "Защищённые транзакции в приоритете, Orchard по умолчанию": {"id":"shielded-first-orchard-by-default","aliases":["shielded-first-orchard","shielded-first-orchard-по-умолчанию"]},
+    "Защищённые мемо (ZIP-302)": {"id":"shielded-memos-zip-302","aliases":["shielded-memo-zip-302"]},
+    "Без сохранения состояния": {"id":"stateless-by-design","aliases":["stateless","stateless-по-дизайну"]},
+    "Облачная архитектура и развёртывание в контейнерах": {"id":"cloud-native-and-containerized-deployments","aliases":["cloud-native","cloud-native-и-контейнеризированные-развёртывания"]},
+    "3. Только просмотр (UFVK — без ключа траты)": {"id":"3-watch-only-ufvk-no-spend-key","aliases":["3-watch-only-ufvk","3-watch-only-ufvk-без-ключа-траты","watch-only-ufvk","watch-only-ufvk-без-ключа-траты","watch-only-ufvk-no-spend-key"]},
+    "Только просмотр (UFVK — без ключа траты)": {"id":"3-watch-only-ufvk-no-spend-key","aliases":["3-watch-only-ufvk","3-watch-only-ufvk-без-ключа-траты","watch-only-ufvk","watch-only-ufvk-без-ключа-траты","watch-only-ufvk-no-spend-key"]},
+    "Список разрешённых методов RPC": {"id":"rpc-method-safelist","aliases":["safelist-rpc","safelist-методов-rpc"]},
+    "Сравнение zecd, zcashd и Zaino": {"id":"zecd-vs-zcashd-vs-zaino","aliases":[]}
+  },
+  "zcash-tech/zcash-shielded-assets": {
+    "Защищённые активы Zcash": {"id":"zcash-shielded-assets","aliases":[]}
+  },
+  "zcash-tech/zcash-wallet-syncing": {
+    "Расходование средств до синхронизации": {"id":"spend-before-sync","aliases":[]}
+  },
+  "zcash-tech/zebra-full-node": {
+    "Типичное использование основной сети": {"id":"typical-mainnet-network-usage","aliases":["mainnet","типичное-использование-сети-mainnet"]}
+  },
+  "zcash-tech/zinder": {
+    "Ресурсы для основной сети": {"id":"mainnet-sizing","aliases":["mainnet","ресурсы-для-mainnet"]}
+  },
+  "zcash-use-cases/accept-private-donations-as-a-us-nonprofit": {
+    "Шаг 6: Подпишите форму 8283 для пожертвований свыше $5,000": {"id":"step-6-sign-form-8283-for-gifts-over-5000","aliases":["6-form-8283-5000","шаг-6-подпишите-form-8283-для-пожертвований-свыше-5000"]}
+  },
+  "zcash-use-cases/donate-zec-and-claim-a-us-tax-deduction": {
+    "Шаг 6: Заполните форму 8283": {"id":"step-6-fill-in-form-8283","aliases":["6-form-8283","шаг-6-заполните-form-8283"]}
+  },
+  "zero-to-zero-knowledge/mnemonic-seed-phrases": {
+    "Zero to Zero Knowledge: мнемонические сид-фразы": {"id":"zero-to-zero-knowledge-mnemonic-seed-phrases","aliases":["zero-to-zero-knowledge-seed","zero-to-zero-knowledge-мнемонические-seed-фразы"]},
+    "Что такое мнемонические сид-фразы?": {"id":"what-are-mnemonic-seed-phrases","aliases":["seed","что-такое-мнемонические-seed-фразы"]},
+    "Пошагово: как генерируется сид-фраза из 12 слов": {"id":"step-by-step-how-a-12-word-seed-phrase-is-generated","aliases":["seed-12","пошагово-как-генерируется-seed-фраза-из-12-слов"]},
+    "От фразы восстановления -> сид -> платёжные адреса": {"id":"from-recovery-phrase-seed-payment-addresses","aliases":["seed","от-фразы-восстановления-seed-платёжные-адреса"]},
+    "Генерация сида": {"id":"seed-generation","aliases":["seed","генерация-seed"]}
+  },
+  "zero-to-zero-knowledge/tees": {
+    "TEE в сетях с доказательством доли владения (PoS)": {"id":"tees-in-proof-of-stake-networks","aliases":["tee-proof-of-stake","tee-в-сетях-proof-of-stake"]},
+    "Исследования Zcash по переходу на доказательство доли владения (PoS)": {"id":"zcash-and-proof-of-stake-research","aliases":["zcash-proof-of-stake","исследования-zcash-по-переходу-на-proof-of-stake"]}
+  },
+  "zero-to-zero-knowledge/zcash-addresses": {
+    "Zero to Zero Knowledge: прозрачные и защищённые транзакции и унифицированные адреса": {"id":"zero-to-zero-knowledge-transparent-vs-shielded-transactions-unified-addresses","aliases":["zero-to-zero-knowledge-unified-addresses","zero-to-zero-knowledge-прозрачные-и-защищённые-транзакции-и-unified-addresses"]},
+    "Как работают унифицированные адреса": {"id":"how-unified-addresses-work","aliases":["unified-addresses","как-работают-unified-addresses"]},
+    "Преимущества унифицированных адресов": {"id":"benefits-of-unified-addresses","aliases":["unified-addresses","преимущества-unified-addresses"]},
+    "Транзакции и действия Orchard": {"id":"orchard-transactions-actions","aliases":["actions-orchard","транзакции-и-actions-orchard"]}
+  },
+  "guides/akash-network-zcashd": {
+    "Переключение на тестовую сеть": {"id":"switching-to-testnet","aliases":["testnet","переключение-на-testnet"]}
+  },
+  "guides/akash-network-zebra": {
+    "Переключение на тестовую сеть": {"id":"switching-to-testnet","aliases":["testnet","переключение-на-testnet"]},
+    "Основная и тестовая сети": {"id":"mainnet-vs-testnet","aliases":["mainnet-testnet","mainnet-и-testnet"]}
+  },
+  "guides/brave-wallet-guide": {
+    "Часть 3: Получение защищённых ZEC на унифицированный адрес": {"id":"part-3-receiving-shielded-zec-unified-address","aliases":["3-zec-unified-address","часть-3-получение-защищённого-zec-unified-address"]}
+  },
+  "guides/ledger-shielded-zec": {
+    "Руководство по работе с защищёнными ZEC на Ledger": {"id":"ledger-shielded-zec-user-guide","aliases":["shielded-zec-ledger","руководство-пользователя-shielded-zec-для-ledger"]}
+  },
+  "guides/maya-protocol": {
+    "Что такое доказательство залога (Proof of Bond)?": {"id":"what-is-proof-of-bond","aliases":["proof-of-bond","что-такое-proof-of-bond"]}
+  },
+  "guides/nym-mixnet-wallet-setup": {
+    "Направляйте трафик кошелька Zcash через микснет Nym": {"id":"route-zcash-wallet-traffic-over-the-nym-mixnet","aliases":["zcash-mixnet-nym","направляйте-трафик-кошелька-zcash-через-mixnet-nym"]},
+    "2. Выберите режим микснета (Mixnet)": {"id":"2-select-mixnet-mode","aliases":["2-mixnet","2-выберите-режим-mixnet","mixnet","выберите-режим-mixnet","select-mixnet-mode"]},
+    "Выберите режим микснета (Mixnet)": {"id":"2-select-mixnet-mode","aliases":["2-mixnet","2-выберите-режим-mixnet","mixnet","выберите-режим-mixnet","select-mixnet-mode"]},
+    "Режим прокси для децентрализованных приложений и кошельков NymVPN": {"id":"nymvpn-dapp-wallet-proxy-mode","aliases":["dapp-nymvpn","режим-прокси-dapp-кошелька-nymvpn"]}
+  },
+  "guides/raspberry-pi-4-full-node": {
+    "Шаг 1: Запишите Ubuntu Server 22.04+ (64-разрядную версию)": {"id":"step-1-flash-ubuntu-server-2204-and-64-bit","aliases":["1-ubuntu-server-2204-and-64-bit","шаг-1-запишите-ubuntu-server-2204-and-64-bit"]}
+  },
+  "guides/shapeshift-zcash": {
+    "Защищённые транзакции и доказательства с нулевым разглашением": {"id":"shielded-transactions-and-zero-knowledge-proofs","aliases":["экранированные-транзакции-и-доказательства-с-нулевым-разглашением"]},
+    "Унифицированные адреса": {"id":"unified-addresses","aliases":[]},
+    "Шаг 6: Переведите свои ZEC в защищённый пул": {"id":"step-6-shield-your-zec","aliases":["6-zec","шаг-6-экранируйте-свой-zec"]}
+  },
+  "guides/thus-spoke-zakura-akash": {
+    "Так говорил Zakura на Akash (локальная тестовая сеть regtest)": {"id":"thus-spoke-zakura-on-akash-regtest","aliases":["zakura-akash-regtest","так-говорил-zakura-на-akash-regtest"]}
+  },
+  "guides/thus-spoke-zakura-local": {
+    "Thus Spoke Zakura (THS) — локальная разработка в тестовой сети regtest": {"id":"thus-spoke-zakura-ths-local-regtest-development","aliases":["thus-spoke-zakura-ths-regtest","thus-spoke-zakura-ths-локальная-разработка-в-regtest"]}
+  },
+  "guides/using-zec-privately": {
+    "Защищённые (приватные) и прозрачные транзакции": {"id":"shielded-private-vs-transparent","aliases":["vs","экранированные-приватные-vs-прозрачные"]},
+    "Как убедиться, что ваши ZEC защищены": {"id":"making-sure-your-zec-is-shielded","aliases":["zec","как-убедиться-что-ваши-zec-экранированы","как-убедиться-что-ваши-zec-защищёны"]}
+  },
+  "guides/using-zec-in-defi": {
+    "Экосистема обёрнутых ZEC в Solana (Meteora, Orca и Raydium)": {"id":"solana-wrapped-zec-ecosystem-meteora-orca-and-raydium","aliases":["wrapped-zec-solana-meteora-orca-raydium","экосистема-wrapped-zec-в-solana-meteora-orca-и-raydium"]}
+  },
+  "guides/viewing-key-transaction-export": {
+    "Экспорт истории транзакций с помощью ключа просмотра (Viewing Key)": {"id":"exporting-transaction-history-from-a-viewing-key","aliases":["viewing-key","экспорт-истории-транзакций-из-viewing-key"]}
+  },
+  "guides/visualizing-zcash-addresses": {
+    "Компоненты унифицированного адреса для получения средств": {"id":"unified-address-receivers","aliases":["unified-address","получатели-unified-address"]}
+  },
+  "guides/visualizing-the-zcash-network": {
+    "Сканер сети Zcash": {"id":"zcash-network-crawler","aliases":["crawler-zcash","crawler-сети-zcash"]}
+  },
+  "guides/zcash-devtool": {
+    "Создание кошелька для тестовой сети": {"id":"create-a-testnet-wallet","aliases":["testnet","создание-testnet-кошелька"]},
+    "Отправка и перевод в защищённый пул": {"id":"send-and-shield","aliases":["отправка-и-экранирование"]}
+  },
+  "guides/zcash-node-rpc-and-indexing": {
+    "Сначала попрактикуйтесь в локальной тестовой сети (regtest)": {"id":"practice-on-regtest-first","aliases":["regtest","сначала-попрактикуйтесь-в-regtest"]},
+    "JSON-RPC основной и тестовой сетей (аутентификация по cookie)": {"id":"mainnet-testnet-json-rpc-cookie-auth","aliases":["json-rpc-mainnet-testnet-cookie","json-rpc-mainnet-testnet-аутентификация-по-cookie"]}
+  },
+  "guides/zero-knowledge-vs-decoys": {
+    "Доказательства с нулевым разглашением и системы с выходами-приманками": {"id":"zero-knowledge-vs-decoy-based-systems","aliases":["zero-knowledge-vs-decoy","zero-knowledge-vs-системы-на-основе-decoy"]},
+    "Как работают доказательства с нулевым разглашением и системы с приманками": {"id":"understanding-zk-proofs-and-decoy-based-systems","aliases":["zk-proofs-decoy","понимание-zk-proofs-и-систем-на-основе-decoy"]},
+    "Преимущества доказательств с нулевым разглашением перед системами с приманками": {"id":"advantages-of-zk-over-decoy-based-systems","aliases":["zk-decoy","преимущества-zk-перед-системами-на-основе-decoy"]}
+  },
+  "tutorials/zenithserver/zenithbeta": {
+    "Zenith 0.10 — бета-версия": {"id":"zenith-010-beta","aliases":[]}
+  }
+}

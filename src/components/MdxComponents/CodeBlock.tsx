@@ -1,10 +1,13 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { Check, Copy } from "lucide-react";
 import React, { HTMLProps, useRef, useState } from "react";
 
 // Code block with a one-click copy button (top-right, always visible on touch, on hover otherwise).
 export default function CodeBlock(props: HTMLProps<HTMLPreElement>) {
+  const { ui } = useArticleUi();
   const ref = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -29,8 +32,8 @@ export default function CodeBlock(props: HTMLProps<HTMLPreElement>) {
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? "Copied" : "Copy code"}
-        title={copied ? "Copied" : "Copy"}
+        aria-label={copied ? ui("copied", "Copied") : ui("copyCode", "Copy code")}
+        title={copied ? ui("copied", "Copied") : ui("copy", "Copy")}
         className={`absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100 ${
           copied
             ? "border-brand/60 bg-brand/15 text-brand dark:text-brand-soft"

@@ -1,10 +1,13 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { useEffect, useRef, useState } from "react";
 
 // Wraps a markdown table. When it is wider than the screen, a fade on the right edge and a short
 // hint tell readers that more columns are hidden; both disappear once they reach the end.
 export default function ScrollableTable({ children }: { children: React.ReactNode }) {
+  const { ui } = useArticleUi();
   const box = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
 
@@ -36,7 +39,7 @@ export default function ScrollableTable({ children }: { children: React.ReactNod
           />
         )}
       </div>
-      {more && <p className="m-0 mt-2 text-xs text-slate-500 dark:text-slate-400">Swipe sideways to see more columns →</p>}
+      {more && <p className="m-0 mt-2 text-xs text-slate-500 dark:text-slate-400">{ui("scrollTable", "Swipe sideways to see more columns →")}</p>}
     </div>
   );
 }

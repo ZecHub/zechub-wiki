@@ -1,5 +1,7 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { CSSProperties, useEffect, useRef, useState } from "react";
 
 interface LiteYouTubeProps {
@@ -23,11 +25,13 @@ interface LiteYouTubeProps {
  */
 export default function LiteYouTube({
   videoId,
-  title = "YouTube video",
+  title: providedTitle,
   className,
   style,
   startActive = false,
 }: LiteYouTubeProps) {
+  const { ui } = useArticleUi();
+  const title = providedTitle ?? ui("youtubeVideo", "YouTube video");
   const [activated, setActivated] = useState(startActive);
   // Cover image served from this site (public/video-thumbs, see scripts/video-thumbnails.mjs).
   // It never contacts YouTube; when the file does not exist the dark placeholder is shown.
@@ -62,7 +66,7 @@ export default function LiteYouTube({
     <button
       type="button"
       onClick={() => setActivated(true)}
-      aria-label={`Play video: ${title}`}
+      aria-label={ui("playVideo", "Play video: {title}", { title })}
       className={className}
       style={{
         position: "relative",
@@ -134,7 +138,7 @@ export default function LiteYouTube({
               "linear-gradient(to top, rgba(13,17,23,0.92), rgba(13,17,23,0))",
           }}
         >
-          Click to load from YouTube. Nothing is contacted until you tap.
+          {ui("youtubeConsentShort", "Click to load from YouTube. Nothing is contacted until you tap.")}
         </span>
       ) : (
         <>
@@ -150,8 +154,7 @@ export default function LiteYouTube({
               maxWidth: "34ch",
             }}
           >
-            Click to load from YouTube — Google will receive your IP address and
-            the video ID. Nothing is contacted until you tap.
+            {ui("youtubeConsent", "Click to load from YouTube — Google will receive your IP address and the video ID. Nothing is contacted until you tap.")}
           </span>
         </>
       )}

@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import { ArrowUpRight } from "lucide-react";
 
 const BADGE: Record<string, string> = {
@@ -31,6 +33,7 @@ export function ProcessorGrid({ children }: { children?: React.ReactNode }) {
 
 // One payment processor as a card: privacy status first, then the facts a merchant compares.
 export function ProcessorCard(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   let rows: [string, string][] = [];
   try {
     rows = JSON.parse(String(props.rows ?? "[]"));
@@ -60,7 +63,7 @@ export function ProcessorCard(props: Record<string, unknown>) {
       </dl>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
         <a href={`#${anchor}`} className="text-sm font-semibold text-brand no-underline hover:underline dark:text-brand-soft">
-          Read the details
+          {ui("readDetails", "Read the details")}
         </a>
         <a
           href={href}
@@ -68,11 +71,11 @@ export function ProcessorCard(props: Record<string, unknown>) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-sm text-slate-600 no-underline hover:text-brand dark:text-slate-300"
         >
-          Visit site
+          {ui("visitSite", "Visit site")}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>
-      <p className="mb-0 mt-3 text-xs text-slate-500 dark:text-slate-400">Verified {String(props.verified ?? "")}</p>
+      <p className="mb-0 mt-3 text-xs text-slate-500 dark:text-slate-400">{ui("verifiedDate", "Verified {date}", { date: String(props.verified ?? "") })}</p>
     </article>
   );
 }

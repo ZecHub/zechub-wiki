@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import { Check, Moon, Palette, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import {
@@ -37,7 +38,9 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const isDark = mounted && resolvedTheme === "dark";
-  const label = "Appearance";
+  const { t } = useLanguage();
+  const appearance = t.appearance;
+  const label = appearance?.title ?? "Appearance";
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("default");
   const [currentInterface, setCurrentInterface] = useState<string>(DEFAULT_INTERFACE);
@@ -118,7 +121,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
         >
           <div className="border-b border-slate-200 p-3 dark:border-white/10">
             <p className="mb-2 px-1 font-[family-name:var(--font-heading)] text-sm font-medium text-slate-900 dark:text-slate-100">
-              Interface
+              {appearance?.interface ?? "Interface"}
             </p>
             <div className="grid grid-cols-2 gap-2">
               {INTERFACES.map((option) => {
@@ -145,8 +148,8 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
                       </span>
                       {active ? <Check aria-hidden="true" className="h-4 w-4 text-brand" /> : null}
                     </span>
-                    <span className="mt-1.5 block text-sm text-slate-800 dark:text-slate-100">{option.name}</span>
-                    <span className="block text-xs leading-snug text-slate-600 dark:text-slate-400">{option.hint}</span>
+                    <span className="mt-1.5 block text-sm text-slate-800 dark:text-slate-100">{appearance?.interfaces?.[option.id]?.name ?? option.name}</span>
+                    <span className="block text-xs leading-snug text-slate-600 dark:text-slate-400">{appearance?.interfaces?.[option.id]?.hint ?? option.hint}</span>
                   </button>
                 );
               })}
@@ -155,7 +158,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
           {withMode && (
             <div className="border-b border-slate-200 p-3 dark:border-white/10">
               <p className="mb-2 px-1 font-[family-name:var(--font-heading)] text-sm font-medium text-slate-900 dark:text-slate-100">
-                Mode
+                {appearance?.mode ?? "Mode"}
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {[
@@ -176,7 +179,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
                       }`}
                     >
                       <Icon aria-hidden="true" className="h-4 w-4" />
-                      {name}
+                      {appearance?.[id] ?? name}
                     </button>
                   );
                 })}
@@ -184,7 +187,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
             </div>
           )}
           <p className="px-4 pt-3 font-[family-name:var(--font-heading)] text-sm font-medium text-slate-900 dark:text-slate-100">
-            Color theme
+            {appearance?.colorTheme ?? "Color theme"}
           </p>
           <div className="grid grid-cols-2 gap-2 p-3 pt-2">
             {THEMES.map((t) => {
@@ -207,7 +210,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
                     ))}
                   </span>
                   <span className="mt-1.5 flex items-center justify-between text-sm text-slate-800 dark:text-slate-100">
-                    {t.name}
+                    {appearance?.themes?.[t.id] ?? t.name}
                     {active ? (
                       <Check aria-hidden="true" className="h-4 w-4 text-brand" />
                     ) : null}

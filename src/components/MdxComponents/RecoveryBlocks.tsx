@@ -1,3 +1,5 @@
+"use client";
+import { useArticleUi } from "@/hooks/useArticleUi";
 import JumpNav from "./JumpNav";
 
 const ROUTES = [
@@ -8,7 +10,8 @@ const ROUTES = [
 
 // "Jump to your situation" index shown under the introduction.
 export function RecoveryNav() {
-  return <JumpNav title="Jump to your situation" items={JSON.stringify(ROUTES)} />;
+  const { ui } = useArticleUi();
+  return <JumpNav title={ui("recoverySituation", "Jump to your situation")} items={JSON.stringify(ROUTES.map((r, i) => ({ ...r, label: ui(`recoveryRoute${i}`, r.label), hint: ui(`recoveryHint${i}`, r.hint) })))} />;
 }
 
 // Amber safety callout: icon, title and short text.

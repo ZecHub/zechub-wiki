@@ -7,6 +7,7 @@ import type { BreadcrumbItem } from "@/lib/breadcrumbs";
 import type { LiveHeroId } from "@/lib/liveHero";
 
 type MdxContainerProps = {
+  strings?: { breadcrumb?: string; wiki?: string; research?: string };
   roots: any;
   sideMenu: React.ReactNode;
   children: React.ReactNode;
@@ -38,6 +39,7 @@ type MdxContainerProps = {
 const defaultImgSource = "/wiki-banner.avif";
 
 export default async function MdxContainer({
+  strings,
   heroImage = {
     src: defaultImgSource,
     darkSrc: defaultImgSource,
@@ -108,7 +110,7 @@ export default async function MdxContainer({
             >
               <nav
                 className="mb-6 text-xs font-medium text-muted-foreground"
-                aria-label="Breadcrumb"
+                aria-label={strings?.breadcrumb ?? "Breadcrumb"}
               >
                 <ol className="flex flex-wrap items-center gap-1.5">
                   <li>
@@ -116,7 +118,7 @@ export default async function MdxContainer({
                       href="/"
                       className="transition-colors hover:text-foreground"
                     >
-                      Wiki
+                      {strings?.wiki ?? "Wiki"}
                     </Link>
                   </li>
                   <li aria-hidden className="text-muted-foreground/80">
@@ -127,7 +129,7 @@ export default async function MdxContainer({
                       href="/research"
                       className="transition-colors hover:text-foreground"
                     >
-                      Research
+                      {strings?.research ?? "Research"}
                     </Link>
                   </li>
                   <li aria-hidden className="text-muted-foreground/80">
@@ -153,7 +155,7 @@ export default async function MdxContainer({
               hasSideMenu ? "lg:border-l" : ""
             }`}
           >
-            {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
+            {breadcrumbs ? <Breadcrumbs items={breadcrumbs} label={strings?.breadcrumb} /> : null}
             {children}
           </section>
         )}

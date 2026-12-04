@@ -28,17 +28,13 @@ export const MENU_BRANDS = new Set([
   // ("Raspberry Pi Zebra Node"); listed so the sync passes it to the translator
   // as a keep-verbatim term. (Zebra/zebrad/Zcashd come from content protected-terms.)
   "Raspberry Pi",
-  // Organisations, programmes, products and one jargon term whose WHOLE label is
+  // Organisations, programmes and products whose WHOLE label is
   // a proper name — Zcash ecosystem vocabulary that reads wrong localised. These
   // self-map, so a locale that had translated them reverts to English; that is
   // the intent (one name everywhere), not a regression.
-  //
-  // "Testnet" is the one non-name here. It is jargon rather than a brand, and
-  // the corpus was split 9 locales translating it against 9 keeping it — a tie
-  // that had to be broken one way, and English matches how Russian and Arabic
-  // technical writing usually renders it.
+  // Testnet is an ordinary technical term, so locales may translate it.
   "Financial Privacy Foundation", "ZKAV Club", "Zcash Global Ambassadors",
-  "Zcash Community Grants", "Zcash Login", "Zcash Devtool", "Testnet",
+  "Zcash Community Grants", "Zcash Login", "Zcash Devtool",
   // Organisations and programmes added 2026-09-17. Each was translated by the
   // sync in most locales because the descriptive-looking word carries the name:
   // "Zcash Labs" -> "Laboratorios Zcash", "Valar Group" -> "Gruppo Valar",

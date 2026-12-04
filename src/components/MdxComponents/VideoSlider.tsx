@@ -1,5 +1,7 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 
@@ -17,6 +19,7 @@ function parseVideos(raw: unknown): Video[] {
 // Scroll-snap carousel of YouTube videos. Each slide shows the video's thumbnail with a play button;
 // the player (youtube-nocookie) is only created when the slide is played. Arrows, swipe and keyboard scrolling work.
 export default function VideoSlider(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const videos = parseVideos(props.videos);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -46,14 +49,14 @@ export default function VideoSlider(props: Record<string, unknown>) {
   const current = videos[Math.min(index, videos.length - 1)];
 
   return (
-    <section aria-roledescription="carousel" aria-label="Video tutorials" className="not-prose my-8 w-full max-w-3xl">
+    <section aria-roledescription={ui("carousel", "carousel")} aria-label={ui("videoTutorials", "Video tutorials")} className="not-prose my-8 w-full max-w-3xl">
       <div
         ref={track}
         tabIndex={0}
         className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl border border-slate-200 bg-slate-900 shadow-lg [scrollbar-width:none] dark:border-white/10 [&::-webkit-scrollbar]:hidden"
       >
         {videos.map((v, i) => (
-          <div key={v.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${videos.length}: ${v.title}`} className="relative aspect-video w-full shrink-0 snap-center">
+          <div key={v.id} role="group" aria-roledescription={ui("slide", "slide")} aria-label={ui("videoPosition", "{position} of {total}: {title}", { position: i + 1, total: videos.length, title: v.title })} className="relative aspect-video w-full shrink-0 snap-center">
             {playing === v.id ? (
               <iframe
                 className="absolute inset-0 h-full w-full"
@@ -63,7 +66,7 @@ export default function VideoSlider(props: Record<string, unknown>) {
                 allowFullScreen
               />
             ) : (
-              <button type="button" onClick={() => setPlaying(v.id)} aria-label={`Play video: ${v.title}`} className="group absolute inset-0 block h-full w-full">
+              <button type="button" onClick={() => setPlaying(v.id)} aria-label={ui("playVideo", "Play video: {title}", { title: v.title })} className="group absolute inset-0 block h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
@@ -97,10 +100,10 @@ export default function VideoSlider(props: Record<string, unknown>) {
           {current?.title}
         </p>
         <div className={videos.length > 1 ? "flex shrink-0 items-center gap-2" : "hidden"}>
-          <button type="button" aria-label="Previous video" className={btn} disabled={index <= 0} onClick={() => goTo(index - 1)}>
+          <button type="button" aria-label={ui("previousVideo", "Previous video")} className={btn} disabled={index <= 0} onClick={() => goTo(index - 1)}>
             <ChevronLeft aria-hidden="true" className="h-5 w-5" />
           </button>
-          <button type="button" aria-label="Next video" className={btn} disabled={index >= videos.length - 1} onClick={() => goTo(index + 1)}>
+          <button type="button" aria-label={ui("nextVideo", "Next video")} className={btn} disabled={index >= videos.length - 1} onClick={() => goTo(index + 1)}>
             <ChevronRight aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>

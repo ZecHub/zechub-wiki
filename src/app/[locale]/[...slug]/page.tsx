@@ -1,3 +1,4 @@
+import { rehypeRussianHeadingAnchors } from "@/lib/rehypeRussianHeadingAnchors";
 import { BookOpen, ShieldCheck } from "lucide-react";
 import MdxContainer from "@/components/MdxContainer";
 import { rewriteMetamaskSnap } from "@/lib/pageOverrides/metamaskSnap";
@@ -162,7 +163,7 @@ import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import MdxComponents from "@/components/MdxComponents/MdxComponent";
+import { createMdxComponents } from "@/components/MdxComponents/MdxComponent";
 import MdxReady from "@/components/MdxReady";
 import { visit, SKIP } from "unist-util-visit";
 import { stripFrontmatter } from "@/lib/stripFrontmatter";
@@ -289,7 +290,12 @@ function rehypePruneShortJumpNav() {
 //    heading gets a data-variant (summary card / warning card / link cards)
 //  - a paragraph that is only **[Label](url)** becomes a call-to-action button
 //  - a paragraph that is only a [Link](url) becomes a titled entry link
-function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boolean; snap?: boolean; sol?: boolean; swap?: boolean; tnet?: boolean; txn?: boolean; ua?: boolean; mine?: boolean; zal?: boolean; uc?: boolean; ucHub?: boolean; ucNoJump?: boolean; compact?: boolean; boldLinkButtons?: boolean; videoCards?: boolean; sectionHeadings?: boolean; faucets?: boolean; recovery?: boolean; memos?: boolean; tex?: boolean; comm?: boolean; cz?: boolean; gov?: boolean; zcap?: boolean; sec?: boolean; eo?: boolean; amb?: boolean; media?: boolean; pod?: boolean; zcon?: boolean | string; node?: boolean; rpi5?: boolean; rpi4z?: boolean; hz?: boolean; akash?: boolean; akashBtn?: boolean; akashz?: boolean; mig?: boolean; mstake?: boolean; wb?: boolean; nym?: boolean; nymvpn?: boolean; defi?: boolean; vrel?: boolean; vkx?: boolean; vaddr?: boolean; vnet?: boolean; yfrost?: boolean; dtool?: boolean; zips?: boolean; nrpc?: boolean; zenith?: boolean; whz?: boolean; pproc?: boolean; zkdecoy?: boolean; zgo?: boolean; z3zaino?: boolean; zkool?: boolean; btcpay?: boolean; maya?: boolean; redbridge?: boolean; shapeshift?: boolean; free2z?: boolean; usezec?: boolean; keystone?: boolean; ledger?: boolean; brave?: boolean; explorers?: boolean; numberedSteps?: boolean } = {}) {
+function rehypeWikiPatterns(opts: { locale?: string; notices?: { title: string; paragraphs: string[] }[]; ironwoodUi?: { source: string; text: string }[]; injectedUi?: Record<string, string>; zkDecoyUi?: Record<string, string>; pools?: boolean; prq?: boolean; ncex?: boolean; snap?: boolean; sol?: boolean; swap?: boolean; tnet?: boolean; txn?: boolean; ua?: boolean; mine?: boolean; zal?: boolean; uc?: boolean; ucHub?: boolean; ucNoJump?: boolean; compact?: boolean; boldLinkButtons?: boolean; videoCards?: boolean; sectionHeadings?: boolean; faucets?: boolean; recovery?: boolean; memos?: boolean; tex?: boolean; comm?: boolean; cz?: boolean; gov?: boolean; zcap?: boolean; sec?: boolean; eo?: boolean; amb?: boolean; media?: boolean; pod?: boolean; zcon?: boolean | string; node?: boolean; rpi5?: boolean; rpi4z?: boolean; hz?: boolean; akash?: boolean; akashBtn?: boolean; akashz?: boolean; mig?: boolean; mstake?: boolean; wb?: boolean; nym?: boolean; nymvpn?: boolean; defi?: boolean; vrel?: boolean; vkx?: boolean; vaddr?: boolean; vnet?: boolean; yfrost?: boolean; dtool?: boolean; zips?: boolean; nrpc?: boolean; zenith?: boolean; whz?: boolean; pproc?: boolean; zkdecoy?: boolean; zgo?: boolean; z3zaino?: boolean; zkool?: boolean; btcpay?: boolean; maya?: boolean; redbridge?: boolean; shapeshift?: boolean; free2z?: boolean; usezec?: boolean; keystone?: boolean; ledger?: boolean; brave?: boolean; explorers?: boolean; numberedSteps?: boolean } = {}) {
+  // Russian article prose is authoritative; English editorial rewrites must not replace it.
+  // Other locales retain existing behavior. Localized corrective sections are kept below.
+  const allowEditorial = opts.locale !== "ru";
+  const ironwoodStrings = new Map((opts.ironwoodUi ?? []).map(({ source, text }) => [source, text]));
+  const injected = (key: string, fallback: string) => opts.injectedUi?.[key] ?? fallback;
   const textOf = (n: any): string =>
     n.type === "text" ? n.value : (n.children || []).map(textOf).join("");
   const variantFor = (heading: string): string | null => {
@@ -319,7 +325,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
     };
     renameDiscord(tree);
     const stepCount = { n: 0, leadDone: false };
-    if (opts.pools && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.pools && Array.isArray(tree.children)) {
       // Shielded pools guide: shortcuts, numbered sections, status pills, framed charts and a
       // four-way comparison of the transfer types.
       const rows: any[] = tree.children;
@@ -411,7 +417,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.prq && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.prq && Array.isArray(tree.children)) {
       // Payment request URIs: themed buttons, shortcuts, numbered sections and hairlines between subsections.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -475,7 +481,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.ncex && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.ncex && Array.isArray(tree.children)) {
       // Non-custodial exchanges guide: tidy the top, number the comparison points, add shortcuts.
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -583,7 +589,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         x.children = [{ type: "text", value: m[2] }];
       }
     }
-    if (opts.sol && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.sol && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
@@ -614,7 +620,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.swap && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.swap && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
@@ -659,7 +665,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(at, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.tnet && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.tnet && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
@@ -709,7 +715,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.txn && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.txn && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
@@ -760,7 +766,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(first + (el(rows[first], "guidecallout") ? 1 : 0), 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.ua && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.ua && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
@@ -792,7 +798,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.mine && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.mine && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
@@ -835,7 +841,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(at, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.zal && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zal && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
@@ -910,7 +916,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(at, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items), title: "Command index" }, children: [] });
       }
     }
-    if (opts.uc && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.uc && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const nm = (x: any): string => (x ? (x.type === "element" ? x.tagName : x.type === "mdxJsxFlowElement" || x.type === "mdxJsxTextElement" ? x.name : "") : "") || "";
       const isH = (x: any, tag: string) => nm(x) === tag;
@@ -1042,7 +1048,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (at > -1) rows.splice(at, 0, { type: "element", tagName: "jumpnav", properties: { items: JSON.stringify(items.map(({ k: _k, ...r }: any) => r)) }, children: [] });
       }
     }
-    if (opts.ucHub && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.ucHub && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const nm = (x: any): string => (x ? (x.type === "element" ? x.tagName : x.type === "mdxJsxFlowElement" || x.type === "mdxJsxTextElement" ? x.name : "") : "") || "";
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
@@ -1129,7 +1135,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           }
       }
     }
-    if (opts.comm && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.comm && Array.isArray(tree.children)) {
       // Community links: platform groups as icon cards, regional hubs as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1266,7 +1272,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.gov && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.gov && Array.isArray(tree.children)) {
       // Funding & Governance: lead line, organizations as cards, resources as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1360,7 +1366,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.zcap && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zcap && Array.isArray(tree.children)) {
       // ZCAP: small mascot, votes as link cards, prominent members as initials cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1421,7 +1427,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(pm, (isEl(rows[ui], "ul") ? ui + 1 : pm + 1) - pm);
       }
     }
-    if (opts.sec && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.sec && Array.isArray(tree.children)) {
       // Ecosystem Security: lead + timeline, updates and resources as cards, edit badge removed.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1492,7 +1498,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.eo && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.eo && Array.isArray(tree.children)) {
       // Engineering Office Hours: title first, description as lead, one player + carousel with the whole playlist.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1527,7 +1533,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(insertAt, 0, carousel, button);
       }
     }
-    if (opts.amb && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.amb && Array.isArray(tree.children)) {
       // Global Ambassadors (text page): duties and communities as cards, website as a button.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1638,7 +1644,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
 
       if (lead > -1) rows.splice(lead + 1, 0, ...buttons);
     }
-    if (opts.media && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.media && Array.isArray(tree.children)) {
       // Zcash Media: quote as lead, playlist player replaced by the video carousel.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1658,7 +1664,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         );
       }
     }
-    if (opts.pod && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.pod && Array.isArray(tree.children)) {
       // Podcasts: each playlist entry becomes a show header plus a rail of its latest episodes.
       const rows: any[] = tree.children;
       // Entries may be plain hast elements or raw-HTML (mdx jsx) nodes, so match on either name.
@@ -1708,7 +1714,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (shows.length) rows.splice(ui, 1, ...shows);
       }
     }
-    if (opts.zcon && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zcon && Array.isArray(tree.children)) {
       // Zcon archive: newest edition first, each as a header + description + playlist rail; chips jump between editions.
       const rows: any[] = tree.children;
       const nm = (x: any): string => (x && (x.tagName || x.name)) || "";
@@ -1798,7 +1804,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(first, last - first, nav, ...ordered.map((e) => e.node), cross);
       }
     }
-    if (opts.node && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.node && Array.isArray(tree.children)) {
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h1 = rows.findIndex((x) => isEl(x, "h1"));
@@ -1813,7 +1819,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Troubleshooting", hint: "Common problems", href: "#troubleshooting" },
         ];
         const pre = rows.findIndex((x) => isEl(x, "h2") && /^prerequisites/i.test(textOf(x).trim()));
-        rows.splice(pre > -1 ? pre : firstStep, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(pre > -1 ? pre : firstStep, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
       // Additional resources: bullet list of "Link — description" -> link cards.
       const resH = rows.findIndex((x) => isEl(x, "h2") && /^additional resources/i.test(textOf(x).replace(/#$/, "").trim()));
@@ -1838,7 +1844,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (isEl(rows[i]) && /\[insert current ZecHub donation/i.test(textOf(rows[i]))) rows.splice(i, 1);
       }
     }
-    if (opts.rpi5 && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.rpi5 && Array.isArray(tree.children)) {
       // RPi5 Zebra + lightwalletd + Zingo: numbered steps, no Edit badge, sources as a link list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -1912,7 +1918,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.rpi4z && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.rpi4z && Array.isArray(tree.children)) {
       // Raspberry Pi 4 Zebra guide: the Installation list becomes numbered steps; pointer to the newer full-node guide.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2020,7 +2026,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(lead + 1, 0, note);
       }
     }
-    if (opts.hz && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.hz && Array.isArray(tree.children)) {
       // Hardened Zebra guide: summary bullets as lead lines, setup sections as numbered steps.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2066,7 +2072,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.akash && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.akash && Array.isArray(tree.children)) {
       // Akash zcashd guide (deprecated): callout for the notice, "->" paragraphs as real lists, code blocks with a language.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2149,7 +2155,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       rows.forEach(swapBtn);
     }
-    if (opts.akashz && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.akashz && Array.isArray(tree.children)) {
       // Zebra on Akash: lead, update notice, jump list, port-mapping and warning callouts, real comparison table, resource cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2239,7 +2245,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ]),
       ]);
       const jump = el("jumpnav", {
-        title: "Jump to",
+        title: injected("jumpTo", "Jump to"),
         items: JSON.stringify([
           { label: "Prerequisites", hint: "Wallet and funds", href: "#prerequisites" },
           { label: "Deploy", hint: "Seven steps", href: "#connect-your-wallet" },
@@ -2250,7 +2256,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }, []);
       if (lead > -1) rows.splice(lead + 1, 0, note, jump);
     }
-    if (opts.mig && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.mig && Array.isArray(tree.children)) {
       // zcashd -> Zebra/Zallet migration: bold-only paragraphs become numbered steps and sub-headings.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2331,7 +2337,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       rows.forEach(fixPre);
     }
-    if (opts.mstake && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.mstake && Array.isArray(tree.children)) {
       // Mining & staking privacy: the page ships rainbow cards (emerald/blue/amber/rose); restyle them with the site theme.
       const rows: any[] = tree.children;
       for (let i = rows.length - 1; i >= 0; i--) {
@@ -2395,7 +2401,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       rows.forEach(walkUl);
     }
-    if (opts.wb && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.wb && Array.isArray(tree.children)) {
       // My First Zcash Workbook: numbered sections with a jump list, buttons for the links, creators as cards.
       let rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2462,7 +2468,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
       tree.children = rows;
     }
-    if (opts.pproc && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.pproc && Array.isArray(tree.children)) {
       // Payment processors: the marker paragraph becomes one card per provider; the ZGo warning becomes a notice.
       const rows: any[] = tree.children;
       const mk = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties, children });
@@ -2492,7 +2498,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         h.children = [mk("processorlogo", { logo: c.logo, initial: c.initial, inline: "true" }), ...(h.children || [])];
       }
     }
-    if (opts.whz && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.whz && Array.isArray(tree.children)) {
       // What is ZecHub: marker paragraphs become the buttons, numbers, start cards and video player.
       const rows: any[] = tree.children;
       const mk = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties, children });
@@ -2541,7 +2547,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.zenith && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zenith && Array.isArray(tree.children)) {
       // Zenith installation: videos as a carousel, commands as code blocks, numbered steps, caution notice, jump list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2646,7 +2652,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         { label: "Raspberry Pi", hint: "Graphics driver setup", href: "#raspi-config" },
         { label: "Run", hint: "GUI, TUI or server", href: "#run-zenith" },
       ];
-      if (h1 > -1) rows.splice(h1 + 1, 0, notice, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+      if (h1 > -1) rows.splice(h1 + 1, 0, notice, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
     }
     if (opts.nrpc && Array.isArray(tree.children)) {
       // Node RPC and indexing: no Edit badge, end-of-life notice as a callout, targeted wording fixes pending an upstream PR,
@@ -2654,9 +2660,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // Orchard pool rules: ZIP 258; receivers: ZIP 229 and ZIP 326; getdeprecationinfo: Zebra 6.3.0 release notes; Zaino 0.10.1 release notes.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
-      const el = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties, children });
-      const txt = (value: string) => ({ type: "text", value });
-      const code = (t: string) => el("code", {}, [txt(t)]);
+      const localText = (value: string) => ironwoodStrings.get(value) ?? value;
+      const el = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties: { ...properties, ...(properties.title ? { title: localText(properties.title) } : {}), ...(properties.desc ? { desc: localText(properties.desc) } : {}) }, children });
+      const txt = (value: string) => ({ type: "text", value: localText(value) });
+      const code = (t: string) => el("code", {}, [{ type: "text", value: t }]);
       const link = (t: string, href: string) => el("a", { href, target: "_blank", rel: "noreferrer" }, [txt(t)]);
       const P = (kids: any[], cls: string[] = ["my-5"]) => el("p", { className: cls }, kids);
       const UL = (items: any[][]) => el("ul", { className: ["my-0", "list-disc", "space-y-1.5", "pl-5", "marker:text-slate-400", "dark:marker:text-slate-500"] }, items.map((k) => el("li", {}, k)));
@@ -2671,6 +2678,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         const x = rows[i];
         if (x && (x.type === "mdxJsxFlowElement" || x.type === "element") && JSON.stringify(x).toLowerCase().includes("shields.io/badge/edit")) rows.splice(i, 1);
       }
+      if (allowEditorial) {
       // 1. End-of-life notice.
       const eol = rows.findIndex((x) => isEl(x, "p") && /^zcashd reached end of life/i.test(textOf(x).trim()));
       if (eol > -1) {
@@ -2706,9 +2714,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       };
       fixLi(rows);
+      }
       // 6. NU6.3 sections for operators, placed before "Common mistakes".
       const nu = [
-        el("h2", {}, [txt("Ironwood (NU6.3) for Node Operators")]),
+        el("h2", { id: "ironwood-nu63-for-node-operators" }, [txt("Ironwood (NU6.3) for Node Operators")]),
         P([txt("Network Upgrade 6.3 (NU6.3) activated on mainnet at block 3,428,143 (about 28 July 2026) and introduced the Ironwood shielded pool; ZIP 258 specifies the height. Ironwood uses the Orchard shielded protocol but keeps a separate value pool, with its own note commitment tree, anchor and chain value pool balance. NU6.3 is a consensus upgrade, so a node that does not implement it stops following the chain.")]),
         el("addressgrid", {}, [
           group("Nodes", "cpu", [
@@ -2722,14 +2731,14 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             [txt("Moving value out needs wallet software that supports migration.")],
           ]),
         ]),
-        el("h2", {}, [txt("RPC and Indexer Compatibility After NU6.3")]),
+        el("h2", { id: "rpc-and-indexer-compatibility-after-nu63" }, [txt("RPC and Indexer Compatibility After NU6.3")]),
         P([txt("Pair every component with a release that supports NU6.3 and read each project’s release notes before upgrading. Avoid pinning guidance to a specific historical version, because releases move quickly. Two documented examples:")]),
         UL([
           [txt("Zaino 0.10.1 reports the transparent, lockbox and ironwood pools in "), code("getblockchaininfo"), txt(", and its "), code("chainSupply"), txt(" is the total across all pools. See the "), link("Zaino 0.10.1 release notes", "https://github.com/zingolabs/zaino/releases/tag/0.10.1"), txt(".")],
           [txt("Zebra 6.3.0 rejects blocks whose total chain value pool balance would exceed "), code("MAX_MONEY"), txt(". See the "), link("Zebra 6.3.0 release notes", "https://github.com/ZcashFoundation/zebra/releases/tag/v6.3.0"), txt(".")],
         ]),
         P([txt("Do not rely on the exact field layout of RPC responses for pool balances across versions; check the response of the version you run.")], small),
-        el("h2", {}, [txt("Wallets, Unified Addresses, and Ironwood")]),
+        el("h2", { id: "wallets-unified-addresses-and-ironwood" }, [txt("Wallets, Unified Addresses, and Ironwood")]),
         el("addressgrid", {}, [
           group("Addresses", "shield", [
             [txt("Existing Orchard-protocol receivers remain compatible with Ironwood, so previously shared Unified Addresses can continue receiving payments through NU6.3-compatible wallet software (ZIP 229, ZIP 326).")],
@@ -2741,7 +2750,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             [txt("A transfer that crosses between pools reveals the transferred amount on chain. This does not make the rest of the transaction data public.")],
           ]),
         ]),
-        el("h2", {}, [txt("Check Before You Rely on It")]),
+        el("h2", { id: "check-before-you-rely-on-it" }, [txt("Check Before You Rely on It")]),
         UL([
           [txt("Confirm the current release of Zebra, Zallet, Zaino and any lightwalletd-compatible server on each project’s release page.")],
           [txt("Treat the ports in this guide as Z3 defaults and confirm them against "), code("z3-contract.yaml"), txt(" for your network.")],
@@ -2752,7 +2761,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       rows.splice(cm > -1 ? cm : rows.length, 0, ...nu);
       // 7. Primary sources, before the "Last updated" line.
       const src = [
-        el("h2", {}, [txt("Sources")]),
+        el("h2", { id: "sources" }, [txt("Sources")]),
         UL([
           [link("ZIP 258: Deployment of the NU6.3 Network Upgrade", "https://zips.z.cash/zip-0258")],
           [link("ZIP 229: Version 6 Transaction Format", "https://zips.z.cash/zip-0229"), txt(" and "), link("ZIP 326: NU6.3 Consequences for Wallets", "https://zips.z.cash/zip-0326")],
@@ -2765,17 +2774,17 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const lu = rows.findIndex((x) => isEl(x, "p") && /^last updated/i.test(textOf(x).trim()));
       rows.splice(lu > -1 ? lu : rows.length, 0, ...src);
       const sec = rows.findIndex((x) => isEl(x, "h2") && /^which process answers/i.test(textOf(x).replace(/#$/, "").trim()));
-      if (sec > -1) {
+      if (allowEditorial && sec > -1) {
         const items = [
           { label: "Which process", hint: "Who answers which call", href: "#which-process-answers-which-call" },
           { label: "Regtest", hint: "Practice without syncing", href: "#practice-on-regtest-first" },
           { label: "Indexers", hint: "Zaino and alternatives", href: "#attach-an-indexer" },
           { label: "Ironwood", hint: "What changes for operators", href: "#ironwood-nu63-for-node-operators" },
         ];
-        rows.splice(sec, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(sec, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.zkool && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zkool && Array.isArray(tree.children)) {
       // Zkool multisig: video slide, steps merged into one numbered list per section with the screenshot under its step, blue-framed screenshots.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2893,7 +2902,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         r.properties = { ...(r.properties || {}), dataStep: mm[1] };
       }
     }
-    if (opts.z3zaino && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.z3zaino && Array.isArray(tree.children)) {
       // Zebra + Zaino + zingo-cli: component cards, lead, outdated-guide notice, numbered install steps, monospace commands.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -2976,7 +2985,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (code && !(code.properties?.className || []).some((c: string) => String(c).startsWith("language-"))) code.properties = { ...(code.properties || {}), className: ["language-bash"] };
       }
     }
-    if (opts.zgo && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zgo && Array.isArray(tree.children)) {
       // ZGo payment processor: lead, caution notice, jump list instead of the manual index, features as numbered points, no decorative image.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3061,13 +3070,13 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         { label: "Integrations", hint: "Xero and WooCommerce", href: "#zgo-with-xero" },
         { label: "Common mistakes", hint: "What breaks first setups", href: "#common-mistakes" },
       ];
-      const jump = el("jumpnav", { title: "Jump to", items: JSON.stringify(items) }, []);
+      const jump = el("jumpnav", { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, []);
       if (op > -1) {
         const nx = isEl(rows[op + 1], "ol") ? 2 : 1;
         rows.splice(op, nx, notice, jump);
       } else if (lead > -1) rows.splice(lead + 1, 0, notice, jump);
     }
-    if (opts.btcpay && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.btcpay && Array.isArray(tree.children)) {
       // BTCPay Server + Zcash: lead, jump list instead of the manual index, numbered steps, callouts, link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3113,7 +3122,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Integrate", hint: "API, WooCommerce or button", href: "#integrating-btcpay-server-with-your-website" },
         ];
         const nx = isEl(rows[toc + 1], "ul") ? 2 : 1;
-        rows.splice(toc, nx, el("jumpnav", { title: "Jump to", items: JSON.stringify(items) }, []));
+        rows.splice(toc, nx, el("jumpnav", { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, []));
       }
       // "Step N: Title" becomes a numbered step; other subheadings get a hairline.
       for (let k = 0; k < rows.length; k++) {
@@ -3163,7 +3172,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.maya && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.maya && Array.isArray(tree.children)) {
       // Maya Protocol: compact video card (placed last), differences as numbered points, wallets as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3255,7 +3264,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
     }
-    if (opts.redbridge && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.redbridge && Array.isArray(tree.children)) {
       // red·bridge: notice, features and components as numbered points, milestones as numbered points, updates section.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3360,7 +3369,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(ui, 0, el("h2", {}, [txt("Project updates")]), notice);
       }
     }
-    if (opts.shapeshift && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.shapeshift && Array.isArray(tree.children)) {
       // ShapeShift: lead, jump list, key features as numbered points, numbered steps, v4.0 callout, resources as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3530,7 +3539,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         setP("h3", /^shield your zec/i, "When the ZEC arrives, open your Zcash wallet (Zkool in the screenshot) and use its shield function to move the funds into the shielded pool. Zodl and other wallets offer the same option. Shielded funds keep your balance and future transactions private.");
       }
     }
-    if (opts.free2z && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.free2z && Array.isArray(tree.children)) {
       // Free2Z: lead, jump list, framed screenshots, requirements callout, control labels as numbered points, resources as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3759,7 +3768,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         );
       }
     }
-    if (opts.usezec && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.usezec && Array.isArray(tree.children)) {
       // Using ZEC, privately: lead, jump list, section headings, video cards, callout, resources card.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3847,9 +3856,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         { label: "Transacting", hint: "Habits to avoid", href: "#transacting-privately" },
       ];
       void first;
-      if (h1 > -1) rows.splice(h1 + 1, 0, el("jumpnav", { title: "Jump to", items: JSON.stringify(items) }, []));
+      if (h1 > -1) rows.splice(h1 + 1, 0, el("jumpnav", { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, []));
     }
-    if (opts.keystone && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.keystone && Array.isArray(tree.children)) {
       // Keystone + Zodl (formerly Zashi): rebuilt around the current Zodl instructions, with numbered steps, notices, video cards and link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -3961,7 +3970,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       ];
       rows.splice(0, rows.length, ...out);
     }
-    if (opts.brave && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.brave && Array.isArray(tree.children)) {
       // Brave Wallet + shielded ZEC: lead, requirements callout, jump list, numbered parts, framed screenshots, address types as points, resources.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4071,7 +4080,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ]),
       ]);
       const jump = el("jumpnav", {
-        title: "Jump to",
+        title: injected("jumpTo", "Jump to"),
         items: JSON.stringify([
           { label: "Set up", hint: "Install and add ZEC", href: "#setting-up-brave-wallet" },
           { label: "Receive", hint: "Unified Address", href: "#receiving-shielded-zec-unified-address" },
@@ -4081,7 +4090,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }, []);
       if (lead > -1) rows.splice(lead + 1, 0, note, jump);
     }
-    if (opts.explorers && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.explorers && Array.isArray(tree.children)) {
       // Blockchain explorers: lead, jump list, example cards, numbered concepts, TL;DR callout, explorer cards, visual guide.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4239,11 +4248,12 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         { label: "Explorers", hint: "Zcash block explorers", href: "#zcash-block-explorers" },
       ];
       void h1;
-      if (lead > -1) rows.splice(lead + 1, 0, el("jumpnav", { title: "Jump to", items: JSON.stringify(items) }, []));
+      if (lead > -1) rows.splice(lead + 1, 0, el("jumpnav", { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, []));
     }
     if (opts.zkdecoy && Array.isArray(tree.children)) {
       // ZK vs decoy systems: drop decorative images, lead, quote, comparison table, numbered advantages, update notes, link cards.
       const rows: any[] = tree.children;
+      const ui = (key: string, fallback: string) => opts.zkDecoyUi?.[key] ?? fallback;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const el = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties, children });
       const txt = (value: string) => ({ type: "text", value });
@@ -4278,15 +4288,15 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const cell = (tag: string, t: string) => el(tag, {}, [txt(t)]);
       const row = (a: string, b: string, c: string) => el("tr", {}, [cell("td", a), cell("td", b), cell("td", c)]);
       const table = el("table", {}, [
-        el("thead", {}, [el("tr", {}, [cell("th", ""), cell("th", "Zcash (zero-knowledge proofs)"), cell("th", "Decoy-based (e.g. Monero RingCT)")])]),
+        el("thead", {}, [el("tr", {}, [cell("th", ""), cell("th", ui("zcashColumn", "Zcash (zero-knowledge proofs)")), cell("th", ui("decoysColumn", "Decoy-based (e.g. Monero RingCT)"))])]),
         el("tbody", {}, [
-          row("Core idea", "A zk-SNARK proves a transaction is valid without revealing the sender, receiver or amount.", "Real inputs are mixed with decoys, and range proofs show the amount is spendable."),
-          row("What stays visible", "Shielded transaction details stay confidential.", "Encrypted inputs stay visible, and the flow of transactions between users can still be gathered."),
-          row("Anonymity set", "All transactions that ever occurred in the same shielded pool.", "Depends on the number of real users on the network."),
+          row(ui("coreIdea", "Core idea"), ui("zcashCoreIdea", "A zk-SNARK proves a transaction is valid without revealing the sender, receiver or amount."), ui("decoysCoreIdea", "Real inputs are mixed with decoys, and range proofs show the amount is spendable.")),
+          row(ui("visible", "What stays visible"), ui("zcashVisible", "Shielded transaction details stay confidential."), ui("decoysVisible", "Encrypted inputs stay visible, and the flow of transactions between users can still be gathered.")),
+          row(ui("anonymitySet", "Anonymity set"), ui("zcashAnonymitySet", "All transactions that ever occurred in the same shielded pool."), ui("decoysAnonymitySet", "Depends on the number of real users on the network.")),
         ]),
       ]);
       const h2a = rows.findIndex((x) => isEl(x, "h2"));
-      if (h2a > -1) rows.splice(h2a, 0, el("h2", { id: "at-a-glance" }, [txt("At a glance")]), table);
+      if (h2a > -1) rows.splice(h2a, 0, el("h2", { id: "at-a-glance" }, [txt(ui("atAGlance", "At a glance"))]), table);
       // Important Note becomes a callout, followed by an update note on Monero.
       const inote = rows.findIndex((x) => isEl(x, "p") && /^important note/i.test(textOf(x).trim()));
       if (inote > -1) {
@@ -4297,8 +4307,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           const nx = kids[first];
           if (nx && nx.type === "text") nx.value = String(nx.value).replace(/^\s*:\s*/, "");
         }
-        const mon = el("guidecallout", { title: "Monero is changing" }, [el("p", { className: ["m-0"] }, [txt("This guide describes decoy-based privacy as Monero has used it so far. Monero has been developing FCMP++, a design that replaces ring signatures with a proof over the full set of outputs, so check the official Monero announcements for its current status before relying on this comparison.")])]);
-        rows.splice(inote, 1, el("guidecallout", { title: "Important note" }, [rows[inote]]), mon);
+        const mon = el("guidecallout", { title: ui("moneroChanging", "Monero is changing") }, [el("p", { className: ["m-0"] }, [txt(ui("moneroUpdate", "This guide describes decoy-based privacy as Monero has used it so far. Monero has been developing FCMP++, a design that replaces ring signatures with a proof over the full set of outputs, so check the official Monero announcements for its current status before relying on this comparison."))])]);
+        rows.splice(inote, 1, el("guidecallout", { title: ui("importantNote", "Important note") }, [rows[inote]]), mon);
       }
       // Wording that aged: NU5 is no longer recent.
       for (const r of rows) replaceText(r, "recent NU5 upgrade", "NU5 upgrade (May 2022)");
@@ -4338,20 +4348,20 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           }
         }
         if (items.length) {
-          const pools = el("guidecallout", { title: "Shielded pools after NU6.3" }, [el("p", { className: ["m-0"] }, [txt("Zcash now has more than one shielded pool. Ironwood, introduced by the NU6.3 upgrade (mainnet block 3,428,143), uses the Orchard shielded protocol but keeps its own value pool, and the anonymity set described above applies within a pool. Because Ironwood uses the same protocol as Orchard, it does not require a trusted setup either.")])]);
+          const pools = el("guidecallout", { title: ui("poolTitle", "Shielded pools after NU6.3") }, [el("p", { className: ["m-0"] }, [txt(ui("poolUpdate", "Zcash now has more than one shielded pool. Ironwood, introduced by the NU6.3 upgrade (mainnet block 3,428,143), uses the Orchard shielded protocol but keeps its own value pool, and the anonymity set described above applies within a pool. Because Ironwood uses the same protocol as Orchard, it does not require a trusted setup either."))])]);
           rows.splice(firstOl, summary - firstOl, el("pointlist", {}, items), pools);
         }
       }
       // Reference links become source cards.
       const meta: [string, string, string][] = [
-        ["z.cash/learn", "Zcash: Learn", "Official introduction to Zcash"],
-        ["getmonero.org/get-started", "What is Monero?", "Official introduction to Monero"],
-        ["9s3EbSKDA3o", "Ian Miers at Devcon4", "Talk quoted at the top of this guide"],
-        ["nu5-activates", "NU5 activates on mainnet", "Electric Coin Company blog"],
-        ["XpRzKqEfpP4", "Zooko at the Orchid (priv8) AMA", "Live session on reducing information leaks"],
-        ["zcash-evolution", "The evolution of Zcash", "Electric Coin Company blog"],
-        ["zcash-metrics", "Zcash metrics (archived)", "Wayback Machine snapshot, March 2024"],
-        ["viewing-keys-selective-disclosure", "Viewing keys and selective disclosure", "Electric Coin Company blog"],
+        ["z.cash/learn", ui("zcashLearn", "Zcash: Learn"), ui("zcashIntro", "Official introduction to Zcash")],
+        ["getmonero.org/get-started", ui("moneroTitle", "What is Monero?"), ui("moneroIntro", "Official introduction to Monero")],
+        ["9s3EbSKDA3o", ui("ianTitle", "Ian Miers at Devcon4"), ui("ianDescription", "Talk quoted at the top of this guide")],
+        ["nu5-activates", ui("nu5Title", "NU5 activates on mainnet"), ui("eccBlog", "Electric Coin Company blog")],
+        ["XpRzKqEfpP4", ui("zookoTitle", "Zooko at the Orchid (priv8) AMA"), ui("zookoDescription", "Live session on reducing information leaks")],
+        ["zcash-evolution", ui("evolutionTitle", "The evolution of Zcash"), ui("eccBlog", "Electric Coin Company blog")],
+        ["zcash-metrics", ui("metricsTitle", "Zcash metrics (archived)"), ui("metricsDescription", "Wayback Machine snapshot, March 2024")],
+        ["viewing-keys-selective-disclosure", ui("viewingKeysTitle", "Viewing keys and selective disclosure"), ui("eccBlog", "Electric Coin Company blog")],
       ];
       const rl = rows.findIndex((x) => isEl(x, "p") && /^reference links$/i.test(textOf(x).trim()));
       if (rl > -1) {
@@ -4363,10 +4373,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             return href ? el("communitycard", { name, desc, href, icon: /youtu/.test(href) ? "video" : "file" }, []) : null;
           })
           .filter(Boolean);
-        if (cards.length) rows.splice(rl, rows.length - rl, el("h2", { id: "reference-links" }, [txt("Reference links")]), el("addressgrid", {}, cards));
+        if (cards.length) rows.splice(rl, rows.length - rl, el("h2", { id: "reference-links" }, [txt(ui("references", "Reference links"))]), el("addressgrid", {}, cards));
       }
     }
-    if (opts.zips && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.zips && Array.isArray(tree.children)) {
       // Zcash Improvement Proposals: no Edit badge or banner photo, lead, editors list, ZIP cards, jump list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4431,10 +4441,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Notable ZIPs", hint: "Current proposals", href: "#notable-current-zips" },
           { label: "NU6.3 (Ironwood)", hint: "Network upgrade ZIPs", href: "#nu63-ironwood-zips" },
         ];
-        rows.splice(ed, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(ed, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.dtool && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.dtool && Array.isArray(tree.children)) {
       // Zcash devtool: lead, README link as a button, numbered quick-start steps, security warning as a callout, jump list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4501,7 +4511,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "PCZTs", hint: "Build transactions in steps", href: "#build-transactions-in-steps-with-pczts" },
           { label: "Ironwood", hint: "Move funds from Orchard", href: "#move-funds-from-orchard-to-ironwood" },
         ];
-        const jump = { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] };
+        const jump = { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] };
         if (!dtoolNotice && dtoolNote) dtoolNotice = el("guidecallout", { title: "Not production-ready" }, [el("p", { className: ["m-0"] }, [{ type: "text", value: dtoolNote }])]);
         rows.splice(video, 0, ...(dtoolNotice ? [dtoolNotice] : []), jump);
       }
@@ -4513,7 +4523,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows.splice(vh, 1, el("p", {}, [{ type: "text", value: "A video tutorial on the librustzcash Rust crates, the libraries that zcash-devtool builds on." }]), el("ul", {}, [el("li", {}, [a])]));
       }
     }
-    if (opts.yfrost && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.yfrost && Array.isArray(tree.children)) {
       // Ywallet FROST demo: numbered steps, commands as code blocks, link to the maintained Zkool guide, jump list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4547,10 +4557,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Sign", hint: "Coordinator and participants", href: "#start-coordinator" },
           { label: "Broadcast", hint: "Send the signed transaction", href: "#broadcast-your-transaction-with-ywallet" },
         ];
-        rows.splice(firstH2, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(firstH2, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.vnet && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.vnet && Array.isArray(tree.children)) {
       // Visualizing the Zcash network: no Edit badge, lead, numbered steps, tool and repo link cards, jump list, tips as headings.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4644,15 +4654,16 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Crunchy", hint: "Aggregate the output", href: "#crunchy" },
           { label: "P2P-Viz", hint: "Map the nodes", href: "#p2p-viz" },
         ];
-        rows.splice(firstH2, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(firstH2, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
     if (opts.vaddr && Array.isArray(tree.children)) {
       // Visualizing Zcash addresses: no Edit badge, lead, jump list, Ironwood section, sources as link cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
-      const el = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties, children });
-      const txt = (value: string) => ({ type: "text", value });
+      const localText = (value: string) => ironwoodStrings.get(value) ?? value;
+      const el = (tagName: string, properties: any = {}, children: any[] = []) => ({ type: "element", tagName, properties: { ...properties, ...(properties.title ? { title: localText(properties.title) } : {}), ...(properties.desc ? { desc: localText(properties.desc) } : {}) }, children });
+      const txt = (value: string) => ({ type: "text", value: localText(value) });
       for (let i = rows.length - 1; i >= 0; i--) {
         const x = rows[i];
         if (x && (x.type === "mdxJsxFlowElement" || x.type === "element") && JSON.stringify(x).toLowerCase().includes("shields.io/badge/edit")) rows.splice(i, 1);
@@ -4738,7 +4749,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       ]);
       const note = ["text-sm", "text-slate-500", "dark:text-slate-400", "my-4"];
       const ironwood = [
-        el("h2", {}, [txt("Ironwood and Zcash Addresses")]),
+        el("h2", { id: "ironwood-and-zcash-addresses" }, [txt("Ironwood and Zcash Addresses")]),
         P([txt("Ironwood is the shielded pool activated by Network Upgrade 6.3 (NU6.3) on 28 July 2026, at block 3,428,143. It reuses the Orchard protocol and the same receiver structure, so the upgrade changed where shielded payments arrive without introducing a new address format. Ironwood is a pool, not a fourth type of address.")]),
         el("addressgrid", {}, [
           el("communitygroup", { title: "Orchard \u2014 Legacy Shielded Pool", icon: "coins", wide: "false" }, [
@@ -4763,7 +4774,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           ]),
         ]),
         P([B("Migration depends on your wallet."), txt(" Activation did not move any coins, and the sources reviewed give no migration deadline. Some wallets migrate automatically, some ask you to start a manual migration, and some have not added Ironwood support. The amount crossing from Orchard to Ironwood is public on the blockchain, while senders and recipients stay private.")]),
-        el("h2", {}, [txt("Why was Ironwood introduced?")]),
+        el("h2", { id: "why-was-ironwood-introduced" }, [txt("Why was Ironwood introduced?")]),
         P([txt("In 2026, a critical soundness vulnerability was found in the original Orchard shielded pool and reported responsibly. It concerned the integrity of the money supply, not the confidentiality of shielded transaction data. The flaw was fixed in June 2026, and Ironwood was introduced as part of the network\u2019s response. Here is what is, and is not, established:")]),
         el("addressgrid", {}, [
           el("communitygroup", { title: "The flaw", icon: "cpu", wide: "false" }, [P([txt("A missing constraint in the Orchard proof circuit could, under certain conditions, have let an attacker create invalid shielded value without the proof system detecting it. It did not affect the privacy of funds in any pool.")], ["m-0"])]),
@@ -4798,7 +4809,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         rows[srcGrid].children.push(...extra.map((e) => el("communitycard", { ...e, icon: "globe" })));
       }
       const first = rows.findIndex((x) => isEl(x, "h2"));
-      if (first > -1) {
+      if (allowEditorial && first > -1) {
         const items = [
           { label: "Address Types", hint: "Transparent, Sapling, unified", href: "#types-of-zcash-addresses" },
           { label: "UA Receivers", hint: "Combinations of receivers", href: "#unified-address-receivers" },
@@ -4806,10 +4817,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Why Ironwood?", hint: "The Orchard vulnerability", href: "#why-was-ironwood-introduced" },
           { label: "Sources", hint: "Further reading", href: "#sources" },
         ];
-        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.vkx && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.vkx && Array.isArray(tree.children)) {
       // Viewing key export guide: no Edit badge, lead paragraph, jump list.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4835,10 +4846,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "Zkool GraphQL", hint: "Option 1, step by step", href: "#option-1-zkool-graphql" },
           { label: "zingo-cli", hint: "Option 2, command line", href: "#option-2-zingo-cli" },
         ];
-        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.vrel && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.vrel && Array.isArray(tree.children)) {
       // Verifying releases: no Edit badge, numbered steps, "verified against" line as a note.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4876,7 +4887,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       fixCode(rows);
     }
-    if (opts.defi && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.defi && Array.isArray(tree.children)) {
       // Zcash in DeFi: no Edit badge, jump list before the first protocol section.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -4959,15 +4970,15 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const first = rows.findIndex((x) => isEl(x, "h2"));
       if (first > -1) {
         const items = [
-          { label: "NEAR Intents", hint: "Fee-free cross-chain swaps", href: "#near-intents" },
+          { label: "NEAR Intents", hint: injected("defiFeeFree", "Fee-free cross-chain swaps"), href: "#near-intents" },
           { label: "Solana", hint: "Kamino, Meteora, Orca, Raydium", href: "#kamino" },
-          { label: "THORChain", hint: "Native ZEC liquidity", href: "#thorchain-thorswap" },
+          { label: "THORChain", hint: injected("defiNativeLiquidity", "Native ZEC liquidity"), href: "#thorchain-thorswap" },
           { label: "Base (cbZEC)", hint: "Aerodrome, Uniswap, Morpho", href: "#using-cbzec-on-defi-base" },
         ];
-        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.ledger && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.ledger && Array.isArray(tree.children)) {
       // Ledger shielded ZEC guide: refreshed dates, device list and a migration notice for the legacy app.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -5028,7 +5039,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         );
       }
     }
-    if (opts.nymvpn && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.nymvpn && Array.isArray(tree.children)) {
       // Nym VPN overview: lead, action buttons, use-case cards, install-guide cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -5042,8 +5053,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const lead = rows.findIndex((x, i) => i > h1 && isEl(x, "p"));
       if (lead > -1) {
         rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
-        rows[lead].children = [{ type: "text", value: "Nym is a decentralized mixnet that protects network metadata. It separates your source and destination IP addresses, so messaging, file transfers, payments and web browsing cannot easily be linked back to you. The software is free and open source, and the network is run by independent nodes around the world." }];
-        rows.splice(lead + 1, 0, el("p", {}, [{ type: "text", value: "NymVPN, built on the mixnet, accepts payment in shielded ZEC." }]));
+        rows[lead].children = [{ type: "text", value: injected("nymLead", "Nym is a decentralized mixnet that protects network metadata. It separates your source and destination IP addresses, so messaging, file transfers, payments and web browsing cannot easily be linked back to you. The software is free and open source, and the network is run by independent nodes around the world.") }];
+        rows.splice(lead + 1, 0, el("p", {}, [{ type: "text", value: injected("nymPayment", "NymVPN, built on the mixnet, accepts payment in shielded ZEC.") }]));
         let btnRow = lead + 2;
         while (rows[btnRow] && rows[btnRow].type === "text" && !String(rows[btnRow].value).trim()) btnRow++;
         if (isEl(rows[btnRow], "p")) {
@@ -5087,7 +5098,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (cards.length) rows.splice(inst + 1, j - inst - 1, el("communitygrid", {}, cards));
       }
     }
-    if (opts.nym && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.nym && Array.isArray(tree.children)) {
       // Nym mixnet guide: lead, jump list, source lists as quiet panels, settings path as a code line.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -5156,10 +5167,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           { label: "System-level NymVPN", hint: "Step-by-step fallback", href: "#fallback-system-level-nymvpn" },
           { label: "Trade-offs", hint: "Speed, mobile, checklist", href: "#performance-and-timeout-trade-offs" },
         ];
-        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
+        rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: injected("jumpTo", "Jump to"), items: JSON.stringify(items) }, children: [] });
       }
     }
-    if (opts.cz && Array.isArray(tree.children)) {
+    if (allowEditorial && opts.cz && Array.isArray(tree.children)) {
       // Cypherpunk Zero: new hero art, governance/resources as link cards, supply split as stat cards.
       const rows: any[] = tree.children;
       const isEl = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
@@ -5324,7 +5335,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           }
         }
         // TEX page: subheadings, lead paragraph, flow diagram and a wallets button.
-        if (opts.tex && n.type === "element") {
+        if (allowEditorial && opts.tex && n.type === "element") {
           const t = textOf(n).trim();
           if (
             ["p", "h4", "h5", "h6", "h3"].includes(n.tagName) &&
@@ -5469,7 +5480,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
                     // A bare link to this wiki gets the one-line description the other entries have.
                     const kidsLi = (li.children || []).filter((c: any) => !(c.type === "text" && !String(c.value).trim()));
                     if (kidsLi.length === 1 && kidsLi[0].type === "element" && kidsLi[0].tagName === "a" && /^https?:\/\/(www\.)?zechub\.wiki\/?$/i.test(String(kidsLi[0].properties?.href || "")) && /^zechub wiki$/i.test(textOf(kidsLi[0]).trim())) {
-                      li.children.push({ type: "text", value: "Guides, tutorials and documentation for Zcash." });
+                      li.children.push({ type: "text", value: injected("wikiDescription", "Guides, tutorials and documentation for Zcash.") });
                     }
                   }
                 }
@@ -5531,7 +5542,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               kids.splice(i, j - i + 1, {
                 type: "element",
                 tagName: "guidecallout",
-                properties: { title: "Security and responsibility" },
+                properties: { title: injected("recoverySafety", "Security and responsibility") },
                 children: body.children,
               });
               continue;
@@ -5794,6 +5805,14 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
     };
     walk(tree);
+    if (opts.locale === "ru" && opts.notices?.length && Array.isArray(tree.children)) {
+      const notices = opts.notices.map(({ title, paragraphs }) => ({
+        type: "element", tagName: "guidecallout", properties: { title },
+        children: paragraphs.map((value) => ({ type: "element", tagName: "p", properties: {}, children: [{ type: "text", value }] })),
+      }));
+      const titleAt = tree.children.findIndex((node: any) => node.type === "element" && node.tagName === "h1");
+      tree.children.splice(titleAt + 1, 0, ...notices);
+    }
   };
 }
 
@@ -5939,6 +5958,7 @@ export default async function Page(props: {
   // Server-side dictionary load so the research index/series chrome renders in
   // the active locale (the surrounding page is a server component).
   const dict = (await getDictionary(locale)) as Record<string, any>;
+  const MdxComponents = createMdxComponents(dict?.articleUi, locale);
   const r = dict?.pages?.research ?? {};
 
   // Localized side-menu titles (content-repo manifest), passed to <SideMenu>
@@ -6010,6 +6030,7 @@ export default async function Page(props: {
 
       return (
         <MdxContainer
+          strings={dict?.articleUi}
           hasSideMenu={false}
           sideMenu={null}
           roots={roots}
@@ -6135,6 +6156,7 @@ export default async function Page(props: {
 
       return (
         <MdxContainer
+          strings={dict?.articleUi}
           hasSideMenu={false}
           sideMenu={null}
           roots={roots}
@@ -6623,6 +6645,7 @@ export default async function Page(props: {
     titles: menuTitles,
     enTitles: enMenuTitles,
     menuLabels: dict?.menuLabels ?? {},
+    rootLabel: dict?.articleUi?.wiki ?? "Wiki",
   });
 
   if (!markdown) {
@@ -6646,6 +6669,7 @@ export default async function Page(props: {
     if (slug.length === 1 && slug[0] === "glossary-and-faqs" && locale === routing.defaultLocale) {
       return (
         <MdxContainer
+          strings={dict?.articleUi}
           hasSideMenu={showSideMenu}
           sideMenu={
             showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
@@ -6660,6 +6684,7 @@ export default async function Page(props: {
     }
     return (
       <MdxContainer
+          strings={dict?.articleUi}
         hasSideMenu={showSideMenu}
         sideMenu={
           showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
@@ -6671,7 +6696,7 @@ export default async function Page(props: {
       >
         <div className="px-6 py-12 text-center">
           <h1 className="text-5xl font-bold mb-6 capitalize">
-            {slug[0].replace(/-/g, " ")}
+            {breadcrumbTrail.at(-1)?.label ?? slug[0].replace(/-/g, " ")}
           </h1>
           <p className="text-xl text-muted-foreground">
             {dict?.pages?.browseSidebar ??
@@ -6723,6 +6748,11 @@ export default async function Page(props: {
             zenith: slug[0] === "guides" && slug[1] === "zenith-installation",
             whz: slug[0] === "start-here" && slug[1] === "what-is-zechub",
             pproc: slug[0] === "using-zcash" && slug[1] === "payment-processors",
+            locale,
+            notices: dict?.articleUi?.notices?.[slug.join("/")],
+            ironwoodUi: locale === "ru" ? dict?.articleUi?.ironwood : undefined,
+            injectedUi: dict?.articleUi?.injected,
+            zkDecoyUi: dict?.articleUi?.zkDecoy,
             zkdecoy: slug[0] === "guides" && slug[1] === "zero-knowledge-vs-decoys",
             zgo: slug[0] === "guides" && slug[1] === "zgo-payment-processor",
             z3zaino: slug[0] === "guides" && slug[1] === "zingolib-and-zaino-tutorial",
@@ -6777,6 +6807,7 @@ export default async function Page(props: {
             zcon: slug[0] === "zcash-community" && (slug[1] === "zcon-archive" ? "archive" : slug[1] === "zcon-vozes" ? "vozes" : false),
           },
         ],
+        [rehypeRussianHeadingAnchors, { locale, contentPath: contentUrl }],
         rehypePruneShortJumpNav,
       ],
   };
@@ -6842,6 +6873,7 @@ export default async function Page(props: {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
       <MdxContainer
+          strings={dict?.articleUi}
         hasSideMenu={showSideMenu}
         sideMenu={
           showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
@@ -6865,9 +6897,9 @@ export default async function Page(props: {
         }
       >
         <Suspense
-          fallback={<span className="text-center text-3xl">Loading...</span>}
+          fallback={<span className="text-center text-3xl">{dict?.articleUi?.loading ?? "Loading..."}</span>}
         >
-          {editUrl ? <EditPageLink href={editUrl} /> : null}
+          {editUrl ? <EditPageLink href={editUrl} strings={dict?.articleUi} /> : null}
           <MDXRemote
             source={mdxSource}
             components={MdxComponents}
@@ -6875,12 +6907,14 @@ export default async function Page(props: {
           />
           {showSideMenu && slug.length === 2 ? (
             <ContinueReading
+              locale={locale}
               folder={slug[0]}
               slug={(slug[slug.length - 1] ?? "").toLowerCase()}
               roots={roots}
               titles={menuTitles}
               enTitles={enMenuTitles}
               strings={dict?.sideMenu?.continueReading}
+              groupLabels={dict?.frontend?.readingNextGroup}
             />
           ) : null}
           <MdxReady />

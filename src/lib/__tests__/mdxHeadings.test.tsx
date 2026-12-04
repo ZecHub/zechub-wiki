@@ -1,6 +1,8 @@
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {}, locale: "en" }) }));
+
 import React, { ComponentType, HTMLProps, ReactNode } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import MdxComponents from "@/components/MdxComponents/MdxComponent";
+import MdxComponents, { createMdxComponents } from "@/components/MdxComponents/MdxComponent";
 
 // Heading tests do not need the routing, content-fetching or video runtimes.
 jest.mock("@/i18n/navigation", () => ({ Link: () => null }));
@@ -104,4 +106,34 @@ it("lets a table-of-contents link find and scroll to an emphasized heading", () 
   fireEvent.click(link);
 
   expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+});
+
+
+it("localizes the section-link label without changing an explicit anchor", () => {
+  const Heading = createMdxComponents({ linkToSection: "Ссылка на этот раздел" }).h2 as ComponentType<HTMLProps<HTMLHeadingElement>>;
+  render(<Heading id="existing-anchor">Русский заголовок</Heading>);
+  expect(screen.getByRole("link", { name: "Ссылка на этот раздел" })).toHaveAttribute("href", "#existing-anchor");
+  expect(screen.getByRole("heading")).toHaveAttribute("id", "existing-anchor");
+});
+
+
+it.each([{ "data-step": "1" }, { "data-pill": "Активен" }])("preserves an explicit h3 anchor in decorated headings: %j", (decoration) => {
+  const Heading = MdxComponents.h3 as ComponentType<HTMLProps<HTMLHeadingElement>>;
+  render(<Heading id="existing-step" {...decoration}>Русский раздел</Heading>);
+  expect(screen.getByRole("heading")).toHaveAttribute("id", "existing-step");
+});
+
+
+it("scrolls an encoded Cyrillic link to its Unicode heading", () => {
+  const localized = createMdxComponents({}, "ru");
+  const Heading = localized.h2 as ComponentType<HTMLProps<HTMLHeadingElement>>;
+  const Anchor = localized.a as ComponentType<HTMLProps<HTMLAnchorElement>>;
+  render(<><Heading>Частые вопросы</Heading><Anchor href="#%D1%87%D0%B0%D1%81%D1%82%D1%8B%D0%B5-%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B">Перейти</Anchor></>);
+  const heading = screen.getByRole("heading");
+  const scrollIntoView = jest.fn();
+  heading.scrollIntoView = scrollIntoView;
+  const link = screen.getByRole("link", { name: "Перейти" });
+  expect(link).toHaveAttribute("href", "#частые-вопросы");
+  fireEvent.click(link);
+  expect(scrollIntoView).toHaveBeenCalled();
 });

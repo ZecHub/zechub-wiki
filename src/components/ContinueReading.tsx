@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { readingNeighbors, type TrailEntry } from "@/constants/readingPaths";
-import { menuLabelFor } from "@/lib/menuLabel";
+import { getSideMenuLabel } from "@/lib/sideMenuLabel";
 
 type Props = {
   folder: string;
@@ -9,16 +9,18 @@ type Props = {
   titles?: Record<string, string>;
   enTitles?: Record<string, string>;
   strings?: { heading?: string; previous?: string; next?: string; nextStep?: string };
+  groupLabels?: Record<string, string>;
+  locale?: string;
 };
 
 // "Continue reading" cards at the end of a page that belongs to an ordered group of the side menu
 // (see src/constants/readingPaths.ts). Renders nothing for every other page.
-export default function ContinueReading({ folder, slug, roots, titles, enTitles, strings }: Props) {
+export default function ContinueReading({ folder, slug, roots, titles, enTitles, strings, groupLabels, locale = "en" }: Props) {
   const items = roots.filter((r) => typeof r === "string" && r.endsWith(".md")).map((r) => r.slice(0, -3));
   const { prev, next, step } = readingNeighbors(folder, items, slug);
   if (!prev && !next && !step) return null;
 
-  const label = (e: TrailEntry) => menuLabelFor(e.item, titles, enTitles);
+  const label = (e: TrailEntry) => getSideMenuLabel(e.item, titles ?? {}, enTitles ?? {}, locale);
   const card = (e: TrailEntry, caption: string, align: "start" | "end") => (
     <Link
       href={`${e.href}#content`}
@@ -52,7 +54,7 @@ export default function ContinueReading({ folder, slug, roots, titles, enTitles,
               className="group block h-full rounded-2xl border border-brand/40 bg-brand/5 p-4 shadow-sm transition-colors hover:border-brand hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-brand/40 dark:bg-brand/10 dark:hover:bg-brand/15"
             >
               <span className="block text-end text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-                {strings?.nextStep ?? "Next step"} · {step.group} →
+                {strings?.nextStep ?? "Next step"} · {groupLabels?.[step.group] ?? step.group} →
               </span>
               <span className="mt-1 block text-end text-base font-medium text-brand group-hover:underline dark:text-brand-soft">
                 {label(step.entry)}

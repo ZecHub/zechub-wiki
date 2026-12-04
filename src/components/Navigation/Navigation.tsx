@@ -472,7 +472,7 @@ const FlyoutLinkItem = ({
           prefetch
           href={link.path ?? "#"}
           onClick={onLinkClick}
-          className={`flex w-full items-center gap-2.5 ${ROW}`}
+          className={`flex min-w-0 w-full items-center gap-2.5 [overflow-wrap:anywhere] ${ROW}`}
           {...(link.newTab && { target: "_blank", rel: "noopener noreferrer" })}
         >
           {(link.icon || matchIcons(parentItem.name, link.name)) && (
@@ -522,7 +522,7 @@ const FlyoutLinkItem = ({
         }}
         className={`flex w-full cursor-pointer items-center justify-between gap-2 text-start ${ROW}`}
       >
-        <span className="flex items-center gap-2.5">
+        <span className="flex min-w-0 items-center gap-2.5 [overflow-wrap:anywhere]">
           {(link.icon || matchIcons(parentItem.name, link.name)) && (
             <Icon
               icon={link.icon ?? matchIcons(parentItem.name, link.name)}
@@ -547,7 +547,7 @@ const FlyoutLinkItem = ({
               key={`${child.name}-${idx}`}
               href={child.path ?? "#"}
               onClick={onLinkClick}
-              className={`flex w-full items-center gap-2.5 ${ROW}`}
+              className={`flex min-w-0 w-full items-center gap-2.5 [overflow-wrap:anywhere] ${ROW}`}
               {...(child.newTab && {
                 target: "_blank",
                 rel: "noopener noreferrer",
@@ -576,10 +576,12 @@ const GroupedLinks = ({
   item,
   t,
   onLinkClick,
+  singleColumn = false,
 }: {
   item: (typeof navigations)[number];
   t: any;
   onLinkClick: () => void;
+  singleColumn?: boolean;
 }) => {
   const links = item.links ?? [];
   const sections = menuSections[item.name];
@@ -632,6 +634,10 @@ const GroupedLinks = ({
   const rest = links.filter((l) => !used.has(l.name));
   if (rest.length > 0) blocks.push({ title: "More", links: rest });
   const shown = blocks.filter((b) => b.links.length > 0);
+
+  if (singleColumn) {
+    return <div className="flex min-w-0 flex-col gap-6">{shown.map(renderBlock)}</div>;
+  }
 
   if (shown.length === 1) {
     const b = shown[0];
@@ -1259,7 +1265,7 @@ const DRAWER_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 const ShortcutGlyph = ({ svg }: { svg: React.ReactNode }) => (
   <span
     aria-hidden="true"
-    className="block h-4 w-4 text-brand dark:text-brand-soft [&_svg]:h-full [&_svg]:w-full"
+    className="block h-4 w-4 shrink-0 text-brand dark:text-brand-soft [&_svg]:h-full [&_svg]:w-full"
   >
     {svg}
   </span>
@@ -1274,7 +1280,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   const rowCls =
     "flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2.5 text-left text-[15px] font-medium text-slate-800 transition-colors hover:border-brand/30 hover:bg-brand/10 dark:text-slate-100";
   const shortcutCls =
-    "flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
+    "flex min-w-0 items-center gap-2 [overflow-wrap:anywhere] rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
 
   if (active) {
     return (
@@ -1289,7 +1295,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             {t.navigation?.back || "Back"}
           </button>
           <SheetClose
-            aria-label="Close menu"
+            aria-label={t.frontend?.accessible?.["Close menu"] ?? "Close menu"}
             className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-brand/10 hover:text-brand dark:text-slate-300"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -1299,7 +1305,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           {getTranslatedLabel(active.name, active.label, t, active.label)}
         </p>
         <div className="flex flex-col gap-4 pb-8">
-          <GroupedLinks item={active} t={t} onLinkClick={closeMenu} />
+          <GroupedLinks item={active} t={t} onLinkClick={closeMenu} singleColumn />
         </div>
       </div>
     );
@@ -1352,7 +1358,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <Link href="/" onClick={closeMenu} aria-label="ZecHub home" className="flex items-center gap-3">
+        <Link href="/" onClick={closeMenu} aria-label={t.frontend?.accessible?.["ZecHub home"] ?? "ZecHub home"} className="flex items-center gap-3">
           {/* The blue logo disappears on the navy drawer, so dark mode gets the white one. */}
           <span className="dark:hidden"><Logo /></span>
           <span className="hidden dark:block"><Logo theme /></span>
@@ -1361,13 +1367,13 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
           </span>
         </Link>
         <SheetClose
-          aria-label="Close menu"
+          aria-label={t.frontend?.accessible?.["Close menu"] ?? "Close menu"}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-brand/10 hover:text-brand dark:text-slate-300"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </SheetClose>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {NAV_SHORTCUTS.map((s) =>
           s.external ? (
             <Link
@@ -1380,22 +1386,22 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
               className={shortcutCls}
             >
               <ShortcutGlyph svg={s.svg} />
-              {s.label}
+              {t.frontend?.drawer?.[s.label] ?? s.label}
             </Link>
           ) : (
             <Link key={s.href} prefetch href={s.href} onClick={closeMenu} className={shortcutCls}>
               <ShortcutGlyph svg={s.svg} />
-              {s.label}
+              {t.frontend?.drawer?.[s.label] ?? s.label}
             </Link>
           ),
         )}
       </div>
-      <nav aria-label="Sections">
-        <p className={groupLabel}>Explore</p>
+      <nav aria-label={t.frontend?.accessible?.["Sections"] ?? "Sections"}>
+        <p className={groupLabel}>{t.frontend?.drawer?.Explore ?? "Explore"}</p>
         <div className="flex flex-col gap-1">{sections.map(renderRow)}</div>
       </nav>
-      <nav aria-label="Pages">
-        <p className={groupLabel}>Pages</p>
+      <nav aria-label={t.frontend?.drawer?.Pages ?? "Pages"}>
+        <p className={groupLabel}>{t.frontend?.drawer?.Pages ?? "Pages"}</p>
         <div className="flex flex-col gap-1">{pages.map(renderRow)}</div>
       </nav>
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 pb-8 dark:border-white/10">
@@ -1408,7 +1414,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             <Button
               variant="ghost"
               size="sm"
-              aria-label="Toggle theme"
+              aria-label={t.frontend?.accessible?.["Toggle theme"] ?? "Toggle theme"}
               onClick={() => setTheme(!isDark ? "dark" : "light")}
               className="cursor-pointer p-2"
             >
@@ -1512,15 +1518,18 @@ const IconTab = ({
 // The four icon shortcuts (Dashboard, Visualizer, Builders, Bounties), shown in
 // the top bar on wide screens. Glyphs come from the shared NAV_SHORTCUTS list —
 // the same set the mobile drawer tiles use — so both surfaces stay identical.
-const NavShortcuts = () => (
-  <div className="flex items-center gap-1">
-    {NAV_SHORTCUTS.map((s) => (
-      <IconTab key={s.href} href={s.href} label={s.label} external={s.external}>
-        <span className="block h-5 w-5 [&_svg]:h-full [&_svg]:w-full">{s.svg}</span>
-      </IconTab>
-    ))}
-  </div>
-);
+const NavShortcuts = () => {
+  const { t } = useLanguage();
+  return (
+    <div className="flex items-center gap-1">
+      {NAV_SHORTCUTS.map((s) => (
+        <IconTab key={s.href} href={s.href} label={t.frontend?.drawer?.[s.label] ?? s.label} external={s.external}>
+          <span className="block h-5 w-5 [&_svg]:h-full [&_svg]:w-full">{s.svg}</span>
+        </IconTab>
+      ))}
+    </div>
+  );
+};
 
 const TopTabs = () => {
   const { t } = useLanguage();
@@ -1531,7 +1540,7 @@ const TopTabs = () => {
   const noop = () => {};
   return (
     <nav
-      aria-label="Main"
+      aria-label={t.frontend?.accessible?.["Main"] ?? "Main"}
       className="relative mx-4 hidden min-w-0 flex-1 items-center justify-center gap-3 font-[family-name:var(--font-heading)] text-sm min-[1180px]:flex xl:gap-6"
     >
       {menus.map((item) => (
@@ -1634,7 +1643,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                 have them in the menu drawer and the footer. */}
             <div className="hidden min-[1320px]:flex items-center gap-1">
               <DonationBtn />
-              <IconTab href="https://zechub.store/" label="Shop" external>
+              <IconTab href="https://zechub.store/" label={t.navigation?.shop ?? "Shop"} external>
                 <ShoppingBag aria-hidden="true" className="h-5 w-5" />
               </IconTab>
             </div>
@@ -1647,8 +1656,8 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <button
               type="button"
               onClick={() => setOpenSearch(true)}
-              aria-label="Search the wiki or ask ZecHub AI"
-              title={`Search (${isMac ? "⌘K" : "Ctrl K"})`}
+              aria-label={t.frontend?.accessible?.["Search the wiki or ask ZecHub AI"] ?? "Search the wiki or ask ZecHub AI"}
+              title={`${t.common?.search ?? "Search"} (${isMac ? "⌘K" : "Ctrl K"})`}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <Search aria-hidden="true" className="h-4 w-4" />
@@ -1656,7 +1665,9 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <button
               type="button"
               onClick={() => setTheme(!isDark ? "dark" : "light")}
-              aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={mounted && isDark
+                ? t.frontend?.accessible?.["Switch to light theme"] ?? "Switch to light theme"
+                : t.frontend?.accessible?.["Switch to dark theme"] ?? "Switch to dark theme"}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-[1180px]:hidden"
             >
               {mounted && isDark ? <Sun aria-hidden="true" className="h-4 w-4" /> : <Moon aria-hidden="true" className="h-4 w-4" />}
@@ -1674,7 +1685,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                     <Button
                       variant="ghost"
                       size="sm"
-                      aria-label="Open menu"
+                      aria-label={t.frontend?.accessible?.["Open menu"] ?? "Open menu"}
                       data-nav-menu-button
                       className="p-2 hover:bg-nav-hover-bg cursor-pointer hover:text-black dark:hover:text-white"
                     >
@@ -1693,7 +1704,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
                   variant="ghost"
                   size="sm"
                   className="p-2"
-                  aria-label="Open menu"
+                  aria-label={t.frontend?.accessible?.["Open menu"] ?? "Open menu"}
                 >
                   <Menu className="h-6 w-6" />
                 </Button>

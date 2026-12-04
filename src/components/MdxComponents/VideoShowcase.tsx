@@ -1,5 +1,7 @@
 "use client";
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { useState } from "react";
 import { Play } from "lucide-react";
 
@@ -33,6 +35,7 @@ function Thumb({ id, className = "" }: { id: string; className?: string }) {
 
 // Featured player with a playlist beside it (below it on small screens).
 export default function VideoShowcase(props: Record<string, unknown>) {
+  const { ui } = useArticleUi();
   const videos = parseVideos(props.videos);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -46,7 +49,7 @@ export default function VideoShowcase(props: Record<string, unknown>) {
 
   return (
     <section
-      aria-label="Featured videos"
+      aria-label={ui("featuredVideos", "Featured videos")}
       className="not-prose my-8 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03]"
     >
       <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_18rem]">
@@ -66,7 +69,7 @@ export default function VideoShowcase(props: Record<string, unknown>) {
               <button
                 type="button"
                 onClick={() => setPlaying(true)}
-                aria-label={`Play video: ${current.title}`}
+                aria-label={ui("playVideo", "Play video: {title}", { title: current.title })}
                 className="group absolute inset-0 block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <Thumb id={current.id} className="h-full w-full" />
@@ -85,7 +88,7 @@ export default function VideoShowcase(props: Record<string, unknown>) {
         <div className="relative min-h-0 min-w-0 border-t border-slate-200 dark:border-white/10 md:border-l md:border-t-0">
           <ul
             className="m-0 flex list-none gap-2 overflow-x-auto p-3 md:absolute md:inset-0 md:flex-col md:overflow-y-auto md:overflow-x-hidden"
-            aria-label="Playlist"
+            aria-label={ui("playlist", "Playlist")}
           >
             {videos.map((v, i) => (
               <li key={v.id} className="m-0 shrink-0 p-0 max-md:w-56 md:shrink">

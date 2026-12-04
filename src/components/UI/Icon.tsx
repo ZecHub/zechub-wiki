@@ -35,7 +35,7 @@ export function Icon({ className, size = "small", icon, ...rest }: Props) {
     return (
       <img
         src={src}
-        alt="icon"
+        alt=""
         className={className}
         style={{ width: iconSize, height: iconSize }}
         {...(rest as React.ImgHTMLAttributes<HTMLImageElement>)}

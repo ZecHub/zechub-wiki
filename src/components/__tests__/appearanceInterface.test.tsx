@@ -1,3 +1,5 @@
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {}, locale: "en" }) }));
+
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ColorThemePicker from "@/components/ColorThemePicker";

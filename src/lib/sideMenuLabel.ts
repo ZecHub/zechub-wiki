@@ -1,4 +1,5 @@
 import { getName } from "@/lib/helpers";
+import { menuLabelFor } from "@/lib/menuLabel";
 
 const DUPLICATE_BASICS_TITLES: Record<string, string> = {
   zec_use_cases: "ZEC Use Cases",
@@ -10,12 +11,14 @@ const DUPLICATE_BASICS_TITLES: Record<string, string> = {
 const usableTitle = (value: unknown): string | undefined =>
   typeof value === "string" && value.trim() ? value.trim() : undefined;
 
-/** Prefer localized, then English, then filename labels regardless of length. */
+/** Keep the shared filename fallback; only Russian uses reviewed long titles. */
 export function getSideMenuLabel(
   item: string,
   titles: Record<string, string>,
   enTitles: Record<string, string>,
+  locale = "en",
 ): string {
+  if (locale !== "ru") return menuLabelFor(item, titles, enTitles);
   const key = item.replace(/^site\//, "") + ".md";
   const titled = usableTitle(titles[key]) ?? usableTitle(enTitles[key]);
   // Preserve the existing workaround for two copied English H1s. A genuine

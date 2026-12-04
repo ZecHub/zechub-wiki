@@ -1,5 +1,7 @@
 'use client';
 
+import { useArticleUi } from "@/hooks/useArticleUi";
+
 import { Search } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -13,6 +15,7 @@ const focusRing =
 type Stats = { shown: number; total: number; byLetter: Record<string, number> };
 
 export default function LibraryTools({ letters = "" }: { letters?: string }) {
+  const { ui } = useArticleUi();
   const list = useMemo(
     () => String(letters).split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
     [letters],
@@ -58,15 +61,15 @@ export default function LibraryTools({ letters = "" }: { letters?: string }) {
   const status = !stats
     ? ""
     : !filtering
-      ? `${stats.total} terms`
+      ? ui("termCount", "{count} terms", { count: stats.total })
       : stats.shown > 0
-        ? `${stats.shown} of ${stats.total} terms`
-        : `No terms match "${query.trim()}".`;
+        ? ui("filteredTermCount", "{shown} of {total} terms", { shown: stats.shown, total: stats.total })
+        : ui("noTerms", 'No terms match "{query}".', { query: query.trim() });
 
   return (
     <div ref={rootRef} className="not-prose my-6">
       <label htmlFor="library-filter" className="sr-only">
-        Filter terms and definitions
+        {ui("filterTerms", "Filter terms and definitions")}
       </label>
       <div className="relative">
         <Search
@@ -78,7 +81,7 @@ export default function LibraryTools({ letters = "" }: { letters?: string }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter terms and definitions"
+          placeholder={ui("filterTerms", "Filter terms and definitions")}
           autoComplete="off"
           className={`w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 dark:border-white/15 dark:bg-white/5 dark:text-white ${focusRing}`}
         />
@@ -86,7 +89,7 @@ export default function LibraryTools({ letters = "" }: { letters?: string }) {
       <p aria-live="polite" className="m-0 mt-2 min-h-[1.25rem] text-sm text-slate-500 dark:text-slate-400">
         {status}
       </p>
-      <nav aria-label="Jump to a letter" className="mt-3">
+      <nav aria-label={ui("jumpToLetter", "Jump to a letter")} className="mt-3">
         <ul className="m-0 flex list-none flex-nowrap gap-1.5 overflow-x-auto p-0 pb-1 [scrollbar-width:none] imd:flex-wrap imd:overflow-visible imd:pb-0 [&::-webkit-scrollbar]:hidden">
           {list.map((l) => {
             const empty = filtering && stats ? !stats.byLetter[l] : false;
@@ -96,7 +99,7 @@ export default function LibraryTools({ letters = "" }: { letters?: string }) {
                   href={`#${l}`}
                   aria-disabled={empty || undefined}
                   tabIndex={empty ? -1 : undefined}
-                  aria-label={`Terms starting with ${l.toUpperCase()}`}
+                  aria-label={ui("termsStartingWith", "Terms starting with {letter}", { letter: l.toUpperCase() })}
                   className={`flex h-9 w-9 items-center justify-center rounded-md border font-mono text-sm font-semibold no-underline transition-colors ${focusRing} ${
                     empty
                       ? "pointer-events-none border-slate-200 text-slate-300 dark:border-white/10 dark:text-slate-600"
