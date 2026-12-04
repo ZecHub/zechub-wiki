@@ -75,11 +75,6 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
     const i = SERIES_ORDER.findIndex((k) => base.startsWith(k));
     return i === -1 ? SERIES_ORDER.length : i;
   };
-  // The network upgrade pages of Zcash Tech are read in the order they activated, as one block, instead of being
-  // scattered through the alphabet.
-  const UPGRADE_ORDER = ["sprout", "overwinter", "sapling", "blossom", "heartwood", "canopy", "nu5", "nu6", "nu6_1", "nu6_2", "nu7"];
-  const upgradeRank = (item: string) =>
-    UPGRADE_ORDER.indexOf((item.split("/").pop() ?? "").toLowerCase().replace(/-/g, "_"));
   // Long tabs are grouped by topic (see src/constants/readingPaths.ts). A page that is not listed there goes to
   // the last group ("More"), so a new page never disappears from the menu.
   const GROUPS = READING_GROUPS;
@@ -105,12 +100,6 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
       .map((item, i) => ({ item, i }))
       .sort((x, y) => groupOf(x.item) - groupOf(y.item) || rankOf(x.item) - rankOf(y.item) || x.i - y.i)
       .map((x) => x.item);
-  }
-  const firstUpgradeIndex = folder === "zcash-tech" ? root.findIndex((item) => upgradeRank(item) >= 0) : -1;
-  if (firstUpgradeIndex >= 0) {
-    const upgrades = root.filter((item) => upgradeRank(item) >= 0).sort((x, y) => upgradeRank(x) - upgradeRank(y));
-    const rest = root.filter((item) => upgradeRank(item) < 0);
-    root = [...rest.slice(0, firstUpgradeIndex), ...upgrades, ...rest.slice(firstUpgradeIndex)];
   }
   const name = folder[0].toUpperCase() + folder.slice(1);
   const fold = getName(name);
@@ -163,11 +152,6 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
                   }`}
                 >
                   {chromeLabel(groupOf(item) === groups.length ? "More" : groups[groupOf(item)].title)}
-                </li>
-              )}
-              {i === firstUpgradeIndex && (
-                <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-                  {chromeLabel("Network Upgrades")}
                 </li>
               )}
               {extra ? (

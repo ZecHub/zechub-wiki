@@ -6667,6 +6667,7 @@ export default async function Page(props: {
         roots={roots}
         liveHero={liveHero}
         heroImage={{ src: imgUrl, darkSrc: imgUrlDark }}
+        hideBanner={slug.length === 1 && slug[0] === "zcash-tech"}
         breadcrumbs={breadcrumbTrail}
       >
         <div className="px-6 py-12 text-center">
