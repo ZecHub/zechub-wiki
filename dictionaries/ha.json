@@ -393,7 +393,8 @@
       "zeroKnowledgeVsDecoys": "Zero Knowledge da tsarin ɓatar da bayanai"
     },
     "overview": "Taƙaitaccen bayani",
-    "shop": "Shago"
+    "shop": "Shago",
+    "preferences": "Zaɓuɓɓuka"
   },
   "homeLanding": {
     "hero": {
@@ -1609,5 +1610,348 @@
       "title": "Koyarwa",
       "sub": "Watch and follow along"
     }
+  },
+  "myPath": {
+    "myPath": "Saukewa: My Path",
+    "closeMyPath": "Rufe My Path",
+    "pageActions": "Ayyukan shafi na My Path",
+    "learningPaths": "Hanyoyin koyo",
+    "heading": "Nemo hanyar ku tare da Zcash.",
+    "intro": "Zaɓi hanya, yiwa matakan cika alama, sannan adana shafuka don gaba.",
+    "privacy": "Babu asusu ko haɗin walat da ake buƙata.",
+    "storageUnavailable": "Babu ma'ajiyar mai lilo. Ci gaban ku na ɗan lokaci ne kuma yana iya ɓacewa lokacin da kuka bar wannan ra'ayi.",
+    "currentPath": "Hanyar yanzu",
+    "completeCount": "{done} na {total} cikakke",
+    "progress": "{title} ci gaba",
+    "continueStep": "Ci gaba: {title}",
+    "completedPath": "Kun kammala wannan hanya. Zaɓi wata hanya don ci gaba da koyo.",
+    "completed": "An kammala",
+    "markComplete": "Alama cikakke",
+    "resetConfirm": "Sake saita ci gaba don {title}? Shafukan da aka ajiye zasu tsaya.",
+    "resetPath": "Sake saita wannan hanyar",
+    "allPaths": "Duk hanyoyi",
+    "choosePath": "Zaɓi hanya",
+    "stepCount": "Matakan {count}",
+    "returnPath": "Komawa hanya",
+    "startPath": "Fara wannan hanya",
+    "completedCount": "{count} an kammala",
+    "savedPages": "Ajiye shafuka",
+    "savedDescription": "Ajiye shafukan wiki don sake samun su daga baya.",
+    "noSaved": "Ba a adana shafuka tukuna.",
+    "saveHint": "Yi amfani da Ajiye shafi yayin binciken wiki.",
+    "remove": "Cire",
+    "clearConfirm": "Share duk ci gaban My Path da ajiyayyun shafuka daga wannan burauzar?",
+    "clearAll": "Share duk bayanan My Path",
+    "headerProgress": "My Path: {done} na matakan {total} sun cika.",
+    "homeHeading": "Koyi da saurin ku",
+    "homeProgress": "{done} na matakan {total} sun cika",
+    "nextTitle": "Na gaba: {title}",
+    "pathComplete": "Hanya cikakke",
+    "homeIntro": "Zaɓi hanya, bibiyar ci gaban ku, kuma adana shafuka na gaba.",
+    "continuePath": "Ci gaba da hanyarku",
+    "viewPath": "Duba hanyar ku",
+    "explorePaths": "Bincika hanyoyin koyo",
+    "stepPosition": "Mataki {current} na {total}",
+    "keepPage": "A kiyaye wannan shafin na gaba",
+    "saved": "Ajiye",
+    "savePage": "Ajiye shafi",
+    "paths": {
+      "learn": {
+        "title": "Koyi Zcash",
+        "audience": "Sabo zuwa Zcash",
+        "description": "Koyi tushen tushen Zcash, sirrin kuɗi, da hanyar sadarwa.",
+        "steps": [
+          {
+            "title": "Menene Zcash?",
+            "description": "Koyi abin da Zcash da ZEC suke."
+          },
+          {
+            "title": "Sabuwar jagorar mai amfani",
+            "description": "Fara da jagoran mai amfani Zcash."
+          },
+          {
+            "title": "Wuraren garkuwa",
+            "description": "Koyi game da sirrin ma'amala na Zcash."
+          },
+          {
+            "title": "Haɓaka hanyar sadarwa",
+            "description": "Dubi yadda Zcash ya samo asali."
+          },
+          {
+            "title": "Manufar kudi",
+            "description": "Fahimtar samarwa da bayarwa na ZEC."
+          },
+          {
+            "title": "Wanene zai iya ganin biyan kuɗi?",
+            "description": "Bincika abin da mutane daban-daban za su iya gani."
+          },
+          {
+            "title": "Hanyoyin amfani da ZEC",
+            "description": "Bincika amfani mai amfani don Zcash."
+          }
+        ]
+      },
+      "use": {
+        "title": "Yi amfani da Zcash a keɓe",
+        "audience": "Shirye don amfani da ZEC",
+        "description": "Bincika wallet, ma'amaloli da zaɓin da ke shafar keɓantawa.",
+        "steps": [
+          {
+            "title": "Amfani da ZEC a keɓe",
+            "description": "Koyi yadda ake amfani da ZEC a keɓe."
+          },
+          {
+            "title": "Bincika wallets",
+            "description": "Kwatanta wallets da fasalin su."
+          },
+          {
+            "title": "Siyan ZEC",
+            "description": "Koyi game da hanyoyin samun ZEC."
+          },
+          {
+            "title": "Ma'amaloli",
+            "description": "Koyi yadda ma'amalar Zcash ke aiki."
+          },
+          {
+            "title": "Wuraren garkuwa",
+            "description": "Koyi yadda Zcash ke kare sirrin ciniki."
+          },
+          {
+            "title": "Haɗaɗɗen adireshi",
+            "description": "Fahimtar adiresoshin da aka yi amfani da su don karɓar Zcash."
+          },
+          {
+            "title": "Bayanan kariya",
+            "description": "Koyi yadda memos ke aiki a cikin biyan kuɗi masu kariya."
+          },
+          {
+            "title": "Ana dawo da kudade",
+            "description": "Koyi game da dawo da walat da madogara."
+          }
+        ]
+      },
+      "build": {
+        "title": "Gina tare da Zcash",
+        "audience": "Masu haɓakawa",
+        "description": "Nemo albarkatun fasaha da kayan aikin don fara gini.",
+        "steps": [
+          {
+            "title": "Abubuwan haɓakawa",
+            "description": "Nemo albarkatun ci gaban Zcash."
+          },
+          {
+            "title": "Mai haɓakawa da sauri farawa",
+            "description": "Fara da Zcash kayan aikin haɓakawa."
+          },
+          {
+            "title": "Saukewa: Zcash Devtool",
+            "description": "Koyi yadda ake amfani da Zcash Devtool."
+          },
+          {
+            "title": "Zcash masu gani",
+            "description": "Bincika abubuwan da ke mu'amala da Zcash."
+          },
+          {
+            "title": "Bayanan Bayani na Zcash",
+            "description": "Bincika hanyar sadarwa don gwaji aikace-aikace."
+          },
+          {
+            "title": "Farashin Zcash JS",
+            "description": "Bincika jagorar mai haɓaka JavaScript."
+          },
+          {
+            "title": "Nodes da indexing",
+            "description": "Koyi game da node RPC da blockchain indexing."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "Ba da gudummawa ga ZecHub",
+        "audience": "Masu ba da gudummawar al'umma",
+        "description": "Koyi yadda al'umma ke aiki da kuma inda za ku iya taimakawa.",
+        "steps": [
+          {
+            "title": "Menene ZecHub?",
+            "description": "Koyi game da ZecHub da manufar sa."
+          },
+          {
+            "title": "Taimaka gina ZecHub",
+            "description": "Nemo hanyoyin ba da gudummawa."
+          },
+          {
+            "title": "Jagorar bayar da gudummawa",
+            "description": "Fahimtar gudummuwar gudummuwar aiki."
+          },
+          {
+            "title": "Jagoran salon ZecHub",
+            "description": "Koyi taron abun ciki na al'umma."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "Bincika yadda al'ummar ZecHub ke tsarawa."
+          },
+          {
+            "title": "Zaki mako",
+            "description": "Koyi game da wasiƙar al'umma."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Keɓantawa fiye da biyan kuɗi",
+        "audience": "Masu koyon sirri",
+        "description": "Fahimtar ganin ma'amala da kayan aikin da ke goyan bayan sirrin yau da kullun.",
+        "steps": [
+          {
+            "title": "Wanene zai iya ganin biyan kuɗi?",
+            "description": "Koyi abin da bayanin biyan kuɗi za a iya gani."
+          },
+          {
+            "title": "Toshe ganuwa mai binciken",
+            "description": "Fahimtar abin da bayanan blockchain na jama'a zai iya bayyanawa."
+          },
+          {
+            "title": "Maɓallan kallo",
+            "description": "Bincika zaɓin raba bayanin ciniki."
+          },
+          {
+            "title": "Amintattun Manzanni",
+            "description": "Bincika kayan aikin don sadarwar sirri."
+          },
+          {
+            "title": "Masu binciken gidan yanar gizo",
+            "description": "Koyi game da zaɓen keɓantacce mai bincike."
+          },
+          {
+            "title": "VPN da dVPN",
+            "description": "Bincika kayan aikin keɓaɓɓen hanyar sadarwa da illolin su."
+          },
+          {
+            "title": "PGP boye-boye",
+            "description": "Koyi game da rufawa da sa hannun saƙon."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Yadda Zcash ke aiki",
+        "audience": "Masu koyon fasaha",
+        "description": "Ci gaba da zurfafa cikin ma'amaloli masu kariya, cryptography, nodes da bincike na yarjejeniya.",
+        "steps": [
+          {
+            "title": "Zcash tushe",
+            "description": "Yi nazarin tushe na ma'amaloli masu kariya."
+          },
+          {
+            "title": "Ayyukan Hash",
+            "description": "Koyi ainihin tubalin ginin sirri."
+          },
+          {
+            "title": "Hujjojin ilimi na sifili",
+            "description": "Bincika hujjojin da aka yi amfani da su don ma'amalar kariya."
+          },
+          {
+            "title": "Cikakkun nodes",
+            "description": "Koyi yadda nodes ke shiga cikin hanyar sadarwa."
+          },
+          {
+            "title": "Nodes na walat",
+            "description": "Bincika kayan aikin da walat ɗin haske ke amfani da su."
+          },
+          {
+            "title": "Tabbatarwa na yau da kullun",
+            "description": "Bincika yadda za'a iya tabbatar da tsaro na yarjejeniya."
+          },
+          {
+            "title": "Haɓaka hanyar sadarwa",
+            "description": "Bi tarihin canje-canjen yarjejeniya."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash a cikin ainihin duniya",
+        "audience": "Amfanin yau da kullun",
+        "description": "Bincika biyan kuɗi, gudummawa, masu ƙirƙira da yanayin sirri mai amfani.",
+        "steps": [
+          {
+            "title": "Zcash lokuta masu amfani",
+            "description": "Fara da bayyani na hanyoyin amfani da ZEC."
+          },
+          {
+            "title": "Biyan kuɗi na 'yan kasuwa",
+            "description": "Bincika karɓar Zcash azaman ɗan kasuwa."
+          },
+          {
+            "title": "Gudunmawa na sirri",
+            "description": "Koyi game da karɓar gudunmawar kariya."
+          },
+          {
+            "title": "Keɓaɓɓen sirri",
+            "description": "Bincika saitin sirri don masu zaman kansu."
+          },
+          {
+            "title": "Sirrin ɗan jarida",
+            "description": "Bincika saitin sirri don 'yan jarida."
+          },
+          {
+            "title": "Masu ƙirƙira da shawarwari",
+            "description": "Gano kayan aikin don masu ƙirƙira da magoya baya."
+          },
+          {
+            "title": "Buƙatun biyan kuɗi",
+            "description": "Koyi yadda hanyoyin hanyoyin neman biyan kuɗi ke aiki."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash al'umma da mulki",
+        "audience": "Masu koyan al'umma",
+        "description": "Bincika ƙungiyoyi, kudade da mutanen da ke tsara yanayin muhalli.",
+        "steps": [
+          {
+            "title": "Yadda aka tsara Zcash",
+            "description": "Haɗu da ƙungiyoyin da ke aiki akan Zcash."
+          },
+          {
+            "title": "Asusun raya kasa",
+            "description": "Koyi yadda ake samun kuɗin ci gaban cibiyar sadarwa."
+          },
+          {
+            "title": "Kudade da mulki",
+            "description": "Bincika mulki da kudade a cikin yanayin muhalli."
+          },
+          {
+            "title": "Kwamitin shawarwarin al'umma",
+            "description": "Koyi game da kwamitin shawarwarin al'umma."
+          },
+          {
+            "title": "Ayyukan al'umma",
+            "description": "Gano ayyuka a cikin tsarin halittu."
+          },
+          {
+            "title": "Arborist kira",
+            "description": "Nemo tattaunawa na fasaha na al'umma."
+          },
+          {
+            "title": "Ba da gudummawa ga ZecHub",
+            "description": "Nemo hanyoyin taimakawa al'ummar ilimi."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Gwada wata hanya: {title}",
+    "exploreWiki": "Bincika cikakken wiki",
+    "exploreWikiDescription": "Ci gaba da koyo tare da duk batutuwa da shafuka a cikin tushen ilimi.",
+    "previous": "A baya",
+    "next": "Na gaba",
+    "previousPaths": "Hanyoyin da suka gabata",
+    "nextPaths": "Hanyoyi na gaba",
+    "stepPages": "Shafukan mataki",
+    "pageOf": "Shafi {page} na {total}",
+    "consentTitle": "Yadda My Path ke aiki",
+    "consentIntro": "Bi hanyar ilmantarwa, yiwa matakan cikawa, sannan adana shafuka. My Path baya aika ci gaban ku zuwa ZecHub.",
+    "consentDetails": "Idan ka zaɓi adanawa, hanyarka, matakan da aka kammala da ajiyayyun shafuka suna zama a cikin wannan mazuruftar. Duk wanda ke amfani da wannan bayanan burauzar yana iya ganin su. Kuna iya share su a kowane lokaci.",
+    "consentMemory": "Ci gaba ba tare da adanawa yana ci gaba da ci gaba ba har sai kun sabunta ko rufe wannan shafin. Duk wani bayanan My Path da aka adana a baya a cikin wannan mai binciken za a cire shi.",
+    "consentSave": "Ajiye akan wannan burauzar",
+    "consentNoSave": "Ci gaba ba tare da yin ajiya ba",
+    "consentCancel": "Soke"
   }
 }

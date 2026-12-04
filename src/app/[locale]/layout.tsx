@@ -180,8 +180,8 @@ export default async function RootLayout({
                   </NavigationWrapper>
                 </MotionProvider>
               </DarkModeProvider>
+              <DesktopInterfaceHost locale={locale} />
             </LanguageProvider>
-            <DesktopInterfaceHost locale={locale} />
             <TextInterfaceKeys locale={locale} />
           </ThemeProvider>
         </NextIntlClientProvider>
