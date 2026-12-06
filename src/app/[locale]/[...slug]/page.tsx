@@ -314,6 +314,18 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
     }
     return -1;
   };
+  // h1Ordinal(tree, node) — 1-based ordinal of node among the tree's H1s, 0 if absent.
+  const h1Ordinal = (tree: any, node: any): number => {
+    if (!tree || !Array.isArray(tree.children)) return 0;
+    let seen = 0;
+    for (const x of tree.children) {
+      if (x && x.type === "element" && x.tagName === "h1") {
+        seen++;
+        if (x === node) return seen;
+      }
+    }
+    return 0;
+  };
   const textOf = (n: any): string =>
     n.type === "text" ? n.value : (n.children || []).map(textOf).join("");
   const variantFor = (heading: string): string | null => {
@@ -613,11 +625,14 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
       // Number the main sections. Translations localize the headings, so fall back
       // to ordinal positions (verified section count/order across all locales).
+      // If ANY probe matched, the page is English-shaped — skip fallbacks entirely
+      // so a reworded heading can never double-number another section.
       const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
+      const anyProbeHit = stepRe.some((re) => h2At(re) > -1);
       let num = 0;
       for (const re of stepRe) {
         let k = h2At(re);
-        if (k < 0) k = nthH2(tree, num + 1);
+        if (k < 0 && !anyProbeHit) k = nthH2(tree, num + 1);
         if (k > -1) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
@@ -717,8 +732,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
       // Number the main sections, except the closing summary; hairline between sections.
+      // Summary exclusion: English text probe first; structural fallback (h2 #11,
+      // verified last in every locale) only when the probe missed.
       let num = 0;
-      const summaryAt = nthH2(tree, 11);
+      let summaryAt = rows.findIndex((x) => el(x, "h2") && /^quick summary/i.test(textOf(x).replace(/#$/, "").trim()));
+      if (summaryAt < 0) summaryAt = nthH2(tree, 11);
       for (let k = 0; k < rows.length; k++) {
         if (!el(rows[k], "h2")) continue;
         if (k !== summaryAt && !/^quick summary/i.test(textOf(rows[k]).replace(/#$/, "").trim())) {
@@ -770,12 +788,15 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
       // Number the guide sections. Translations localize the headings, so fall back
       // to ordinals 2–12 (TL;DR is ordinal 1 and stays unnumbered; verified section
-      // order identical in all locales).
+      // order identical in all locales). If ANY probe matched, the page is English-
+      // shaped — skip fallbacks entirely so a reworded heading can never shift
+      // numbering onto an already-numbered section.
       const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
+      const anyProbeHit = stepRe.some((re) => h2At(re) > -1);
       let num = 0;
       for (const re of stepRe) {
         let k = h2At(re);
-        if (k < 0) k = nthH2(tree, num + 2);
+        if (k < 0 && !anyProbeHit) k = nthH2(tree, num + 2);
         if (k > -1) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
@@ -1479,7 +1500,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // Translations localize the heading, so fall back structurally: it is the page's ONLY h2 (verified 22 locales).
       let pm = rows.findIndex((x) => isEl(x, "h2") && /prominent members/i.test(textOf(x)));
       if (pm < 0) {
-        const only = rows.reduce((acc: number, x: any) => (isEl(x, "h2") ? (acc < 0 ? rows.indexOf(x) : -2) : acc), -1);
+        const only = rows.reduce((acc: number, x: any) => {
+          if (!isEl(x, "h2")) return acc;
+          // -1 = none yet -> claim; any later h2 poisons to -2 permanently.
+          return acc === -1 ? rows.indexOf(x) : -2;
+        }, -1);
         if (only > -1) pm = only;
       }
       if (pm > -1) {
@@ -5410,13 +5435,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             let h2 = 0, h3 = 0, h4 = 0;
             for (const r of tree.children || []) {
               if (r.type !== "element") continue;
-              if (r.tagName === "h2") { h2++; h3 = 0; }
+              if (r.tagName === "h2") { h2++; h3 = 0; h4 = 0; }
               else if (r.tagName === "h3") { h3++; h4 = 0; }
               else if (r.tagName === "h4") h4++;
               if (r === x) return h4 > 0 ? `h4:${h2}.${h3}.${h4}` : h3 > 0 ? `h3:${h2}.${h3}` : `h2:${h2}`;
-              if (r.children) {
-                // nested? headings are flat children, so a plain scan suffices
-              }
             }
             return "";
           };
@@ -5500,9 +5522,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             stepCount.leadDone = true;
           }
           // Wallets-page link button. Translations localize the sentence, so anchor on
-          // a cheaper signal: any paragraph linking /using-zcash/custodial-exchanges or
-          // mentioning the wallets route right after the "Which wallets" section.
-          if (n.tagName === "p" && (/^you can view the most up-to-date list on our wallets page/i.test(t) || JSON.stringify(n).includes("/using-zcash/custodial-exchanges"))) {
+          // a cheaper signal: inside the "Which wallets" section (coord h3:2.2 in the
+          // verified heading shape), the FIRST paragraph linking /using-zcash/wallets.
+          const paraLinksWallets = JSON.stringify(n).includes("/using-zcash/wallets");
+          if (n.tagName === "p" && (/^you can view the most up-to-date list on our wallets page/i.test(t) || (coord === "h3:2.2" && paraLinksWallets))) {
             kids.splice(i + 1, 0, {
               type: "element",
               tagName: "linkbutton",
@@ -5614,7 +5637,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             const txt = textOf(n).trim();
             const strong = onlyChild(n);
             const boldOnly = strong && strong.type === "element" && strong.tagName === "strong";
-            if (boldOnly && SUBHEADINGS.test(txt) === false && txt.length < 120 && txt === textOf(strong).trim()) {
+            if (
+              boldOnly && SUBHEADINGS.test(txt) === false &&
+              !/^why keep your recovery material\??$/i.test(txt) &&
+              txt.length < 120 && txt === textOf(strong).trim()
+            ) {
               kids[i] = { type: "element", tagName: "h3", properties: {}, children: [{ type: "text", value: txt }] };
               continue;
             }
@@ -5632,9 +5659,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             }
           }
           // Translations localize the "Security and Responsibility" heading, so anchor
-          // structurally instead: THE page's top h1 (the English page has exactly one,
-          // immediately followed by the intro paragraph, in every locale).
-          if (n.type === "element" && n.tagName === "h1") {
+          // structurally: the SECOND of the page's exactly-two H1s (verified in all 22
+          // locales + EN), the one immediately followed by the intro paragraph. The
+          // English text probe stays first.
+          if (n.type === "element" && (/^h[1-4]$/.test(n.tagName) && /^security and responsibility/i.test(textOf(n).trim()) || (n.tagName === "h1" && h1Ordinal(tree, n) === 2))) {
             let j = i + 1;
             while (j < kids.length && isBlank(kids[j])) j++;
             const body = kids[j];
