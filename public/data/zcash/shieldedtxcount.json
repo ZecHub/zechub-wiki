@@ -5864,5 +5864,54 @@
     "orchard": 7,
     "ironwood": 686,
     "timestamp": "11/26/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 79,
+    "orchard": 17,
+    "ironwood": 847,
+    "timestamp": "11/27/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 60,
+    "orchard": 18,
+    "ironwood": 588,
+    "timestamp": "11/28/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 107,
+    "orchard": 8,
+    "ironwood": 894,
+    "timestamp": "11/30/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 70,
+    "orchard": 42,
+    "ironwood": 959,
+    "timestamp": "11/30/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 52,
+    "orchard": 14,
+    "ironwood": 714,
+    "timestamp": "12/01/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 72,
+    "orchard": 17,
+    "ironwood": 897,
+    "timestamp": "12/02/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 101,
+    "orchard": 15,
+    "ironwood": 708,
+    "timestamp": "12/06/2026"
   }
 ]
