@@ -627,7 +627,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // to ordinal positions (verified section count/order across all locales).
       // Claim-based, two-pass: pass 1 resolves ALL regex probes (so a fallback can
       // never steal an h2 a later probe would have matched); pass 2 fills misses
-      // with the next unclaimed ordinal. No index claimed twice, gaps impossible.
+      // with the next unclaimed ordinal. No index claimed twice; if a fallback finds no free h2 the step is simply left unnumbered.
       const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
       const claimed = new Set<number>();
       // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
@@ -643,7 +643,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
         const k = h2At(stepRe[si]);
-        if (k > -1) {
+        if (k > -1 && !claimed.has(k)) {
           claimed.add(k);
           picks[si] = k;
         }
@@ -828,7 +828,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
         const k = h2At(stepRe[si]);
-        if (k > -1) {
+        if (k > -1 && !claimed.has(k)) {
           claimed.add(k);
           picks[si] = k;
         }
