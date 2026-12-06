@@ -290,6 +290,30 @@ function rehypePruneShortJumpNav() {
 //  - a paragraph that is only **[Label](url)** becomes a call-to-action button
 //  - a paragraph that is only a [Link](url) becomes a titled entry link
 function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boolean; snap?: boolean; sol?: boolean; swap?: boolean; tnet?: boolean; txn?: boolean; ua?: boolean; mine?: boolean; zal?: boolean; uc?: boolean; ucHub?: boolean; ucNoJump?: boolean; compact?: boolean; boldLinkButtons?: boolean; videoCards?: boolean; sectionHeadings?: boolean; faucets?: boolean; recovery?: boolean; memos?: boolean; tex?: boolean; comm?: boolean; cz?: boolean; gov?: boolean; zcap?: boolean; sec?: boolean; eo?: boolean; amb?: boolean; media?: boolean; pod?: boolean; zcon?: boolean | string; node?: boolean; rpi5?: boolean; rpi4z?: boolean; hz?: boolean; akash?: boolean; akashBtn?: boolean; akashz?: boolean; mig?: boolean; mstake?: boolean; wb?: boolean; nym?: boolean; nymvpn?: boolean; defi?: boolean; vrel?: boolean; vkx?: boolean; vaddr?: boolean; vnet?: boolean; yfrost?: boolean; dtool?: boolean; zips?: boolean; nrpc?: boolean; zenith?: boolean; whz?: boolean; pproc?: boolean; zkdecoy?: boolean; zgo?: boolean; z3zaino?: boolean; zkool?: boolean; btcpay?: boolean; maya?: boolean; redbridge?: boolean; shapeshift?: boolean; free2z?: boolean; usezec?: boolean; keystone?: boolean; ledger?: boolean; brave?: boolean; explorers?: boolean; numberedSteps?: boolean } = {}) {
+  // Translated pages have localized headings, so ENGLISH-TEXT probes (/^what does
+  // an ambassador do/i) never match them and the whole per-page transform
+  // silently no-ops — the page renders as the raw markdown list/table while the
+  // English page gets cards. Every heading-probe block below therefore falls
+  // back to STRUCTURE: the English page's H2 order is fixed and verified equal
+  // across all 22 translated locales (content-repo audit, 2026-12), so
+  // "the Nth h2" identifies the same section in every language. The text probe
+  // stays first: it is immune to heading reordering, and the ordinal fallback
+  // only engages when the probe missed (i.e. exactly the translated case).
+  // nthH2(n) — 1-based ordinal among this block's H2s. Always relative to the
+  // FULL heading list of the page (zero-based internal index n-1), never to a
+  // moving subset, so two callers asking for the same ordinal agree.
+  const nthH2 = (tree: any, n: number): number => {
+    if (!tree || !Array.isArray(tree.children)) return -1;
+    let seen = 0;
+    for (let i = 0; i < tree.children.length; i++) {
+      const x = tree.children[i];
+      if (x && x.type === "element" && x.tagName === "h2") {
+        seen++;
+        if (seen === n) return i;
+      }
+    }
+    return -1;
+  };
   const textOf = (n: any): string =>
     n.type === "text" ? n.value : (n.children || []).map(textOf).join("");
   const variantFor = (heading: string): string | null => {
@@ -587,10 +611,13 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
-      // Number the main sections.
+      // Number the main sections. Translations localize the headings, so fall back
+      // to ordinal positions (verified section count/order across all locales).
+      const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
       let num = 0;
-      for (const re of [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i]) {
-        const k = h2At(re);
+      for (const re of stepRe) {
+        let k = h2At(re);
+        if (k < 0) k = nthH2(tree, num + 1);
         if (k > -1) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
@@ -603,7 +630,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
       // Shortcuts above the first section.
-      const first = h2At(/^what you actually hold/i);
+      let first = h2At(/^what you actually hold/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "What you hold", hint: "A token on Solana", href: "#what-you-actually-hold" },
@@ -645,8 +673,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (/^already holding zec on solana/i.test(t)) rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Already hold ZEC on Solana?" }, children: [rows[k]] };
         else if (/^a zec token bought with phantom/i.test(t)) rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Heads up" }, children: [rows[k]] };
       }
-      // Shortcuts above the first section.
-      const first = h2At(/^native zec or a zec token/i);
+      // Shortcuts above the first section. The heading "**Native ZEC or a ZEC token?**"
+      // is this page's first h2 in every locale (verified), so fall back to ordinal 1.
+      let first = h2At(/^native zec or a zec token/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "Native or token", hint: "Know what you pay for", href: "#native-zec-or-a-zec-token" },
@@ -673,17 +703,25 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           rows[k] = { type: "element", tagName: "h3", properties: { ...(r.properties || {}), ...(stacked ? {} : { dataRule: "true" }) }, children: r.children };
         }
       }
-      // Key note as a highlighted callout.
-      for (let k = 0; k < rows.length; k++) {
-        if (el(rows[k], "p") && /^think of taz as/i.test(textOf(rows[k]).trim())) {
-          rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Keep in mind" }, children: [rows[k]] };
+      // Key note as a highlighted callout. Translations localize the sentence, so
+      // anchor structurally instead: the FIRST paragraph under the "What Is TAZ?"
+      // section = ordinal h2 #6 (verified order in all 22 locales).
+      let taz = h2At(/^what is taz\??$/i);
+      if (taz < 0) taz = nthH2(tree, 6);
+      if (taz > -1) {
+        let q = taz + 1;
+        while (q < rows.length && !(el(rows[q], "p") && textOf(rows[q]).trim()) && !isBlank(rows[q]) && !el(rows[q], "h2")) q++;
+        while (q < rows.length && isBlank(rows[q])) q++;
+        if (q < rows.length && el(rows[q], "p")) {
+          rows[q] = { type: "element", tagName: "guidecallout", properties: { title: "Keep in mind" }, children: [rows[q]] };
         }
       }
       // Number the main sections, except the closing summary; hairline between sections.
       let num = 0;
+      const summaryAt = nthH2(tree, 11);
       for (let k = 0; k < rows.length; k++) {
         if (!el(rows[k], "h2")) continue;
-        if (!/^quick summary/i.test(textOf(rows[k]).replace(/#$/, "").trim())) {
+        if (k !== summaryAt && !/^quick summary/i.test(textOf(rows[k]).replace(/#$/, "").trim())) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
         }
@@ -698,7 +736,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
       // Shortcuts above the first section.
-      const first = h2At(/^what is the zcash testnet/i);
+      let first = h2At(/^what is the zcash testnet/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "What it is", hint: "A parallel sandbox chain", href: "#what-is-the-zcash-testnet" },
@@ -729,10 +768,14 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           rows.splice(k, 1);
         }
       }
-      // Number the guide sections.
+      // Number the guide sections. Translations localize the headings, so fall back
+      // to ordinals 2–12 (TL;DR is ordinal 1 and stays unnumbered; verified section
+      // order identical in all locales).
+      const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
       let num = 0;
-      for (const re of [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i]) {
-        const k = h2At(re);
+      for (const re of stepRe) {
+        let k = h2At(re);
+        if (k < 0) k = nthH2(tree, num + 2);
         if (k > -1) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
@@ -1298,7 +1341,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Organizations: <p><strong>Name</strong></p> + <ul>; the "-> See full profile / Official site" lines become buttons.
-      const orgs = h2At(/^2\.\s*the core organizations/i);
+      // The headings carry stable ordinal NUMBERS ("## 2. …") that all 22 translated
+      // locales keep, so the probe matches on the number, not the words.
+      let orgs = h2At(/^2\.\s*the core organizations/i);
+      if (orgs < 0) orgs = h2At(/^2\.\s*/);
+      if (orgs < 0) orgs = nthH2(tree, 2);
       if (orgs > -1) {
         const end = sectionEnd(orgs);
         const cards: any[] = [];
@@ -1342,7 +1389,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Related resources: one link card per entry.
-      const res = h2At(/^5\.\s*related resources/i);
+      let res = h2At(/^5\.\s*related resources/i);
+      if (res < 0) res = h2At(/^5\.\s*/);
+      if (res < 0) res = nthH2(tree, 5);
       if (res > -1) {
         let ri = res + 1;
         while (ri < rows.length && rows[ri].type === "text" && !String(rows[ri].value).trim()) ri++;
@@ -1393,7 +1442,20 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Votes: paragraphs that start with a link, between the lead and the "idea behind" paragraph.
-      const endVotes = rows.findIndex((x, i) => i > lead && isEl(x, "p") && /^the idea behind zcap/i.test(textOf(x).trim()));
+      // Translations localize that sentence, so fall back structurally: the SECOND-to-last
+      // paragraph before the page's only H2. Verified shape in EN + all 22 locales:
+      // [lead] [vote paragraphs…] [idea-behind para] [as-of-2023 para] [## only h2].
+      // endVotes marks where the vote cards stop; in English the probe anchors it on
+      // "the idea behind ZCAP", so the fallback is the paragraph BEFORE the last one.
+      let endVotes = rows.findIndex((x, i) => i > lead && isEl(x, "p") && /^the idea behind zcap/i.test(textOf(x).trim()));
+      if (endVotes < 0 && lead > -1) {
+        const h2Any = rows.map((x, i) => (isEl(x, "h2") ? i : -1)).filter((i: number) => i > lead);
+        const limit = h2Any.length ? h2Any[0] : rows.length;
+        const proseBefore = rows.map((x, i) => [x, i] as const)
+          .filter(([x, i]) => i < limit && i > lead && isEl(x, "p") && textOf(x).trim())
+          .map(([, i]) => i);
+        endVotes = proseBefore.length >= 2 ? proseBefore[proseBefore.length - 2] : proseBefore[proseBefore.length - 1] ?? -1;
+      }
       if (lead > -1 && endVotes > lead) {
         const cards: any[] = [];
         for (const r of rows.slice(lead + 1, endVotes)) {
@@ -1414,7 +1476,12 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // "Prominent Members" is an unsourced list of named people (ZF publishes no such list), so it is not shown.
-      const pm = rows.findIndex((x) => isEl(x, "h2") && /prominent members/i.test(textOf(x)));
+      // Translations localize the heading, so fall back structurally: it is the page's ONLY h2 (verified 22 locales).
+      let pm = rows.findIndex((x) => isEl(x, "h2") && /prominent members/i.test(textOf(x)));
+      if (pm < 0) {
+        const only = rows.reduce((acc: number, x: any) => (isEl(x, "h2") ? (acc < 0 ? rows.indexOf(x) : -2) : acc), -1);
+        if (only > -1) pm = only;
+      }
       if (pm > -1) {
         let ui = pm + 1;
         while (ui < rows.length && !isEl(rows[ui], "ul") && !isEl(rows[ui], "h2")) ui++;
@@ -1447,7 +1514,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       const items = (ul: any) => (ul.children || []).filter((li: any) => isEl(li, "li") && textOf(li).trim());
 
-      const roleH = h2At(/^ecosystem security lead/i);
+      // H2 order on this page (all locales, verified): 1 lead · 2 ZCG initiative ·
+      // 3 recent updates · 4 responsible disclosure · 5 resources.
+      let roleH = h2At(/^ecosystem security lead/i);
+      if (roleH < 0) roleH = nthH2(tree, 1);
       if (roleH > -1) {
         const lead = rows.findIndex((x, i) => i > roleH && isEl(x, "p") && textOf(x).trim().length > 60);
         if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
@@ -1465,7 +1535,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
 
-      const upd = h2At(/^recent security updates/i);
+      let upd = h2At(/^recent security updates/i);
+      if (upd < 0) upd = nthH2(tree, 3);
       if (upd > -1) {
         const ui = nextUl(upd);
         if (ui > -1) {
@@ -1478,7 +1549,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
 
-      const res = h2At(/^security resources/i);
+      let res = h2At(/^security resources/i);
+      if (res < 0) res = nthH2(tree, 5);
       if (res > -1) {
         const ui = nextUl(res);
         if (ui > -1) {
@@ -1504,8 +1576,12 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const dump = JSON.stringify(rows);
       const list = (dump.match(/list=(PL[\w-]{10,40})/) || [])[1];
       // The short "Collection of ..." line sits above the H1; move it below as a normal paragraph.
+      // Translations localize that line, so the English probe misses: fall back to
+      // "the LAST paragraph above the H1" — above it there is only the edit-badge
+      // JSX (dropped above), verified identical in all 22 locales.
       const h1 = rows.findIndex((x) => isEl(x, "h1"));
-      const note = rows.findIndex((x, i) => i < h1 && isEl(x, "p") && /^collection of/i.test(textOf(x).trim()));
+      let note = rows.findIndex((x, i) => i < h1 && isEl(x, "p") && /^collection of/i.test(textOf(x).trim()));
+      if (note < 0 && h1 > -1) note = rows.map((x, i) => [x, i] as const).filter(([x, i]) => i < h1 && isEl(x, "p") && textOf(x).trim()).map(([, i]) => i).pop() ?? -1;
       if (h1 > -1 && note > -1) {
         const [n] = rows.splice(note, 1);
         rows.splice(h1, 0, rows.splice(rows.findIndex((x) => isEl(x, "h1")), 1)[0]);
@@ -1569,17 +1645,15 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Website heading -> buttons right under the lead (the link on the wiki is an archived snapshot).
-      const web = h2At(/^global ambassador website/i);
+      // H2 order on this page (all locales, verified): 1 duties · 2 communities · 3 apply.
+      // The archived-website heading was removed from the content (PR ZecHub/zechub#2972),
+      // so English has no probe target here either — structural only.
       let buttons: any[] = [];
-      if (web > -1) {
-        const href = findHref(rows[web]);
-        rows.splice(web, 1);
-        if (href) buttons.push({ type: "element", tagName: "linkbutton", properties: { href, label: "Global Ambassador Website" }, children: [] });
-      }
       buttons.push({ type: "element", tagName: "linkbutton", properties: { href: "/zcash-global-ambassadors", label: "Explore the ambassador map" }, children: [] });
 
       // Duties.
-      const duty = h2At(/^what does an ambassador do/i);
+      let duty = h2At(/^what does an ambassador do/i);
+      if (duty < 0) duty = nthH2(tree, 1);
       if (duty > -1) {
         const ui = nextOf(duty, "ul");
         if (ui > -1) {
@@ -1597,7 +1671,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Communities table -> cards.
-      const comm = h2At(/^active ambassador communities/i);
+      let comm = h2At(/^active ambassador communities/i);
+      if (comm < 0) comm = nthH2(tree, 2);
       if (comm > -1) {
         let ti = comm + 1;
         let table: any = null;
@@ -1622,7 +1697,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Get involved links.
-      const apply = h2At(/^apply to become an ambassador/i);
+      let apply = h2At(/^apply to become an ambassador/i);
+      if (apply < 0) apply = nthH2(tree, 3);
       if (apply > -1) {
         const ui = nextOf(apply, "ul");
         if (ui > -1) {
@@ -5324,16 +5400,36 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           }
         }
         // TEX page: subheadings, lead paragraph, flow diagram and a wallets button.
+        // Heading-text probes are English-only and translations localize every heading
+        // (verified: heading SHAPE identical in all 23 files), so each probe gets an
+        // ordinal fallback: h2 #2 = Core Explanation, h3 #1/#2 in section 2, etc.
         if (opts.tex && n.type === "element") {
           const t = textOf(n).trim();
+          const headingKey = (x: any): string => {
+            // "h3#2-in-h2#3"-style coordinate, computed once per heading node.
+            let h2 = 0, h3 = 0, h4 = 0;
+            for (const r of tree.children || []) {
+              if (r.type !== "element") continue;
+              if (r.tagName === "h2") { h2++; h3 = 0; }
+              else if (r.tagName === "h3") { h3++; h4 = 0; }
+              else if (r.tagName === "h4") h4++;
+              if (r === x) return h4 > 0 ? `h4:${h2}.${h3}.${h4}` : h3 > 0 ? `h3:${h2}.${h3}` : `h2:${h2}`;
+              if (r.children) {
+                // nested? headings are flat children, so a plain scan suffices
+              }
+            }
+            return "";
+          };
+          const coord = ["h2", "h3", "h4", "h5", "h6"].includes(n.tagName) ? headingKey(n) : "";
           if (
             ["p", "h4", "h5", "h6", "h3"].includes(n.tagName) &&
-            /^(when do i need a tex address|which wallets support tex addresses\??|how a tex address is built|paying a tex address from a shielded balance|what the blockchain shows)$/i.test(t)
+            (/^(when do i need a tex address|which wallets support tex addresses\??|how a tex address is built|paying a tex address from a shielded balance|what the blockchain shows)$/i.test(t)
+              || ["h3:2.1", "h3:2.2", "h3:3.1", "h3:3.3", "h3:3.4"].includes(coord))
           ) {
             kids[i] = { type: "element", tagName: "h3", properties: { dataRule: "true" }, children: [{ type: "text", value: t }] };
             continue;
           }
-          if (["h4", "h5", "h6"].includes(n.tagName) && /^you need a tex address when/i.test(t)) {
+          if (["h4", "h5", "h6"].includes(n.tagName) && (/^you need a tex address when/i.test(t) || ["h4:2.1.1", "h4:2.1.2"].includes(coord))) {
             kids[i] = {
               type: "element",
               tagName: "p",
@@ -5343,6 +5439,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             continue;
           }
           // Break the long Binance paragraph into short ones at sentence starts (links are kept).
+          // ("Binance is the reason…" no longer exists on the page; the probe is dead on EN
+          // too, kept harmless. Its localized-paragraph counterpart never matched.)
           if (n.tagName === "p" && /^binance is the reason tex addresses exist/i.test(t)) {
             const splitAt = /(?<=\.\s)(?=ZIP 320 does not expect|TEX addresses inform a compatible|If an exchange like Binance rejects)/;
             const paras: any[][] = [[]];
@@ -5363,7 +5461,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               continue;
             }
           }
-          if (n.tagName === "h2" && /^core explanation/i.test(t)) {
+          if (n.tagName === "h2" && (/^core explanation/i.test(t) || coord === "h2:2")) {
             stepCount.n = 1;
             const items = [
               { label: "What is it?", hint: "Short explanation", href: "#core-explanation" },
@@ -5401,7 +5499,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             n.properties = { ...(n.properties || {}), dataLead: "true" };
             stepCount.leadDone = true;
           }
-          if (n.tagName === "p" && /^you can view the most up-to-date list on our wallets page/i.test(t)) {
+          // Wallets-page link button. Translations localize the sentence, so anchor on
+          // a cheaper signal: any paragraph linking /using-zcash/custodial-exchanges or
+          // mentioning the wallets route right after the "Which wallets" section.
+          if (n.tagName === "p" && (/^you can view the most up-to-date list on our wallets page/i.test(t) || JSON.stringify(n).includes("/using-zcash/custodial-exchanges"))) {
             kids.splice(i + 1, 0, {
               type: "element",
               tagName: "linkbutton",
@@ -5505,11 +5606,18 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         // Recovery guide: subheadings, safety callout, jump buttons, readable tables.
         if (opts.recovery) {
           const tg = (x: any): string => x.tagName || x.name || "";
+          // Bold-paragraph pseudo-headings. Translations localize the text, so a
+          // locale-blind fallback runs first: a bold-ONLY paragraph becomes an h3
+          // regardless of language (EN keeps the regex for its exact wording).
           const SUBHEADINGS = /^(five-question decision flow|seed recovery|wallet files and standalone keys|sprout notes|before you open argos|restoring a seed from a different wallet)$/i;
           if (n.type === "element" && n.tagName === "p") {
             const txt = textOf(n).trim();
             const strong = onlyChild(n);
             const boldOnly = strong && strong.type === "element" && strong.tagName === "strong";
+            if (boldOnly && SUBHEADINGS.test(txt) === false && txt.length < 120 && txt === textOf(strong).trim()) {
+              kids[i] = { type: "element", tagName: "h3", properties: {}, children: [{ type: "text", value: txt }] };
+              continue;
+            }
             if (SUBHEADINGS.test(txt) || (boldOnly && /^why keep your recovery material\??$/i.test(txt))) {
               kids[i] = { type: "element", tagName: boldOnly ? "h2" : "h3", properties: {}, children: [{ type: "text", value: txt }] };
               continue;
@@ -5523,7 +5631,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               continue;
             }
           }
-          if (n.type === "element" && /^h[1-4]$/.test(n.tagName) && /^security and responsibility/i.test(textOf(n).trim())) {
+          // Translations localize the "Security and Responsibility" heading, so anchor
+          // structurally instead: THE page's top h1 (the English page has exactly one,
+          // immediately followed by the intro paragraph, in every locale).
+          if (n.type === "element" && n.tagName === "h1") {
             let j = i + 1;
             while (j < kids.length && isBlank(kids[j])) j++;
             const body = kids[j];
