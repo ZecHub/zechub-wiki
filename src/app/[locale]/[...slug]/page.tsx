@@ -625,9 +625,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
       // Number the main sections. Translations localize the headings, so fall back
       // to ordinal positions (verified section count/order across all locales).
-      // Claim-based: resolve each step to a heading index first (probe, else the
-      // next UNCLAIMED ordinal), then number — no index is ever claimed twice and
-      // a reworded heading shifts nothing.
+      // Claim-based, two-pass: pass 1 resolves ALL regex probes (so a fallback can
+      // never steal an h2 a later probe would have matched); pass 2 fills misses
+      // with the next unclaimed ordinal. No index claimed twice, gaps impossible.
       const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
       const claimed = new Set<number>();
       // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
@@ -642,11 +642,18 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
-        let k = h2At(stepRe[si]);
-        if (k < 0) k = nextUnclaimedH2(si + 1);
-        if (k > -1 && !claimed.has(k)) {
+        const k = h2At(stepRe[si]);
+        if (k > -1) {
           claimed.add(k);
-          picks.push(k);
+          picks[si] = k;
+        }
+      }
+      for (let si = 0; si < stepRe.length; si++) {
+        if (picks[si] !== undefined) continue;
+        const k = nextUnclaimedH2(si + 1);
+        if (k > -1) {
+          claimed.add(k);
+          picks[si] = k;
         }
       }
       picks.forEach((k, i) => {
@@ -802,12 +809,13 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
       // Number the guide sections. Translations localize the headings, so fall back
       // to ordinals 2–12 (TL;DR is ordinal 1 and stays unnumbered; verified section
-      // order identical in all locales). Claim-based like the sol block: resolve
-      // each step to a heading index first (probe, else the next UNCLAIMED ordinal
-      // starting at 2), then number — no index claimed twice, gaps impossible.
+      // order identical in all locales). Claim-based, two-pass like the sol block:
+      // pass 1 resolves ALL regex probes; pass 2 fills misses with the next
+      // unclaimed ordinal (starting at 2 — TL;DR is ordinal 1, unnumbered). No
+      // index claimed twice, gaps impossible.
       const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
       const claimed = new Set<number>();
-      // Fallback: first h2 at ordinal >= 2 that is NOT already claimed by a probe.
+      // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
       const nextUnclaimedH2 = (start: number): number => {
         let ord = start;
         for (;;) {
@@ -819,11 +827,18 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
-        let k = h2At(stepRe[si]);
-        if (k < 0) k = nextUnclaimedH2(si + 2);
-        if (k > -1 && !claimed.has(k)) {
+        const k = h2At(stepRe[si]);
+        if (k > -1) {
           claimed.add(k);
-          picks.push(k);
+          picks[si] = k;
+        }
+      }
+      for (let si = 0; si < stepRe.length; si++) {
+        if (picks[si] !== undefined) continue;
+        const k = nextUnclaimedH2(si + 2);
+        if (k > -1) {
+          claimed.add(k);
+          picks[si] = k;
         }
       }
       picks.forEach((k, i) => {
