@@ -78,11 +78,70 @@ describe("POST /api/payment-request-uri/shorten", () => {
     expect(res.status).toBe(400);
   });
 
+  it.each([
+    ["http scheme", "http://example.com"],
+    ["https scheme", "https://evil.example.com"],
+    ["javascript scheme", "javascript:alert(1)"],
+    ["data scheme", "data:text/html,hi"],
+    ["plain text", "not-a-uri"],
+    ["whitespace only", "   "],
+    ["leading whitespace", " zcash:t1abc"],
+    ["trailing whitespace", "zcash:t1abc "],
+    ["unescaped space", "zcash:t1abc?label=hello world"],
+    ["empty zcash scheme", "zcash:"],
+    ["empty query only", "zcash:?"],
+    ["trailing empty query", "zcash:t1abc?"],
+    ["query-only without address", "zcash:?amount=1"],
+    ["query-only with empty address", "zcash:?address=&amount=1"],
+    ["query-only with invalid index 0", "zcash:?address.0=t1abc&amount.0=1"],
+    ["query-only with leading-zero index", "zcash:?address.01=t1abc&amount.01=1"],
+    ["query-only with out-of-range index", "zcash:?address.10000=t1abc&amount.10000=1"],
+    ["authority-bearing zcash uri", "zcash://evil.com/x"],
+    ["backslash authority zcash uri", "zcash:\\\\evil.com/x"],
+    ["malformed authority bracket", "zcash://["],
+    ["malformed authority port", "zcash://:badport"],
+    ["triple-slash authority", "zcash:///path"],
+    ["slash in address path", "zcash:t1abc/extra"],
+    ["fragment in uri", "zcash:t1abc#frag"],
+    ["CRLF injection", "zcash:t1abc\r\nX-Injected: 1"],
+    ["NUL control character", "zcash:t1abc\u0000foo"],
+    ["tab control character", "zcash:t1abc\tfoo"],
+  ])(
+    "rejects invalid payment uri (%s) as 400 without persisting it",
+    async (_label, invalidUri) => {
+      const { POST } = await import("@/app/api/payment-request-uri/shorten/route");
+      const { __clearMemoryStore, __memoryStoreSize } = await import(
+        "@/app/api/payment-request-uri/shorten/store"
+      );
+
+      __clearMemoryStore();
+      const res = await POST(postRequest(JSON.stringify({ uri: invalidUri })));
+
+      expect(res.status).toBe(400);
+      expect(res.headers.get("Access-Control-Allow-Origin")).not.toBeNull();
+      expect(__memoryStoreSize()).toBe(0);
+    },
+  );
+
   it("rejects a uri over the length limit as 413", async () => {
     const { POST } = await import("@/app/api/payment-request-uri/shorten/route");
     const uri = "zcash:t1abc?amount=1&memo=" + "a".repeat(4100);
     const res = await POST(postRequest(JSON.stringify({ uri })));
     expect(res.status).toBe(413);
+  });
+
+  it("rejects an oversized non-zcash uri as 413 without persisting it", async () => {
+    const { POST } = await import("@/app/api/payment-request-uri/shorten/route");
+    const { __clearMemoryStore, __memoryStoreSize } = await import(
+      "@/app/api/payment-request-uri/shorten/store"
+    );
+
+    __clearMemoryStore();
+    const uri = "https://evil.example.com/" + "a".repeat(4100);
+    const res = await POST(postRequest(JSON.stringify({ uri })));
+
+    expect(res.status).toBe(413);
+    expect(__memoryStoreSize()).toBe(0);
   });
 
   it("rejects an oversized body as 413 before parsing", async () => {
@@ -167,4 +226,126 @@ describe("GET /api/payment-request-uri/shorten/[shortId]", () => {
     const res = await GET(req, ctx);
     expect(res.status).toBe(404);
   });
+
+  it.each([
+    [
+      "unified address with ZIP-321 query params",
+      "zcash:u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j?amount=1.25&label=Coffee%20Shop&message=Thanks&memo=SGVsbG8",
+      "zcash:u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j?amount=1.25&label=Coffee%20Shop&message=Thanks&memo=SGVsbG8",
+    ],
+    [
+      "multi-recipient ZIP-321 query-only uri",
+      "zcash:?address=t1VpMigELggqi6TBghQNehqspAcBBDYvRQC&amount=1&address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=2.5&memo.1=SGVsbG8",
+      "zcash:?address=t1VpMigELggqi6TBghQNehqspAcBBDYvRQC&amount=1&address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=2.5&memo.1=SGVsbG8",
+    ],
+    [
+      "indexed-only ZIP-321 query uri",
+      "zcash:?address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=0.5",
+      "zcash:?address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=0.5",
+    ],
+    [
+      "path address combined with indexed ZIP-321 recipient",
+      "zcash:t1VpMigELggqi6TBghQNehqspAcBBDYvRQC?amount=1&address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=2.5",
+      "zcash:t1VpMigELggqi6TBghQNehqspAcBBDYvRQC?amount=1&address.1=u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j&amount.1=2.5",
+    ],
+    [
+      "maximum allowed length (4096 chars)",
+      "zcash:t1abc?memo=" + "a".repeat(4096 - "zcash:t1abc?memo=".length),
+      "zcash:t1abc?memo=" + "a".repeat(4096 - "zcash:t1abc?memo=".length),
+    ],
+    [
+      "uppercase scheme normalized by URL parser",
+      "ZCASH:t1abc?amount=1",
+      "zcash:t1abc?amount=1",
+    ],
+  ])(
+    "round-trips valid ZIP-321 uri: %s",
+    async (_label, uri, expectedLocation) => {
+      const { POST } = await import(
+        "@/app/api/payment-request-uri/shorten/route"
+      );
+      const { GET } = await import(
+        "@/app/api/payment-request-uri/shorten/[shortId]/route"
+      );
+
+      const createRes = await POST(postRequest(JSON.stringify({ uri })));
+      expect(createRes.status).toBe(200);
+      const { shortUrl } = await createRes.json();
+      const shortId = shortIdFromUrl(shortUrl);
+
+      const { req, ctx } = getRequest(shortId);
+      const resolveRes = await GET(req, ctx);
+
+      expect(resolveRes.status).toBe(302);
+      expect(resolveRes.headers.get("location")).toBe(expectedLocation);
+    },
+  );
+
+  it("round-trips URIs produced by buildZip321Uri (single and multi-recipient)", async () => {
+    const { buildZip321Uri } = await import("@/lib/zip321");
+    const { POST } = await import("@/app/api/payment-request-uri/shorten/route");
+    const { GET } = await import(
+      "@/app/api/payment-request-uri/shorten/[shortId]/route"
+    );
+
+    const uris = [
+      buildZip321Uri([
+        {
+          address:
+            "u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j",
+          amount: "0.5",
+          label: "Coffee shop",
+          message: "Order #42",
+          memo: "Thank you!",
+        },
+      ]),
+      buildZip321Uri([
+        {
+          address: "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC",
+          amount: "1",
+        },
+        {
+          address:
+            "zs1znewaqucqpc372x6ajmfnmkmxsafnc3fuxmg6g5kq3mkvkv8ufx9hgx9vgcrqncqm3umz56a7pd",
+          amount: "0.25",
+          memo: "Split payment",
+        },
+      ]),
+    ];
+
+    for (const uri of uris) {
+      const createRes = await POST(postRequest(JSON.stringify({ uri })));
+      expect(createRes.status).toBe(200);
+      const { shortUrl } = await createRes.json();
+      const { req, ctx } = getRequest(shortIdFromUrl(shortUrl));
+      const resolveRes = await GET(req, ctx);
+      expect(resolveRes.status).toBe(302);
+      expect(resolveRes.headers.get("location")).toBe(uri);
+    }
+  });
+
+  it.each([
+    ["malformed authority bracket (zcash://[)", "zcash://["],
+    ["malformed authority port (zcash://:badport)", "zcash://:badport"],
+    ["authority-bearing uri (zcash://evil.com/x)", "zcash://evil.com/x"],
+    ["empty zcash scheme", "zcash:"],
+    ["empty query only", "zcash:?"],
+    ["CRLF control chars", "zcash:t1abc\r\nX-Injected: 1"],
+    ["oversized stored uri", "zcash:t1abc?memo=" + "a".repeat(4100)],
+  ])(
+    "returns 404 instead of throwing 500 for stored malformed value (%s)",
+    async (_label, storedUri) => {
+      const { storeUri } = await import(
+        "@/app/api/payment-request-uri/shorten/store"
+      );
+      const { GET } = await import(
+        "@/app/api/payment-request-uri/shorten/[shortId]/route"
+      );
+
+      await storeUri("badstored", storedUri);
+      const { req, ctx } = getRequest("badstored");
+      const res = await GET(req, ctx);
+      expect(res.status).toBe(404);
+    },
+  );
 });
