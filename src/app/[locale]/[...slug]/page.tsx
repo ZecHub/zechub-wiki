@@ -630,10 +630,20 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // a reworded heading shifts nothing.
       const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
       const claimed = new Set<number>();
+      // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
+      const nextUnclaimedH2 = (start: number): number => {
+        let ord = start;
+        for (;;) {
+          const k = nthH2(tree, ord);
+          if (k < 0) return -1;
+          if (!claimed.has(k)) return k;
+          ord++;
+        }
+      };
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
         let k = h2At(stepRe[si]);
-        if (k < 0) k = nthH2(tree, si + 1);
+        if (k < 0) k = nextUnclaimedH2(si + 1);
         if (k > -1 && !claimed.has(k)) {
           claimed.add(k);
           picks.push(k);
@@ -797,10 +807,20 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // starting at 2), then number — no index claimed twice, gaps impossible.
       const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
       const claimed = new Set<number>();
+      // Fallback: first h2 at ordinal >= 2 that is NOT already claimed by a probe.
+      const nextUnclaimedH2 = (start: number): number => {
+        let ord = start;
+        for (;;) {
+          const k = nthH2(tree, ord);
+          if (k < 0) return -1;
+          if (!claimed.has(k)) return k;
+          ord++;
+        }
+      };
       const picks: number[] = [];
       for (let si = 0; si < stepRe.length; si++) {
         let k = h2At(stepRe[si]);
-        if (k < 0) k = nthH2(tree, si + 2);
+        if (k < 0) k = nextUnclaimedH2(si + 2);
         if (k > -1 && !claimed.has(k)) {
           claimed.add(k);
           picks.push(k);
