@@ -354,7 +354,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       (n.children || []).forEach(renameDiscord);
     };
     renameDiscord(tree);
-    const stepCount = { n: 0, leadDone: false };
+    const stepCount = { n: 0, leadDone: false, walletBtnDone: false };
     if (opts.pools && Array.isArray(tree.children)) {
       // Shielded pools guide: shortcuts, numbered sections, status pills, framed charts and a
       // four-way comparison of the transfer types.
@@ -625,19 +625,23 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
       // Number the main sections. Translations localize the headings, so fall back
       // to ordinal positions (verified section count/order across all locales).
-      // If ANY probe matched, the page is English-shaped — skip fallbacks entirely
-      // so a reworded heading can never double-number another section.
+      // Claim-based: resolve each step to a heading index first (probe, else the
+      // next UNCLAIMED ordinal), then number — no index is ever claimed twice and
+      // a reworded heading shifts nothing.
       const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
-      const anyProbeHit = stepRe.some((re) => h2At(re) > -1);
-      let num = 0;
-      for (const re of stepRe) {
-        let k = h2At(re);
-        if (k < 0 && !anyProbeHit) k = nthH2(tree, num + 1);
-        if (k > -1) {
-          num++;
-          rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
+      const claimed = new Set<number>();
+      const picks: number[] = [];
+      for (let si = 0; si < stepRe.length; si++) {
+        let k = h2At(stepRe[si]);
+        if (k < 0) k = nthH2(tree, si + 1);
+        if (k > -1 && !claimed.has(k)) {
+          claimed.add(k);
+          picks.push(k);
         }
       }
+      picks.forEach((k, i) => {
+        rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(i + 1) };
+      });
       // Warnings as highlighted notes.
       for (let k = 0; k < rows.length; k++) {
         if (el(rows[k], "p") && /^phantom asks you to sign/i.test(textOf(rows[k]).trim())) {
@@ -788,20 +792,23 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
       // Number the guide sections. Translations localize the headings, so fall back
       // to ordinals 2–12 (TL;DR is ordinal 1 and stays unnumbered; verified section
-      // order identical in all locales). If ANY probe matched, the page is English-
-      // shaped — skip fallbacks entirely so a reworded heading can never shift
-      // numbering onto an already-numbered section.
+      // order identical in all locales). Claim-based like the sol block: resolve
+      // each step to a heading index first (probe, else the next UNCLAIMED ordinal
+      // starting at 2), then number — no index claimed twice, gaps impossible.
       const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
-      const anyProbeHit = stepRe.some((re) => h2At(re) > -1);
-      let num = 0;
-      for (const re of stepRe) {
-        let k = h2At(re);
-        if (k < 0 && !anyProbeHit) k = nthH2(tree, num + 2);
-        if (k > -1) {
-          num++;
-          rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
+      const claimed = new Set<number>();
+      const picks: number[] = [];
+      for (let si = 0; si < stepRe.length; si++) {
+        let k = h2At(stepRe[si]);
+        if (k < 0) k = nthH2(tree, si + 2);
+        if (k > -1 && !claimed.has(k)) {
+          claimed.add(k);
+          picks.push(k);
         }
       }
+      picks.forEach((k, i) => {
+        rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(i + 1) };
+      });
       // Hairline between sections.
       for (let k = 1; k < rows.length; k++) {
         if (!el(rows[k], "h2")) continue;
@@ -5524,8 +5531,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           // Wallets-page link button. Translations localize the sentence, so anchor on
           // a cheaper signal: inside the "Which wallets" section (coord h3:2.2 in the
           // verified heading shape), the FIRST paragraph linking /using-zcash/wallets.
-          const paraLinksWallets = JSON.stringify(n).includes("/using-zcash/wallets");
-          if (n.tagName === "p" && (/^you can view the most up-to-date list on our wallets page/i.test(t) || (coord === "h3:2.2" && paraLinksWallets))) {
+          // Once-only guard: at most one button per page.
+          if (n.tagName === "p" && !stepCount.walletBtnDone &&
+              (/^you can view the most up-to-date list on our wallets page/i.test(t) ||
+               (coord === "h3:2.2" && JSON.stringify(n).includes("/using-zcash/wallets")))) {
+            stepCount.walletBtnDone = true;
             kids.splice(i + 1, 0, {
               type: "element",
               tagName: "linkbutton",
