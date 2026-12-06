@@ -3,6 +3,7 @@
 // hashrates, "latest lolMiner 1.88", "profitable in 2026", "currently"), drops Zecwallet Lite from the wallet list, and
 // moves the Foundry monitoring section out of the middle of the Sovright section, where it split a code block.
 // Every edit is optional. Without the H1 the original is returned untouched.
+// Injections are now conditional so existing sections in the source MD are not duplicated.
 
 const TLDR = `## TL;DR
 
@@ -62,9 +63,24 @@ export function rewriteMiningGuide(original: string): string {
     t = t.replace(/\s+$/, "") + "\n\n" + foundry + "\n";
   }
 
+  // Only inject TL;DR if the source does not already contain one
   const intro = t.indexOf("## Introduction");
-  if (intro >= 0) t = t.slice(0, intro) + TLDR + t.slice(intro);
+  if (intro >= 0 && !t.includes("## TL;DR")) {
+    t = t.slice(0, intro) + TLDR + t.slice(intro);
+  }
+
+  // Only inject Block time section if the source does not already contain one
   const req = t.indexOf("## Requirements");
-  if (req >= 0) t = t.slice(0, req) + BLOCKS + t.slice(req);
-  return t.replace(/\s+$/, "") + RELATED;
+  if (req >= 0 && !t.includes("## Block time and rewards") && !t.includes("ZIP 218")) {
+    t = t.slice(0, req) + BLOCKS + t.slice(req);
+  }
+
+  // Only append Related pages if not already present
+  if (!t.includes("## Related pages")) {
+    t = t.replace(/\s+$/, "") + RELATED;
+  } else {
+    t = t.replace(/\s+$/, "");
+  }
+
+  return t;
 }
