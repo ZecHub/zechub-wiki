@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "menuLabels": {
     "Accept Payments": "Ödemeleri Kabul Et",
@@ -1589,3 +1590,1926 @@
     }
   }
 }
+=======
+{
+  "myPath": {
+    "myPath": "Yolum",
+    "closeMyPath": "Yolumu Kapat",
+    "pageActions": "Yolum sayfası eylemleri",
+    "learningPaths": "Öğrenme yolları",
+    "heading": "Zcash ile yolunuzu bulun.",
+    "intro": "Bir yol seçin, adımları tamamlandı olarak işaretleyin ve sayfaları daha sonra kullanmak üzere kaydedin.",
+    "privacy": "Hesap veya cüzdan bağlantısına gerek yok.",
+    "storageUnavailable": "Tarayıcı depolama alanı kullanılamıyor. İlerlemeniz geçicidir ve bu görünümden çıktığınızda kaybolabilir.",
+    "currentPath": "Geçerli yol",
+    "completeCount": "{total}'nin {done}'si tamamlandı",
+    "progress": "{title} ilerleme",
+    "continueStep": "Devam: {title}",
+    "completedPath": "Bu yolu tamamladınız. Öğrenmeye devam etmek için başka bir yol seçin.",
+    "completed": "Tamamlandı",
+    "markComplete": "Tamamlandı olarak işaretle",
+    "resetConfirm": "{title} için ilerleme sıfırlansın mı? Kaydedilen sayfalar kalacak.",
+    "resetPath": "Bu yolu sıfırla",
+    "allPaths": "Tüm yollar",
+    "choosePath": "Bir yol seç",
+    "stepCount": "{count} adım",
+    "returnPath": "Yola dön",
+    "startPath": "Bu yolu başlat",
+    "completedCount": "{count} tamamlandı",
+    "savedPages": "Kayıtlı sayfalar",
+    "savedDescription": "Daha sonra tekrar bulmak için wiki sayfalarını kaydedin.",
+    "noSaved": "Henüz kayıtlı sayfa yok.",
+    "saveHint": "Wiki'yi keşfederken Kaydet sayfasını kullanın.",
+    "remove": "Kaldır",
+    "clearConfirm": "Bu tarayıcıdaki tüm My Path ilerlemesi ve kayıtlı sayfalar temizlensin mi?",
+    "clearAll": "Tüm Yolum verilerini temizle",
+    "headerProgress": "Yolum: {total} adımlarından {done} tamamlandı",
+    "homeHeading": "Kendi hızınızda öğrenin",
+    "homeProgress": "{total} adımlarından {done} tamamlandı",
+    "nextTitle": "Sonraki: {title}",
+    "pathComplete": "Yol tamamlandı",
+    "homeIntro": "Bir yol seçin, ilerlemenizi takip edin ve sayfaları daha sonra kullanmak üzere kaydedin.",
+    "continuePath": "Yolunuza devam edin",
+    "viewPath": "Yolunuzu görüntüleyin",
+    "explorePaths": "Öğrenme yollarını keşfedin",
+    "stepPosition": "{total}'nin {current} adımı",
+    "keepPage": "Bu sayfayı daha sonra kullanmak üzere saklayın",
+    "saved": "Kaydedildi",
+    "savePage": "Sayfayı kaydet",
+    "paths": {
+      "learn": {
+        "title": "Zcash'yi öğrenin",
+        "audience": "Zcash'de yeni",
+        "description": "Zcash, finansal gizlilik ve ağın temellerini öğrenin.",
+        "steps": [
+          {
+            "title": "Zcash Temelleri",
+            "description": "Zcash ve ZEC'nin ne olduğunu öğrenin."
+          },
+          {
+            "title": "Zcash Yeni Kullanıcı Rehberi",
+            "description": "Zcash kullanım kılavuzuyla başlayın."
+          },
+          {
+            "title": "Zcash Değer Havuzları",
+            "description": "Zcash işlem gizliliği hakkında bilgi edinin."
+          },
+          {
+            "title": "Zcash Ağ Yükseltmeleri",
+            "description": "Zcash'nin nasıl geliştiğini görün."
+          },
+          {
+            "title": "Para politikası",
+            "description": "ZEC arzını ve verilmesini anlayın."
+          },
+          {
+            "title": "Ödemeyi kimler görebilir?",
+            "description": "Farklı insanların neler görebileceğini keşfedin."
+          },
+          {
+            "title": "ZEC'yi kullanma yolları",
+            "description": "Zcash'nin pratik kullanımlarını keşfedin."
+          }
+        ]
+      },
+      "use": {
+        "title": "Zcash'yi özel olarak kullanın",
+        "audience": "ZEC kullanıma hazır",
+        "description": "Cüzdanları, işlemleri ve gizliliği etkileyen seçenekleri keşfedin.",
+        "steps": [
+          {
+            "title": "ZEC'i özel olarak kullanma",
+            "description": "ZEC'i özel olarak nasıl kullanacağınızı öğrenin."
+          },
+          {
+            "title": "Cüzdanları keşfedin",
+            "description": "Cüzdanları ve özelliklerini karşılaştırın."
+          },
+          {
+            "title": "Zcash Edinme",
+            "description": "ZEC'yi edinmenin yolları hakkında bilgi edinin."
+          },
+          {
+            "title": "İşlemler",
+            "description": "Zcash işlemlerinin nasıl çalıştığını öğrenin."
+          },
+          {
+            "title": "Zcash Değer Havuzları",
+            "description": "Zcash'in işlem gizliliğini nasıl koruduğunu öğrenin."
+          },
+          {
+            "title": "Birleşik adresler",
+            "description": "Zcash'yi almak için kullanılan adresleri anlayın."
+          },
+          {
+            "title": "Korumalı notlar",
+            "description": "Korumalı ödemelerde notların nasıl çalıştığını öğrenin."
+          },
+          {
+            "title": "Fonların kurtarılması",
+            "description": "Cüzdan kurtarma ve yedeklemeler hakkında bilgi edinin."
+          }
+        ]
+      },
+      "build": {
+        "title": "Zcash ile oluşturun",
+        "audience": "Geliştiriciler",
+        "description": "Oluşturmaya başlamak için teknik kaynakları ve araçları bulun.",
+        "steps": [
+          {
+            "title": "Geliştirici kaynakları",
+            "description": "Zcash geliştirme kaynaklarını bulun."
+          },
+          {
+            "title": "Geliştirici hızlı başlangıç",
+            "description": "Zcash geliştirme araçlarını kullanmaya başlayın."
+          },
+          {
+            "title": "Zcash Devtool",
+            "description": "Zcash Devtool'nin nasıl kullanılacağını öğrenin."
+          },
+          {
+            "title": "Zcash görselleştiricileri",
+            "description": "Etkileşimli Zcash görselleştirmelerini keşfedin."
+          },
+          {
+            "title": "Zcash test ağı",
+            "description": "Uygulamaları test etmek için bir ağı keşfedin."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "JavaScript geliştirici kılavuzunu keşfedin."
+          },
+          {
+            "title": "Düğümler ve indeksleme",
+            "description": "Düğüm RPC'si ve blockchain indeksleme hakkında bilgi edinin."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "ZecHub'ye katkıda bulunun",
+        "audience": "Topluluğa katkıda bulunanlar",
+        "description": "Topluluğun nasıl çalıştığını ve nerede yardımcı olabileceğinizi öğrenin.",
+        "steps": [
+          {
+            "title": "ZecHub nedir?",
+            "description": "ZecHub ve misyonu hakkında bilgi edinin."
+          },
+          {
+            "title": "ZecHub Oluşturmaya Yardım Edin",
+            "description": "Katkıda bulunmanın yollarını keşfedin."
+          },
+          {
+            "title": "ZecHub'ye Katkıda Bulunma",
+            "description": "Katkı iş akışını anlayın."
+          },
+          {
+            "title": "ZecHub Stil Rehberi",
+            "description": "Topluluğun içerik kurallarını öğrenin."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "ZecHub topluluğunun nasıl organize olduğunu keşfedin."
+          },
+          {
+            "title": "ZecWeekly",
+            "description": "Topluluk bülteni hakkında bilgi edinin."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Ödemelerin ötesinde gizlilik",
+        "audience": "Gizlilik öğrenenler",
+        "description": "İşlem görünürlüğünü ve günlük gizliliği destekleyen araçları anlayın.",
+        "steps": [
+          {
+            "title": "Ödemeyi kimler görebilir?",
+            "description": "Hangi ödeme bilgilerinin görünebileceğini öğrenin."
+          },
+          {
+            "title": "Gezgin görünürlüğünü engelle",
+            "description": "Herkese açık blockchain verilerinin neler ortaya çıkarabileceğini anlayın."
+          },
+          {
+            "title": "Anahtarları görüntüleme",
+            "description": "İşlem bilgilerinin seçici paylaşımını keşfedin."
+          },
+          {
+            "title": "Güvenli mesajlaşma programları",
+            "description": "Özel iletişime yönelik araçları keşfedin."
+          },
+          {
+            "title": "Web tarayıcıları",
+            "description": "Tarayıcı gizlilik seçenekleri hakkında bilgi edinin."
+          },
+          {
+            "title": "VPN ve dVPN",
+            "description": "Ağ gizlilik araçlarını ve bunların sunduğu avantajları keşfedin."
+          },
+          {
+            "title": "PGP şifrelemesi",
+            "description": "İletileri şifreleme ve imzalama hakkında bilgi edinin."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Zcash nasıl çalışır?",
+        "audience": "Teknik öğrenenler",
+        "description": "Korumalı işlemler, kriptografi, düğümler ve protokol araştırmalarının derinliklerine inin.",
+        "steps": [
+          {
+            "title": "Zcash temelleri",
+            "description": "Korumalı işlemlerin temellerini inceleyin."
+          },
+          {
+            "title": "Karma işlevler",
+            "description": "Temel bir şifreleme yapı taşını öğrenin."
+          },
+          {
+            "title": "Sıfır bilgi kanıtları",
+            "description": "Korumalı işlemler için kullanılan kanıtları keşfedin."
+          },
+          {
+            "title": "Tam düğümler",
+            "description": "Düğümlerin ağa nasıl katıldığını öğrenin."
+          },
+          {
+            "title": "Lightwallet düğümleri",
+            "description": "Light cüzdanların kullandığı altyapıyı keşfedin."
+          },
+          {
+            "title": "Resmi doğrulama",
+            "description": "Protokol güvenliğinin nasıl doğrulanabileceğini keşfedin."
+          },
+          {
+            "title": "Ağ yükseltmeleri",
+            "description": "Protokol değişikliklerinin geçmişini takip edin."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash gerçek dünyada",
+        "audience": "Günlük kullanımlar",
+        "description": "Ödemeleri, bağışları, yaratıcıları ve pratik gizlilik senaryolarını keşfedin.",
+        "steps": [
+          {
+            "title": "Zcash kullanım örnekleri",
+            "description": "ZEC'yi kullanma yollarına genel bir bakışla başlayın."
+          },
+          {
+            "title": "Satıcı ödemeleri",
+            "description": "Zcash'yi satıcı olarak kabul etmeyi keşfedin."
+          },
+          {
+            "title": "Özel bağışlar",
+            "description": "Korumalı bağış alma hakkında bilgi edinin."
+          },
+          {
+            "title": "Serbest çalışan gizliliği",
+            "description": "Serbest çalışanlara yönelik gizlilik kurulumunu keşfedin."
+          },
+          {
+            "title": "Gazeteci mahremiyeti",
+            "description": "Gazetecilere yönelik bir gizlilik kurulumunu keşfedin."
+          },
+          {
+            "title": "Yaratıcılar ve ipuçları",
+            "description": "Yaratıcılara ve destekçilere yönelik araçları keşfedin."
+          },
+          {
+            "title": "Ödeme talepleri",
+            "description": "Ödeme isteği bağlantılarının nasıl çalıştığını öğrenin."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash topluluğu ve yönetişim",
+        "audience": "Topluluk öğrencileri",
+        "description": "Ekosistemi şekillendiren kuruluşları, finansmanı ve kişileri keşfedin.",
+        "steps": [
+          {
+            "title": "Zcash nasıl organize edilir?",
+            "description": "Zcash üzerinde çalışan gruplarla tanışın."
+          },
+          {
+            "title": "Geliştirme fonu",
+            "description": "Ağ geliştirmenin nasıl finanse edildiğini öğrenin."
+          },
+          {
+            "title": "Finansman ve yönetişim",
+            "description": "Ekosistemdeki yönetişimi ve finansmanı keşfedin."
+          },
+          {
+            "title": "Topluluk danışma paneli",
+            "description": "Topluluk danışma paneli hakkında bilgi edinin."
+          },
+          {
+            "title": "Topluluk projeleri",
+            "description": "Ekosistemdeki projeleri keşfedin."
+          },
+          {
+            "title": "Ağaç uzmanı çağrıları",
+            "description": "Teknik topluluk tartışmalarını bulun."
+          },
+          {
+            "title": "ZecHub'ye katkıda bulunun",
+            "description": "Eğitim topluluğuna yardım etmenin yollarını bulun."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Başka bir yol deneyin: {title}",
+    "exploreWiki": "Wiki'nin tamamını keşfedin",
+    "exploreWikiDescription": "Bilgi tabanındaki tüm konu ve sayfalarla öğrenmeye devam edin.",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "previousPaths": "Önceki yollar",
+    "nextPaths": "Sonraki yollar",
+    "stepPages": "Adım sayfaları",
+    "pageOf": "{total}'nin {page} sayfası",
+    "consentTitle": "My Path nasıl çalışır?",
+    "consentIntro": "Bir öğrenme yolunu takip edin, adımları tamamlandı olarak işaretleyin ve sayfaları kaydedin. My Path, ilerlemenizi ZecHub'ye göndermez.",
+    "consentDetails": "Kaydetmeyi seçerseniz yolunuz, tamamladığınız adımlar ve kayıtlı sayfalarınız bu tarayıcıda kalır. Bu tarayıcı profilini kullanan herkes bunları görebilir. Bunları istediğiniz zaman temizleyebilirsiniz.",
+    "consentMemory": "Kaydetmeden devam et, ilerlemeyi yalnızca siz bu sayfayı yenileyene veya kapatana kadar sürdürür. Bu tarayıcıya önceden kaydedilmiş tüm My Path verileri kaldırılacaktır.",
+    "consentSave": "Bu tarayıcıya kaydet",
+    "consentNoSave": "Kaydetmeden devam et",
+    "consentCancel": "İptal"
+  },
+  "menuLabels": {
+    "Accept Payments": "Ödemeleri Kabul Et",
+    "Akash Network Zebra": "Akash üzerinde Zebra",
+    "Arborist Calls": "Arborist Calls",
+    "Avalanche RedBridge": "Avalanche RedBridge",
+    "BTCPayServer Zcash Plugin": "BTCPay Server Zcash eklentisi",
+    "Blockchain Explorers": "Blokzincir gezginleri",
+    "Brand": "Marka",
+    "Brave Wallet": "Brave Wallet",
+    "Buying ZEC": "ZEC Satın Alma",
+    "Community Blogs": "Topluluk Blogları",
+    "Community Forum": "Topluluk Forumu",
+    "Community Links": "Topluluk Bağlantıları",
+    "Community Projects": "Topluluk Projeleri",
+    "Contribute": "Katkıda Bulun",
+    "Cypherpunk Zero NFT": "Cypherpunk Zero NFT",
+    "DAO": "DAO",
+    "Developers": "Geliştiriciler",
+    "Discord": "Discord",
+    "Donations": "Bağışlar",
+    "Electric Coin Company": "Electric Coin Company",
+    "Exchanges": "Borsalar",
+    "Extras": "Ek içerikler",
+    "Faucets": "Faucetler",
+    "Financial Privacy Foundation": "Financial Privacy Foundation",
+    "Free2z Live": "Free2Z Live",
+    "Freelance Privacy": "Serbest çalışanlar için gizlilik",
+    "Github": "Github",
+    "Governance": "Yönetişim",
+    "Guides": "Rehberler",
+    "How to Participate": "Nasıl Katılınır",
+    "Journalist Privacy": "Gazeteciler için gizlilik",
+    "Keeping Records": "Kayıt Tutma",
+    "Keystone Zashi": "Keystone Zashi",
+    "Maya Protocol": "Maya Protocol",
+    "Memos": "Memolar",
+    "MetaMask Snap": "MetaMask Snap",
+    "Mobile Top Ups": "Mobil bakiye yüklemeleri",
+    "Newsletter": "Bülten",
+    "Nym VPN": "Nym VPN",
+    "Payment Processors": "Ödeme İşleyicileri",
+    "Payment Request URIs": "Ödeme Talebi URI'leri",
+    "Podcast": "Podcast",
+    "Private Community Treasury": "Özel Topluluk Hazinesi",
+    "Raspberry Pi 4 Full Node": "Raspberry Pi 4 üzerinde Zebra + Zallet",
+    "Raspberry pi 4 Zebra Node": "Raspberry Pi 4 üzerinde Zebra",
+    "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry Pi 5'te Zebra, lightwalletd ve Zingo",
+    "Recovering Funds": "Fonları Kurtarma",
+    "Research": "Araştırma",
+    "Send Money Privately": "Gizliliğinizi koruyarak para gönderin",
+    "Shielded Labs": "Shielded Labs",
+    "Shielded Pools": "Korumalı Havuzlar",
+    "Sitemap": "Site Haritası",
+    "Start Here": "Buradan Başlayın",
+    "Store": "Mağaza",
+    "Testnet": "Testnet",
+    "Tools": "Araçlar",
+    "Transactions": "İşlemler",
+    "Transparent Exchange Addresses": "Şeffaf Borsa Adresleri",
+    "Tutorials": "Eğitimler",
+    "Twitter": "Twitter",
+    "Use Cases": "Kullanım Alanları",
+    "Using ZEC Privately": "ZEC kullanırken gizliliği koruma",
+    "Using ZEC in DeFi": "DeFi'de ZEC Kullanımı",
+    "Using Zcash": "Zcash Kullanımı",
+    "Visual Identity": "Görsel Kimlik",
+    "Visualizer": "Görselleştirici",
+    "Visualizing Zcash Addresses": "Zcash Adreslerini Görselleştirme",
+    "Visualizing the Zcash Network": "Zcash Ağını Görselleştirme",
+    "Wallets": "Cüzdanlar",
+    "Youtube": "Youtube",
+    "Ywallet FROST Demo": "Ywallet FROST Demosu",
+    "ZCAP": "ZCAP",
+    "ZIPs & Grants": "ZIP'ler ve Hibeler",
+    "ZKAV Club": "ZKAV Club",
+    "ZODL": "ZODL",
+    "Zcash Community": "Zcash Topluluğu",
+    "Zcash Community Grants": "Zcash Community Grants",
+    "Zcash Devtool": "Zcash Devtool",
+    "Zcash Ecosystem Security": "Zcash Ekosistemi Güvenliği",
+    "Zcash Foundation": "Zcash Foundation",
+    "Zcash Global Ambassadors": "Zcash Global Ambassadors",
+    "Zcash Governance": "Zcash Yönetişimi",
+    "Zcash Improvement Proposals": "Zcash İyileştirme Önerileri",
+    "Zcash Login": "Zcash Login",
+    "Zcash Media": "Zcash Medyası",
+    "Zcash Organizations": "Zcash Kuruluşları",
+    "Zcash Podcasts": "Zcash podcastleri",
+    "Zcon Archive": "Zcon Arşivi",
+    "Zcon Vozes Archive": "Zcon Vozes Arşivi",
+    "Zenith Installation": "Zenith Kurulumu",
+    "Zero-Knowledge vs Decoys": "Sıfır bilgi kanıtları ile yanıltıcı girdilere dayalı sistemlerin karşılaştırılması",
+    "Zgo Payment Processor": "ZGo ödeme işleyicisi",
+    "Zingo Labs": "Zingo Labs",
+    "Zingolib and Zaino Tutorial": "Zingolib ve Zaino Eğitimi",
+    "Zkool Multisig": "Zkool Multisig",
+    "Custodial Exchanges": "Gözetimli borsalar",
+    "Zcash Use Cases": "Zcash Kullanım Alanları",
+    "Zcash Tech": "Zcash Teknolojisi",
+    "Privacy Tools": "Gizlilik Araçları",
+    "Glossary & FAQ's": "Sözlük ve SSS",
+    "Use Zcash": "Zcash kullanın",
+    "Block Explorers": "Blok Gezginleri",
+    "Ecosystem": "Ekosistem",
+    "Raspberry Pi Zcashd Node": "Raspberry Pi zcashd Düğümü",
+    "Raspberry Pi Zebra Node": "Raspberry Pi Zebra Düğümü",
+    "Zero Knowledge vs Decoy Systems": "Sıfır bilgi kanıtları ile yanıltıcı girdilere dayalı sistemlerin karşılaştırılması",
+    "Organizations": "Kuruluşlar",
+    "Sovright": "Sovright",
+    "Zallet Quick Reference Guide": "Zallet hızlı başvuru rehberi",
+    "Zcash Engineering Office Hours": "Zcash Engineering Office Hours",
+    "Obscura Labs": "Obscura Labs",
+    "Pay for AI": "AI için Öde",
+    "Spend Zcash": "Zcash Harca",
+    "Places to Spend ZEC": "ZEC harcayabileceğiniz yerler",
+    "Free2Z Livestreaming": "Free2Z Canlı Yayın",
+    "Hardened Zebrad": "Güvenliği güçlendirilmiş Zebrad",
+    "Migration Guide Zcashd To Zebrad Zallet": "zcashd'den Zebrad ve Zallet'e geçiş rehberi",
+    "My First Zcash Workbook": "İlk Zcash Çalışma Kitabım",
+    "Verifying Zcash Releases": "Zcash sürümlerini doğrulama",
+    "Viewing Key Transaction Export": "Viewing Key ile işlem geçmişini dışa aktarma",
+    "Brave Wallet Guide": "Brave Wallet Rehberi",
+    "Valar Group": "Valar Group",
+    "Zcash Labs": "Zcash Labs",
+    "ShapeShift Zcash": "ShapeShift Zcash",
+    "Akash Network Zcashd": "Akash üzerinde zcashd",
+    "CoinHolder Directed Retroactive Grants": "CoinHolder Directed Retroactive Grants",
+    "Community Building": "Topluluk geliştirme",
+    "Zero to Zero Knowledge": "Zero to Zero Knowledge",
+    "Nym Mixnet Wallet Setup": "Nym Mixnet cüzdan kurulumu",
+    "Browse all Use Zcash": "Tüm Zcash kullanım içerikleri",
+    "More orgs": "Diğer kuruluşlar",
+    "Browse all Guides": "Tüm rehberler",
+    "Data": "Veri",
+    "Network": "Ağ",
+    "Ecosystem Dashboard": "Ekosistem gösterge paneli",
+    "Protocol Parameters": "Protokol parametreleri",
+    "All Visualizers": "Tüm görselleştiriciler",
+    "Network & Infrastructure": "Ağ ve altyapı",
+    "Value Pools": "Değer havuzları",
+    "zk-SNARK Proofs": "zk-SNARK kanıtları",
+    "Consensus": "Konsensüs",
+    "Hash Function": "Hash fonksiyonu",
+    "Zcash Keys": "Zcash anahtarları",
+    "Metamask Snap": "Metamask Snap",
+    "Keystone Zodl (Zashi)": "Keystone Zodl (Zashi)",
+    "Learn Zcash": "Zcash'i öğrenin",
+    "Zcash Basics": "Zcash temelleri",
+    "Who Can See Your Payment?": "Ödemenizi kimler görebilir?",
+    "New User Guide": "Yeni kullanıcı rehberi",
+    "Monetary Policy": "Para politikası",
+    "How Zcash Is Organized": "Zcash'in yapısı",
+    "Zcash Evolution": "Zcash'in gelişimi",
+    "Ironwood": "Ironwood",
+    "Crosslink Protocol": "Crosslink protokolü",
+    "Project Tachyon": "Project Tachyon",
+    "Zcash Library": "Zcash kütüphanesi",
+    "FAQ": "SSS",
+    "Full Nodes": "Tam düğümler",
+    "Zebra + Zallet on Raspberry Pi 4": "Raspberry Pi 4 üzerinde Zebra + Zallet",
+    "Zakura Node": "Zakura düğümü",
+    "Zakura on Akash": "Akash üzerinde Zakura",
+    "Chain State Explorer": "Zincir durumu gezgini",
+    "Network Upgrades": "Ağ yükseltmeleri",
+    "zk-SNARKs": "zk-SNARKs",
+    "Halo": "Halo",
+    "Unified Addresses": "Birleşik adresler",
+    "Viewing Keys": "Viewing Key'ler",
+    "FROST Threshold Signatures": "FROST eşik imzaları",
+    "Shielded Assets (ZSAs)": "Korumalı varlıklar (ZSA'lar)",
+    "Post-Quantum Security": "Kuantum sonrası güvenlik",
+    "Browse all Learn Zcash": "Tüm Zcash eğitimleri",
+    "Browse all Ecosystem": "Tüm ekosistem içerikleri",
+    "Browse all articles": "Tüm yazılar",
+    "Start here": "Buradan başlayın",
+    "How Zcash works": "Zcash nasıl çalışır",
+    "Go deeper": "Derinlemesine",
+    "Visualize": "Görselleştirin",
+    "Reference": "Başvuru kaynakları",
+    "More": "Daha fazla",
+    "Get started": "Başlayın",
+    "Spend & pay": "Harcayın ve ödeyin",
+    "Understand": "Anlayın",
+    "Community": "Topluluk",
+    "Media & events": "Medya ve etkinlikler",
+    "Organizations & governance": "Kuruluşlar ve yönetişim",
+    "Live data": "Canlı veriler",
+    "Protocol": "Protokol",
+    "Cryptography": "Kriptografi",
+    "Addresses & assets": "Adresler ve varlıklar",
+    "Run a node": "Düğüm çalıştırın",
+    "Upgrade & verify": "Yükseltin ve doğrulayın",
+    "Wallets & signing": "Cüzdanlar ve imzalama",
+    "Privacy & networks": "Gizlilik ve ağlar",
+    "Payments & creators": "Ödemeler ve içerik üreticileri",
+    "DeFi & swaps": "DeFi ve takaslar",
+    "Developer tools": "Geliştirici araçları",
+    "Getting started": "İlk adımlar",
+    "Wallets and hardware": "Cüzdanlar ve donanım",
+    "Privacy": "Gizlilik",
+    "Payments and DeFi": "Ödemeler ve DeFi",
+    "Deploy on Akash": "Akash üzerinde dağıtım",
+    "Explore the network": "Ağı keşfedin",
+    "Media": "Medya",
+    "Understand Zcash": "Zcash'i anlayın",
+    "ZecHub and resources": "ZecHub ve kaynaklar",
+    "Swaps and exchanges": "Takaslar ve borsalar",
+    "Pay and get paid": "Ödeyin ve ödeme alın",
+    "Mining": "Madencilik",
+    "Governance and security": "Yönetişim ve güvenlik",
+    "Calls and events": "Toplantılar ve etkinlikler"
+  },
+  "exploreMenu": {
+    "Full Explore": "Tümünü keşfet",
+    "Start Here": "Buradan Başlayın",
+    "Tutorials": "Eğitimler",
+    "Using Zcash": "Zcash Kullanımı",
+    "Guides": "Rehberler",
+    "Zcash Tech": "Zcash Teknolojisi",
+    "Zcash Organizations": "Zcash kuruluşları",
+    "Zcash Community": "Zcash Topluluğu",
+    "ZKAV Club": "ZKAV Club",
+    "Privacy Tools": "Gizlilik Araçları",
+    "Research": "Araştırma",
+    "Glossary & FAQs": "Sözlük ve SSS",
+    "Contribute": "Katkıda Bulun",
+    "For Forks & Maintainers": "Forklar ve bakım sorumluları için",
+    "Fork zechub-wiki": "zechub-wiki'yi forkla",
+    "Fork zechub": "zechub'u forkla",
+    "Zcash Evolution": "Zcash Evolution"
+  },
+  "common": {
+    "home": "Ana Sayfa",
+    "about": "Hakkında",
+    "contact": "İletişim",
+    "language": "Dil",
+    "clickToExplore": "Keşfetmek için tıklayın →",
+    "learnMore": "Daha Fazla Bilgi Edinin",
+    "getStarted": "Başlayın",
+    "readMore": "Daha Fazla Oku",
+    "search": "Ara",
+    "close": "Kapat",
+    "searchModalTitle": "ZecHub Wiki'de Ara",
+    "searchHint": "Sayfa başlığına, konuya veya yola göre arayın. Seçmek için ok tuşlarını kullanın, açmak için Enter'a basın.",
+    "searchNoResults": "Eşleşen sayfa yok",
+    "searchTryDifferent": "Daha kısa sorgular, eş anlamlılar veya farklı kelimeler deneyin.",
+    "searchSuggested": "Önerilen sayfalar",
+    "searchResultsLabel": "Sonuçlar",
+    "skipToContent": "İçeriğe atla",
+    "languageSearch": "Dil ara",
+    "languageSuggested": "Önerilen",
+    "languageAll": "Tüm diller",
+    "languageNone": "Dil bulunamadı"
+  },
+  "navigation": {
+    "wallets": "Cüzdanlar",
+    "guides": "Rehberler",
+    "tutorials": "Eğitimler",
+    "governance": "Yönetişim",
+    "visualizer": "Görselleştirici",
+    "dao": "DAO",
+    "newsletter": "Bülten",
+    "donate": "Bağış yapın",
+    "explore": "Keşfet",
+    "developers": "Geliştiriciler",
+    "community": "Topluluk",
+    "contribute": "Katkıda Bulun",
+    "dashboard": "Gösterge Paneli",
+    "more": "Daha Fazla",
+    "usingZcash": {
+      "label": "Zcash Kullan",
+      "buyingZec": "ZEC Satın Alma",
+      "faucets": "Faucetler",
+      "wallets": "Cüzdanlar",
+      "metamaskSnap": "MetaMask Snap",
+      "exchanges": "Borsalar",
+      "blockExplorers": "Blok Gezginleri",
+      "shieldedPools": "Korumalı Havuzlar",
+      "transparentExchangeAddresses": "Şeffaf Borsa Adresleri",
+      "transactions": "İşlemler",
+      "memos": "Memolar",
+      "mobileTopUps": "Mobil Bakiye Yüklemeleri",
+      "paymentRequestUris": "Ödeme talebi URI'leri",
+      "paymentProcessors": "Ödeme işleyicileri",
+      "recoveringFunds": "Fonları Kurtarma",
+      "testnet": "Testnet",
+      "tools": "Araçlar",
+      "useCases": "Kullanım Alanları",
+      "useCasesSubmenu": {
+        "startHere": "Buradan Başlayın",
+        "acceptPayments": "Ödeme Kabul Et",
+        "freelancePrivacy": "Serbest çalışanlar için gizlilik",
+        "journalistPrivacy": "Gazeteciler için gizlilik",
+        "keepingRecords": "Kayıt Tutma",
+        "privateCommunityTreasury": "Özel Topluluk Hazinesi",
+        "donations": "Bağışlar",
+        "sendMoneyPrivately": "Gizliliğinizi koruyarak para gönderin"
+      }
+    },
+    "zcashCommunity": {
+      "label": "Ekosistem",
+      "arboristCalls": "Arborist Calls",
+      "communityBlogs": "Topluluk Blogları",
+      "communityLinks": "Topluluk Bağlantıları",
+      "communityForum": "Topluluk Forumu",
+      "communityProjects": "Topluluk Projeleri",
+      "globalAmbassadors": "Zcash Küresel Elçileri",
+      "zcashMedia": "Zcash Medyası",
+      "zcap": "ZCAP",
+      "zcashPodcasts": "Zcash podcastleri",
+      "ecosystemSecurity": "Zcash ekosistemi güvenliği",
+      "cypherpunkZeroNFT": "Cypherpunk Zero NFT",
+      "zconArchive": "Zcon Arşivi"
+    },
+    "organizations": {
+      "label": "Kuruluşlar",
+      "electricCoinCompany": "Electric Coin Company",
+      "zcashFoundation": "Zcash Foundation",
+      "communityGrants": "Zcash Community Grants",
+      "financialPrivacyFoundation": "Financial Privacy Foundation",
+      "shieldedLabs": "Shielded Labs",
+      "zingoLabs": "Zingo Labs",
+      "brand": "Marka",
+      "zkavClub": "ZKAV Club",
+      "coinholderDirectedRetroactiveGrants": "CoinHolder Directed Retroactive Grants",
+      "obscuraLabs": "Obscura Labs",
+      "sovright": "Sovright",
+      "valarGroup": "Valar Group",
+      "zcashLabs": "Zcash Labs",
+      "zodl": "ZODL"
+    },
+    "guidesSubmenu": {
+      "zgoPaymentProcessor": "ZGo ödeme işleyicisi",
+      "free2zLive": "Free2Z Live",
+      "keystoneZashi": "Keystone Zashi",
+      "mayaProtocol": "Maya Protocol",
+      "nymVpn": "Nym VPN",
+      "usingZecInDefi": "DeFi'de ZEC Kullanımı",
+      "usingZecPrivately": "ZEC kullanırken gizliliği koruma",
+      "raspberryPiZcashdNode": "Raspberry Pi zcashd Düğümü",
+      "raspberryPi5ZebraLightwalletdZingo": "Raspberry Pi 5'te Zebra, lightwalletd ve Zingo",
+      "raspberryPiZebraNode": "Raspberry Pi Zebra Düğümü",
+      "akashNetwork": "Akash Network",
+      "avalancheRedbridge": "Avalanche RedBridge",
+      "zkoolMultisig": "Zkool Multisig",
+      "ywalletFrostDemo": "Ywallet FROST Demosu",
+      "blockchainExplorers": "Blokzincir gezginleri",
+      "braveWallet": "Brave Wallet",
+      "btcPayServerPlugin": "BTCPay Server eklentisi",
+      "visualizingZcashNetwork": "Zcash Ağını Görselleştirme",
+      "visualizingZcashAddresses": "Zcash Adreslerini Görselleştirme",
+      "zcashDevtool": "Zcash Geliştirme Aracı",
+      "zcashImprovementProposals": "Zcash İyileştirme Önerileri",
+      "zingolibAndZainoTutorial": "Zingolib ve Zaino Eğitimi",
+      "zenithInstallation": "Zenith Kurulumu",
+      "zeroKnowledgeVsDecoys": "Sıfır bilgi kanıtları ile yanıltıcı girdilere dayalı sistemlerin karşılaştırılması"
+    },
+    "overview": "Genel Bakış",
+    "shop": "Mağaza",
+    "preferences": "Tercihler"
+  },
+  "home": {
+    "heroTitle": "ZecHub'a hoş geldiniz",
+    "heroSubtitle": "Zcash için açık kaynaklı bir eğitim merkezi",
+    "heroDescription": "Zcash gizlilik teknolojisi hakkında bilgi edinin, etkileşimli görselleştiricileri keşfedin ve ekosisteme katkıda bulunun",
+    "description": "ZecHub; sansüre dayanıklı, güvenli ve özel ödemeler için tasarlanmış merkeziyetsiz dijital para birimi Zcash (ZEC) hakkında topluluk odaklı bir eğitim merkezidir. Zcash, hassas finansal bilgileri açığa çıkarmadan geçerliliği doğrulanabilen işlemleri mümkün kılmak için gelişmiş sıfır bilgi kriptografisini kullanır. 2026'da tanıtılan Ironwood korumalı havuzu, makine tarafından denetlenen matematiksel kanıtlarla resmî olarak doğrulanmıştır ve bakiye bütünlüğünü garanti eder. Project Tachyon; özel ödemelerin ölçeklenebilirliğini önemli ölçüde iyileştirmek, doğrulayıcı durumundaki büyümeyi azaltmak ve Zcash'i tamamen kuantum sonrası güvenli gizliliğe yaklaştırmak üzere tasarlanan, önerilen yeni nesil korumalı bir protokol geliştiriyor.",
+    "featuredSection": "Öne Çıkan Kaynaklar",
+    "latestUpdates": "En Son Güncellemeler",
+    "getInvolved": "Katılın",
+    "exploreEcosystem": "Ekosistemi Keşfedin",
+    "exploreZcash": "Zcash'i Keşfedin",
+    "cards": {
+      "startHere": {
+        "title": "Buradan Başlayın",
+        "content": "Zcash'in ne olduğunu ve ZEC kullanım alanlarını öğrenin"
+      },
+      "pickWallet": {
+        "title": "Bir Cüzdan Seçin",
+        "content": "Cüzdanlar, Zcash'i özel olarak almanıza ve harcamanıza olanak tanır. Bazıları ayrıca şifreli notları da destekler"
+      },
+      "resources": {
+        "title": "Zcash Kaynakları",
+        "content": "İşte kullanıcıların Zcash Full Nodes, zk-SNARKs ve daha fazlasını anlamasına yardımcı olan kılavuzlar"
+      }
+    },
+    "sections": {
+      "whatIsZcash": {
+        "title": "Zcash nedir?",
+        "description": "Bu, gelişmiş bir zero-knowledge proving system içeren açık kaynaklı bir blockchain defteridir. İşlem meta verilerinin gizliliğini koruyan proving system'i sayesinde daha yüksek bir gizlilik standardı sunma konusunda uzmanlaşmıştır. Özünde Zcash, işlemler yapıldığında izinsiz olarak aktarılan özel veri sahipliğidir.",
+        "mainLink": "Zcash nedir?",
+        "techLink": "Zcash Teknolojisi"
+      },
+      "zcashMe": {
+        "title": "Zcash.me",
+        "description": "Zcash.Me, özel mesajlaşma, sıralamalar ve doğrulanmış kullanıcılar sunan, Zcash kullanıcılarına yönelik herkese açık bir dizindir. Zcash topluluğuyla bağlantı kurun, keşfedin ve etkileşime geçin.",
+        "link": "Zcash.Me'yi ziyaret edin"
+      },
+      "globalAmbassadors": {
+        "title": "Zcash Küresel Elçileri",
+        "description": "Zcash Küresel Elçileri, dünya çapında gizlilik odaklı kripto para benimsenmesini ve eğitimini teşvik etmeye adanmış topluluk liderleridir. Her elçi projesi, kendi bölgesinde farkındalık ve etkileşim oluşturmaya odaklanır.",
+        "link": "Elçilerle Tanışın"
+      },
+      "free2z": {
+        "title": "Free2Z",
+        "description": "Free2Z, Zcash tarafından desteklenen bir sosyal platformdur. Eşler arası bağışlar, gelir paylaşım programı, gelişmiş yaratıcı araçlar ve devasa küresel çevrimiçi topluluğuyla.",
+        "link": "Free2Z"
+      },
+      "payWithZcash": {
+        "title": "Zcash ile ödeyin",
+        "description": "Bu web sitesi şu soruya bir yanıttır: Zcash ile nerede ödeme yapabilirim? Dizin ücretsizdir. Listelenen öğeler yalnızca bilgilendirme amaçlıdır ve herhangi bir türde onay anlamına gelmez. Keyfini çıkarın!",
+        "mainLink": "paywithz.cash",
+        "mapLink": "SPEDN"
+      },
+      "hackathon": {
+        "title": "ZecHub Hackathon Arşivi",
+        "description": "2026 ZecHub Hackathon sona erdi. Altyapı, Oyunlar, FROST, Zcash Login ve Muhasebe kategorilerine sunulan projeleri keşfedin.",
+        "mainLink": "Projeleri görüntüle"
+      },
+      "visualizer": {
+        "description": "Zcash gizlilik teknolojisini, altyapısını ve sıfır bilgi ispatlarını anlamak için etkileşimli eğitim araçları",
+        "link": "Görselleştiriciyi Aç",
+        "title": "ZecHub Görselleştirici"
+      },
+      "zecMap": {
+        "description": "ZecMap, Zcash kabul eden satıcıların, hizmetlerin ve ATM'lerin topluluk tarafından sürdürülen dünya haritasıdır. Yakınınızda ZEC harcayacak bir yer bulun ya da gerçek dünya benimsemesinin büyümesine yardımcı olmak için bildiğiniz bir işletmeyi ekleyin.",
+        "link": "ZecMap'i Ziyaret Et",
+        "title": "ZecMap"
+      }
+    },
+    "explore": {
+      "startHere": "Start_Here",
+      "tutorials": "Eğitimler",
+      "usingZcash": "Zcash Kullanımı",
+      "guides": "Rehberler",
+      "zcashTech": "Zcash_Tech",
+      "organizations": "Zcash Organizasyonları",
+      "community": "Zcash Topluluğu",
+      "zkavClub": "ZKAV_Club",
+      "privacyTools": "Gizlilik Araçları",
+      "research": "Araştırma",
+      "glossary": "Sözlük ve SSS",
+      "contribute": "Katkıda Bulun"
+    }
+  },
+  "footer": {
+    "description": "Zcash için açık kaynaklı bir eğitim merkezi",
+    "quickLinks": "Hızlı Bağlantılar",
+    "resources": "Kaynaklar",
+    "community": "Topluluk",
+    "followUs": "Bizi Takip Edin",
+    "allRightsReserved": "Tüm hakları saklıdır",
+    "privacyPolicy": "Gizlilik Politikası",
+    "termsOfService": "Hizmet Şartları"
+  },
+  "visualizer": {
+    "title": "Zcash Görselleştiricileri",
+    "description": "Zcash gizlilik teknolojisini, altyapısını ve zero-knowledge proofs’u anlamak için etkileşimli eğitim araçları",
+    "playAll": "Tüm Görselleştiricileri Oynat",
+    "basic": "Temel",
+    "basicDescription": "Zcash'in temel kavramları ve başlıca özellikleri",
+    "advanced": "İleri",
+    "advancedDescription": "Kriptografi, uzlaşı ve altyapıya dair derin teknik incelemeler",
+    "contributors": "Katkıda Bulunanlar",
+    "contributorsDescription": "Zcash ekosistemine katkıda bulunmanın ve ödüller kazanmanın yolları",
+    "beginnerQuiz": "Başlangıç Düzeyi Testi",
+    "intermediateQuiz": "Orta Düzey Test",
+    "contributorsQuiz": "Katkıda Bulunanlar Testi",
+    "autoPlayNote": "Her görselleştirici otomatik olarak çalışır. Gezinmek veya duraklatmak için kontrolleri kullanın.",
+    "wallets": {
+      "title": "Zcash Cüzdanlarına Giriş",
+      "description": "Shielded İşlevsellik Sağlama"
+    },
+    "pools": {
+      "title": "Değer Havuzları ve Adres Türleri",
+      "description": "Zcash gizlilik havuzlarını ve adres türlerini keşfedin"
+    },
+    "payWith": {
+      "title": "Zcash ile Öde",
+      "description": "Özel ödemeler için ZEC'i nerede ve nasıl kullanabileceğinizi keşfedin"
+    },
+    "dex": {
+      "title": "Zcash Borsaları (DEX)",
+      "description": "Merkeziyetsiz borsalar kullanarak ZEC'e izinsiz ve sansüre dayanıklı erişim"
+    },
+    "hashFunction": {
+      "title": "Hash Fonksiyonları",
+      "description": "Bir Hash Fonksiyonu nedir?"
+    },
+    "blockchain": {
+      "title": "Zcash Blockchain Temelleri",
+      "description": "Zcash Blockchain Temelini Anlamak"
+    },
+    "zkproof": {
+      "title": "zk-SNARKs",
+      "description": "Shielded işlemlerin etkileşimli gösterimi"
+    },
+    "keys": {
+      "title": "Zcash Anahtarları",
+      "description": "Zcash Anahtarlarını Anlamak"
+    },
+    "infrastructure": {
+      "title": "Zcash Altyapısı",
+      "description": "Zcash bileşenleri birlikte nasıl çalışır?"
+    },
+    "consensus": {
+      "title": "Konsensüs",
+      "description": "Yüzlerce düğüm zincirin durumu üzerinde nasıl anlaşır?"
+    },
+    "miningHalo": {
+      "title": "Zcash Madenciliği",
+      "description": "Equihash madenciliğini ve recursive zero-knowledge proofs'u anlamak"
+    },
+    "privacyUseCases": {
+      "title": "Gizlilik Kullanım Alanları",
+      "description": "Zcash üzerinde gizlilik teknolojisinin gerçek dünya uygulamaları"
+    },
+    "governance": {
+      "title": "Yönetişim ve Geliştirme Fonu",
+      "description": "Topluluk odaklı geliştirme ve merkeziyetsiz karar alma"
+    },
+    "bounties": {
+      "title": "ZecHub Ödülleri",
+      "description": "ZecHub'a katkıda bulun ve ZEC kazan"
+    },
+    "daoProposal": {
+      "title": "DAO Önerileri",
+      "description": "ZecHub DAO yönetişim önerisi oluşturmak için adım adım rehber"
+    },
+    "communityGrants": {
+      "title": "Zcash Community Grants",
+      "description": "Zcash ekosistemi projeleri için fon"
+    },
+    "coinholderGrants": {
+      "title": "Coinholder Directed Grants",
+      "description": "ZEC sahipleri tarafından yönlendirilen geriye dönük fonlama"
+    },
+    "openSource": {
+      "title": "Açık Kaynak Depoları",
+      "description": "Zcash açık kaynak projelerine katkıda bulunun"
+    }
+  },
+  "wallets": {
+    "title": "Zcash Cüzdanları",
+    "description": "İhtiyaçlarınıza uygun bir cüzdan seçin",
+    "desktopWallets": "Masaüstü Cüzdanlar",
+    "mobileWallets": "Mobil Cüzdanlar",
+    "hardwareWallets": "Donanım Cüzdanları",
+    "webWallets": "Web Cüzdanları",
+    "features": "Özellikler",
+    "download": "İndir",
+    "visitWebsite": "Web Sitesini Ziyaret Et",
+    "filters": "Filtreler",
+    "close": "Kapat",
+    "clearAll": "Tümünü temizle",
+    "showWallets": "{count} cüzdanı göster",
+    "showWallet": "1 cüzdanı göster",
+    "walletCount": "{count} cüzdan",
+    "walletCountOne": "1 cüzdan",
+    "activeCount": "{count} etkin",
+    "savedReview": "İncelemenizi kaydettik!",
+    "errorGettingLikes": "Hata beğeniler alınırken:",
+    "errorUpdatingRating": "Hata puan güncellenirken:",
+    "betaTitle": "Beta cüzdanlar",
+    "betaNote": "Test sürümleri. Aksaklıklar olabilir, küçük miktarlar kullanın.",
+    "transparentOnlyTitle": "Yalnızca şeffaf cüzdanlar",
+    "transparentOnlyNote": "Bu cüzdanlar yalnızca şeffaf ZEC’i destekler; işlem ayrıntılarını gizlemez.",
+    "nymMixnetTitle": "Nym Mixnet desteği",
+    "nymMixnetNote": "Zcash trafiğini Nym mixnet üzerinden yönlendirmeyi destekleyen cüzdanlar.",
+    "filterInfo": {
+      "categoryTitle": "{category} filtresi hakkında",
+      "itemTitle": "{value} hakkında",
+      "categoryFallback": "**{category}** filtresini kullanarak cüzdan listesini bu kategorideki seçeneklerle eşleşenlerle sınırlayın. Bir seçenek seçildiğinde filtre uygulanır, tekrar seçildiğinde kaldırılır.",
+      "itemFallback": "**{value}**, **{category}** filtresinin seçeneklerinden biridir. Seçildiğinde cüzdan listesi bu değeri içerenlerle sınırlanır; filtreyi kaldırmak için tekrar seçin.",
+      "items": {
+        "Devices": {
+          "Mobile": "**Mobile**, cüzdanın telefon veya tablette uygulama olarak çalıştığı anlamına gelir. Mobil cüzdanlar genellikle tüm blockchain'i saklamak yerine bir lightwallet sunucusu üzerinden senkronize olur, bu da onları günlük ödemeler için pratik kılar.",
+          "Desktop": "**Desktop**, cüzdanın bilgisayarda uygulama olarak çalıştığı anlamına gelir. Cüzdana bağlı olarak tam bir düğümü senkronize edebilir veya bir lightwallet sunucusuna bağlanabilir."
+        },
+        "Pools": {
+          "Orchard": "**Orchard**, NU5 ile sunulan Zcash korumalı havuzudur. Orchard havuzu tasarımıyla korumalı işlemleri destekler ve en yeni korumalı özellikleri sunan cüzdanlar tarafından kullanılır.",
+          "Transparent": "**Transparent**, cüzdanın işlemleri herkese açık blockchain'de görülebilen şeffaf ZEC'i desteklediği anlamına gelir. Şeffaf adresler `t` ile başlar ve göndereni, alıcıyı veya tutarı gizlemez."
+        },
+        "Wallet Support": {
+          "Unified Address": "**Unified Address**, korumalı ve şeffaf alıcıları tek bir adreste barındırabilen bir Zcash adres biçimidir. Bunu destekleyen cüzdanlar, farklı adres türleriyle uyumluluğu korurken ödemeye uygun alıcıyı kullanabilir."
+        },
+        "Features": {
+          "Automatic Shielding": "**Automatic Shielding**, cüzdanın şeffaf ZEC'i otomatik olarak korumalı bir havuza taşıdığı anlamına gelir. Bu, fonların herkese açık blockchain'de görünür kaldığı süreyi azaltır, ancak kendi gizlilik uygulamalarınızın yerini almaz."
+        },
+        "Source": {
+          "Open Source": "**Open Source**, cüzdanın kaynak kodunun incelenmek ve yeniden kullanılmak üzere herkese açık olduğu anlamına gelir. Cüzdan kartı, listelenmişse depoya bağlantı verir.",
+          "Closed Source": "**Closed Source**, cüzdanın kaynak kodunun herkese açık inceleme için yayımlanmadığı anlamına gelir. Yine de kullanmadan önce cüzdanın web sitesini ve bağımsız incelemeleri kontrol edebilirsiniz."
+        }
+      }
+    }
+  },
+  "guides": {
+    "title": "Rehberler",
+    "description": "Zcash kullanımı için adım adım rehberler",
+    "allGuides": "Tüm Rehberler",
+    "beginner": "Başlangıç",
+    "intermediate": "Orta Seviye",
+    "advanced": "İleri Seviye"
+  },
+  "tutorials": {
+    "title": "Eğitimler",
+    "description": "Uygulamalı eğitimlerle yaparak öğrenin",
+    "watchVideo": "Videoyu İzle",
+    "readTutorial": "Eğitimi Oku",
+    "duration": "Süre"
+  },
+  "dao": {
+    "title": "ZecHub DAO",
+    "description": "ZecHub için merkeziyetsiz yönetişim",
+    "headerTitle": "ZecHub DAO ve Yönetişim",
+    "headerDescription": "Topluluk üyelerinin Zcash ekosistemini destekleyen içerikler oluşturmak, doğrulamak ve tanıtmak için birlikte çalıştığı açık kaynaklı bir eğitim platformu",
+    "beliefs": [
+      "Gizlilik bir insan hakkıdır",
+      "Eğitim açık kaynaklı ve dünya çapında erişilebilir olmalıdır",
+      "Topluluk üyelerinin özel şekilde ZEC kazanma hakkı vardır",
+      "Küresel işbirliği yeniliği teşvik eder"
+    ],
+    "features": [
+      {
+        "icon": "🛡️",
+        "title": "İlk Zcash Ekosistemi DAO’su",
+        "description": "ZecHub, maksimum gizlilik için fonların öncelikle Zcash shielded pool içinde tutulduğu, Zcash topluluğunda merkeziyetsiz yönetişime öncülük ediyor."
+      },
+      {
+        "icon": "🌍",
+        "title": "Küresel İşbirliği",
+        "description": "Global Ambassadors, Community Grants üyeleri ve topluluk uzmanları, Zcash ve Privacy Technology eğitiminin yönünü belirlemek için bir araya geliyor."
+      },
+      {
+        "icon": "🔄",
+        "title": "SubDAO Çerçevesi",
+        "description": "Herhangi bir grup, proje oluşturmak, teklifler hazırlamak veya DAO DAO modülü aracılığıyla Retroactive Compensation talep etmek için SubDAO’lar oluşturabilir."
+      }
+    ],
+    "governanceDescription": "Tüm DAO teklifleri herkese açık ve şeffaftır. Herkes oylamaya sunulacak bir teklif oluşturabilir. Topluluk şeffaflığını desteklemek amacıyla ZecHub DAO, tüm yönetişim tekliflerini Zcash Community Forum ZecHub Governance başlığında paylaşır.",
+    "membersTitle": "DAO Üyeleri",
+    "proposals": "Öneriler",
+    "vote": "Oyla",
+    "createProposal": "Öneri Oluştur",
+    "activeProposals": "Aktif Öneriler",
+    "pastProposals": "Geçmiş Öneriler"
+  },
+  "newsletter": {
+    "title": "Bülten",
+    "description": "En son Zcash haberleriyle güncel kalın",
+    "subscribe": "Abone Ol",
+    "emailPlaceholder": "E-postanızı girin",
+    "subscribeButton": "Şimdi Abone Ol",
+    "latestIssue": "En Son Sayı",
+    "archive": "Arşiv"
+  },
+  "pages": {
+    "wallets": {
+      "title": "Cüzdanlar | ZecHub",
+      "noData": "Veri Yok veya Yanlış dosya",
+      "bannerAlt": "wiki-banner"
+    },
+    "dex": {
+      "title": "Merkeziyetsiz Borsalar",
+      "subtitle": "ZecHub belirli bir merkeziyetsiz borsa hizmetini desteklemez; lütfen kendi araştırmanızı yapın.",
+      "centralised": "Merkezi Swap platformları",
+      "centralizedTitle": "Merkezi Swap Platformu Listesi",
+      "custodial": "Saklamalı Borsalar",
+      "exchanges": {
+        "Near-intents": "NEAR desteğiyle hızlı takas. Para yatırın, satın, takas edin; popüler TRUMP, MELANIA, BERA ve diğer meme'ler dahil",
+        "Nativeswap": "Maya Protocol aracılığıyla engeller olmadan yerel zincirler arası alım satım. Köprüler veya sarılmış tokenlar olmadan doğrudan zincir üzerinde işlem yapın - sektörün düşük ücretlerinin ve tam varlık kontrolünün keyfini çıkarın.",
+        "Firo DEX": "FiroDEX! ile atomik takaslar kullanarak güven gerektirmeyen merkeziyetsiz takaslar.",
+        "LeoDEX": "Maya Protocol, Thorchain, ChainFlip ve Rango için bir zincirler arası kripto takas arayüzü. BTC, ETH, RUNE, DASH, LTC ve daha fazlası",
+        "Bison Wallet": "Kriptoyu eşler arası alıp satın. İşlem ücreti yok. KYC yok.",
+        "THORSwap": "THORChain destekli zincirler arası DEX; sarılmış tokenlar olmadan Bitcoin, Ethereum ve diğer büyük varlıklar arasında yerel takasları mümkün kılar.",
+        "Router Protocol": "Birden fazla blokzincir arasında sorunsuz varlık ve veri transferine olanak tanıyan zincirler arası likidite taşıma katmanı.",
+        "Peer": "Geliştirilmiş gizlilik ve kullanıcı kontrolüyle doğrudan kripto işlemlerini mümkün kılan merkeziyetsiz eşler arası borsa.",
+        "RocketX": "En uygun yönlendirme ve rekabetçi oranlarla birden fazla blokzincir arasında zincirler arası takaslar sağlayan hibrit DEX toplayıcısı.",
+        "THORChain": "Merkeliyetsiz Katman 1 zincirler arası borsa. ZEC, BTC ve ETH gibi yerel varlıkları köprüler, sarılmış tokenlar veya aracılar olmadan doğrudan takas edin.",
+        "Loofta": "Saklamasız özel ödeme ve takas platformu. Gelişmiş finansal gizlilik için Zcash'i mutabakat katmanı olarak kullanarak zincirler arasında kriptoyu özel şekilde gönderin ve alın."
+      },
+      "disclaimer": "ZecHub herhangi bir belirli borsa hizmetini desteklemez; lütfen kendi araştırmanızı yapın."
+    },
+    "usingZcash": {
+      "blockchainExplorers": {
+        "title": "Blokzincir Gezginleri"
+      }
+    },
+    "dashboard": {
+      "title": "Kontrol Paneli | ZecHub",
+      "charts": {
+        "headerTitle": "Kontrol Panel(ler)i",
+        "headerSubtitle": "Zcash ağ metriklerini ve eğilimlerini analiz edin",
+        "shieldedNetworks": "Korumalı Ağlar",
+        "currentYoutubeChannel": "Mevcut YouTube Kanalı",
+        "totalVideos": "Toplam Video",
+        "totalViews": "Toplam Görüntülenme",
+        "mostViewed": "En Çok Görüntülenen",
+        "viewsSuffix": "görüntülenme",
+        "searchPlaceholder": "Videolarda ara...",
+        "top15ByViews": "Görüntülenmeye Göre İlk 15",
+        "latest15Videos": "En Son 15 Video",
+        "sortByNewest": "↩ En Yeniye Göre Sırala",
+        "sortByViews": "↑ Görüntülenmeye Göre Sırala",
+        "top15VideosByViews": "Görüntülenmeye Göre En İyi 15 Video",
+        "latest15VideosSortedByViews": "En Son 15 Video (Görüntülenmeye Göre Sıralanmış)",
+        "zcashMetrics": {
+          "title": "Zcash Metrikleri",
+          "loadError": "Zcash Metrikleri yüklenemedi",
+          "notAvailable": "Yok",
+          "marketCap": "Piyasa Değeri",
+          "circulation": "Dolaşım",
+          "marketPriceUsd": "Piyasa Fiyatı (USD)",
+          "marketPriceBtc": "Piyasa Fiyatı (BTC)",
+          "blocks": "Bloklar",
+          "transactions24h": "24 sa İşlem",
+          "shieldedTx24h": "Korumalı TX (24 sa)",
+          "saplingAbbrev": "Sap",
+          "orchardAbbrev": "Ork",
+          "shieldedValue": "Korumalı Değer"
+        },
+        "zcashChart": {
+          "title": "Analitik Grafikler",
+          "supplyTypeAriaLabel": "Arz türü",
+          "supplyOptions": {
+            "shielded": "Korumalı",
+            "transparent": "Şeffaf",
+            "totalSupply": "Toplam Arz"
+          }
+        },
+        "zcashShieldedTabs": {
+          "supply": "Arz",
+          "difficulty": "Zorluk",
+          "issuance": "İhraç",
+          "lockbox": "Kilit kutusu",
+          "flows": "Akışlar",
+          "txSummary": "TX Özeti",
+          "privacySet": "Gizlilik Kümesi",
+          "shieldedStats": "Korumalı İstatistikler",
+          "blockFees": "Blok Ücretleri",
+          "networkSolps": "Ağ Solps",
+          "miningPools": "Madencilik Havuzları",
+          "halvingMeter": "Yarılanma Göstergesi"
+        },
+        "miningPoolsChart": {
+          "title": "Madencilik Havuzu Hakimiyeti",
+          "loadError": "Mining Pool’lar yüklenemedi",
+          "rangeLabel": "Aralık",
+          "rangeAriaLabel": "Madencilik aralığını seçin",
+          "noData": "Madencilik havuzu verisi mevcut değil."
+        },
+        "difficultyChart": {
+          "title": "Zaman İçinde Madencilik Zorluğu",
+          "loadError": "Zorluk Grafiği yüklenemedi",
+          "legend": "Zorluk",
+          "seriesName": "Zorluk"
+        },
+        "tabs": {
+          "zechubDashboard": "ZecHub Panosu",
+          "daodaoDashboard": "DaoDao Panosu",
+          "treasuryDashboard": "Hazine",
+          "zcgDashboard": "ZCG Panosu",
+          "youtubeDashboard": "YouTube Panosu"
+        }
+      }
+    },
+    "hackathon": {
+      "title": "ZecHub Hackathon’u",
+      "heroEyebrow": "Geliştir · Belgele · Gönder",
+      "heroIntro": "Altyapıdan oyunlara kadar beş farklı kulvarda geliştirin, ardından çalışmanızı belgeleyip demo sunun. Resmî açılış",
+      "heroKickoffSep": "(UTC); gönderimler",
+      "countdownStartsIn": "Hackathon’un başlamasına kalan süre",
+      "countdownTimeUntilClose": "Gönderimlerin kapanmasına kalan süre",
+      "countdownEnded": "Hackathon sona erdi",
+      "days": "Gün",
+      "hours": "Saat",
+      "mins": "Dak",
+      "secs": "Sn",
+      "endedNote": "Bu hackathon süresi sona erdi, katılan herkese teşekkürler.",
+      "preStarts": "Başlıyor",
+      "preCloseSep": "(UTC). Başvurular kapanır",
+      "activeCloseOn": "Başvurular şu tarihte kapanır:",
+      "tracksEyebrow": "2026 etkinliği",
+      "tracksTitle": "Kategoriler",
+      "tracksIntro": "Başvururken netlik için projenizi bir kategoriyle eşleştirin; jüri ve topluluk bunları başvurulara göz atmak için kullanır.",
+      "tracks": {
+        "infrastructure": {
+          "name": "Altyapı",
+          "description": "ZSA GUI, Node Launcher, Zallet web gösterge paneli vb."
+        },
+        "games": {
+          "name": "Oyunlar",
+          "description": "catfishing.net benzeri Wiki Article oyunu, ZEC Poker, Amiral Battı vb."
+        },
+        "frost": {
+          "name": "FROST",
+          "description": "Eşik imzalı cüzdanlar, Korumalı ZEC Emaneti, Sosyal Kurtarma"
+        },
+        "zcashLogin": {
+          "name": "Zcash Girişi",
+          "description": "Oturum açma veya erişim için Zcash ilkel yapılarını kullanan kimlik doğrulama ve kimlik akışları."
+        },
+        "accounting": {
+          "name": "Muhasebe",
+          "description": "Raporlama, ZEC ile çalışan ekipler için iş akışları, ödeme yönetim sistemi."
+        }
+      },
+      "prizesEyebrow": "Ödüller",
+      "prizesTitle": "Ödüller",
+      "prizePoolTitle": "25 ZEC ödül havuzu",
+      "prizePoolDesc": "Topluluk ödül havuzu için oluşturun, gönderin ve yarışın.",
+      "devToolsEyebrow": "Buradan başlayın",
+      "devToolsTitle": "Geliştirici araçları ve dokümantasyon",
+      "devTools": {
+        "quickStart": {
+          "title": "ZecHub Geliştirici Hızlı Başlangıç",
+          "description": "Zcash üzerinde geliştirme yapmak için gerekli temel araçları, referansları ve kurulum adımlarını bulun."
+        }
+      },
+      "openGuide": "Kılavuzu aç",
+      "openDocs": "Dokümanları aç",
+      "rulesTitle": "Kurallar",
+      "rulesDesc": "Gönderimleri adil tutun ve değerlendirmeyi kolaylaştırın.",
+      "rules": {
+        "mainnet": "Projeler Zcash mainnet ağıyla etkileşime girmelidir.",
+        "oneProject": "Ekipler, ekip başına yalnızca bir nihai proje gönderebilir.",
+        "docs": "Tüm gönderimler açık kurulum ve kullanım dokümantasyonu içermelidir.",
+        "openSource": "Açık kaynak lisanslama kullanın.",
+        "respect": "Hem kodda hem içerikte gizlilik, güvenlik ve topluluk yönergelerine saygı gösterin."
+      },
+      "faqTitle": "SSS",
+      "faqDesc": "Derinlemesine başlamadan önce hızlı yanıtlar.",
+      "faq": {
+        "whoCanParticipate": {
+          "question": "Kimler katılabilir?",
+          "answer": "Herkes katılabilir: geliştiriciler, tasarımcılar ve multidisipliner ekipler."
+        },
+        "validSubmission": {
+          "question": "Geçerli bir başvuru neleri içermelidir?",
+          "answer": "Çalışan bir prototip, video demosu, temel dokümantasyon ve Zcash ağını nasıl kullandığına dair bir açıklama."
+        },
+        "whereSubmit": {
+          "question": "Projeleri nereye gönderiyoruz?",
+          "answer": "Video demonuzu Zcash Discord'da paylaşın ve ilgili depo veya demo bağlantılarını ekleyin."
+        },
+        "winnersSelected": {
+          "question": "Kazananlar nasıl seçiliyor?",
+          "answer": "Başvurular kapandıktan sonra ZecHub DAO kanalları üzerinden halka açık bir topluluk süreci yürütülür."
+        },
+        "whatTracks": {
+          "question": "Kategoriler nelerdir?",
+          "answer": "Bu hackathon'un temaları Infrastructure, Games, FROST, Zcash Login ve Accounting'dir. Geliştirinize en uygun kategoriyi seçin; yine de kategoriler içinde tanımlanmamış bir proje gönderebilirsiniz."
+        }
+      },
+      "submitEyebrow": "Katılım",
+      "submitTitle": "Nasıl başvurulur",
+      "submitIntro": "Projenizi fikirden resmi başvuruya taşımak için şu beş adımı izleyin.",
+      "steps": {
+        "build": {
+          "title": "Projenizi geliştirin",
+          "description": "Zcash mainnet ile etkileşime giren çalışan bir prototip oluşturun. Bir kategori seçin ve ilerledikçe bir geliştirme günlüğü tutun."
+        },
+        "record": {
+          "title": "Bir video demo kaydedin",
+          "description": "Projenizi çalışırken gösteren kısa bir tanıtım videosu çekin. Ne yaptığını ve Zcash ağını nasıl kullandığını açıkça anlatın."
+        },
+        "document": {
+          "title": "Çalışmanızı belgelendirin",
+          "description": "Kurulum talimatları, kullanım notları ve açık kaynak lisansınızı içeren bir README yazın. Her şeyi herkese açık bir GitHub deposuna gönderin."
+        },
+        "upload": {
+          "title": "Kodunuzu yükleyin",
+          "descPrefix": "Projenizi şu adrese gönderin:",
+          "repoLabel": "Hackathon deposu",
+          "descSuffix": "çalışmanızın topluluk tarafından incelenebilmesi için GitHub üzerinde."
+        },
+        "share": {
+          "title": "Discord'da paylaşın",
+          "description": "Video demonuzu, repo ve demo bağlantılarınızla birlikte 15 Temmuz 2026'dan (UTC) önce Zcash Discord'da paylaşın."
+        }
+      },
+      "deadlineLabel": "Son tarih:",
+      "deadlinePrefix": "Tüm gönderimler şu tarihe kadar Discord'da paylaşılmalıdır:",
+      "deadlineSuffix": ". Kazananlar, gönderimler kapandıktan kısa bir süre sonra ZecHub DAO kanallarında yapılan halka açık bir topluluk oylamasıyla seçilir.",
+      "joinTheDiscord": "Discord'a katılın",
+      "previousEyebrow": "Geçmiş sürümler",
+      "previousTitle": "Önceki hackathonlar",
+      "previousIntro": "Önceki ZecHub hackathon yapımlarına sürüme göre göz atın. Her proje kartı, mevcut olduğunda kod, notlar ve demolara ulaşmak için doğrudan GitHub klasörüne bağlanır.",
+      "browseAllProjects": "Tüm projelere göz atın",
+      "errorCouldNotLoad": "Canlı proje listesi yüklenemedi",
+      "errorShowingSaved": "Bunun yerine kaydedilmiş önceki hackathon proje listesi gösteriliyor.",
+      "noProjects": "Hiç proje klasörü döndürülmedi. Yapıyı doğrulamak için repo ağacını açın.",
+      "projectsArchivedOne": "Bu sürümden arşivlenen {count} proje.",
+      "projectsArchivedMany": "Bu sürümden arşivlenen {count} proje.",
+      "buildsCount": "{count} yapı",
+      "viewProject": "Projeyi görüntüle",
+      "needHelpTitle": "Yardıma mı ihtiyacınız var?",
+      "needHelpDesc": "Zcash Discord, geliştirme soruları, altyapı ipuçları ve hackathon sohbetleri için en iyi yerdir.",
+      "joinDiscord": "Discord'a Katıl",
+      "supportDonation": "Bağışla destek olun",
+      "popup": {
+        "liveNow": "Şimdi Canlı",
+        "subtitle": "Zcash üzerinde gizlilik öncelikli uygulamalar geliştirin. Ödüller için yarışın, ZEC kazanın ve finansal özgürlüğün geleceğini şekillendirin.",
+        "prizePool": "Ödül Havuzu",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "learnMore": "Daha Fazla Bilgi →",
+        "dismiss": "Kapat"
+      }
+    },
+    "developers": {
+      "title": "Zcash Geliştirici Kaynakları",
+      "heroImageAlt": "Zcash Geliştirici Kaynakları",
+      "cardSectionTitle": "Nasıl başlamak istersiniz?",
+      "cards": {
+        "learnTitle": "Zcash Geliştirmeyi Öğrenin",
+        "learnContent": "Resmi belgeleri keşfedin ve Zcash teknolojisinin temellerini öğrenin.",
+        "learnButton": "Dokümanları Oku",
+        "tutorialsTitle": "Eğitimlerle Öğrenin",
+        "tutorialsContent": "Cüzdan oluşturmaktan uygulamalarınıza Zcash entegrasyonuna kadar, Zcash üzerinde geliştirme yapmak için adım adım eğitimleri takip edin.",
+        "tutorialsButton": "Eğitimleri Görüntüle",
+        "quickStartTitle": "Hızlı Başlangıç Rehberi",
+        "quickStartContent": "Zcash geliştirmeye hızla başlayın. Kurulum, yapılandırma ve temel işlemleri öğrenin.",
+        "quickStartButton": "Hızlı Başlangıç Rehberi"
+      },
+      "exploreDocsTitle": "Dokümantasyonu Keşfedin",
+      "introductionsTitle": "Girişler",
+      "fundamentalsTitle": "Temeller",
+      "advancedTitle": "İleri Düzey",
+      "introLinks": {
+        "introToZcash": "Zcash'e Giriş",
+        "introToZcashDesc": "Zcash, tarihi ve temel ilkeleri hakkında bilgi edinin.",
+        "introToZec": "ZEC'e Giriş",
+        "introToZecDesc": "Zcash'in yerel kripto para birimi olan ZEC'in kullanım alanlarını ve avantajlarını keşfedin.",
+        "introToZebra": "Zebra'ya Giriş",
+        "introToZebraDesc": "Zebra'nın modüler ve güvenli, Rust tabanlı bir uygulama ile Zcash ağını nasıl desteklediğini anlayın",
+        "introToLightwalletd": "Lightwalletd'ye Giriş",
+        "introToLightwalletdDesc": "lightwalletd projesini anlayın — Go ile yazılmış, ölçeklenebilir bir sunucu olup kompakt blokzincir verilerini gRPC aracılığıyla Zcash hafif istemcilerine verimli şekilde sunar.",
+        "zalletBook": "Zallet Kitabı",
+        "zalletBookDesc": "Rust ile yazılmış ve zcashd cüzdanının yerine geçecek şekilde tasarlanmış tam düğüm Zcash cüzdanı Zallet'e giriş.",
+        "developerResources": "Geliştirici Kaynakları",
+        "developerResourcesDesc": "Zcash ile ilgili daha fazla Teknik Dokümantasyon bağlantıları.",
+        "appliedZcash": "AppliedZcash",
+        "appliedZcashDesc": "Patterns for Zcash developers to build apps from shielded notes, memos, and keys with live demos."
+      },
+      "fundamentalsLinks": {
+        "addressEncoding": "Adres Kodlama",
+        "addressEncodingDesc": "Zcash adreslerinin ve anahtarlarının nasıl kodlandığını öğrenin.",
+        "transactions": "İşlemler",
+        "transactionsDesc": "İşlemlerin Zcash içinde nasıl çalıştığını anlayın.",
+        "fees": "Ücretler",
+        "feesDesc": "İşlem ücretleri ve bunların nasıl hesaplandığı hakkında bilgi edinin.",
+        "nodesZcashd": "Düğümler (zcashd)",
+        "nodesZcashdDesc": "zcashd kullanarak Zcash düğümlerini kurun ve yönetin.",
+        "nodesZebrad": "Düğümler (zebrad)",
+        "nodesZebradDesc": "Alternatif bir Zcash düğüm uygulaması olan Zebra'yı keşfedin.",
+        "lightwalletServers": "Lightwallet Sunucuları",
+        "lightwalletServersDesc": "Hafif bir Zcash cüzdan sunucusu olan lightwalletd hakkında bilgi edinin.",
+        "blockExplorers": "Blok Gezginleri",
+        "blockExplorersDesc": "Blok gezginlerini kullanarak Zcash blok zincirlerini keşfedin.",
+        "shadeAgent": "Shade Agent - Notion",
+        "shadeAgentDesc": "Varlıkları yönetmek, LLM'lere erişmek ve çok zincirli işlemleri bağımsız olarak yürütmek için güvenli TEE'ler ve merkeziyetsiz Chain Signatures ile desteklenen, NEAR üzerindeki ilk gerçekten otonom AI ajanları olan Shade Agents hakkında bilgi edinin."
+      },
+      "advancedLinks": {
+        "introToStack": "Yığına Giriş",
+        "introToStackDesc": "Zcash yığınının mimarisini ve bileşenlerini anlayın.",
+        "zecDev": "ZecDev",
+        "zecDevDesc": "Burada, (Zcash) Developer Relations Engineer hibesi kapsamında oluşturulan ve sürdürülen projeleri, kaynakları ve araçları bulacaksınız. Ayrıca şuraya da bakın:",
+        "zcashCommunityWishlist": "Zcash Community Wishlist",
+        "introToZingolib": "Zingolib'e Giriş",
+        "introToZingolibDesc": "Zingolib deposunu anlamak — Lightwalletd aracılığıyla zcashd ile etkileşim kurmak için Rust tabanlı bir API ve CLI.",
+        "webZjs": "WebZjs",
+        "webZjsDesc": "WebAssembly kullanarak Zcash özellikli web uygulamaları oluşturmak için bir JavaScript/TypeScript kütüphanesi.",
+        "noirWalletSdk": "Noir Wallet SDK",
+        "noirWalletSdkDesc": "Zcash uygulamalarını Noir Wallet tarayıcı uzantısıyla entegre etmek için TypeScript SDK'sı ve örnek dApp.",
+        "zcashIka": "zcash-ika",
+        "zcashIkaDesc": "2PC-MPC aracılığıyla Zcash ve çok zincirli ajanlar için bölünmüş anahtar saklama. Zincir üstü harcama politikası, gizlilik tasdiki, ZIP 244 işlem oluşturucu.",
+        "developmentGuidelines": "Geliştirme Yönergeleri",
+        "developmentGuidelinesDesc": "Zcash üzerinde geliştirme yapmak için en iyi uygulamaları takip edin.",
+        "arboristCalls": "Arborist Calls Sayfası",
+        "arboristCallsDesc": "Zcash Arborist Calls, yaklaşan protokol dağıtım lojistiğini, konsensüs düğümü uygulama sorunlarını ve protokol araştırmalarını takip etmeye odaklanan, iki haftada bir yapılan protokol geliştirme toplantılarıdır."
+      },
+      "feedbackTitle": "Bu sayfa faydalı oldu mu?",
+      "feedbackYes": "Evet",
+      "feedbackNo": "Hayır",
+      "feedbackHelpful": "Geri bildiriminiz için teşekkür ederiz! Birkaç soruyu yanıtlayarak bu sayfayı daha da iyi hale getirin. Yardıma ihtiyacınız varsa topluluğumuza şu platformumuz üzerinden ulaşabilirsiniz:",
+      "feedbackNotHelpful": "Bunu duyduğumuza üzüldük. Lütfen bu sayfayı nasıl geliştirebileceğimizi bize bildirin. Topluluğumuza şu platformumuz üzerinden ulaşabilirsiniz:"
+    },
+    "zcashProjects": {
+      "title": "Zcash Projeleri | ZecHub"
+    },
+    "visualizer": {
+      "title": "Zcash Görselleştiricileri",
+      "hashFunction": {
+        "title": "Hash Fonksiyonu Görselleştiricisi"
+      },
+      "zcashKey": {
+        "title": "Zcash Anahtar Görselleştirici"
+      },
+      "zksnark": {
+        "title": "ZK-SNARK Kanıt Görselleştirici"
+      },
+      "sybil": {
+        "problemTitle": "Sybil Saldırısı Problemi",
+        "problemDesc": "Oylamanın gerçeği belirlediği bir ağda, bir saldırgan meşru katılımcılardan daha fazla oy almak için milyonlarca sahte kimlik oluşturabilir.",
+        "realUsers": "3 Gerçek Kullanıcı",
+        "vs": "karşı",
+        "attacker": "1 Saldırgan (6 sahte)",
+        "solutionTitle": "Zcash Sybil Saldırılarını Nasıl Önler",
+        "powTitle": "İş Kanıtı",
+        "powDesc": "Madencilik gerçek hesaplama kaynakları gerektirir. Sahte kimlikler oluşturmak daha fazla oy gücü vermez — bunu yalnızca gerçek çalışma sağlar.",
+        "costTitle": "Ekonomik Maliyet",
+        "costDesc": "Ağa saldırmak, donanım ve elektriğe büyük yatırım gerektirir; bu da saldırıları ekonomik olarak mantıksız hâle getirir.",
+        "insightLabel": "Temel İçgörü:",
+        "insightDesc": "Sybil direnci, oy gücünü kolayca oluşturulabilen kimliklere değil kıt kaynaklara (hesaplama, stake) bağlar."
+      },
+      "saplingKey": {
+        "spendingKeyName": "Harcama Anahtarı (sk)",
+        "spendingKeyDesc": "Harcama için ana gizli anahtar",
+        "expandedSpendingKeyName": "Genişletilmiş Harcama Anahtarı",
+        "expandedSpendingKeyDesc": "ask, nsk, ovk",
+        "fullViewingKeyName": "Tam Görüntüleme Anahtarı (fvk)",
+        "fullViewingKeyDesc": "ak, nk, ovk",
+        "incomingViewingKeyName": "Gelen Viewing Key (ivk)",
+        "incomingViewingKeyDesc": "Gelen işlemleri görüntüle",
+        "diversifiedAddressName": "Çeşitlendirilmiş Adres",
+        "diversifiedAddressDesc": "zs1... (anahtar başına sınırsız)",
+        "derivationTitle": "Sapling Anahtar Türetimi",
+        "addressFormatTitle": "Adres Biçimi",
+        "addressFormatDesc": "78 karakter, Bech32 kodlaması",
+        "keyFeatureTitle": "Temel Özellik",
+        "keyFeatureBold": "Çeşitlendirilmiş adresler",
+        "keyFeatureDesc": "— Tek bir anahtardan sınırsız sayıda benzersiz adres oluşturun"
+      },
+      "blockAnatomy": {
+        "fieldVersion": "Sürüm",
+        "fieldPreviousHash": "Önceki Hash",
+        "fieldMerkleRoot": "Merkle Kökü",
+        "fieldTimestamp": "Zaman Damgası",
+        "fieldDifficulty": "Zorluk",
+        "fieldNonce": "Nonce",
+        "blockHeader": "Blok Başlığı",
+        "transactionList": "İşlem Listesi",
+        "coinbaseTx": "İşlem #1 (Coinbase)",
+        "merkleTree": "Merkle Ağacı",
+        "merkleRoot": "Merkle Kökü"
+      },
+      "difficulty": {
+        "zcashBlockTime": "75 saniye",
+        "targetBlockTime": "Hedef blok süresi",
+        "bitcoinBlockTime": "10 dakika",
+        "forComparison": "Karşılaştırma için",
+        "adjustmentTitle": "Zorluk Ayarlaması",
+        "hashrateIncreases": "Hashrate Artar",
+        "difficultyUp": "Zorluk artar",
+        "target": "Hedef: 75 sn",
+        "staysConstant": "Sabit kalır",
+        "hashrateDecreases": "Hashrate Azalır",
+        "difficultyDown": "Zorluk azalır",
+        "summary": "Ağ, kaç madencinin rekabet ettiğine bakılmaksızın, tutarlı blok sürelerini korumak için madencilik zorluğunu otomatik olarak ayarlar."
+      }
+    },
+    "paymentProcessors": {
+      "title": "Ödeme İşlemcileri | ZecHub",
+      "noData": "Veri yok veya yanlış dosya",
+      "bannerAlt": "wiki-banner"
+    },
+    "developersQuickStart": {
+      "heroBadge": "Geliştirici Hızlı Başlangıç",
+      "heroTitleLine1": "Zcash Geliştirme",
+      "heroTitleLine2": "Hızlı Başlangıç",
+      "heroSubtitle": "Zcash geliştirmeye başlayın ve çalışır hale gelin. Yığınınızı seçin ve kılavuzu takip edin.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı!",
+      "onThisPage": "Bu sayfada",
+      "tocInstallingZebrad": "Zebrad Kurulumu",
+      "tocRunningZebrad": "zebrad Çalıştırma",
+      "tocConnectingLightwalletd": "lightwalletd ile Bağlanma",
+      "installation": "Kurulum",
+      "configuration": "Yapılandırma",
+      "dependencies": "Bağımlılıklar",
+      "fromSource": "Kaynaktan",
+      "alternatively": "Alternatif olarak",
+      "manualDownload": "Manuel İndirme",
+      "wslRecommended": "WSL (Önerilen)",
+      "runningZebradHeading": "zebrad Çalıştırma",
+      "initialSetup": "İlk Kurulum",
+      "createConfigDir": "Yapılandırma Dizini Oluştur",
+      "startingZebrad": "zebrad Başlatma",
+      "commandLine": "Komut Satırı",
+      "importantNotes": "Önemli Notlar",
+      "noteDownloadsBlockchain": "İlk çalıştırma tüm blockchain'i indirir (~250 GB)",
+      "noteInitialSync": "İlk senkronizasyon birkaç saat sürebilir",
+      "noteKeepSecure": "zebrad.toml dosyanızı güvenli ve gizli tutun",
+      "connectingLightwalletdHeading": "lightwalletd ile bağlanma",
+      "lightwalletdInfo": "Zcash blokzinciri için hafif bir arayüz sağlayan, tam düğüm çalıştırması gerekmeyen mobil ve masaüstü cüzdanlar için tasarlanmış bir sunucudur.",
+      "prerequisites": "Ön koşullar",
+      "buildLightwalletd": "lightwalletd derleme",
+      "basicSetupMainnet": "Temel Kurulum (Mainnet)",
+      "basicSetupTestnet": "Temel Kurulum (Testnet)",
+      "run": "Çalıştır",
+      "installingZaino": "Zaino kurulumu",
+      "zainoInfo": "Zcash blokzinciri için Rust tabanlı bir indeksleyicidir. Hem hafif istemcilere (tam geçmişi saklamayan cüzdanlar) hem de tam istemcilere / blok gezginlerine hizmet verir; kesinleşmiş zincire, kesinleşmemiş en iyi zincire ve mempool'a erişim sağlar.",
+      "buildZaino": "Zaino derleme",
+      "configure": "Yapılandır",
+      "runZainod": "zainod çalıştır",
+      "installingZingoCli": "Zingo CLI kurulumu",
+      "zingoCliInfo": "Zcash için komut satırı hafif cüzdanıdır. v7 varsayılan olarak Nym mixnet aktarımını oluşturur ve ikili dosyanın yanında nym-proxy'yi paketler. Bu rehber, kaynaktan derlemeyi kapsar.",
+      "buildZingoCli": "Zingo CLI'yi Derle (v7)",
+      "running": "Çalıştırma",
+      "startZingoCliDefault": "Zingo CLI'yi Başlat (Varsayılan, çevrimdışı)",
+      "startZingoCliCustom": "Zingo CLI'yi Başlat (yerel indeksleyici üzerinden çevrimiçi)",
+      "zingoSyncWarning": "⚠ Yeni bir oturum, onay verene kadar çevrimdışıdır (--online, --remember-online veya --server). Nym proxy'si --nym-proxy, $ZINGO_NYM_PROXY, zingo-cli'nin yanındaki ikili dosya ya da PATH üzerinden çözülür. Senkronizasyon varsayılan olarak zincir ucundan sonra devam eder. İlk çevrimiçi çalıştırma tam senkronizasyon gerçekleştirir. Mixnet olmadan derlemek için (yalnızca çevrimdışı): makers run-cli --nakednet --build-only.",
+      "nextStepsResources": "Sonraki Adımlar ve Kaynaklar",
+      "readyToBuild": "İnşa Etmeye Hazır mısınız?",
+      "officialDocumentation": "Resmî Belgeler",
+      "zcashDiscordCommunity": "Zcash Discord Topluluğu",
+      "githubRepositories": "GitHub Depoları",
+      "zcashImprovementProposals": "Zcash İyileştirme Önerileri",
+      "appliedZcash": "AppliedZcash",
+      "needHelp": "Yardıma mı ihtiyacınız var?",
+      "zcashCommunityForum": "Zcash Topluluk Forumu",
+      "githubIssues": "GitHub Sorunları",
+      "troubleshootingGuide": "Sorun Giderme Kılavuzu",
+      "stackOverflow": "Stack Overflow",
+      "compareColHardware": "Donanım",
+      "compareColLanguage": "Dil",
+      "compareColPlatforms": "Platformlar",
+      "compareColRole": "Rol",
+      "compareColRpc": "RPC / API",
+      "compareColSoftware": "Yazılım",
+      "compareColStatus": "Durum",
+      "compareFootnote": "zcashd, 18 Temmuz 2026'da 3417100 numaralı blokta kullanım ömrünü tamamladı — yeni projeler yukarıdaki yazılıma dayanmalıdır.",
+      "compareLead": "Zcash yığınını birkaç ayrı araç oluşturur. Projenizin hangisine ihtiyaç duyduğunu bu tablodan belirleyin, ardından aşağıdaki ilgili kılavuzu izleyin.",
+      "compareTitle": "Düğüm ve İstemci Karşılaştırması"
+    },
+    "governanceHowto": {
+      "pageTitle": "ZecHub DAO Yönetişimi",
+      "pageSubtitle": "ZecHub DAO yönetişimine katılmak için kapsamlı bir rehber",
+      "stepOf": "{current} / {total} adım",
+      "firstSteps": "İlk Adımlar",
+      "firstStepsDesc": "DAO yönetişimine katılmak için hazırlanın",
+      "draftProposal": "Taslak Teklif",
+      "draftProposalDesc": "Teklifinizi gönderim için yapılandırın ve hazırlayın",
+      "submittingProposal": "Teklif Gönderme",
+      "submittingProposalDesc": "Teklifinizi gönderin ve tanıtın",
+      "installKeplr": "Keplr Wallet'ı yükleyin",
+      "installKeplrDesc": "DAO ile etkileşim kurmak için Keplr cüzdanınızı ayarlayın",
+      "keplrVideoTitle": "Keplr Wallet Kurulum Kılavuzu",
+      "acquireJuno": "JUNO edinin",
+      "acquireJunoDesc": "daodao sözleşmesiyle etkileşim kurmak için JUNO tokenları edinin. Yardım için core-team üyeleriyle iletişime geçin.",
+      "viewOpenProposals": "Açık Teklifleri Görüntüleyin",
+      "viewOpenProposalsDesc": "Mevcut tekliflere ve oylama fırsatlarına göz atın",
+      "visitVotingPortal": "Oylama Portalını Ziyaret Edin",
+      "formatNote": "Biçim: Teklifler .Md veya .txt biçiminde yazılabilir",
+      "recommendedStructure": "Önerilen 4 Aşamalı Yapı:",
+      "stageBackground": "Arka Plan",
+      "stageBackgroundDesc": "Genel konu / hizmet hakkında biraz geçmiş bilgi verin",
+      "stageWhy": "Neden?",
+      "stageWhyDesc": "Teklifinizin arkasındaki itici nedeni sunun. Madde işaretleri kullanılabilir",
+      "stageProposal": "Teklif",
+      "stageProposalDesc": "Teklifinizi açık ve eksiksiz şekilde ayrıntılandırın",
+      "stageAction": "Eylem",
+      "stageActionDesc": "Başarılı bir oylamadan sonra ne olur - eylemlerin zaman çizelgesi verilebilir",
+      "getFeedback": "Geri Bildirim Alın",
+      "getFeedbackDesc": "Taslağınızı erken geri bildirim almak için Discord’daki ZecHub #proposals kanalında paylaşın",
+      "joinDiscord": "Discord’a katılın",
+      "walkthroughTitle": "Proposal Walkthrough Video",
+      "walkthroughDesc": "Bir teklifin nasıl yazılacağını ve yapılandırılacağını adım adım anlatan tam bir videoyu izleyin",
+      "walkthroughIframeTitle": "Proposal Walkthrough",
+      "postInDiscord": "Discord’da paylaşın",
+      "postInDiscordDesc": "Nihai teklifinizi #proposals kanalında paylaşın ve @core-team etiketleyin",
+      "openDiscord": "Discord’u açın",
+      "submitOnPortal": "Voting Portal’da gönderin",
+      "submitOnPortalDesc": "Teklifinizi oluşturmak için resmi ZecHub oylama sitesini kullanın",
+      "submitNow": "Şimdi Gönder",
+      "loginNote": "⚠️ Keplr veya Keplr Mobile ile giriş yapmanız gerekiyor",
+      "previous": "Önceki",
+      "next": "Sonraki"
+    },
+    "sitemap": {
+      "heading": "Site Gezinmesi",
+      "subheading": "Zechub Wiki’de mevcut tüm sayfaların ve kaynakların tam genel görünümü",
+      "guidesCount": "{count} rehber",
+      "sections": {
+        "Pages": "Sayfalar",
+        "Organizations": "Organizasyonlar",
+        "Guides": "Rehberler",
+        "Use Zcash": "Zcash kullan",
+        "Ecosystem": "Ekosistem",
+        "Contribute": "Katkıda Bulun",
+        "Glossary & FAQs": "Sözlük ve SSS",
+        "Privacy Tools": "Gizlilik Araçları",
+        "Research": "Araştırma",
+        "Start Here": "Buradan Başlayın",
+        "Tutorials": "Öğreticiler",
+        "Use Cases": "Kullanım Alanları",
+        "Zcash Tech": "Zcash Teknolojisi",
+        "ZFAV Club": "ZFAV Club",
+        "Social Media": "Sosyal Medya"
+      },
+      "links": {
+        "Homepage": "Ana sayfa",
+        "Dashboard": "Gösterge Paneli",
+        "Donation": "Bağış",
+        "Contribute": "Katkıda bulun",
+        "DAO": "DAO",
+        "Developers": "Geliştiriciler",
+        "Brand": "Marka",
+        "Wallets": "Cüzdanlar",
+        "Sitemap": "Site haritası",
+        "Tutorials": "Eğitimler",
+        "Bounties": "Ödüller",
+        "Buying ZEC": "ZEC satın alma",
+        "Faucets": "Musluklar",
+        "Exchanges": "Borsalar",
+        "Block Explorers": "Blok gezginleri",
+        "Shielded Pools": "Korumalı Havuzlar",
+        "Transparent Exchange Addresses": "Şeffaf Borsa Adresleri",
+        "Transactions": "İşlemler",
+        "Memos": "Notlar",
+        "Mobile Top Ups": "Mobil Kontör Yüklemeleri",
+        "Payment Request URIs": "Ödeme Talebi URI'leri",
+        "Payment Processors": "Ödeme İşleyicileri",
+        "Recovering Funds": "Fonların Kurtarılması",
+        "MetaMask Snap": "MetaMask Snap",
+        "Community Forum": "Topluluk Forumu",
+        "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
+      }
+    },
+    "zcashCommunity": {
+      "communityProjects": {
+        "title": "Topluluk Projeleri"
+      }
+    },
+    "research": {
+      "seriesHeading": "Seriler",
+      "seriesSubheading": "Temel Zcash kavramlarına derinlemesine bakışlar",
+      "foundationsSeriesTitle": "Zcash Foundations Serisi",
+      "coreSeriesBadge": "Temel Seri",
+      "foundationsSeriesCardDescription": "Korumalı işlemler, gizlilik modelleri ve protokol tasarımı üzerine temel makaleler.",
+      "exploreSeries": "Seriyi keşfedin →",
+      "articlesHeading": "Araştırma Makaleleri",
+      "articlesSubheading": "ZecHub topluluğundan makaleler ve notlar.",
+      "foundationsSeriesDescription": "Zcash korumalı işlemleri, gizlilik modelleri, protokol tasarımı ve ağı güçlendiren temel kavramları kapsayan temel makalelerden oluşan bir derleme.",
+      "tagShieldedTransactions": "Korumalı İşlemler",
+      "tagPrivacyModels": "Gizlilik Modelleri",
+      "tagProtocolDesign": "Protokol Tasarımı",
+      "tagZeroKnowledge": "Sıfır Bilgi",
+      "formalVerificationSeriesTitle": "Zcash Biçimsel Doğrulama Serisi",
+      "formalVerificationSeriesCardDescription": "Biçimsel doğrulamanın ne olduğu, 2026 Orchard sağlamlık hatası ve Ironwood’un makine tarafından denetlenmiş bir kanıtla buna nasıl yanıt verdiği.",
+      "formalVerificationSeriesDescription": "Biçimsel doğrulamayı ilk ilkelerden açıklayan, 2026 Orchard sağlamlık hatasını ele alan ve Ironwood’un makine tarafından denetlenmiş matematiksel bir kanıtla buna nasıl yanıt verdiğini gösteren üç bölümlük bir seri.",
+      "newSeriesBadge": "Yeni Seri"
+    },
+    "browseSidebar": "Bu bölümdeki makalelere göz atmak için Gezinme'yi açın.",
+    "zcashGlobalAmbassadors": {
+      "title": "Zcash Küresel Elçileri",
+      "description": "Zcash Küresel Elçileri, dünya çapında gizlilik odaklı kripto para benimsenmesini ve eğitimini teşvik etmeye adanmış topluluk liderleridir. Her elçi projesi, kendi bölgesinde farkındalık ve etkileşim oluşturmaya odaklanır.",
+      "activeProjectsHeading": "Aktif Küresel Elçi Projeleri",
+      "projectSitesHeading": "Proje Siteleri ve Bloglar",
+      "followOnX": "X/BS üzerinde takip edin",
+      "projectSiteLabel": "Proje Sitesi",
+      "linkLabel": "Bağlantı",
+      "footerInfo": "Zcash Küresel Elçileri programı, gizlilik odaklı teknoloji benimsenmesini teşvik etmek için topluluk öncülüğündeki girişimleri destekler. Her elçi projesi, daha geniş Zcash ekosistemine katkıda bulunurken bağımsız olarak faaliyet gösterir.",
+      "mapTitle": "Zcash Elçi Haritası",
+      "mapSubtitle": "{count} aktif topluluk genelinde topluluk öncülüğünde Zcash savunuculuğu.",
+      "globeView": "Küre görünümü",
+      "mapView": "Harita görünümü",
+      "loadError": "Elçi verileri yüklenemedi.",
+      "projects": {
+        "Zcash Korea": "Kore'de Zcash topluluğu ve savunuculuğu",
+        "Zcash Russia": "Rusya'da Zcash topluluğu ve savunuculuğu",
+        "Zcash Arabia": "Arapça konuşulan bölgede Zcash topluluğu ve savunuculuğu",
+        "Zcash Brazil": "Brezilya'da Zcash topluluğu ve savunuculuğu",
+        "Zcash Ghana": "Gana'da Zcash topluluğu ve savunuculuğu",
+        "Zcash Español": "İspanyolca konuşulan bölgede Zcash topluluğu ve savunuculuğu",
+        "Zcash Nigeria": "Nijerya'da Zcash topluluğu ve savunuculuğu",
+        "Zcash Ukraine": "Ukrayna'da Zcash topluluğu ve savunuculuğu",
+        "Zcash Turkey": "Türkiye'de Zcash topluluğu ve savunuculuğu",
+        "Zcash India": "Hindistan'da Zcash topluluğu ve savunuculuğu",
+        "Zcash East Africa": "Zcash East Africa, eğitim, topluluk etkinlikleri, teknik atölyeler ve ekosistem geliştirme yoluyla dijital gizliliği, finansal özgürlüğü ve blokzincir inovasyonunu teşvik etmeye adanmıştır. Bu girişim, bireylerin gizliliği artıran teknolojileri keşfedebileceği, sıfır bilgi ispatları hakkında bilgi edinebileceği ve büyüyen küresel Zcash ağına katılabileceği bölgesel bir merkez oluşturmayı amaçlamaktadır.",
+        "Zcash South Africa": "Gizlilik🛡️. Özgürlük. Güney Afrika bölgesi için Zcash 🦓 Topluluğu"
+      },
+      "globeTitle": "Zcash Elçi Küresi"
+    }
+  },
+  "developers": {
+    "quickStart": {
+      "tableOfContents": "İçindekiler",
+      "toc1": "1. Zebrad Kurulumu",
+      "toc2": "2. zebrad Çalıştırma",
+      "toc3": "3. lightwalletd ile Bağlanma",
+      "installingHeading": "1. Zebrad Kurulumu",
+      "runningHeading": "2. zebrad Çalıştırma",
+      "connectingHeading": "3. lightwalletd ile Bağlanma",
+      "systemRequirements": "Sistem Gereksinimleri",
+      "linux": "Linux",
+      "ubuntuDebian": "Ubuntu/Debian:",
+      "fromSource": "Kaynaktan:",
+      "macos": "macOS",
+      "homebrew": "Homebrew:",
+      "windows": "Windows",
+      "importantNotes": "Önemli Notlar",
+      "nextSteps": "Sonraki Adımlar",
+      "readyToBuild": "Oluşturmaya Hazır mısınız?",
+      "needHelp": "Yardıma mı ihtiyacınız var?"
+    }
+  },
+  "components": {
+    "newsletter": {
+      "title": "ZecHub Shielded Bülteni",
+      "subtitle": "Unified Address adresinizi girerek güncellemelere abone olun.",
+      "feeLine": "Tek seferlik 0.05 ZEC abonelik ücreti",
+      "feeLineRest": "işlem maliyetlerini karşılamak için gereklidir.",
+      "categoryEcosystem": "Ekosistem Haberleri",
+      "categoryStats": "Ağ İstatistikleri",
+      "addressPlaceholder": "Zcash Unified Address adresinizi girin",
+      "invalidAddressInline": "Geçersiz adres. \"u\" veya \"z\" ile başlamalıdır.",
+      "invalidAddressAlert": "Lütfen geçerli bir shielded Zcash adresi girin.",
+      "generating": "Oluşturuluyor...",
+      "subscribe": "Abone Ol",
+      "doNotEditMemo": "Cüzdanınızda oluşturulan notu düzenlemeyin.",
+      "downloadQR": "QR Kodunu İndir",
+      "box1Title": "Bu Hizmet Nedir?",
+      "box1Desc": "Zcash ekosistem haberlerini ve ağ istatistiklerini şifreli notlar kullanarak doğrudan Zcash ağı üzerinden alın.",
+      "box2Title": "Nasıl Çalışır",
+      "box2DescPre": "Bültenleri haftada bir kez, tek bir shielded işlemde birden fazla alıcıya",
+      "box2DescPost": "RPC yöntemi",
+      "box3Title": "Güncellemeler Nasıl Alınır",
+      "box3DescPre": "Girin",
+      "box3DescBold": "shielded Zcash adresiniz",
+      "box3DescPost": "Haftalık güncellemeler zincir üzerinde teslim edilir. E-posta gerekmez.",
+      "unsubscribe": "Abonelikten Çık",
+      "cancelUnsubscribe": "Abonelikten Çıkmayı İptal Et",
+      "unsubscribePlaceholder": "Abonelikten çıkmak için Unified Address’inizi girin",
+      "confirmUnsubscribe": "Abonelikten Çıkmayı Onayla"
+    },
+    "aiAssistant": {
+      "copyResponse": "Yanıtı kopyala",
+      "copied": "Kopyalandı",
+      "copy": "Kopyala",
+      "botName": "ZecHub AI",
+      "thinking": "ZecHub AI düşünüyor...",
+      "privacyNotice": "Sorular OpenAI tarafından işlenir. Seed phrase'leri, private key'leri veya wallet address'leri asla paylaşmayın.",
+      "clearConversation": "Sohbeti temizle",
+      "clear": "Temizle",
+      "getStarted": "Bir soruyla başlayın:",
+      "sensitiveWarning": "Bu hassas cüzdan verisi gibi görünüyor. Özel anahtarları veya seed phrase'leri asla hiçbir hizmetle paylaşmayın.",
+      "inputPlaceholder": "Bir soru sorun... (Göndermek için Enter, yeni satır için Shift+Enter)",
+      "sendMessage": "Mesaj gönder",
+      "enterHint": "Göndermek için Enter, yeni satır için Shift+Enter",
+      "messageTooLong": "Mesaj çok uzun (maksimum {max} karakter).",
+      "unknownError": "Bilinmeyen hata.",
+      "serverError": "Sunucu hatası {status}",
+      "somethingWrong": "Bir şeyler yanlış gitti.",
+      "quickQuestions": [
+        "Zcash nedir?",
+        "ZecHub nedir?",
+        "Shielded işlemler nasıl çalışır?",
+        "Hangi cüzdanlar Zcash destekler?",
+        "z-address ile t-address arasındaki fark nedir?",
+        "ZEC kullanmaya nasıl başlarım?",
+        "Zcash development fund nedir?",
+        "zk-SNARKs nedir?"
+      ]
+    }
+  },
+  "sideMenu": {
+    "navigation": "Gezinme",
+    "explore": "Keşfet",
+    "continueReading": {
+      "heading": "Okumaya devam edin",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "nextStep": "Sonraki adım"
+    }
+  },
+  "meta": {
+    "title": "ZecHub Wiki",
+    "description": "Zcash için açık kaynaklı bir eğitim merkezi"
+  },
+  "sectionBanners": {
+    "start-here": {
+      "title": "Buradan Başlayın",
+      "sub": "Zcash öğrenme yolculuğunuza başlayın"
+    },
+    "guides": {
+      "title": "Rehberler",
+      "sub": "Zcash protokollerini anlamak için yapılandırılmış belgeler"
+    },
+    "zcash-tech": {
+      "title": "Zcash Teknolojisi",
+      "sub": "Zcash'e güç veren teknolojinin içi"
+    },
+    "organizations": {
+      "title": "Organizasyonlar",
+      "sub": "Yapı · Yönetişim · Katkıda bulunanlar"
+    },
+    "privacy-tools": {
+      "title": "Gizlilik Araçları",
+      "sub": "Pratik gizlilik çözümleri"
+    },
+    "research": {
+      "title": "Araştırma",
+      "sub": "Sıfır Bilgi · Gizlilik · Kriptografiyi keşfedin"
+    },
+    "glossary": {
+      "title": "Sözlük ve SSS",
+      "sub": "Tanımlar, yanıtlar, netlik."
+    },
+    "contribute": {
+      "title": "Katkıda Bulun",
+      "sub": "Yaz · Çevir · Tasarla · Geliştir"
+    },
+    "tutorials": {
+      "title": "Öğreticiler",
+      "sub": "İzleyin ve takip edin"
+    }
+  },
+  "homeLanding": {
+    "hero": {
+      "tagline": "Zcash'i öğrenmek, kullanmak ve onunla geliştirmek için topluluk vikisi.",
+      "openSource": "Açık kaynak",
+      "communityDriven": "Topluluk odaklı",
+      "educationHub": "Zcash eğitim merkezi"
+    },
+    "featured": {
+      "learn": {
+        "title": "Öğren",
+        "description": "Zcash'in ne olduğu, gizliliğinin nasıl çalıştığı ve nereden başlanacağı.",
+        "links": {
+          "first": "Yeni kullanıcı rehberi",
+          "second": "Zcash nedir?",
+          "third": "Ağ yükseltmeleri"
+        }
+      },
+      "wallet": {
+        "title": "Cüzdan seçin",
+        "description": "Bir cüzdan, ZEC almanızı ve gizli olarak harcamanızı sağlar.",
+        "links": {
+          "first": "Tüm cüzdanlar",
+          "second": "Mobil cüzdanlar",
+          "third": "Donanım cüzdanları"
+        }
+      },
+      "use": {
+        "title": "ZEC kullanın",
+        "description": "ZEC edinin, gönderin ve ZEC kabul eden yerleri bulun.",
+        "links": {
+          "first": "ZEC satın alma",
+          "second": "İşlemler",
+          "third": "ZEC harcanabilecek yerler"
+        }
+      },
+      "build": {
+        "title": "Geliştirin",
+        "description": "Geliştirici kaynakları, araçlar ve wikiye katkıda bulunma yolları.",
+        "links": {
+          "first": "Geliştiriciler",
+          "second": "Zcash Devtool",
+          "third": "Katkıda bulunun"
+        }
+      }
+    },
+    "start": {
+      "title": "Buradan Başlayın",
+      "subtitle": "Zcash'e yeni misiniz? Bu dört başlıkla başlayın."
+    },
+    "videos": {
+      "title": "İzle",
+      "pinnedDescription": "Yeni başlayanlar için sırayla kısa bir yol.",
+      "latestDescription": "ZecHub kanalından en yeniler.",
+      "allVideos": "Tüm videolar",
+      "previous": "Önceki videolar",
+      "next": "Sonraki videolar",
+      "play": "{title} oynat",
+      "step": "Adım {number}"
+    },
+    "explore": {
+      "title": "Keşfedilecek Daha Fazlası",
+      "subtitle": "Rehberler, araştırmalar, araçlar ve daha geniş Zcash topluluğu."
+    },
+    "groups": {
+      "deeper": {
+        "title": "Daha Derine İn",
+        "subtitle": "Daha fazla ayrıntı istediğinizde başvurabileceğiniz eğitimler, rehberler ve araştırmalar."
+      },
+      "tools": {
+        "title": "Denenecek Araçlar",
+        "subtitle": "Zcash etrafında oluşturulmuş etkileşimli araçlar ve dizinler."
+      },
+      "community": {
+        "title": "Topluluk ve Kuruluşlar",
+        "subtitle": "Zcash ekosisteminin arkasındaki kişiler ve gruplar."
+      }
+    },
+    "items": {
+      "tutorials": {
+        "title": "Eğitimler",
+        "description": "Adım adım video eğitimleri"
+      },
+      "guides": {
+        "title": "Rehberler",
+        "description": "Düğümler, araçlar, DeFi ve daha fazlası"
+      },
+      "tech": {
+        "title": "Zcash Teknolojisi",
+        "description": "zk-SNARKs ve protokol"
+      },
+      "research": {
+        "title": "Araştırma",
+        "description": "Zcash hakkında makaleler ve araştırmalar"
+      },
+      "privacy": {
+        "title": "Gizlilik Araçları",
+        "description": "Gizliliğinizi korumanıza yardımcı araçlar"
+      },
+      "glossary": {
+        "title": "Sözlük ve SSS",
+        "description": "Hızlı yanıtlar ve tanımlar"
+      },
+      "visualizer": {
+        "description": "Zcash gizlilik teknolojisini anlamaya yönelik etkileşimli araçlar."
+      },
+      "map": {
+        "description": "Zcash kabul eden işletmelerin ve ATM'lerin topluluk tarafından sürdürülen haritası."
+      },
+      "pay": {
+        "description": "ZEC ile nerede ödeme yapabileceğinize dair ücretsiz bir dizin."
+      },
+      "organizations": {
+        "title": "Kuruluşlar",
+        "description": "ZODL, Zcash Foundation, ZCG ve diğerleri"
+      },
+      "community": {
+        "title": "Topluluk",
+        "description": "Bağlantılar, bloglar, projeler, elçiler"
+      },
+      "ambassadors": {
+        "title": "Küresel Elçiler",
+        "description": "Dünya genelinde Zcash eğitimini teşvik eden topluluk liderleri."
+      },
+      "hackathon": {
+        "title": "Hackathon Arşivi",
+        "description": "2026 ZecHub Hackathon'una sunulan projeler."
+      }
+    },
+    "involved": {
+      "title": "Katkıda Bulunun",
+      "subtitle": "DAO'ya katılın, toplulukla tanışın ve wiki'nin oluşturulmasına yardım edin.",
+      "dao": {
+        "description": "ZecHub'ın nasıl karar verdiği ve oylamaya açık öneriler.",
+        "meet": "DAO ile tanışın",
+        "proposals": "Önerileri görüntüleyin"
+      },
+      "community": {
+        "title": "Topluluğa katılın",
+        "description": "Diğer Zcash kullanıcılarıyla konuşun ve ZecHub'ın neler yaptığını takip edin.",
+        "discord": "Discord'a katılın"
+      },
+      "contribute": {
+        "title": "ZecHub'ın oluşturulmasına yardım edin",
+        "description": "ZecHub, topluluk odaklıdır. İçerik ekleyin veya bir ödül görevi üstlenin.",
+        "action": "Katkıda bulunun",
+        "support": "Projeyi destekleyin"
+      }
+    },
+    "stats": {
+      "circulation": "Dolaşımdaki arz",
+      "shielded": "Korumalı arz",
+      "blocks": "Blok yüksekliği",
+      "maxSupply": "21M maksimumun %{percentage}'i",
+      "maxSupplyAria": "21 milyonluk maksimum arzın %{percentage}'i",
+      "shieldedShare": "Dolaşımdaki arzın %{percentage}'i",
+      "latestBlock": "Zcash ana ağındaki en son blok"
+    }
+  }
+}
+>>>>>>> 70479df626e76326095282e2bc80e369f238780c

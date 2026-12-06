@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "menuLabels": {
     "Accept Payments": "Lɔ̃ Ðe Fexexewo Dzi",
@@ -1538,3 +1539,1889 @@
     }
   }
 }
+=======
+{
+  "myPath": {
+    "myPath": "Nye Mɔ",
+    "closeMyPath": "Mitu Nye Mɔa",
+    "pageActions": "Nye Mɔ ƒe axa ƒe nuwɔnawo",
+    "learningPaths": "Nusɔsrɔ̃ ƒe mɔwo",
+    "heading": "Di wò mɔ kple Zcash.",
+    "intro": "Tia mɔ aɖe, de dzesi afɔɖeɖeawo be wowu enu, eye nàdzra axawo ɖo na emegbe.",
+    "privacy": "Akɔnta alo gakotoku ƒe kadodo aɖeke mehiã o.",
+    "storageUnavailable": "Browser ƒe nudzraɖoƒe mele dɔ wɔm o. Wò ŋgɔyiyi nye ɣeyiɣi kpui aɖe ko eye ate ŋu abu ne èdo le nukpɔsusu sia me.",
+    "currentPath": "Mɔ si dzi woto fifia",
+    "completeCount": "{done} ƒe {total} wu enu",
+    "progress": "{title} ŋgɔyiyi",
+    "continueStep": "Yi edzi: {title}",
+    "completedPath": "Èwu mɔ sia nu. Tia mɔ bubu si dzi nàto ayi edzi anɔ nu srɔ̃m.",
+    "completed": "Wowu enu",
+    "markComplete": "Mark wu enu",
+    "resetConfirm": "Gbugbɔ ɖo ŋgɔyiyi na {title}? Axa siwo wodzra ɖo la anɔ anyi.",
+    "resetPath": "Gbugbɔ ɖo mɔ sia",
+    "allPaths": "Mɔwo katã dzi",
+    "choosePath": "Tia mɔ aɖe",
+    "stepCount": "{count} afɔɖeɖewo",
+    "returnPath": "Trɔ yi mɔ dzi",
+    "startPath": "Dze mɔ sia gɔme",
+    "completedCount": "{count} wu enu",
+    "savedPages": "Axa siwo wodzra ɖo",
+    "savedDescription": "Dzra wiki ƒe axawo ɖo be nàgake ɖe wo ŋu emegbe.",
+    "noSaved": "Axa aɖeke meli si wodzra ɖo haɖe o.",
+    "saveHint": "Zã Save page esime nèle wiki la me dzrom.",
+    "remove": "Ðee ɖa",
+    "clearConfirm": "Ðe Nye Mɔ ƒe ŋgɔyiyiwo katã kple axa siwo wodzra ɖo la ɖa le web-browser sia dzia?",
+    "clearAll": "Klɔ Nye Mɔ ŋuti nyatakakawo katã ɖa",
+    "headerProgress": "Nye Mɔ: {done} ƒe {total} afɔɖeɖewo wu enu",
+    "homeHeading": "Srɔ̃ nu le wò ŋutɔ wò ablaɖeɖe nu",
+    "homeProgress": "{done} ƒe {total} afɔɖeɖewo wu enu",
+    "nextTitle": "Nusi kplɔe ɖo: {title}",
+    "pathComplete": "Mɔa wu enu",
+    "homeIntro": "Tia mɔ aɖe, lé ŋku ɖe wò ŋgɔyiyi ŋu, eye nàdzra axawo ɖo na emegbe.",
+    "continuePath": "Yi wò mɔa dzi",
+    "viewPath": "Kpɔ wò mɔa ɖa",
+    "explorePaths": "Dzro nusɔsrɔ̃mɔwo me",
+    "stepPosition": "Afɔɖeɖe {current} ƒe {total}",
+    "keepPage": "Dzra axa sia ɖo hena emegbe",
+    "saved": "Wodzrae ɖo",
+    "savePage": "Dzra axaa ɖo",
+    "paths": {
+      "learn": {
+        "title": "Srɔ̃ nu tso Zcash ŋu",
+        "audience": "Yeye le Zcash me",
+        "description": "Srɔ̃ Zcash ƒe gɔmedzenufiafiawo, ganyawo ƒe adzamenyawo, kple network la.",
+        "steps": [
+          {
+            "title": "Zcash ƒe Gɔmedzedzeawo",
+            "description": "Srɔ̃ nusi Zcash kple ZEC nye."
+          },
+          {
+            "title": "Zcash Fiafi Zaɖela ƒe Mɔfia",
+            "description": "Dze egɔme kple Zcash zazã ƒe mɔfiame."
+          },
+          {
+            "title": "Zcash Asigame ƒe Gaƒuƒoƒowo [Value Pools]",
+            "description": "Srɔ̃ nu tso Zcash ƒe asitsatsa ƒe adzamenyawo ŋu."
+          },
+          {
+            "title": "Zcash Mɔ̃ ƒe sewo trɔtrɔ",
+            "description": "Kpɔ alesi Zcash trɔe ɖa."
+          },
+          {
+            "title": "Ganyawo ŋuti ɖoɖowo",
+            "description": "Se ZEC ƒe nuzazã kple eɖeɖe gɔme."
+          },
+          {
+            "title": "Amekae ate ŋu akpɔ fetu aɖe?",
+            "description": "Dzro nusiwo ame vovovowo ate ŋu akpɔ me."
+          },
+          {
+            "title": "Mɔ siwo dzi woato azã ZEC",
+            "description": "Dzro Zcash ƒe zazã ŋutɔŋutɔwo me."
+          }
+        ]
+      },
+      "use": {
+        "title": "Zã Zcash le ɖokuiwò si",
+        "audience": "Wole klalo be yewoazã ZEC",
+        "description": "Dzro gakotokuwo, asitsatsa kple tiatia siwo kpɔa ŋusẽ ɖe ame ŋutɔ ƒe nyatakakawo dzi.",
+        "steps": [
+          {
+            "title": "Ale si wòazu ZEC, le ɣaɣla me",
+            "description": "Srɔ̃ alesi nàzã ZEC le ɖokuiwò si."
+          },
+          {
+            "title": "Dzro gakotokuwo me",
+            "description": "Tsɔ gakotokuwo kple woƒe nɔnɔmewo sɔ kple wo nɔewo."
+          },
+          {
+            "title": "Zcash Ƒe Nudzɔdzɔ",
+            "description": "Srɔ̃ nu tso mɔ siwo dzi nàto axɔ ZEC ŋu."
+          },
+          {
+            "title": "Gaɖoɖowo",
+            "description": "Srɔ̃ alesi Zcash ƒe asitsatsa wɔa dɔe."
+          },
+          {
+            "title": "Zcash Asigame ƒe Gaƒuƒoƒowo [Value Pools]",
+            "description": "Srɔ̃ alesi Zcash kpɔa asitsatsa ƒe adzamenyawo tae."
+          },
+          {
+            "title": "Adrɛs siwo wowɔ ɖekae",
+            "description": "Se adrɛs siwo wozãna tsɔ xɔa Zcash gɔme."
+          },
+          {
+            "title": "Nuŋlɔɖi siwo ŋu wokpɔ ta na",
+            "description": "Srɔ̃ alesi nuŋlɔɖiwo wɔa dɔe le fexexe si wokpɔ ta na me."
+          },
+          {
+            "title": "Gawo gbugbɔgaxɔ",
+            "description": "Srɔ̃ nu tso gakotokua gbugbɔgaxɔ kple eƒe kɔpiwo ŋu."
+          }
+        ]
+      },
+      "build": {
+        "title": "Tu kple Zcash",
+        "audience": "Dɔwɔlawo",
+        "description": "Di mɔ̃ɖaŋunuwo kple dɔwɔnu siwo nàtsɔ adze xɔtutu gɔme.",
+        "steps": [
+          {
+            "title": "Developer ƒe nunɔamesiwo",
+            "description": "Di Zcash ƒe ŋgɔyiyidɔwo."
+          },
+          {
+            "title": "Developer ƒe gɔmedzedze kabakaba",
+            "description": "Dze egɔme kple Zcash ŋgɔyiyidɔwɔnuwo."
+          },
+          {
+            "title": "Zcash Devtool",
+            "description": "Srɔ̃ alesi nàzã Zcash Devtool."
+          },
+          {
+            "title": "Zcash nukpɔkpɔwo",
+            "description": "Dzro Zcash ƒe nukpɔkpɔ siwo me wowɔa nu aduadu le me."
+          },
+          {
+            "title": "Zcash dodokpɔ ƒe mɔ̃",
+            "description": "Dzro network aɖe me hena dɔwɔɖoɖowo dodokpɔ."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "Dzro JavaScript ƒe dɔwɔlawo ƒe mɔfiamegbalẽa me."
+          },
+          {
+            "title": "Nodes kple indexing",
+            "description": "Srɔ̃ nu tso node RPC kple blockchain indexing ŋu."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "Kpe asi ɖe ZecHub ŋu",
+        "audience": "Nutoa me nudzɔlawo",
+        "description": "Srɔ̃ alesi nutoa me tɔwo wɔa dɔe kple afisi nàte ŋu akpe asi ɖe eŋu le.",
+        "steps": [
+          {
+            "title": "Nu ka nye ZecHub?",
+            "description": "Srɔ̃ nu tso ZecHub kple eƒe dɔdasi ŋu."
+          },
+          {
+            "title": "Kpe ɖe ZecHub tutu ŋu",
+            "description": "Dzro mɔ siwo dzi nàto adzɔ nu."
+          },
+          {
+            "title": "Kpekpeɖeŋu na ZecHub",
+            "description": "Se nudzɔdzɔ ƒe dɔwɔwɔ gɔme."
+          },
+          {
+            "title": "ZecHub Ƒe Ŋlɔnu ƒe Nɔnɔme Ƒe Fiafia [Style Guide]",
+            "description": "Srɔ̃ nutoa me ƒe emenyawo ƒe takpekpewo."
+          },
+          {
+            "title": "ZecHub DAO ƒe amegã",
+            "description": "Dzro alesi ZecHub nutoa me tɔwo wɔa ɖoɖoe me."
+          },
+          {
+            "title": "ZecKwasiɖa sia kwasiɖa",
+            "description": "Srɔ̃ nu tso nutoa me nyadzɔdzɔgbalẽa ŋu."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Ame ŋutɔ ƒe nyawo tsɔtsɔ aɣla si gbɔ fexexe ŋu",
+        "audience": "Ame ŋutɔ ƒe nyawo ŋuti nusrɔ̃lawo",
+        "description": "Se asitsatsa ƒe dzedzeme kple dɔwɔnu siwo doa alɔ gbesiagbe adzamenyawo gɔme.",
+        "steps": [
+          {
+            "title": "Amekae ate ŋu akpɔ fetu aɖe?",
+            "description": "Srɔ̃ nu tso fexexe ŋuti nyatakaka siwo ate ŋu adze."
+          },
+          {
+            "title": "Block explorer ƒe nukpɔkpɔ",
+            "description": "Se nusi dutoƒo blockchain nyatakakawo ate ŋu aɖe afia gɔme."
+          },
+          {
+            "title": "Safuiwo kpɔkpɔ",
+            "description": "Dzro asitsatsa ŋuti nyatakakawo mamã tiatiatɔe me."
+          },
+          {
+            "title": "Dɔla siwo le dedie",
+            "description": "Dzro dɔwɔnu siwo nàtsɔ aɖo dze kple amewo le ame ŋutɔ gbɔ la me."
+          },
+          {
+            "title": "Nyatakakadzraɖoƒewo ƒe nyatakakadzraɖoƒewo",
+            "description": "Srɔ̃ nu tso web-browser ƒe ameŋunyatakakawo ƒe tiatia ŋu."
+          },
+          {
+            "title": "VPN kple dVPN",
+            "description": "Dzro dɔwɔnu siwo wozãna tsɔ kpɔa nyatakakawo ta le kɔmpiuta dzi kple woƒe asitsatsa me."
+          },
+          {
+            "title": "PGP ƒe nya ɣaɣlawo tsɔtsɔ ɣla",
+            "description": "Srɔ̃ nu tso gbedasiwo tsɔtsɔ ɣla kple wo dede asi ŋu."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Alesi Zcash wɔa dɔe",
+        "audience": "Mɔ̃ɖaŋununya srɔ̃lawo",
+        "description": "Yi gogloƒe ɖe shielded transactions, cryptography, nodes kple protocol numekuku me.",
+        "steps": [
+          {
+            "title": "Zcash gɔmeɖoanyiwo",
+            "description": "Srɔ̃ nu tso gɔmeɖoanyi siwo dzi wotu asitsatsa siwo ŋu wokpɔa akpo ɖo ŋu."
+          },
+          {
+            "title": "Hash ƒe dɔwɔwɔwo",
+            "description": "Srɔ̃ nya ɣaɣlawo ƒe xɔtunu vevi aɖe."
+          },
+          {
+            "title": "Kpeɖodzi siwo me sidzedze aɖeke mele o",
+            "description": "Dzro kpeɖodzi siwo wozãna na asitsatsa siwo ŋu wokpɔa akpoxɔnuwo le me."
+          },
+          {
+            "title": "Nodes blibowo",
+            "description": "Srɔ̃ alesi nodes kpɔa gome le network la me."
+          },
+          {
+            "title": "Lightwallet ƒe nugbɔwo",
+            "description": "Dzro xɔtuɖoɖo siwo gakotoku siwo me kɔ zãna me."
+          },
+          {
+            "title": "Kpeɖodzi le se nu",
+            "description": "Ku alesi woate ŋu aɖo kpe protocol ƒe dedienɔnɔ dzii me."
+          },
+          {
+            "title": "Network ƒe ŋgɔyiyiwo",
+            "description": "Dze ɖoɖowɔɖi ƒe tɔtrɔwo ƒe ŋutinya yome."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash le xexe ŋutɔŋutɔ me",
+        "audience": "Gbesiagbe zazãwo",
+        "description": "Dzro fexexe, nudzɔdzɔwo, nuwɔlawo kple ameŋunyatakakawo takpɔkpɔ ƒe nɔnɔme nyuiwo me.",
+        "steps": [
+          {
+            "title": "Zcash zazã ƒe nɔnɔmewo",
+            "description": "Dze egɔme kple mɔ siwo dzi nàto azã ZEC ƒe wɔwɔfia."
+          },
+          {
+            "title": "Asitsalawo ƒe fexexe",
+            "description": "Dzro Zcash xɔxɔ abe asitsala ene me."
+          },
+          {
+            "title": "Ame ŋutɔ ƒe nudzɔdzɔwo",
+            "description": "Srɔ̃ nu tso nudzɔdzɔ siwo ŋu wokpɔ ta na xɔxɔ ŋu."
+          },
+          {
+            "title": "Freelancer ƒe adzamenyawo",
+            "description": "Dzro adzamenyawo ƒe ɖoɖo aɖe me na dɔwɔla siwo wɔa dɔ le wo ɖokui si."
+          },
+          {
+            "title": "Nyadzɔdzɔŋlɔlawo ƒe nya ɣaɣlawo",
+            "description": "Dzro adzamenyawo ŋuti ɖoɖo aɖe me na nyadzɔdzɔŋlɔlawo."
+          },
+          {
+            "title": "Wɔlawo kple aɖaŋuɖoɖowo",
+            "description": "Ke ɖe dɔwɔnuwo ŋu na nuwɔlawo kple amesiwo doa alɔe."
+          },
+          {
+            "title": "Fexexe ƒe biabiawo",
+            "description": "Srɔ̃ alesi fexexe ƒe biabiawo ƒe kadodowo wɔa dɔe."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash nutoa me kple dziɖuɖu",
+        "audience": "Nutoa me nusrɔ̃lawo",
+        "description": "Dzro habɔbɔwo, gakpekpeɖeŋu kple ame siwo le nɔnɔme wɔm na lãwo ƒe agbenɔnɔ me.",
+        "steps": [
+          {
+            "title": "Alesi wowɔ ɖoɖo ɖe Zcash ŋui",
+            "description": "Do go ƒuƒoƒo siwo le dɔ wɔm tso Zcash ŋu."
+          },
+          {
+            "title": "Ŋgɔyiyi ƒe gaxɔ",
+            "description": "Srɔ̃ alesi wokpɔa ga le network wɔwɔ me."
+          },
+          {
+            "title": "Gazazã kple dziɖuɖu",
+            "description": "Ku dziɖuɖu kple gazazã le lãwo ƒe agbenɔnɔ ƒe ɖoɖoa me."
+          },
+          {
+            "title": "Nutoa me aɖaŋuɖoha",
+            "description": "Srɔ̃ nu tso nutoa me ƒe aɖaŋuɖoha ŋu."
+          },
+          {
+            "title": "Nutoa me dɔwo",
+            "description": "Ke ɖe dɔ siwo wowɔ le lãwo kple wo nɔƒewo katã ŋu."
+          },
+          {
+            "title": "Atiŋutinunyalawo ƒe yɔyɔwo",
+            "description": "Di mɔ̃ɖaŋununya ƒe nutoa me numedzodzrowo."
+          },
+          {
+            "title": "Kpe asi ɖe ZecHub ŋu",
+            "description": "Di mɔ siwo dzi nàto akpe ɖe sukudede ƒe nutoa me tɔwo ŋu."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Te mɔ bubu kpɔ: {title}",
+    "exploreWiki": "Dzro wiki bliboa me",
+    "exploreWikiDescription": "Yi edzi nànɔ nu srɔ̃m kple tanyawo kple axa siwo katã le sidzedze ƒe dɔwɔƒea.",
+    "previous": "Do ŋgɔ",
+    "next": "Eyome",
+    "previousPaths": "Mɔ siwo dzi woto va yi",
+    "nextPaths": "Mɔ siwo kplɔe ɖo",
+    "stepPages": "Afɔɖeɖe ƒe axawo",
+    "pageOf": "Axa {page} ƒe {total}",
+    "consentTitle": "Alesi My Path wɔa dɔe",
+    "consentIntro": "Dze nusɔsrɔ̃mɔ aɖe dzi, de dzesi afɔɖeɖeawo be wowu enu, eye nàdzra axawo ɖo. My Path meɖoa wò ŋgɔyiyi ɖe ZecHub o.",
+    "consentDetails": "Ne ètiae be yeadzrae ɖo la, wò mɔ, afɔɖeɖe siwo nèwu enu kple axa siwo nèdzra ɖo la anɔ web-browser sia me. Amesiame si zãa browser profile sia ate ŋu akpɔ wo. Àte ŋu akɔ wo ŋu ɣesiaɣi.",
+    "consentMemory": "Yi edzi dzra ɖo manɔmee naa ŋgɔyiyi nɔa anyi vaseɖe esime nàgbugbɔ axa sia awɔ yeyee alo atue ko. Woaɖe My Path nyatakaka ɖesiaɖe si wodzra ɖo ɖe web-browser sia me va yi la ɖa.",
+    "consentSave": "Dzra ɖo ɖe web-browser sia dzi",
+    "consentNoSave": "Yi edzi nàdzra ga ɖo o",
+    "consentCancel": "Te fli ɖe eme"
+  },
+  "menuLabels": {
+    "Accept Payments": "Lɔ̃ Ðe Fexexewo Dzi",
+    "Akash Network Zebra": "Akash Network Zebra",
+    "Arborist Calls": "Arborist Calls",
+    "Avalanche RedBridge": "Avalanche ƒe Tɔdzisasrã Dzĩ",
+    "BTCPayServer Zcash Plugin": "BTCPayServer Zcash ƒe Dɔwɔnu",
+    "Blockchain Explorers": "Blockchain ƒe Nukulawo",
+    "Brand": "Nudzadzra ŋkɔ",
+    "Brave Wallet": "Gakotoku Dzinɔameƒotɔe",
+    "Buying ZEC": "ZEC ƒeƒle",
+    "Community Blogs": "Nutoa me Blogwo",
+    "Community Forum": "Nutoa me Takpekpe",
+    "Community Links": "Nutoa Me Kadodowo",
+    "Community Projects": "Nutoa me Dɔwɔnawo",
+    "Contribute": "Dzɔ nu",
+    "Cypherpunk Zero NFT": "Cypherpunk Zero NFT ƒe agbalẽa",
+    "DAO": "DAO ƒe ŋkɔ",
+    "Developers": "Dɔwɔlawo",
+    "Discord": "Masɔmasɔ",
+    "Donations": "Nudzɔdzɔwo",
+    "Electric Coin Company": "Electric Coin Company",
+    "Exchanges": "Nuwo ɖɔliɖɔli",
+    "Extras": "Nu bubuwo",
+    "Faucets": "Pɔmpiwo",
+    "Financial Privacy Foundation": "Financial Privacy Foundation",
+    "Free2z Live": "Free2z Live",
+    "Freelance Privacy": "Ame ŋutɔ ƒe Nyatakakawo Ŋuti Nyatakakawo",
+    "Github": "Github ƒe mɔnu",
+    "Governance": "Dziɖuɖu",
+    "Guides": "Mɔfialawo",
+    "How to Participate": "Ale Si Nàkpɔ Gome le Eme",
+    "Journalist Privacy": "Nyadzɔdzɔŋlɔlawo ƒe Nyatakakawo",
+    "Keeping Records": "Nuŋlɔɖiwo Dzraɖoƒe",
+    "Keystone Zashi": "Keystone Zashi ƒe kpe",
+    "Maya Protocol": "Maya Protocol",
+    "Memos": "Nuŋlɔɖiwo",
+    "MetaMask Snap": "MetaMask Snap",
+    "Mobile Top Ups": "Asitelefon dzi Top Ups",
+    "Newsletter": "Nyadzɔdzɔgbalẽ",
+    "Nym VPN": "Nym VPN",
+    "Payment Processors": "Fexexe Ŋuti Dɔwɔlawo",
+    "Payment Request URIs": "Fexexe ƒe Biabia ƒe URIwo",
+    "Podcast": "Na",
+    "Private Community Treasury": "Ame ŋutɔ ƒe Nutoa me Gadzɔdzɔ",
+    "Raspberry Pi 4 Full Node": "Raspberry Pi 4 Blibo Node",
+    "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra ƒe Node",
+    "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra ƒe Kekeli ƒe Zingo",
+    "Recovering Funds": "Gawo Xɔxɔ",
+    "Research": "Numekuku",
+    "Send Money Privately": "Ðo Ga Ðe Ame Ðokui Si",
+    "Shielded Labs": "Shielded Labs",
+    "Shielded Pools": "Ta Siwo Wotsɔ Akpoxɔnu Wɔe",
+    "Sitemap": "Nyatakakadzraɖoƒe ƒe Nɔnɔmetata",
+    "Start Here": "Dze Egɔme Le Afi Sia",
+    "Store": "Fiase",
+    "Testnet": "Testnet",
+    "Tools": "Dɔwɔnuwo",
+    "Transactions": "Adzɔnuwo ƒe asitsatsa",
+    "Transparent Exchange Addresses": "Adrɛs Siwo Wotsɔna Ðoa Nui Siwo Me Kɔkɔe",
+    "Tutorials": "Nufiamewo",
+    "Twitter": "Twitter dzi",
+    "Use Cases": "Zã Nyawo",
+    "Using ZEC Privately": "ZEC Zazã le Adzame",
+    "Using ZEC in DeFi": "ZEC zazã le DeFi me",
+    "Using Zcash": "Zcash zazã",
+    "Visual Identity": "Nukpɔkpɔ ƒe Dzesidede Ame",
+    "Visualizer": "Nukpɔkpɔ ƒe mɔ̃",
+    "Visualizing Zcash Addresses": "Zcash Adrɛswo Kpɔkpɔ le susu me",
+    "Visualizing the Zcash Network": "Zcash Network la kpɔkpɔ le susu me",
+    "Wallets": "Gakotokuwo",
+    "Youtube": "Youtube dzi",
+    "Ywallet FROST Demo": "Ywallet FROST ƒe wɔwɔfia",
+    "ZCAP": "ZCAP",
+    "ZIPs & Grants": "ZIPwo & Gakpekpeɖeŋunana",
+    "ZKAV Club": "ZKAV Club",
+    "ZODL": "ZODL",
+    "Zcash Community": "Zcash Habɔbɔa ƒe Habɔbɔ",
+    "Zcash Community Grants": "Zcash Community Grants",
+    "Zcash Devtool": "Zcash Devtool",
+    "Zcash Ecosystem Security": "Zcash Nutoa me ƒe Dedienɔnɔ",
+    "Zcash Foundation": "Zcash Foundation",
+    "Zcash Global Ambassadors": "Zcash Global Ambassadors",
+    "Zcash Governance": "Zcash Dziɖuɖu",
+    "Zcash Improvement Proposals": "Zcash ƒe Ŋgɔyiyi ƒe Aɖaŋuɖoɖowo",
+    "Zcash Login": "Zcash Login",
+    "Zcash Media": "Zcash Nyadzɔdzɔgblɔmɔnuwo",
+    "Zcash Organizations": "Zcash Habɔbɔwo",
+    "Zcash Podcasts": "Zcash ƒe Podcastwo",
+    "Zcon Archive": "Zcon ƒe Nudzraɖoƒe",
+    "Zcon Vozes Archive": "Zcon Vozes ƒe Nudzraɖoƒe",
+    "Zenith Installation": "Zenith ƒe Dɔwɔɖoɖo",
+    "Zero-Knowledge vs Decoys": "Zero-Sidzedze vs Ameflulawo",
+    "Zgo Payment Processor": "Zgo Fexexe Ŋuti Dɔwɔƒe",
+    "Zingo Labs": "Zingo Labs",
+    "Zingolib and Zaino Tutorial": "Zingolib kple Zaino ƒe Nufiame",
+    "Zkool Multisig": "Zkool Multisig ƒe dɔwɔwɔ",
+    "Custodial Exchanges": "Vidzikpɔkpɔ ƒe Asitɔtrɔ",
+    "Zcash Use Cases": "Zcash Zazã ƒe Nyawo",
+    "Zcash Tech": "Zcash Mɔ̃ɖaŋununya",
+    "Privacy Tools": "Dɔwɔnu Siwo Wozãna Ðe Ameŋunyatakakawo Ŋu",
+    "Glossary & FAQ's": "Nyagɔmeɖegbalẽ & FAQ's",
+    "Use Zcash": "Zã Zcash",
+    "Block Explorers": "Block Explorerwo",
+    "Ecosystem": "Nu gbagbewo ƒe agbenɔnɔ ƒe ɖoɖo",
+    "Raspberry Pi Zcashd Node": "Raspberry Pi ƒe Zcashd Node",
+    "Raspberry Pi Zebra Node": "Raspberry Pi ƒe Zebra Node",
+    "Zero Knowledge vs Decoy Systems": "Zero Sidzedze vs Decoy Dɔwɔɖoɖowo",
+    "Organizations": "Habɔbɔwo",
+    "Sovright": "Sovright",
+    "Zallet Quick Reference Guide": "Zallet Quick Reference Guide",
+    "Zcash Engineering Office Hours": "Zcash Engineering Office Hours",
+    "Obscura Labs": "Obscura Labs",
+    "Pay for AI": "Pay for AI",
+    "Spend Zcash": "Za Zcash",
+    "Places to Spend ZEC": "Teƒe siwo dzi wozãa ZEC",
+    "Free2Z Livestreaming": "Free2Z ƒe agbenɔnɔ me video madede",
+    "Hardened Zebrad": "Zebrad si sesẽ",
+    "Migration Guide Zcashd To Zebrad Zallet": "Mɔfiame na Zcashd ƒe trɔtrɔ yi Zebrad Zallet",
+    "My First Zcash Workbook": "Nye Zcash Nusrɔ̃gbalẽ Gbãtɔ",
+    "Verifying Zcash Releases": "Kpɔm Zcash Releases kpọ",
+    "Viewing Key Transaction Export": "Viewing Key ƒe asitsɔdɔdɔwo ƒe kplɔdɔ ɖe go",
+    "Brave Wallet Guide": "Brave Wallet ƒe mɔfiamekpụkpọ",
+    "Valar Group": "Valar Group",
+    "Zcash Labs": "Zcash Labs",
+    "ShapeShift Zcash": "ShapeShift Zcash",
+    "Akash Network Zcashd": "Akash Kadodo Zcashd",
+    "CoinHolder Directed Retroactive Grants": "Kɔingadzilawo ƒe kpekpeɖeŋu siwo wotsɔ na nu siwo va yi",
+    "Community Building": "Community Building",
+    "Zero to Zero Knowledge": "Zero to Zero Knowledge",
+    "Nym Mixnet Wallet Setup": "Nym Mixnet Wallet Setup",
+    "Browse all Use Zcash": "Browse all Use Zcash",
+    "More orgs": "More orgs",
+    "Browse all Guides": "Browse all Guides",
+    "Data": "Data",
+    "Network": "Network",
+    "Ecosystem Dashboard": "Ecosystem Dashboard",
+    "Protocol Parameters": "Protocol Parameters",
+    "All Visualizers": "All Visualizers",
+    "Network & Infrastructure": "Network & Infrastructure",
+    "Value Pools": "Value Pools",
+    "zk-SNARK Proofs": "zk-SNARK Proofs",
+    "Consensus": "Consensus",
+    "Hash Function": "Hash Function",
+    "Zcash Keys": "Zcash Keys",
+    "Metamask Snap": "Metamask Snap",
+    "Keystone Zodl (Zashi)": "Keystone Zodl (Zashi)",
+    "Learn Zcash": "Learn Zcash",
+    "Zcash Basics": "Zcash Basics",
+    "Who Can See Your Payment?": "Who Can See Your Payment?",
+    "New User Guide": "New User Guide",
+    "Monetary Policy": "Monetary Policy",
+    "How Zcash Is Organized": "How Zcash Is Organized",
+    "Zcash Evolution": "Zcash Evolution",
+    "Ironwood": "Ironwood",
+    "Crosslink Protocol": "Crosslink Protocol",
+    "Project Tachyon": "Project Tachyon",
+    "Zcash Library": "Zcash Library",
+    "FAQ": "FAQ",
+    "Full Nodes": "Full Nodes",
+    "Zebra + Zallet on Raspberry Pi 4": "Zebra + Zallet on Raspberry Pi 4",
+    "Zakura Node": "Zakura Node",
+    "Zakura on Akash": "Zakura on Akash",
+    "Chain State Explorer": "Chain State Explorer",
+    "Network Upgrades": "Network Upgrades",
+    "zk-SNARKs": "zk-SNARKs",
+    "Halo": "Halo",
+    "Unified Addresses": "Unified Addresses",
+    "Viewing Keys": "Viewing Keys",
+    "FROST Threshold Signatures": "FROST Threshold Signatures",
+    "Shielded Assets (ZSAs)": "Shielded Assets (ZSAs)",
+    "Post-Quantum Security": "Post-Quantum Security",
+    "Browse all Learn Zcash": "Browse all Learn Zcash",
+    "Browse all Ecosystem": "Browse all Ecosystem",
+    "Browse all articles": "Browse all articles"
+  },
+  "exploreMenu": {
+    "Full Explore": "Dzro Nu Bliboe",
+    "Start Here": "Dze Egɔme Le Afi Sia",
+    "Tutorials": "Nufiamewo",
+    "Using Zcash": "Zcash zazã",
+    "Guides": "Mɔfialawo",
+    "Zcash Tech": "Zcash Mɔ̃ɖaŋununya",
+    "Zcash Organizations": "Zcash Habɔbɔwo",
+    "Zcash Community": "Zcash Habɔbɔa ƒe Habɔbɔ",
+    "ZKAV Club": "ZKAV Club",
+    "Privacy Tools": "Dɔwɔnu Siwo Wozãna Ðe Ameŋunyatakakawo Ŋu",
+    "Research": "Numekuku",
+    "Glossary & FAQs": "Nyagɔmeɖegbalẽ & Nyabiasewo",
+    "Contribute": "Dzɔ nu",
+    "For Forks & Maintainers": "Forks & Dzadzraɖolawo",
+    "Fork zechub-wiki": "Fɔklɔ zechub-wiki",
+    "Fork zechub": "Fɔklɔ zechub",
+    "Zcash Evolution": "Zcash Evolution"
+  },
+  "common": {
+    "home": "Aƒeme",
+    "about": "Ku ɖe",
+    "contact": "Kadodo",
+    "language": "Gbegbɔgblɔ",
+    "clickToExplore": "Zi edzi be nàdzro eme →",
+    "learnMore": "Srɔ̃ Nu Geɖe",
+    "getStarted": "Dze Egɔme",
+    "readMore": "Xlẽ Nu Geɖe",
+    "search": "Di",
+    "close": "Tu",
+    "searchModalTitle": "Di ZecHub Wiki",
+    "searchHint": "Di nu le axa ƒe tanya, tanya, alo mɔ dzi. Zã aŋutsrɔewo nàtsɔ atiae, Enter nàtsɔ aʋui.",
+    "searchNoResults": "Axa siwo sɔ kple wo nɔewo aɖeke meli o",
+    "searchTryDifferent": "Te nyabiase kpuiwo, nya siwo sɔ kple wo nɔewo, alo nya vovovowo kpɔ.",
+    "searchSuggested": "Axa siwo wodo ɖa",
+    "searchResultsLabel": "Metsonu",
+    "skipToContent": "Ti kpo yi emenyawo gbɔ",
+    "languageSearch": "Di gbegbɔgblɔwo",
+    "languageSuggested": "Wodo susua ɖa",
+    "languageAll": "Gbegbɔgblɔwo katã",
+    "languageNone": "Womekpɔ gbegbɔgblɔ aɖeke o"
+  },
+  "navigation": {
+    "wallets": "Gakotokuwo",
+    "guides": "Mɔfialawo",
+    "tutorials": "Nufiamewo",
+    "governance": "Dziɖuɖu",
+    "visualizer": "Nukpɔkpɔ ƒe mɔ̃",
+    "dao": "DAO ƒe ŋkɔ",
+    "newsletter": "Nyadzɔdzɔgbalẽ",
+    "donate": "Na nu",
+    "explore": "Tsa le eme",
+    "developers": "Dɔwɔlawo",
+    "community": "Hatsotso",
+    "contribute": "Dzɔ nu",
+    "dashboard": "Dashboard ƒe ʋuƒo",
+    "more": "Gawu",
+    "usingZcash": {
+      "label": "Zã Zcash",
+      "buyingZec": "ZEC ƒeƒle",
+      "faucets": "Pɔmpiwo",
+      "wallets": "Gakotokuwo",
+      "metamaskSnap": "MetaMask Snap",
+      "exchanges": "Nuwo ɖɔliɖɔli",
+      "blockExplorers": "Block Nukulawo",
+      "shieldedPools": "Ta Siwo Wotsɔ Akpoxɔnu Wɔe",
+      "transparentExchangeAddresses": "Adrɛs Siwo Wotsɔna Ðoa Nui Siwo Me Kɔkɔe",
+      "transactions": "Adzɔnuwo ƒe asitsatsa",
+      "memos": "Nuŋlɔɖiwo",
+      "mobileTopUps": "Asitelefon dzi Top Ups",
+      "paymentRequestUris": "Fexexe ƒe Biabia ƒe URIwo",
+      "paymentProcessors": "Fexexe Ŋuti Dɔwɔlawo",
+      "recoveringFunds": "Gawo Xɔxɔ",
+      "testnet": "Dodokpɔ ƒe mɔ̃",
+      "tools": "Dɔwɔnuwo",
+      "useCases": "Zã Nyawo",
+      "useCasesSubmenu": {
+        "startHere": "Dze Egɔme Le Afi Sia",
+        "acceptPayments": "Lɔ̃ Ðe Fexexewo Dzi",
+        "freelancePrivacy": "Ame ŋutɔ ƒe Nyatakakawo Ŋuti Nyatakakawo",
+        "journalistPrivacy": "Nyadzɔdzɔŋlɔlawo ƒe Nyatakakawo",
+        "keepingRecords": "Nuŋlɔɖiwo Dzraɖoƒe",
+        "privateCommunityTreasury": "Ame ŋutɔ ƒe Nutoa me Gadzɔdzɔ",
+        "donations": "Nudzɔdzɔwo",
+        "sendMoneyPrivately": "Ðo Ga Ðe Ame Ðokui Si"
+      }
+    },
+    "zcashCommunity": {
+      "label": "Nu gbagbewo ƒe agbenɔnɔ ƒe ɖoɖo",
+      "arboristCalls": "Arborist Calls",
+      "communityBlogs": "Nutoa me Blogwo",
+      "communityLinks": "Nutoa Me Kadodowo",
+      "communityForum": "Nutoa me Takpekpe",
+      "communityProjects": "Nutoa me Dɔwɔnawo",
+      "globalAmbassadors": "Zcash Xexeame Katã ƒe Dutanyanyuigblɔlawo",
+      "zcashMedia": "Zcash Nyadzɔdzɔgblɔmɔnuwo",
+      "zcap": "ZCAP ƒe ŋkɔ",
+      "zcashPodcasts": "Zcash ƒe Podcastwo",
+      "ecosystemSecurity": "Zcash Nutoa me ƒe Dedienɔnɔ",
+      "cypherpunkZeroNFT": "Cypherpunk Zero NFT ƒe agbalẽa",
+      "zconArchive": "Zcon ƒe Nudzraɖoƒe"
+    },
+    "organizations": {
+      "label": "Habɔbɔwo",
+      "electricCoinCompany": "Electric Coin Company",
+      "zcashFoundation": "Zcash Foundation",
+      "communityGrants": "Zcash Nutome ƒe Gakpekpeɖeŋunana",
+      "financialPrivacyFoundation": "Ganyawo Ŋuti Nyatakakawo Ŋuti Ðoɖowɔha",
+      "shieldedLabs": "Labs Siwo Wotsɔ Akpoxɔnu Wɔe",
+      "zingoLabs": "Zingo ƒe Dɔwɔƒewo",
+      "brand": "Nudzadzra ŋkɔ",
+      "zkavClub": "ZKAV ƒe Habɔbɔ",
+      "coinholderDirectedRetroactiveGrants": "Kɔingadzilawo ƒe kpekpeɖeŋu siwo wotsɔ na nu siwo va yi",
+      "obscuraLabs": "Obscura Labs",
+      "sovright": "Sovright",
+      "valarGroup": "Valar Group",
+      "zcashLabs": "Zcash Labs",
+      "zodl": "ZODL"
+    },
+    "guidesSubmenu": {
+      "zgoPaymentProcessor": "Zgo Fexexe Ŋuti Dɔwɔƒe",
+      "free2zLive": "Free2z Live",
+      "keystoneZashi": "Keystone Zashi ƒe kpe",
+      "mayaProtocol": "Mayawo ƒe Ðoɖowɔɖi",
+      "nymVpn": "Nym VPN",
+      "usingZecInDefi": "ZEC zazã le DeFi me",
+      "usingZecPrivately": "ZEC Zazã le Adzame",
+      "raspberryPiZcashdNode": "Raspberry Pi Zcashd ƒe ƒuƒoƒo",
+      "raspberryPi5ZebraLightwalletdZingo": "Raspberry pi5 Zebra ƒe Kekeli ƒe Zingo",
+      "raspberryPiZebraNode": "Raspberry Pi Zebra Node ƒe ƒuƒoƒo",
+      "akashNetwork": "Akash ƒe Nyatakakadzraɖoƒe",
+      "avalancheRedbridge": "Avalanche ƒe Tɔdzisasrã Dzĩ",
+      "zkoolMultisig": "Zkool Multisig ƒe dɔwɔwɔ",
+      "ywalletFrostDemo": "Ywallet FROST ƒe wɔwɔfia",
+      "blockchainExplorers": "Blockchain ƒe Nukulawo",
+      "braveWallet": "Gakotoku Dzinɔameƒotɔe",
+      "btcPayServerPlugin": "BTCPayServer ƒe Dɔwɔnu",
+      "visualizingZcashNetwork": "Zcash Network la kpɔkpɔ le susu me",
+      "visualizingZcashAddresses": "Zcash Adrɛswo Kpɔkpɔ le susu me",
+      "zcashDevtool": "Zcash Devtool ƒe dɔwɔnu",
+      "zcashImprovementProposals": "Zcash ƒe Ŋgɔyiyi ƒe Aɖaŋuɖoɖowo",
+      "zingolibAndZainoTutorial": "Zingolib kple Zaino ƒe Nufiame",
+      "zenithInstallation": "Zenith ƒe Dɔwɔɖoɖo",
+      "zeroKnowledgeVsDecoys": "Zero Sidzedze vs Decoy Dɔwɔɖoɖowo"
+    },
+    "overview": "Kpɔɖeŋu bliboa",
+    "shop": "Fiase",
+    "preferences": "Nɔnɔme siwo wòdi"
+  },
+  "home": {
+    "heroTitle": "Míexɔ mi nyuie ɖe ZecHub",
+    "heroSubtitle": "Hehenaƒe si le ʋuʋu ɖi na Zcash",
+    "heroDescription": "Srɔ̃ nu tso Zcash ƒe ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya ŋu, ku nukpɔkpɔ siwo me wowɔa nu aduadu le me, eye nàkpe asi ɖe lãwo ƒe agbenɔnɔ ƒe ɖoɖoa ŋu",
+    "description": "ZecHub nye hehenaƒe si nutoa me tɔwo kplɔna na Zcash (ZEC), si nye dijitaal ga si woɖe ɖe vovo si wotu na fexexe si te ŋu nɔa te ɖe mɔxexeɖedɔ nu, si le dedie eye wònye ame ŋutɔ tɔ. Zcash zãa zero-knowledge cryptography deŋgɔ tsɔ naa asitsatsa siwo ƒe nyateƒenyenye woate ŋu aɖo kpee evɔ womaɖe ganyawo ŋuti nyatakaka veviwo afia o la te ŋu wɔa dɔ. Le ƒe 2026 me la, woto Ironwood shielded pool vɛ, si ŋu woɖo kpee le se nu to akɔntabubu ƒe kpeɖodzi siwo wotsɔ mɔ̃ lé ŋku ɖe eŋu zazã me be wòka ɖe edzi be dadasɔ ƒe blibonyenye. Dɔwɔɖoɖo Tachyon le dzidzime si gbɔna ƒe akpoxɔnu ƒe ɖoɖo si wodo ɖa si wowɔ be wòana ame ŋutɔ ƒe fexexe ƒe dzidziɖedzi nanyo ɖe edzi ŋutɔ, aɖe validator state ƒe dzidziɖedzi dzi akpɔtɔ eye wòado Zcash ɖe ŋgɔ ayi adzamenyawo gbɔ kpɔkpɔ bliboe le quantum megbe dedie gbɔ.",
+    "featuredSection": "Dɔwɔnu Siwo Woɖe Ðe Go",
+    "latestUpdates": "Nya yeye Siwo Wowɔ",
+    "getInvolved": "De Nu Eme",
+    "exploreEcosystem": "Dzro Nu Gbagbewo ƒe Dɔwɔɖoɖoa Me",
+    "exploreZcash": "Dzro Zcash me",
+    "cards": {
+      "startHere": {
+        "title": "Dze Egɔme Le Afi Sia",
+        "content": "Kpɔ nusi Zcash nye kple ZEC zazã ƒe nɔnɔmewo ɖa"
+      },
+      "pickWallet": {
+        "title": "Tia Gakotoku aɖe",
+        "content": "Gakotokuwo ɖea mɔ na wò be nàxɔ Zcash eye nàzãe le ɖokuiwò si. Wo dometɔ aɖewo hã doa alɔ nuŋlɔɖi siwo wotsɔ nya ɣaɣlawo ŋlɔ"
+      },
+      "resources": {
+        "title": "Zcash Dɔwɔnuwo",
+        "content": "Mɔfiame siwo kpena ɖe ezãlawo ŋu be woase Zcash Full Nodes, zk-SNARKs kple bubuwo gɔmee nye esi"
+      }
+    },
+    "sections": {
+      "whatIsZcash": {
+        "title": "Nukae nye Zcash?",
+        "description": "Enye agbalẽ gã si woate ŋu azã le mɔ gbadza nu, si nye blockchain ledger si me sidzedze zero-sidzedze ƒe kpeɖodziɖoɖo deŋgɔ aɖe le. Ebi ɖe adzamenyawo gbɔ kpɔkpɔ ƒe ɖoɖo si de ŋgɔ wu nana me to eƒe kpeɖodziɖoɖo si kpɔa asitsatsa ŋuti nyatakakawo ƒe nya ɣaɣlawo ta dzi. Le eƒe taɖodzinu vevitɔ me la, Zcash nye ame ŋutɔ ƒe nyatakakawo ƒe amesinɔnɔ si wotsɔna naa ame bubuwo mɔɖeɖe manɔmee ne wole asitsadɔwo wɔm.",
+        "mainLink": "Nukae nye Zcash?",
+        "techLink": "Zcash Mɔ̃ɖaŋununya"
+      },
+      "zcashMe": {
+        "title": "Zcash.me ƒe nyatakakadzraɖoƒea",
+        "description": "Zcash.Me nye Zcash zãlawo ƒe dutoƒo nyatakakadzraɖoƒe si me ame ŋutɔ ƒe gbedasiwo, kplɔlawo, kple zãla siwo ŋu woɖo kpee le. Do ka, ku nu me, eye nàwɔ nu kple Zcash habɔbɔa.",
+        "link": "Yi Zcash.Me dzi"
+      },
+      "globalAmbassadors": {
+        "title": "Zcash Xexeame Katã ƒe Dutanyanyuigblɔlawo",
+        "description": "Zcash Xexeame Katã ƒe Dutanyanyuigblɔlawo nye nutoa me kplɔla siwo tsɔ wo ɖokui na be yewoado cryptocurrency zazã kple hehenana si wotu ɖe ame ŋutɔ ƒe nyawo dzi ɖe ŋgɔ le xexeame katã. Dutadɔnunɔlawo ƒe dɔ ɖesiaɖe léa fɔ ɖe nyanyanana kple nuwɔwɔ aduadu tutuɖo le woƒe nutoawo me ŋu.",
+        "link": "Do go Dutanyanyuigblɔlawo"
+      },
+      "free2z": {
+        "title": "Free2Z",
+        "description": "Free2Z nye hadomehabɔbɔ si ŋu Zcash le ŋusẽ ɖo. To hatiwo ƒe nudzɔdzɔwo, gakpɔkpɔ mama ƒe ɖoɖo, nutovɛdɔwɔnu deŋgɔwo kple xexeame katã ƒe habɔbɔ gã aɖe si le Internet dzi me.",
+        "link": "Free2Z"
+      },
+      "payWithZcash": {
+        "title": "Fe kple Zcash",
+        "description": "Nyatakakadzraɖoƒe sia nye biabia sia ƒe ŋuɖoɖo: Afikae mate ŋu axe fe le kple Zcash? Woate ŋu azã agbalẽdzraɖoƒea faa. Nyatakakawo ɖeɖeko tae nusiwo woŋlɔ ɖi la nye, eye menye kpeɖodzinana ƒomevi aɖeke o. Kpɔ dzidzɔ nyuie!",
+        "mainLink": "paywithz.ga si woxena",
+        "mapLink": "SPEDN ƑE NUÐEÐEŊUTI"
+      },
+      "hackathon": {
+        "description": "Ƒe 2026 ƒe ZecHub Hackathon la wu enu. Dzro dɔ siwo woɖo ɖa le Dɔwɔƒewo, Fefewo, FROST, Zcash Login, kple Accounting katã me.",
+        "mainLink": "Kpɔ dɔ siwo wowɔ",
+        "title": "ZecHub Hackathon ƒe Nudzraɖoƒe"
+      },
+      "visualizer": {
+        "description": "Hehenana dɔwɔnu siwo wɔa dɔ aduadu be woase Zcash ƒe ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya, xɔtuɖaŋu, kple zero-knowledge kpeɖodziwo gɔme",
+        "link": "Ʋu Visualizer la ƒe mɔ̃a",
+        "title": "ZecHub Nukpɔmɔ̃"
+      },
+      "zecMap": {
+        "description": "ZecMap nye xexeame ƒe anyigbatata si nutoa me tɔwo lé be na si me asitsala, dɔwɔƒewo kple ATM siwo xɔa Zcash le. Di teƒe aɖe si nàzã ZEC le si te ɖe ŋuwò, alo tsɔ asitsaha aɖe si nènya kpe ɖe eŋu be wòakpe ɖe ŋuwò nàdzi xexeame ŋutɔŋutɔ ƒe vixɔxɔnyi ɖe edzi.",
+        "link": "Yi ZecMap dzi",
+        "title": "ZecMap"
+      }
+    },
+    "explore": {
+      "startHere": "Dze egɔme_Afi Sia",
+      "tutorials": "Nufiamewo",
+      "usingZcash": "Zcash_zazã",
+      "guides": "Mɔfialawo",
+      "zcashTech": "Zcash_Mɔ̃ɖaŋununya",
+      "organizations": "Zcash_Habɔbɔwo",
+      "community": "Zcash_Nutoa me tɔwo",
+      "zkavClub": "ZKAV_Klub ƒe ƒuƒoƒo",
+      "privacyTools": "Adzamenyawo_Dɔwɔnuwo",
+      "research": "Numekuku",
+      "glossary": "Nyagɔmeɖegbalẽ_kple_Nyabiasewo",
+      "contribute": "Dzɔ nu"
+    }
+  },
+  "footer": {
+    "description": "Hehenaƒe si le ʋuʋu ɖi na Zcash",
+    "quickLinks": "Kadodo Kabakabawo",
+    "resources": "Nunɔamesiwo",
+    "community": "Hatsotso",
+    "followUs": "Dze Mía Yome",
+    "allRightsReserved": "Gomenɔamesiwo katã le esi",
+    "privacyPolicy": "Ameŋunyatakakawo Ŋuti Ðoɖo",
+    "termsOfService": "Subɔsubɔdɔ ƒe Ðoɖowo"
+  },
+  "visualizer": {
+    "title": "Zcash Nukpɔmɔ̃wo",
+    "description": "Hehenana dɔwɔnu siwo wɔa dɔ aduadu be woase Zcash ƒe ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya, xɔtuɖaŋu, kple sidzedze zero ƒe kpeɖodziwo gɔme",
+    "playAll": "Ƒo Nukpɔmɔ̃wo Katã",
+    "basic": "Gɔmedzenu",
+    "basicDescription": "Gɔmeɖoanyi ƒe nukpɔsusuwo kple Zcash ƒe nɔnɔme veviwo",
+    "advanced": "De ŋgɔ",
+    "advancedDescription": "Mɔ̃ɖaŋununya deto ɖe nya ɣaɣlawo, nukpɔsusu ɖeka, kple xɔtuɖaŋuwo me",
+    "contributors": "Nudzɔlawo",
+    "contributorsDescription": "Mɔ siwo dzi woato akpe asi ɖe Zcash ƒe lãwo ƒe agbenɔnɔ ŋu eye woakpɔ teƒeɖoɖowo",
+    "beginnerQuiz": "Gɔmedzelawo ƒe Nyabiase",
+    "intermediateQuiz": "Titiname Nyabiase",
+    "contributorsQuiz": "Nudzɔlawo ƒe Nyabiase",
+    "autoPlayNote": "Nukpɔmɔ̃ ɖesiaɖe wɔa dɔ le eɖokui si. Zã dziɖunuwo nàtsɔ azɔ mɔ alo atɔ vie.",
+    "wallets": {
+      "title": "Zcash Walets ƒe ŋgɔdonya",
+      "description": "Dɔwɔwɔ si Wotsɔ Akpoxɔnu Nana"
+    },
+    "pools": {
+      "title": "Asixɔxɔ ƒe Tawo & Adrɛs Ƒomeviwo",
+      "description": "Dzro Zcash ƒe ameŋunyatakakawo ƒe ƒuƒoƒo kple adrɛs ƒomeviwo me"
+    },
+    "payWith": {
+      "title": "Fe kple Zcash",
+      "description": "Ke ɖe afisi nàzã ZEC le kple alesi nàzãe hena ame ŋutɔ ƒe fexexe ŋu"
+    },
+    "dex": {
+      "title": "Zcash ƒe Asitsaƒewo (DEX) .",
+      "description": "Mɔɖeɖe manɔmee, si me womeɖe mɔ ɖe eŋu o, mɔɖeɖe ɖe ZEC ŋu to asitɔtrɔ siwo woɖe ɖe vovo zazã me"
+    },
+    "hashFunction": {
+      "title": "Hash ƒe Dɔwɔwɔwo",
+      "description": "Nukae nye Hash Function?"
+    },
+    "blockchain": {
+      "title": "Zcash Blockchain ƒe gɔmeɖosewo",
+      "description": "Zcash Blockchain Foundation gɔmesese"
+    },
+    "zkproof": {
+      "title": "zk-SNARKs ƒe nyawo",
+      "description": "Asitsatsa siwo wokpɔ ta na ƒe wɔwɔfia si me wowɔa nu aduadu le"
+    },
+    "keys": {
+      "title": "Zcash Safuiwo",
+      "description": "Zcash Keys gɔmesese"
+    },
+    "infrastructure": {
+      "title": "Zcash Dɔwɔƒewo ƒe Dɔwɔƒe",
+      "description": "Alesi Zcash ƒe akpawo wɔa dɔ ɖekae"
+    },
+    "consensus": {
+      "title": "Nusiwo dzi woda asi ɖo",
+      "description": "Aleke node alafa geɖe lɔ̃ ɖe kɔsɔkɔsɔ ƒe nɔnɔme dzii?"
+    },
+    "miningHalo": {
+      "title": "Zcash Tomenukuƒe",
+      "description": "Equihash tomenukuƒewo gɔmesese kple sidzedze zero-sidzedze ƒe kpeɖodzi siwo gbugbɔna"
+    },
+    "privacyUseCases": {
+      "title": "Ameŋunyatakakawo Zazã ƒe Nyawo",
+      "description": "Ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya ƒe xexeame ŋutɔŋutɔ ƒe dɔwɔwɔ le Zcash dzi"
+    },
+    "governance": {
+      "title": "Dziɖuɖu & Dev Gaxɔ",
+      "description": "Nutoa me tɔwo ƒe ŋgɔyiyi kple nyametsotsowɔwɔ le teƒe ɖeka"
+    },
+    "bounties": {
+      "title": "ZecHub ƒe Bounties",
+      "description": "Kpe asi ɖe ZecHub ŋu eye nàkpɔ ZEC"
+    },
+    "daoProposal": {
+      "title": "DAO ƒe Aɖaŋuɖoɖowo",
+      "description": "Afɔɖeɖe ɖesiaɖe ƒe mɔfiame na ZecHub DAO ƒe dziɖuɖu ƒe aɖaŋuɖoɖo wɔwɔ"
+    },
+    "communityGrants": {
+      "title": "Zcash Nutome ƒe Gakpekpeɖeŋunana",
+      "description": "Gadodo na Zcash ƒe lãwo ƒe agbenɔnɔ ŋuti dɔwo"
+    },
+    "coinholderGrants": {
+      "title": "Gakpekpeɖeŋunana Siwo Wotsɔ Mɔfiame Na",
+      "description": "Gazazã le megbe si ZEC xɔlawo fia mɔe"
+    },
+    "openSource": {
+      "title": "Nudzraɖoƒe Siwo Woʋu Dzɔtsoƒe",
+      "description": "Kpe asi ɖe Zcash ƒe ʋuʋu ƒe dɔwo ŋu"
+    }
+  },
+  "wallets": {
+    "title": "Zcash Gakotokuwo",
+    "description": "Tia gakotoku si sɔ ɖe wò nuhiahiãwo nu",
+    "desktopWallets": "Gakotoku Siwo Wotsɔna Ðea Dɔwɔɖoɖowo Dzi",
+    "mobileWallets": "Asitelefon dzi Gakotokuwo",
+    "hardwareWallets": "Hardware Gakotokuwo",
+    "webWallets": "Nyatakakadzraɖoƒe ƒe Gakotokuwo",
+    "features": "Ŋutinuwo",
+    "download": "Hee ɖa anyi",
+    "visitWebsite": "Yi Nyatakakadzraɖoƒea",
+    "filters": "Nusiwo wotsɔna tsia nu me",
+    "close": "Tu",
+    "clearAll": "Klɔ wo katã",
+    "showWallets": "Fia gakotoku {count}",
+    "showWallet": "Fia gakotoku 1",
+    "walletCount": "Gakotoku {count}",
+    "walletCountOne": "Gakotoku 1",
+    "activeCount": "{count} le dɔ wɔm",
+    "savedReview": "Míedzra wò numetotoa ɖo!",
+    "errorGettingLikes": "Vodada le likes xɔxɔ me:",
+    "errorUpdatingRating": "Vodada le asitɔtrɔ le dzidzedzekpɔkpɔ ŋu:",
+    "betaTitle": "Beta gakotokuwo",
+    "betaNote": "Dodokpɔ ƒe tɔtrɔ. Kpɔ egbɔ be nu aɖewo mawɔ nyuie o eye zã ga sue.",
+    "transparentOnlyTitle": "Gakotoku siwo me kɔkɔe ko",
+    "transparentOnlyNote": "Gakotoku siawo wɔ dɔ kple ZEC si me kɔkɔe ko, si me ɖea asitsatsa ƒe nyawo ɖe go o.",
+    "nymMixnetTitle": "Nym Mixnet ƒe kpekpeɖeŋu",
+    "nymMixnetNote": "Gakotoku siwo wɔ dɔ kple Zcash ƒe mɔfiafia to Nym mixnet dzi.",
+    "filterInfo": {
+      "categoryTitle": "{category} tsitsi nu me tɔ ƒe nya",
+      "itemTitle": "{value} Ŋuti nya",
+      "categoryFallback": "Zã **{category}** tsia gakotokuwo ƒe ŋkɔxɔme ɖe gakotoku siwo sɔ kple tiatia siwo le ŋutinya sia me dzi. Ne ètia tiatia aɖe la, etsina nu me; ne ègatia la, etsɔe ɖa.",
+      "itemFallback": "**{value}** nye **{category}** tsitsi nu me tɔ ƒe tiatia ɖeka. Ne ètiae la, eƒe gakotoku siwo me ŋuɖoɖo sia le ko lae fia; gatia nɛ ake hafi ɖe tsitsi nu me tɔ ɖa.",
+      "items": {
+        "Devices": {
+          "Mobile": "**Mobile** fia be gakotoku la dɔwɔna le asitelefon alo tablet dzi. Asitelefon dzi gakotokuwo zãa lightwallet server tsɔtsɔe hena blockchain blibo dzi, eyata wɔsɔ ɖe gbe sia gbe fe gaɖuɖu nu.",
+          "Desktop": "**Desktop** fia be gakotoku la dɔwɔna le kɔmpiuta dzi. Ɖe gakotoku la nu la, ate ŋu asɔ node blibo alo akpɔ lightwallet server gbɔ."
+        },
+        "Pools": {
+          "Orchard": "**Orchard** nye Zcash ƒe ta si wotsɔ akpoxɔnu wɔe si woɖe gbe le NU5 me. Ewɔa dɔ le shielded transactions siwo zãa Orchard ta ƒe ɖoɖo nu, eye gakotoku siwo tsɔa shielded nɔnɔme yeyewo vɛ zãa e.",
+          "Transparent": "**Transparent** fia be gakotoku la xɔa ZEC si me kɔkɔe, eye woate ŋu akpɔ eƒe transactions le dukɔ blockchain dzi. Adrɛs siwo me kɔkɔe dzea egɔme kple `t` eye wometsɔa amesi tsɔe ɖa, amesi xɔe, alo ga home ɣla o."
+        },
+        "Wallet Support": {
+          "Unified Address": "**Unified Address** nye Zcash adrɛs ƒe ɖoɖo si ate ŋu anya shielded kple transparent receivers le adrɛs ɖeka me. Gakotoku siwo wɔa dɔ le eŋu ate ŋu azã receiver si sɔ ɖe gaɖuɖu la nu eye wòanɔ agbɔsɔsɔ me kple adrɛs ƒomevi vovovowo."
+        },
+        "Features": {
+          "Automatic Shielding": "**Automatic Shielding** fia be gakotoku la tsɔa ZEC si me kɔkɔe yia ta si wotsɔ akpoxɔnu wɔe me ɖe eɖokui si. Esia wɔnɛ be ga medaa adi le dukɔ blockchain dzi ɣeaɖewoɣi o, gake medea ame ŋutɔ ƒe nɔnɔme siwo nèzãna ɖe ameŋunyatakakawo ŋu ɖo o."
+        },
+        "Source": {
+          "Open Source": "**Open Source** fia be gakotoku la ƒe source code le gaglãa me na amesiame akpɔe eye wòazãe ake. Gakotoku card la tsɔa repository ƒe kadodo fia ne wɔŋlɔ repository aɖe ɖo.",
+          "Closed Source": "**Closed Source** fia be wometa gakotoku la ƒe source code ɖe go na dukɔ ƒe dzikpɔkpɔ o. Gake àte ŋu akpɔ gakotoku la ƒe nyatakakadzraɖoƒe kple ʋɔnudɔdrɔ̃ siwo nye ŋutɔŋutɔ hafi azãe."
+        }
+      }
+    }
+  },
+  "guides": {
+    "title": "Mɔfialawo",
+    "description": "Afɔɖeɖe ɖesiaɖe ƒe mɔfiamewo le Zcash zazã ŋu",
+    "allGuides": "Mɔfialawo Katã",
+    "beginner": "Gɔmedzela",
+    "intermediate": "Dome",
+    "advanced": "De ŋgɔ"
+  },
+  "tutorials": {
+    "title": "Nufiamewo",
+    "description": "Srɔ̃ nu to ewɔwɔ kple asi-le-nufiamewo me",
+    "watchVideo": "Kpɔ Videoa ɖa",
+    "readTutorial": "Xlẽ Nufiame",
+    "duration": "Ɣeyiɣi didime"
+  },
+  "dao": {
+    "title": "ZecHub DAO ƒe amegã",
+    "description": "Dziɖuɖu si woɖe ɖe vovo na ZecHub",
+    "headerTitle": "ZecHub DAO & Dziɖuɖu",
+    "headerDescription": "Hehenana ƒe mɔnu si le ʋuʋu ɖi si me nutoa me tɔwo wɔa dɔ aduadu le le nyatakaka siwo doa alɔ Zcash ƒe lãwo ƒe agbenɔnɔ ƒe ɖoɖoa wɔwɔ, wo dzi dada, kple wo dodo ɖe ŋgɔ me",
+    "beliefs": [
+      "Ame ŋutɔ ƒe gomenɔamesi nye ame ŋutɔ ƒe nyawo gbɔ kpɔkpɔ",
+      "Ele be sukudede nanye esi ŋu woate ŋu aʋu le eye woate ŋu akpɔe le xexeame katã",
+      "Gome le nutoa me tɔwo si be woakpɔ ZEC le wo ɖokui si",
+      "Xexeame katã ƒe nuwɔwɔ aduadu ʋãa nu yeyewo dodo ɖe ŋgɔ"
+    ],
+    "features": [
+      {
+        "icon": "🛡️",
+        "title": "Gbãtɔ Zcash Ecosystem DAO",
+        "description": "ZecHub le mɔɖeɖedɔa wɔm le dziɖuɖu si woɖe ɖe vovo me le Zcash nutoa me, eye ga siwo le Zcash ƒe takpɔƒe si wokpɔ ta na la me koŋ hena ame ŋutɔ ƒe nyawo gbɔ kpɔkpɔ geɖe wu."
+      },
+      {
+        "icon": "🌍",
+        "title": "Xexeame Katã ƒe Nuwɔwɔ Ðekae",
+        "description": "Xexeame Katã ƒe Dutanyanyuigblɔlawo, Nutoa me Gakpekpeɖeŋunana me tɔwo, kple nutoa me eŋutinunyalawo wɔ ɖeka be woafia mɔ Zcash kple Ameŋunyatakakawo Ŋuti Mɔ̃ɖaŋununya ƒe hehenana ƒe mɔfiame."
+      },
+      {
+        "icon": "🔄",
+        "title": "SubDAO ƒe Ðoɖowɔɖi",
+        "description": "Ƒuƒoƒo ɖesiaɖe ateŋu awɔ SubDAOwo be woawɔ dɔwo, awɔ aɖaŋuɖoɖowo, alo abia Retroactive Compensation to DAO DAO module dzi."
+      }
+    ],
+    "governanceDescription": "DAO ƒe aɖaŋuɖoɖowo katã nye dutoƒo eye wowɔa wo le gaglãgbe. Ame sia ame ate ŋu awɔ aɖaŋuɖoɖo aɖe si dzi woada akɔ ɖo. Le kpekpeɖeŋu nana nutoa me ƒe nuwɔwɔ le gaglãgbe me la, ZecHub DAO tsɔa dziɖuɖu ƒe aɖaŋuɖoɖowo katã dana ɖe Zcash Community Forum ZecHub Governance thread me.",
+    "membersTitle": "DAO me tɔwo",
+    "proposals": "Aɖaŋuɖoɖowo",
+    "vote": "Da akɔ",
+    "createProposal": "Wɔ Aɖaŋuɖoɖo",
+    "activeProposals": "Aɖaŋuɖoɖo Siwo Le Dɔ Wɔm",
+    "pastProposals": "Aɖaŋuɖoɖo Siwo Va Yi"
+  },
+  "newsletter": {
+    "title": "Nyadzɔdzɔgbalẽ",
+    "description": "Nɔ Zcash nyadzɔdzɔ yeyewo xɔm",
+    "subscribe": "Wɔ nudɔdɔ",
+    "emailPlaceholder": "Ŋlɔ wò e-mail la ɖe eme",
+    "subscribeButton": "Ðo Nudɔdɔ Fifia",
+    "latestIssue": "Tata yeyetɔ",
+    "archive": "Nudzraɖoƒe"
+  },
+  "pages": {
+    "wallets": {
+      "title": "Gakotokuwo | ZecHub ƒe ŋkɔ",
+      "noData": "Data alo Wrong file aɖeke meli o",
+      "bannerAlt": "wiki-aflaga ƒe aflaga"
+    },
+    "dex": {
+      "title": "Asitɔtrɔ le Dɔwɔƒewo ƒe Dɔwɔnawo Ŋu",
+      "subtitle": "ZecHub meda asi ɖe Decentralized Exchange ƒe dɔwɔna aɖeke dzi o, taflatse wɔ wò ŋutɔ tɔwòwo.",
+      "centralised": "Centralized Swap ƒe mɔ̃wo",
+      "centralizedTitle": "Centralized Swap Platform ƒe Ŋkɔwo ƒe Ŋkɔwo",
+      "custodial": "Vidzikpɔkpɔ ƒe Asitɔtrɔ",
+      "exchanges": {
+        "Near-intents": "Nuwo ɖɔliɖɔli kabakaba kple NEAR ƒe kpekpeɖeŋu. Wɔ deposits, dzra, swap siwo dometɔ aɖewoe nye TRUMP, MELANIA, BERA kple meme xɔŋkɔwo",
+        "Nativeswap": "Native Cross-Chain Trading Mɔxenuwo Manɔmee to Maya ƒe Ðoɖowɔɖi dzi. Asitsatsa tẽ le kɔsɔkɔsɔ me tɔdzisasrãwo alo dzesi siwo woxatsa manɔmee - se vivi na dɔwɔƒewo ƒe fe suewo kple nunɔamesiwo dzi kpɔkpɔ bliboe.",
+        "Firo DEX": "Decentralized swaps siwo ŋu kakaɖedzi mele o siwo zãa atɔm swaps kple FiroDEX!.",
+        "LeoDEX": "A crosschain crypto ɖɔliɖɔli ƒe ŋgɔdonya na Maya Protocol, Thorchain, ChainFlip kple Rango. BTC, ETH, RUNE, DASH, LTC & Bubuwo",
+        "Bison Wallet": "Asitsatsa crypto hati-ɖe-hati. Asitsafe aɖeke meli o. KYC aɖeke meli o.",
+        "THORSwap": "Cross-chain DEX si ŋu THORChain le ŋusẽ ɖo, si na be woate ŋu awɔ native swaps le Bitcoin, Ethereum, kple nunɔamesi gã bubuwo dome dzesi siwo woxatsa manɔmee.",
+        "Router Protocol": "Cross-kɔsɔkɔsɔ liquidity transport layer si ɖea mɔ na seamless nunɔamesiwo kple nyatakakawo ƒe asitɔtrɔ le blockchains geɖe dome.",
+        "Peer": "Hatiwo ƒe asitɔtrɔ le teƒe ɖeka si na be woate ŋu awɔ crypto asitsatsa tẽ kple adzamenyawo kple ezãlawo ƒe dziɖuɖu si nyo wu.",
+        "RocketX": "Hybrid DEX aggregator si naa cross-chain swaps le blockchains geɖe me kple mɔfiame nyuitɔ kekeake kple hoʋiʋli ƒe agbɔsɔsɔme.",
+        "THORChain": "Decentralized Layer 1 ƒe atitsoga-kɔsɔkɔsɔ ƒe asitɔtrɔ. Trɔ asi le dzɔdzɔme nunɔamesiwo abe ZEC, BTC, kple ETH ene tẽ tɔdzisasrãwo, dzesi siwo woxatsa, alo domenɔlawo manɔmee.",
+        "Loofta": "Non-custodial ame ŋutɔ ƒe fexexe kple swap platform. Ðo crypto ɖa eye nàxɔe le adzame le kɔsɔkɔsɔwo katã me, eye Zcash nye nyaa gbɔ kpɔkpɔ ƒe ƒuƒoƒo na ganyawo ƒe adzamenyawo si wodo ɖe ŋgɔ."
+      },
+      "disclaimer": "ZecHub meda asi ɖe asitsatsa ƒe dɔwɔna aɖeke dzi o, taflatse wɔ wò ŋutɔ tɔwòwo."
+    },
+    "usingZcash": {
+      "blockchainExplorers": {
+        "title": "Blockchain ƒe Nukulawo"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard ƒe ʋuƒo | ZecHub ƒe ŋkɔ",
+      "charts": {
+        "headerTitle": "Dashboard(wo) .",
+        "headerSubtitle": "Ku Zcash network metrics kple nusiwo le edzi yim me",
+        "shieldedNetworks": "Netwɔƒe Siwo Wokpɔna Akpɔtɔ",
+        "currentYoutubeChannel": "YouTube Channel si li fifia",
+        "totalVideos": "Videowo Katã",
+        "totalViews": "Nukpɔkpɔwo Katã",
+        "mostViewed": "Wokpɔa Ame Geɖe Wu",
+        "viewsSuffix": "nukpɔsusuwo",
+        "searchPlaceholder": "Di videowo...",
+        "top15ByViews": "Top 15 le Nukpɔkpɔwo nu",
+        "latest15Videos": "Video 15 Yeyewo",
+        "sortByNewest": "↩ Ðo wo ɖe ɖoɖo nu le Yeyetɔ nu",
+        "sortByViews": "↑ Ðo wo ɖe ɖoɖo nu le Nukpɔkpɔwo nu",
+        "top15VideosByViews": "Video 15 Nyuitɔwo le Woƒe Nukpɔkpɔwo Nu",
+        "latest15VideosSortedByViews": "Video 15 Yeyewo (Woɖoe Ðe Wo Nɔewo Ðe Wo Nɔewo Nu)",
+        "zcashMetrics": {
+          "title": "Zcash ƒe Metrix",
+          "loadError": "Do kpo Zcash Metrics ƒe agba tsɔtsɔ",
+          "notAvailable": "N/A",
+          "marketCap": "Asi ƒe Tatɔ",
+          "circulation": "Tsitretsitsi",
+          "marketPriceUsd": "Asi ƒe Asixɔxɔ (USD) .",
+          "marketPriceBtc": "Asi ƒe Asixɔxɔ (BTC) .",
+          "blocks": "Blockwo ƒe ƒuƒoƒo",
+          "transactions24h": "24h Asitsatsa",
+          "shieldedTx24h": "TX si wokpɔ ta na (24h) .",
+          "saplingAbbrev": "Sap",
+          "orchardAbbrev": "Orc",
+          "shieldedValue": "Asixɔxɔ si wokpɔ ta na"
+        },
+        "zcashChart": {
+          "title": "Kukuɖenuŋu ƒe Nɔnɔmetatawo",
+          "supplyTypeAriaLabel": "Nusiwo woatsɔ ana ƒe ƒomevi",
+          "supplyOptions": {
+            "shielded": "Wotsɔ akpoxɔnu na",
+            "transparent": "Si me kɔ",
+            "totalSupply": "Nusiwo Wotsɔ Naa Nuwo Katã"
+          }
+        },
+        "zcashShieldedTabs": {
+          "supply": "Nunana",
+          "difficulty": "Sesẽme",
+          "issuance": "Nuwo ɖeɖe ɖe go",
+          "lockbox": "Lockbox ƒe aɖaka",
+          "flows": "Sisiwo le sisim",
+          "txSummary": "TX Kpuie ko la",
+          "privacySet": "Ameŋunyatakakawo Ŋuti Ðoɖo",
+          "shieldedStats": "Akɔntabubu Siwo Wokpɔna",
+          "blockFees": "Block Fewo ƒe Fewo",
+          "networkSolps": "Netwɔƒe ƒe Solps",
+          "miningPools": "Tomenukuƒewo",
+          "halvingMeter": "Mita si Wotsɔ Ðea Afã"
+        },
+        "miningPoolsChart": {
+          "title": "Tomenukuƒewo ƒe Ŋusẽkpɔɖeamedzi",
+          "loadError": "Do kpo agba tsɔtsɔ de Mining Pools me",
+          "rangeLabel": "Kekeme",
+          "rangeAriaLabel": "Tia tomenukuƒe",
+          "noData": "Tomenukuƒe ŋuti nyatakaka aɖeke meli o."
+        },
+        "difficultyChart": {
+          "title": "Tomenukuƒewo ƒe Sesẽ Le Ɣeyiɣi aɖe megbe",
+          "loadError": "Do kpo Sesẽmewo ƒe Tabla la tsɔtsɔ de eme",
+          "legend": "Sesẽme",
+          "seriesName": "Sesẽme"
+        },
+        "tabs": {
+          "zechubDashboard": "ZecHub ƒe Dashboard",
+          "daodaoDashboard": "DaoDao ƒe Ʋuʋudedi",
+          "treasuryDashboard": "Gaxɔdzikpɔƒe",
+          "zcgDashboard": "ZCG ƒe Dashboard",
+          "youtubeDashboard": "YouTube ƒe Dɔwɔƒe si Kpɔa Dɔwɔnyawo Gbɔ"
+        }
+      }
+    },
+    "hackathon": {
+      "title": "ZecHub ƒe Hackathon ƒe ʋuʋu",
+      "heroEyebrow": "Tu · Nuŋlɔɖi · Tsɔe ɖo ɖa",
+      "heroIntro": "Tu ɖe mɔ atɔ̃ dzi, tso infra dzi va ɖo fefewo dzi, emegbe nàŋlɔ wò dɔa ɖi eye nàwɔ eƒe wɔwɔfia. Dziɖuɖua ƒe gɔmedzedze",
+      "heroKickoffSep": "(UTC) ƒe ŋkɔ; nusiwo woɖo ɖa la wu enu",
+      "countdownStartsIn": "Hackathon dzea egɔme le",
+      "countdownTimeUntilClose": "Ɣeyiɣi si woatsɔ aɖoe ɖa la nawu enu",
+      "countdownEnded": "Hackathon wu enu",
+      "days": "Ŋkekewo",
+      "hours": "Gaƒoƒowo",
+      "mins": "Mins",
+      "secs": "Secs",
+      "endedNote": "Hackathon fesre sia wu enu, akpe na amesiame si kpɔ gome le eme.",
+      "preStarts": "Edzea egɔme",
+      "preCloseSep": "(UTC) ƒe agbalẽ. Nusiwo woɖo ɖa la wu enu",
+      "activeCloseOn": "Nusiwo woɖo ɖa la wu enu",
+      "tracksEyebrow": "ƒe 2026 ƒe wɔna",
+      "tracksTitle": "Tracks ƒe hadzidziwo",
+      "tracksIntro": "Tsɔ wò dɔa sɔ kple track aɖe be eme nakɔ ne èɖoe ɖa, ʋɔnudrɔ̃lawo kple nutoa me tɔwo zãa wo tsɔ ʋua nya siwo nèŋlɔ.",
+      "tracks": {
+        "infrastructure": {
+          "name": "Dɔwɔƒewo ƒe xɔtuɖoɖowo",
+          "description": "ZSA GUI, Node Launcher, Zallet web dashboard kple bubuawo."
+        },
+        "games": {
+          "name": "Fefewo",
+          "description": "Wiki Nyati fefe si sɔ kple catfishing.net, ZEC Poker, Aʋameli kple bubuawo."
+        },
+        "frost": {
+          "name": "FROST ƑE NUÐEÐEŊUTI",
+          "description": "Gakotoku siwo wode asi na agbo nu, Shielded ZEC Escrow, Hadomegbenɔnɔ ƒe Gbɔdzɔe"
+        },
+        "zcashLogin": {
+          "name": "Zcash ƒe gege ɖe eme",
+          "description": "Auth kple identity flows siwo zãa Zcash primitives hena gege ɖe eme alo gege ɖe eme."
+        },
+        "accounting": {
+          "name": "Akɔntabubu",
+          "description": "Nyatakaka nana, dɔwɔwɔ ƒe ɖoɖowo na ƒuƒoƒo siwo kpɔa ZEC, Fexexe dzikpɔkpɔ ƒe ɖoɖo."
+        }
+      },
+      "prizesEyebrow": "Teƒeɖoɖowo",
+      "prizesTitle": "Fetuwo",
+      "prizePoolTitle": "25 ZEC Fetu ƒe ƒuƒoƒo",
+      "prizePoolDesc": "Tu, tsɔe ɖo ɖa, eye nàʋli ho ɖe nutoa me ƒe fetu ta.",
+      "devToolsEyebrow": "Dze egɔme tso afisia",
+      "devToolsTitle": "Devtools & nuŋlɔɖiwo",
+      "devTools": {
+        "quickStart": {
+          "title": "ZecHub Developer Dzedze Kaba",
+          "description": "Di dɔwɔnu veviwo, nufiamewo, kple ɖoɖowɔwɔ ƒe afɔɖeɖewo hena xɔtutu ɖe Zcash dzi."
+        }
+      },
+      "openGuide": "Ʋu mɔfianu",
+      "openDocs": "Ʋu nuŋlɔɖiwo",
+      "rulesTitle": "Sewo",
+      "rulesDesc": "Na nyawo nanɔ dzɔdzɔe eye woadrɔ̃ ʋɔnu wo bɔbɔe.",
+      "rules": {
+        "mainnet": "Ele be dɔwo nawɔ nu kple Zcash mainnet network.",
+        "oneProject": "Dɔ mamlɛtɔ ɖeka koe ƒuƒoƒowo ate ŋu aɖo ɖe ƒuƒoƒo ɖesiaɖe.",
+        "docs": "Ele be ɖoɖo kple zazã ŋuti nuŋlɔɖi siwo me kɔ nanɔ agbalẽ siwo katã woɖo ɖa la me.",
+        "openSource": "Zã mɔɖegbalẽ si woate ŋu azã le mɔ gbadza nu.",
+        "respect": "De bubu ameŋunyatakakawo, dedienɔnɔ, kple nutoa me ƒe mɔfiamewo ŋu le kɔpiwo kple emenyawo siaa me."
+      },
+      "faqTitle": "Nyabiasewo ƒe Nyabiasewo",
+      "faqDesc": "Ŋuɖoɖo kaba hafi nàge ɖe eme.",
+      "faq": {
+        "whoCanParticipate": {
+          "question": "Amekawoe ate ŋu akpɔ gome le eme?",
+          "answer": "Ame sia ame ate ŋu awɔ ɖeka kplii: dɔwɔlawo, aɖaŋuwɔlawo kple dɔ vovovowo wɔwɔ ƒe ƒuƒoƒowo."
+        },
+        "validSubmission": {
+          "question": "Nukae wòle be wòalɔ agbalẽ si wotsɔ ɖo ɖa si sɔ la ɖe eme?",
+          "answer": "Kpɔɖeŋu si le dɔ wɔm, video ƒe wɔwɔfia, nuŋlɔɖi veviwo, kple alesi wòzãa Zcash network la ŋuti numeɖeɖe."
+        },
+        "whereSubmit": {
+          "question": "Afikae míeɖoa dɔwo ɖe?",
+          "answer": "Ma wò video ƒe wɔwɔfia le Zcash Discord me eye nàde nudzraɖoƒe alo wɔwɔfia ƒe kadodo ɖesiaɖe si sɔ la eme."
+        },
+        "winnersSelected": {
+          "question": "Aleke wotiaa aʋadziɖulawoe?",
+          "answer": "Wowɔa dutoƒonutoa ƒe ɖoɖo aɖe to ZecHub DAO mɔnuwo dzi le dɔdɔwo wuwu vɔ megbe."
+        },
+        "whatTracks": {
+          "question": "Nukawoe nye haƒoƒoawo?",
+          "answer": "Hackathon sia ƒe tanyawoe nye Dɔwɔƒewo, Fefewo, FROST, Zcash Login, kple Accounting. Tia track si sɔ nyuie wu na wò build, àteŋu aɖo project si womeɖe fia le tracks me o kokoko."
+        }
+      },
+      "submitEyebrow": "Gomekpɔkpɔ le eme",
+      "submitTitle": "Alesi woatsɔe anae",
+      "submitIntro": "Wɔ ɖe afɔɖeɖe atɔ̃ siawo dzi be nàna wò dɔa natso susua dzi va ɖo dziɖuɖua ƒe gege ɖe eme dzi.",
+      "steps": {
+        "build": {
+          "title": "Tu wò dɔa ɖo",
+          "description": "Wɔ kpɔɖeŋu si le dɔ wɔm si wɔa dɔ kple Zcash mainnet. Tia track eye nàwɔ ŋgɔyiyi ŋuti nuŋlɔɖi ne èle yiyim."
+        },
+        "record": {
+          "title": "Lé video aɖe ƒe wɔwɔfia ɖe mɔ̃ dzi",
+          "description": "Lé azɔlizɔzɔ kpui aɖe si ɖe wò dɔa fia le dɔwɔwɔ me. Ðe nusi wòwɔna kple alesi wòzãa Zcash network la me eme nakɔ."
+        },
+        "document": {
+          "title": "Ŋlɔ wò dɔa ɖi",
+          "description": "Ŋlɔ README si me ɖoɖowɔɖi ŋuti mɔfiamewo, zazã ŋuti nuŋlɔɖiwo, kple wò mɔɖegbalẽ si le ʋuʋu ɖi le. Tu nusianu ɖe ​​dutoƒo GitHub repo me."
+        },
+        "upload": {
+          "title": "Tsɔ wò kɔpi la da ɖe Internet dzi",
+          "descPrefix": "Tu wò dɔa ɖe...",
+          "repoLabel": "Hackathon ƒe nuŋlɔɖi",
+          "descSuffix": "le GitHub dzi ale be nutoa me tɔwo nate ŋu ato wò dɔwɔwɔ me."
+        },
+        "share": {
+          "title": "Gomekpɔkpɔ le Masɔmasɔ me",
+          "description": "Da wò video ƒe wɔwɔfia ɖe Zcash Discord me kple wò repo kple wɔwɔfia ƒe kadodowo do ŋgɔ na July 15, 2026 (UTC)."
+        }
+      },
+      "deadlineLabel": "Nuwuwu game:",
+      "deadlinePrefix": "Ele be woaɖo nya siwo katã woɖo ɖa la ɖe Discord to",
+      "deadlineSuffix": ". Wotiaa aʋadziɖulawo to dutoƒonutoa ƒe akɔdada dzi le ZecHub DAO ƒe mɔ̃wo dzi le agbalẽ siwo woɖo ɖa vɔ megbe kpuie.",
+      "joinTheDiscord": "Wɔ ɖeka kple Masɔmasɔa",
+      "previousEyebrow": "Tata siwo va yi",
+      "previousTitle": "Hackathon siwo wowɔ va yi",
+      "previousIntro": "Kpɔ ZecHub hackathon xɔ siwo do ŋgɔ le tata nu. Dɔwɔwɔ ƒe kaɖi ɖesiaɖe doa ka kple eƒe GitHub agbalẽdzraɖoƒe tẽ hena kɔda, nuŋlɔɖi, kple wɔwɔfiawo le afisiwo wòle.",
+      "browseAllProjects": "Kpɔ dɔwo katã ɖa",
+      "errorCouldNotLoad": "Mete ŋu tsɔ live project list la de eme o",
+      "errorShowingSaved": "Fia hackathon dɔwɔwɔ ƒe xexlẽdzesi si wodzra ɖo va yi la boŋ.",
+      "noProjects": "Wometrɔ dɔa ƒe agbalẽdzraɖoƒe aɖeke vɛ o. Ʋu repo-ti la be nàɖo kpe wɔwɔme dzi.",
+      "projectsArchivedOne": "{count} project si wodzra ɖo tso tata sia me.",
+      "projectsArchivedMany": "{count} dɔwɔwɔ siwo wodzra ɖo tso tata sia me.",
+      "buildsCount": "{xexlẽ} tua xɔwo",
+      "viewProject": "Kpɔ dɔa ɖa",
+      "needHelpTitle": "Èhiã kpekpeɖeŋua?",
+      "needHelpDesc": "Zcash Discord nye teƒe nyuitɔ kekeake na xɔtutu biabia, infra aɖaŋuɖoɖowo, kple hackathon dzeɖoɖo.",
+      "joinDiscord": "Wɔ ɖeka kple Discord",
+      "supportDonation": "Do alɔe kple nudzɔdzɔ",
+      "popup": {
+        "liveNow": "Nɔ Agbe Fifia",
+        "subtitle": "Tu dɔwɔɖoɖo siwo gbãa adzamenyawo gbã ɖe Zcash dzi. Miʋli fetu ta, mikpɔ ZEC, eye miatrɔ asi le ganyawo ƒe ablɔɖe ƒe etsɔme ŋu.",
+        "prizePool": "Fetu Xɔxɔ ƒe Ƒuƒoƒo",
+        "start": "Dze egɔme",
+        "end": "Nuwuwu",
+        "learnMore": "Srɔ̃ Nu Geɖe →",
+        "dismiss": "Ɖe asi le eŋu"
+      }
+    },
+    "developers": {
+      "title": "Zcash Dɔwɔlawo ƒe Dɔwɔnuwo",
+      "heroImageAlt": "Zcash Dɔwɔlawo ƒe Dɔwɔnuwo",
+      "cardSectionTitle": "Aleke nàdi be yeadze egɔmee?",
+      "cards": {
+        "learnTitle": "Srɔ̃ Zcash Development",
+        "learnContent": "Dzro nuŋlɔɖi siwo dziɖuɖua da asi ɖo me eye nàsrɔ̃ Zcash mɔ̃ɖaŋununya ƒe gɔmedzenufiafiawo.",
+        "learnButton": "Xlẽ Nuŋlɔɖiawo",
+        "tutorialsTitle": "Srɔ̃ Nu To Nufiamewo Me",
+        "tutorialsContent": "Wɔ ɖe afɔɖeɖe ɖesiaɖe ƒe nufiamewo dzi be nàtu Zcash ɖe edzi, tso gakotokuwo wɔwɔ dzi va ɖo Zcash tsɔtsɔ de wò dɔwɔɖoɖowo me dzi.",
+        "tutorialsButton": "Kpɔ Nufiamewo",
+        "quickStartTitle": "Mɔfiame si Ku Ðe Gɔmedzedze Kabakaba Ŋu",
+        "quickStartContent": "Tso eye nàƒu du kple Zcash ƒe ŋgɔyiyi kaba. Srɔ̃ eɖoɖo, ɖoɖowɔwɔ, kple dɔwɔwɔ veviwo.",
+        "quickStartButton": "Mɔfiame si Ku Ðe Gɔmedzedze Kabakaba Ŋu"
+      },
+      "exploreDocsTitle": "Dzro Nuŋlɔɖiawo me",
+      "introductionsTitle": "ŋgɔdonyawo",
+      "fundamentalsTitle": "Nu veviwo",
+      "advancedTitle": "De ŋgɔ",
+      "introLinks": {
+        "introToZcash": "Zcash ƒe ŋgɔdonya",
+        "introToZcashDesc": "Srɔ̃ nu tso Zcash, eƒe ŋutinya, kple eƒe gɔmeɖose veviwo ŋu.",
+        "introToZec": "ZEC ƒe ŋgɔdonya",
+        "introToZecDesc": "Ke ɖe ZEC, Zcash native cryptocurrency ƒe zazã ƒe nɔnɔmewo kple viɖewo ŋu.",
+        "introToZebra": "Zebra ƒe ŋgɔdonya",
+        "introToZebraDesc": "Alesi Zebra doa ŋusẽ Zcash network la gɔmesese kple modular kple dedie Rust-based implementation",
+        "introToLightwalletd": "Lightwalletd ƒe ŋgɔdonya",
+        "introToLightwalletdDesc": "Understanding the lightwalletd project—a scalable server written in Go that efficiently serves compact blockchain data to Zcash light clients via gRPC.",
+        "zalletBook": "Zallet ƒe Agbalẽa",
+        "zalletBookDesc": "Zallet, si nye Zcash gakotoku si ƒe node blibo si woŋlɔ ɖe Rust me eye wowɔe be wòanye zcashd gakotokua teƒe ƒe ŋgɔdonya.",
+        "developerResources": "Dɔwɔlawo ƒe Dɔwɔnuwo",
+        "developerResourcesDesc": "Links to Zcash further Mɔ̃ɖaŋununya ƒe Nuŋlɔɖiwo.",
+        "appliedZcash": "AppliedZcash",
+        "appliedZcashDesc": "Patterns for Zcash developers to build apps from shielded notes, memos, and keys with live demos."
+      },
+      "fundamentalsLinks": {
+        "addressEncoding": "Adrɛs ƒe Encoding",
+        "addressEncodingDesc": "Srɔ̃ alesi woŋlɔa Zcash adrɛswo kple safuiwoe.",
+        "transactions": "Adzɔnuwo ƒe asitsatsa",
+        "transactionsDesc": "Se alesi asitsatsa wɔa dɔe le Zcash me gɔme.",
+        "fees": "Fe siwo woxena",
+        "feesDesc": "Srɔ̃ nu tso asitsatsa ƒe fewo kple alesi wobua woe ŋu.",
+        "nodesZcashd": "Nodes (zcashd) ƒe ƒuƒoƒo .",
+        "nodesZcashdDesc": "Ðo Zcash nodes eye nàkpɔ wo dzi to zcashd zazã me.",
+        "nodesZebrad": "Nodes (zebrad) ƒe ƒuƒoƒo .",
+        "nodesZebradDesc": "Ku Zebra, si nye Zcash node ƒe dɔwɔwɔ bubu.",
+        "lightwalletServers": "Lightwallet ƒe Dɔwɔƒewo",
+        "lightwalletServersDesc": "Srɔ̃ nu tso lightwalletd, si nye Zcash gakotoku ƒe dɔwɔƒe si ƒe kpekpeme le bɔbɔe ŋu.",
+        "blockExplorers": "Block Nukulawo",
+        "blockExplorersDesc": "Dzro Zcash blockchains me to block explorers zazã me.",
+        "shadeAgent": "Vɔvɔli ƒe Dɔwɔla - Nukpɔsusu",
+        "shadeAgentDesc": "Srɔ̃ nu tso Shade Agents ŋu—AI dɔwɔla gbãtɔ siwo le wo ɖokui si vavã le NEAR—siwo ŋu ŋusẽ le tso TEE siwo le dedie kple Chain Signatures siwo woɖe ɖe vovo me be woakpɔ nunɔamesiwo dzi, akpɔ LLMwo, eye woawɔ kɔsɔkɔsɔ geɖe ƒe asitsatsa le wo ɖokui si."
+      },
+      "advancedLinks": {
+        "introToStack": "Intro na Stack la",
+        "introToStackDesc": "Se Zcash stack ƒe xɔtuɖaŋu kple eƒe akpa aɖewo gɔme.",
+        "zecDev": "ZecDev",
+        "zecDevDesc": "Afisiae nàkpɔ dɔwo, nunɔamesiwo kple dɔwɔnu siwo wowɔ eye wolé be na wo le (Zcash) Developer Relations Engineer ƒe kpekpeɖeŋunana ƒe nyawo me. Kpɔ nyati sia hã",
+        "zcashCommunityWishlist": "Zcash Hamea ƒe Didiwo ƒe Ŋkɔwo",
+        "introToZingolib": "Zingolib ƒe ŋgɔdonya",
+        "introToZingolibDesc": "Zingolib nudzraɖoƒe gɔmesese—API kple CLI si wotu ɖe Rust dzi hena nuwɔwɔ kple zcashd to Lightwalletd dzi.",
+        "webZjs": "NyatakakadzraɖoƒeZjs",
+        "webZjsDesc": "JavaScript/TypeScript agbalẽdzraɖoƒe si woatsɔ atu nyatakakadzraɖoƒe dɔwɔɖoɖo siwo Zcash wɔe to WebAssembly zazã me.",
+        "noirWalletSdk": "Noir ƒe Gakotoku SDK",
+        "noirWalletSdkDesc": "TypeScript SDK kple kpɔɖeŋu dApp hena Zcash dɔwɔɖoɖowo ƒoƒo ƒu kple Noir Wallet ƒe web-kpɔkplɔ ƒe kekeɖenudɔwɔwɔ.",
+        "zcashIka": "zcash-ika ƒe ŋkɔ",
+        "zcashIkaDesc": "Split-key custody na Zcash kple multi-chain agents to 2PC-MPC dzi. On-kɔsɔkɔsɔ gazazã ŋuti ɖoɖo, ameŋunyatakakawo ŋuti ɖaseɖiɖi, ZIP 244 asitsatsa tutula.",
+        "developmentGuidelines": "Ŋgɔyiyi ƒe Mɔfiamewo",
+        "developmentGuidelinesDesc": "Wɔ ɖe mɔnu nyuitɔwo dzi hena ŋgɔyiyi le Zcash dzi.",
+        "arboristCalls": "Arborist Calls Page",
+        "arboristCallsDesc": "Zcash Arborist Calls nye kwasiɖa eve ƒe ɖoɖowɔɖi ƒe ŋgɔyiyi ƒe kpekpe siwo me woléa ŋku ɖe ɖoɖowɔɖi ƒe dɔwɔwɔ ƒe ɖoɖo siwo gbɔna, nukpɔsusu ɖeka ƒe node ƒe dɔwɔwɔ ƒe nyawo, kple ɖoɖowɔɖi ŋuti numekuku yometiti ŋu."
+      },
+      "feedbackTitle": "Ðe axa sia kpe ɖe ŋuwòa?",
+      "feedbackYes": "Ɛ̃",
+      "feedbackNo": "No",
+      "feedbackHelpful": "Akpe na mi ɖe miaƒe nyaŋuɖoɖo ta! Na axa sia nanyo ɖe edzi wu ne èɖo biabia ʋɛ aɖewo ŋu. Ne èhiã kpekpeɖeŋu la, àte ŋu aɖo nutoa me tɔwo gbɔ le míaƒe...",
+      "feedbackNotHelpful": "Kpeɖeŋutɔ be mese nya ma. Taflatse na míanya alesi míawɔ ana axa sia nanyo ɖe edzi. Àte ŋu aɖo nutoa me tɔwo gbɔ le míaƒe..."
+    },
+    "zcashProjects": {
+      "title": "Zcash Dɔwɔnawo | ZecHub ƒe ŋkɔ"
+    },
+    "visualizer": {
+      "title": "Zcash Nukpɔmɔ̃wo",
+      "hashFunction": {
+        "title": "Hash Dɔwɔwɔ ƒe Nɔnɔmetata"
+      },
+      "zcashKey": {
+        "title": "Zcash Safui ƒe Nukpɔmɔ̃"
+      },
+      "zksnark": {
+        "title": "ZK-SNARK Kpeɖodzi Nukpɔmɔ̃"
+      },
+      "sybil": {
+        "problemTitle": "Sybil ƒe Amedzidzedze ƒe Kuxia",
+        "problemDesc": "Le network si me akɔdadae afia nyateƒea me la, amedzidzela ate ŋu awɔ aʋatso ame miliɔn geɖe atsɔ ada akɔ wu gomekpɔla siwo le se nu.",
+        "realUsers": "3 Zãla Nyateƒetɔwo",
+        "vs": "vs",
+        "attacker": "1 Amedzidzela (6 alakpanuwo) .",
+        "solutionTitle": "Alesi Zcash Xɔa Mɔ na Sybil ƒe Amedzidzedzewo",
+        "powTitle": "Dɔwɔwɔ ƒe Kpeɖodzi",
+        "powDesc": "Tomenukuƒewo bia akɔntabubumɔnu ŋutɔŋutɔwo. Aʋatso dzesideŋkɔwo wɔwɔ menaa ŋusẽ geɖe wu be woada akɔ o — dɔ ŋutɔŋutɔ koe nana.",
+        "costTitle": "Ganyawo ƒe Gazazã",
+        "costDesc": "Netwɔƒea dzi dzedze bia be woade ga geɖe xɔtunuwo kple elektrikŋusẽ me, si wɔnɛ be susu mele amedzidzedzewo ŋu le ganyawo gome o.",
+        "insightLabel": "Gɔmesese Vevi:",
+        "insightDesc": "Sybil ƒe tsitretsiɖeŋu blaa akɔdada ƒe ŋusẽ ɖe nunɔamesi siwo mebɔ o (akɔntabubu, gadede asi) ŋu tsɔ wu be woatsɔ dzesideŋkɔ siwo woate ŋu awɔ bɔbɔe."
+      },
+      "saplingKey": {
+        "spendingKeyName": "Gazazã ƒe Safui (sk) .",
+        "spendingKeyDesc": "Nya ɣaɣla bibi na gazazã",
+        "expandedSpendingKeyName": "Gazazã ƒe Safui si Wokeke Ðe Edzi",
+        "expandedSpendingKeyDesc": "bia, nsk, ovk",
+        "fullViewingKeyName": "Full Viewing Key (fvk)",
+        "fullViewingKeyDesc": "ak, nk, ovk",
+        "incomingViewingKeyName": "Incoming Viewing Key (ivk)",
+        "incomingViewingKeyDesc": "Kpɔ asitsatsa siwo gbɔna",
+        "diversifiedAddressName": "Adrɛs Vovovowo",
+        "diversifiedAddressDesc": "zs1... (seɖoƒe meli na safui ɖesiaɖe o)",
+        "derivationTitle": "Sapling Key ƒe Dzɔtsoƒe",
+        "addressFormatTitle": "Adrɛs ƒe Nɔnɔme",
+        "addressFormatDesc": "ŋɔŋlɔdzesi 78, Bech32 ƒe nuŋɔŋlɔ",
+        "keyFeatureTitle": "Nu Vevi Siwo Le Eme",
+        "keyFeatureBold": "Adrɛs vovovowo",
+        "keyFeatureDesc": "— Wɔ adrɛs tɔxɛ siwo seɖoƒe meli na o tso safui ɖeka me"
+      },
+      "blockAnatomy": {
+        "fieldVersion": "Nukpɔkpɔ",
+        "fieldPreviousHash": "Hash si do ŋgɔ",
+        "fieldMerkleRoot": "Merkle ƒe Ke",
+        "fieldTimestamp": "Ɣeyiɣi ƒe dzesi",
+        "fieldDifficulty": "Sesẽme",
+        "fieldNonce": "Nonce",
+        "blockHeader": "Block Tanya",
+        "transactionList": "Asitsatsa ƒe Ŋkɔwo",
+        "coinbaseTx": "Tx #1 (Coinbase) ƒe ƒuƒoƒo.",
+        "merkleTree": "Merkle ƒe Ati",
+        "merkleRoot": "Merkle ƒe Ke"
+      },
+      "difficulty": {
+        "zcashBlockTime": "sɛkɛnd 75 sɔŋ",
+        "targetBlockTime": "Taɖodzinu block ɣeyiɣi",
+        "bitcoinBlockTime": "Aɖabaƒoƒo 10 sɔŋ",
+        "forComparison": "Be woatsɔe asɔ kple wo nɔewo",
+        "adjustmentTitle": "Asitɔtrɔ le Sesẽme Ŋu",
+        "hashrateIncreases": "Hashrate Dzina Ðe Edzi",
+        "difficultyUp": "Sesẽnuawo yia dzi",
+        "target": "Taɖodzinu: 75 sec",
+        "staysConstant": "Enɔa anyi ɣesiaɣi",
+        "hashrateDecreases": "Hashrate dzi ɖena kpɔtɔna",
+        "difficultyDown": "Sesẽmea dzi ɖena kpɔtɔna",
+        "summary": "Netwɔƒea trɔa asi le tomenukuƒe ƒe sesẽ ŋu le eɖokui si be wòalé block ɣeyiɣi siwo mewɔa tɔtrɔ o me ɖe asi, eɖanye tomenukulawo nenie le ho ʋlim o."
+      }
+    },
+    "paymentProcessors": {
+      "title": "Fexexe Ŋuti Dɔwɔlawo | ZecHub ƒe ŋkɔ",
+      "noData": "Data alo Wrong file aɖeke meli o",
+      "bannerAlt": "wiki-aflaga ƒe aflaga"
+    },
+    "developersQuickStart": {
+      "heroBadge": "Developer Dzedze Kaba",
+      "heroTitleLine1": "Zcash Dev",
+      "heroTitleLine2": "Dze egɔme Kaba",
+      "heroSubtitle": "Tso eye nàƒu du kple Zcash ƒe ŋgɔyiyi. Tia wò stack eye nàwɔ ɖe mɔfiame la dzi.",
+      "copy": "Kpɔ eƒe kɔpi",
+      "copied": "Wogbugbɔ ŋlɔe!",
+      "onThisPage": "Le axa sia dzi",
+      "tocInstallingZebrad": "Zebrad ƒe ɖoɖowɔwɔ",
+      "tocRunningZebrad": "Running zebrad",
+      "tocConnectingLightwalletd": "Kadodo kple lightwalletd",
+      "installation": "Eɖoɖo ɖe dɔa me",
+      "configuration": "Ðoɖowɔwɔ",
+      "dependencies": "Nusiwo dzi woanɔ te ɖo",
+      "fromSource": "Tso Dzɔtsoƒe",
+      "alternatively": "Alo hã",
+      "manualDownload": "Manual Download",
+      "wslRecommended": "WSL (Woɖo aɖaŋu) .",
+      "runningZebradHeading": "Running zebrad",
+      "initialSetup": "Ðoɖowɔwɔ Gbãtɔ",
+      "createConfigDir": "Wɔ Ðoɖowɔɖiwo ƒe Nyatakakadzraɖoƒe",
+      "startingZebrad": "Starting zebrad",
+      "commandLine": "Sedede ƒe Fli",
+      "importantNotes": "Nya Veviwo",
+      "noteDownloadsBlockchain": "Gbãtɔ ƒe duƒuƒu ɖea blockchain bliboa ƒe kɔpi (~250 GB) .",
+      "noteInitialSync": "Gbãtɔ ƒe wɔwɔ ɖekae ate ŋu axɔ gaƒoƒo geɖe",
+      "noteKeepSecure": "Na wò zebrad.toml nanɔ dedie eye nànɔ ɣaɣla",
+      "connectingLightwalletdHeading": "Kadodo kple lightwalletd",
+      "lightwalletdInfo": "nye server si naa ŋgɔdonya si le bɔbɔe na Zcash blockchain, si wowɔ na asitelefon kple kplɔ̃dzi gakotoku siwo mehiã be woawɔ node blibo o.",
+      "prerequisites": "Nusiwo hiã do ŋgɔ",
+      "buildLightwalletd": "Tu lightwalletd ɖo",
+      "basicSetupMainnet": "Ðoɖowɔwɔ Gbãtɔ (Mainnet) .",
+      "basicSetupTestnet": "Ðoɖowɔwɔ Gbãtɔ (Testnet) .",
+      "run": "Ƒu du",
+      "installingZaino": "Zaino ƒe ɖoɖowɔwɔ",
+      "zainoInfo": "nye Rust-dzi indexer na Zcash blockchain. Esubɔa kekeli asisiwo (gakotoku siwo medzraa ŋutinya bliboa ɖo o) kple asisi blibo / block explorers siaa, si naa mɔnukpɔkpɔ be woakpɔ kɔsɔkɔsɔ si wowu enu, kɔsɔkɔsɔ nyuitɔ kekeake si womewu enu o, kple mempool.",
+      "buildZaino": "Tu Zaino ɖo",
+      "configure": "Ðoɖowɔwɔ ɖe eŋu",
+      "runZainod": "Miƒu du zainod",
+      "installingZingoCli": "Zingo CLI ƒe ɖoɖowɔwɔ",
+      "zingoCliInfo": "nye sedede-fli ƒe kekeli gakotoku na Zcash. v7 tu Nym mixnet ʋuɖoɖo le gɔmedzedzea me eye wòbla nym-proxy ɖe binary la xa. Mɔfiame sia ƒo nu tso nuƒoƒoƒu tso dzɔtsoƒe ŋu.",
+      "buildZingoCli": "Tu Zingo CLI (v7)",
+      "running": "Le du dzi",
+      "startZingoCliDefault": "Dze Zingo CLI gɔme (Nu gbãtɔ, mele internet dzi o)",
+      "startZingoCliCustom": "Dze Zingo CLI gɔme (le internet dzi to teƒea ƒe indexer dzi)",
+      "zingoSyncWarning": "⚠ Ɣeyiɣi yeye aɖe mele Internet dzi o vaseɖe esime nèlɔ̃ ɖe edzi (--online, --remember-online, alo --server). Wokpɔa Nym teƒenɔla gbɔ tso --nym-proxy, $ZINGO_NYM_PROXY, binary si le zingo-cli xa, alo PATH. Sync yi edzi le kɔsɔkɔsɔa ƒe nugbɔ megbe le gɔmedzedzea me. Gbãtɔ le internet dzi duƒuƒu wɔa sync blibo. Be woatu mixnet manɔmee (le internet dzi ɖeɖeko): makers run-cli --nakednet --build-only.",
+      "nextStepsResources": "Afɔɖeɖe siwo kplɔe ɖo & Dɔwɔnuwo",
+      "readyToBuild": "Èle klalo be Yeatua?",
+      "officialDocumentation": "Dziɖuɖua ƒe Nuŋlɔɖiwo",
+      "zcashDiscordCommunity": "Zcash Masɔmasɔwo ƒe Habɔbɔ",
+      "githubRepositories": "GitHub Nudzraɖoƒewo",
+      "zcashImprovementProposals": "Zcash ƒe Ŋgɔyiyi ƒe Aɖaŋuɖoɖowo",
+      "appliedZcash": "AppliedZcash",
+      "needHelp": "Èhiã Kpekpeɖeŋua?",
+      "zcashCommunityForum": "Zcash Nutome Takpekpe",
+      "githubIssues": "GitHub Nyawo",
+      "troubleshootingGuide": "Kuxiwo Gbɔkpɔkpɔ ƒe Mɔfiame",
+      "stackOverflow": "Stack Overflow ƒe ʋuʋu",
+      "compareColHardware": "Hardware ƒe dɔwɔnuwo",
+      "compareColLanguage": "Gbegbɔgblɔ",
+      "compareColPlatforms": "Nuƒolanɔƒewo",
+      "compareColRole": "Wɔƒe",
+      "compareColRpc": "RPC / API ƒe dɔwɔwɔ",
+      "compareColSoftware": "Sɔƒtwɛ",
+      "compareColStatus": "Ɖoƒe",
+      "compareFootnote": "zcashd ɖo agbe ƒe nuwuwu le block 3417100 le July 18, 2026 — ele be dɔ yeyewo natu ɖe kɔmpiutadziɖoɖo si le etame dzi.",
+      "compareLead": "Zcash stack la nye dɔwɔnu vovovo ʋee aɖewo. Zã kplɔ̃ sia nàtsɔ awɔ dɔ tso esi wò dɔa hiã ŋu, emegbe nàwɔ ɖe mɔfiame si sɔ kple wo nɔewo si le ete dzi.",
+      "compareTitle": "Node & Asitsalawo ƒe tsɔtsɔ sɔ kple wo nɔewo"
+    },
+    "governanceHowto": {
+      "pageTitle": "ZecHub DAO Dziɖuɖu",
+      "pageSubtitle": "Mɔfiame blibo si ku ɖe gomekpɔkpɔ le ZecHub DAO ƒe dziɖuɖu me ŋu",
+      "stepOf": "Afɔɖeɖe {fifia} ƒe {total} .",
+      "firstSteps": "Afɔɖeɖe Gbãtɔwo",
+      "firstStepsDesc": "Miɖoe be miakpɔ gome le DAO ƒe dziɖuɖu me",
+      "draftProposal": "Aɖaŋuɖoɖo si Woŋlɔ",
+      "draftProposalDesc": "Ðo wò aɖaŋuɖoɖoa ɖe ɖoɖo nu eye nàdzrae ɖo be nàtsɔe aɖo ɖa",
+      "submittingProposal": "Aɖaŋuɖoɖoa Ðoɖoɖa",
+      "submittingProposalDesc": "Tsɔ wò aɖaŋuɖoɖoa ɖo ɖa eye nàdoe ɖe ŋgɔ",
+      "installKeplr": "De Keplr Gakotokua me",
+      "installKeplrDesc": "Ðo wò Keplr gakotokua be wòawɔ nu kple DAO",
+      "keplrVideoTitle": "Keplr Gakotoku ƒe Ðoɖowɔwɔ Ŋuti Mɔfiame",
+      "acquireJuno": "Xɔ JUNO",
+      "acquireJunoDesc": "Na JUNO ƒe dzesiwo nawɔ nu kple daodao ƒe nubabla la. Te ɖe core-team me tɔwo ŋu hena kpekpeɖeŋu.",
+      "viewOpenProposals": "Kpɔ Aɖaŋuɖoɖo Siwo Woʋu",
+      "viewOpenProposalsDesc": "Kpɔ aɖaŋuɖoɖo siwo li fifia kple akɔdada ƒe mɔnukpɔkpɔwo ɖa",
+      "visitVotingPortal": "Yi Akɔdada ƒe Nyatakakadzraɖoƒe",
+      "formatNote": "Nɔnɔme: Woate ŋu aŋlɔ aɖaŋuɖoɖowo le .Md alo .txt nɔnɔme me",
+      "recommendedStructure": "Afɔɖeɖe 4 ƒe Dɔwɔɖoɖo si Wokafu:",
+      "stageBackground": "Nu si de megbe",
+      "stageBackgroundDesc": "Na ŋutinya aɖewo tso tanya / subɔsubɔdɔ si le xexeame katã ŋu",
+      "stageWhy": "Nu ka ta?",
+      "stageWhyDesc": "Gblɔ susu si tae nèku ʋua ɖo le wò aɖaŋuɖoɖoa me. Ate ŋu azã tu ƒe dzesiwo",
+      "stageProposal": "Nyadoɖa",
+      "stageProposalDesc": "Gblɔ wò aɖaŋuɖoɖoa tsitotsito eme kɔ nyuie",
+      "stageAction": "Nuwɔwɔ",
+      "stageActionDesc": "Nusi dzɔna le akɔdada dzidzedzetɔe me - ateŋu ana ɣeyiɣi ɖoɖo ɖe nuwɔnawo ŋu",
+      "getFeedback": "Xɔ Nyaŋuɖoɖo",
+      "getFeedbackDesc": "Ma wò draft le ZecHub #proposals channel le Discord hena nyaŋuɖoɖo kaba",
+      "joinDiscord": "Wɔ ɖeka kple Discord",
+      "walkthroughTitle": "Aɖaŋuɖoɖowo ƒe Azɔlizɔzɔ Video",
+      "walkthroughDesc": "Kpɔ alesi woaŋlɔ aɖaŋuɖoɖo aɖe ahaɖoe ɖe ɖoɖo nu ƒe azɔlizɔzɔ blibo",
+      "walkthroughIframeTitle": "Aɖaŋuɖoɖowo ƒe Azɔlizɔzɔ",
+      "postInDiscord": "Post le Masɔmasɔ me",
+      "postInDiscordDesc": "Ma wò aɖaŋuɖoɖo mamlɛtɔ le #proposals me eye nàde dzesi @core-team",
+      "openDiscord": "Ʋu Masɔmasɔ",
+      "submitOnPortal": "Miɖoe ɖe Akɔdada ƒe Nyatakakadzraɖoƒe",
+      "submitOnPortalDesc": "Zã ZecHub ƒe akɔdada ƒe nyatakakadzraɖoƒe si dziɖuɖua da asi ɖo nàtsɔ awɔ wò aɖaŋuɖoɖoa",
+      "submitNow": "Miɖoe ɖa Fifia",
+      "loginNote": "⚠️ Ele be nàge ɖe eme kple Keplr alo Keplr Mobile",
+      "previous": "Si do ŋgɔ",
+      "next": "Esi kplɔe ɖo"
+    },
+    "sitemap": {
+      "heading": "Nyatakakadzraɖoƒea Dzi Kpɔkpɔ",
+      "subheading": "Axawo kple dɔwɔnu siwo katã le Zechub Wiki dzi ƒe wɔwɔfia blibo",
+      "guidesCount": "{xexlẽme} mɔfialawo",
+      "sections": {
+        "Pages": "Axawo",
+        "Organizations": "Habɔbɔwo",
+        "Guides": "Mɔfialawo",
+        "Use Zcash": "Zã Zcash",
+        "Ecosystem": "Nu gbagbewo ƒe agbenɔnɔ ƒe ɖoɖo",
+        "Contribute": "Dzɔ nu",
+        "Glossary & FAQs": "Nyagɔmeɖegbalẽ & Nyabiasewo",
+        "Privacy Tools": "Dɔwɔnu Siwo Wozãna Ðe Ameŋunyatakakawo Ŋu",
+        "Research": "Numekuku",
+        "Start Here": "Dze Egɔme Le Afi Sia",
+        "Tutorials": "Nufiamewo",
+        "Use Cases": "Zã Nyawo",
+        "Zcash Tech": "Zcash Mɔ̃ɖaŋununya",
+        "ZFAV Club": "ZFAV Club",
+        "Social Media": "Hadomegbenɔnɔ Ŋuti Nyatakakadzraɖoƒe"
+      },
+      "links": {
+        "Homepage": "Nyatakakadzraɖoƒea",
+        "Dashboard": "Dashboard ƒe ʋuƒo",
+        "Donation": "Nudzɔdzɔ",
+        "Contribute": "Dzɔ nu",
+        "DAO": "DAO ƒe ŋkɔ",
+        "Developers": "Dɔwɔlawo",
+        "Brand": "Nudzadzra ŋkɔ",
+        "Wallets": "Gakotokuwo",
+        "Sitemap": "Nyatakakadzraɖoƒe ƒe Nɔnɔmetata",
+        "Tutorials": "Nufiamewo",
+        "Bounties": "Bounties (Nuwo ƒe agbɔsɔsɔme).",
+        "Buying ZEC": "ZEC ƒeƒle",
+        "Faucets": "Pɔmpiwo",
+        "Exchanges": "Nuwo ɖɔliɖɔli",
+        "Block Explorers": "Block Nukulawo",
+        "Shielded Pools": "Ta Siwo Wotsɔ Akpoxɔnu Wɔe",
+        "Transparent Exchange Addresses": "Adrɛs Siwo Wotsɔna Ðoa Nui Siwo Me Kɔkɔe",
+        "Transactions": "Adzɔnuwo ƒe asitsatsa",
+        "Memos": "Nuŋlɔɖiwo",
+        "Mobile Top Ups": "Asitelefon dzi Top Ups",
+        "Payment Request URIs": "Fexexe ƒe Biabia ƒe URIwo",
+        "Payment Processors": "Fexexe Ŋuti Dɔwɔlawo",
+        "Recovering Funds": "Gawo Xɔxɔ",
+        "MetaMask Snap": "MetaMask Snap",
+        "Community Forum": "Nutoa me Takpekpe",
+        "Cypherpunk Zero NFT": "Cypherpunk Zero NFT ƒe agbalẽa"
+      }
+    },
+    "zcashCommunity": {
+      "communityProjects": {
+        "title": "Nutoa me Dɔwɔnawo"
+      }
+    },
+    "research": {
+      "seriesHeading": "Siwo kplɔ wo nɔewo ɖo",
+      "seriesSubheading": "Deep dives ɖe Zcash nukpɔsusu veviwo me",
+      "foundationsSeriesTitle": "Zcash Gɔmeɖoanyiwo ƒe Series",
+      "coreSeriesBadge": "Nu vevi siwo kplɔ wo nɔewo ɖo",
+      "foundationsSeriesCardDescription": "Gɔmeɖoanyinyati siwo ku ɖe asitsatsa siwo wokpɔ ta na, ameŋunyatakakawo ƒe kpɔɖeŋuwo, kple ɖoɖowɔɖiwo ƒe ɖoɖowɔwɔ ŋu.",
+      "exploreSeries": "Dzro nusiwo kplɔ wo nɔewo ɖo me →",
+      "articlesHeading": "Numekuku Ŋuti Nyatiwo",
+      "articlesSubheading": "Nyatiwo kple nuŋlɔɖi siwo tso ZecHub habɔbɔa gbɔ.",
+      "foundationsSeriesDescription": "Gɔmeɖoanyinyatiwo ƒe ƒuƒoƒo si ƒo nu tso Zcash shielded transactions, adzamenyawo ƒe kpɔɖeŋuwo, ɖoɖowɔɖi ƒe ɖoɖowɔwɔ, kple susu vevi siwo naa ŋusẽ network la ŋu.",
+      "tagShieldedTransactions": "Asitsatsa Siwo Ŋu Wokpɔ Akpoxɔnu Le",
+      "tagPrivacyModels": "Ameŋunyatakakawo Ŋuti Kpɔɖeŋuwo",
+      "tagProtocolDesign": "Protocol Design",
+      "tagZeroKnowledge": "Sidzedze Zero",
+      "formalVerificationSeriesTitle": "Zcash ƒe Dzodzro Kɔkɔe ƒe Series",
+      "formalVerificationSeriesCardDescription": "Nusi nye dzodzro kɔkɔe, Orchard ƒe 2026 me soundness bug, kple ale si Ironwood ɖo eŋu kple akɔntaɖoɖo ƒe kpekpeɖeŋu si kɔmpiuta de dzesi la.",
+      "formalVerificationSeriesDescription": "Series si me akpa etɔ le, si ɖe dzodzro kɔkɔe ƒe gɔmeɖoanyiwo fia, yi to Orchard ƒe 2026 me soundness bug me, eye wofia ale si Ironwood ɖo eŋu kple akɔntaɖoɖo ƒe kpekpeɖeŋu si kɔmpiuta de dzesi la.",
+      "newSeriesBadge": "Series Yeye"
+    },
+    "browseSidebar": "Ʋu Tɔdziʋuɖoɖo be nàdzro nyati siwo le akpa sia me.",
+    "zcashGlobalAmbassadors": {
+      "title": "Zcash Xexeame Katã ƒe Dutanyanyuigblɔlawo",
+      "description": "Zcash Xexeame Katã ƒe Dutanyanyuigblɔlawo nye nutoa me kplɔla siwo tsɔ wo ɖokui na be yewoado cryptocurrency zazã kple hehenana si wotu ɖe ame ŋutɔ ƒe nyawo dzi ɖe ŋgɔ le xexeame katã. Dutadɔnunɔlawo ƒe dɔ ɖesiaɖe léa fɔ ɖe nyanyanana kple nuwɔwɔ aduadu tutuɖo le woƒe nutoawo me ŋu.",
+      "activeProjectsHeading": "Xexeame Katã ƒe Dutanyanyuigblɔlawo ƒe Dɔwɔnawo",
+      "projectSitesHeading": "Dɔa ƒe Nyatakakadzraɖoƒewo & Blogwo",
+      "followOnX": "Dze eyome le X/BS dzi",
+      "projectSiteLabel": "Dɔa ƒe Teƒe",
+      "linkLabel": "Kadodo",
+      "footerInfo": "Zcash Global Ambassadors ɖoɖoa doa alɔ ɖoɖo siwo nutoa me tɔwo kplɔna be woado mɔ̃ɖaŋununya si wotu ɖe ame ŋutɔ ƒe nyawo dzi la zazã ɖe ŋgɔ. Dutadɔnunɔla ƒe dɔ ɖesiaɖe wɔa dɔ le eɖokui si esime wòle asi kpem ɖe Zcash ƒe lãwo ƒe agbenɔnɔ ƒe ɖoɖo si keke ta wu ŋu.",
+      "mapTitle": "Zcash Dutanyanyuigblɔla ƒe Nɔnɔmetata",
+      "mapSubtitle": "Zcash ƒe taʋiʋli si nutoa me tɔwo kplɔna le {count} nuto siwo le dɔ dzi me.",
+      "globeView": "Globe ƒe nukpɔkpɔ",
+      "mapView": "Anyigbatata ƒe dzedzeme",
+      "loadError": "Mete ŋu tsɔ ambassador ƒe nyatakakawo de eme o.",
+      "projects": {
+        "Zcash Korea": "Zcash nutoa me kple taʋiʋli le Korea",
+        "Zcash Russia": "Zcash nutoa me tɔwo kple taʋiʋli le Russia",
+        "Zcash Arabia": "Zcash nutoa me kple taʋiʋli le Arabgbedolawo ƒe nuto me",
+        "Zcash Brazil": "Zcash nutoa me tɔwo kple taʋiʋli le Brazil",
+        "Zcash Ghana": "Zcash habɔbɔ kple taʋiʋli le Ghana",
+        "Zcash Español": "Zcash nutoa me tɔwo kple taʋiʋli le Spaingbedolawo ƒe nuto me",
+        "Zcash Nigeria": "Zcash nutoa me tɔwo kple taʋiʋli le Nigeria",
+        "Zcash Ukraine": "Zcash nutoa me tɔwo kple taʋiʋli le Ukraine",
+        "Zcash Turkey": "Zcash nutoa me kple taʋiʋli le Turkey",
+        "Zcash India": "Zcash nutoa me kple taʋiʋli le India",
+        "Zcash East Africa": "Zcash East Africa tsɔ eɖokui na be yeado dijitaal adzamenyawo, ganyawo ƒe ablɔɖe, kple blockchain nu yeyewo dodo ɖe ŋgɔ to hehenana, nutoa me wɔnawo, mɔ̃ɖaŋudɔwo, kple lãwo ƒe agbenɔnɔ ƒe ŋgɔyiyi me. Afɔɖeɖea ƒe taɖodzinue nye be woawɔ nutome ƒe teƒe aɖe si ame ɖekaɖekawo ate ŋu aku nu me le mɔ̃ɖaŋununya siwo doa ameŋunyatakakawo ŋu, asrɔ̃ nu tso sidzedze zero ƒe kpeɖodziwo ŋu, eye woakpɔ gome le xexeame katã ƒe Zcash ƒe kadodo si le dzidzim ɖe edzi me.",
+        "Zcash South Africa": "Ame ŋutɔ ƒe nyawo🛡️. Ablɔɖe. Zcash 🦓 Habɔbɔ na South Africa nuto"
+      },
+      "globeTitle": "Zcash ƒe Dutanyanyuigblɔla Globe"
+    }
+  },
+  "developers": {
+    "quickStart": {
+      "tableOfContents": "Emenyawo ƒe Tabla",
+      "toc1": "1. Zebrad ƒe ɖoɖowɔwɔ",
+      "toc2": "2. Running zebrad",
+      "toc3": "3. Kadodo kple lightwalletd",
+      "installingHeading": "1. Zebrad ƒe ɖoɖowɔwɔ",
+      "runningHeading": "2. Running zebrad",
+      "connectingHeading": "3. Kadodo kple lightwalletd",
+      "systemRequirements": "Ðoɖo ƒe Nudidiwo",
+      "linux": "Linux",
+      "ubuntuDebian": "Ubuntu/Debian ƒe mɔnu:",
+      "fromSource": "Tso Dzɔtsoƒe:",
+      "macos": "macOS ƒe nyawo",
+      "homebrew": "Aƒeme aha sesẽ:",
+      "windows": "Fesrewo",
+      "importantNotes": "Nya Veviwo",
+      "nextSteps": "Afɔɖeɖe siwo kplɔe ɖo",
+      "readyToBuild": "Èle klalo be Yeatua?",
+      "needHelp": "Èhiã Kpekpeɖeŋua?"
+    }
+  },
+  "components": {
+    "newsletter": {
+      "title": "ZecHub Shielded Nyadzɔdzɔgbalẽ",
+      "subtitle": "Subscribe to updates by entering your Unified Address.",
+      "feeLine": "ZEC ƒe nudɔdɔ ƒe fetu si nye 0.05 zi ɖeka",
+      "feeLineRest": "wobia tso esi be wòaxe asitsatsa ƒe gazazãwo.",
+      "categoryEcosystem": "Nu gbagbewo ƒe agbenɔnɔ ŋuti nyadzɔdzɔwo",
+      "categoryStats": "Network ƒe Akɔntabubuwo",
+      "addressPlaceholder": "Enter your Zcash Unified Address",
+      "invalidAddressInline": "Adrɛs si mesɔ o. Ele be woadze egɔme kple \"u\" alo \"z\".",
+      "invalidAddressAlert": "Taflatse ŋlɔ Zcash adrɛs si wokpɔ ta na si sɔ.",
+      "generating": "Dzidzime...",
+      "subscribe": "Wɔ nudɔdɔ",
+      "doNotEditMemo": "Mègatrɔ asi le nuŋlɔɖi si wowɔ le wò gakotokua me ŋu o.",
+      "downloadQR": "Wɔ QR Code ƒe kɔpi",
+      "box1Title": "Nukae Nye Subɔsubɔdɔ Sia?",
+      "box1Desc": "Xɔ Zcash ecosystem nyadzɔdzɔwo kple network stats tẽ to Zcash network dzi to encrypted memos zazã me.",
+      "box2Title": "Ale Si Wòwɔa Dɔe",
+      "box2DescPre": "Míeɖoa nyadzɔdzɔgbalẽwo zi ɖeka le kwasiɖa me na ame geɖe siwo xɔe le asitsatsa ɖeka si wokpɔ ta na me to...",
+      "box2DescPost": "RPC mɔnu.",
+      "box3Title": "Ale Si Nàwɔ Axɔ Nyatakaka yeyewo",
+      "box3DescPre": "Ŋlɔ wò",
+      "box3DescBold": "Zcash adrɛs si wokpɔ ta na",
+      "box3DescPost": "Kwasiɖa sia kwasiɖa ƒe nyatakaka yeyewo nana le kɔsɔkɔsɔ dzi. Email aɖeke mehiã o.",
+      "unsubscribe": "Ðe asi le nudɔdɔ ŋu",
+      "cancelUnsubscribe": "Te fli ɖe Nudɔdɔ ɖa",
+      "unsubscribePlaceholder": "Ŋlɔ wò Unified Address be nàɖe asi le nudɔdɔa ŋu",
+      "confirmUnsubscribe": "Ðo kpe edzi be Ðe asi le nudɔdɔ ŋu"
+    },
+    "aiAssistant": {
+      "copyResponse": "Kpɔ ŋuɖoɖoa ƒe kɔpi",
+      "copied": "Wowɔ eƒe kɔpi",
+      "copy": "Kpɔ eƒe kɔpi",
+      "botName": "ZecHub AI ƒe dɔwɔwɔ",
+      "thinking": "ZecHub AI le susum be...",
+      "privacyNotice": "OpenAI ye wɔa dɔ tso nyabiasewo ŋu. Mègatsɔ nuku ƒe nyagbewo, ame ŋutɔ ƒe safuiwo, alo gakotoku ƒe adrɛswo na amewo gbeɖe o.",
+      "clearConversation": "Dzeɖoɖo si me kɔ",
+      "clear": "Me kɔ",
+      "getStarted": "Dze egɔme kple nyabiase aɖe:",
+      "sensitiveWarning": "Esia dze abe gakotoku me nyatakaka veviwo ene. Mègatsɔ ame ŋutɔ ƒe safuiwo alo nuku ƒe nyagbewo na dɔwɔƒe aɖeke gbeɖe o.",
+      "inputPlaceholder": "Bia nya aɖe... (Ge ɖe eme be yeaɖoe ɖa, Shift+Enter na fli yeye)",
+      "sendMessage": "Ðo gbedasi ɖa",
+      "enterHint": "Ge ɖe eme be yeaɖoe ɖa, Shift+Enter na fli yeye",
+      "messageTooLong": "Gbedasi didi akpa (max {max} chars).",
+      "unknownError": "Vodada si womenya o.",
+      "serverError": "Server ƒe vodada {nɔnɔme}.",
+      "somethingWrong": "Nane gblẽ.",
+      "quickQuestions": [
+        "Nukae nye Zcash?",
+        "Nukae nye ZecHub?",
+        "Aleke asitsatsa siwo ŋu wokpɔ ta na wɔa dɔe?",
+        "Gakotoku kawoe doa alɔ Zcash?",
+        "Nukae nye z-adrɛs vs t-adrɛs?",
+        "Aleke mawɔ adze ZEC zazã gɔmee?",
+        "Nukae nye Zcash ƒe ŋgɔyiyi ƒe ga?",
+        "Nukae nye zk-SNARKs?"
+      ]
+    }
+  },
+  "sideMenu": {
+    "navigation": "Tɔdziʋuɖoɖo",
+    "explore": "Tsa le eme",
+    "continueReading": {
+      "heading": "Continue reading",
+      "previous": "Previous",
+      "next": "Next",
+      "nextStep": "Next step"
+    }
+  },
+  "meta": {
+    "title": "ZecHub ƒe Wiki",
+    "description": "Hehenaƒe si le ʋuʋu ɖi na Zcash"
+  },
+  "sectionBanners": {
+    "start-here": {
+      "title": "Dze Egɔme Le Afi Sia",
+      "sub": "Dze egɔme le wò Zcash srɔ̃nu mɔzɔzɔ me"
+    },
+    "guides": {
+      "title": "Mɔfialawo",
+      "sub": "Nunyala siwo woɖo ɖe ɖoɖo nu be nàse Zcash ƒe ɖoɖowo gɔme"
+    },
+    "zcash-tech": {
+      "title": "Zcash Mɔ̃ɖaŋununya",
+      "sub": "Mɔ̃ɖaŋununya si wɔna Zcash le dɔ wɔm la me"
+    },
+    "organizations": {
+      "title": "Habɔbɔwo",
+      "sub": "Ɖoɖoɖo · Dzidzimekpɔkpɔ · Amewo siwo kpena ɖe eŋu"
+    },
+    "privacy-tools": {
+      "title": "Dɔwɔnu Siwo Wozãna Ɖe Ameŋunyatakakawo Ŋu",
+      "sub": "Ameŋunyatakakawo ƒe kpeɖeŋu siwo wɔa dɔ"
+    },
+    "research": {
+      "title": "Numekuku",
+      "sub": "Zero-Knowledge · Ameŋunyatakakawo · Gbesesẽŋutinunya ƒe didi"
+    },
+    "glossary": {
+      "title": "Nyagɔmeɖegbalẽ & Nyabiasewo",
+      "sub": "Gɔmesese, ŋuɖoɖo, kɔkɔe."
+    },
+    "contribute": {
+      "title": "Dzɔ nu",
+      "sub": "Ŋlɔ · Gɔmeɖe · Ɖo nu · Wɔ dɔ"
+    },
+    "tutorials": {
+      "title": "Nufiamewo",
+      "sub": "Kpɔ eye nàwɔe ɖe eƒe mɔ nu"
+    }
+  },
+  "homeLanding": {
+    "hero": {
+      "tagline": "Nutoa me ƒe wiki si dzi nàsrɔ̃ Zcash, azãe eye nàkpe asi ɖe eƒe tutu ŋu.",
+      "openSource": "Dzɔtsoƒe si le ʋuʋu ɖi",
+      "communityDriven": "Nutoa me tɔwoe kplɔe",
+      "educationHub": "Zcash ƒe hehenaƒe"
+    },
+    "featured": {
+      "learn": {
+        "title": "Srɔ̃ nu",
+        "description": "Nusi Zcash nye, alesi eƒe ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya wɔa dɔ, kple afisi nàdze egɔme le.",
+        "links": {
+          "first": "Mɔfiame na zãla yeyewo",
+          "second": "Nukae nye Zcash?",
+          "third": "Network ƒe ŋgɔyiyiwo"
+        }
+      },
+      "wallet": {
+        "title": "Tia gakotoku aɖe",
+        "description": "Gakotoku naa mɔ be nàxɔ ZEC eye nàzãe le adzame.",
+        "links": {
+          "first": "Gakotokuwo katã",
+          "second": "Asitelefon dzi gakotokuwo",
+          "third": "Hardware gakotokuwo"
+        }
+      },
+      "use": {
+        "title": "Zã ZEC",
+        "description": "Xɔ ZEC, ɖoe ɖa, eye nàdi teƒe siwo xɔa e la.",
+        "links": {
+          "first": "ZEC ƒeƒle",
+          "second": "Adzɔnuwo ƒe asitsatsa",
+          "third": "Teƒe siwo dzi wozãa ZEC"
+        }
+      },
+      "build": {
+        "title": "Tu",
+        "description": "Nunɔamesiwo na dɔwɔlawo, dɔwɔnuwo kple mɔ siwo dzi nàto akpe asi ɖe wiki la ƒe tutu ŋu.",
+        "links": {
+          "first": "Dɔwɔlawo",
+          "second": "Zcash Devtool",
+          "third": "Dzɔ nu"
+        }
+      }
+    },
+    "start": {
+      "title": "Dze egɔme le afi sia",
+      "subtitle": "Ènye Zcash me tɔ yeye? Dze egɔme kple nu ene siawo."
+    },
+    "videos": {
+      "title": "Kpɔ ɖa",
+      "pinnedDescription": "Mɔ kpui aɖe na gɔmedzelawo, le ɖoɖo nu.",
+      "latestDescription": "Videowo yeyetɔ tso ZecHub ƒe channel dzi.",
+      "allVideos": "Videowo katã",
+      "previous": "Videowo siwo va yi",
+      "next": "Videowo siwo gbɔna",
+      "play": "Ƒo {title}",
+      "step": "Afɔɖeɖe {number}"
+    },
+    "explore": {
+      "title": "Nu bubuwo si nàdzro me",
+      "subtitle": "Mɔfiamewo, numekuku, dɔwɔnuwo kple Zcash nutoa me tɔwo katã."
+    },
+    "groups": {
+      "deeper": {
+        "title": "De eme goglo wu",
+        "subtitle": "Nufiamewo, mɔfiamewo kple numekuku na ne èdi nyatakaka bubuwo."
+      },
+      "tools": {
+        "title": "Dɔwɔnuwo si nàte akpɔ",
+        "subtitle": "Dɔwɔnu siwo wɔa dɔ aduadu kple agbalẽdzraɖoƒe siwo wotu ɖe Zcash ŋu."
+      },
+      "community": {
+        "title": "Nutoa me tɔwo kple habɔbɔwo",
+        "subtitle": "Amewo kple ƒuƒoƒowo siwo le Zcash ƒe agbenɔnɔ ƒe ɖoɖoa megbe."
+      }
+    },
+    "items": {
+      "tutorials": {
+        "title": "Nufiamewo",
+        "description": "Video nufiamewo le afɔɖeɖe ɖesiaɖe nu"
+      },
+      "guides": {
+        "title": "Mɔfialawo",
+        "description": "Nodewo, dɔwɔnuwo, DeFi kple nu bubuwo"
+      },
+      "tech": {
+        "title": "Zcash Mɔ̃ɖaŋununya",
+        "description": "zk-SNARKs kple protocol la"
+      },
+      "research": {
+        "title": "Numekuku",
+        "description": "Nuŋlɔɖiwo kple numekuku le Zcash ŋu"
+      },
+      "privacy": {
+        "title": "Dɔwɔnu siwo kpɔa ameŋunyatakakawo ta",
+        "description": "Dɔwɔnu siwo kpena ɖe ŋuwò be nàkpɔ wò ameŋunyatakakawo ta"
+      },
+      "glossary": {
+        "title": "Nyagɔmeɖegbalẽ kple nyabiase siwo wobiana zi geɖe",
+        "description": "Ŋuɖoɖo kabakabawo kple nyagɔmeɖeɖewo"
+      },
+      "visualizer": {
+        "description": "Dɔwɔnu siwo wɔa dɔ aduadu hena Zcash ƒe ameŋunyatakakawo ŋuti mɔ̃ɖaŋununya gɔmesese."
+      },
+      "map": {
+        "description": "Anyigbatata si nutoa me tɔwo dzrana ɖo, si fia asitsalawo kple ATMwo siwo xɔa Zcash."
+      },
+      "pay": {
+        "description": "Agbalẽdzraɖoƒe si nàte ŋu azã faa hena teƒe siwo dzi nàte ŋu axe fe kple ZEC dini."
+      },
+      "organizations": {
+        "title": "Habɔbɔwo",
+        "description": "ZODL, Zcash Foundation, ZCG kple bubuwo"
+      },
+      "community": {
+        "title": "Hatsotso",
+        "description": "Kadodowo, blogwo, dɔwɔnawo, dutanyanyuigblɔlawo"
+      },
+      "ambassadors": {
+        "title": "Xexeame katã ƒe dutanyanyuigblɔlawo",
+        "description": "Nutoa me kplɔlawo siwo le Zcash ƒe hehenana dom ɖe ŋgɔ le xexeame katã."
+      },
+      "hackathon": {
+        "title": "Hackathon ƒe nudzraɖoƒe",
+        "description": "Dɔwɔnawo siwo woɖo ɖa na 2026 ZecHub Hackathon."
+      }
+    },
+    "involved": {
+      "title": "De nu eme",
+      "subtitle": "Ge ɖe DAO me, do go nutoa me tɔwo eye nàkpe asi ɖe wiki la tutu ŋu.",
+      "dao": {
+        "description": "Alesi ZecHub wɔa nyametsotso, kple aɖaŋuɖoɖo siwo le akɔdada zɔm fifia.",
+        "meet": "Do go DAO la",
+        "proposals": "Kpɔ aɖaŋuɖoɖowo"
+      },
+      "community": {
+        "title": "Ge ɖe nutoa me tɔwo dome",
+        "description": "Ƒo nu kple Zcash zãla bubuwo eye nàkpɔ nusi ZecHub le wɔm la ɖa.",
+        "discord": "Ge ɖe Discord me"
+      },
+      "contribute": {
+        "title": "Kpe asi ɖe ZecHub tutu ŋu",
+        "description": "Nutoa me tɔwoe kplɔa ZecHub. Tsɔ emenyawo kpe ɖe eŋu alo nàwɔ dɔ si ŋu wòle fetu.",
+        "action": "Dzɔ nu",
+        "support": "Kpe asi ɖe dɔwɔnaa ŋu"
+      }
+    },
+    "stats": {
+      "circulation": "ZEC siwo le asitsatsa me",
+      "shielded": "ZEC siwo wotsɔ akpoxɔnu na",
+      "blocks": "Block ƒe didime",
+      "maxSupply": "{percentage}% le 21M ƒe tatɔ nu",
+      "maxSupplyAria": "{percentage}% le ZEC miliɔn 21 ƒe tatɔ nu",
+      "shieldedShare": "{percentage}% le ZEC siwo le asitsatsa me",
+      "latestBlock": "Block yeyetɔ le Zcash mainnet dzi"
+    }
+  }
+}
+>>>>>>> 70479df626e76326095282e2bc80e369f238780c
