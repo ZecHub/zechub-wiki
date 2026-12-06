@@ -1271,11 +1271,39 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   const { theme, setTheme } = useTheme();
   const isDark = theme === "dark";
   const [activeName, setActiveName] = useState<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const sectionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const returnFocusNameRef = useRef<string | null>(null);
+  const pendingFocusTargetRef = useRef<"heading" | "section" | null>(null);
   const active = navigations.find((n) => n.name === activeName);
   const rowCls =
     "flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2.5 text-left text-[15px] font-medium text-slate-800 transition-colors hover:border-brand/30 hover:bg-brand/10 dark:text-slate-100";
   const shortcutCls =
     "flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
+
+  useEffect(() => {
+    const target = pendingFocusTargetRef.current;
+    if (!target) return;
+    pendingFocusTargetRef.current = null;
+    if (target === "heading" && activeName) {
+      headingRef.current?.focus();
+    } else if (target === "section" && returnFocusNameRef.current) {
+      const btn = sectionRefs.current[returnFocusNameRef.current];
+      returnFocusNameRef.current = null;
+      btn?.focus();
+    }
+  }, [activeName]);
+
+  const openSection = (name: string) => {
+    returnFocusNameRef.current = name;
+    pendingFocusTargetRef.current = "heading";
+    setActiveName(name);
+  };
+
+  const closeSection = () => {
+    pendingFocusTargetRef.current = "section";
+    setActiveName(null);
+  };
 
   if (active) {
     return (
@@ -1283,7 +1311,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
         <div className="flex items-center justify-between">
           <button
             type="button"
-            onClick={() => setActiveName(null)}
+            onClick={closeSection}
             className="flex w-fit items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium text-brand dark:text-brand-soft"
           >
             <ChevronLeft aria-hidden="true" className="h-4 w-4" />
@@ -1296,9 +1324,13 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             <X className="h-5 w-5" aria-hidden="true" />
           </SheetClose>
         </div>
-        <p className="px-2 font-[family-name:var(--font-heading)] text-xl font-semibold text-slate-900 dark:text-slate-50">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="px-2 font-[family-name:var(--font-heading)] text-xl font-semibold text-slate-900 focus:outline-none dark:text-slate-50"
+        >
           {getTranslatedLabel(active.name, active.label, t, active.label)}
-        </p>
+        </h2>
         <div className="flex flex-col gap-4 pb-8">
           <GroupedLinks item={active} t={t} onLinkClick={closeMenu} />
         </div>
@@ -1329,8 +1361,11 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
     return item.links ? (
       <button
         key={`${item.name}-${i}`}
+        ref={(el) => {
+          sectionRefs.current[item.name] = el;
+        }}
         type="button"
-        onClick={() => setActiveName(item.name)}
+        onClick={() => openSection(item.name)}
         className={rowCls}
       >
         {inner}
