@@ -251,11 +251,7 @@
     "languageSearch": "Dil ara",
     "languageSuggested": "Önerilen",
     "languageAll": "Tüm diller",
-    "languageNone": "Dil bulunamadı",
-    "openMenu": "Menüyü aç",
-    "closeMenu": "Menüyü kapat",
-    "toggleTheme": "Temayı değiştir",
-    "sections": "Bölümler"
+    "languageNone": "Dil bulunamadı"
   },
   "navigation": {
     "wallets": "Cüzdanlar",
@@ -361,16 +357,7 @@
       "zeroKnowledgeVsDecoys": "Sıfır bilgi kanıtları ile yanıltıcı girdilere dayalı sistemlerin karşılaştırılması"
     },
     "overview": "Genel Bakış",
-    "shop": "Mağaza",
-    "drawer": {
-      "Dashboard": "Gösterge paneli",
-      "Visualizer": "Görselleştirici",
-      "Builders": "Geliştiriciler",
-      "Bounties": "Ödüllü görevler",
-      "Explore": "Keşfet",
-      "Pages": "Sayfalar"
-    },
-    "preferences": "Tercihler"
+    "shop": "Mağaza"
   },
   "home": {
     "heroTitle": "ZecHub'a hoş geldiniz",
@@ -1384,9 +1371,8 @@
       "heading": "Okumaya devam edin",
       "previous": "Önceki",
       "next": "Sonraki",
-      "nextStep": "Sonraki adım"
-    },
-    "overview": "Genel bakış"
+    "nextStep": "Sonraki adım"
+    }
   },
   "meta": {
     "title": "ZecHub Wiki",
