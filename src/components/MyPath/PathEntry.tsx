@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Check, Compass } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Compass } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { normalizePath } from "@/lib/learningPaths";
 import type { Searcher } from "@/types";
@@ -33,43 +33,42 @@ export function PathEntry() {
   );
 }
 
-export function HomePathCard() {
+// Same look as the live-numbers strip under it (ZcashStats): one tinted box, the heading font for the label and the
+// title, plain text for the line below, and a single outlined action on the right. `className` carries the box style.
+export function HomePathCard({ className = "" }: { className?: string }) {
   const { state, ready } = useMyPath();
   const { copy, paths } = usePathCopy();
   const path = ready ? paths.find((item) => item.id === state.activePath) : undefined;
   const completed = path ? (state.completed[path.id] ?? []) : [];
   const next = path?.steps.find((step) => !completed.includes(step.href));
   return (
-    <section
-      className="mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8"
+    <div
       aria-label={copy.myPath}
+      role="region"
+      className={`flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-brand/20 bg-brand/5 p-6 dark:bg-slate-900 sm:p-8">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-            {copy.myPath}
-          </p>
-          <h2 className="mt-2 text-xl font-semibold text-slate-950 dark:text-white">
-            {path ? path.title : copy.homeHeading}
-          </h2>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">
-            {path
-              ? `${fmt(copy.homeProgress, { done: completed.length, total: path.steps.length })} · ${next ? fmt(copy.nextTitle, { title: next.title }) : copy.pathComplete}`
-              : copy.homeIntro}
-          </p>
-        </div>
-        <Link
-          href={next?.href ?? "/my-path"}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[color:color-mix(in_srgb,var(--color-brand)_75%,black)] px-5 py-2 text-sm font-semibold text-on-brand hover:bg-[color:color-mix(in_srgb,var(--color-brand)_65%,black)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          {path && next
-            ? copy.continuePath
-            : path
-              ? copy.viewPath
-              : copy.explorePaths}
-        </Link>
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 font-[family-name:var(--font-heading)] text-xs uppercase tracking-widest text-slate-700 dark:text-slate-200">
+          <Compass size={14} aria-hidden="true" />
+          {copy.myPath}
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-semibold text-slate-900 dark:text-slate-50 md:text-3xl">
+          {path ? path.title : copy.homeHeading}
+        </h2>
+        <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">
+          {path
+            ? `${fmt(copy.homeProgress, { done: completed.length, total: path.steps.length })} · ${next ? fmt(copy.nextTitle, { title: next.title }) : copy.pathComplete}`
+            : copy.homeIntro}
+        </p>
       </div>
-    </section>
+      <Link
+        href={next?.href ?? "/my-path"}
+        className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-brand/60 px-4 py-2 text-sm font-semibold text-brand transition-colors hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:text-brand-soft dark:focus-visible:ring-offset-slate-900 md:self-center"
+      >
+        {path && next ? copy.continuePath : path ? copy.viewPath : copy.explorePaths}
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
   );
 }
 
