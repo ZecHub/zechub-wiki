@@ -215,9 +215,28 @@ function CustomTooltip({ active, payload, label }: any) {
 function n(v: number | undefined | null): number { return v ?? 0; }
 function Stat({ label, value, accent }: { label: string; value: string | number; accent: string }) {
   return (
-    <div className="rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+    <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/75">
       <div className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</div>
       <div className="text-xl font-semibold mt-1" style={{ color: accent }}>{value}</div>
+    </div>
+  );
+}
+
+function ChainStateSkeleton() {
+  return (
+    <div role="status" aria-label="Loading chain statistics" className="min-h-screen px-4 py-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl animate-pulse space-y-5">
+        <div className="rounded-3xl border border-slate-200 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="h-8 w-48 rounded-lg bg-slate-200 dark:bg-slate-800" />
+          <div className="mt-3 h-4 w-80 max-w-full rounded bg-slate-200 dark:bg-slate-800" />
+        </div>
+        <div className="h-12 rounded-2xl border border-slate-200 bg-white/80 dark:border-slate-800 dark:bg-slate-900/70" />
+        <div className="h-[28rem] rounded-3xl border border-slate-200 bg-white/80 dark:border-slate-800 dark:bg-slate-900/70" />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, index) => <div key={index} className="h-24 rounded-2xl border border-slate-200 bg-white/80 dark:border-slate-800 dark:bg-slate-900/70" />)}
+        </div>
+      </div>
+      <span className="sr-only">Loading chain statistics…</span>
     </div>
   );
 }
@@ -248,7 +267,7 @@ export default function ChainStatePage() {
   useEffect(() => {
     if (chartId === "shielded_cb" || chartId === "nsm") setLogScale(false);
   }, [chartId]);
-  if (!data) return <div className="p-4 text-slate-300">Loading chain stats…</div>;
+  if (!data) return <ChainStateSkeleton />;
   const days = chartId === "nsm"
     ? (data.per_day || []).filter((d) => d.end >= NU7_HEIGHT)
     : (data.per_day || []);
@@ -405,10 +424,12 @@ export default function ChainStatePage() {
   })();
 
   return (
-    <div className="p-4 w-full text-slate-900 dark:text-slate-100">
-      <div className="flex items-start justify-between mb-4">
+    <div className="min-h-screen w-full bg-slate-50/60 px-3 py-4 text-slate-900 dark:bg-slate-950/30 dark:text-slate-100 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+      <div className="mb-5 flex flex-col gap-4 rounded-3xl border border-brand/15 bg-white/80 p-5 shadow-sm dark:border-brand/20 dark:bg-slate-900/70 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Chain State</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand dark:text-brand-soft">Zcash network observatory</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">Chain State</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Blocks {rangeStart.toLocaleString()} – {rangeEnd.toLocaleString()}
             <span className="mx-2">·</span>
@@ -419,7 +440,7 @@ export default function ChainStatePage() {
           href="https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/chain-state/results.json"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-slate-400 hover:text-slate-200"
+          className="inline-flex h-10 w-10 items-center justify-center self-end rounded-xl border border-slate-200 text-slate-500 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-400 dark:hover:text-brand-soft sm:self-auto"
           title="View source JSON"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -427,7 +448,7 @@ export default function ChainStatePage() {
           </svg>
         </a>
       </div>
-      <div className="flex items-center justify-between mb-2">
+      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/75 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <h2 className="text-lg font-semibold">{active.label}</h2>
           {INFO[chartId] && (
@@ -447,7 +468,7 @@ export default function ChainStatePage() {
             </div>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
             <input
               type="checkbox"
@@ -460,7 +481,7 @@ export default function ChainStatePage() {
           <select
             value={chartId}
             onChange={(e) => setChartId(e.target.value)}
-            className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100"
+            className="min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
           >
             {CHARTS.map((c) => (
               <option key={c.id} value={c.id}>{c.label}</option>
@@ -468,7 +489,7 @@ export default function ChainStatePage() {
           </select>
         </div>
       </div>
-      <div className={chartId === "nsm" ? "w-full mb-2" : "h-[340px] md:h-[450px] w-full mb-2"}>
+      <div className={`mb-5 rounded-3xl border border-slate-200 bg-white/75 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 sm:p-5 ${chartId === "nsm" ? "w-full" : "h-[340px] w-full md:h-[450px]"}`}>
         <ResponsiveContainer width="100%" height={chartId === "nsm" ? 360 : "100%"}>
           {chartId === "expiry_delta" ? (
             <BarChart data={expiryChart}>
@@ -665,7 +686,7 @@ export default function ChainStatePage() {
           </div>
         </div>
       )}
-      <h2 className="text-lg font-semibold mb-3 text-slate-900 dark:text-slate-100">Summary</h2>
+      <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-slate-100">Summary</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {active.group === "counts" && (
           <>
@@ -802,6 +823,7 @@ export default function ChainStatePage() {
           )}
         </div>
       )}
+    </div>
     </div>
   );
 }
