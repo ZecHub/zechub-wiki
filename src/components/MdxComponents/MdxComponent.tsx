@@ -421,7 +421,7 @@ const MdxComponents = {
     // Related pages: plain two-column list of links with a muted description.
     if (variant === "related") {
       return (
-        <ul className="my-6 grid list-none gap-x-8 gap-y-4 pl-0 imd:grid-cols-2 [&>li]:border-t [&>li]:border-slate-200 [&>li]:pt-3 [&>li]:text-sm [&>li]:text-slate-600 dark:[&>li]:border-white/10 dark:[&>li]:text-slate-400 [&>li>a]:block [&>li>a]:font-semibold [&>li>a]:no-underline hover:[&>li>a]:underline">
+        <ul className="my-4 grid list-none gap-x-8 gap-y-2 pl-0 imd:grid-cols-2 [&>li]:border-t [&>li]:border-slate-200 [&>li]:pt-2 [&>li>ul]:my-0 [&>li>ul]:list-none [&>li>ul]:space-y-0 [&>li>ul]:pl-0 [&>li]:text-sm [&>li]:text-slate-600 dark:[&>li]:border-white/10 dark:[&>li]:text-slate-400 [&>li>a]:block [&>li>a]:font-semibold [&>li>a]:no-underline hover:[&>li>a]:underline">
           {children}
         </ul>
       );

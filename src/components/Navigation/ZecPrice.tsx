@@ -48,7 +48,7 @@ export default function ZecPrice() {
       title="View ZEC price trend"
       aria-label="View ZEC price trend"
     >
-      <div className="hidden items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 font-[family-name:var(--font-heading)] text-sm dark:border-slate-700 md:flex">
+      <div className="hidden items-center gap-2 px-2 py-1.5 font-[family-name:var(--font-heading)] text-sm md:flex">
         <span className="font-medium text-slate-500 dark:text-slate-400">ZEC</span>
         <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">
           ${price.usd.toLocaleString("en-US", { maximumFractionDigits: 2 })}
