@@ -1,5 +1,6 @@
 import React from "react";
 import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
+import { buildNewsletterPaymentUri } from "@/lib/newsletterPaymentUri";
 
 interface QRCodeComponentProps {
   amount?: number;
@@ -13,6 +14,7 @@ interface QRCodeComponentProps {
 }
 
 const QRCodeComponent: React.FC<QRCodeComponentProps> = ({
+  amount,
   prefix,
   memo,
   encrypt,
@@ -20,40 +22,29 @@ const QRCodeComponent: React.FC<QRCodeComponentProps> = ({
   className,
   canvasRef,
 }) => {
-  const base64UrlEncode = (input: string): string => {
-    const base64Encoded = btoa(unescape(encodeURIComponent(input)));
-    return base64Encoded
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
-  };
-
-  const generateMessageLink = () => {
-    const zcashAddress =
-      "zcash:u1n6sscrlxhz8a9wlvfa076rux7q00lff48jt62kje09ds5ntynlp2hcrsf3emtprts3z59yt99cvzwvnz7lvzgrpdxqrj3kxfx98y2pt46qry87rqcfuj02x3xsj0jqqnehhzd8hy090tntqwsx8ncatsckzmnw43yqqntuv668av4vhqf2p6payrz94cstm2v465f4nllmpawp5jcat";
-    let baseAmount = 0.05; // Example base amount
-    if (encrypt) baseAmount += 0.05;
-    if (fec) baseAmount += 0.05;
-
-    const formattedAmount = baseAmount.toFixed(2);
-    const combinedInfo = `${prefix} ${encrypt ? "e1" : "e0"} ${
-      fec ? "f1" : "f0"
-    }`.trim();
-    const fullMemo = `${combinedInfo} | ${memo}`;
-    const encodedMemo = base64UrlEncode(fullMemo);
-
-    return `${zcashAddress}?amount=${formattedAmount}&memo=${encodedMemo}`;
-  };
+  let paymentUri: string;
+  try {
+    paymentUri = buildNewsletterPaymentUri({ amount, prefix, memo, encrypt, fec });
+  } catch (err) {
+    // Show why instead of a QR code that wallets would reject.
+    return (
+      <div className={`flex flex-col items-center p-4 border rounded-lg bg-white ${className}`}>
+        <p role="alert" className="text-sm text-red-600">
+          Unable to create payment request: {err instanceof Error ? err.message : String(err)}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div
       className={`flex flex-col items-center p-4 border rounded-lg bg-white ${className}`}
-      onClick={() => window.open(generateMessageLink(), "_blank")}
+      onClick={() => window.open(paymentUri, "_blank")}
     >
       {canvasRef ? (
-        <QRCodeCanvas ref={canvasRef} value={generateMessageLink()} size={180} />
+        <QRCodeCanvas ref={canvasRef} value={paymentUri} size={180} />
       ) : (
-        <QRCodeSVG value={generateMessageLink()} size={180} />
+        <QRCodeSVG value={paymentUri} size={180} />
       )}
       <p className="mt-2 text-sm text-gray-600">Tap QR to send payment</p>
     </div>
