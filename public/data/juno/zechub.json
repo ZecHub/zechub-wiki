@@ -8050,9 +8050,9 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "passed",
           "votes": {
-            "yes": "9",
+            "yes": "12",
             "no": "0",
             "abstain": "0"
           },
@@ -8089,8 +8089,8 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "3",
-            "no": "0",
+            "yes": "7",
+            "no": "1",
             "abstain": "0"
           },
           "allow_revoting": true
