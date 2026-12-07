@@ -153,9 +153,12 @@ export default function DepositCheck() {
         <div aria-live="polite" className="space-y-4 rounded-xl border border-zinc-200 dark:border-[#243040] bg-zinc-50 dark:bg-[#0f1720] px-4 py-5 imd:px-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F4B728]">Before you send shielded ZEC to {record.name}</div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className={`grid gap-3 ${record.withdrawal ? "sm:grid-cols-2" : ""}`}>
             <VerdictCard heading="Deposit shielded ZEC" icon={<ArrowDownToLine className="h-3.5 w-3.5" />} verdict={depositVerdict(record)} />
-            <VerdictCard heading="Withdraw to a shielded wallet" icon={<ArrowUpFromLine className="h-3.5 w-3.5" />} verdict={withdrawalVerdict(record)} />
+            {/* Shown only when Can I Shield sends a withdrawal summary, so an older feed never reads as "not tested". */}
+            {record.withdrawal && (
+              <VerdictCard heading="Withdraw to a shielded wallet" icon={<ArrowUpFromLine className="h-3.5 w-3.5" />} verdict={withdrawalVerdict(record)} />
+            )}
           </div>
 
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e]">The evidence</div>
