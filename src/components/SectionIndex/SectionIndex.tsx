@@ -81,7 +81,7 @@ export default function SectionIndex({ folder, roots, intro, titles = {}, enTitl
                 <li key={item}>
                   <Link
                     href={href(item)}
-                    className="group flex h-full items-baseline gap-2 rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium transition-colors hover:border-brand/60 hover:bg-brand/5 dark:border-white/10 dark:hover:border-brand/50 dark:hover:bg-brand/10"
+                    className="group flex h-full items-baseline gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium transition-colors hover:border-brand/60 hover:bg-brand/5 dark:border-white/10 dark:hover:border-brand/50 dark:hover:bg-brand/10"
                   >
                     <span className="text-[11px] tabular-nums text-slate-400 group-hover:text-brand dark:text-slate-500 dark:group-hover:text-brand-soft">
                       {String(i + 1).padStart(2, "0")}
@@ -103,7 +103,7 @@ export default function SectionIndex({ folder, roots, intro, titles = {}, enTitl
             <section
               key={section.title}
               aria-labelledby={`si-${section.title}`}
-              className="rounded-xl border border-slate-200 bg-slate-50/60 p-5 dark:border-white/10 dark:bg-white/[0.03]"
+              className="rounded-xl border border-slate-300 bg-slate-50/60 p-5 dark:border-white/10 dark:bg-white/[0.03]"
             >
               <div className="mb-3 flex items-start gap-3">
                 {Icon ? (
@@ -128,7 +128,7 @@ export default function SectionIndex({ folder, roots, intro, titles = {}, enTitl
                     >
                       <span className="min-w-0 [overflow-wrap:anywhere]">{label(item)}</span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-brand dark:text-slate-600 dark:group-hover:text-brand-soft"
+                        className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-brand dark:text-slate-600 dark:group-hover:text-brand-soft"
                         aria-hidden
                       />
                     </Link>
