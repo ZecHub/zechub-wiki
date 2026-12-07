@@ -1,0 +1,2 @@
+# Generated snapshots must hash byte-stable across platforms (finding 9).
+served-en-snapshot/*.md text eol=lf

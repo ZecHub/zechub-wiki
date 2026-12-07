@@ -267,27 +267,27 @@
     "Zakura on Akash": "Zakura a Akash"
   },
   "common": {
-    "home": "Home",
-    "about": "About",
-    "contact": "Contact",
-    "language": "Language",
-    "clickToExplore": "Click to explore →",
-    "learnMore": "Learn More",
-    "getStarted": "Get Started",
-    "readMore": "Read More",
-    "search": "Search",
-    "close": "Close",
-    "searchModalTitle": "Search ZecHub Wiki",
-    "searchHint": "Search by page title, topic, or path. Use arrow keys to choose, Enter to open.",
-    "searchNoResults": "No matching pages",
-    "searchTryDifferent": "Try shorter queries, synonyms, or different words.",
-    "searchSuggested": "Suggested pages",
-    "searchResultsLabel": "Results",
-    "skipToContent": "Skip to content",
-    "languageSearch": "Search languages",
-    "languageSuggested": "Suggested",
-    "languageAll": "All languages",
-    "languageNone": "No language found"
+    "home": "Gida",
+    "about": "Game da",
+    "contact": "Tuntuɓe mu",
+    "language": "Harshe",
+    "clickToExplore": "Danna don bincika →",
+    "learnMore": "Ƙara koyo",
+    "getStarted": "Fara",
+    "readMore": "Kara karantawa",
+    "search": "Bincika",
+    "close": "Rufe",
+    "searchModalTitle": "Bincika Wiki na ZecHub",
+    "searchHint": "Bincika ta taken shafi, batu, ko hanyar shafi. Yi amfani da maɓallan kibiya don zaɓi, sannan ka danna Enter don buɗewa.",
+    "searchNoResults": "Ba a sami shafukan da suka dace ba",
+    "searchTryDifferent": "Gwada gajerun kalmomi, makamantan kalmomi, ko wasu kalmomi.",
+    "searchSuggested": "Shafukan da aka ba da shawara",
+    "searchResultsLabel": "Sakamako",
+    "skipToContent": "Tsallake zuwa abun ciki",
+    "languageSearch": "Bincika harsuna",
+    "languageSuggested": "Waɗanda aka ba da shawara",
+    "languageAll": "Duk harsuna",
+    "languageNone": "Ba a sami harshe ba"
   },
   "navigation": {
     "wallets": "Wallets",
@@ -393,47 +393,46 @@
       "zeroKnowledgeVsDecoys": "Zero Knowledge da tsarin ɓatar da bayanai"
     },
     "overview": "Taƙaitaccen bayani",
-    "shop": "Shago",
-    "preferences": "Zaɓuɓɓuka"
+    "shop": "Shago"
   },
   "homeLanding": {
     "hero": {
-      "tagline": "The community wiki for learning, using and building with Zcash.",
-      "openSource": "Open source",
-      "communityDriven": "Community-driven",
-      "educationHub": "Education hub for Zcash"
+      "tagline": "Wikin al'umma don koyon amfani da Zcash da gina abubuwa da ita.",
+      "openSource": "Buɗaɗɗen tushe",
+      "communityDriven": "Al'umma ce ke tafiyar da shi",
+      "educationHub": "Cibiyar ilimin Zcash"
     },
     "featured": {
       "learn": {
-        "title": "Learn",
-        "description": "What Zcash is, how its privacy works, and where to start.",
+        "title": "Koyo",
+        "description": "Menene Zcash, yadda sirrin kudi (privacy) yake aiki, da inda za ku fara.",
         "links": {
-          "first": "New user guide",
-          "second": "What is Zcash?",
-          "third": "Network upgrades"
+          "first": "Jagorar sababbin masu amfani",
+          "second": "Menene Zcash?",
+          "third": "Sabunta dokokin Zcash (network upgrades)"
         }
       },
       "wallet": {
-        "title": "Pick a wallet",
-        "description": "A wallet lets you receive and spend ZEC privately.",
+        "title": "Zaɓi wallet",
+        "description": "Wallet yana ba ku damar karɓa da kashe ZEC cikin sirri.",
         "links": {
-          "first": "All wallets",
-          "second": "Mobile wallets",
-          "third": "Hardware wallets"
+          "first": "Dukkan wallets",
+          "second": "Wallets na wayar hannu",
+          "third": "Wallets na na'urar ajiya"
         }
       },
       "use": {
-        "title": "Use ZEC",
-        "description": "Get ZEC, send it, and find places that accept it.",
+        "title": "Amfani da ZEC",
+        "description": "Sami ZEC, aika shi, kuma ku nemo wuraren da ake karɓarsa.",
         "links": {
           "first": "Siyan ZEC",
           "second": "Mu'amaloli",
-          "third": "Places to spend ZEC"
+          "third": "Wuraren kashe ZEC"
         }
       },
       "build": {
-        "title": "Build",
-        "description": "Developer resources, tools and ways to contribute to the wiki.",
+        "title": "Gina",
+        "description": "Albarkatu, kayan aikin software da hanyoyin bayar da gudummawa ga wiki ga masu haɓakawa.",
         "links": {
           "first": "Masu haɓakawa",
           "second": "Zcash Devtool",
@@ -443,371 +442,371 @@
     },
     "start": {
       "title": "Fara daga nan",
-      "subtitle": "New to Zcash? Begin with these four."
+      "subtitle": "Sabon shiga Zcash? Fara da waɗannan guda huɗu."
     },
     "videos": {
-      "title": "Watch",
-      "pinnedDescription": "A short path for newcomers, in order.",
-      "latestDescription": "The latest from the ZecHub channel.",
-      "allVideos": "All videos",
-      "previous": "Previous videos",
-      "next": "Next videos",
-      "play": "Play {title}",
-      "step": "Step {number}"
+      "title": "Kallo",
+      "pinnedDescription": "Gajeriyar hanya ga sababbin masu shiga, a jere.",
+      "latestDescription": "Sabbin abubuwa daga tashar ZecHub.",
+      "allVideos": "Duk bidiyoyi",
+      "previous": "Bidiyoyin da suka gabata",
+      "next": "Bidiyoyi na gaba",
+      "play": "Kunna {title}",
+      "step": "Mataki na {number}"
     },
     "explore": {
-      "title": "More to Explore",
-      "subtitle": "Guides, research, tools and the wider Zcash community."
+      "title": "Ƙarin bincike",
+      "subtitle": "Jagorori, bincike, kayan aikin software da faɗaɗɗiyar al'ummar Zcash."
     },
     "groups": {
       "deeper": {
-        "title": "Go Deeper",
-        "subtitle": "Tutorials, guides and research for when you want more detail."
+        "title": "Ƙara zurfafa fahimta",
+        "subtitle": "Koyarwa, jagorori da bincike idan kuna son ƙarin bayani."
       },
       "tools": {
-        "title": "Tools to Try",
-        "subtitle": "Interactive tools and directories built around Zcash."
+        "title": "Kayan aikin software don gwadawa",
+        "subtitle": "Kayan aikin hulɗa da kundin adireshi da aka gina bisa Zcash."
       },
       "community": {
-        "title": "Community & Organizations",
-        "subtitle": "The people and groups behind the Zcash ecosystem."
+        "title": "Al'umma da ƙungiyoyi",
+        "subtitle": "Mutane da ƙungiyoyin da ke bayan Duniyar Zcash."
       }
     },
     "items": {
       "tutorials": {
         "title": "Koyarwa",
-        "description": "Step-by-step video tutorials"
+        "description": "Koyarwar bidiyo mataki-mataki"
       },
       "guides": {
         "title": "Jagorori",
-        "description": "Nodes, tools, DeFi and more"
+        "description": "Nodes, kayan aikin software, DeFi da ƙari"
       },
       "tech": {
         "title": "Fasahar Zcash",
-        "description": "zk-SNARKs and the protocol"
+        "description": "zk-SNARKs da ƙa'idojin tsarin"
       },
       "research": {
         "title": "Bincike",
-        "description": "Articles and research on Zcash"
+        "description": "Makaloli da bincike kan Zcash"
       },
       "privacy": {
         "title": "Kayan aikin kare sirri",
-        "description": "Tools to help protect your privacy"
+        "description": "Kayan aikin taimakawa wajen kare sirrinku"
       },
       "glossary": {
         "title": "Ma'anar kalmomi da tambayoyin da ake yawan yi",
-        "description": "Quick answers and definitions"
+        "description": "Amsoshi da ma'anoni a taƙaice"
       },
       "visualizer": {
-        "description": "Interactive tools to understand Zcash privacy technology."
+        "description": "Kayan aikin mu'amala don fahimtar fasahar sirrin kudi ta Zcash."
       },
       "map": {
-        "description": "Community-maintained map of merchants and ATMs that accept Zcash."
+        "description": "Taswirar da al'umma ke kulawa da ita, mai nuna 'yan kasuwa da ATM da ke karɓar Zcash."
       },
       "pay": {
-        "description": "A free directory of where you can pay with ZEC."
+        "description": "Jerin kyauta na wuraren da za ku iya biyan kuɗi da ZEC."
       },
       "organizations": {
         "title": "Ƙungiyoyi",
-        "description": "ZODL, Zcash Foundation, ZCG and others"
+        "description": "ZODL, Zcash Foundation, ZCG da sauransu"
       },
       "community": {
         "title": "Al'umma",
-        "description": "Links, blogs, projects, ambassadors"
+        "description": "Hanyoyin haɗi, shafukan yanar gizo, ayyuka, jakadu"
       },
       "ambassadors": {
-        "title": "Global Ambassadors",
-        "description": "Community leaders promoting Zcash education worldwide."
+        "title": "Jakadun duniya",
+        "description": "Shugabannin al'umma da ke tallata ilimin Zcash a faɗin duniya."
       },
       "hackathon": {
-        "title": "Hackathon Archive",
-        "description": "Projects submitted to the 2026 ZecHub Hackathon."
+        "title": "Rumbun tarihin hackathon",
+        "description": "Ayyukan da aka miƙa wa Gasar Hackathon ta ZecHub ta 2026."
       }
     },
     "involved": {
-      "title": "Get Involved",
-      "subtitle": "Join the DAO, meet the community and help build the wiki.",
+      "title": "Shiga cikin al'umma",
+      "subtitle": "Ku shiga DAO, ku haɗu da al'umma, kuma ku taimaka wajen gina wiki.",
       "dao": {
-        "description": "How ZecHub makes decisions, and the proposals open for a vote.",
-        "meet": "Meet the DAO",
-        "proposals": "See proposals"
+        "description": "Yadda ZecHub ke yanke shawara, da shawarwarin da ake kada ƙuri'a a kansu.",
+        "meet": "Haɗu da DAO",
+        "proposals": "Duba shawarwari"
       },
       "community": {
-        "title": "Join the community",
-        "description": "Talk with other Zcash users and follow what ZecHub is doing.",
-        "discord": "Join Discord"
+        "title": "Shiga cikin al'umma",
+        "description": "Ku tattauna da sauran masu amfani da Zcash, kuma ku bibiyi ayyukan ZecHub.",
+        "discord": "Shiga Discord"
       },
       "contribute": {
-        "title": "Help build ZecHub",
-        "description": "ZecHub is community-driven. Add content or pick up a bounty.",
+        "title": "Taimaka wajen gina ZecHub",
+        "description": "Al'umma ce ke jagorantar ZecHub. Ku ƙara abun ciki ko ku ɗauki aikin da ake bayar da lada a kansa.",
         "action": "Ba da gudummawa",
-        "support": "Support the project"
+        "support": "Tallafa wa aikin"
       }
     },
     "stats": {
-      "circulation": "Circulating supply",
-      "shielded": "Shielded supply",
-      "blocks": "Block height",
-      "maxSupply": "{percentage}% of the 21M maximum",
-      "maxSupplyAria": "{percentage}% of the 21 million maximum supply",
-      "shieldedShare": "{percentage}% of circulating supply",
-      "latestBlock": "Latest block on the Zcash mainnet"
+      "circulation": "Adadin da ke yawo",
+      "shielded": "Adadin da ke da kariya ta sirri",
+      "blocks": "Tsayin tubalin bayanai",
+      "maxSupply": "{percentage}% na mafi girman adadin 21M",
+      "maxSupplyAria": "{percentage}% na mafi girman adadin kuɗin da za a taɓa fitarwa, wato miliyan 21",
+      "shieldedShare": "{percentage}% na kuɗin da ke yawo",
+      "latestBlock": "Sabon tubalin bayanai a babban hanyar sadarwar Zcash"
     }
   },
   "home": {
-    "heroTitle": "Welcome to ZecHub",
-    "heroSubtitle": "An open source education hub for Zcash",
-    "heroDescription": "Learn about Zcash privacy technology, explore interactive visualizers, and contribute to the ecosystem",
-    "description": "ZecHub is the community-driven education hub for Zcash (ZEC), a decentralized digital currency built for censorship-resistant, secure and private payments. Zcash uses advanced zero-knowledge cryptography to enable transactions whose validity can be verified without revealing sensitive financial information. In 2026 introduced the Ironwood shielded pool, formally verified using machine-checked mathematical proofs it guarantees balance integrity. Project Tachyon is developing a proposed next-generation shielded protocol designed to dramatically improve the scalability of private payments, reduce validator state growth and advance Zcash toward fully post-quantum secure privacy.",
-    "featuredSection": "Featured Resources",
-    "latestUpdates": "Latest Updates",
-    "getInvolved": "Get Involved",
-    "exploreEcosystem": "Explore the Ecosystem",
-    "exploreZcash": "Explore Zcash",
+    "heroTitle": "Barka da zuwa ZecHub",
+    "heroSubtitle": "Cibiyar ilimi ta buɗaɗɗen tushe ta Zcash",
+    "heroDescription": "Koyi game da fasahar sirrin kudi ta Zcash, binciki masu nuna bayanai masu hulɗa, kuma ba da gudummawa ga duniyar Zcash",
+    "description": "ZecHub ita ce cibiyar ilimi ta Zcash (ZEC) wadda al'umma ke tafiyarwa, kuɗin dijital ne mai rarraba iko da aka gina don biyan kuɗi mai jure wa takunkumi, amintacce kuma mai sirri. Zcash na amfani da ƙwararriyar fasahar cryptography ta zero-knowledge don ba da damar tabbatar da ingancin mu'amaloli ba tare da bayyana muhimman bayanan kuɗi ba. A shekarar 2026, an ƙaddamar da Ironwood pool mai kariya ta sirri (shielded pool), wanda aka tabbatar da shi a hukumance ta amfani da hujjojin lissafi da na'ura ta tantance; yana tabbatar da daidaiton ma'auni. Aikin Tachyon na haɓaka wata shawarar sabuwar yarjejeniya ta kariya ta sirri da aka tsara don inganta ƙarfin sarrafa biyan kuɗi na sirri sosai, rage haɓakar bayanan validator da kuma kusantar da Zcash zuwa cikakken tsaron sirri na bayan zamanin kwamfutocin quantum.",
+    "featuredSection": "Abubuwan da aka zaɓa",
+    "latestUpdates": "Sabbin bayanai",
+    "getInvolved": "Shiga cikin al'umma",
+    "exploreEcosystem": "Binciki duniyar Zcash",
+    "exploreZcash": "Binciki Zcash",
     "cards": {
       "startHere": {
         "title": "Fara daga nan",
-        "content": "Find out what Zcash is and ZEC use cases"
+        "content": "Gano Zcash da amfanin ZEC"
       },
       "pickWallet": {
-        "title": "Pick a Wallet",
-        "content": "Wallets allow you to receive and spend Zcash privately. Some also support encrypted memos"
+        "title": "Zaɓi wallet",
+        "content": "Wallet na ba ku damar karɓa da kashe Zcash cikin sirri. Wasu kuma suna tallafa wa saƙonnin sirri da aka rufaffe"
       },
       "resources": {
-        "title": "Zcash Resources",
-        "content": "Here are guides that help users understand Zcash Full Nodes, zk-SNARKs and more"
+        "title": "Abubuwan Zcash",
+        "content": "Ga jagororin da ke taimaka wa masu amfani su fahimci Zcash Full Nodes, zk-SNARKs da ƙari"
       }
     },
     "sections": {
       "whatIsZcash": {
-        "title": "What is Zcash?",
-        "description": "It is an open-source, blockchain ledger that features a sophisticated zero-knowledge proving system. It specializes in offering a higher standard of privacy through its proving system preserving confidentiality of transaction metadata. At its core, Zcash is private data ownership that is permissionlessly transferred when transactions are made.",
-        "mainLink": "What is Zcash?",
-        "techLink": "Zcash Technology"
+        "title": "Menene Zcash?",
+        "description": "Tsarin buɗaɗɗen lamba ne na rajistar sarkar tubalan, wanda ke da ingantaccen tsarin samar da hujjojin zero-knowledge. Ya ƙware wajen samar da babban matakin sirrin kudi ta hanyar amfani da tsarin hujjojinsa don kiyaye sirrin bayanan mu'amalar kudi. A tushensa, Zcash mallakar bayanai ce ta sirri da ake turawa ba tare da izini ba yayin yin mu'amaloli.",
+        "mainLink": "Menene Zcash?",
+        "techLink": "Fasahar Zcash"
       },
       "zcashMe": {
         "title": "Zcash.me",
-        "description": "Zcash.Me is a public directory of Zcash users featuring private messaging, leaderboards, and verified users. Connect, explore, and interact with the Zcash community.",
-        "link": "Visit Zcash.Me"
+        "description": "Zcash.Me kundin jama'a ne na masu amfani da Zcash, mai ɗauke da saƙonnin sirri, allunan matsayi da masu amfani da aka tabbatar. Ku haɗu, ku bincika, kuma ku yi hulɗa da al'ummar Zcash.",
+        "link": "Ziyarci Zcash.Me"
       },
       "globalAmbassadors": {
         "title": "Zcash Global Ambassadors",
-        "description": "Zcash Global Ambassadors are community leaders dedicated to promoting privacy-focused cryptocurrency adoption and education worldwide. Each ambassador project focuses on building awareness and engagement within their respective regions.",
-        "link": "Meet the Ambassadors"
+        "description": "Jakadun Zcash na Duniya shugabannin al'umma ne da suka himmatu wajen haɓaka amfani da kuɗaɗen dijital masu mai da hankali kan sirri da ilimi a faɗin duniya. Kowanne aikin jakada yana mai da hankali kan wayar da kai da ƙarfafa hulɗa a yankunansu.",
+        "link": "Haɗu da Jakadun"
       },
       "visualizer": {
-        "title": "ZecHub Visualizer",
-        "description": "Interactive educational tools to understand Zcash privacy technology, infrastructure, and zero-knowledge proofs",
-        "link": "Open the Visualizer"
+        "title": "Mai nuna bayanai na ZecHub",
+        "description": "Kayan aikin ilimi masu hulɗa don fahimtar fasahar sirrin Zcash, kayayyakin more rayuwa da proofs na zero-knowledge",
+        "link": "Buɗe Mai nuna bayanai"
       },
       "zecMap": {
         "title": "ZecMap",
-        "description": "ZecMap is a community-maintained world map of merchants, services and ATMs that accept Zcash. Find somewhere to spend ZEC near you, or add a business you know to help grow real-world adoption.",
-        "link": "Visit ZecMap"
+        "description": "ZecMap taswirar duniya ce da al'umma ke kula da ita, wadda ke nuna 'yan kasuwa, ayyuka da ATM da ke karɓar Zcash. Ku nemo inda za ku kashe ZEC a kusa da ku, ko ku ƙara kasuwancin da kuka sani don taimakawa wajen yaɗa amfani da Zcash a zahiri.",
+        "link": "Ziyarci ZecMap"
       },
       "free2z": {
         "title": "Free2Z",
-        "description": "Free2Z is a social platform powered by Zcash. With peer-to-peer donations, a revenue sharing program, advanced creative tools and a massive online global community.",
+        "description": "Free2Z dandali ne na zamantakewa da Zcash ke ƙarfafawa. Yana da gudummawa kai tsaye tsakanin mutane, shirin raba kuɗin shiga, kayan aikin ƙirƙira na ci gaba da babbar al'umma ta duniya a intanet.",
         "link": "Free2Z"
       },
       "payWithZcash": {
-        "title": "Pay with Zcash",
-        "description": "This website is an answer to the question: Where can I pay with Zcash? The directory is free to use. The items listed are for informational purposes only, and not endorsements of any kind. Enjoy!",
+        "title": "Biya da Zcash",
+        "description": "Wannan gidan yanar gizon amsa ce ga tambayar: A ina zan iya biya da Zcash? Kundin bayanan kyauta ne don amfani. An jera abubuwan ne don sanarwa kawai, kuma ba tallatawa ba ne ta kowace hanya. Ku ji daɗi!",
         "mainLink": "paywithz.cash",
         "mapLink": "SPEDN"
       },
       "hackathon": {
-        "title": "ZecHub Hackathon Archive",
-        "description": "The 2026 ZecHub Hackathon has ended. Explore the projects submitted across Infrastructure, Games, FROST, Zcash Login, and Accounting.",
-        "mainLink": "View projects"
+        "title": "Rumbun tarihin gasar ƙirƙira ta ZecHub",
+        "description": "Gasar ƙirƙira ta ZecHub ta 2026 ta ƙare. Ku binciki ayyukan da aka gabatar a fannoni kamar Kayan more rayuwa, Wasanni, FROST, Shiga Zcash da Lissafin kuɗi.",
+        "mainLink": "Duba ayyuka"
       }
     },
     "explore": {
-      "startHere": "Start_Here",
+      "startHere": "Fara_daga_nan",
       "tutorials": "Koyarwa",
-      "usingZcash": "Using_Zcash",
+      "usingZcash": "Amfani_da_Zcash",
       "guides": "Jagorori",
-      "zcashTech": "Zcash_Tech",
-      "organizations": "Zcash_Organizations",
-      "community": "Zcash_Community",
+      "zcashTech": "Fasahar Zcash",
+      "organizations": "Ƙungiyoyin Zcash",
+      "community": "Al'ummar Zcash",
       "zkavClub": "ZKAV_Club",
-      "privacyTools": "Privacy_Tools",
+      "privacyTools": "Kayan aikin kare sirri",
       "research": "Bincike",
-      "glossary": "Glossary_and_FAQs",
+      "glossary": "Ma'anar kalmomi da tambayoyin da ake yawan yi",
       "contribute": "Ba da gudummawa"
     }
   },
   "footer": {
-    "description": "An open source education hub for Zcash",
-    "quickLinks": "Quick Links",
-    "resources": "Resources",
+    "description": "Cibiyar ilimi ta buɗaɗɗen tushe don Zcash",
+    "quickLinks": "Hanyoyin haɗi cikin sauri",
+    "resources": "Albarkatu",
     "community": "Al'umma",
-    "followUs": "Follow Us",
-    "allRightsReserved": "All rights reserved",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service"
+    "followUs": "Ku biyo mu",
+    "allRightsReserved": "An kiyaye duk haƙƙoƙi",
+    "privacyPolicy": "Manufar sirri",
+    "termsOfService": "Sharuɗɗan Amfani"
   },
   "visualizer": {
-    "title": "Zcash Visualizers",
-    "description": "Interactive educational tools to understand Zcash privacy technology, infrastructure, and zero-knowledge proofs",
-    "playAll": "Play All Visualizers",
-    "basic": "Basic",
-    "basicDescription": "Foundational concepts and essential features of Zcash",
-    "advanced": "Advanced",
-    "advancedDescription": "Deep technical dives into cryptography, consensus, and infrastructure",
-    "contributors": "Contributors",
-    "contributorsDescription": "Ways to contribute to the Zcash ecosystem and earn rewards",
-    "beginnerQuiz": "Beginner Quiz",
-    "intermediateQuiz": "Intermediate Quiz",
-    "contributorsQuiz": "Contributors Quiz",
-    "autoPlayNote": "Each visualizer runs automatically. Use controls to navigate or pause.",
+    "title": "Masu nuna bayanai na Zcash",
+    "description": "Kayan aikin koyarwa masu hulɗa don fahimtar fasahar sirrin kudi ta Zcash, ababen more rayuwarta, da hujjojin zero-knowledge (zero-knowledge proofs)",
+    "playAll": "Kunna duk masu nuna bayanai",
+    "basic": "Na asali",
+    "basicDescription": "Tushen fahimta da muhimman fasalolin Zcash",
+    "advanced": "Na ci gaba",
+    "advancedDescription": "Zurfin bincike kan sirrantarwa, yarjejeniyar nodes, da ababen more rayuwa",
+    "contributors": "Masu bayar da gudummawa",
+    "contributorsDescription": "Hanyoyin bayar da gudummawa ga duniyar Zcash da samun lada",
+    "beginnerQuiz": "Tambayoyi ga masu farawa",
+    "intermediateQuiz": "Tambayoyi na matsakaici",
+    "contributorsQuiz": "Tambayoyi ga masu bayar da gudummawa",
+    "autoPlayNote": "Kowane mai nuna bayanai yana aiki kai tsaye. Ku yi amfani da sarrafawa don kewaya ko dakatarwa.",
     "wallets": {
-      "title": "Introduction to Zcash Wallets",
-      "description": "Providing Shielded Functionality"
+      "title": "Gabatarwa ga Wallets na Zcash",
+      "description": "Samar da Ayyukan Kariya ta Sirri"
     },
     "pools": {
-      "title": "Value Pools & Address Types",
-      "description": "Explore Zcash privacy pools and address types"
+      "title": "Rukunin Ƙimar Kuɗi da Nau'ikan Adireshi",
+      "description": "Bincika rukunin sirrin kudi na Zcash da nau'ikan adireshi"
     },
     "payWith": {
-      "title": "Pay with Zcash",
-      "description": "Discover where and how to use ZEC for private payments"
+      "title": "Biya da Zcash",
+      "description": "Gano wurare da hanyoyin amfani da ZEC don biyan kuɗi cikin sirri"
     },
     "dex": {
-      "title": "Zcash Exchanges (DEX)",
-      "description": "Permissionless, censorship-resistant access to ZEC using decentralized exchanges"
+      "title": "Dandalin Musayar Zcash (DEX)",
+      "description": "Samun ZEC ba tare da izini ba kuma ba tare da takunkumi ba ta amfani da dandalan musayar kuɗaɗe masu rarraba iko"
     },
     "hashFunction": {
-      "title": "Hash Functions",
-      "description": "What is a Hash Function?"
+      "title": "Ayyukan Hash",
+      "description": "Menene Aikin Hash?"
     },
     "blockchain": {
-      "title": "Zcash Blockchain Fundamentals",
-      "description": "Understanding Zcash Blockchain Foundation"
+      "title": "Tushen Sarkar Tubalan Zcash",
+      "description": "Fahimtar Tushen Sarkar Tubalan Zcash"
     },
     "zkproof": {
       "title": "zk-SNARKs",
-      "description": "Interactive demonstration of shielded transactions"
+      "description": "Nunin mu'amalolin kudi masu kariya ta sirri mai hulɗa"
     },
     "keys": {
-      "title": "Zcash Keys",
-      "description": "Understanding Zcash Keys"
+      "title": "Maɓallan Zcash",
+      "description": "Fahimtar Maɓallan Zcash"
     },
     "infrastructure": {
-      "title": "Zcash Infrastructure",
-      "description": "How Zcash components work together"
+      "title": "Tsarin Kayan Aikin Zcash",
+      "description": "Yadda sassan Zcash ke aiki tare"
     },
     "consensus": {
-      "title": "Consensus",
-      "description": "How do hundreds of nodes agree on chain state?"
+      "title": "Yarjejeniyar nodes",
+      "description": "Ta yaya ɗaruruwan nodes ke cimma matsaya kan yanayin chain?"
     },
     "miningHalo": {
-      "title": "Zcash Mining",
-      "description": "Understanding Equihash mining and recursive zero-knowledge proofs"
+      "title": "Hakar kudaden dijital na Zcash",
+      "description": "Fahimtar hakar Equihash da zero-knowledge proofs masu maimaituwa"
     },
     "privacyUseCases": {
-      "title": "Privacy Use Cases",
-      "description": "Real-world applications of privacy technology on Zcash"
+      "title": "Amfanin sirrin kudi",
+      "description": "Aikace-aikacen fasahar sirri a Zcash a zahiri"
     },
     "governance": {
-      "title": "Governance & Dev Fund",
-      "description": "Community-driven development and decentralized decision making"
+      "title": "Tsarin tafiyar da mulki da Asusun Ci Gaba",
+      "description": "Ci gaban da al'umma ke jagoranta da yanke shawara ta rarraba iko"
     },
     "bounties": {
-      "title": "ZecHub Bounties",
-      "description": "Contribute to ZecHub and earn ZEC"
+      "title": "Kyaututtukan ZecHub",
+      "description": "Ba da gudummawa ga ZecHub kuma ku sami ZEC"
     },
     "daoProposal": {
-      "title": "DAO Proposals",
-      "description": "Step-by-step guide to creating a ZecHub DAO governance proposal"
+      "title": "Shawarwarin DAO",
+      "description": "Jagora mataki-mataki don ƙirƙirar shawarar tsarin tafiyar da mulkin ZecHub DAO"
     },
     "communityGrants": {
       "title": "Zcash Community Grants",
-      "description": "Funding for Zcash ecosystem projects"
+      "description": "Tallafin kuɗi don ayyukan duniyar Zcash"
     },
     "coinholderGrants": {
-      "title": "Coinholder Directed Grants",
-      "description": "Retroactive funding directed by ZEC holders"
+      "title": "Tallafin da masu riƙe da ZEC ke zaɓa bayan kammala aiki",
+      "description": "Tallafin da masu riƙe da ZEC ke zaɓa bayan kammala aiki"
     },
     "openSource": {
-      "title": "Open Source Repositories",
-      "description": "Contribute to Zcash open source projects"
+      "title": "Rumbunan adana lambar tushe mai buɗewa",
+      "description": "Ba da gudummawa ga ayyukan Zcash na lambar tushe mai buɗewa"
     }
   },
   "wallets": {
-    "title": "Zcash Wallets",
-    "description": "Choose a wallet that fits your needs",
-    "desktopWallets": "Desktop Wallets",
-    "mobileWallets": "Mobile Wallets",
-    "hardwareWallets": "Hardware Wallets",
-    "webWallets": "Web Wallets",
-    "features": "Features",
-    "download": "Download",
-    "visitWebsite": "Visit Website",
-    "filters": "Filters",
-    "close": "Close",
-    "clearAll": "Clear all",
-    "showWallets": "Show {count} wallets",
-    "showWallet": "Show 1 wallet",
-    "walletCount": "{count} wallets",
-    "walletCountOne": "1 wallet",
-    "activeCount": "{count} active",
-    "savedReview": "We saved your review!",
-    "errorGettingLikes": "Error getting likes:",
-    "errorUpdatingRating": "Error updating rating:",
-    "betaTitle": "Beta wallets",
-    "betaNote": "Test releases. Expect rough edges and use small amounts.",
-    "transparentOnlyTitle": "Transparent-only wallets",
-    "transparentOnlyNote": "These wallets only support transparent ZEC, which does not hide transaction details.",
-    "nymMixnetTitle": "Nym Mixnet support",
-    "nymMixnetNote": "Wallets that support routing Zcash traffic through the Nym mixnet.",
+    "title": "Wallets na Zcash",
+    "description": "Zaɓi wallet da ya dace da bukatunku",
+    "desktopWallets": "Wallets na kwamfuta",
+    "mobileWallets": "Wallets na wayar hannu",
+    "hardwareWallets": "Wallets na na'urar ajiya",
+    "webWallets": "Wallets na yanar gizo",
+    "features": "Fasali",
+    "download": "Sauke",
+    "visitWebsite": "Ziyarci gidan yanar gizo",
+    "filters": "Matatun zaɓi",
+    "close": "Rufe",
+    "clearAll": "Share duka",
+    "showWallets": "Nuna wallet {count}",
+    "showWallet": "Nuna wallet 1",
+    "walletCount": "Wallet {count}",
+    "walletCountOne": "Wallet 1",
+    "activeCount": "Masu aiki {count}",
+    "savedReview": "Mun adana bitar ku!",
+    "errorGettingLikes": "Kuskure wajen samun soyuwa:",
+    "errorUpdatingRating": "Kuskure wajen sabunta ƙima:",
+    "betaTitle": "Wallets na Beta",
+    "betaNote": "Gwada sigogin fitarwa. Ku sa ran samun matsaloli, kuma ku yi amfani da ƙananan kuɗaɗe.",
+    "transparentOnlyTitle": "Wallets masu tallafawa bayyanannun mu'amaloli kawai",
+    "transparentOnlyNote": "Waɗannan wallets suna tallafawa ZEC na bayyane ga jama'a kawai, wanda ba ya ɓoye bayanan mu'amalar kudi.",
+    "nymMixnetTitle": "Tallafin Nym Mixnet",
+    "nymMixnetNote": "Wallets da ke tallafawa tura zirga-zirgar Zcash ta Nym mixnet.",
     "filterInfo": {
-      "categoryTitle": "About the {category} filter",
-      "itemTitle": "About {value}",
-      "categoryFallback": "Use **{category}** to narrow the wallet list to wallets that match the options in this category. Selecting an option applies the filter, and selecting it again removes it.",
-      "itemFallback": "**{value}** is one of the **{category}** filter options. Selecting it narrows the wallet list to wallets that include this value; select it again to remove the filter.",
+      "categoryTitle": "Game da tacewar {category}",
+      "itemTitle": "Game da {value}",
+      "categoryFallback": "Ku yi amfani da **{category}** don tace jerin wallet zuwa wallet da suka dace da zaɓuɓɓukan da ke ƙarƙashin wannan rukunin. Zaɓar wani zaɓi yana kunna matatar, sannan sake zaɓarsa yana cire ta.",
+      "itemFallback": "**{value}** yana ɗaya daga cikin zaɓuɓɓukan matatar **{category}**. Zaɓarsa yana tace jerin wallet zuwa wallet da suka ƙunshi wannan ƙima; sake zaɓarsa yana cire matatar.",
       "items": {
         "Devices": {
-          "Mobile": "**Mobile** means the wallet runs as an app on a phone or tablet. Mobile wallets usually sync through a lightwallet server instead of storing the full blockchain, which makes them convenient for everyday payments.",
-          "Desktop": "**Desktop** means the wallet runs as an application on a computer. Depending on the wallet, it may sync a full node or connect to a lightwallet server."
+          "Mobile": "**Mobile** yana nufin wallet ɗin yana aiki a matsayin manhaja a waya ko kwamfutar hannu. Yawanci, wallet na Mobile yana daidaita bayanai ta uwar garken lightwallet maimakon adana cikakkiyar sarkar tubalan, wanda ke sauƙaƙa amfani da shi wajen biyan kuɗi na yau da kullum.",
+          "Desktop": "**Desktop** yana nufin wallet ɗin yana aiki a matsayin manhaja a kwamfuta. Ya danganta da wallet ɗin, yana iya daidaita bayanai ta full node ko ya haɗu da uwar garken lightwallet."
         },
         "Pools": {
-          "Orchard": "**Orchard** is Zcash's shielded pool introduced in NU5. It supports shielded transactions with the Orchard pool design and is used by wallets that offer the latest shielded features.",
-          "Transparent": "**Transparent** means the wallet supports transparent ZEC, whose transactions are visible on the public blockchain. Transparent addresses start with `t` and do not hide the sender, receiver, or amount."
+          "Orchard": "**Orchard** shi ne pool na Zcash mai kariya ta sirri da aka gabatar a NU5. Yana tallafa wa mu'amaloli masu kariya ta sirri ta amfani da tsarin pool na Orchard, kuma wallet ɗin da ke bayar da sabbin fasalolin kariya ta sirri suna amfani da shi.",
+          "Transparent": "**Bayyane ga jama'a** yana nufin wallet ɗin yana tallafa wa ZEC na bayyane, wanda mu'amalolinsa suke bayyana a sarkar tubalan ta jama'a. Adireshoshin bayyane suna farawa da `t`, kuma ba sa ɓoye mai aikawa, mai karɓa ko adadin kuɗi."
         },
         "Wallet Support": {
-          "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types."
+          "Unified Address": "**Adireshin Haɗe-haɗe (Unified Address)** wani tsarin adireshin Zcash ne da zai iya ƙunsar adireshoshin karɓa masu kariya ta sirri da na bayyane a adireshi ɗaya. Wallet ɗin da ke tallafa masa na iya amfani da adireshin karɓar da ya dace da biyan kuɗin, tare da jituwa da nau'ikan adireshi daban-daban."
         },
         "Features": {
-          "Automatic Shielding": "**Automatic Shielding** means the wallet moves transparent ZEC into a shielded pool automatically. This reduces how often funds remain visible on the public blockchain, but it does not replace your own privacy practices."
+          "Automatic Shielding": "**Kariya ta Sirri ta Atomatik (Automatic Shielding)** yana nufin wallet ɗin yana matsar da ZEC na bayyane zuwa pool mai kariya ta sirri kai tsaye. Wannan yana rage lokutan da kuɗi ke ci gaba da bayyana a sarkar tubalan ta jama'a, amma ba ya maye gurbin matakan ku na kare sirri."
         },
         "Source": {
-          "Open Source": "**Open Source** means the wallet's source code is publicly available for review and reuse. The wallet card links to the repository when one is listed.",
-          "Closed Source": "**Closed Source** means the wallet's source code is not published for public review. You can still check the wallet's website and independent reviews before using it."
+          "Open Source": "**Buɗaɗɗen Tushen Lamba (Open Source)** yana nufin ana iya samun lambar tushe ta wallet ɗin a bainar jama'a domin dubawa da sake amfani da ita. Katin wallet ɗin yana haɗa hanyar zuwa ma'ajiyar lambar idan an jera ta.",
+          "Closed Source": "**Rufaffen Tushen Lamba (Closed Source)** yana nufin ba a wallafa lambar tushe ta wallet ɗin domin jama'a su duba ta. Har yanzu za ku iya duba shafin yanar gizon wallet ɗin da ra'ayoyin masu zaman kansu kafin amfani da shi."
         }
       }
     }
   },
   "guides": {
     "title": "Jagorori",
-    "description": "Step-by-step guides for using Zcash",
-    "allGuides": "All Guides",
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "description": "Jagororin amfani da Zcash mataki-mataki",
+    "allGuides": "Dukkan Jagorori",
+    "beginner": "Mafari",
+    "intermediate": "Matsakaici",
+    "advanced": "Na gaba"
   },
   "tutorials": {
     "title": "Koyarwa",
-    "description": "Learn by doing with hands-on tutorials",
-    "watchVideo": "Watch Video",
-    "readTutorial": "Read Tutorial",
-    "duration": "Duration"
+    "description": "Koyi ta hanyar yin aiki da koyarwar da za ku aiwatar da kanku",
+    "watchVideo": "Kalli Bidiyo",
+    "readTutorial": "Karanta Koyarwa",
+    "duration": "Tsawon lokaci"
   },
   "dao": {
     "title": "ZecHub DAO",
-    "description": "Decentralized governance for ZecHub",
-    "headerTitle": "ZecHub DAO & Governance",
-    "headerDescription": "An open source educational platform where community members collaborate on creating, validating, and promoting content that supports the Zcash ecosystem",
+    "description": "Tsarin tafiyar da mulki na ZecHub",
+    "headerTitle": "ZecHub DAO da tsarin tafiyar da mulki",
+    "headerDescription": "Dandali ne na ilimi mai buɗaɗɗen lamba inda mambobin al'umma ke haɗin gwiwa wajen ƙirƙira, tantancewa, da tallata bayanai da ke tallafa wa duniyar Zcash",
     "beliefs": [
       "Privacy is a human right",
       "Education should be open-source and accessible worldwide",
@@ -831,49 +830,49 @@
         "description": "Any group can create SubDAOs to form projects, create proposals, or request Retroactive Compensation via the DAO DAO module."
       }
     ],
-    "governanceDescription": "All DAO proposals are public and transparent. Anyone can create a proposal to vote on. In support of community transparency, ZecHub DAO posts all governance proposals in the Zcash Community Forum ZecHub Governance thread.",
-    "membersTitle": "DAO Members",
-    "proposals": "Proposals",
-    "vote": "Vote",
-    "createProposal": "Create Proposal",
-    "activeProposals": "Active Proposals",
-    "pastProposals": "Past Proposals"
+    "governanceDescription": "Dukkan shawarwarin DAO na bayyane ga jama'a kuma a buɗe suke. Kowa na iya ƙirƙirar shawarar da za a kaɗa ƙuri'a a kanta. Domin tallafa wa buɗaɗɗen bayanai a cikin al'umma, ZecHub DAO na wallafa duk shawarwarin tsarin tafiyar da mulki a zaren ZecHub Governance na Dandalin tattaunawar al'umma na Zcash.",
+    "membersTitle": "Mambobin DAO",
+    "proposals": "Shawarwari",
+    "vote": "Kaɗa ƙuri'a",
+    "createProposal": "Ƙirƙiri shawara",
+    "activeProposals": "Shawarwari masu aiki",
+    "pastProposals": "Tsofaffin shawarwari"
   },
   "newsletter": {
     "title": "Jaridar labarai",
-    "description": "Stay updated with the latest Zcash news",
-    "subscribe": "Subscribe",
-    "emailPlaceholder": "Enter your email",
-    "subscribeButton": "Subscribe Now",
-    "latestIssue": "Latest Issue",
-    "archive": "Archive"
+    "description": "Ku kasance da masaniya kan sabbin labaran Zcash",
+    "subscribe": "Yi rajista",
+    "emailPlaceholder": "Shigar da imel ɗinku",
+    "subscribeButton": "Yi rajista yanzu",
+    "latestIssue": "Sabon fitowa",
+    "archive": "Rumbun ajiya"
   },
   "pages": {
     "wallets": {
       "title": "Wallets | ZecHub",
-      "noData": "No Data or Wrong file",
+      "noData": "Babu bayanai ko fayil ɗin bai dace ba",
       "bannerAlt": "wiki-banner"
     },
     "dex": {
-      "title": "Decentralised Exchanges",
-      "subtitle": "ZecHub does not endorse any particular Decentralised Exchange service, please do your own research.",
-      "centralised": "Centralised Swap platforms",
-      "centralizedTitle": "Centralized Swap Platform Listing",
+      "title": "Dandalin musayar kuɗaɗen dijital da ba na tsakiya ba",
+      "subtitle": "ZecHub ba ya amincewa da wani takamaiman dandali na musayar kuɗaɗen dijital da ba na tsakiya ba. Ku yi bincikenku da kanku.",
+      "centralised": "Dandalin swap na tsakiya",
+      "centralizedTitle": "Jerin dandalan swap na tsakiya",
       "custodial": "Dandalan musayar kuɗi masu kula da kadarori",
       "exchanges": {
-        "Near-intents": "Fast exchange with the support of NEAR. Make deposits, sell, swap including popular TRUMP, MELANIA, BERA and other memes",
-        "Nativeswap": "Native Cross-Chain Trading Without Barriers via Maya Protocol. Trade directly on-chain without bridges or wrapped tokens - enjoy industry low fees and complete asset control.",
-        "Firo DEX": "Trustless decentralized swaps using atomic swaps with FiroDEX!.",
-        "LeoDEX": "A crosschain crypto swapping interface for Maya Protocol, Thorchain, ChainFlip and Rango. BTC, ETH, RUNE, DASH, LTC & More",
-        "Bison Wallet": "Trade crypto peer-to-peer. No trading fees. No KYC.",
-        "THORSwap": "Cross-chain DEX powered by THORChain, enabling native swaps between Bitcoin, Ethereum, and other major assets without wrapped tokens.",
-        "Router Protocol": "Cross-chain liquidity transport layer that allows seamless asset and data transfer between multiple blockchains.",
-        "Peer": "Decentralized peer-to-peer exchange enabling direct crypto transactions with enhanced privacy and user control.",
-        "RocketX": "Hybrid DEX aggregator enabling cross-chain swaps across multiple blockchains with optimal routing and competitive rates.",
-        "THORChain": "Decentralized Layer 1 cross-chain exchange. Swap native assets like ZEC, BTC, and ETH directly without bridges, wrapped tokens, or intermediaries.",
-        "Loofta": "Non-custodial private payment and swap platform. Send and receive crypto privately across chains, with Zcash as the settlement layer for enhanced financial privacy."
+        "Near-intents": "Dandali mai saurin musayar kuɗi tare da tallafin NEAR. Ku saka kuɗi, ku sayar, ku yi swap, har da shahararrun TRUMP, MELANIA, BERA da sauran kuɗaɗen barkwanci.",
+        "Nativeswap": "Cinikin kuɗi tsakanin blockchain daban-daban na asali ba tare da shinge ba ta Maya Protocol. Ku yi ciniki kai tsaye a kan blockchain ba tare da gadar musayar kadarorin Blockchain ko kaddarar dijital da aka lullube ba; ku more ƙananan kuɗin sarrafa mu'amalar da ke cikin mafi ƙanƙanta a masana'antar da cikakken iko kan kadarorinku.",
+        "Firo DEX": "Swap marasa amana da rarraba iko ta amfani da atomic swaps tare da FiroDEX!.",
+        "LeoDEX": "Fuskar musayar kudaden crypto tsakanin blockchain daban-daban don Maya Protocol, Thorchain, ChainFlip da Rango. BTC, ETH, RUNE, DASH, LTC da ƙari",
+        "Bison Wallet": "Yi cinikin crypto kai tsaye tsakanin masu amfani. Babu kudin ciniki. Babu KYC.",
+        "THORSwap": "DEX tsakanin blockchain daban-daban da THORChain ke ƙarfafawa, yana ba da damar swap na asali tsakanin Bitcoin, Ethereum da sauran manyan kadarori ba tare da wrapped tokens ba.",
+        "Router Protocol": "Tsarin jigilar kuɗin shiga tsakanin blockchain daban-daban da bayanai, wanda ke ba da damar sauƙin musayar kadarori da bayanai tsakanin blockchain da yawa.",
+        "Peer": "Dandalin musayar kuɗi na kai tsaye tsakanin masu amfani, mai rarraba iko, wanda ke ba da damar mu'amalar crypto kai tsaye tare da ƙarin sirrin kudi da ikon mai amfani.",
+        "RocketX": "Mai tattara DEX mai haɗa hanyoyin musayar tsakanin blockchain daban-daban, tare da zaɓin hanya mafi kyau da farashi mai gasa.",
+        "THORChain": "Dandalin musayar kuɗi na Layer 1 mai rarraba iko tsakanin blockchain daban-daban. Yi swap da kadarori na asali kamar ZEC, BTC da ETH kai tsaye ba tare da gadoji, wrapped tokens ko masu shiga tsakani ba.",
+        "Loofta": "Dandali na biyan kudi da swap cikin sirri ba tare da mai kula da kadarori ba. Aika da karɓar crypto cikin sirri tsakanin blockchain daban-daban, tare da Zcash a matsayin hanyar daidaita mu'amaloli domin ƙara sirrin kudi."
       },
-      "disclaimer": "ZecHub does not endorse any particular exchange service, please do your own research."
+      "disclaimer": "ZecHub ba ya goyon bayan wani takamaiman dandali na cinikin kudaden dijital. Ku yi naku bincike."
     },
     "usingZcash": {
       "blockchainExplorers": {
@@ -881,503 +880,503 @@
       }
     },
     "dashboard": {
-      "title": "Dashboard | ZecHub",
+      "title": "Shafin taƙaitaccen bayani | ZecHub",
       "charts": {
-        "headerTitle": "Dashboard(s)",
-        "headerSubtitle": "Analyze Zcash network metrics and trends",
-        "shieldedNetworks": "Shielded Networks",
-        "currentYoutubeChannel": "Current YouTube Channel",
-        "totalVideos": "Total Videos",
-        "totalViews": "Total Views",
-        "mostViewed": "Most Viewed",
-        "viewsSuffix": "views",
-        "searchPlaceholder": "Search videos...",
-        "top15ByViews": "Top 15 by Views",
-        "latest15Videos": "Latest 15 Videos",
-        "sortByNewest": "↩ Sort by Newest",
-        "sortByViews": "↑ Sort by Views",
-        "top15VideosByViews": "Top 15 Videos by Views",
-        "latest15VideosSortedByViews": "Latest 15 Videos (Sorted by Views)",
+        "headerTitle": "Shafukan taƙaitaccen bayani",
+        "headerSubtitle": "Bincika ma'aunai da yanayin sadarwar Zcash",
+        "shieldedNetworks": "Hanyoyin sadarwa masu kariya ta sirri",
+        "currentYoutubeChannel": "Tashar YouTube na yanzu",
+        "totalVideos": "Jimillar bidiyoyi",
+        "totalViews": "Jimillar kallo",
+        "mostViewed": "Wanda aka fi kallo",
+        "viewsSuffix": "kallo",
+        "searchPlaceholder": "Nemo bidiyoyi...",
+        "top15ByViews": "15 mafi kallo",
+        "latest15Videos": "Sabbin bidiyoyi 15",
+        "sortByNewest": "↩ Jera bisa sabo",
+        "sortByViews": "↑ Jera bisa kallo",
+        "top15VideosByViews": "Bidiyoyi 15 mafi kallo",
+        "latest15VideosSortedByViews": "Sabbin bidiyoyi 15 (an jera bisa kallo)",
         "zcashMetrics": {
-          "title": "Zcash Metrics",
-          "loadError": "Failed to load Zcash Metrics",
-          "notAvailable": "N/A",
-          "marketCap": "Market Cap",
-          "circulation": "Circulation",
-          "marketPriceUsd": "Market Price (USD)",
-          "marketPriceBtc": "Market Price (BTC)",
-          "blocks": "Blocks",
-          "transactions24h": "24h Transactions",
-          "shieldedValue": "Shielded Value",
-          "shieldedTx24h": "Shielded TX (24h)",
+          "title": "Ma'aunin Zcash",
+          "loadError": "An kasa loda ma'aunin Zcash",
+          "notAvailable": "Babu bayani",
+          "marketCap": "Ƙimar Kasuwa",
+          "circulation": "Adadin da ke Yawo",
+          "marketPriceUsd": "Farashin Kasuwa (USD)",
+          "marketPriceBtc": "Farashin Kasuwa (BTC)",
+          "blocks": "Tubalan bayanai",
+          "transactions24h": "Mu'amaloli na Sa'o'i 24",
+          "shieldedValue": "Ƙimar da ke cikin kariya ta sirri",
+          "shieldedTx24h": "Mu'amalolin kariya ta sirri (Sa'o'i 24)",
           "saplingAbbrev": "Sap",
           "orchardAbbrev": "Orc"
         },
         "zcashChart": {
-          "title": "Analytics Charts",
-          "supplyTypeAriaLabel": "Supply type",
+          "title": "Jadawalin Binciken Bayanai",
+          "supplyTypeAriaLabel": "Nau'in Samarwa",
           "supplyOptions": {
-            "shielded": "Shielded",
-            "transparent": "Transparent",
-            "totalSupply": "Total Supply"
+            "shielded": "Mai kariya ta sirri",
+            "transparent": "Bayyane ga jama'a",
+            "totalSupply": "Jimillar Samarwa"
           }
         },
         "zcashShieldedTabs": {
-          "supply": "Supply",
-          "difficulty": "Difficulty",
-          "issuance": "Issuance",
-          "lockbox": "Lockbox",
-          "flows": "Flows",
-          "txSummary": "TX Summary",
-          "privacySet": "Privacy Set",
-          "shieldedStats": "Shielded Stats",
-          "blockFees": "Block Fees",
-          "networkSolps": "Network Solps",
-          "miningPools": "Mining Pools",
-          "halvingMeter": "Halving Meter"
+          "supply": "Samarwa",
+          "difficulty": "Wahala",
+          "issuance": "Fitarwa",
+          "lockbox": "Akwatin kulle",
+          "flows": "Gudana",
+          "txSummary": "Taƙaitaccen bayani kan TX",
+          "privacySet": "Tsarin sirrin kudi",
+          "shieldedStats": "Kididdigar Mai kariya ta sirri",
+          "blockFees": "Kudin sarrafa mu'amalar tubalin bayanai",
+          "networkSolps": "Solps na sadarwa",
+          "miningPools": "Pools na hakar kudaden dijital",
+          "halvingMeter": "Ma'aunin rage ladan toshe da rabi"
         },
         "miningPoolsChart": {
-          "title": "Mining Pool Dominance",
-          "loadError": "Failed to load Mining Pools",
-          "rangeLabel": "Range",
-          "rangeAriaLabel": "Select mining range",
-          "noData": "No mining pool data available."
+          "title": "Mamayar pool na hakar kudaden dijital",
+          "loadError": "An kasa ɗora pools na hakar kudaden dijital",
+          "rangeLabel": "Tazara",
+          "rangeAriaLabel": "Zaɓi zangon hakar kudaden dijital",
+          "noData": "Babu bayanan pool na hakar kudaden dijital."
         },
         "difficultyChart": {
-          "title": "Mining Difficulty Over Time",
-          "loadError": "Failed to load Difficulty Chart",
-          "legend": "Difficulty",
-          "seriesName": "Difficulty"
+          "title": "Wahalar hakar kudaden dijital a tsawon lokaci",
+          "loadError": "An kasa loda jadawalin wahalar hakar kudaden dijital",
+          "legend": "Wahala",
+          "seriesName": "Wahala"
         },
         "tabs": {
-          "zechubDashboard": "ZecHub Dashboard",
-          "daodaoDashboard": "DaoDao Dashboard",
-          "treasuryDashboard": "Treasury",
-          "zcgDashboard": "ZCG Dashboard",
-          "youtubeDashboard": "YouTube Dashboard"
+          "zechubDashboard": "Shafin taƙaitaccen bayani na ZecHub",
+          "daodaoDashboard": "Shafin taƙaitaccen bayani na DaoDao",
+          "treasuryDashboard": "Taskar kuɗin al'umma",
+          "zcgDashboard": "Shafin taƙaitaccen bayani na ZCG",
+          "youtubeDashboard": "Shafin taƙaitaccen bayani na YouTube"
         }
       }
     },
     "hackathon": {
-      "title": "ZecHub Hackathon",
-      "heroEyebrow": "Build · Document · Submit",
-      "heroIntro": "Build across five tracks, from infra to games, then document and demo your work. Official kickoff",
-      "heroKickoffSep": "(UTC); submissions close",
-      "countdownStartsIn": "Hackathon starts in",
-      "countdownTimeUntilClose": "Time until submissions close",
-      "countdownEnded": "Hackathon ended",
-      "days": "Days",
-      "hours": "Hours",
-      "mins": "Mins",
-      "secs": "Secs",
-      "endedNote": "This hackathon window has ended, thanks to everyone who took part.",
-      "preStarts": "Starts",
-      "preCloseSep": "(UTC). Submissions close",
-      "activeCloseOn": "Submissions close on",
-      "tracksEyebrow": "2026 event",
-      "tracksTitle": "Tracks",
-      "tracksIntro": "Align your project with a track for clarity when you submit, judges and the community use them to browse entries.",
+      "title": "Gasaar ZecHub Hackathon",
+      "heroEyebrow": "Gina · Rubuta takardu · Miƙa",
+      "heroIntro": "Ku gina a fannoni biyar, daga kayayyakin more rayuwa zuwa wasanni, sannan ku rubuta takardu ku nuna aikin ku. Ƙaddamarwa a hukumance",
+      "heroKickoffSep": "(UTC); an rufe miƙa ayyuka",
+      "countdownStartsIn": "Lokacin fara hackathon",
+      "countdownTimeUntilClose": "Lokacin da ya rage kafin rufe aika ayyuka",
+      "countdownEnded": "Hackathon ya ƙare",
+      "days": "Kwanaki",
+      "hours": "Sa'o'i",
+      "mins": "Mintuna",
+      "secs": "Daƙiƙu",
+      "endedNote": "Wannan hackathon ya ƙare, muna godiya ga duk wanda ya shiga.",
+      "preStarts": "Yana farawa",
+      "preCloseSep": "(UTC). Za a rufe aika ayyuka",
+      "activeCloseOn": "Za a rufe aika ayyuka a ranar",
+      "tracksEyebrow": "Taron 2026",
+      "tracksTitle": "Rukuni",
+      "tracksIntro": "Ku daidaita aikinku da wani rukuni don a fahimta sosai yayin aikawa; alkalai da al'umma suna amfani da su don bincika ayyukan da aka gabatar.",
       "tracks": {
         "infrastructure": {
-          "name": "Infrastructure",
-          "description": "ZSA GUI, Node Launcher, Zallet web dashboard etc."
+          "name": "Kayan more rayuwa",
+          "description": "ZSA GUI, Node Launcher, Shafin taƙaitaccen bayani na Zallet da sauransu."
         },
         "games": {
-          "name": "Games",
-          "description": "Wiki Article game similar to catfishing.net, ZEC Poker, Battleship etc."
+          "name": "Wasanni",
+          "description": "Wasan labarin Wiki mai kama da catfishing.net, ZEC Poker, Battleship da sauransu."
         },
         "frost": {
           "name": "FROST",
-          "description": "Threshold signing wallets, Shielded ZEC Escrow, Social Recovery"
+          "description": "Wallets na sa hannun haɗin gwiwa, Escrow na ZEC mai kariya ta sirri, Maido da wallet ta taimakon jama'a"
         },
         "zcashLogin": {
           "name": "Zcash Login",
-          "description": "Auth and identity flows that use Zcash primitives for sign-in or access."
+          "description": "Hanyoyin tantancewa da shaida da ke amfani da ginshiƙan Zcash don shiga ko samun dama."
         },
         "accounting": {
-          "name": "Accounting",
-          "description": "Reporting, workflows for teams handling ZEC, Payment management system."
+          "name": "Lissafin kuɗi",
+          "description": "Rahotanni da hanyoyin aiki ga ƙungiyoyin da ke sarrafa ZEC, tsarin sarrafa biyan kuɗi."
         }
       },
-      "prizesEyebrow": "Rewards",
-      "prizesTitle": "Prizes",
-      "prizePoolTitle": "25 ZEC Prize pool",
-      "prizePoolDesc": "Build, submit, and compete for the community prize pool.",
-      "devToolsEyebrow": "Start here",
-      "devToolsTitle": "Devtools & documentation",
+      "prizesEyebrow": "Lada",
+      "prizesTitle": "Kyaututtuka",
+      "prizePoolTitle": "Pool ɗin kyautar 25 ZEC",
+      "prizePoolDesc": "Ƙirƙira, miƙa, da fafatawa don samun rabon pool ɗin kyautar al'umma.",
+      "devToolsEyebrow": "Fara daga nan",
+      "devToolsTitle": "Kayan aikin masu haɓakawa da takardu",
       "devTools": {
         "quickStart": {
-          "title": "ZecHub Developer Quick Start",
-          "description": "Find the essential tools, references, and setup steps for building on Zcash."
+          "title": "Jagorar Fara Gaggawa ta Masu Haɓaka ZecHub",
+          "description": "Nemo muhimman kayan aiki, bayanai, da matakan saitawa don gina manhajoji a kan Zcash."
         }
       },
-      "openGuide": "Open guide",
-      "openDocs": "Open docs",
-      "rulesTitle": "Rules",
-      "rulesDesc": "Keep submissions fair and easy to judge.",
+      "openGuide": "Buɗe jagora",
+      "openDocs": "Buɗe takardu",
+      "rulesTitle": "Dokoki",
+      "rulesDesc": "Ku tabbatar da adalci, kuma a iya tantance aikace-aikacen cikin sauƙi.",
       "rules": {
-        "mainnet": "Projects must interact with the Zcash mainnet network.",
-        "oneProject": "Teams can submit only one final project per team.",
-        "docs": "All submissions must include clear setup and usage documentation.",
-        "openSource": "Use open-source licensing.",
-        "respect": "Respect privacy, security, and community guidelines in both code and content."
+        "mainnet": "Dole ne ayyukan su yi hulɗa da babbar hanyar sadarwar Zcash.",
+        "oneProject": "Ƙungiyoyi za su iya gabatar da aikin ƙarshe guda ɗaya kawai ga kowace ƙungiya.",
+        "docs": "Dole ne dukkan aikace-aikacen su ƙunshi takardun bayani bayyanannu kan saitawa da amfani.",
+        "openSource": "Ku yi amfani da lasisin buɗaɗɗen tushe.",
+        "respect": "Ku mutunta sirrin kudi, tsaro da ƙa'idojin al'umma a cikin lamba da bayanai."
       },
       "faqTitle": "Tambayoyin da ake Yi",
-      "faqDesc": "Quick answers before you dive in.",
+      "faqDesc": "Amsoshi masu sauri kafin ku fara zurfafa.",
       "faq": {
         "whoCanParticipate": {
-          "question": "Who can participate?",
-          "answer": "Anyone can join: developers, designers and multidisciplinary teams."
+          "question": "Wa zai iya shiga?",
+          "answer": "Kowa na iya shiga: masu haɓakawa, masu zane da ƙungiyoyin masu fannoni daban-daban."
         },
         "validSubmission": {
-          "question": "What must a valid submission include?",
-          "answer": "A working prototype, video demo, basic documentation, and an explanation of how it uses the Zcash network."
+          "question": "Me ya kamata ingantaccen aikace-aikace ya ƙunsa?",
+          "answer": "Samfurin gwaji mai aiki, bidiyon nunawa, takardun bayani na asali, da bayanin yadda yake amfani da hanyar sadarwar Zcash."
         },
         "whereSubmit": {
-          "question": "Where do we submit projects?",
-          "answer": "Share your video demo in the Zcash Discord and include any relevant repository or demo links."
+          "question": "A ina za mu aika ayyuka?",
+          "answer": "Raba bidiyon gwajin aikinka a tashar Discord ta Zcash, tare da haɗa hanyoyin haɗin ma'ajiyar lambar ko gwajin da suka dace."
         },
         "winnersSelected": {
-          "question": "How are winners selected?",
-          "answer": "A public community process is run via ZecHub DAO channels after submissions close."
+          "question": "Yaya ake zaɓar waɗanda suka yi nasara?",
+          "answer": "Ana gudanar da zaɓen jama'a ta tashoshin ZecHub DAO bayan an rufe karɓar aikace-aikace."
         },
         "whatTracks": {
-          "question": "What are the tracks?",
-          "answer": "This hackathon's themes are Infrastructure, Games, FROST, Zcash Login, and Accounting. Pick the track that best matches your build, you can still submit a project not defined within tracks."
+          "question": "Waɗanne rukunai ne ake da su?",
+          "answer": "Jigogin wannan gasar gina ayyuka su ne Kayayyakin more rayuwa, Wasanni, FROST, Shiga Zcash, da Lissafin kuɗi. Zaɓi rukunin da ya fi dacewa da aikin da kuke ginawa; har yanzu kuna iya gabatar da aikin da bai dace da kowane rukuni ba."
         }
       },
-      "submitEyebrow": "Participation",
-      "submitTitle": "How to submit",
-      "submitIntro": "Follow these five steps to get your project from idea to official entry.",
+      "submitEyebrow": "Shiga",
+      "submitTitle": "Yadda ake gabatarwa",
+      "submitIntro": "Bi waɗannan matakai biyar don mayar da ra'ayin aikinku zuwa shigarwa a hukumance.",
       "steps": {
         "build": {
-          "title": "Build your project",
-          "description": "Create a working prototype that interacts with the Zcash mainnet. Pick a track and keep a development log as you go."
+          "title": "Gina aikinku",
+          "description": "Ƙirƙiri samfurin gwaji mai aiki da ke mu'amala da babban network ɗin Zcash. Zaɓi rukuni, kuma ku riƙa rubuta bayanan ci gaban aikinku yayin da kuke ci gaba."
         },
         "record": {
-          "title": "Record a video demo",
-          "description": "Capture a short walkthrough showing your project in action. Clearly explain what it does and how it uses the Zcash network."
+          "title": "Ɗauki bidiyon gwaji",
+          "description": "Ɗauki ɗan gajeren bidiyon bayani da ke nuna yadda aikinku yake aiki. Ku bayyana a sarari abin da yake yi da yadda yake amfani da hanyar sadarwar Zcash."
         },
         "document": {
-          "title": "Document your work",
-          "description": "Write a README with setup instructions, usage notes, and your open-source license. Push everything to a public GitHub repo."
+          "title": "Rubuta bayanan aikinku",
+          "description": "Rubuta README mai ɗauke da umarnin saitawa, bayanin amfani, da lasisin buɗaɗɗen tushe. Loda komai zuwa ma'ajiyar lambar GitHub ta jama'a."
         },
         "upload": {
-          "title": "Upload your code",
-          "descPrefix": "Push your project to the",
-          "repoLabel": "Hackathon repo",
-          "descSuffix": "on GitHub so the community can review your work."
+          "title": "Loda lambar shirinku",
+          "descPrefix": "Tura aikinku zuwa",
+          "repoLabel": "Ma'ajiyar lambar hackathon",
+          "descSuffix": "a GitHub domin al'umma ta duba aikinku."
         },
         "share": {
-          "title": "Share in Discord",
-          "description": "Post your video demo in the Zcash Discord with your repo and demo links before July 15, 2026 (UTC)."
+          "title": "Raba a Discord",
+          "description": "Sanya bidiyon nunin aikinku a Discord na Zcash tare da hanyoyin haɗin ma'ajiyar lambar aikinku da nunin aikinku kafin 15 ga Yuli, 2026 (UTC)."
         }
       },
-      "deadlineLabel": "Deadline:",
-      "deadlinePrefix": "All submissions must be posted in Discord by",
-      "deadlineSuffix": ". Winners are selected via a public community vote in ZecHub DAO channels shortly after submissions close.",
-      "joinTheDiscord": "Join the Discord",
-      "previousEyebrow": "Past editions",
-      "previousTitle": "Previous hackathons",
-      "previousIntro": "Browse earlier ZecHub hackathon builds by edition. Each project card links directly to its GitHub folder for code, notes, and demos where available.",
-      "browseAllProjects": "Browse all projects",
-      "errorCouldNotLoad": "Could not load live project list",
-      "errorShowingSaved": "Showing the saved previous hackathon project list instead.",
-      "noProjects": "No project folders were returned. Open the repo tree to verify structure.",
-      "projectsArchivedOne": "{count} project archived from this edition.",
-      "projectsArchivedMany": "{count} projects archived from this edition.",
-      "buildsCount": "{count} builds",
-      "viewProject": "View project",
-      "needHelpTitle": "Need help?",
-      "needHelpDesc": "The Zcash Discord is the best place for build questions, infra tips, and hackathon chatter.",
-      "joinDiscord": "Join Discord",
-      "supportDonation": "Support with a donation",
+      "deadlineLabel": "Ƙarshen lokaci:",
+      "deadlinePrefix": "Dole ne a sanya dukkan aikace-aikacen shiga a Discord kafin",
+      "deadlineSuffix": ". Za a zaɓi waɗanda suka yi nasara ta hanyar ƙuri'ar jama'a ta al'umma a tashoshin ZecHub DAO jim kaɗan bayan an rufe karɓar aikace-aikacen shiga.",
+      "joinTheDiscord": "Shiga Discord",
+      "previousEyebrow": "Buga-bugan da suka gabata",
+      "previousTitle": "Hackathon na baya",
+      "previousIntro": "Duba ayyukan ZecHub hackathon na baya bisa bugu. Katin kowane aiki yana da hanyar haɗi kai tsaye zuwa babban fayil ɗinsa na GitHub don lamba, bayanai da nunin ayyuka idan akwai.",
+      "browseAllProjects": "Duba dukkan ayyuka",
+      "errorCouldNotLoad": "An kasa loda jerin ayyuka kai tsaye",
+      "errorShowingSaved": "Ana nuna jerin tsofaffin ayyukan hackathon da aka adana maimakon haka.",
+      "noProjects": "Ba a dawo da manyan fayilolin ayyuka ba. Buɗe bishiyar ma'ajiyar don tabbatar da tsarinta.",
+      "projectsArchivedOne": "An adana aikin {count} daga wannan bugu.",
+      "projectsArchivedMany": "An adana ayyuka {count} daga wannan bugu.",
+      "buildsCount": "Gine-gine {count}",
+      "viewProject": "Duba aikin",
+      "needHelpTitle": "Kuna buƙatar taimako?",
+      "needHelpDesc": "Discord na Zcash shi ne wuri mafi dacewa don tambayoyi game da gina manhaja, shawarwarin ababen more rayuwa, da tattaunawar hackathon.",
+      "joinDiscord": "Shiga Discord",
+      "supportDonation": "Tallafa da gudummawa",
       "popup": {
-        "liveNow": "Live Now",
-        "subtitle": "Build privacy-first applications on Zcash. Compete for prizes, earn ZEC, and shape the future of financial freedom.",
-        "prizePool": "Prize Pool",
-        "start": "Start",
-        "end": "End",
-        "learnMore": "Learn More →",
-        "dismiss": "Dismiss"
+        "liveNow": "Yana gudana yanzu",
+        "subtitle": "Gina manhajojin da ke fifita sirrin kudi a kan Zcash. Ku yi takara don samun kyaututtuka, ku sami ZEC, kuma ku tsara makomar 'yancin kuɗi.",
+        "prizePool": "Jimillar kyaututtuka",
+        "start": "Fara",
+        "end": "Ƙarshe",
+        "learnMore": "Ƙara koyo →",
+        "dismiss": "Rufe"
       }
     },
     "developers": {
-      "title": "Zcash Developer Resources",
-      "heroImageAlt": "Zcash Developer Resources",
-      "cardSectionTitle": "How would you like to get started?",
+      "title": "Albarkatun masu haɓaka Zcash",
+      "heroImageAlt": "Albarkatun masu haɓaka Zcash",
+      "cardSectionTitle": "Ta yaya kuke son farawa?",
       "cards": {
-        "learnTitle": "Learn Zcash Development",
-        "learnContent": "Explore the official documentation and learn the basics of Zcash technology.",
-        "learnButton": "Read the Docs",
-        "tutorialsTitle": "Learn Through Tutorials",
-        "tutorialsContent": "Follow step-by-step tutorials to build on Zcash, from creating wallets to integrating Zcash into your applications.",
-        "tutorialsButton": "View Tutorials",
-        "quickStartTitle": "Quick Start Guide",
-        "quickStartContent": "Get up and running with Zcash development quickly. Learn installation, configuration, and basic operations.",
-        "quickStartButton": "Quick Start Guide"
+        "learnTitle": "Koyon haɓaka manhajoji a Zcash",
+        "learnContent": "Bincika takardun hukuma ku koyi tushen fasahar Zcash.",
+        "learnButton": "Karanta takardun",
+        "tutorialsTitle": "Koyo ta hanyar koyarwa",
+        "tutorialsContent": "Bi koyarwar mataki-mataki don gina abubuwa a kan Zcash, daga ƙirƙirar wallets har zuwa haɗa Zcash cikin manhajojinku.",
+        "tutorialsButton": "Duba koyarwa",
+        "quickStartTitle": "Jagorar farawa cikin sauri",
+        "quickStartContent": "Fara haɓaka manhajoji a Zcash cikin sauri. Koyi girkawa, daidaita saituna, da ayyukan asali.",
+        "quickStartButton": "Jagorar farawa cikin sauri"
       },
-      "exploreDocsTitle": "Explore the Documentation",
-      "introductionsTitle": "Introductions",
-      "fundamentalsTitle": "Fundamentals",
-      "advancedTitle": "Advanced",
+      "exploreDocsTitle": "Bincika takardun",
+      "introductionsTitle": "Gabatarwa",
+      "fundamentalsTitle": "Muhimman abubuwa",
+      "advancedTitle": "Na ci gaba",
       "introLinks": {
-        "introToZcash": "Intro to Zcash",
-        "introToZcashDesc": "Learn about Zcash, its history, and its core principles.",
-        "introToZec": "Intro to ZEC",
-        "introToZecDesc": "Discover the use cases and benefits of ZEC, Zcash native cryptocurrency.",
-        "introToZebra": "Intro to Zebra",
-        "introToZebraDesc": "Understanding how Zebra powers the Zcash network with a modular and secure Rust-based implementation",
-        "introToLightwalletd": "Intro to Lightwalletd",
-        "introToLightwalletdDesc": "Understanding the lightwalletd project—a scalable server written in Go that efficiently serves compact blockchain data to Zcash light clients via gRPC.",
-        "zalletBook": "The Zallet Book",
-        "zalletBookDesc": "Introduction to Zallet, a full-node Zcash wallet written in Rust and designed as a replacement for the zcashd wallet.",
-        "developerResources": "Developer Resources",
-        "developerResourcesDesc": "Links to Zcash further Technical Documentation.",
+        "introToZcash": "Gabatarwa ga Zcash",
+        "introToZcashDesc": "Koyi game da Zcash, tarihinta da muhimman ƙa’idojinta.",
+        "introToZec": "Gabatarwa ga ZEC",
+        "introToZecDesc": "Gano amfanin aikace aikace da fa’idodin ZEC, kudin dijital na asali na Zcash.",
+        "introToZebra": "Gabatarwa ga Zebra",
+        "introToZebraDesc": "Fahimci yadda Zebra ke tafiyar da hanyar sadarwar Zcash ta hanyar aiwatarwa mai sassauƙa da tsaro, wadda aka gina da Rust",
+        "introToLightwalletd": "Gabatarwa ga Lightwalletd",
+        "introToLightwalletdDesc": "Fahimci aikin lightwalletd—uwar garken da aka rubuta da Go, mai iya faɗaɗawa kuma yana aika taƙaitattun bayanan blockchain ga wallets masu sauƙi na Zcash ta gRPC.",
+        "zalletBook": "Littafin Zallet",
+        "zalletBookDesc": "Gabatarwa ga Zallet, wallet na Zcash mai full node da aka rubuta da Rust kuma aka tsara don maye gurbin wallet na zcashd.",
+        "developerResources": "Albarkatun masu haɓakawa",
+        "developerResourcesDesc": "Hanyoyin haɗi zuwa ƙarin takardun fasaha na Zcash.",
         "appliedZcash": "AppliedZcash",
-        "appliedZcashDesc": "Patterns for Zcash developers to build apps from shielded notes, memos, and keys with live demos."
+        "appliedZcashDesc": "Tsarin da masu haɓaka Zcash za su bi don gina manhajoji daga bayanan kuɗi na sirri, saƙonnin sirri da maɓallai, tare da gwaje-gwaje kai tsaye."
       },
       "fundamentalsLinks": {
-        "addressEncoding": "Address Encoding",
-        "addressEncodingDesc": "Learn how Zcash addresses and keys are encoded.",
+        "addressEncoding": "Tsarin rubuta adireshi",
+        "addressEncodingDesc": "Koyi yadda ake rubuta adireshoshin Zcash da maɓallai.",
         "transactions": "Mu'amaloli",
-        "transactionsDesc": "Understand how transactions work in Zcash.",
-        "fees": "Fees",
-        "feesDesc": "Learn about transaction fees and how they are calculated.",
+        "transactionsDesc": "Fahimci yadda mu'amaloli ke aiki a Zcash.",
+        "fees": "Kudin sarrafa mu'amaloli",
+        "feesDesc": "Koyi game da kuɗin sarrafa mu'amaloli da yadda ake ƙididdige su.",
         "nodesZcashd": "Nodes (zcashd)",
-        "nodesZcashdDesc": "Set up and manage Zcash nodes using zcashd.",
+        "nodesZcashdDesc": "Kafa da sarrafa nodes na Zcash ta amfani da zcashd.",
         "nodesZebrad": "Nodes (zebrad)",
-        "nodesZebradDesc": "Explore Zebra, an alternative Zcash node implementation.",
-        "lightwalletServers": "Lightwallet Servers",
-        "lightwalletServersDesc": "Learn about lightwalletd, a lightweight Zcash wallet server.",
+        "nodesZebradDesc": "Bincika Zebra, wani madadin aiwatar da node na Zcash.",
+        "lightwalletServers": "Sabar wallet masu sauƙi",
+        "lightwalletServersDesc": "Koyi game da lightwalletd, sabar wallet mai sauƙi ta Zcash.",
         "blockExplorers": "Masu binciken block",
-        "blockExplorersDesc": "Explore Zcash blockchains using block explorers.",
+        "blockExplorersDesc": "Bincika sarkokin tubalan Zcash ta amfani da masu binciken block.",
         "shadeAgent": "Shade Agent - Notion",
-        "shadeAgentDesc": "Learn about Shade Agents—the first truly autonomous AI agents on NEAR—powered by secure TEEs and decentralized Chain Signatures to manage assets, access LLMs, and execute multichain transactions independently."
+        "shadeAgentDesc": "Koyi game da Shade Agents—wakilan AI masu cin gashin kansu na farko a NEAR—waɗanda ke amfani da amintattun TEEs da Chain Signatures masu rarraba iko don sarrafa kadarori, samun damar LLMs, da aiwatar da mu'amaloli tsakanin blockchain daban-daban da kansu."
       },
       "advancedLinks": {
-        "introToStack": "Intro to the Stack",
-        "introToStackDesc": "Understand the architecture and components of the Zcash stack.",
+        "introToStack": "Gabatarwa ga Stack",
+        "introToStackDesc": "Fahimci tsarin gine-gine da abubuwan da suka ƙunshi tsarin Zcash.",
         "zecDev": "ZecDev",
-        "zecDevDesc": "Here you will find projects, resources and tools created and maintained in the context of the (Zcash) Developer Relations Engineer grant.",
-        "zcashCommunityWishlist": "Zcash Community Wishlist",
-        "introToZingolib": "Intro to Zingolib",
-        "introToZingolibDesc": "Understanding the zingolib repository—a Rust-based API and CLI for interacting with zcashd via Lightwalletd.",
+        "zecDevDesc": "A nan za ku sami ayyuka, albarkatu da kayan aikin software da aka ƙirƙira kuma ake kula da su a matsayin wani ɓangare na tallafin Injiniyan Hulɗa da Masu Haɓakawa na (Zcash).",
+        "zcashCommunityWishlist": "Jerin Abubuwan da Al'ummar Zcash ke So",
+        "introToZingolib": "Gabatarwa ga Zingolib",
+        "introToZingolibDesc": "Fahimtar ma'ajiyar lambar zingolib—API da CLI da aka gina da Rust don hulɗa da zcashd ta Lightwalletd.",
         "webZjs": "WebZjs",
-        "webZjsDesc": "A JavaScript/TypeScript library for building Zcash-enabled web applications using WebAssembly.",
+        "webZjsDesc": "Laburaren JavaScript/TypeScript don gina manhajojin yanar gizo masu amfani da Zcash ta WebAssembly.",
         "noirWalletSdk": "Noir Wallet SDK",
-        "noirWalletSdkDesc": "TypeScript SDK and example dApp for integrating Zcash applications with the Noir Wallet browser extension.",
+        "noirWalletSdkDesc": "TypeScript SDK da misalin dApp don haɗa manhajojin Zcash da ƙarin burauzar Noir Wallet.",
         "zcashIka": "zcash-ika",
-        "zcashIkaDesc": "Split-key custody for Zcash and multi-chain agents via 2PC-MPC. On-chain spend policy, privacy attestation, ZIP 244 transaction builder.",
-        "developmentGuidelines": "Development Guidelines",
-        "developmentGuidelinesDesc": "Follow best practices for developing on Zcash.",
-        "arboristCalls": "Arborist Calls Page",
-        "arboristCallsDesc": "The Zcash Arborist Calls are bi-weekly protocol development meetings focused on tracking upcoming protocol deployment logistics, consensus node implementation issues, and protocol research."
+        "zcashIkaDesc": "Tsarin kula da kuɗi mai raba maballan sirri don Zcash da wakilan blockchain da yawa ta 2PC-MPC. Manufofin kashe kuɗi a kan blockchain, tabbacin sirri, da mai gina mu'amalolin kudi ZIP 244.",
+        "developmentGuidelines": "Jagororin Ci Gaba",
+        "developmentGuidelinesDesc": "Ku bi kyawawan ƙa'idoji don haɓakawa a kan Zcash.",
+        "arboristCalls": "Shafin Kiran Arborist Calls",
+        "arboristCallsDesc": "Taro-taron Arborist Calls na Zcash, da ake yi sau biyu a kowane wata, tarurruka ne kan haɓaka dokokin fasaha. Ana mai da hankali kan tsara ayyukan tura sabbin dokoki masu zuwa, matsalolin aiwatar da dokokin yarjejeniyar nodes, da binciken dokokin fasaha."
       },
-      "feedbackTitle": "Was this page helpful?",
-      "feedbackYes": "Yes",
-      "feedbackNo": "No",
-      "feedbackHelpful": "Thank you for your feedback! Make this page even better by answering a few questions. If you need help, you can reach out to the community on our",
-      "feedbackNotHelpful": "Sorry to hear that. Please let us know how we can improve this page. You can reach out to the community on our"
+      "feedbackTitle": "Shin wannan shafi ya taimaka?",
+      "feedbackYes": "Eh",
+      "feedbackNo": "A'a",
+      "feedbackHelpful": "Mun gode da ra'ayinku! Ku taimaka wajen inganta wannan shafi ta hanyar amsa wasu tambayoyi. Idan kuna buƙatar taimako, za ku iya tuntuɓar al'umma a",
+      "feedbackNotHelpful": "Mun yi baƙin ciki da jin haka. Ku sanar da mu yadda za mu inganta wannan shafi. Za ku iya tuntuɓar al'umma a"
     },
     "zcashProjects": {
-      "title": "Zcash Projects | ZecHub"
+      "title": "Ayyukan Zcash | ZecHub"
     },
     "visualizer": {
-      "title": "Zcash Visualizers",
+      "title": "Masu nuna bayanai na Zcash",
       "hashFunction": {
-        "title": "Hash Function Visualizer"
+        "title": "Mai nuna bayanan aikin hash"
       },
       "zcashKey": {
-        "title": "Zcash Key Visualizer"
+        "title": "Mai nuna maɓallan Zcash"
       },
       "zksnark": {
-        "title": "ZK-SNARK Proof Visualizer"
+        "title": "Mai nuna shaidar ZK-SNARK"
       },
       "sybil": {
-        "problemTitle": "The Sybil Attack Problem",
-        "problemDesc": "In a network where voting determines truth, an attacker could create millions of fake identities to outvote legitimate participants.",
-        "realUsers": "3 Real Users",
-        "vs": "vs",
-        "attacker": "1 Attacker (6 fakes)",
-        "solutionTitle": "How Zcash Prevents Sybil Attacks",
-        "powTitle": "Proof of Work",
-        "powDesc": "Mining requires real computational resources. Creating fake identities doesn't give more voting power — only real work does.",
-        "costTitle": "Economic Cost",
-        "costDesc": "Attacking the network requires massive investment in hardware and electricity, making attacks economically irrational.",
-        "insightLabel": "Key Insight:",
-        "insightDesc": "Sybil resistance ties voting power to scarce resources (computation, stake) rather than easily-created identities."
+        "problemTitle": "Matsalar harin Sybil",
+        "problemDesc": "A cikin hanyar sadarwa inda zaɓe ke ƙayyade gaskiya, maharin zai iya ƙirƙirar miliyoyin asusu na bogi domin su fi yawan mahalarta na gaskiya a zaɓe.",
+        "realUsers": "Masu amfani 3 na gaske",
+        "vs": "da",
+        "attacker": "Mahari 1 (na bogi 6)",
+        "solutionTitle": "Yadda Zcash ke hana hare-haren Sybil",
+        "powTitle": "Proof of Work [Proof of Work]",
+        "powDesc": "Hakar kudaden dijital tana buƙatar ainihin albarkatun kwamfuta. Ƙirƙirar shaidun ƙarya ba ta ƙara ƙarfin zaɓe — ainihin aiki ne kaɗai ke yi.",
+        "costTitle": "Kuɗin Tattalin Arziki",
+        "costDesc": "Harin hanyar sadarwar yana buƙatar babban jari a kayan aiki da wutar lantarki, don haka hare-haren ba sa da ma'ana ta fuskar tattalin arziki.",
+        "insightLabel": "Muhimmin abu:",
+        "insightDesc": "Tsarin hana hare-haren Sybil yana danganta ƙarfin zaɓe da albarkatun da ba su da yawa (ƙarfin kwamfuta, kuɗin da aka kulle) maimakon shaidun da ake iya ƙirƙirowa cikin sauƙi."
       },
       "saplingKey": {
-        "spendingKeyName": "Spending Key (sk)",
-        "spendingKeyDesc": "Master secret for spending",
-        "expandedSpendingKeyName": "Expanded Spending Key",
+        "spendingKeyName": "Maballin kashe kuɗi (sk)",
+        "spendingKeyDesc": "Babban sirri na kashe kuɗi",
+        "expandedSpendingKeyName": "Faɗaɗɗen maballin kashe kuɗi",
         "expandedSpendingKeyDesc": "ask, nsk, ovk",
-        "fullViewingKeyName": "Full Viewing Key (fvk)",
+        "fullViewingKeyName": "Full Viewing Key [Full Viewing Key] (fvk)",
         "fullViewingKeyDesc": "ak, nk, ovk",
         "incomingViewingKeyName": "Incoming Viewing Key (ivk)",
-        "incomingViewingKeyDesc": "View incoming transactions",
-        "diversifiedAddressName": "Diversified Address",
-        "diversifiedAddressDesc": "zs1... (unlimited per key)",
-        "derivationTitle": "Sapling Key Derivation",
-        "addressFormatTitle": "Address Format",
-        "addressFormatDesc": "78 characters, Bech32 encoding",
-        "keyFeatureTitle": "Key Feature",
-        "keyFeatureBold": "Diversified addresses",
-        "keyFeatureDesc": "— Generate unlimited unique addresses from one key"
+        "incomingViewingKeyDesc": "Duba mu'amalolin kuɗin da suka shigo",
+        "diversifiedAddressName": "Adireshin karɓar kuɗi mai bambance-bambance",
+        "diversifiedAddressDesc": "zs1... (marasa iyaka ga kowane maballi)",
+        "derivationTitle": "Samar da Maballin Sapling",
+        "addressFormatTitle": "Tsarin Adireshi",
+        "addressFormatDesc": "Haruffa 78, tsarin Bech32",
+        "keyFeatureTitle": "Babban Siffa",
+        "keyFeatureBold": "Adireshoshin karɓar kuɗi masu bambance-bambance",
+        "keyFeatureDesc": "— Samar da adireshoshi na musamman marasa iyaka daga maballi guda"
       },
       "blockAnatomy": {
-        "fieldVersion": "Version",
-        "fieldPreviousHash": "Previous Hash",
-        "fieldMerkleRoot": "Merkle Root",
-        "fieldTimestamp": "Timestamp",
-        "fieldDifficulty": "Difficulty",
+        "fieldVersion": "Siga",
+        "fieldPreviousHash": "Hash na baya",
+        "fieldMerkleRoot": "Tushen Merkle",
+        "fieldTimestamp": "Tambarin lokaci",
+        "fieldDifficulty": "Matsala",
         "fieldNonce": "Nonce",
-        "blockHeader": "Block Header",
-        "transactionList": "Transaction List",
-        "coinbaseTx": "Tx #1 (Coinbase)",
-        "merkleTree": "Merkle Tree",
-        "merkleRoot": "Merkle Root"
+        "blockHeader": "Kanun tubalin bayanai",
+        "transactionList": "Jerin mu'amaloli",
+        "coinbaseTx": "Mu'amala #1 (Coinbase)",
+        "merkleTree": "Itacen Merkle",
+        "merkleRoot": "Tushen Merkle"
       },
       "difficulty": {
-        "zcashBlockTime": "75 seconds",
-        "targetBlockTime": "Target block time",
-        "bitcoinBlockTime": "10 minutes",
-        "forComparison": "For comparison",
-        "adjustmentTitle": "Difficulty Adjustment",
-        "hashrateIncreases": "Hashrate Increases",
-        "difficultyUp": "Difficulty goes up",
-        "target": "Target: 75 sec",
-        "staysConstant": "Stays constant",
-        "hashrateDecreases": "Hashrate Decreases",
-        "difficultyDown": "Difficulty goes down",
-        "summary": "The network automatically adjusts mining difficulty to maintain consistent block times, regardless of how many miners are competing."
+        "zcashBlockTime": "Daƙiƙa 75",
+        "targetBlockTime": "Lokacin da aka ƙayyade don tubalin bayanai",
+        "bitcoinBlockTime": "Minti 10",
+        "forComparison": "Don kwatantawa",
+        "adjustmentTitle": "Daidaita wahalar hakar ma'adinai",
+        "hashrateIncreases": "Ƙarfin hash yana ƙaruwa",
+        "difficultyUp": "Wahala tana ƙaruwa",
+        "target": "Manufa: daƙiƙa 75",
+        "staysConstant": "Yana nan daram",
+        "hashrateDecreases": "Raguwar Hashrate",
+        "difficultyDown": "Wahala tana raguwa",
+        "summary": "Sadarwar tana daidaita wahalar hakar kudaden dijital kai tsaye don kiyaye tsayayyen lokacin samar da tubalin bayanai, ba tare da la’akari da yawan masu hakar ma’adinan crypto da ke fafatawa ba."
       }
     },
     "paymentProcessors": {
-      "title": "Payment Processors | ZecHub",
-      "noData": "No Data or Wrong file",
+      "title": "Masu sarrafa biyan kuɗi | ZecHub",
+      "noData": "Babu bayanai ko fayil ɗin bai dace ba",
       "bannerAlt": "wiki-banner"
     },
     "developersQuickStart": {
-      "heroBadge": "Developer Quick Start",
+      "heroBadge": "Fara gaggawa ga masu haɓaka manhaja",
       "heroTitleLine1": "Zcash Dev",
-      "heroTitleLine2": "Quick Start",
-      "heroSubtitle": "Get up and running with Zcash development. Choose your stack and follow the guide.",
-      "copy": "Copy",
-      "copied": "Copied!",
-      "onThisPage": "On this page",
-      "tocInstallingZebrad": "Installing Zebrad",
-      "tocRunningZebrad": "Running zebrad",
-      "tocConnectingLightwalletd": "Connecting with lightwalletd",
-      "installation": "Installation",
-      "configuration": "Configuration",
-      "dependencies": "Dependencies",
-      "fromSource": "From Source",
-      "alternatively": "Alternatively",
-      "manualDownload": "Manual Download",
-      "wslRecommended": "WSL (Recommended)",
-      "runningZebradHeading": "Running zebrad",
-      "initialSetup": "Initial Setup",
-      "createConfigDir": "Create Configuration Directory",
-      "startingZebrad": "Starting zebrad",
-      "commandLine": "Command Line",
-      "importantNotes": "Important Notes",
-      "noteDownloadsBlockchain": "First run downloads the entire blockchain (~250 GB)",
-      "noteInitialSync": "Initial sync can take several hours",
-      "noteKeepSecure": "Keep your zebrad.toml secure and private",
-      "connectingLightwalletdHeading": "Connecting with lightwalletd",
-      "lightwalletdInfo": "is a server that provides a lightweight interface to the Zcash blockchain, designed for mobile and desktop wallets that don't need to run a full node.",
-      "prerequisites": "Prerequisites",
-      "buildLightwalletd": "Build lightwalletd",
-      "basicSetupMainnet": "Basic Setup (Mainnet)",
-      "basicSetupTestnet": "Basic Setup (Testnet)",
-      "run": "Run",
-      "installingZaino": "Installing Zaino",
-      "zainoInfo": "is a Rust-based indexer for the Zcash blockchain. It serves both light clients (wallets that don't store the full history) and full clients / block explorers, providing access to finalized chain, the non-finalized best chain, and the mempool.",
-      "buildZaino": "Build Zaino",
-      "configure": "Configure",
-      "runZainod": "Run zainod",
-      "installingZingoCli": "Installing Zingo CLI",
-      "zingoCliInfo": "is a command-line light wallet for Zcash. v7 builds the Nym mixnet transport by default and bundles nym-proxy beside the binary. This guide covers compiling from source.",
-      "buildZingoCli": "Build Zingo CLI (v7)",
-      "running": "Running",
-      "startZingoCliDefault": "Start Zingo CLI (Default, offline)",
-      "startZingoCliCustom": "Start Zingo CLI (online via local indexer)",
-      "zingoSyncWarning": "⚠ A fresh session is offline until you grant consent (--online, --remember-online, or --server). The Nym proxy is resolved from --nym-proxy, $ZINGO_NYM_PROXY, the binary next to zingo-cli, or PATH. Sync continues after the chain tip by default. First online run performs a full sync. To build without the mixnet (offline-only): makers run-cli --nakednet --build-only.",
-      "nextStepsResources": "Next Steps & Resources",
-      "readyToBuild": "Ready to Build?",
-      "officialDocumentation": "Official Documentation",
-      "zcashDiscordCommunity": "Zcash Discord Community",
-      "githubRepositories": "GitHub Repositories",
+      "heroTitleLine2": "Fara gaggawa",
+      "heroSubtitle": "Fara haɓaka manhaja da Zcash cikin sauri. Zaɓi tsarin aikinka sannan ka bi jagorar.",
+      "copy": "Kwafa",
+      "copied": "An kwafa!",
+      "onThisPage": "A wannan shafi",
+      "tocInstallingZebrad": "Sanya Zebrad",
+      "tocRunningZebrad": "Gudanar da zebrad",
+      "tocConnectingLightwalletd": "Haɗi da lightwalletd",
+      "installation": "Sakawa",
+      "configuration": "Tsarawa",
+      "dependencies": "Abubuwan dogaro",
+      "fromSource": "Daga lambar tushe",
+      "alternatively": "A madadin haka",
+      "manualDownload": "Sauke da hannu",
+      "wslRecommended": "WSL (An ba da shawara)",
+      "runningZebradHeading": "Gudanar da zebrad",
+      "initialSetup": "Saitin farko",
+      "createConfigDir": "Ƙirƙiri kundin adireshi na saituna",
+      "startingZebrad": "Fara zebrad",
+      "commandLine": "Layukan umarni",
+      "importantNotes": "Muhimman bayanai",
+      "noteDownloadsBlockchain": "Gudanarwa ta farko tana sauke dukan sarkar tubalan (~250 GB)",
+      "noteInitialSync": "Ana fara haɗawa na farko na iya ɗaukar awanni da yawa",
+      "noteKeepSecure": "Ku kiyaye zebrad.toml a sirrance kuma cikin tsaro",
+      "connectingLightwalletdHeading": "Haɗawa da lightwalletd",
+      "lightwalletdInfo": "Sabar ce da ke samar da sauƙaƙƙen hanyar amfani da sarkar tubalan Zcash, wadda aka tsara don wallet na wayar hannu da kwamfuta waɗanda ba sa buƙatar gudanar da full node.",
+      "prerequisites": "Abubuwan da ake buƙata kafin farawa",
+      "buildLightwalletd": "Gina lightwalletd",
+      "basicSetupMainnet": "Saitin asali (Mainnet)",
+      "basicSetupTestnet": "Saitin asali (Testnet)",
+      "run": "Gudanarwa",
+      "installingZaino": "Shigar da Zaino",
+      "zainoInfo": "Manhajar tantancewa ce da aka gina da Rust don sarkar tubalan Zcash. Tana yi wa wallet na masu amfani da light client (wallets waɗanda ba sa adana cikakken tarihin) da full client / masu binciken block hidima, tana ba da damar samun chain da aka tabbatar, mafi kyawun chain da ba a tabbatar ba, da mempool.",
+      "buildZaino": "Gina Zaino",
+      "configure": "Tsarawa",
+      "runZainod": "Gudanar da zainod",
+      "installingZingoCli": "Shigar da Zingo CLI",
+      "zingoCliInfo": "Wallet ne mai sauƙi na layin umarni ne don Zcash. V7 yana gina hanyar sadarwar Nym mixnet ta hanyar tura bayanai a tsohuwa kuma yana haɗa nym-proxy kusa da binary. Wannan jagora ya ƙunshi yadda ake tattarawa daga lambar tushe.",
+      "buildZingoCli": "Gina Zingo CLI (v7)",
+      "running": "Gudanarwa",
+      "startZingoCliDefault": "Fara Zingo CLI (Tsoho, ba tare da intanet ba)",
+      "startZingoCliCustom": "Fara Zingo CLI (ta intanet ta amfani da indexer na gida)",
+      "zingoSyncWarning": "⚠ Sabon zaman ba ya da intanet har sai kun ba da izini (--online, --remember-online, ko --server). Ana gano Nym proxy daga --nym-proxy, $ZINGO_NYM_PROXY, binary da ke kusa da zingo-cli, ko PATH. Da tsoho, aiki tare yana ci gaba bayan ƙarshen chain. Gudun farko ta intanet yana aiwatar da cikakken aiki tare. Don ginawa ba tare da mixnet ba (ta layi kaɗai): makers run-cli --nakednet --build-only.",
+      "nextStepsResources": "Matakai na gaba da albarkatu",
+      "readyToBuild": "Kun shirya ginawa?",
+      "officialDocumentation": "Takardun hukuma",
+      "zcashDiscordCommunity": "Al'ummar Zcash a Discord",
+      "githubRepositories": "Ma'ajiyar lambar GitHub",
       "zcashImprovementProposals": "Shawarwarin inganta Zcash",
       "appliedZcash": "AppliedZcash",
-      "needHelp": "Need Help?",
-      "zcashCommunityForum": "Zcash Community Forum",
-      "githubIssues": "GitHub Issues",
-      "troubleshootingGuide": "Troubleshooting Guide",
+      "needHelp": "Kuna buƙatar taimako?",
+      "zcashCommunityForum": "Dandalin tattaunawar al'umma ta Zcash",
+      "githubIssues": "Matsalolin GitHub",
+      "troubleshootingGuide": "Jagorar warware matsaloli",
       "stackOverflow": "Stack Overflow",
-      "compareTitle": "Node & Client Comparison",
-      "compareLead": "The Zcash stack is made up of a few separate tools. Use this table to work out which one your project needs, then follow the matching guide below.",
-      "compareColSoftware": "Software",
-      "compareColRole": "Role",
-      "compareColLanguage": "Language",
-      "compareColPlatforms": "Platforms",
-      "compareColStatus": "Status",
-      "compareColHardware": "Hardware",
+      "compareTitle": "Kwatanta Node da Client",
+      "compareLead": "Tsarin Zcash ya ƙunshi wasu kayan aiki daban-daban. Ku yi amfani da wannan teburin don gano wanda aikinku yake buƙata, sannan ku bi jagorar da ya dace a ƙasa.",
+      "compareColSoftware": "Manhaja",
+      "compareColRole": "Matsayi",
+      "compareColLanguage": "Harshe",
+      "compareColPlatforms": "Dandamali",
+      "compareColStatus": "Matsayi",
+      "compareColHardware": "Na'ura",
       "compareColRpc": "RPC / API",
-      "compareFootnote": "zcashd reached end of life at block 3417100 on July 18, 2026 — new projects should build on the software above."
+      "compareFootnote": "An daina tallafa wa zcashd bayan tubalin bayanai na 3417100 a ranar 18 ga Yuli, 2026 — sababbin ayyuka ya kamata su dogara da manhajojin da ke sama."
     },
     "governanceHowto": {
-      "pageTitle": "ZecHub DAO Governance",
-      "pageSubtitle": "A comprehensive guide to participating in ZecHub DAO governance",
-      "stepOf": "Step {current} of {total}",
-      "firstSteps": "First Steps",
-      "firstStepsDesc": "Get set up to participate in DAO governance",
-      "draftProposal": "Draft Proposal",
-      "draftProposalDesc": "Structure and prepare your proposal for submission",
-      "submittingProposal": "Submitting Proposal",
-      "submittingProposalDesc": "Submit and promote your proposal",
-      "installKeplr": "Install Keplr Wallet",
-      "installKeplrDesc": "Set up your Keplr wallet to interact with the DAO",
-      "keplrVideoTitle": "Keplr Wallet Setup Guide",
-      "acquireJuno": "Acquire JUNO",
-      "acquireJunoDesc": "Get JUNO tokens to interact with the daodao contract. Contact core-team members for assistance.",
-      "viewOpenProposals": "View Open Proposals",
-      "viewOpenProposalsDesc": "Check out current proposals and voting opportunities",
-      "visitVotingPortal": "Visit Voting Portal",
-      "formatNote": "Format: Proposals may be written in .Md or .txt format",
-      "recommendedStructure": "Recommended 4-Stage Structure:",
-      "stageBackground": "Background",
-      "stageBackgroundDesc": "Provide some history of the general topic / service",
-      "stageWhy": "Why?",
-      "stageWhyDesc": "Present the driving reason for your proposal. May use bullet points",
-      "stageProposal": "Proposal",
-      "stageProposalDesc": "Clearly detail your proposal in full",
-      "stageAction": "Action",
-      "stageActionDesc": "What happens upon successful vote - may provide timeline of actions",
-      "getFeedback": "Get Feedback",
-      "getFeedbackDesc": "Share your draft in the ZecHub #proposals channel on Discord for early feedback",
-      "joinDiscord": "Join Discord",
-      "walkthroughTitle": "Proposal Walkthrough Video",
-      "walkthroughDesc": "Watch a full walkthrough of how to write and structure a proposal",
-      "walkthroughIframeTitle": "Proposal Walkthrough",
-      "postInDiscord": "Post in Discord",
-      "postInDiscordDesc": "Share your final proposal in #proposals and tag @core-team",
-      "openDiscord": "Open Discord",
-      "submitOnPortal": "Submit on Voting Portal",
-      "submitOnPortalDesc": "Use the official ZecHub voting site to create your proposal",
-      "submitNow": "Submit Now",
-      "loginNote": "⚠️ You need to login with either Keplr or Keplr Mobile",
-      "previous": "Previous",
-      "next": "Next"
+      "pageTitle": "Tsarin Tafiyar da Mulkin ZecHub DAO",
+      "pageSubtitle": "Cikakkiyar jagora kan shiga tsarin tafiyar da mulkin ZecHub DAO",
+      "stepOf": "Mataki na {current} cikin {total}",
+      "firstSteps": "Matakan Farko",
+      "firstStepsDesc": "Shirya kanku don shiga tsarin tafiyar da mulkin DAO",
+      "draftProposal": "Daftarin Shawara",
+      "draftProposalDesc": "Tsara shawarar ku kuma shirya ta don aikawa",
+      "submittingProposal": "Aika Shawara",
+      "submittingProposalDesc": "Aika shawarar ku kuma tallata ta",
+      "installKeplr": "Sanya Keplr Wallet",
+      "installKeplrDesc": "Shirya Keplr wallet ɗinku don hulɗa da DAO",
+      "keplrVideoTitle": "Jagorar Saita Keplr Wallet",
+      "acquireJuno": "Samo JUNO",
+      "acquireJunoDesc": "Samo kaddarorin dijital na JUNO don hulɗa da kwangilar daodao. Tuntuɓi membobin core-team don taimako.",
+      "viewOpenProposals": "Duba Buɗaɗɗun Shawarwari",
+      "viewOpenProposalsDesc": "Duba shawarwari na yanzu da damar jefa ƙuri'a",
+      "visitVotingPortal": "Ziyarci Dandalin Jefa Ƙuri'a",
+      "formatNote": "Tsari: Ana iya rubuta shawarwari a tsarin .Md ko .txt",
+      "recommendedStructure": "Tsarin Matakai 4 da aka Shawarta:",
+      "stageBackground": "Tarihin baya",
+      "stageBackgroundDesc": "Bayar da ɗan tarihin batun ko sabis ɗin gaba ɗaya",
+      "stageWhy": "Me ya sa?",
+      "stageWhyDesc": "Bayyana dalilin da ya sa kuke gabatar da shawararku. Za ku iya amfani da jerin maki",
+      "stageProposal": "Shawara",
+      "stageProposalDesc": "Bayyana shawararku dalla-dalla",
+      "stageAction": "Mataki",
+      "stageActionDesc": "Abin da zai faru idan aka amince da shawarar ta hanyar jefa ƙuri'a — za ku iya bayyana jadawalin aiwatar da matakai",
+      "getFeedback": "Sami ra'ayi",
+      "getFeedbackDesc": "Raba daftarin shawararku a tashar #proposals ta ZecHub a Discord domin samun ra'ayi tun da wuri",
+      "joinDiscord": "Shiga Discord",
+      "walkthroughTitle": "Bidiyon jagorar rubuta shawara",
+      "walkthroughDesc": "Kalli cikakken jagora kan yadda ake rubuta shawara da tsara ta",
+      "walkthroughIframeTitle": "Jagorar shawara",
+      "postInDiscord": "Wallafa a Discord",
+      "postInDiscordDesc": "Raba shawarar ƙarshe a #proposals kuma ka yi wa @core-team alama",
+      "openDiscord": "Buɗe Discord",
+      "submitOnPortal": "Miƙa a Shafin Zaɓe",
+      "submitOnPortalDesc": "Yi amfani da shafin zaɓe na ZecHub na hukuma don ƙirƙirar shawarar ka",
+      "submitNow": "Miƙa Yanzu",
+      "loginNote": "⚠️ Kana buƙatar shiga ta amfani da Keplr ko Keplr Mobile",
+      "previous": "Na Baya",
+      "next": "Na Gaba"
     },
     "sitemap": {
-      "heading": "Site Navigation",
-      "subheading": "Complete overview of all pages and resources available on the Zechub Wiki",
-      "guidesCount": "{count} guides",
+      "heading": "Kewayawa a Shafi",
+      "subheading": "Cikakken taƙaitaccen bayani kan dukkan shafuka da albarkatun da ke akwai a Zechub Wiki",
+      "guidesCount": "Jagorori {count}",
       "sections": {
-        "Pages": "Pages",
+        "Pages": "Shafuka",
         "Organizations": "Kungiyoyi",
         "Guides": "Jagorori",
         "Use Zcash": "Amfani da Zcash",
@@ -1388,15 +1387,15 @@
         "Privacy Tools": "Kayan aikin kare sirri",
         "Research": "Bincike",
         "Glossary & FAQs": "Ma'anar kalmomi da tambayoyin da ake yawan yi",
-        "Social Media": "Social Media",
+        "Social Media": "Kafofin sada zumunta",
         "ZFAV Club": "ZFAV Club",
         "Tutorials": "Koyarwa",
         "Contribute": "Ba da gudummawa"
       },
       "links": {
-        "Homepage": "Homepage",
+        "Homepage": "Shafin farko",
         "Dashboard": "Shafin taƙaitaccen bayani",
-        "Donation": "Donation",
+        "Donation": "Gudummawa",
         "Contribute": "Ba da gudummawa",
         "DAO": "DAO",
         "Developers": "Masu haɓakawa",
@@ -1404,7 +1403,7 @@
         "Wallets": "Wallets",
         "Sitemap": "Taswirar shafi",
         "Tutorials": "Koyarwa",
-        "Bounties": "Bounties",
+        "Bounties": "Kyaututtuka",
         "Buying ZEC": "Siyan ZEC",
         "Faucets": "Wuraren samun ZEC kyauta",
         "Exchanges": "Dandalan musayar kuɗaɗen dijital",
@@ -1428,125 +1427,125 @@
       }
     },
     "research": {
-      "seriesHeading": "Series",
-      "seriesSubheading": "Deep dives into core Zcash concepts",
-      "foundationsSeriesTitle": "Zcash Foundations Series",
-      "coreSeriesBadge": "Core Series",
-      "foundationsSeriesCardDescription": "Foundational articles on shielded transactions, privacy models, and protocol design.",
-      "exploreSeries": "Explore the series →",
-      "articlesHeading": "Research Articles",
-      "articlesSubheading": "Articles and notes from the ZecHub community.",
-      "foundationsSeriesDescription": "A collection of foundational articles covering Zcash shielded transactions, privacy models, protocol design, and core concepts that power the network.",
-      "tagShieldedTransactions": "Shielded Transactions",
-      "tagPrivacyModels": "Privacy Models",
-      "tagProtocolDesign": "Protocol Design",
+      "seriesHeading": "Jerin shirye-shirye",
+      "seriesSubheading": "Bincike mai zurfi kan muhimman ra’ayoyin Zcash",
+      "foundationsSeriesTitle": "Jerin shirye-shiryen Zcash Foundation",
+      "coreSeriesBadge": "Jerin muhimman batutuwa",
+      "foundationsSeriesCardDescription": "Rubuce-rubucen tushe kan mu'amaloli masu kariya ta sirri, tsarin sirri, da ƙirar ƙa'idoji.",
+      "exploreSeries": "Bincika jerin shirye-shiryen →",
+      "articlesHeading": "Makalolin bincike",
+      "articlesSubheading": "Labarai da bayanan kula daga al’ummar ZecHub.",
+      "foundationsSeriesDescription": "Tarin muhimman labarai da suka shafi mu'amaloli masu kariya ta sirri [shielded transactions] na Zcash, tsarin sirrin kudi, tsara ƙa’idojin aiki, da muhimman ra’ayoyi da ke tafiyar da cibiyar sadarwar.",
+      "tagShieldedTransactions": "Mu'amaloli Masu Kariya Ta Sirri",
+      "tagPrivacyModels": "Tsarin Sirrin Kudi",
+      "tagProtocolDesign": "Tsara Ƙa’idojin Aiki",
       "tagZeroKnowledge": "Zero Knowledge",
-      "formalVerificationSeriesTitle": "Zcash Formal Verification Series",
-      "formalVerificationSeriesCardDescription": "What formal verification is, the 2026 Orchard soundness bug, and how Ironwood answered it with a machine-checked proof.",
-      "formalVerificationSeriesDescription": "A three-part series that explains formal verification from first principles, walks through the 2026 Orchard soundness bug, and shows how Ironwood answered it with a machine-checked mathematical proof.",
-      "newSeriesBadge": "New Series"
+      "formalVerificationSeriesTitle": "Jerin Binciken Tabbatarwa Ta Hanyar Lissafi Na Zcash",
+      "formalVerificationSeriesCardDescription": "Menene tabbatarwa ta hanyar lissafi, matsalar soundness ta Orchard ta 2026, da yadda Ironwood ya amsa da proof da aka tabbatar ta na’ura.",
+      "formalVerificationSeriesDescription": "Jeri mai sassa uku da ke bayyana tabbatarwa ta hanyar lissafi tun daga tushe, ya yi bayani kan matsalar soundness ta Orchard ta 2026, sannan ya nuna yadda Ironwood ya amsa da proof na lissafi da aka tabbatar ta na’ura.",
+      "newSeriesBadge": "Sabon Jeri"
     },
-    "browseSidebar": "Open Navigation to browse the articles in this section.",
+    "browseSidebar": "Buɗe Kewayawa don bincika labaran da ke cikin wannan sashe.",
     "zcashGlobalAmbassadors": {
       "title": "Zcash Global Ambassadors",
-      "description": "Zcash Global Ambassadors are community leaders dedicated to promoting privacy-focused cryptocurrency adoption and education worldwide. Each ambassador project focuses on building awareness and engagement within their respective regions.",
-      "activeProjectsHeading": "Active Global Ambassador Projects",
-      "projectSitesHeading": "Project Sites & Blogs",
-      "followOnX": "Follow on X/BS",
-      "projectSiteLabel": "Project Site",
-      "linkLabel": "Link",
-      "footerInfo": "The Zcash Global Ambassadors program supports community-led initiatives to promote privacy-focused technology adoption. Each ambassador project operates independently while contributing to the broader Zcash ecosystem.",
-      "mapTitle": "Zcash Ambassador Map",
-      "mapSubtitle": "Community-led Zcash advocacy across {count} active communities.",
-      "globeView": "Globe view",
-      "mapView": "Map view",
-      "loadError": "Could not load ambassador data.",
+      "description": "Jakadun Zcash na duniya shugabannin al’umma ne da suka sadaukar da kansu wajen yaɗa karɓuwa da ilimi game da kudaden dijital masu mai da hankali kan sirri a faɗin duniya. Kowane aikin jakada yana mai da hankali kan wayar da kai da ƙarfafa shiga cikin yankinsa.",
+      "activeProjectsHeading": "Ayyukan Jakadun Duniya Masu Aiki",
+      "projectSitesHeading": "Shafukan Ayyuka da Blogs",
+      "followOnX": "Bi a X/BS",
+      "projectSiteLabel": "Shafin aikin",
+      "linkLabel": "Hanyar haɗi",
+      "footerInfo": "Shirin Jakadun Duniya na Zcash yana tallafa wa ayyukan da al'umma ke jagoranta don yaɗa amfani da fasahar da ke ba da fifiko ga sirrin kudi. Kowanne aikin jakada yana gudana da kansa, yayin da yake ba da gudummawa ga faɗaɗa duniyar Zcash.",
+      "mapTitle": "Taswirar Jakadun Zcash",
+      "mapSubtitle": "Tallata Zcash da al'umma ke jagoranta a cikin al'ummomi {count} masu aiki.",
+      "globeView": "Duba duniya",
+      "mapView": "Duba taswira",
+      "loadError": "An kasa loda bayanan jakadu.",
       "projects": {
-        "Zcash Korea": "Zcash community and advocacy in Korea",
-        "Zcash Russia": "Zcash community and advocacy in Russia",
-        "Zcash Arabia": "Zcash community and advocacy in Arabic-speaking region",
-        "Zcash Brazil": "Zcash community and advocacy in Brazil",
-        "Zcash Ghana": "Zcash community and advocacy in Ghana",
-        "Zcash Español": "Zcash community and advocacy in Spanish-speaking region",
-        "Zcash Nigeria": "Zcash community and advocacy in Nigeria",
-        "Zcash Ukraine": "Zcash community and advocacy in Ukraine",
-        "Zcash Turkey": "Zcash community and advocacy in Turkey",
-        "Zcash India": "Zcash community and advocacy in India",
-        "Zcash East Africa": "Zcash East Africa is dedicated to promoting digital privacy, financial freedom, and blockchain innovation through education, community events, technical workshops, and ecosystem development. The initiative aims to create a regional hub where individuals can explore privacy enhancing technologies, learn about zero knowledge proofs, and participate in the growing global Zcash network.",
-        "Zcash South Africa": "Privacy🛡️. Freedom. Zcash 🦓 Community for South African region"
+        "Zcash Korea": "Al'ummar Zcash da tallatawa a Koriya",
+        "Zcash Russia": "Al'ummar Zcash da tallatawa a Rasha",
+        "Zcash Arabia": "Al'ummar Zcash da tallatawa a yankin masu magana da Larabci",
+        "Zcash Brazil": "Al'ummar Zcash da tallatawa a Brazil",
+        "Zcash Ghana": "Al'ummar Zcash da tallatawa a Ghana",
+        "Zcash Español": "Al'ummar Zcash da tallatawa a yankin masu magana da Sifaniyanci",
+        "Zcash Nigeria": "Al'ummar Zcash da tallatawa a Najeriya",
+        "Zcash Ukraine": "Al'ummar Zcash da fafutukar kare haƙƙi a Ukraine",
+        "Zcash Turkey": "Al'ummar Zcash da fafutukar kare haƙƙi a Turkey",
+        "Zcash India": "Al'ummar Zcash da fafutukar kare haƙƙi a India",
+        "Zcash East Africa": "Zcash East Africa ta himmatu wajen haɓaka sirrin kudi na dijital, 'yancin kuɗi, da ƙirƙire-ƙirƙiren blockchain ta hanyar ilimantarwa, tarukan al'umma, bita kan fasaha, da bunƙasa duniyar Zcash. Manufar wannan shiri ita ce samar da cibiyar yanki inda mutane za su binciki fasahohin ƙara sirri, su koyi game da zero-knowledge proofs, kuma su shiga cikin babbar hanyar sadarwar Zcash ta duniya.",
+        "Zcash South Africa": "Sirri🛡️. 'Yanci. Al'ummar Zcash 🦓 ta yankin Afirka ta Kudu"
       },
-      "globeTitle": "Zcash Ambassador Globe"
+      "globeTitle": "Taswirar duniya ta jakadan Zcash"
     }
   },
   "developers": {
     "quickStart": {
-      "tableOfContents": "Table of Contents",
-      "toc1": "1. Installing Zebrad",
-      "toc2": "2. Running zebrad",
-      "toc3": "3. Connecting with lightwalletd",
-      "installingHeading": "1. Installing Zebrad",
-      "runningHeading": "2. Running zebrad",
-      "connectingHeading": "3. Connecting with lightwalletd",
-      "systemRequirements": "System Requirements",
+      "tableOfContents": "Abubuwan da ke ciki",
+      "toc1": "1. Shigar da Zebrad",
+      "toc2": "2. Gudanar da zebrad",
+      "toc3": "3. Haɗawa da lightwalletd",
+      "installingHeading": "1. Shigar da Zebrad",
+      "runningHeading": "2. Gudanar da zebrad",
+      "connectingHeading": "3. Haɗawa da lightwalletd",
+      "systemRequirements": "Abubuwan da ake buƙata na tsarin",
       "linux": "Linux",
       "ubuntuDebian": "Ubuntu/Debian:",
-      "fromSource": "From Source:",
+      "fromSource": "Daga lambar tushe:",
       "macos": "macOS",
       "homebrew": "Homebrew:",
       "windows": "Windows",
-      "importantNotes": "Important Notes",
-      "nextSteps": "Next Steps",
-      "readyToBuild": "Ready to Build?",
-      "needHelp": "Need Help?"
+      "importantNotes": "Muhimman bayanai",
+      "nextSteps": "Matakai na gaba",
+      "readyToBuild": "Kun shirya fara ginawa?",
+      "needHelp": "Kuna buƙatar taimako?"
     }
   },
   "components": {
     "newsletter": {
-      "title": "ZecHub Shielded Newsletter",
-      "subtitle": "Subscribe to updates by entering your Unified Address.",
-      "feeLine": "A one-time 0.05 ZEC subscription fee",
-      "feeLineRest": "is required to cover transaction costs.",
-      "categoryEcosystem": "Ecosystem News",
-      "categoryStats": "Network Stats",
-      "addressPlaceholder": "Enter your Zcash Unified Address",
-      "invalidAddressInline": "Invalid address. Must start with \"u\" or \"z\".",
-      "invalidAddressAlert": "Please enter a valid shielded Zcash address.",
-      "generating": "Generating...",
-      "subscribe": "Subscribe",
-      "doNotEditMemo": "Do not edit the memo generated in your wallet.",
-      "downloadQR": "Download QR Code",
-      "box1Title": "What is This Service?",
-      "box1Desc": "Receive Zcash ecosystem news and network stats directly via the Zcash network using encrypted memos.",
-      "box2Title": "How It Works",
-      "box2DescPre": "We send newsletters once per week to multiple recipients in one shielded transaction using the",
-      "box2DescPost": "RPC method.",
-      "box3Title": "How to Receive Updates",
-      "box3DescPre": "Enter your",
-      "box3DescBold": "shielded Zcash address",
-      "box3DescPost": "Weekly updates delivered on-chain. No email required.",
-      "unsubscribe": "Unsubscribe",
-      "cancelUnsubscribe": "Cancel Unsubscribe",
-      "unsubscribePlaceholder": "Enter your Unified Address to unsubscribe",
-      "confirmUnsubscribe": "Confirm Unsubscribe"
+      "title": "Jaridar labarai ta ZecHub mai kariya ta sirri",
+      "subtitle": "Ku yi rajista don samun sabuntawa ta shigar da adireshin karɓar kuɗi na haɗe wuri guda.",
+      "feeLine": "Ana buƙatar kuɗin rajista na sau ɗaya na 0.05 ZEC",
+      "feeLineRest": "don biyan kuɗin sarrafa mu'amalar.",
+      "categoryEcosystem": "Labaran duniyar Zcash",
+      "categoryStats": "Ƙididdigar sadarwa",
+      "addressPlaceholder": "Shigar da adireshin karɓar kuɗi na haɗe wuri guda na Zcash",
+      "invalidAddressInline": "Adireshin ba daidai ba ne. Dole ne ya fara da \"u\" ko \"z\".",
+      "invalidAddressAlert": "Da fatan za ku shigar da ingantaccen adireshin Zcash Mai kariya ta sirri [shielded].",
+      "generating": "Ana samarwa...",
+      "subscribe": "Yi rajista",
+      "doNotEditMemo": "Kada ku gyara sakon sirri [memo] da aka samar a cikin wallet ɗinku.",
+      "downloadQR": "Sauke lambar QR",
+      "box1Title": "Menene wannan sabis ɗin?",
+      "box1Desc": "Ku karɓi labaran duniyar Zcash da ƙididdigar sadarwa kai tsaye ta hanyar sadarwar Zcash, ta amfani da saƙonnin sirri masu rufaffen bayanai.",
+      "box2Title": "Yadda yake aiki",
+      "box2DescPre": "Muna aika jaridar labarai sau ɗaya a mako ga masu karɓa da dama a cikin mu'amalar kudi guda ɗaya mai kariya ta sirri, ta amfani da",
+      "box2DescPost": "hanyar RPC.",
+      "box3Title": "Yadda ake karɓar sabuntawa",
+      "box3DescPre": "Shigar da",
+      "box3DescBold": "adireshin Zcash Mai kariya ta sirri [shielded]",
+      "box3DescPost": "Ana isar da sabuntawa kowane mako a kan blockchain. Ba a buƙatar imel.",
+      "unsubscribe": "Cire rajista",
+      "cancelUnsubscribe": "Soke sokewa",
+      "unsubscribePlaceholder": "Shigar da Unified Address ɗinku don soke rajista",
+      "confirmUnsubscribe": "Tabbatar da soke rajista"
     },
     "aiAssistant": {
-      "copyResponse": "Copy response",
-      "copied": "Copied",
-      "copy": "Copy",
+      "copyResponse": "Kwafi amsa",
+      "copied": "An kwafa",
+      "copy": "Kwafi",
       "botName": "ZecHub AI",
-      "thinking": "ZecHub AI is thinking...",
-      "privacyNotice": "Questions are processed by OpenAI. Never share seed phrases, private keys, or wallet addresses.",
-      "clearConversation": "Clear conversation",
-      "clear": "Clear",
-      "getStarted": "Get started with a question:",
-      "sensitiveWarning": "This looks like sensitive wallet data. Never share private keys or seed phrases with any service.",
-      "inputPlaceholder": "Ask a question... (Enter to send, Shift+Enter for new line)",
-      "sendMessage": "Send message",
-      "enterHint": "Enter to send, Shift+Enter for a new line",
-      "messageTooLong": "Message too long (max {max} chars).",
-      "unknownError": "Unknown error.",
-      "serverError": "Server error {status}",
-      "somethingWrong": "Something went wrong.",
+      "thinking": "ZecHub AI na tunani...",
+      "privacyNotice": "Ana aika tambayoyi zuwa OpenAI domin sarrafawa. Kada ku taɓa raba jumlolin dawowa da wallet, maballan sirri, ko adireshoshin wallet.",
+      "clearConversation": "Share tattaunawa",
+      "clear": "Share",
+      "getStarted": "Fara da tambaya:",
+      "sensitiveWarning": "Wannan bayanan wallet masu muhimmanci ne. Kada ku taɓa raba maballan sirri ko jumlolin dawowa da wallet da kowace hidima.",
+      "inputPlaceholder": "Yi tambaya... (Latsa Enter don aikawa, Shift+Enter don sabon layi)",
+      "sendMessage": "Aika saƙo",
+      "enterHint": "Latsa Enter don aikawa, Shift+Enter don sabon layi",
+      "messageTooLong": "Saƙo ya yi tsayi sosai (mafi yawa haruffa {max}).",
+      "unknownError": "Kuskuren da ba a sani ba.",
+      "serverError": "Kuskuren uwar garke {status}",
+      "somethingWrong": "Wani abu ya yi kuskure.",
       "quickQuestions": [
         "What is Zcash?",
         "What is ZecHub?",
@@ -1563,52 +1562,52 @@
     "navigation": "Kewayawa",
     "explore": "Bincika",
     "continueReading": {
-      "heading": "Continue reading",
-      "previous": "Previous",
-      "next": "Next",
-      "nextStep": "Next step"
+      "heading": "Ci gaba da karatu",
+      "previous": "Na baya",
+      "next": "Na gaba",
+      "nextStep": "Mataki na gaba"
     }
   },
   "meta": {
     "title": "ZecHub Wiki",
-    "description": "An open source education hub for Zcash"
+    "description": "Cibiyar ilimi ta buɗaɗɗen tushe game da Zcash"
   },
   "sectionBanners": {
     "start-here": {
       "title": "Fara daga nan",
-      "sub": "Begin your Zcash learning journey"
+      "sub": "Fara koyon Zcash"
     },
     "guides": {
       "title": "Jagorori",
-      "sub": "Structured documentation for understanding Zcash protocols"
+      "sub": "Tsararren bayani don fahimtar ƙa'idojin Zcash"
     },
     "zcash-tech": {
       "title": "Fasahar Zcash",
-      "sub": "Inside the Technology Powering Zcash"
+      "sub": "Fasahar da ke tafiyar da Zcash"
     },
     "organizations": {
       "title": "Ƙungiyoyi",
-      "sub": "Structure · Governance · Contributors"
+      "sub": "Tsari · Tsarin tafiyar da mulki · Masu ba da gudummawa"
     },
     "privacy-tools": {
       "title": "Kayan aikin kare sirri",
-      "sub": "Practical privacy solutions"
+      "sub": "Mafita masu amfani don sirrin kudi"
     },
     "research": {
       "title": "Bincike",
-      "sub": "Exploring Zero-Knowledge · Privacy · Cryptography"
+      "sub": "Binciken Zero-Knowledge · Sirri · Cryptography"
     },
     "glossary": {
       "title": "Ma'anar kalmomi da tambayoyin da ake yawan yi",
-      "sub": "Definitions, answers, clarity."
+      "sub": "Ma'anoni, amsoshi, fayyacewa."
     },
     "contribute": {
       "title": "Ba da gudummawa",
-      "sub": "Write · Translate · Design · Develop"
+      "sub": "Rubutawa · Fassara · Zane · Haɓakawa"
     },
     "tutorials": {
       "title": "Koyarwa",
-      "sub": "Watch and follow along"
+      "sub": "Kallo da bi tare"
     }
   },
   "myPath": {
