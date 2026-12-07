@@ -1,0 +1,41 @@
+name: Served-EN snapshot
+
+# The pageOverrides rewrites change what English readers see, but they live in
+# THIS repo while translation staleness is tracked against the content repo.
+# The snapshot (served-en-snapshot/*.md) is the bridge. Any PR that edits an
+# override must regenerate it — this job fails otherwise, so an override edit
+# can never ship without its reader-facing English becoming visible/reviewable.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/lib/pageOverrides/**"
+      - "scripts/gen-served-en-snapshot.mjs"
+      - "scripts/served-en-manifest.json"
+      - "served-en-snapshot/**"
+  pull_request:
+    paths:
+      - "src/lib/pageOverrides/**"
+      - "scripts/gen-served-en-snapshot.mjs"
+      - "scripts/served-en-manifest.json"
+      - "served-en-snapshot/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: served-en-snapshot
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate snapshot and verify it is current
+        run: npx tsx scripts/gen-served-en-snapshot.mjs --check
