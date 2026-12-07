@@ -1624,28 +1624,28 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <Logo theme={mounted && isDark} />
           </Link>
           <TopTabs />
-          <div className="flex items-center space-x-2 md:space-x-3 shrink-0">
-            <div className="hidden min-[1180px]:flex items-center space-x-2 md:space-x-3">
-              <div className="hidden min-[1600px]:block">
-                <ZecPrice />
-              </div>
-              <LanguageSwitcher />
-            </div>
-            {/* Donate and Shop: always one click away on wide screens. Narrower screens
-                have them in the menu drawer and the footer. */}
-            <div className="hidden min-[1320px]:flex items-center gap-1">
-              <DonationBtn />
-              <IconTab href="https://zechub.store/" label="Shop" external>
-                <ShoppingBag aria-hidden="true" className="h-5 w-5" />
-              </IconTab>
-            </div>
+          <div className="flex items-center gap-1 shrink-0">
             <SearchBar
               openSearch={openSearch}
               setOpenSearch={setOpenSearch}
               searchItems={searchItems}
             />
-            <div className="flex items-center gap-1">
+            {/* Information, then pages, then tools, then the one action. */}
+            <div className="hidden min-[1600px]:flex items-center">
+              <ZecPrice />
+              <span aria-hidden="true" className="mx-2 h-5 w-px bg-slate-300 dark:bg-slate-600" />
+            </div>
             <PathEntry />
+            <a
+              href="https://zechub.store/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Store (opens in a new tab)"
+              className="hidden min-[1320px]:inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-nav-foreground hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              Store
+            </a>
+            <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-slate-300 dark:bg-slate-600 min-[1180px]:block" />
             <button
               type="button"
               onClick={() => setOpenSearch(true)}
@@ -1653,20 +1653,26 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
               title={`Search (${isMac ? "⌘K" : "Ctrl K"})`}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              <Search aria-hidden="true" className="h-4 w-4" />
+              <Search aria-hidden="true" className="h-[18px] w-[18px]" />
             </button>
+            <div className="hidden min-[1180px]:flex items-center">
+              <LanguageSwitcher iconOnly />
+            </div>
             <button
               type="button"
               onClick={() => setTheme(!isDark ? "dark" : "light")}
               aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-[1180px]:hidden"
             >
-              {mounted && isDark ? <Sun aria-hidden="true" className="h-4 w-4" /> : <Moon aria-hidden="true" className="h-4 w-4" />}
+              {mounted && isDark ? <Sun aria-hidden="true" className="h-[18px] w-[18px]" /> : <Moon aria-hidden="true" className="h-[18px] w-[18px]" />}
             </button>
             {/* One "Appearance" control (mode + colour theme) on wide screens. */}
             <div className="hidden min-[1180px]:flex items-center">
               <ColorThemePicker withMode />
             </div>
+            {/* Donate stays the only outlined button. Narrower screens have it in the menu drawer and the footer. */}
+            <div className="ml-2 hidden min-[1320px]:block">
+              <DonationBtn />
             </div>
             {/* Below 1180px the top tabs are hidden, so the menu opens from here. */}
             <div className="min-[1180px]:hidden">

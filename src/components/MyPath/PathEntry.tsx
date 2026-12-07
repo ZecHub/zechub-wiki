@@ -22,7 +22,7 @@ export function PathEntry() {
       }
       className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-nav-foreground hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:px-3"
     >
-      <Compass size={18} aria-hidden="true" />
+      <Compass size={18} aria-hidden="true" className="sm:hidden" />
       <span className="hidden sm:inline">{copy.myPath}</span>
       {ready && path && (
         <span className="hidden rounded-full bg-brand/10 px-2 py-0.5 text-xs text-slate-800 dark:text-slate-100 md:inline">
