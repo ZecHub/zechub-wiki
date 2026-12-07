@@ -4,21 +4,17 @@
 
 # Zakura Node
 
-Zakura is a free, open-source full node implementation for Zcash, built for scale. Forked from [Zebra](Zebra_Full_Node.md) and developed through a collaboration between **Valar Group** and **Project Tachyon**, Zakura delivers dramatically faster synchronization, native block pruning, and a compatibility layer for legacy `zcashd` tooling. Version 1.0.0 was released on July 15, 2026, and version 1.7.0 (October 22, 2026) added NU7 support. New releases are frequent, so check the [Zakura releases](https://github.com/zakura-core/zakura/releases) for the current one. Releases have come quickly since then: 1.7.0 (October 22, 2026) activated NU7 on Mainnet, and the 1.8 series followed in November.
+Zakura is a free, open-source full node implementation for Zcash, built for scale. Forked from [Zebra](/zcash-tech/zebra-full-node) and developed through a collaboration between **Valar Group** and **Project Tachyon**, Zakura delivers dramatically faster synchronization, native block pruning, and a compatibility layer for legacy `zcashd` tooling. Version 1.0.0 was released on July 15, 2026, and version 1.7.0 (October 22, 2026) added NU7 support. New releases are frequent, so check the [Zakura releases](https://github.com/zakura-core/zakura/releases) for the current one. Releases have come quickly since then: 1.7.0 (October 22, 2026) activated NU7 on Mainnet, and the 1.8 series followed in November.
 
 ---
 
 ## TL;DR
 
-- Zakura is a **consensus-compatible Zcash full node** — an alternative to Zebra and zcashd, forked from Zebra.
-- Blockchain sync is approximately **5× faster than Zebra**; snapshot bootstrapping completes in **under 2 minutes**.
-- **Native block pruning** allows operators to run a full node with dramatically less disk space (~11 GB pruned snapshot vs. 300 GB for a full Zebra node).
-- A **zcashd RPC compatibility mode** lets existing wallets and integrations work without modification.
-- An **experimental P2P transport layer** (disabled by default) targets sub-500ms block propagation with DoS-resistant gossip.
-- Compatible with **Ironwood (NU6.3)**, the Zcash network upgrade activated in mid-2026.
-- Follows **NU7**: Zakura 1.7.0 is the release that activates it on Mainnet. Each release also halts at an end-of-support block a few weeks after it ships, so plan to upgrade regularly (see Before You Run It below).
-- **Zakura Common** (v1.3.0, August 2026) speeds up the cryptography wallets use to build private transactions: from over 3 seconds to under 200 ms in many cases, per Zakura's benchmarks.
-- Led by **Sean Bowe** (Zcash cofounder, Project Tachyon) and **Dev Ojha** (Valar Group).
+- Zakura is a Zcash full node written in Rust, forked from Zebra and consensus-compatible with it.
+- NU7 activated on November 6, 2026. Mainnet nodes needed Zakura 1.7.0 or later, or Zebra 7.0.0 or later.
+- Native block pruning and published snapshots cut disk use and sync time, by the project's own figures.
+- An optional compatibility mode reproduces the legacy zcashd RPC interface.
+- The experimental P2P transport is off by default and not yet production-hardened.
 
 ---
 
@@ -38,7 +34,7 @@ Zakura achieves approximately 5× faster blockchain synchronization compared to 
 
 ### Snapshot Bootstrapping
 
-Zakura publishes pre-built chain snapshots that dramatically reduce initial sync time:
+Zakura publishes pre-built chain snapshots that reduce initial sync time. The times below are the project's own figures:
 
 | Bootstrap Method | Time |
 |-----------------|------|
@@ -62,17 +58,27 @@ Zakura ships with a next-generation peer-to-peer transport layer, currently **di
 
 - Sub-500ms worst-case block propagation across the network
 - Mempool aggregation for more efficient transaction relay
-- DoS-resistant gossip protocol to improve network resilience
+
+The README warns that this layer has known denial-of-service risks and is not yet production-hardened. In version 1.7.0 it moved to a Zakura-owned QUIC transport (`zakura-quic`), and earlier releases connect to it only over the legacy Zcash protocol.
 
 This layer represents a preview of future Zcash network-level improvements being developed under Project Tachyon.
 
-### Ironwood (NU6.3) Compatible
+### NU7 and Ironwood
 
-Zakura is fully compatible with the Ironwood network upgrade (NU6.3), activated on the Zcash mainnet in mid-2026.
+Zakura is compatible with Ironwood (NU6.3), which activated on mainnet on July 28, 2026. Version 1.7.0, released on October 22, 2026, activates NU7 on mainnet at block 3,543,405. Per the release notes, older releases deliberately halt before NU7, and older zcashd-compat sidecars stop following the chain when NU7 activates. Mainnet end of support for the previous release line is block 3,640,098, estimated for December 4, 2026 (UTC).
 
-### NU7
+#### Upgrading to 1.7.0
 
-Zakura 1.7.0, released on October 22, 2026, is the release that activates NU7 on Mainnet ([release notes](https://github.com/zakura-core/zakura/releases/tag/v1.7.0)). A node needs 1.7.0 or newer to follow the chain after the upgrade. [NU7](NU7.md) covers what the upgrade changes.
+The release notes list changes that can stop a node from starting. Check them before upgrading:
+
+- `nat_traversal = true` and `qlog_dir` under `[network.zakura]` now fail at startup. Set `nat_traversal` to false or remove it.
+- `tracing.endpoint_addr` is removed. Set `tracing.filter` before startup instead.
+- Durations in weeks, months or years are rejected. Write them in days or smaller units.
+- TOML arrays used as config sections, such as `rpc = []`, are rejected.
+- Log targets change from `iroh` to `zakura_quic`, so update tracing filters.
+- Pruned databases no longer keep transparent address and spender indexes. Address balance, UTXO and history queries then return an explicit unavailable error. The database upgrade runs in place, and older binaries cannot open the upgraded state.
+
+Source: [Zakura v1.7.0 release notes](https://github.com/zakura-core/zakura/releases/tag/v1.7.0).
 
 ---
 
@@ -98,13 +104,14 @@ For users, the most visible change is waiting time. Building a private transacti
 
 ## How Zakura Relates to Other Zcash Nodes
 
+The comparison below follows the Zakura project's own description of the nodes.
+
 | | zcashd | Zebra | Zakura |
 |--|--------|-------|--------|
 | Language | C++ (forked from Bitcoin) | Rust | Rust (forked from Zebra) |
 | Status | Deprecated | Active | Active (v1.0.0 Jul 2026; v1.8.8 Nov 2026) |
-| Sync speed | Baseline | ~1× | ~5× faster |
+| Sync speed | Baseline | Reference | Nearly 5× faster (project figure) |
 | Block pruning | No | No | Yes |
-| zcashd RPC compat | Native | Partial | Yes (compat mode) |
 | Snapshot bootstrap | No | No | Yes (less than 2 min) |
 | Experimental P2P | No | No | Yes (opt-in) |
 
@@ -123,8 +130,8 @@ Download options, snapshots, and configuration documentation are available at:
 
 Zakura is not a light-wallet server. It doesn't implement `CompactTxStreamer`, the gRPC protocol that light wallets such as Zodl (formerly Zashi) use, so a wallet can't connect to `zakurad` directly. To serve light wallets, run one of these in front of it:
 
-- [Zaino](Zaino.md) (preferred)
-- [lightwalletd](Lightwallet_Nodes.md)
+- [Zaino](/zcash-tech/zaino) (preferred)
+- [lightwalletd](/zcash-tech/lightwallet-nodes)
 - [Ztreamer](https://github.com/zcashlabs/ztreamer), Zcash Labs' indexer and light-wallet server, which reads the chain from a Zakura node, either embedded in its own process or a remote one over JSON-RPC
 
 Zakura's own indexer gRPC (`indexer_listen_addr` in the `[rpc]` section, off by default) is a separate interface: block, mempool and chain-tip streams for trusted software you run yourself, not the light-wallet protocol. Plaintext is only allowed on loopback, and any other address requires mutual TLS ([config reference](https://github.com/zakura-core/zakura/blob/v1.8.7/crates/zakura-rpc/src/config/rpc.rs)).
@@ -143,8 +150,8 @@ A few things from the 1.8 release notes that catch operators out:
 ## Related Pages
 
 - [Zebra Full Node](Zebra_Full_Node.md) — the upstream Zcash full node Zakura was forked from
-- [Zaino Indexer](Zaino.md) — a Rust-based indexer compatible with Zebra and Zakura
-- [Full Nodes](Full_Nodes.md) — overview of Zcash full node options
+- [Zaino Indexer](Zaino.md) — a Rust-based indexer that reads chain data from a Zebra validator
+- [Full Nodes](/zcash-tech/full-nodes) — overview of Zcash full node options
 - [Lightwallet Nodes](Lightwallet_Nodes.md) — lightweight client alternatives
 
 ## Resources
