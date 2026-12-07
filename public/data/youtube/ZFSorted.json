@@ -15,7 +15,7 @@
     {
       "title": "Post-Quantum Zcash with Daira-Emma Hopwood - ZconVI #zcash",
       "video_id": "T2B5f297d-Y",
-      "views": 2511
+      "views": 2515
     },
     {
       "title": "Coda Protocol: Using ZK-SNARKs for a Constant-Size Blockchain at Zcon0 (2018) by Izaak Meckler",
@@ -60,7 +60,7 @@
     {
       "title": "Explaining the Security of Zcash - Daira Hopwood at Zcon3",
       "video_id": "f6UToqiIdeY",
-      "views": 1477
+      "views": 1482
     },
     {
       "title": "Zcon0 Keynote Panel: Cryptocurrency Governance",
@@ -628,6 +628,11 @@
       "views": 328
     },
     {
+      "title": "FROST: #Zcon2Lite",
+      "video_id": "NLcClw66DQ4",
+      "views": 325
+    },
+    {
       "title": "Zcash Arborist Call 05-28-2026",
       "video_id": "h76Ngomx8kk",
       "views": 324
@@ -638,14 +643,9 @@
       "views": 323
     },
     {
-      "title": "FROST: #Zcon2Lite",
-      "video_id": "NLcClw66DQ4",
-      "views": 322
-    },
-    {
       "title": "Bridging ZEC for DeFi and Payments with Kit Sturgeon - ZconV: Zcash Unified 2024 #Zcash #ZEC",
       "video_id": "k6ju7H9Xh1k",
-      "views": 321
+      "views": 322
     },
     {
       "title": "Transaction Linkability in Zcash: Portrait of a Miner in a Landscape - Daniel Feher",
@@ -855,7 +855,7 @@
     {
       "title": "ZecHub: An Education Hub for the Shielded Ecosystem - ZconVI #zcash",
       "video_id": "65GdSSlDG3A",
-      "views": 242
+      "views": 243
     },
     {
       "title": "Zondax HW wallet support: from 0 to Hero - Francesco Dainese & Ida Tucker at Zcon3",
@@ -1278,13 +1278,13 @@
       "views": 160
     },
     {
-      "title": "FROST Demo",
-      "video_id": "skeVu0mQNQ0",
-      "views": 158
-    },
-    {
       "title": "Zcomm: Zypherpunk: How we ran the world's biggest privacy hackathon ever #aztec",
       "video_id": "2zmtTwrHUXA",
+      "views": 159
+    },
+    {
+      "title": "FROST Demo",
+      "video_id": "skeVu0mQNQ0",
       "views": 158
     },
     {
@@ -1388,14 +1388,14 @@
       "views": 144
     },
     {
-      "title": "Zcash Arborist Call 04-03-2025",
-      "video_id": "XxQx6vt7OmE",
+      "title": "red·bridge (ZavaX) with Kit Sturgeon - ZconVI #zcash",
+      "video_id": "O6RxGsNJx2A",
       "views": 142
     },
     {
-      "title": "red·bridge (ZavaX) with Kit Sturgeon - ZconVI #zcash",
-      "video_id": "O6RxGsNJx2A",
-      "views": 141
+      "title": "Zcash Arborist Call 04-03-2025",
+      "video_id": "XxQx6vt7OmE",
+      "views": 142
     },
     {
       "title": "Zcash Arborist Call 10-16-2025",
@@ -1565,7 +1565,7 @@
     {
       "title": "Zcash Global Ambassador Lightning Talks: Zcon4",
       "video_id": "7nn0gq7PG9I",
-      "views": 120
+      "views": 121
     },
     {
       "title": "Nighthawks Roadmap for Zcash with Aditya Bharadwaj and Matthew Watt: Zcon4",
@@ -1673,6 +1673,11 @@
       "views": 99
     },
     {
+      "title": "Arborist Call 11-12-2026",
+      "video_id": "O16Szrjy35Q",
+      "views": 99
+    },
+    {
       "title": "Zcash Arborist Call 4/4/24",
       "video_id": "fkqcekg2BWs",
       "views": 98
@@ -1685,11 +1690,6 @@
     {
       "title": "Help Create the Policy Space in Which the Future that We Want to Create can Thrive",
       "video_id": "o9F2kdpNkoU",
-      "views": 95
-    },
-    {
-      "title": "Arborist Call 11-12-2026",
-      "video_id": "O16Szrjy35Q",
       "views": 95
     },
     {
