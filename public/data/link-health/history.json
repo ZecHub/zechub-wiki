@@ -83,5 +83,22 @@
       "error": 9,
       "invalid": 0
     }
+  },
+  {
+    "date": "2026-12-07",
+    "generatedAt": "2026-12-07T17:14:19.087Z",
+    "filesScanned": 253,
+    "serious": 16,
+    "totals": {
+      "broken": 8,
+      "dns": 3,
+      "blocked": 198,
+      "redirect": 217,
+      "route": 2,
+      "asset": 3,
+      "timeout": 0,
+      "error": 7,
+      "invalid": 0
+    }
   }
 ]
