@@ -3,7 +3,6 @@ export type ShellLabels = {
   minimize: string;
   maximize: string;
   restore: string;
-  workspace: string;
   wiki: string;
   myPath: string;
   home: string;

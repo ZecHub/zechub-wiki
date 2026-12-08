@@ -10,9 +10,8 @@ The wiki owns the route tree. An interface never owns a second route tree. Direc
 |---|---|---|
 | `skin` | CSS over the existing wiki look | No |
 | `shell` | A component that wraps the current wiki page in chrome | No |
-| `destination` | A separate app, linked from the shell or the wiki | Yes, outside the wiki |
 
-Skins and shells are in `INTERFACES` and appear in the Appearance menu. Destinations are in `DESTINATIONS` and never appear there.
+Skins and shells are in `INTERFACES` and appear in the Appearance menu. External apps are normal links, not interfaces.
 
 ## Add a skin
 
@@ -52,11 +51,7 @@ A shell renders only the route types it declares. Unsupported types, embed route
 
 Skins and shells ship inside the wiki build. They have no separate host and must not be iframed. A shell can call remote APIs or load allowlisted assets, but its React code runs in the wiki tree.
 
-A destination is the only self-hosted kind. It needs its own URL and opens outside the wiki. It gets no wiki chrome, route wrapping, SSR, or SEO integration. A separate app cannot be a shell without breaking the URL and SSR contract.
-
-## Add a destination
-
-Add a `Destination` entry to `DESTINATIONS` in `src/lib/interfaces.ts`. A destination is an external link. It is not an interface, it is not in the Appearance menu, and it is not covered by the wiki route matrix.
+A separate app is the only self-hosted case. It is a normal external link, not an interface. It gets no wiki chrome, route wrapping, SSR, or SEO integration. A separate app cannot be a shell without breaking the URL and SSR contract.
 
 ## Rules
 
@@ -74,7 +69,6 @@ Add a `Destination` entry to `DESTINATIONS` in `src/lib/interfaces.ts`. A destin
 | `reader` | skin | Serif headings and article text, about 68 characters a line, flatter corners, no background glow, less motion. Navigation stays sans. |
 | `text` | skin | Pure white or pure black page, one monospace font, no images or video, a single 80-character column, Markdown-style heading marks, and keyboard shortcuts from `src/components/TextInterfaceKeys.tsx`. |
 | `desktop` | shell | The full wiki inside a Mac-style desktop window. It wraps the wiki route tree, not a second app. The red traffic light returns to classic. |
-| `workspace` | destination | The separate workspace app, kept as an external destination. It is not the desktop shell. |
 
 ## Generated route surface
 

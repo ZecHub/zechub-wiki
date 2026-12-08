@@ -5,7 +5,7 @@ export const DATA_ATTRIBUTE = "data-interface";
 export const ROUTE_TYPE_ATTRIBUTE = "data-route-type";
 export const INTERFACE_CONTRACT_VERSION = 1;
 
-export type InterfaceKind = "skin" | "shell" | "destination";
+export type InterfaceKind = "skin" | "shell";
 export type ShellId = "desktop";
 
 export type RouteType =
@@ -48,18 +48,7 @@ export type ShellInterface = {
   supports: readonly RouteType[] | "all";
 };
 
-export type Destination = {
-  kind: "destination";
-  id: string;
-  name: string;
-  url: string;
-};
-
 export type ActiveInterface = SkinInterface | ShellInterface;
-
-export const WORKSPACE_DESTINATION_URL =
-  process.env.NEXT_PUBLIC_WORKSPACE_URL ||
-  "https://zechub-wiki-workspace.vercel.app";
 
 export const INTERFACES: readonly ActiveInterface[] = [
   {
@@ -94,15 +83,6 @@ export const INTERFACES: readonly ActiveInterface[] = [
   },
 ];
 
-export const DESTINATIONS: readonly Destination[] = [
-  {
-    kind: "destination",
-    id: "workspace",
-    name: "Workspace",
-    url: WORKSPACE_DESTINATION_URL,
-  },
-];
-
 export const DEFAULT_INTERFACE = "classic";
 
 export function getInterface(id: string): ActiveInterface | undefined {
@@ -121,9 +101,6 @@ export function isShellInterface(option: ActiveInterface): option is ShellInterf
   return option.kind === "shell";
 }
 
-export function isDestinationId(value: unknown): value is string {
-  return typeof value === "string" && DESTINATIONS.some((item) => item.id === value);
-}
 
 export function applyInterface(
   id: string,

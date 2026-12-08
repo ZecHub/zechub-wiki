@@ -170,7 +170,6 @@ export default async function RootLayout({
     minimize: "Minimize window",
     maximize: "Maximize window",
     restore: "Restore window",
-    workspace: "Workspace",
     wiki: "ZecHub Wiki",
     myPath: dict?.myPath?.myPath ?? "My Path",
     home: dict?.common?.home ?? "Home",
