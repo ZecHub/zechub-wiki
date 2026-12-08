@@ -17,7 +17,7 @@ A full node keeps a complete copy of the Zcash blockchain and checks every new b
 
 | | Zebra | Zakura |
 |---|---|---|
-| **Latest release** | 7.0.0 (30 Oct 2026) | 1.8.3 (5 Nov 2026) |
+| **Version to run** | The newest release on the [Zebra releases page](https://github.com/ZcashFoundation/zebra/releases) | The newest release on the [Zakura releases page](https://github.com/zakura-core/zakura/releases) |
 | **Initial sync** | From genesis, about 20 hours per Zakura's own comparison | About 5x faster, per Zakura |
 | **Fast start** | None | Chain snapshots: archive in about 37 minutes, pruned in under 2 minutes |
 | **Disk (mainnet)** | About 300 GB and growing | About 11 GB with a pruned snapshot |
@@ -27,7 +27,9 @@ A full node keeps a complete copy of the Zcash blockchain and checks every new b
 
 Sync speeds and snapshot times for Zakura are the project's own figures, not independent tests.
 
-> **NU7 upgrade:** NU7 activated on mainnet on November 6, 2026 at block height 3,543,405, and Zebra 7.0.0 supports it. Mainnet nodes must run a version that supports NU7 to follow the consensus chain. Zebra 7 also moves its database from format v28 to v29 on first start, without a resync, but Zebra 6.x cannot read v29, so downgrading means a full resync. Back up the `state/v28` directory before upgrading. Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current version.
+Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (one to eight weeks after release for Zebra 7.x), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
+
+> **NU7 upgrade:** NU7 activated on mainnet on November 6, 2026 at block height 3,543,405, and Zebra 7.0.0 and later releases support it. Mainnet nodes must run a version that supports NU7 to follow the consensus chain. Zebra 7 also moves its database from format v28 to v29 on first start, without a resync, but Zebra 6.x cannot read v29, so downgrading means a full resync. Back up the `state/v28` directory before upgrading. Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current version.
 
 ## What a full node does
 
