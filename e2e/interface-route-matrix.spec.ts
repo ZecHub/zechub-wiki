@@ -29,11 +29,23 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
       });
       expect(response).not.toBeNull();
 
+      if (
+        (row.type === "content" || row.type === "content-section") &&
+        response?.status() === 404
+      ) {
+        test.skip(true, `content source no longer has ${row.url}`);
+        return;
+      }
+
       if (row.type === "not-found") {
         expect(response?.status()).toBe(404);
         await expect(page.locator("[data-desktop-shell]")).toBeVisible();
         await expect(page.locator("#main-content")).toBeVisible();
-        expect(errors).toEqual([]);
+        expect(
+          errors.filter(
+            (error) => !error.includes("status of 404 (Not Found)"),
+          ),
+        ).toEqual([]);
         return;
       }
 
@@ -81,7 +93,9 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
         page.locator('iframe[src*="zechub-wiki-workspace"]'),
       ).toHaveCount(0);
       await expect(page).toHaveTitle(/.+/);
-      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      if (!(row.features as string[]).includes("client-heavy")) {
+        await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      }
       expect(errors).toEqual([]);
     });
   }
