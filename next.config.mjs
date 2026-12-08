@@ -2,9 +2,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 import createMDX from "@next/mdx";
 import createNextIntlPlugin from "next-intl/plugin";
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

@@ -1,7 +1,3 @@
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
-
 // A small PostCSS pass that runs AFTER @tailwindcss/postcss to collapse the
 // duplicated `!important !important` that flowbite 4.0.2's plugin + tailwindcss
 // 4.3.3 emit on the generated `.!dark .apexcharts-*` dark-mode overrides. Next's
