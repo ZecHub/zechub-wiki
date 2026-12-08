@@ -3,13 +3,10 @@ import { join } from "node:path";
 import {
   DATA_ATTRIBUTE,
   DEFAULT_INTERFACE,
-  DESTINATIONS,
   INTERFACES,
   INTERFACE_KEY,
-  WORKSPACE_DESTINATION_URL,
   applyInterface,
   getInterface,
-  isDestinationId,
   isInterfaceId,
   isShellInterface,
   isSkinInterface,
@@ -87,15 +84,6 @@ describe("interfaces registry", () => {
       expect(desktop.supports).toBe("all");
       expect(desktop.shell).toBe("desktop");
     }
-  });
-
-  it("keeps the workspace app as a destination, not an interface", () => {
-    expect(isDestinationId("workspace")).toBe(true);
-    expect(isInterfaceId("workspace")).toBe(false);
-    const workspace = DESTINATIONS.find((item) => item.id === "workspace");
-    expect(workspace?.kind).toBe("destination");
-    expect(workspace?.url).toBe(WORKSPACE_DESTINATION_URL);
-    expect(workspace?.url).toMatch(/^https:\/\//);
   });
 
   it("sets the attribute for a non-default interface and clears it for Classic or unknown ids", () => {

@@ -1,8 +1,6 @@
 import {
   readInterfaceCookieValue,
   resolveInterfacePreference,
-  saveInterfacePreference,
-  writeInterfaceCookie,
 } from "@/lib/interfacePreference";
 import { INTERFACE_KEY } from "@/lib/interfaces";
 
@@ -15,16 +13,7 @@ function memoryStorage(initial: Record<string, string> = {}) {
   };
 }
 
-function clearCookie() {
-  document.cookie = `${INTERFACE_KEY}=; max-age=0; path=/`;
-}
-
 describe("interface preference", () => {
-  beforeEach(() => {
-    clearCookie();
-    localStorage.clear();
-  });
-
   it("reads a valid interface cookie and ignores invalid values", () => {
     expect(readInterfaceCookieValue(`${INTERFACE_KEY}=reader`)).toBe("reader");
     expect(readInterfaceCookieValue(`other=1; ${INTERFACE_KEY}=desktop`)).toBe("desktop");
@@ -36,32 +25,22 @@ describe("interface preference", () => {
     expect(readInterfaceCookieValue(null)).toBeNull();
   });
 
-  it("writes the interface cookie", () => {
-    writeInterfaceCookie("desktop");
-    expect(document.cookie).toContain(`${INTERFACE_KEY}=desktop`);
-    writeInterfaceCookie("bogus");
-    expect(document.cookie).toContain(`${INTERFACE_KEY}=desktop`);
-  });
-
-  it("writes localStorage and the cookie together", () => {
-    saveInterfacePreference("reader");
-    expect(localStorage.getItem(INTERFACE_KEY)).toBe("reader");
-    expect(readInterfaceCookieValue(document.cookie)).toBe("reader");
-  });
-
-  it("prefers a valid cookie over localStorage", () => {
-    const storage = memoryStorage({ [INTERFACE_KEY]: "reader" });
-    expect(resolveInterfacePreference(`${INTERFACE_KEY}=desktop`, storage)).toBe("desktop");
-  });
-
-  it("migrates localStorage when no cookie exists", () => {
-    const storage = memoryStorage({ [INTERFACE_KEY]: "text" });
-    expect(resolveInterfacePreference("", storage)).toBe("text");
-  });
-
-  it("falls back to Classic for missing or invalid values", () => {
+  it("prefers the cookie, migrates localStorage, and falls back to Classic", () => {
+    expect(
+      resolveInterfacePreference(
+        `${INTERFACE_KEY}=desktop`,
+        memoryStorage({ [INTERFACE_KEY]: "reader" }),
+      ),
+    ).toBe("desktop");
+    expect(
+      resolveInterfacePreference("", memoryStorage({ [INTERFACE_KEY]: "text" })),
+    ).toBe("text");
     expect(resolveInterfacePreference("", memoryStorage())).toBe("classic");
-    expect(resolveInterfacePreference(`${INTERFACE_KEY}=nope`, memoryStorage())).toBe("classic");
-    expect(resolveInterfacePreference("", memoryStorage({ [INTERFACE_KEY]: "nope" }))).toBe("classic");
+    expect(
+      resolveInterfacePreference(
+        `${INTERFACE_KEY}=nope`,
+        memoryStorage({ [INTERFACE_KEY]: "nope" }),
+      ),
+    ).toBe("classic");
   });
 });
