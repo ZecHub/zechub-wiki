@@ -472,7 +472,9 @@ const Home = () => {
         </div>
       </section>
 
-      <HomePathCard />
+      <section id="my-path" className={`${wrap} pt-10`}>
+        <HomePathCard className={styles.base} />
+      </section>
 
       {/* Live chain numbers (hidden if the feed is unavailable) */}
       <section id="stats" className={`${wrap} pt-10`}>
