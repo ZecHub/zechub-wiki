@@ -396,13 +396,13 @@ const ZebradTab = () => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\nZEBRA_TAG=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/ZcashFoundation/zebra/releases/latest | sed 's#.*/##')\ngit checkout "$ZEBRA_TAG"\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --locked zebrad`}
             />
           </>
         )}
@@ -419,13 +419,13 @@ const ZebradTab = () => {
               {qs?.manualDownload ?? "Manual Download"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\nZEBRA_TAG=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/ZcashFoundation/zebra/releases/latest | sed 's#.*/##')\ngit checkout "$ZEBRA_TAG"\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --locked zebrad`}
             />
           </>
         )}
@@ -444,16 +444,24 @@ const ZebradTab = () => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\nZEBRA_TAG=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/ZcashFoundation/zebra/releases/latest | sed 's#.*/##')\ngit checkout "$ZEBRA_TAG"\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --locked zebrad`}
             />
           </>
         )}
+
+        <div className="mt-[14px] p-[12px_14px] rounded-lg text-[13px] leading-relaxed bg-sky-500/[0.06] border border-sky-500/20 text-sky-700 dark:text-sky-400">
+          {qs?.zebraReleaseNote ??
+            "Every Zebra release stops running on Mainnet at an end-of-support block height built into it (one to eight weeks after release for Zebra 7.x), so these commands install the newest release. Upgrade again before it stops."}{" "}
+          <a href="https://github.com/ZcashFoundation/zebra/releases" target="_blank" rel="noreferrer" className="underline">
+            {qs?.zebraReleasesPage ?? "Zebra releases page"}
+          </a>
+        </div>
       </SectionCard>
 
       <Divider />
@@ -832,10 +840,15 @@ source "$HOME/.cargo/env"`}
           </SectionCard>
 
           <SectionCard title={qs?.fromSource ?? "From GitHub"}>
-            <SubLabel>{qs?.pinnedRelease ?? "Install Pinned Release"}</SubLabel>
+            <SubLabel>{qs?.pinnedRelease ?? "Install the Newest Release"}</SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/zakura-core/zakura --tag v1.8.9 zakura`}
+              code={`ZAKURA_TAG=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/zakura-core/zakura/releases/latest | sed 's#.*/##')
+cargo install --git https://github.com/zakura-core/zakura --tag "$ZAKURA_TAG" zakura`}
             />
+            <div className="mt-[14px] p-[12px_14px] rounded-lg text-[13px] leading-relaxed bg-sky-500/[0.06] border border-sky-500/20 text-sky-700 dark:text-sky-400">
+              {qs?.zakuraReleaseNote ??
+                "Every Zakura release stops running on Mainnet at an end-of-support block height built into it (the 1.8.x releases stopped at block 3,643,309), so install the newest release from the Zakura releases page and upgrade again before it stops."}
+            </div>
             <SubLabel className="mt-[14px]">
               {qs?.verifyInstallation ?? "Verify Installation"}
             </SubLabel>
