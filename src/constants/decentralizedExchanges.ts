@@ -76,7 +76,7 @@ export const decentralizedExchanges = [
   image: "/loofta-logo.svg"
 },
 {
-  title: "Merit",
+  title: "MeritSwap",
   description:
     "Cross-chain swap aggregator that compares THORChain, NEAR Intents, Chainflip, Maya and more for the best ZEC price. Receive ZEC straight to a shielded (u1) address. No account, no KYC, no added fee; open source.",
   url: "https://meritswap.com/swap/btc-to-zec",
