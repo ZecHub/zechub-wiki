@@ -70,6 +70,7 @@ jobs:
         with:
           name: next-build
           path: .next
+          include-hidden-files: true
           retention-days: 1
       - name: Run all Playwright tests
         env:
