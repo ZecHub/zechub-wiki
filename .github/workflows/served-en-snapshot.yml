@@ -11,14 +11,14 @@ on:
     branches: [main]
     paths:
       - "src/lib/pageOverrides/**"
-      - "src/app/[locale]/[...slug]/page.tsx"
+      - 'src/app/\[locale\]/\[...slug\]/page.tsx'
       - "scripts/gen-served-en-snapshot.mjs"
       - "scripts/served-en-manifest.json"
       - "served-en-snapshot/**"
   pull_request:
     paths:
       - "src/lib/pageOverrides/**"
-      - "src/app/[locale]/[...slug]/page.tsx"
+      - 'src/app/\[locale\]/\[...slug\]/page.tsx'
       - "scripts/gen-served-en-snapshot.mjs"
       - "scripts/served-en-manifest.json"
       - "served-en-snapshot/**"
