@@ -2,11 +2,13 @@
 // opened with two images that no longer exist (_unavailable.svg) and mixed install steps, a diagram and
 // contribution notes with heavy bold markup. This keeps the commands and links from the ZecHub/zechub
 // page, drops the broken images, updates the release status, and lays the steps out as numbered items.
-// If the source is not this page any more, the original markdown is returned untouched.
+// If the source is not this page any more, or no longer describes Arti 1.4.0 (it has been updated at the
+// source), the original markdown is returned untouched.
 export function rewriteArtiGuide(original: string): string {
   if (!/arti-tor/i.test(original) && !/^#\s*\**\s*Arti: The Next-Generation Tor Client/im.test(original)) return original;
   if (!/git clone https:\/\/gitlab\.torproject\.org\/tpo\/core\/arti\.git/.test(original)) return original;
   if (!/arti proxy/.test(original)) return original;
+  if (!/Arti version 1\.4\.0/.test(original)) return original;
 
   const fm = original.match(/^---\n[\s\S]*?\n---\n/)?.[0] ?? "";
   const edit = original.match(/^\[!\[Edit Page\][^\n]*\n/m)?.[0] ?? "";
