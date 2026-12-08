@@ -3,11 +3,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { getDictionary } from "@/lib/getDictionary";
 import { Metadata } from "next";
 import AuroraBackground from "@/components/Background/AuroraBackground";
-import { Inter, JetBrains_Mono, Literata } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono, Inter, JetBrains_Mono, Literata } from "next/font/google";
 import "./globals.css";
 import ColorThemeInit from "@/components/ColorThemeInit";
 import InterfaceInit from "@/components/InterfaceInit";
-import DesktopInterfaceHost from "@/components/DesktopInterfaceHost";
+import { InterfaceHost } from "@/components/InterfaceHost";
 import TextInterfaceKeys from "@/components/TextInterfaceKeys";
 import NavigationWrapper from "@/components/NavigationWrapper";
 import SkipToContent from "@/components/SkipToContent";
@@ -23,6 +23,13 @@ import { ORG_ID, jsonLdScript } from "@/lib/helpers";
 import { getMenuTitlesCached } from "@/lib/authAndFetch";
 import { searcher } from "@/constants/searcher";
 import { buildSearchIndex } from "@/lib/searchIndex";
+import { readInterfacePreference } from "@/lib/interfacePreference.server";
+import { matchRouteType } from "@/lib/interfaceRoutes";
+import {
+  DEFAULT_INTERFACE,
+  type RouteType,
+  type ShellLabels,
+} from "@/lib/interfaces";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 // Headings use JetBrains Mono (same choice as the Nym docs); body stays Inter.
@@ -36,6 +43,26 @@ const headingFont = JetBrains_Mono({
 const readerFont = Literata({
   subsets: ["latin"],
   variable: "--font-reader",
+  display: "swap",
+  preload: false,
+});
+const desktopSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-desktop-sans",
+  display: "swap",
+  preload: false,
+});
+const desktopMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-desktop-mono",
+  display: "swap",
+  preload: false,
+});
+const desktopDisplay = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-desktop-display",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
   preload: false,
 });
@@ -128,8 +155,65 @@ export default async function RootLayout({
     staticEntries: searcher,
   });
 
+  const initialInterface = await readInterfacePreference();
+  const pathnameHeader =
+    requestHeaders.get("x-pathname") ??
+    requestHeaders.get("x-middleware-request-x-pathname") ??
+    "";
+  const routeTypeHeader =
+    requestHeaders.get("x-route-type") ??
+    requestHeaders.get("x-middleware-request-x-route-type") ??
+    "";
+  const routeType: RouteType | "unknown" =
+    (routeTypeHeader as RouteType) ||
+    (pathnameHeader ? matchRouteType(pathnameHeader) : "unknown");
+  const isEmbed = /\/(?:[a-z]{2}\/)?embed(?:\/|$)/.test(pathnameHeader);
+  const dict = initialDictionary as Record<string, any>;
+  const shellLabels: ShellLabels = {
+    close: dict?.common?.close ?? "Close window",
+    minimize: "Minimize window",
+    maximize: "Maximize window",
+    restore: "Restore window",
+    workspace: "Workspace",
+    wiki: "ZecHub Wiki",
+    myPath: dict?.myPath?.myPath ?? "My Path",
+    home: dict?.common?.home ?? "Home",
+    start: "Start",
+    wallets: dict?.navigation?.wallets ?? "Wallets",
+    use: "Use",
+    learn: "Learn",
+    build: "Build",
+    ecosystem: "Ecosystem",
+    library: "Library",
+    network: "Network",
+    donate: dict?.navigation?.donate ?? "Donate",
+    contribute: dict?.navigation?.contribute ?? "Contribute",
+    settings: "Settings",
+    tutorials: dict?.navigation?.tutorials ?? "Tutorials",
+    visualizers: dict?.navigation?.visualizer ?? "Visualizers",
+    hackathon: "Hackathon",
+    ambassadors: "Ambassadors",
+    developers: dict?.navigation?.developers ?? "Developers",
+    merchantMap: "Merchant map",
+    brand: "Brand",
+    privacy: "Privacy",
+    github: "GitHub",
+    search: dict?.common?.search ?? "Search",
+    launchpad: "Launchpad",
+    pages: "Pages",
+  };
+
   return (
-    <html lang={locale} dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
+      data-interface={
+        initialInterface === DEFAULT_INTERFACE ? undefined : initialInterface
+      }
+      data-route-type={routeType}
+      suppressHydrationWarning
+    >
       <head>
         {/* Manual RSS link as backup for better feed detection (Brave, Feedly, etc.) */}
         <link
@@ -146,9 +230,9 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd) }}
         />
       </head>
-      <body className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} bg-page dark:bg-surface dark:text-white`}>
+      <body className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} ${desktopSans.variable} ${desktopMono.variable} ${desktopDisplay.variable} bg-page dark:bg-surface dark:text-white`}>
         <ColorThemeInit />
-        <InterfaceInit />
+        <InterfaceInit initialInterface={initialInterface} />
         {/* First focusable element on the page, so keyboard and screen-reader
             users can bypass the header, menus and search (WCAG 2.4.1). Rendered
             here rather than inside the providers so nothing precedes it in the
@@ -175,12 +259,20 @@ export default async function RootLayout({
             >
               <DarkModeProvider>
                 <MotionProvider>
-                  <NavigationWrapper searchItems={searchItems}>
-                    {children}
-                  </NavigationWrapper>
+                  <InterfaceHost
+                    locale={locale}
+                    initialInterface={initialInterface}
+                    routeType={routeType}
+                    labels={shellLabels}
+                    searchItems={searchItems}
+                    isEmbed={isEmbed}
+                  >
+                    <NavigationWrapper searchItems={searchItems}>
+                      {children}
+                    </NavigationWrapper>
+                  </InterfaceHost>
                 </MotionProvider>
               </DarkModeProvider>
-              <DesktopInterfaceHost locale={locale} />
             </LanguageProvider>
             <TextInterfaceKeys locale={locale} />
           </ThemeProvider>

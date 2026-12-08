@@ -39,7 +39,9 @@ export default function NavigationWrapper({
             </div>
           </div>
 
-          <Footer />
+          <div data-site-footer>
+            <Footer />
+          </div>
         </>
       )}
 

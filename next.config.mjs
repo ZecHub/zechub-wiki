@@ -2,6 +2,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import createMDX from "@next/mdx";
 import createNextIntlPlugin from "next-intl/plugin";
+import { redirects, rewrites } from "./src/lib/routeConfig.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -37,104 +38,10 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [
-      {
-        // Replaced by the Zebra + Zallet guide (the old steps no longer match how Zebra is configured).
-        source: "/guides/raspberry-pi-4-zebra-node",
-        destination: "/guides/raspberry-pi-4-full-node",
-        permanent: false,
-      },
-      {
-        source: "/:locale/guides/raspberry-pi-4-zebra-node",
-        destination: "/:locale/guides/raspberry-pi-4-full-node",
-        permanent: false,
-      },
-      {
-        // Merged into the Free2Z Live guide.
-        source: "/guides/free2z-livestreaming",
-        destination: "/guides/free2z-live",
-        permanent: true,
-      },
-      {
-        source: "/:locale/guides/free2z-livestreaming",
-        destination: "/:locale/guides/free2z-live",
-        permanent: true,
-      },
-      {
-        // The card page used to live at the collapsed slug `centralizedswaps`,
-        // which differed from the slug the [...slug] catch-all derives from
-        // site/Using_Zcash/Centralized_Swaps.md. Both URLs therefore existed:
-        // one rendering cards, one rendering the raw markdown, from the same
-        // source file.
-        //
-        // Worse, only the catch-all was locale-aware for CONTENT, so
-        // /it/using-zcash/centralizedswaps served English under every locale
-        // prefix — a 200 with real content in the wrong language, which nothing
-        // reports as an error.
-        //
-        // The route directory now matches the derived slug, so it shadows the
-        // catch-all the way using-zcash/custodial-exchanges always has. This
-        // keeps the old URL working for existing links and bookmarks.
-        source: "/using-zcash/centralizedswaps",
-        destination: "/using-zcash/centralized-swaps",
-        permanent: true,
-      },
-      {
-        // Same, with a locale prefix: /it/using-zcash/centralizedswaps.
-        source: "/:locale/using-zcash/centralizedswaps",
-        destination: "/:locale/using-zcash/centralized-swaps",
-        permanent: true,
-      },
-      {
-        source: "/zcash-social-media",
-        destination: "/zero-to-zero-knowledge",
-        permanent: true,
-      },
-      {
-        source: "/zcash-social-media/:path*",
-        destination: "/zero-to-zero-knowledge/:path*",
-        permanent: true,
-      },
-      {
-        source: "/:locale/zcash-social-media",
-        destination: "/:locale/zero-to-zero-knowledge",
-        permanent: true,
-      },
-      {
-        source: "/:locale/zcash-social-media/:path*",
-        destination: "/:locale/zero-to-zero-knowledge/:path*",
-        permanent: true,
-      },
-    ];
+    return redirects;
   },
   async rewrites() {
-    return [
-      {
-        source: "/start-here/network-upgrades",
-        destination: "/zcash-evolution",
-      },
-      {
-        // Every page advertises https://zechub.wiki/rss.xml (<link
-        // rel="alternate">, the feed's own atom:link, the dashboard's RSS
-        // button), but the feed route lives under [locale]/ and the proxy
-        // matcher skips paths with a dot, so the unprefixed English URL never
-        // reached it and answered 404. Serve it from the English route.
-        source: "/rss.xml",
-        destination: "/en/rss.xml",
-      },
-      {
-        // Raw-markdown endpoint for LLM/crawler discovery: any content page is
-        // also served at its `.md` URL. `:path(.*)` greedily captures the whole
-        // pre-`.md` path (locale prefix included, e.g. "es/using-zcash/x"),
-        // backtracking so the literal `\.md` binds to the final suffix; the
-        // route handler peels off any leading locale. The strict `\.md$` match
-        // never intercepts the static public/ files (/llms.txt, /llms-full.txt,
-        // /pdf.worker.min.mjs — none end in `.md`). Plain-array rewrites run
-        // after pages + public files, so real static assets always win.
-        source: "/:path(.*)\\.md",
-        destination: "/api/content-md",
-      },
-    ];
+    return rewrites;
   },
   async headers() {
     // Baseline security headers (safe to enforce; no rendering change). A full

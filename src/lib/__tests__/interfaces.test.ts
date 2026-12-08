@@ -3,10 +3,16 @@ import { join } from "node:path";
 import {
   DATA_ATTRIBUTE,
   DEFAULT_INTERFACE,
+  DESTINATIONS,
   INTERFACES,
   INTERFACE_KEY,
+  WORKSPACE_DESTINATION_URL,
   applyInterface,
+  getInterface,
+  isDestinationId,
   isInterfaceId,
+  isShellInterface,
+  isSkinInterface,
   saveInterface,
   savedInterface,
 } from "@/lib/interfaces";
@@ -22,7 +28,6 @@ function memoryStorage(initial: Record<string, string> = {}) {
   };
 }
 
-/** Splits a selector list on top-level commas (not the ones inside :is(...) or :not(...)). */
 function splitSelectors(prelude: string): string[] {
   const out: string[] = [];
   let depth = 0;
@@ -39,7 +44,6 @@ function splitSelectors(prelude: string): string[] {
   return out;
 }
 
-/** [prelude, body] for every plain rule in a stylesheet without nesting. */
 function rules(css: string): Array<[string, string]> {
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const found: Array<[string, string]> = [];
@@ -62,7 +66,7 @@ describe("interfaces registry", () => {
     }
   });
 
-  it("accepts only listed ids", () => {
+  it("accepts only listed interface ids", () => {
     expect(isInterfaceId("reader")).toBe(true);
     expect(isInterfaceId("classic")).toBe(true);
     expect(isInterfaceId("desktop")).toBe(true);
@@ -72,10 +76,26 @@ describe("interfaces registry", () => {
     expect(isInterfaceId(1)).toBe(false);
   });
 
-  it("lists Desktop as an embedded interface", () => {
-    const desktop = INTERFACES.find((i) => i.id === "desktop");
-    expect(desktop?.embedUrl).toMatch(/^https:\/\//);
-    expect(desktop?.embedUrl).not.toContain(" ");
+  it("classifies the three skins and the desktop shell", () => {
+    for (const id of ["classic", "reader", "text"]) {
+      const option = getInterface(id);
+      expect(option && isSkinInterface(option)).toBe(true);
+    }
+    const desktop = getInterface("desktop");
+    expect(desktop && isShellInterface(desktop)).toBe(true);
+    if (desktop && isShellInterface(desktop)) {
+      expect(desktop.supports).toBe("all");
+      expect(desktop.shell).toBe("desktop");
+    }
+  });
+
+  it("keeps the workspace app as a destination, not an interface", () => {
+    expect(isDestinationId("workspace")).toBe(true);
+    expect(isInterfaceId("workspace")).toBe(false);
+    const workspace = DESTINATIONS.find((item) => item.id === "workspace");
+    expect(workspace?.kind).toBe("destination");
+    expect(workspace?.url).toBe(WORKSPACE_DESTINATION_URL);
+    expect(workspace?.url).toMatch(/^https:\/\//);
   });
 
   it("sets the attribute for a non-default interface and clears it for Classic or unknown ids", () => {
@@ -125,7 +145,7 @@ describe("interfaces registry", () => {
 describe("interface stylesheets", () => {
   const index = readFileSync(join(DIR, "index.css"), "utf8");
   const styleInterfaces = INTERFACES.filter(
-    (i) => i.id !== DEFAULT_INTERFACE && !i.embedUrl,
+    (i) => i.kind === "skin" && i.id !== DEFAULT_INTERFACE,
   );
 
   it.each(styleInterfaces.map((i) => i.id))("%s has a stylesheet imported in index.css", (id) => {
@@ -145,18 +165,15 @@ describe("interface stylesheets", () => {
     }
   });
 
-  /* The one exception, asked for by ZecHub: Text paints the page itself pure
-     white (light) or pure black (dark), like a terminal. Nothing else. */
   const TERMINAL_PAGE = (id: string, prop: string, value: string): boolean =>
     id === "text" &&
     ((prop === "--color-page" && value === "#ffffff") ||
       (prop === "--color-surface" && value === "#000000") ||
       (prop === "background-color" && /^#(ffffff|000000)$/.test(value)));
 
-  it.each(styleInterfaces.map((i) => i.id))("%s never sets colours (colour themes own them), apart from the Text page", (id) => {
+  it.each(styleInterfaces.map((i) => i.id))("%s never sets colours, apart from the Text page", (id) => {
     const css = readFileSync(join(DIR, `${id}.css`), "utf8");
     for (const [, body] of rules(css)) {
-      // "inherit" and "currentColor" only pass along the theme's own colour.
       const colourProps = /^(color|background|background-color|border-color|fill|stroke|outline-color)$/;
       for (const decl of body.split(";")) {
         const at = decl.indexOf(":");

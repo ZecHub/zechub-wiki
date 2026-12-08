@@ -50,6 +50,9 @@ const chip =
 const walletLogoOverrides: { [key: string]: { src: string; keepColors?: boolean } } = {
   zallet: { src: "/dex-logos/zebra-icon.png", keepColors: true }, // Zcash Foundation zebra
   noirwallet: { src: "/dex-logos/noirwallet-text.png" }, // wordmark only, no grey backdrop
+  shapeshift: { src: "/content-images/wallets/Shapeshift.webp" },
+  cupcake: { src: "/content-images/wallets/Cupcake Wallet.webp" },
+  wizard: { src: "/content-images/wallets/Wizard Wallet.webp" },
 };
 
 // Short descriptors that the wallet list in the content repo does not carry yet.

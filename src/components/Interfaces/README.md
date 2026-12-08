@@ -1,27 +1,84 @@
 # Interfaces
 
-An interface is a whole look for the wiki: type, spacing, shapes, motion. Visitors pick one in the header's **Appearance** menu, above Mode. Interfaces are separate from colour themes, so any interface works with any colour theme in light and dark mode.
+An interface is a whole look for the wiki. Visitors pick one in the header's **Appearance** menu, above Mode. Every interface works with every colour theme in light and dark mode.
 
-## Add an interface
+The wiki owns the route tree. An interface never owns a second route tree. Direct links, SSR, metadata, canonical URLs, hreflang, the sitemap, and RSS all stay on the wiki.
 
-1. For a stylesheet interface, create `src/components/Interfaces/<id>.css` and scope **every** rule to `:root[data-interface="<id>"]`. For a full interface with its own URL, set `embedUrl` and render it from `DesktopInterfaceHost`.
+## Kinds
+
+| Kind | What it is | Owns routes |
+|---|---|---|
+| `skin` | CSS over the existing wiki look | No |
+| `shell` | A component that wraps the current wiki page in chrome | No |
+| `destination` | A separate app, linked from the shell or the wiki | Yes, outside the wiki |
+
+Skins and shells are in `INTERFACES` and appear in the Appearance menu. Destinations are in `DESTINATIONS` and never appear there.
+
+## Add a skin
+
+1. Create `src/components/Interfaces/<id>.css` and scope every rule to `:root[data-interface="<id>"]`.
 2. Import the stylesheet in `src/components/Interfaces/index.css`.
-3. Add an entry to `INTERFACES` in `src/lib/interfaces.ts`: `id`, `name`, a short `hint`, and the `sampleFont` used for the "Aa" preview in the menu.
+3. Add a `SkinInterface` entry to `INTERFACES` in `src/lib/interfaces.ts` with `kind: "skin"`, `id`, `name`, `hint`, and `sampleFont`.
 4. Run `yarn test src/lib/__tests__/interfaces.test.ts`.
+
+A skin cannot hide wiki pages. New content pages inherit the base styles automatically. Keep body text at 16px or more and check both light and dark mode.
+
+## Add a shell
+
+A shell is a client component with this contract.
+
+```ts
+type ShellProps = {
+  children: React.ReactNode;
+  locale: string;
+  routeType: RouteType | "unknown";
+  labels: ShellLabels;
+  searchItems: readonly Searcher[];
+};
+```
+
+1. Create the shell component under `src/components/`.
+2. Register it in `src/components/desktop/shells.ts` under a shell id.
+3. Add a `ShellInterface` entry to `INTERFACES` with `kind: "shell"`, `shell`, and `supports: "all"` or a list of `RouteType` values.
+4. Render `children` for every supported route. Never render an iframe over a second app. Never render your own router or a partial route tree.
+5. Use `usePathname` from `@/i18n/navigation` for the current path and `Link` from the same module for navigation.
+6. Write the interface choice through `saveInterfacePreference` and call `router.refresh()` after a switch. The server render owns the visible interface.
+7. Run `yarn test` and the interface route matrix in CI.
+
+A shell renders only the route types it declares. Unsupported types, embed routes, missing ids, and invalid ids render the page as bare children. If a shell throws on the client, `InterfaceBoundary` renders the bare children.
+
+## Hosting
+
+Skins and shells ship inside the wiki build. They have no separate host and must not be iframed. A shell can call remote APIs or load allowlisted assets, but its React code runs in the wiki tree.
+
+A destination is the only self-hosted kind. It needs its own URL and opens outside the wiki. It gets no wiki chrome, route wrapping, SSR, or SEO integration. A separate app cannot be a shell without breaking the URL and SSR contract.
+
+## Add a destination
+
+Add a `Destination` entry to `DESTINATIONS` in `src/lib/interfaces.ts`. A destination is an external link. It is not an interface, it is not in the Appearance menu, and it is not covered by the wiki route matrix.
 
 ## Rules
 
-- **No colours.** Use the colour theme tokens (`--color-brand`, `--color-page`, `--color-surface`, ...) and never set them. That keeps your interface working with every colour theme. (One exception, asked for by ZecHub: Text paints the page pure white in light mode and pure black in dark mode, like a terminal. The test allows only that.)
+- **No colours in skins.** Use the colour theme tokens (`--color-brand`, `--color-page`, `--color-surface`, ...) and never set them. Text has one allowed terminal exception. Shells style their own chrome through components and are outside the skin colour rule.
 - **Light and dark.** Check both modes. Dark mode is the `.dark` class on `<html>`.
-- **Only stable hooks.** Target elements, the `.mdx-article` article wrapper, `[data-backdrop]` (the page background), and theme variables such as `--font-heading`, `--font-body`, `--font-reader` and `--radius`. Avoid long chains of utility classes; they change often.
-- **Fonts.** Load new fonts with `next/font` in `src/app/[locale]/layout.tsx` (`preload: false`, a CSS `variable`), never from a third-party URL: the site makes no third-party requests on page load.
-- **Readable first.** Keep body text at 16px or more and enough contrast in both modes.
+- **Only stable hooks.** Prefer elements, the `.mdx-article` wrapper, `[data-backdrop]`, and theme variables such as `--font-heading`, `--font-body`, `--font-reader`, and `--radius`.
+- **Fonts.** Load new fonts with `next/font` in `src/app/[locale]/layout.tsx` with `preload: false` and a CSS variable. Do not load fonts from a third-party URL.
+- **No comments in the code.** The README is the place for explanation.
 
 ## Available
 
-| id | Name | What it changes |
+| id | Kind | What it changes |
 |---|---|---|
-| `classic` | Classic | Nothing: the standard ZecHub look (no attribute is set). |
-| `reader` | Reader | Serif headings and article text, about 68 characters a line, flatter corners, no background glow, less motion. Navigation stays sans. |
-| `text` | Text | Pure white (light) or pure black (dark) page, like a terminal, whatever the colour theme. One monospace font, no images, video or decoration, a single 80-character column, Markdown-style `#` heading marks and keyboard shortcuts (`j`/`k` headings, `/` search, `t` top, `h` home, `?` key list). The keys live in `src/components/TextInterfaceKeys.tsx`, run only while Text is active, ignore typing and dialogs, and can be turned off from the key list (WCAG 2.1.4). YouTube placeholders become a one-line `[Play video: title]` button. |
-| `desktop` | Desktop | The full Mac-style desktop wiki, embedded from `embedUrl` over the current page. Set `NEXT_PUBLIC_DESKTOP_INTERFACE_URL` to its deployment URL. |
+| `classic` | skin | Nothing. The standard ZecHub look, with no attribute set. |
+| `reader` | skin | Serif headings and article text, about 68 characters a line, flatter corners, no background glow, less motion. Navigation stays sans. |
+| `text` | skin | Pure white or pure black page, one monospace font, no images or video, a single 80-character column, Markdown-style heading marks, and keyboard shortcuts from `src/components/TextInterfaceKeys.tsx`. |
+| `desktop` | shell | The full wiki inside a Mac-style desktop window. It wraps the wiki route tree, not a second app. The red traffic light returns to classic. |
+| `workspace` | destination | The separate workspace app, kept as an external destination. It is not the desktop shell. |
+
+## Generated route surface
+
+`src/lib/interface-routes.generated.json` is generated by `scripts/generate-interface-routes.mjs` from the App Router tree, the content manifest, and the redirect and rewrite config. It records every explicit page in `staticPaths`, the content sections, the handler and metadata paths, and the representative routes used by the CI matrix.
+
+Run `yarn generate:interface-routes` after adding a page, a content section, a redirect, a rewrite, or a route handler. Run `yarn check:interface-routes` before the build. CI fails when the committed manifest is stale.
+
+The CI matrix runs one Playwright pass per route type. Each pass asserts the URL stays put, the page content is visible, the shell is present, no workspace iframe exists, the title and canonical survive, and there are no console errors. The embed, handler, and metadata rows assert the shell is absent. The redirect row asserts the target page. The rewrite row keeps the source URL and wraps the target page.

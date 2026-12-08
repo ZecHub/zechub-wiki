@@ -55,6 +55,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { Searcher } from "@/types";
+import { DATA_ATTRIBUTE } from "@/lib/interfaces";
 const liStyle = `hover:bg-yellow-300 dark:hover:bg-yellow-500 rounded-sm dark:text-slate-300 hover:text-slate-900 dark:hover:text-white`;
 const PRIMARY_NAV_COUNT = 4;
 const overflowNavigations = navigations.slice(PRIMARY_NAV_COUNT);
@@ -1598,8 +1599,14 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
   const closeMore = () => setMoreOpen(false);
   // The home page search box asks the header to open the search / AI dialog.
   useEffect(() => {
-    const open = () => setOpenSearch(true);
+    const inDesktopShell = () =>
+      document.documentElement.getAttribute(DATA_ATTRIBUTE) === "desktop";
+    const open = () => {
+      if (inDesktopShell()) return;
+      setOpenSearch(true);
+    };
     const onKey = (e: KeyboardEvent) => {
+      if (inDesktopShell()) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpenSearch(true);

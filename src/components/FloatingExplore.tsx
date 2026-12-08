@@ -101,12 +101,14 @@ export default function FloatingExplore() {
     <>
       {open && (
         <div
+          data-desktop-hide
           className="fixed inset-0 z-40 cursor-pointer"
           onClick={() => setOpen(false)}
         />
       )}
 
       <div
+        data-desktop-hide
         className="fixed bottom-4 right-4 z-50 imd:bottom-24 imd:right-8"
         onMouseLeave={() => {
           if (!isMobile) {
