@@ -12,6 +12,12 @@ const nextConfig = {
   // its own copy of React and crashes with "Cannot read properties of null
   // (reading 'useState')". Bundling it with the app shares Next's React.
   transpilePackages: ["next-mdx-remote"],
+
+  // Default is 60s. Several data-heavy pages (/dex, /zechub-tutorials,
+  // /using-zcash/centralized-swaps) exceed that under Vercel’s build
+  // constraints (especially with unauthenticated GitHub requests).
+  staticPageGenerationTimeout: 180,
+
   allowedDevOrigins: [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
@@ -72,7 +78,7 @@ const nextConfig = {
     //     frame) — monitor a PRODUCTION deploy, or filter those out.
     // Enforcing nonce-based CSP is set in src/proxy.ts.
 
-        const baseline = [
+    const baseline = [
       // Send only the ORIGIN (scheme+host, never the path) to cross-origin
       // destinations, and nothing on an HTTPS->HTTP downgrade. We do NOT use
       // no-referrer: YouTube's embed player refuses to play (PlayabilityStatus
