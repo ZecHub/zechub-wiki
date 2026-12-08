@@ -2,13 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { useRouter as useNextRouter } from "next/navigation";
 import {
   usePathname,
   useRouter as useIntlRouter,
 } from "@/i18n/navigation";
-import { applyInterface, type ShellProps } from "@/lib/interfaces";
-import { saveInterfacePreference } from "@/lib/interfacePreference";
+import type { ShellProps } from "@/lib/interfaces";
 import { cn } from "@/lib/util";
 import { DesktopWallpaper } from "./desktop-wallpaper";
 import { Dock } from "./dock";
@@ -17,19 +15,21 @@ import { MenuBar } from "./menu-bar";
 import { getActiveSection } from "./sections";
 import { Spotlight } from "./spotlight";
 import { WindowFrame } from "./window-frame";
+import type { ShellLabels } from "./shell-labels";
 
 type WindowMode = "open" | "minimized" | "maximized";
 
 export function DesktopShell({
   children,
   locale,
-  labels,
+  labels: rawLabels,
   routeType,
   searchItems,
+  onSwitch,
 }: ShellProps) {
+  const labels = rawLabels as ShellLabels;
   const pathname = usePathname();
   const intlRouter = useIntlRouter();
-  const nextRouter = useNextRouter();
   const [windowMode, setWindowMode] = useState<WindowMode>("open");
   const [launchpadOpen, setLaunchpadOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
@@ -61,10 +61,8 @@ export function DesktopShell({
     [intlRouter],
   );
   const close = useCallback(() => {
-    applyInterface("classic");
-    saveInterfacePreference("classic");
-    nextRouter.refresh();
-  }, [nextRouter]);
+    onSwitch("classic");
+  }, [onSwitch]);
   const openSearch = useCallback(() => {
     setLaunchpadOpen(false);
     setSpotlightOpen(true);
@@ -100,6 +98,7 @@ export function DesktopShell({
         onNavigate={navigate}
         onSearch={openSearch}
         onLaunchpad={() => setLaunchpadOpen(true)}
+        onSwitch={onSwitch}
       />
       <motion.div
         className={cn("desktop-window", maximized && "is-maximized")}

@@ -1,11 +1,10 @@
 import { InterfaceBoundary } from "@/components/InterfaceBoundary";
-import { SHELLS } from "@/components/desktop/shells";
+import { ShellSlot } from "@/components/ShellSlot";
 import {
   DEFAULT_INTERFACE,
   getInterface,
   isShellInterface,
   type RouteType,
-  type ShellLabels,
 } from "@/lib/interfaces";
 import type { Searcher } from "@/types";
 
@@ -14,7 +13,7 @@ type InterfaceHostProps = {
   locale: string;
   initialInterface: string;
   routeType: RouteType | "unknown";
-  labels: ShellLabels;
+  labels: Record<string, string>;
   searchItems: readonly Searcher[];
   isEmbed?: boolean;
 };
@@ -43,18 +42,17 @@ export function InterfaceHost({
     return <>{children}</>;
   }
 
-  const Shell = SHELLS[active.shell];
-
   return (
     <InterfaceBoundary fallback={children}>
-      <Shell
+      <ShellSlot
+        shellId={active.shell}
         locale={locale}
         routeType={routeType}
         labels={labels}
         searchItems={searchItems}
       >
         {children}
-      </Shell>
+      </ShellSlot>
     </InterfaceBoundary>
   );
 }

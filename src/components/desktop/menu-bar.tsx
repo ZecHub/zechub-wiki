@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   BookOpen,
@@ -22,12 +21,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/UI/dropdown-menu";
-import {
-  INTERFACES,
-  applyInterface,
-  type ShellLabels,
-} from "@/lib/interfaces";
-import { saveInterfacePreference } from "@/lib/interfacePreference";
+import { INTERFACES } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import { cn } from "@/lib/util";
 import { MagnifierIcon } from "./animated-icons/magnifier-icon";
 import { MoonIcon } from "./animated-icons/moon-icon";
@@ -50,6 +45,7 @@ type MenuBarProps = {
   onNavigate: (href: string) => void;
   onSearch: () => void;
   onLaunchpad: () => void;
+  onSwitch: (id: string) => void;
 };
 
 function MenuButton({
@@ -169,9 +165,8 @@ function LanguageMenu({ locale }: { locale: string }) {
   );
 }
 
-function ControlCenter() {
+function ControlCenter({ onSwitch }: { onSwitch: (id: string) => void }) {
   const { theme, setTheme } = useTheme();
-  const router = useRouter();
   const options = [
     { value: "light", label: "Paper", icon: SunIcon },
     { value: "dark", label: "Vault", icon: MoonIcon },
@@ -186,9 +181,7 @@ function ControlCenter() {
 
   const chooseInterface = (id: string) => {
     if (id === "desktop") return;
-    applyInterface(id);
-    saveInterfacePreference(id);
-    router.refresh();
+    onSwitch(id);
   };
 
   return (
@@ -274,6 +267,7 @@ export function MenuBar({
   onNavigate,
   onSearch,
   onLaunchpad,
+  onSwitch,
 }: MenuBarProps) {
   const pathname = usePathname();
   const myPathActive =
@@ -397,7 +391,7 @@ export function MenuBar({
         </button>
         <DesktopPriceTicker />
         <LanguageMenu locale={locale} />
-        <ControlCenter />
+        <ControlCenter onSwitch={onSwitch} />
         <button
           type="button"
           onClick={() => onNavigate("/donation")}

@@ -1,4 +1,4 @@
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import type { DesktopIconKind } from "./app-icon";
 
 export type DesktopSection = {

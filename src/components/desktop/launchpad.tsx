@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import { AppIcon } from "./app-icon";
 import { SECTIONS } from "./sections";
 

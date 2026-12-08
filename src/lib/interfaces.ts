@@ -20,46 +20,14 @@ export type RouteType =
   | "route-handler"
   | "metadata";
 
-export type ShellLabels = {
-  close: string;
-  minimize: string;
-  maximize: string;
-  restore: string;
-  workspace: string;
-  wiki: string;
-  myPath: string;
-  home: string;
-  start: string;
-  wallets: string;
-  use: string;
-  learn: string;
-  build: string;
-  ecosystem: string;
-  library: string;
-  network: string;
-  donate: string;
-  contribute: string;
-  settings: string;
-  tutorials: string;
-  visualizers: string;
-  hackathon: string;
-  ambassadors: string;
-  developers: string;
-  merchantMap: string;
-  brand: string;
-  privacy: string;
-  github: string;
-  search: string;
-  launchpad: string;
-  pages: string;
-};
 
 export type ShellProps = {
   children: React.ReactNode;
   locale: string;
   routeType: RouteType | "unknown";
-  labels: ShellLabels;
+  labels: Record<string, string>;
   searchItems: readonly Searcher[];
+  onSwitch: (id: string) => void;
 };
 
 export type SkinInterface = {
@@ -91,7 +59,6 @@ export type ActiveInterface = SkinInterface | ShellInterface;
 
 export const WORKSPACE_DESTINATION_URL =
   process.env.NEXT_PUBLIC_WORKSPACE_URL ||
-  process.env.NEXT_PUBLIC_DESKTOP_INTERFACE_URL ||
   "https://zechub-wiki-workspace.vercel.app";
 
 export const INTERFACES: readonly ActiveInterface[] = [

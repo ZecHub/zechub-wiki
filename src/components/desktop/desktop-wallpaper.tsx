@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { manifest } from "@/lib/interfaceRoutes";
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import { DesktopClock } from "./clock";
 import { ZcashMark } from "./zcash-mark";
 

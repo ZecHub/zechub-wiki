@@ -25,11 +25,7 @@ import { searcher } from "@/constants/searcher";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { readInterfacePreference } from "@/lib/interfacePreference.server";
 import { matchRouteType } from "@/lib/interfaceRoutes";
-import {
-  DEFAULT_INTERFACE,
-  type RouteType,
-  type ShellLabels,
-} from "@/lib/interfaces";
+import { DEFAULT_INTERFACE, type RouteType } from "@/lib/interfaces";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 // Headings use JetBrains Mono (same choice as the Nym docs); body stays Inter.
@@ -169,7 +165,7 @@ export default async function RootLayout({
     (pathnameHeader ? matchRouteType(pathnameHeader) : "unknown");
   const isEmbed = /\/(?:[a-z]{2}\/)?embed(?:\/|$)/.test(pathnameHeader);
   const dict = initialDictionary as Record<string, any>;
-  const shellLabels: ShellLabels = {
+  const shellLabels: Record<string, string> = {
     close: dict?.common?.close ?? "Close window",
     minimize: "Minimize window",
     maximize: "Maximize window",

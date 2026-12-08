@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 
 type WindowMode = "open" | "minimized" | "maximized";
 

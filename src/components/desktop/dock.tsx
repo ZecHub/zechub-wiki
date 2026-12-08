@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import { AppIcon } from "./app-icon";
 import { DOCK_SECTIONS, getActiveSection } from "./sections";
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Sparkles } from "lucide-react";
 import type { Searcher } from "@/types";
-import type { ShellLabels } from "@/lib/interfaces";
+import type { ShellLabels } from "@/components/desktop/shell-labels";
 import { pathSectionLabel, searchWiki } from "@/lib/wikiSearch";
 
 const AIAssistantPanel = dynamic(

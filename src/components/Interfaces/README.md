@@ -32,17 +32,18 @@ type ShellProps = {
   children: React.ReactNode;
   locale: string;
   routeType: RouteType | "unknown";
-  labels: ShellLabels;
+  labels: Record<string, string>;
   searchItems: readonly Searcher[];
+  onSwitch: (id: string) => void;
 };
 ```
 
 1. Create the shell component under `src/components/`.
-2. Register it in `src/components/desktop/shells.ts` under a shell id.
+2. Register it in `src/components/shells.ts` under a shell id.
 3. Add a `ShellInterface` entry to `INTERFACES` with `kind: "shell"`, `shell`, and `supports: "all"` or a list of `RouteType` values.
 4. Render `children` for every supported route. Never render an iframe over a second app. Never render your own router or a partial route tree.
 5. Use `usePathname` from `@/i18n/navigation` for the current path and `Link` from the same module for navigation.
-6. Write the interface choice through `saveInterfacePreference` and call `router.refresh()` after a switch. The server render owns the visible interface.
+6. Call `onSwitch(id)` for a switch. The host applies the interface, saves the preference, and refreshes. Do not write the cookie from the shell.
 7. Run `yarn test` and the interface route matrix in CI.
 
 A shell renders only the route types it declares. Unsupported types, embed routes, missing ids, and invalid ids render the page as bare children. If a shell throws on the client, `InterfaceBoundary` renders the bare children.
