@@ -343,7 +343,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
     "संक्षेप में", "सारांश",                                   // hi (2)
   ]);
   const variantFor = (heading: string): string | null => {
-    const h = heading.trim().toLowerCase();
+    let h = heading.trim().toLowerCase();
+    // some locales append a qualifier, e.g. hi "सारांश (TL;DR)" — strip a trailing parenthetical
+    h = h.replace(/\s*\([^)]*\)\s*$/, "").trim();
     if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h) || TLDR_HEADINGS.has(h)) return "tldr";
     if (/mistake|pitfall|warning|things to avoid/.test(h)) return "warn";
     if (/^related|^see also|^next steps|^resources$/.test(h)) return "related";
