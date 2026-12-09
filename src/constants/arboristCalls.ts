@@ -968,7 +968,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2027%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/jXY01qGyd_I",
+    video: "https://www.youtube.com/watch?v=jXY01qGyd_I",
     status: "Completed",
   },
   {
@@ -986,7 +986,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2025%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/CSBFcVy0lDQ",
+    video: "https://www.youtube.com/watch?v=CSBFcVy0lDQ",
     status: "Completed",
   },
   {
@@ -995,7 +995,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2024%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/lgGcMNgQ_d8",
+    video: "https://www.youtube.com/watch?v=lgGcMNgQ_d8",
     status: "Completed",
   },
   {
@@ -1004,7 +1004,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2023%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/nvq1sZ6urYY",
+    video: "https://www.youtube.com/watch?v=nvq1sZ6urYY",
     status: "Completed",
   },
   {
@@ -1013,7 +1013,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2022%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/5VIN_OEnsyo",
+    video: "https://www.youtube.com/watch?v=5VIN_OEnsyo",
     status: "Completed",
   },
   {
@@ -1022,7 +1022,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2021%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/h-TiMdc4rgo",
+    video: "https://www.youtube.com/watch?v=h-TiMdc4rgo",
     status: "Completed",
   },
   {
@@ -1031,7 +1031,7 @@ export const arboristCalls = [
     agenda: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AgendaArchive/Arborist%20Call%2020%20Agenda.md",
     notes: "",
     twitter: "",
-    video: "https://www.youtube.com/watch?v/8HCpVAeVmdA",
+    video: "https://www.youtube.com/watch?v=8HCpVAeVmdA",
     status: "Completed",
   },
   {
