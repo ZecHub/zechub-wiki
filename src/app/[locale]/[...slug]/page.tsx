@@ -334,11 +334,13 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
   const TLDR_HEADINGS = new Set([
     "tl;dr", "tl dr", "tldr", "summary", "key takeaways",
     "кратко", "коротко",                                    // ru, uk
-    "en bref", "kurz gesagt", "resumen",                    // fr, de, es
-    "kısaca", "ringkasan",                                  // tr, id
-    "a taƙaice", "nya vevi kpuie", "n'ụzọ dị mkpirikpi",    // ha, ee, ig
-    "kwa ufupi", "요약", "要約", "摘要",                      // sw, ko, ja, zh
-    "με λίγα λόγια", "باختصار", "خلاصه",                    // el, ar, fa
+    "en bref", "kurz gesagt", "kurzfassung", "resumen", "en resumen", "resumo", "em resumo", "in breve", // fr, de, es/pt, it
+    "kısaca", "özet", "özetle", "ringkasan",                // tr, id
+    "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", // ha, ee, ig
+    "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", // yo, sw, id
+    "요약", "핵심 요약", "要約", "要点", "摘要",               // ko (2), ja (2), zh
+    "με λίγα λόγια", "باختصار", "خلاصه", "الخلاصة",          // el, ar (2), fa
+    "संक्षेप में", "सारांश",                                   // hi (2)
   ]);
   const variantFor = (heading: string): string | null => {
     const h = heading.trim().toLowerCase();
