@@ -8089,8 +8089,8 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "8",
-            "no": "2",
+            "yes": "9",
+            "no": "3",
             "abstain": "0"
           },
           "allow_revoting": true
@@ -8126,8 +8126,8 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "0",
-            "no": "1",
+            "yes": "1",
+            "no": "5",
             "abstain": "0"
           },
           "allow_revoting": true
