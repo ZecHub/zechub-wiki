@@ -3,14 +3,19 @@
     "channelIcon": "https://yt3.ggpht.com/_i4r8T56T8HOHZk8w42FavaEagcFsK9DHohQvvMc-WbjblsFEG_yyzYeDXUEEGMgZ3B4LCdLtA=s800-c-k-c0x00ffffff-no-rj",
     "videos": [
         {
+            "title": "Como nasceu a Zcash, contado por Eli Ben-Sasson",
+            "video_id": "sJkKuzyhWvs",
+            "views": 4
+        },
+        {
             "title": "Camila Nikolaus: o erro est\u00e1 na camada de cima, n\u00e3o na blockchain",
             "video_id": "AAQ0IUOWHvA",
-            "views": 17
+            "views": 28
         },
         {
             "title": "N\u00e3o \u00e9 um produto, \u00e9 liberdade | Zcash Brasil na Zcon7",
             "video_id": "1vj8yKRWqR0",
-            "views": 84
+            "views": 94
         },
         {
             "title": "Computador qu\u00e2ntico e Zcash: o risco \u00e9 publicar seu endere\u00e7o",
@@ -20,7 +25,7 @@
         {
             "title": "Alerta da NSA, Bonsai e resultado da NU7.1 | Zec Insider",
             "video_id": "It1k-LWKs1o",
-            "views": 113
+            "views": 117
         },
         {
             "title": "E se voc\u00ea tuitasse cada compra? Eli Ben-Sasson explica",
@@ -55,12 +60,12 @@
         {
             "title": "Como trocar ZEC por Pix sem corretora 0xramp.",
             "video_id": "yg2afPxq9mM",
-            "views": 62
+            "views": 64
         },
         {
             "title": "N\u00e3o tenho nada a esconder? A resposta de Cameron e Tyler Winklevoss",
             "video_id": "84oSeNX3sww",
-            "views": 41
+            "views": 42
         },
         {
             "title": "Balaji Srinivasan: seu nome real entrega demais",
@@ -80,7 +85,7 @@
         {
             "title": "Zcash direto na sua carteira #zcash #cipherpay #zcashbrasil",
             "video_id": "5C83Xw_5Q9k",
-            "views": 33
+            "views": 34
         },
         {
             "title": "Como aceitar Zcash na sua loja com a CipherPay",
@@ -135,7 +140,7 @@
         {
             "title": "Workshop Zodl em Portugu\u00eas | ZK AV Club x Zcash Brasil",
             "video_id": "sfl4z9AfOy0",
-            "views": 200
+            "views": 201
         },
         {
             "title": "A privacidade nunca foi t\u00e3o valiosa",
@@ -385,7 +390,7 @@
         {
             "title": "Como Fazer Bridge de ZEC Para Solana",
             "video_id": "78NKlajioL8",
-            "views": 153
+            "views": 155
         },
         {
             "title": "Como trocar ZEC por USDC no 0xramp (passo a passo)",
@@ -915,7 +920,7 @@
         {
             "title": "Special Edition: THERE IS NO BACKDOOR | Zcash Office Hours",
             "video_id": "jrWNz29nHKk",
-            "views": 111
+            "views": 113
         },
         {
             "title": "Key Derivation na Zcash: Como Sua Spending Key Vira Endere\u00e7o Shielded",
@@ -1465,7 +1470,7 @@
         {
             "title": "Zcash na Cake Wallet - Tutorial Completo",
             "video_id": "ngzYYqcRa84",
-            "views": 553
+            "views": 554
         },
         {
             "title": "Chat criptografado precisa de dinheiro criptografado.",
@@ -1680,7 +1685,7 @@
         {
             "title": "Zebra Talk | Privacidade e escala infinita, Bem-vindo ao ZTARKNET",
             "video_id": "8GicVD9KfhA",
-            "views": 104
+            "views": 105
         },
         {
             "title": "A influencia feminina nas decis\u00f5es financeiras",
@@ -1690,7 +1695,7 @@
         {
             "title": "Balaji fala sobre privacidade com Eli Ben Sasson.",
             "video_id": "DnotWPMe9r0",
-            "views": 39
+            "views": 43
         },
         {
             "title": "Rodando Seu Pr\u00f3prio N\u00f3 Zcash no Linux \u2014 Zebrad + Firewall + RPC + Systemd (Guia Completo)",
@@ -3265,7 +3270,7 @@
         {
             "title": "Tutorial #ZEC Faucet: A #liberdade come\u00e7a conhecimento com  e um pouco de #Zcash.",
             "video_id": "aWK956D8M1w",
-            "views": 131
+            "views": 132
         },
         {
             "title": "A nova moeda global #dadospessoais #podcast #privacidade",
