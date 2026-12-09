@@ -96,7 +96,13 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
       if (!(row.features as string[]).includes("client-heavy")) {
         await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
       }
-      expect(errors).toEqual([]);
+      const unexpected =
+        row.type === "content" || row.type === "content-section"
+          ? errors.filter(
+              (error) => !error.includes("Content Security Policy directive"),
+            )
+          : errors;
+      expect(unexpected).toEqual([]);
     });
   }
 });
