@@ -5,7 +5,7 @@
     {
       "title": "Peter Van Valkenburgh, of Coin Center, on the OFAC Tornado Cash SDN listing at Zcon3",
       "video_id": "XpTrCA3tEKM",
-      "views": 7719
+      "views": 7720
     },
     {
       "title": "ZK Rollup: Ethereum Scalability with ZKPs - Alex Gluchowski",
@@ -15,7 +15,7 @@
     {
       "title": "Post-Quantum Zcash with Daira-Emma Hopwood - ZconVI #zcash",
       "video_id": "T2B5f297d-Y",
-      "views": 2516
+      "views": 2518
     },
     {
       "title": "Coda Protocol: Using ZK-SNARKs for a Constant-Size Blockchain at Zcon0 (2018) by Izaak Meckler",
@@ -25,7 +25,7 @@
     {
       "title": "Understanding the Moon Math of ZK Snarks workshop led by Anna Kaplan and Liz Steininger",
       "video_id": "gaXiYRBnBPE",
-      "views": 1899
+      "views": 1904
     },
     {
       "title": "Boosting Zcash Security w/ Zebra",
@@ -1303,6 +1303,11 @@
       "views": 154
     },
     {
+      "title": "Arborist Call 09-3-2026",
+      "video_id": "POkZ42EgXNQ",
+      "views": 154
+    },
+    {
       "title": "U.S. Policy and Regulatory Update with Paul Brigner- ZconV: Zcash Unified 2024 #Zcash #ZEC",
       "video_id": "FSK3Sh5fl_U",
       "views": 152
@@ -1325,11 +1330,6 @@
     {
       "title": "Zebra Launcher Demo + Q&A",
       "video_id": "ZGcaZQs_i0Y",
-      "views": 151
-    },
-    {
-      "title": "Arborist Call 09-3-2026",
-      "video_id": "POkZ42EgXNQ",
       "views": 151
     },
     {
@@ -1435,7 +1435,7 @@
     {
       "title": "Can Private Proof-of-Stake Blockchains Obtain All of Safety, Liveness, and Privacy? Kartik Nayak",
       "video_id": "7nPak7O4nXs",
-      "views": 137
+      "views": 138
     },
     {
       "title": "Contribute Ideas to Zcash",
@@ -1633,13 +1633,13 @@
       "views": 111
     },
     {
-      "title": "Programmable Privacy Recommendations for Zcash",
-      "video_id": "jme18ZNi9Hk",
-      "views": 106
-    },
-    {
       "title": "Arborist Call 11-12-2026",
       "video_id": "O16Szrjy35Q",
+      "views": 110
+    },
+    {
+      "title": "Programmable Privacy Recommendations for Zcash",
+      "video_id": "jme18ZNi9Hk",
       "views": 106
     },
     {
