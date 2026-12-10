@@ -93,6 +93,32 @@ type DashboardDictionary = {
   };
 };
 
+function DashboardSkeleton() {
+  return (
+    <div role="status" aria-label="Loading dashboard" className="min-h-screen p-4 md:p-6">
+      <div className="mx-auto max-w-7xl animate-pulse space-y-8">
+        <div className="mx-auto max-w-2xl space-y-3 pt-12 text-center">
+          <div className="mx-auto h-9 w-72 rounded-xl bg-slate-200 dark:bg-slate-800" />
+          <div className="mx-auto h-4 w-96 max-w-full rounded-lg bg-slate-200 dark:bg-slate-800" />
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-11 w-36 rounded-3xl bg-slate-200 dark:bg-slate-800" />)}
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div key={index} className="h-64 rounded-2xl border border-slate-200 bg-white/70 p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="mx-auto mt-12 h-4 w-28 rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="mx-auto mt-5 h-12 w-36 rounded-xl bg-slate-200 dark:bg-slate-800" />
+            </div>
+          ))}
+        </div>
+        <div className="h-[28rem] rounded-3xl border border-slate-200 bg-white/70 dark:border-slate-800 dark:bg-slate-900/70" />
+      </div>
+      <span className="sr-only">Loading dashboard data…</span>
+    </div>
+  );
+}
+
 const Dashboard = ({
   dict,
   zipsData,
@@ -228,8 +254,8 @@ const Dashboard = ({
     }
   }, [pathname]);
   if (loadingDashboard) {
-    return null;
-    }
+    return <DashboardSkeleton />;
+  }
     
   const tabs = [
     {
