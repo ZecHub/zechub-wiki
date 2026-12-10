@@ -106,7 +106,7 @@ const TABS: Tab[] = [
     shortLabel: "Deposit",
     badge: "Can I Shield",
     title: "Deposit Check",
-    subtitle: "What exchanges and swaps did with shielded ZEC deposits",
+    subtitle: "Can you deposit and withdraw shielded ZEC? Checked on-chain",
   },
   {
     id: "crosslink",

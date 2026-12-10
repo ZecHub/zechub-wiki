@@ -4,7 +4,7 @@
     "name": "ZecHub",
     "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
     "member_count": 24,
-    "proposal_count": 197,
+    "proposal_count": 198,
     "config": {
       "name": "ZecHub",
       "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
@@ -8050,9 +8050,9 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "passed",
           "votes": {
-            "yes": "9",
+            "yes": "12",
             "no": "0",
             "abstain": "0"
           },
@@ -8089,14 +8089,51 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "3",
-            "no": "0",
+            "yes": "9",
+            "no": "3",
             "abstain": "0"
           },
           "allow_revoting": true
         },
         "source": "lcd",
         "createdAt": "2026-12-10T20:15:21Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 198,
+        "proposal": {
+          "title": "Paj: Shielded ZEC Checkout, Ramp API and Store Payments for Nigerians",
+          "description": "# **Paj: Shielded ZEC Checkout, Ramp API and Store Payments for Nigeria**\n \n## Dec 2026 – Jan 2027 Grant Proposal\n \n## **About Paj**\n \nPaj is a payment infrastructure that turns crypto into local currency. Its Abstracted Bank Account Address (ABAA) system is an open addressing and settlement layer for bank accounts: it generates a deterministic shielded address for any bank account, and any ZEC sent to that address settles to the account in fiat, starting with naira in Nigeria. For ZEC holders, Paj is an alternative to P2P ramps such as p2p.me: there is no counterparty to find and no buyer to wait for, which gives ZEC dependable, everyday utility.\n \n## **The problem for ZEC holders in Nigeria**\n \nA ZEC holder who wants naira today has two common routes. Both are slow, and both push the user onto transparent addresses or public records.\n \n| Route | Time to naira | Privacy |\n| :---- | :---- | :---- |\n| **Centralized exchange** | The deposit alone takes about 20 minutes on Binance, 50 on Gemini and 150 on Coinbase ([ZecHub wiki](https://zechub.wiki/using-zcash/custodial-exchanges)). Selling and withdrawing naira, often through P2P, comes after that. | Binance, Coinbase and Bitfinex take transparent deposits only. |\n| **NEAR Intents** | The swap ends in another crypto asset, not naira, so the user still needs a separate off-ramp. | The user's refund address is published on NEAR's public chain, even when the swap succeeds. Some routes into ZEC deliver to a transparent address that must be shielded afterwards. |\n| **Paj** | About 2 minutes, straight to a Nigerian bank account | Shielded from the user's wallet to Paj; nothing about the payment is exposed on a public ledger |\n \n## **How it works**\n \n1. The user registers their bank account with Paj and completes KYC once.  \n2. Paj gives that bank account its own shielded unified address (the ABAA).  \n3. The user sends ZEC from any shielded wallet to that address, like any other Zcash payment.  \n4. Paj's backend detects the payment through our own Zcash node and indexer, using a Unified Full Viewing Key that watches every receiving address from one wallet.  \n5. Paj converts at the quoted rate and pays naira to the bank account over Nigeria's instant transfer rails.\n \nThe same flow powers the checkout widget (a merchant's ABAA receives the customer's payment) and the ramp API (other ramp products call Paj to quote, receive shielded ZEC and pay out naira, or the reverse).  \nKYC applies only to the naira payout, because it lands in a Nigerian bank account. Users verify with the phone number linked to their BVN, and merchants onboard with their bank details. None of this is recorded on the Zcash chain, so the payment itself stays shielded.\n \n## **What we have already done**\n \nAt Confluence 2.0, Paj ran the ZEC-to-naira settlement for merchants. The official event report thanks PajCash for the merchant payment infrastructure and records payments settling into bank accounts in about 2 to 3 minutes ([event report](https://forum.zcashcommunity.com/t/zcash-at-confluence/59896), [write-up](https://paj.cash/blog/private-money-goes-shopping-in-ogbomoso)).\n \n| When | Milestone |\n| :---- | :---- |\n| Feb 2026 | First ZEC-to-naira payout through Paj: 12 minutes, on a transparent transaction ([post](https://x.com/dev_tochukwu/status/2019872196026679387)) |\n| Nov 2026 | Payment partner for Zcash at Confluence 2.0 (A184), converting ZEC to naira for onboarded merchants; shielded payouts down to about 2 minutes ([post](https://x.com/CQ_Elzz/status/2121286432652165210)) |\n| Nov 2026 | ZecForge, in collaboration with Paj, ran a \\$500 community bounty (30 Nov to 11 Dec) for videos and threads showing how to convert shielded ZEC to naira with Paj ([post](https://x.com/zec_forge/status/2127303978073399553)) |\n| Now | Shielded ABAA live; businesses waiting to integrate ZEC checkout |\n \n| Today | Number |\n| :---- | :---- |\n| Businesses accepting ZEC through Paj | 11 |\n| Users who have used Paj for ZEC | 23 |\n| ZEC volume processed | 1.3 ZEC |\n \n## **Why this matters to businesses in Nigeria**\n \n* **ZEC holders keep their privacy.** Shielded payments keep a customer's purchase history off the public ledger.  \n* **A ZEC payment is final.** No chargebacks, and with Paj it lands in the business's bank account in naira in about 2 minutes.\n \n## **Scope of work**\n \n1. **Shielded ABAA (done)**  \n   * Live today. Reviewers can register a bank account, receive a shielded ZEC address, send ZEC and see naira arrive.  \n2. **Shielded transactions in the ZEC ramp API (weeks 1–3)**  \n   * Move buy (naira to ZEC) and sell (ZEC to naira) flows to Orchard / unified addresses, so ZEC delivered to users is shielded from the start.  \n3. **Checkout system and widget with shielded ZEC (weeks 1–4)**  \n   * Hosted checkout page and an embeddable widget: quote, shielded payment request (QR and ZIP-321 payment URI), payment detection, and webhook to the merchant.  \n   * Each merchant chooses naira settlement to its bank account or keeps ZEC.  \n4. **ZEC ramps for other ramp solutions (weeks 4–8)**  \n   * Public API docs and a testnet sandbox.  \n   * Onboard at least 2 ramp solutions through Paj's business verification (KYB).\n \n## **Budget**\n \nWe are requesting \\$4,500 for two months to support a three-person team and the infrastructure Paj needs to run shielded ZEC payments.\n \n| Item | Calculation | Amount |\n| :---- | :---- | :---- |\n| Tochi, CEO & Lead Engineer | \\$1,000 x 2 months | \\$2,000 |\n| Ebube, Frontend Engineer | \\$600 x 2 months | \\$1,200 |\n| Ella, UI/UX Designer | \\$400 x 2 months | \\$800 |\n| **Team total** |  | **\\$4,000** |\n| Zcash node and indexer server (Zebra full node \\+ light-wallet indexer) | \\$70 x 2 months | \\$140 |\n| API hosting, database and backups | \\$30 x 2 months | \\$60 |\n| Monitoring and alerting | \\$25 x 2 months | \\$50 |\n| **Infrastructure total** |  | **\\$250** |\n| Contingency buffer (returned to the treasury if unused) |  | \\$250 |\n| **Total requested** |  | **\\$4,500** |\n \n### Payment structure\n \n* **50% (\\$2,250)** on approval of this proposal.  \n* **25% (\\$1,125)** after the Month 1 milestone is verified.  \n* **25% (\\$1,125)** after the Month 2 milestone is verified.\n \n## **Team**\n \n**Tochi (Matthew Chukwuemeka): CEO & Lead Engineer (\\$1,000/month x 2 \\= \\$2,000)**\n \n* Lead backend and Zcash integration: shielded ramp API, payment detection and settlement.  \n* Run and maintain the Zcash node, indexer and production infrastructure.  \n* DAO contact; posts progress updates and reports.\n \n**Ebube: Frontend Engineer (\\$600/month x 2 \\= \\$1,200)**\n \n* Build the hosted checkout page and embeddable widget.  \n* Support merchant and ramp partner integrations.\n \n**Ella: UI/UX Designer (\\$400/month x 2 \\= \\$800)**\n \n* Design the checkout and widget flows, from payment request to confirmation.  \n* Design the merchant onboarding screens and the API docs and sandbox experience.\n \nTochi previously co-founded Clusttr, which won Solana's Hyperdrive hackathon, and shipped products used by millions at FCMB.\n \n## Milestones\n \n* **Week 1:** Zcash node and indexer provisioned. Work begins on the shielded ramp API and checkout.\n \n### Month 1\n \n* Ship shielded transactions in the ZEC ramp API.  \n* Release the checkout system and widget, with a live mainnet payment.  \n* **End of Month 1:** post a progress update to the DAO.\n \n### Month 2\n \n* Publish the ramp API docs and testnet sandbox.  \n* Onboard at least 2 ramp solutions.  \n* **End of Month 2:** publish a final report.\n \n### Expected outcome at the end of two months\n \n* Shielded ZEC in both directions through the Paj ramp API.  \n* A live checkout system and widget that any website or app can use to accept shielded ZEC.  \n* At least 2 ramp solutions offering shielded ZEC-to-naira through Paj.\n \n## **Reporting**\n \nWe will post updates every two weeks in the ZecHub Discord and a report on the Zcash Community Forum at the end of each month. The final report will cover businesses' lives, ramp partners, physical stores, real customer payments, and what we would change to scale.\n \n## **Supporting documents**\n \n* **Paj Home Page:** [https\\://paj.cash](https://paj.cash)  \n* [First ZEC payout, Feb 2026](https://x.com/dev_tochukwu/status/2019872196026679387)  \n* [2-minute shielded payout, Nov 2026](https://x.com/CQ_Elzz/status/2121286432652165210)  \n* [ZecHub proposal A184, Confluence 2.0](https://daodao.zone/dao/juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y/proposals/A184)  \n* [Private Money Goes Shopping in Ogbomoso (Paj blog, 30 Nov 2026\\)](https://paj.cash/blog/private-money-goes-shopping-in-ogbomoso)  \n* [Zcash at Confluence 2.0 event report (Zcash Community Forum, 3 Dec 2026\\)](https://forum.zcashcommunity.com/t/zcash-at-confluence/59896)  \n* [ZecForge x Paj \\$500 bounty: shielded ZEC to naira (X, 30 Nov 2026\\)](https://x.com/zec_forge/status/2127303978073399553)",
+          "proposer": "juno15t6auxzhqssjfal6jyvgv694gl3lmhlkt2cdas",
+          "start_height": 44498456,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797091887568177221"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [],
+          "status": "open",
+          "votes": {
+            "yes": "1",
+            "no": "5",
+            "abstain": "0"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-12T16:11:27Z"
       }
     ]
   },
