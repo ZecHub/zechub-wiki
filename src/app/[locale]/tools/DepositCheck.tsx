@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { CircleCheck, CircleDashed, CircleX, Clock, ExternalLink, FlaskConical, Lock, MessageSquarePlus } from "lucide-react";
-import { CANISHIELD_ORIGIN, shortDay, type DepositRecord, type DepositService } from "@/lib/canishield";
+import { ArrowDownToLine, ArrowUpFromLine, CircleCheck, CircleDashed, CircleX, Clock, ExternalLink, FlaskConical, Lock, MessageSquarePlus, Send } from "lucide-react";
+import {
+  CANISHIELD_ORIGIN,
+  depositVerdict,
+  shortDay,
+  withdrawalVerdict,
+  type DepositRecord,
+  type DepositService,
+  type Verdict,
+} from "@/lib/canishield";
 
 const SELECT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
@@ -21,6 +29,23 @@ const TONE_CLASS: Record<Tone, string> = {
 };
 
 const REPORT_ICON = { ok: CircleCheck, warn: Clock, bad: CircleX } as const;
+const VERDICT_ICON = { ok: CircleCheck, warn: Clock, bad: CircleX, info: CircleDashed } as const;
+
+const VERDICT_CLASS: Record<Tone, string> = {
+  ok: "border-emerald-500/30 bg-emerald-500/[0.06]",
+  warn: "border-amber-500/30 bg-amber-500/[0.06]",
+  bad: "border-red-500/30 bg-red-500/[0.06]",
+  info: "border-zinc-200 dark:border-[#243040] bg-white/60 dark:bg-white/[0.02]",
+};
+
+/** Plain words for the address kinds a deposit check can use. */
+const ADDRESS_HINT: Record<string, string> = {
+  "a TEX":
+    "TEX address: an exchange deposit address that only takes ZEC from a transparent address. Shielded wallets that support it (ZIP 320) do the extra step for you.",
+  "a unified": "Unified address: one address that can receive both shielded and transparent ZEC.",
+  "a transparent": "Transparent address: a public t-address; amounts and addresses are visible on-chain.",
+  "a Sapling": "Sapling address: an older shielded address type.",
+};
 
 const DEFAULT_SERVICE = "binance";
 
@@ -128,19 +153,32 @@ export default function DepositCheck() {
         <div aria-live="polite" className="space-y-4 rounded-xl border border-zinc-200 dark:border-[#243040] bg-zinc-50 dark:bg-[#0f1720] px-4 py-5 imd:px-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F4B728]">Before you send shielded ZEC to {record.name}</div>
 
+          <div className={`grid gap-3 ${record.withdrawal ? "sm:grid-cols-2" : ""}`}>
+            <VerdictCard heading="Deposit shielded ZEC" icon={<ArrowDownToLine className="h-3.5 w-3.5" />} verdict={depositVerdict(record)} />
+            {/* Shown only when Can I Shield sends a withdrawal summary, so an older feed never reads as "not tested". */}
+            {record.withdrawal && (
+              <VerdictCard heading="Withdraw to a shielded wallet" icon={<ArrowUpFromLine className="h-3.5 w-3.5" />} verdict={withdrawalVerdict(record)} />
+            )}
+          </div>
+
+          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e]">The evidence</div>
           <ul className="space-y-3.5 text-sm text-zinc-700 dark:text-[#c5d0dc]">
             {record.deposit && (
               <Line tone={record.deposit.ok ? "ok" : "warn"} icon={<Lock className="h-3.5 w-3.5" />}>
-                Latest deposit check: <strong className="text-zinc-900 dark:text-white">{record.deposit.label}</strong>
+                Deposit check: <strong className="text-zinc-900 dark:text-white">{record.deposit.label}</strong>
                 {record.deposit.credit ? `, ${record.deposit.credit}` : ""}
                 <span className="block text-xs text-zinc-400 dark:text-[#5a6a7e]">
-                  {shortDay(record.deposit.date)} · from a shielded wallet to {record.deposit.to} deposit address · checked on-chain
+                  {shortDay(record.deposit.date)} · from a shielded wallet to{" "}
+                  <abbr title={ADDRESS_HINT[record.deposit.to] ?? ""} className="cursor-help underline decoration-dotted underline-offset-2">
+                    {record.deposit.to} deposit address
+                  </abbr>{" "}
+                  · checked on-chain
                 </span>
               </Line>
             )}
             {record.outcomes.latest ? (
               <Line tone={record.outcomes.latest.tone} icon={iconFor(record.outcomes.latest.tone)}>
-                Latest report: <strong className="text-zinc-900 dark:text-white">{record.outcomes.latest.label}</strong>
+                Latest user report: <strong className="text-zinc-900 dark:text-white">{record.outcomes.latest.label}</strong>
                 <span className="block text-xs text-zinc-400 dark:text-[#5a6a7e]">
                   {record.outcomes.latest.week} · {plural(record.outcomes.total, "reviewed report")}
                   {record.outcomes.trouble > 0 ? `, ${record.outcomes.trouble} with a hold, refusal or refund` : ""}
@@ -155,6 +193,9 @@ export default function DepositCheck() {
                 </span>
               </Line>
             )}
+            {record.deposit && ADDRESS_HINT[record.deposit.to] && (
+              <li className="pl-9 text-xs leading-relaxed text-zinc-400 dark:text-[#5a6a7e]">{ADDRESS_HINT[record.deposit.to]}</li>
+            )}
             <Line tone="info" icon={<FlaskConical className="h-3.5 w-3.5" />}>
               Send a small test amount first, and wait for it to arrive before sending the rest.
             </Line>
@@ -163,6 +204,14 @@ export default function DepositCheck() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-zinc-200 dark:border-[#243040] pt-3 text-sm">
             <a href={record.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#F4B728] hover:underline">
               Full record and sources <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={`${CANISHIELD_ORIGIN}/test`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-zinc-500 hover:text-[#F4B728] dark:text-[#7a8a9e]"
+            >
+              <Send aria-hidden="true" className="h-3.5 w-3.5" /> Help test {record.name}
             </a>
             {record.reportUrl && (
               <a
@@ -188,6 +237,27 @@ export default function DepositCheck() {
 function iconFor(tone: "ok" | "warn" | "bad") {
   const Icon = REPORT_ICON[tone];
   return <Icon className="h-3.5 w-3.5" />;
+}
+
+function VerdictCard({ heading, icon, verdict }: { heading: string; icon: ReactNode; verdict: Verdict }) {
+  const Icon = VERDICT_ICON[verdict.tone];
+  return (
+    <div className={`rounded-xl border px-4 py-3.5 ${VERDICT_CLASS[verdict.tone]}`}>
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e]">
+        <span aria-hidden="true">{icon}</span>
+        {heading}
+      </div>
+      <div className="mt-2 flex items-start gap-2">
+        <span aria-hidden="true" className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md ${TONE_CLASS[verdict.tone]}`}>
+          <Icon className="h-3.5 w-3.5" />
+        </span>
+        <div>
+          <div className="text-[15px] font-semibold text-zinc-900 dark:text-white">{verdict.title}</div>
+          <p className="mt-0.5 text-xs leading-relaxed text-zinc-500 dark:text-[#7a8a9e]">{verdict.detail}</p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Line({ tone, icon, children }: { tone: Tone; icon: ReactNode; children: ReactNode }) {

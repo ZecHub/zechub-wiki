@@ -50,7 +50,7 @@ function CodeBadge({ code, current = false }: { code: string; current?: boolean 
   );
 }
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ iconOnly = false }: { iconOnly?: boolean } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const { locale, setLocale, t } = useLanguage();
@@ -411,14 +411,14 @@ export function LanguageSwitcher() {
         // blurs (closing the panel) and the click then opens it again.
         onMouseDown={(e) => { if (isOpen) e.preventDefault(); }}
         onClick={() => (isOpen ? close(true) : setIsOpen(true))}
-        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-brand transition-colors cursor-pointer"
+        className={`flex items-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-brand transition-colors cursor-pointer ${iconOnly ? "h-9 w-9 justify-center" : "gap-1.5 px-2.5 py-2"}`}
         aria-label="Select language"
         aria-expanded={isOpen}
         aria-haspopup="dialog"
       >
         <Globe className="w-[18px] h-[18px]" strokeWidth={1.7} />
         <span ref={desktopLabelRef} className="hidden" suppressHydrationWarning />
-        <span ref={mobileLabelRef} className="text-xs font-semibold tracking-wide" suppressHydrationWarning />
+        <span ref={mobileLabelRef} className={iconOnly ? "sr-only" : "text-xs font-semibold tracking-wide"} suppressHydrationWarning />
       </button>
 
       {isOpen && (isPhone ? createPortal(
