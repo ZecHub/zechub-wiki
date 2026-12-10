@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import DesktopInterfaceHost from "@/components/DesktopInterfaceHost";
 import { INTERFACE_KEY, applyInterface } from "@/lib/interfaces";
 
@@ -6,6 +6,14 @@ const mockSetTheme = jest.fn();
 
 jest.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "dark", setTheme: mockSetTheme }),
+}));
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {} }) }));
+jest.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children, ...props }: React.ComponentProps<"a">) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
 }));
 
 describe("Desktop interface host", () => {
@@ -33,7 +41,9 @@ describe("Desktop interface host", () => {
     applyInterface("desktop");
     render(<DesktopInterfaceHost locale="fr" />);
 
-    const frame = (await screen.findByTitle("ZecHub Desktop")) as HTMLIFrameElement;
+    const frame = (await screen.findByTitle(
+      "ZecHub Desktop",
+    )) as HTMLIFrameElement;
     const src = frame.getAttribute("src") ?? "";
     expect(src).toMatch(/^https:\/\/[^/]+\/fr\?/);
     expect(src).toContain("theme=vault");
@@ -57,7 +67,9 @@ describe("Desktop interface host", () => {
     applyInterface("desktop");
     render(<DesktopInterfaceHost locale="en" />);
 
-    const frame = (await screen.findByTitle("ZecHub Desktop")) as HTMLIFrameElement;
+    const frame = (await screen.findByTitle(
+      "ZecHub Desktop",
+    )) as HTMLIFrameElement;
     const src = frame.getAttribute("src") ?? "";
 
     window.dispatchEvent(
@@ -69,7 +81,9 @@ describe("Desktop interface host", () => {
     );
 
     await waitFor(() => {
-      expect(document.documentElement.getAttribute("data-interface")).toBe("reader");
+      expect(document.documentElement.getAttribute("data-interface")).toBe(
+        "reader",
+      );
     });
     expect(localStorage.getItem(INTERFACE_KEY)).toBe("reader");
     expect(screen.queryByTitle("ZecHub Desktop")).toBeNull();
@@ -79,7 +93,9 @@ describe("Desktop interface host", () => {
     applyInterface("desktop");
     render(<DesktopInterfaceHost locale="en" />);
 
-    const frame = (await screen.findByTitle("ZecHub Desktop")) as HTMLIFrameElement;
+    const frame = (await screen.findByTitle(
+      "ZecHub Desktop",
+    )) as HTMLIFrameElement;
     const appOrigin = new URL(frame.src).origin;
 
     window.dispatchEvent(
@@ -91,5 +107,58 @@ describe("Desktop interface host", () => {
     );
 
     expect(mockSetTheme).toHaveBeenCalledWith("light");
+  });
+
+  it("opens My Path without leaving Desktop, and opens path pages in the desktop frame", async () => {
+    applyInterface("desktop");
+    render(<DesktopInterfaceHost locale="en" />);
+    const frame = (await screen.findByTitle(
+      "ZecHub Desktop",
+    )) as HTMLIFrameElement;
+    fireEvent.click(screen.getByRole("button", { name: "My Path" }));
+    fireEvent.click(
+      await screen
+        .findAllByRole("button", { name: "Start this path" })
+        .then((buttons) => buttons[0]),
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Save on this browser" }));
+    fireEvent.click(
+      await screen.findByRole("link", { name: /Continue: What is Zcash/ }),
+    );
+    await waitFor(() =>
+      expect(frame.src).toContain("/start-here/what-is-zec-and-zcash"),
+    );
+    expect(document.documentElement.getAttribute("data-interface")).toBe(
+      "desktop",
+    );
+    expect(screen.queryByRole("complementary", { name: "My Path" })).toBeNull();
+    expect(
+      JSON.parse(localStorage.getItem("zechub-my-path-v1") ?? "{}").state.activePath,
+    ).toBe("learn");
+  });
+
+  it("returns focus to the My Path button when its panel closes", async () => {
+    applyInterface("desktop");
+    render(<DesktopInterfaceHost locale="en" />);
+    const button = await screen.findByRole("button", { name: "My Path" });
+    fireEvent.click(button);
+    expect(
+      await screen.findByRole("complementary", { name: "My Path" }),
+    ).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Close My Path" }));
+    expect(button).toHaveFocus();
+  });
+
+  it("accepts dock messages only from the embedded desktop", async () => {
+    applyInterface("desktop");
+    render(<DesktopInterfaceHost locale="en" />);
+    const frame = await screen.findByTitle("ZecHub Desktop") as HTMLIFrameElement;
+    const origin = new URL(frame.src).origin;
+    window.dispatchEvent(new MessageEvent("message", { origin: "https://example.com", source: frame.contentWindow, data: { type: "zechub:open-my-path" } }));
+    expect(screen.queryByRole("complementary", { name: "My Path" })).toBeNull();
+    window.dispatchEvent(new MessageEvent("message", { origin, source: frame.contentWindow, data: { type: "zechub:my-path-ready" } }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "My Path" })).toBeNull());
+    window.dispatchEvent(new MessageEvent("message", { origin, source: frame.contentWindow, data: { type: "zechub:open-my-path" } }));
+    expect(await screen.findByRole("complementary", { name: "My Path" })).toBeVisible();
   });
 });
