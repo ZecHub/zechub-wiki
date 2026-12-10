@@ -9,6 +9,9 @@ import MdxComponents from "@/components/MdxComponents/MdxComponent";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import React from "react";
 
+jest.mock("next-intl", () => ({
+  useLocale: () => "en",
+}));
 jest.mock("@/lib/authAndFetch", () => ({
   getAllMarkdownRecursively: jest.fn(),
   getFileContentCached: jest.fn(),
