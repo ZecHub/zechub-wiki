@@ -342,13 +342,17 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
     "kısaca", "özet", "özetle", "ringkasan",                // tr, id
     "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", // ha, ee, ig
     "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", // yo, sw, id
-    "요약", "핵심 요약", "要約", "要点", "摘要",               // ko (2), ja (2), zh
+    "요약", "핵심 요약", "要約", "要点", "摘要", "简而言之", "太长不看", // ko (2), ja (2), zh (4)
+    "le kpui me",                                           // ee (Overwinter)
     "με λίγα λόγια", "باختصار", "خلاصه", "الخلاصة",          // el, ar (2), fa
     "संक्षेप में", "सारांश",                                   // hi (2)
   ]);
   const variantFor = (heading: string): string | null => {
     let h = heading.trim().toLowerCase();
-    // some locales append a qualifier, e.g. hi "सारांश (TL;DR)" — strip a trailing parenthetical
+    // some locales append a qualifier, e.g. hi "सारांश (TL;DR)" or inline markers like
+    // es "Resumen [TL;DR]", ja "要約（tl;dr）", zh "简而言之 [tl;dr]" — drop bracketed/parenthesised
+    // TL;DR markers anywhere in the heading, then any trailing parenthetical:
+    h = h.replace(/[\[（(][^\]）)]*tl\s*;?\s?dr[^\]）)]*[\]）)]/g, " ").trim();
     h = h.replace(/\s*\([^)]*\)\s*$/, "").trim();
     if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h) || TLDR_HEADINGS.has(h)) return "tldr";
     if (/mistake|pitfall|warning|things to avoid/.test(h)) return "warn";
