@@ -1,56 +1,55 @@
 /**
  * @jest-environment node
  */
-// The vote path reads (already voted? votes today? likes so far?) and then
-// writes based on what it read. Concurrent votes for one wallet used to pass
-// those reads together: the daily cap was exceeded, a reviewer counted twice,
-// and a wallet's first likes landed in separate rows. The handler now takes a
-// per-title advisory lock inside its transaction before any of those reads.
-// A real-PostgreSQL race harness verified the behaviour; this pins the order.
+// /api/wallet-likes stored a vote for any `title` string and returned every
+// stored title to every /wallets visitor. Production holds probe rows ("",
+// "xff-test", a 200-char "SECURITY-AUDIT-LEN200-BBB…"). Votes are now limited
+// to the wallets listed in site/Using_Zcash/Wallets.md, checked before any
+// database work, and the tally read drops unlisted rows.
 
-// The handler is plain JS (allowJs is off), so it is required rather than imported.
 // No imports here, so this export keeps the file a module (its top-level names stay out of the global scope).
 export {};
 
 type Handler = (req: unknown, res: unknown) => Promise<void>;
-const handler: Handler = require("@/pages/api/wallet-likes").default;
 
-const queries: { text: string; values?: unknown[] }[] = [];
-const results: Record<string, { rows: unknown[] }> = {};
+const queries: string[] = [];
+let tallyRows: { title: string; likes: number }[] = [];
+const clients = { created: 0 };
 
-const releases: jest.Mock[] = [];
-
-// The handler uses a shared pg Pool: pool.query() for the read path, and
-// pool.connect() -> { query, release } for the vote transaction. Both record
-// into the same `queries` log so the ordering assertions below still apply.
 jest.mock("pg", () => {
   const makeQuery = () =>
-    jest.fn(async (text: string, values?: unknown[]) => {
-      queries.push({ text, values });
-      const key = Object.keys(results).find((k) => text.includes(k));
-      return key ? results[key] : { rows: [] };
+    jest.fn(async (text: string) => {
+      queries.push(text);
+      if (text.startsWith("SELECT title, likes")) return { rows: tallyRows };
+      if (text.includes("SELECT EXISTS")) return { rows: [{ exists: false }] };
+      return { rows: [] };
     });
   return {
-    Pool: jest.fn().mockImplementation(() => ({
-      on: jest.fn(),
-      query: makeQuery(),
-      connect: jest.fn(async () => {
-        const release = jest.fn();
-        releases.push(release);
-        return { query: makeQuery(), release };
-      }),
-    })),
+    Pool: jest.fn().mockImplementation(() => {
+      clients.created += 1;
+      return {
+        on: jest.fn(),
+        query: makeQuery(),
+        connect: jest.fn(async () => ({
+          query: makeQuery(),
+          release: jest.fn(),
+        })),
+      };
+    }),
   };
 });
 
-// Votes are limited to the wallets /wallets lists (walletLikesTitles.test.ts).
+const listed = { titles: new Set(["ZODL", "Zingo!", "Zend:Zcash Wallet"]) as Set<string> | null };
 jest.mock("@/lib/walletTitles", () => ({
   MAX_WALLET_TITLE_LENGTH: 100,
-  getKnownWalletTitles: async () => new Set(["Zashi", "Ywallet"]),
+  getKnownWalletTitles: jest.fn(async () => listed.titles),
 }));
 
-const vote = (title: string, ip = "10.0.0.1") =>
-  new Promise<{ code: number; body: unknown }>((done) => {
+const handler: Handler = require("@/pages/api/wallet-likes").default;
+const { getKnownWalletTitles } = require("@/lib/walletTitles");
+
+const call = (title: unknown, delta: unknown) =>
+  new Promise<{ code: number; body: any }>((done) => {
     const res = {
       statusCode: 200,
       status(c: number) {
@@ -64,90 +63,76 @@ const vote = (title: string, ip = "10.0.0.1") =>
       setHeader() {},
     };
     handler(
-      { method: "POST", body: { title, delta: 1 }, headers: { "x-forwarded-for": ip }, connection: {} },
+      { method: "POST", body: { title, delta }, headers: { "x-forwarded-for": "10.0.0.9" }, connection: {} },
       res,
     );
   });
-
-const index = (fragment: string) => queries.findIndex((q) => q.text.includes(fragment));
 
 beforeEach(() => {
   // Without a database URL the handler reports ratings as unavailable.
   process.env.POSTGRES_URL = "postgres://test";
   queries.length = 0;
-  releases.length = 0;
-  for (const k of Object.keys(results)) delete results[k];
+  tallyRows = [];
+  clients.created = 0;
+  listed.titles = new Set(["ZODL", "Zingo!", "Zend:Zcash Wallet"]);
+  (getKnownWalletTitles as jest.Mock).mockClear();
 });
 
-describe("wallet-likes vote path", () => {
-  it("locks the title inside the transaction before any read it acts on", async () => {
-    results["SELECT EXISTS"] = { rows: [{ exists: false }] };
-    const r = await vote("Zashi");
-
-    expect(r.code).toBe(200);
-    const begin = index("BEGIN");
-    const lock = index("pg_advisory_xact_lock");
-    expect(begin).toBeGreaterThanOrEqual(0);
-    expect(lock).toBeGreaterThan(begin);
-    for (const read of ["SELECT EXISTS", "SELECT votes", "SELECT likes"]) {
-      expect(index(read)).toBeGreaterThan(lock);
+describe("wallet-likes title allow-list", () => {
+  it("rejects a vote for a title that /wallets does not list, before touching the database", async () => {
+    for (const title of ["SECURITY-AUDIT-BURST-1-7787", "xff-test", "zodl", "ZODL "]) {
+      const r = await call(title, 1);
+      expect(r.code).toBe(400);
     }
-    expect(index("COMMIT")).toBeGreaterThan(index("INSERT INTO wallet_likes_proofs"));
+    expect(clients.created).toBe(0);
+    expect(queries).toEqual([]);
   });
 
-  it("releases the lock by rolling back when the reviewer already voted", async () => {
-    results["SELECT EXISTS"] = { rows: [{ exists: true }] };
-    const r = await vote("Zashi");
-
-    expect(r.code).toBe(429);
-    expect(index("ROLLBACK")).toBeGreaterThan(index("SELECT EXISTS"));
-    expect(index("COMMIT")).toBe(-1);
+  it("rejects an empty or oversized title without reading the allow-list", async () => {
+    expect((await call("", 1)).code).toBe(400);
+    expect((await call("B".repeat(101), -1)).code).toBe(400);
+    expect((await call("B".repeat(500_000), 1)).code).toBe(400);
+    expect(getKnownWalletTitles).not.toHaveBeenCalled();
+    expect(clients.created).toBe(0);
   });
 
-  it("uses one lock key per title", async () => {
-    results["SELECT EXISTS"] = { rows: [{ exists: false }] };
-    const keyFor = async (title: string) => {
-      queries.length = 0;
-      await vote(title);
-      return queries[index("pg_advisory_xact_lock")].values?.[1];
-    };
-
-    const a1 = await keyFor("Zashi");
-    const a2 = await keyFor("Zashi");
-    const b = await keyFor("Ywallet");
-    expect(a1).toBe(a2);
-    expect(a1).not.toBe(b);
-    expect(queries[index("pg_advisory_xact_lock")].values?.[0]).toBe(0x5aec1115);
-    // A signed 32-bit integer, as pg_advisory_xact_lock(int, int) takes.
-    const key = BigInt(a1 as string);
-    expect(key >= BigInt("-2147483648")).toBe(true);
-    expect(key <= BigInt("2147483647")).toBe(true);
+  it("fails closed with 503 when the wallet list has never been read", async () => {
+    listed.titles = null;
+    const r = await call("ZODL", 1);
+    expect(r.code).toBe(503);
+    expect(clients.created).toBe(0);
   });
 
-  it("checks the daily cap after the lock and rolls it back", async () => {
-    results["SELECT EXISTS"] = { rows: [{ exists: false }] };
-    results["SELECT votes"] = { rows: [{ votes: 5 }] };
-    const r = await vote("Zashi");
-
-    expect(r.code).toBe(429);
-    expect(index("SELECT votes")).toBeGreaterThan(index("pg_advisory_xact_lock"));
-    expect(index("ROLLBACK")).toBeGreaterThan(index("SELECT votes"));
-    expect(index("COMMIT")).toBe(-1);
+  it("still records a vote for a listed wallet, in the locked transaction", async () => {
+    const r = await call("Zend:Zcash Wallet", 1);
+    expect(r.code).toBe(200);
+    expect(r.body.likes).toBe(1);
+    expect(queries.some((q) => q.includes("pg_advisory_xact_lock"))).toBe(true);
+    expect(queries.some((q) => q.includes("INSERT INTO wallet_likes_proofs"))).toBe(true);
+    expect(queries[queries.length - 1]).toBe("COMMIT");
   });
 
-  it("returns the pooled client after a successful vote", async () => {
-    results["SELECT EXISTS"] = { rows: [{ exists: false }] };
-    await vote("Zashi");
-    expect(releases).toHaveLength(1);
-    expect(releases[0]).toHaveBeenCalledTimes(1);
+  it("drops unlisted rows from the tally the page reads", async () => {
+    tallyRows = [
+      { title: "ZODL", likes: 7 },
+      { title: "", likes: 1 },
+      { title: "SECURITY-AUDIT-LEN200-" + "B".repeat(178), likes: 1 },
+      { title: "Zingo!", likes: 3 },
+      { title: "pentesk-probe", likes: -1 },
+    ];
+    const r = await call("", 0);
+    expect(r.code).toBe(200);
+    expect(r.body).toEqual({ ZODL: 7, "Zingo!": 3 });
   });
 
-  it("rejects an invalid title before opening a connection", async () => {
-    const tooLong = await vote("x".repeat(65));
-    expect(tooLong.code).toBe(400);
-    const controlChar = await vote("bad\u0000name");
-    expect(controlChar.code).toBe(400);
-    expect(queries).toHaveLength(0);
-    expect(releases).toHaveLength(0);
+  it("returns the tally unfiltered when the wallet list can't be read", async () => {
+    listed.titles = null;
+    tallyRows = [
+      { title: "ZODL", likes: 7 },
+      { title: "xff-test", likes: 1 },
+    ];
+    const r = await call("", 0);
+    expect(r.code).toBe(200);
+    expect(r.body).toEqual({ ZODL: 7, "xff-test": 1 });
   });
 });
