@@ -55,26 +55,14 @@ const titleLockKey = (title) =>
 export default async function handler(req, res) {
   if (req.method === "POST") {
     const { title, delta } = req.body;
-    if (!isValidTitle(title) || (delta !== 0 && delta !== 1 && delta !== -1)) {
-      return res.status(400).json({ message: "Invalid request body" });
-    }
 
-    // Only the wallets listed on /wallets can be voted for (see
-    // src/lib/walletTitles.ts). Checked before any database work, so an
-    // arbitrary title can no longer add rows. The tally read (delta 0, sent
-    // with title "") skips this and is filtered below instead.
-    let knownTitles = null;
-    if (delta !== 0) {
-      if (title.length === 0 || title.length > MAX_WALLET_TITLE_LENGTH) {
-        return res.status(400).json({ message: "Unknown wallet" });
-      }
-      knownTitles = await getKnownWalletTitles();
-      if (!knownTitles) {
-        return res.status(503).json({ message: "Voting is temporarily unavailable" });
-      }
-      if (!knownTitles.has(title)) {
-        return res.status(400).json({ message: "Unknown wallet" });
-      }
+    // Tally reads (delta === 0) are called by the frontend with title: "".
+    // Votes require a valid title and a delta of ±1.
+    const isTally = delta === 0;
+    if (isTally) {
+      // allow empty/missing title for the list fetch
+    } else if (!isValidTitle(title) || (delta !== 1 && delta !== -1)) {
+      return res.status(400).json({ message: "Invalid request body" });
     }
 
     let ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
@@ -110,7 +98,7 @@ export default async function handler(req, res) {
     const pool = getPool();
 
     // Read path: no transaction needed, so use the pool directly.
-    // Filter to titles that currently exist on /wallets (from #1220).
+    // Filter to titles that currently exist on /wallets.
     if (delta === 0) {
       try {
         const resLikes = await pool.query('SELECT title, likes FROM wallet_likes');
@@ -149,26 +137,7 @@ export default async function handler(req, res) {
     }
 
     try {
-    // Read path: no transaction needed, so use the pool directly.
-    // Filter to titles that currently exist on /wallets.
-    if (delta === 0) {
-      try {
-        const resLikes = await pool.query('SELECT title, likes FROM wallet_likes');
-        // Rows stored before the allow-list existed (probe titles, "", a
-        // 200-char string) stay in the table but are no longer sent to every
-        // visitor. If the list can't be read, return the tally unfiltered as before.
-        const listed = await getKnownWalletTitles();
-        const likesData = resLikes.rows.reduce((acc, row) => {
-          if (listed && !listed.has(row.title)) return acc;
-          acc[row.title] = row.likes;
-          return acc;
-        }, {});
-        return res.status(200).json(likesData);
-      } catch (error) {
-        console.error('Error reading likes:', error);
-        return unavailable();
-      }
-    } else {
+      {
         const today = new Date().toISOString().split('T')[0];
 
         await client.query('BEGIN');
