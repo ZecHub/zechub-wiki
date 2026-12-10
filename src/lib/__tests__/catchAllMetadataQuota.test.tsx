@@ -3,6 +3,7 @@
  * stop it reading content. A read that misses lists the page's folder through
  * GitHub's metered contents API, so made-up folders must not be read here.
  */
+import React from "react";
 import { generateMetadata } from "@/app/[locale]/[...slug]/page";
 import {
   getLocalizedFileContentCached,
@@ -22,6 +23,17 @@ jest.mock("next/headers", () => ({ headers: jest.fn() }));
 jest.mock("@/components/MdxContainer", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/components/Research/ResearchIndexGrid", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/components/SideMenu/SideMenu", () => ({ __esModule: true, default: () => null }));
+jest.mock("@/components/SectionIndex/SectionIndex", () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock("@/context/LanguageContext", () => ({
+  useLanguage: () => ({ locale: "en" }),
+  LanguageProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+jest.mock("next-intl", () => ({
+  useLocale: () => "en",
+}));
 jest.mock("@/i18n/navigation", () => ({ Link: () => null }));
 jest.mock("@/i18n/routing", () => ({ routing: { defaultLocale: "en", locales: ["en", "es"] } }));
 jest.mock("@/lib/helpers", () => ({
