@@ -16,21 +16,28 @@ const queries: string[] = [];
 let tallyRows: { title: string; likes: number }[] = [];
 const clients = { created: 0 };
 
-jest.mock("pg", () => ({
-  Client: jest.fn().mockImplementation(() => {
-    clients.created += 1;
-    return {
-      connect: jest.fn(),
-      end: jest.fn(),
-      query: jest.fn(async (text: string) => {
-        queries.push(text);
-        if (text.startsWith("SELECT title, likes")) return { rows: tallyRows };
-        if (text.includes("SELECT EXISTS")) return { rows: [{ exists: false }] };
-        return { rows: [] };
-      }),
-    };
-  }),
-}));
+jest.mock("pg", () => {
+  const makeQuery = () =>
+    jest.fn(async (text: string) => {
+      queries.push(text);
+      if (text.startsWith("SELECT title, likes")) return { rows: tallyRows };
+      if (text.includes("SELECT EXISTS")) return { rows: [{ exists: false }] };
+      return { rows: [] };
+    });
+  return {
+    Pool: jest.fn().mockImplementation(() => {
+      clients.created += 1;
+      return {
+        on: jest.fn(),
+        query: makeQuery(),
+        connect: jest.fn(async () => ({
+          query: makeQuery(),
+          release: jest.fn(),
+        })),
+      };
+    }),
+  };
+});
 
 const listed = { titles: new Set(["ZODL", "Zingo!", "Zend:Zcash Wallet"]) as Set<string> | null };
 jest.mock("@/lib/walletTitles", () => ({
