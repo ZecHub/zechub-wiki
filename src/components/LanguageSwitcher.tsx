@@ -5,6 +5,8 @@ import {
   type KeyboardEvent, type CSSProperties,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { useFocusScopeBranch } from '@radix-ui/react-focus-scope';
+import { DismissableLayer } from '@radix-ui/react-dismissable-layer';
 import { Globe, Search, X } from 'lucide-react';
 import { useLanguage, LANGUAGES, type Language } from '@/context/LanguageContext';
 import { useRouter, usePathname } from '@/i18n/navigation';
@@ -48,7 +50,7 @@ function CodeBadge({ code, current = false }: { code: string; current?: boolean 
   );
 }
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ iconOnly = false }: { iconOnly?: boolean } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const { locale, setLocale, t } = useLanguage();
@@ -59,6 +61,11 @@ export function LanguageSwitcher() {
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [portalNode, setPortalNode] = useState<HTMLDivElement | null>(null);
+  // The picker is portaled outside Radix's mobile navigation dialog, but is
+  // still part of its focus scope. Without a branch the dialog steals focus
+  // back from the search input on every tap (and prevents keyboard input).
+  useFocusScopeBranch(portalNode);
   // Phones (below the site's `imd` breakpoint, 725px; its `sm` is 300px) get a bottom sheet rendered into <body>: inside the sticky header a
   // `fixed` element is positioned against the header (its backdrop filter
   // makes it the containing block), which clipped the sheet off-screen.
@@ -404,19 +411,26 @@ export function LanguageSwitcher() {
         // blurs (closing the panel) and the click then opens it again.
         onMouseDown={(e) => { if (isOpen) e.preventDefault(); }}
         onClick={() => (isOpen ? close(true) : setIsOpen(true))}
-        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-brand transition-colors cursor-pointer"
+        className={`flex items-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white focus-visible:ring-2 focus-visible:ring-brand transition-colors cursor-pointer ${iconOnly ? "h-9 w-9 justify-center" : "gap-1.5 px-2.5 py-2"}`}
         aria-label="Select language"
         aria-expanded={isOpen}
         aria-haspopup="dialog"
       >
         <Globe className="w-[18px] h-[18px]" strokeWidth={1.7} />
         <span ref={desktopLabelRef} className="hidden" suppressHydrationWarning />
-        <span ref={mobileLabelRef} className="text-xs font-semibold tracking-wide" suppressHydrationWarning />
+        <span ref={mobileLabelRef} className={iconOnly ? "sr-only" : "text-xs font-semibold tracking-wide"} suppressHydrationWarning />
       </button>
 
       {isOpen && (isPhone ? createPortal(
         // React events bubble through the portal to the wrapper's key handler.
-        <div className="notranslate" translate="no">{panelBody}</div>,
+        // Radix's mobile navigation dialog sets body { pointer-events: none }.
+        // The picker is portaled to body, outside that dialog, so it must opt
+        // back into hit testing or taps pass through to the page underneath.
+        // As the top Radix layer, Escape dismisses only this sheet, not the
+        // navigation drawer beneath it.
+        <DismissableLayer asChild onDismiss={() => close(false)}>
+          <div ref={setPortalNode} className="notranslate pointer-events-auto" translate="no">{panelBody}</div>
+        </DismissableLayer>,
         document.body,
       ) : panelBody)}
     </div>

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import React, { HTMLProps, JSX } from "react";
@@ -37,6 +39,23 @@ import DvpnDiagram from "./DvpnDiagram";
 
 // Pull a YouTube video id out of any embed/watch/short/v/youtu.be URL form.
 // Requires a YouTube host first (no over-match of unrelated iframes).
+const GITHUB_SITE_IMAGE = /^https:\/\/raw\.githubusercontent\.com\/ZecHub\/zechub\/main\/site\/(.+)\.(png|jpe?g)$/i;
+
+// "…/site/Zcash_Tech/assets/x.png" -> "/content-images/zcash-tech-assets-x.webp", only when that mirrored file exists.
+// scripts/mirror-content-images.mjs creates these copies and must use the same naming rule.
+function mirroredContentImage(src?: string): string {
+  const m = GITHUB_SITE_IMAGE.exec(String(src || ""));
+  if (!m) return "";
+  let p = m[1];
+  try {
+    p = decodeURIComponent(p);
+  } catch {
+    /* keep the raw path */
+  }
+  const name = `${p.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.webp`;
+  return existsSync(path.join(process.cwd(), "public", "content-images", name)) ? `/content-images/${name}` : "";
+}
+
 const youTubeId = (src: string): string | null => {
   if (!/(?:youtube(?:-nocookie)?\.com|youtu\.be)/i.test(src)) return null;
   const path = src.match(
@@ -338,9 +357,10 @@ const MdxComponents = {
       return <RecommendedExchanges />;
     }
     return (
-    // Images are self-hosted under /content-images/ (same-origin) — serve as-is.
+    // Images are self-hosted under /content-images/ (same-origin). The site's CSP does not allow GitHub raw images, so a
+    // content-repo image that has been mirrored there (named after its path under site/) is served from the mirror.
     <img
-      src={props.src || ""}
+      src={mirroredContentImage(props.src) || props.src || ""}
       alt={props.alt || "Image"}
       className={`my-5 rounded-xl border ${
         (props as Record<string, unknown>)["data-frame"]
@@ -401,7 +421,7 @@ const MdxComponents = {
     // Related pages: plain two-column list of links with a muted description.
     if (variant === "related") {
       return (
-        <ul className="my-6 grid list-none gap-x-8 gap-y-4 pl-0 imd:grid-cols-2 [&>li]:border-t [&>li]:border-slate-200 [&>li]:pt-3 [&>li]:text-sm [&>li]:text-slate-600 dark:[&>li]:border-white/10 dark:[&>li]:text-slate-400 [&>li>a]:block [&>li>a]:font-semibold [&>li>a]:no-underline hover:[&>li>a]:underline">
+        <ul className="my-4 grid list-none gap-x-8 gap-y-2 pl-0 imd:grid-cols-2 [&>li]:border-t [&>li]:border-slate-200 [&>li]:pt-2 [&>li>ul]:my-0 [&>li>ul]:list-none [&>li>ul]:space-y-0 [&>li>ul]:pl-0 [&>li]:text-sm [&>li]:text-slate-600 dark:[&>li]:border-white/10 dark:[&>li]:text-slate-400 [&>li>a]:block [&>li>a]:font-semibold [&>li>a]:no-underline hover:[&>li>a]:underline">
           {children}
         </ul>
       );

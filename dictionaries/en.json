@@ -252,6 +252,164 @@
     "overview": "Overview",
     "shop": "Shop"
   },
+  "homeLanding": {
+    "hero": {
+      "tagline": "The community wiki for learning, using and building with Zcash.",
+      "openSource": "Open source",
+      "communityDriven": "Community-driven",
+      "educationHub": "Education hub for Zcash"
+    },
+    "featured": {
+      "learn": {
+        "title": "Learn",
+        "description": "What Zcash is, how its privacy works, and where to start.",
+        "links": {
+          "first": "New user guide",
+          "second": "What is Zcash?",
+          "third": "Network upgrades"
+        }
+      },
+      "wallet": {
+        "title": "Pick a wallet",
+        "description": "A wallet lets you receive and spend ZEC privately.",
+        "links": {
+          "first": "All wallets",
+          "second": "Mobile wallets",
+          "third": "Hardware wallets"
+        }
+      },
+      "use": {
+        "title": "Use ZEC",
+        "description": "Get ZEC, send it, and find places that accept it.",
+        "links": {
+          "first": "Buying ZEC",
+          "second": "Transactions",
+          "third": "Places to spend ZEC"
+        }
+      },
+      "build": {
+        "title": "Build",
+        "description": "Developer resources, tools and ways to contribute to the wiki.",
+        "links": {
+          "first": "Developers",
+          "second": "Zcash Devtool",
+          "third": "Contribute"
+        }
+      }
+    },
+    "start": {
+      "title": "Start Here",
+      "subtitle": "New to Zcash? Begin with these four."
+    },
+    "videos": {
+      "title": "Watch",
+      "pinnedDescription": "A short path for newcomers, in order.",
+      "latestDescription": "The latest from the ZecHub channel.",
+      "allVideos": "All videos",
+      "previous": "Previous videos",
+      "next": "Next videos",
+      "play": "Play {title}",
+      "step": "Step {number}"
+    },
+    "explore": {
+      "title": "More to Explore",
+      "subtitle": "Guides, research, tools and the wider Zcash community."
+    },
+    "groups": {
+      "deeper": {
+        "title": "Go Deeper",
+        "subtitle": "Tutorials, guides and research for when you want more detail."
+      },
+      "tools": {
+        "title": "Tools to Try",
+        "subtitle": "Interactive tools and directories built around Zcash."
+      },
+      "community": {
+        "title": "Community & Organizations",
+        "subtitle": "The people and groups behind the Zcash ecosystem."
+      }
+    },
+    "items": {
+      "tutorials": {
+        "title": "Tutorials",
+        "description": "Step-by-step video tutorials"
+      },
+      "guides": {
+        "title": "Guides",
+        "description": "Nodes, tools, DeFi and more"
+      },
+      "tech": {
+        "title": "Zcash Tech",
+        "description": "zk-SNARKs and the protocol"
+      },
+      "research": {
+        "title": "Research",
+        "description": "Articles and research on Zcash"
+      },
+      "privacy": {
+        "title": "Privacy Tools",
+        "description": "Tools to help protect your privacy"
+      },
+      "glossary": {
+        "title": "Glossary & FAQs",
+        "description": "Quick answers and definitions"
+      },
+      "visualizer": {
+        "description": "Interactive tools to understand Zcash privacy technology."
+      },
+      "map": {
+        "description": "Community-maintained map of merchants and ATMs that accept Zcash."
+      },
+      "pay": {
+        "description": "A free directory of where you can pay with ZEC."
+      },
+      "organizations": {
+        "title": "Organizations",
+        "description": "ZODL, Zcash Foundation, ZCG and others"
+      },
+      "community": {
+        "title": "Community",
+        "description": "Links, blogs, projects, ambassadors"
+      },
+      "ambassadors": {
+        "title": "Global Ambassadors",
+        "description": "Community leaders promoting Zcash education worldwide."
+      },
+      "hackathon": {
+        "title": "Hackathon Archive",
+        "description": "Projects submitted to the 2026 ZecHub Hackathon."
+      }
+    },
+    "involved": {
+      "title": "Get Involved",
+      "subtitle": "Join the DAO, meet the community and help build the wiki.",
+      "dao": {
+        "description": "How ZecHub makes decisions, and the proposals open for a vote.",
+        "meet": "Meet the DAO",
+        "proposals": "See proposals"
+      },
+      "community": {
+        "title": "Join the community",
+        "description": "Talk with other Zcash users and follow what ZecHub is doing.",
+        "discord": "Join Discord"
+      },
+      "contribute": {
+        "title": "Help build ZecHub",
+        "description": "ZecHub is community-driven. Add content or pick up a bounty.",
+        "action": "Contribute",
+        "support": "Support the project"
+      }
+    },
+    "stats": {
+      "circulation": "Circulating supply",
+      "shielded": "Shielded supply",
+      "blocks": "Block height",
+      "maxSupply": "{percentage}% of the 21M maximum",
+      "maxSupplyAria": "{percentage}% of the 21 million maximum supply",
+      "shieldedShare": "{percentage}% of circulating supply",
+      "latestBlock": "Latest block on the Zcash mainnet"
+    }
+  },
   "home": {
     "heroTitle": "Welcome to ZecHub",
     "heroSubtitle": "An open source education hub for Zcash",
@@ -458,7 +616,33 @@
     "transparentOnlyTitle": "Transparent-only wallets",
     "transparentOnlyNote": "These wallets only support transparent ZEC, which does not hide transaction details.",
     "nymMixnetTitle": "Nym Mixnet support",
-    "nymMixnetNote": "Wallets that support routing Zcash traffic through the Nym mixnet."
+    "nymMixnetNote": "Wallets that support routing Zcash traffic through the Nym mixnet.",
+    "filterInfo": {
+      "categoryTitle": "About the {category} filter",
+      "itemTitle": "About {value}",
+      "categoryFallback": "Use **{category}** to narrow the wallet list to wallets that match the options in this category. Selecting an option applies the filter, and selecting it again removes it.",
+      "itemFallback": "**{value}** is one of the **{category}** filter options. Selecting it narrows the wallet list to wallets that include this value; select it again to remove the filter.",
+      "items": {
+        "Devices": {
+          "Mobile": "**Mobile** means the wallet runs as an app on a phone or tablet. Mobile wallets usually sync through a lightwallet server instead of storing the full blockchain, which makes them convenient for everyday payments.",
+          "Desktop": "**Desktop** means the wallet runs as an application on a computer. Depending on the wallet, it may sync a full node or connect to a lightwallet server."
+        },
+        "Pools": {
+          "Orchard": "**Orchard** is Zcash's shielded pool introduced in NU5. It supports shielded transactions with the Orchard pool design and is used by wallets that offer the latest shielded features.",
+          "Transparent": "**Transparent** means the wallet supports transparent ZEC, whose transactions are visible on the public blockchain. Transparent addresses start with `t` and do not hide the sender, receiver, or amount."
+        },
+        "Wallet Support": {
+          "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types."
+        },
+        "Features": {
+          "Automatic Shielding": "**Automatic Shielding** means the wallet moves transparent ZEC into a shielded pool automatically. This reduces how often funds remain visible on the public blockchain, but it does not replace your own privacy practices."
+        },
+        "Source": {
+          "Open Source": "**Open Source** means the wallet's source code is publicly available for review and reuse. The wallet card links to the repository when one is listed.",
+          "Closed Source": "**Closed Source** means the wallet's source code is not published for public review. You can still check the wallet's website and independent reviews before using it."
+        }
+      }
+    }
   },
   "guides": {
     "title": "Guides",
@@ -805,7 +989,9 @@
         "zalletBook": "The Zallet Book",
         "zalletBookDesc": "Introduction to Zallet, a full-node Zcash wallet written in Rust and designed as a replacement for the zcashd wallet.",
         "developerResources": "Developer Resources",
-        "developerResourcesDesc": "Links to Zcash further Technical Documentation."
+        "developerResourcesDesc": "Links to Zcash further Technical Documentation.",
+        "appliedZcash": "AppliedZcash",
+        "appliedZcashDesc": "Patterns for Zcash developers to build apps from shielded notes, memos, and keys with live demos."
       },
       "fundamentalsLinks": {
         "addressEncoding": "Address Encoding",
@@ -981,6 +1167,7 @@
       "zcashDiscordCommunity": "Zcash Discord Community",
       "githubRepositories": "GitHub Repositories",
       "zcashImprovementProposals": "Zcash Improvement Proposals",
+      "appliedZcash": "AppliedZcash",
       "needHelp": "Need Help?",
       "zcashCommunityForum": "Zcash Community Forum",
       "githubIssues": "GitHub Issues",
@@ -1230,7 +1417,13 @@
   },
   "sideMenu": {
     "navigation": "Navigation",
-    "explore": "Explore"
+    "explore": "Explore",
+    "continueReading": {
+      "heading": "Continue reading",
+      "previous": "Previous",
+      "next": "Next",
+      "nextStep": "Next step"
+    }
   },
   "meta": {
     "title": "ZecHub Wiki",
@@ -1273,5 +1466,348 @@
       "title": "Tutorials",
       "sub": "Watch and follow along"
     }
+  },
+  "myPath": {
+    "myPath": "My Path",
+    "closeMyPath": "Close My Path",
+    "pageActions": "My Path page actions",
+    "learningPaths": "Learning paths",
+    "heading": "Find your way with Zcash.",
+    "intro": "Choose a path, mark steps complete, and save pages for later.",
+    "privacy": "No account or wallet connection needed.",
+    "storageUnavailable": "Browser storage is unavailable. Your progress is temporary and may be lost when you leave this view.",
+    "currentPath": "Current path",
+    "completeCount": "{done} of {total} complete",
+    "progress": "{title} progress",
+    "continueStep": "Continue: {title}",
+    "completedPath": "You completed this path. Choose another path to keep learning.",
+    "completed": "Completed",
+    "markComplete": "Mark complete",
+    "resetConfirm": "Reset progress for {title}? Saved pages will stay.",
+    "resetPath": "Reset this path",
+    "allPaths": "All paths",
+    "choosePath": "Choose a path",
+    "stepCount": "{count} steps",
+    "returnPath": "Return to path",
+    "startPath": "Start this path",
+    "completedCount": "{count} completed",
+    "savedPages": "Saved pages",
+    "savedDescription": "Save wiki pages to find them again later.",
+    "noSaved": "No saved pages yet.",
+    "saveHint": "Use Save page while exploring the wiki.",
+    "remove": "Remove",
+    "clearConfirm": "Clear all My Path progress and saved pages from this browser?",
+    "clearAll": "Clear all My Path data",
+    "headerProgress": "My Path: {done} of {total} steps complete",
+    "homeHeading": "Learn at your own pace",
+    "homeProgress": "{done} of {total} steps complete",
+    "nextTitle": "Next: {title}",
+    "pathComplete": "Path complete",
+    "homeIntro": "Choose a path, track your progress, and save pages for later.",
+    "continuePath": "Continue your path",
+    "viewPath": "View your path",
+    "explorePaths": "Explore learning paths",
+    "stepPosition": "Step {current} of {total}",
+    "keepPage": "Keep this page for later",
+    "saved": "Saved",
+    "savePage": "Save page",
+    "paths": {
+      "learn": {
+        "title": "Learn Zcash",
+        "audience": "New to Zcash",
+        "description": "Learn the basics of Zcash, financial privacy, and the network.",
+        "steps": [
+          {
+            "title": "What is Zcash?",
+            "description": "Learn what Zcash and ZEC are."
+          },
+          {
+            "title": "New user guide",
+            "description": "Start with the Zcash user guide."
+          },
+          {
+            "title": "Shielded pools",
+            "description": "Learn about Zcash transaction privacy."
+          },
+          {
+            "title": "Network upgrades",
+            "description": "See how Zcash has evolved."
+          },
+          {
+            "title": "Monetary policy",
+            "description": "Understand ZEC supply and issuance."
+          },
+          {
+            "title": "Who can see a payment?",
+            "description": "Explore what different people can see."
+          },
+          {
+            "title": "Ways to use ZEC",
+            "description": "Explore practical uses for Zcash."
+          }
+        ]
+      },
+      "use": {
+        "title": "Use Zcash privately",
+        "audience": "Ready to use ZEC",
+        "description": "Explore wallets, transactions and the choices that affect privacy.",
+        "steps": [
+          {
+            "title": "Using ZEC privately",
+            "description": "Learn how to use ZEC privately."
+          },
+          {
+            "title": "Explore wallets",
+            "description": "Compare wallets and their features."
+          },
+          {
+            "title": "Buying ZEC",
+            "description": "Learn about ways to acquire ZEC."
+          },
+          {
+            "title": "Transactions",
+            "description": "Learn how Zcash transactions work."
+          },
+          {
+            "title": "Shielded pools",
+            "description": "Learn how Zcash protects transaction privacy."
+          },
+          {
+            "title": "Unified addresses",
+            "description": "Understand the addresses used to receive Zcash."
+          },
+          {
+            "title": "Shielded memos",
+            "description": "Learn how memos work in shielded payments."
+          },
+          {
+            "title": "Recovering funds",
+            "description": "Learn about wallet recovery and backups."
+          }
+        ]
+      },
+      "build": {
+        "title": "Build with Zcash",
+        "audience": "Developers",
+        "description": "Find the technical resources and tools to start building.",
+        "steps": [
+          {
+            "title": "Developer resources",
+            "description": "Find Zcash development resources."
+          },
+          {
+            "title": "Developer quick start",
+            "description": "Get started with Zcash development tools."
+          },
+          {
+            "title": "Zcash Devtool",
+            "description": "Learn how to use Zcash Devtool."
+          },
+          {
+            "title": "Zcash visualizers",
+            "description": "Explore interactive Zcash visualizations."
+          },
+          {
+            "title": "Zcash testnet",
+            "description": "Explore a network for testing applications."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "Explore the JavaScript developer guide."
+          },
+          {
+            "title": "Nodes and indexing",
+            "description": "Learn about node RPC and blockchain indexing."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "Contribute to ZecHub",
+        "audience": "Community contributors",
+        "description": "Learn how the community works and where you can help.",
+        "steps": [
+          {
+            "title": "What is ZecHub?",
+            "description": "Learn about ZecHub and its mission."
+          },
+          {
+            "title": "Help build ZecHub",
+            "description": "Explore ways to contribute."
+          },
+          {
+            "title": "Contributing guide",
+            "description": "Understand the contribution workflow."
+          },
+          {
+            "title": "ZecHub style guide",
+            "description": "Learn the community's content conventions."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "Explore how the ZecHub community organizes."
+          },
+          {
+            "title": "ZecWeekly",
+            "description": "Learn about the community newsletter."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy beyond payments",
+        "audience": "Privacy learners",
+        "description": "Understand transaction visibility and tools that support everyday privacy.",
+        "steps": [
+          {
+            "title": "Who can see a payment?",
+            "description": "Learn what payment information can be visible."
+          },
+          {
+            "title": "Block explorer visibility",
+            "description": "Understand what public blockchain data can reveal."
+          },
+          {
+            "title": "Viewing keys",
+            "description": "Explore selective sharing of transaction information."
+          },
+          {
+            "title": "Secure messengers",
+            "description": "Explore tools for private communication."
+          },
+          {
+            "title": "Web browsers",
+            "description": "Learn about browser privacy choices."
+          },
+          {
+            "title": "VPN and dVPN",
+            "description": "Explore network privacy tools and their tradeoffs."
+          },
+          {
+            "title": "PGP encryption",
+            "description": "Learn about encrypting and signing messages."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "How Zcash works",
+        "audience": "Technical learners",
+        "description": "Go deeper into shielded transactions, cryptography, nodes and protocol research.",
+        "steps": [
+          {
+            "title": "Zcash foundations",
+            "description": "Study the foundations of shielded transactions."
+          },
+          {
+            "title": "Hash functions",
+            "description": "Learn a core cryptographic building block."
+          },
+          {
+            "title": "Zero-knowledge proofs",
+            "description": "Explore the proofs used for shielded transactions."
+          },
+          {
+            "title": "Full nodes",
+            "description": "Learn how nodes participate in the network."
+          },
+          {
+            "title": "Lightwallet nodes",
+            "description": "Explore infrastructure used by light wallets."
+          },
+          {
+            "title": "Formal verification",
+            "description": "Explore how protocol security can be verified."
+          },
+          {
+            "title": "Network upgrades",
+            "description": "Follow the history of protocol changes."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash in the real world",
+        "audience": "Everyday uses",
+        "description": "Explore payments, donations, creators and practical privacy scenarios.",
+        "steps": [
+          {
+            "title": "Zcash use cases",
+            "description": "Start with an overview of ways to use ZEC."
+          },
+          {
+            "title": "Merchant payments",
+            "description": "Explore accepting Zcash as a merchant."
+          },
+          {
+            "title": "Private donations",
+            "description": "Learn about receiving shielded donations."
+          },
+          {
+            "title": "Freelancer privacy",
+            "description": "Explore a privacy setup for freelancers."
+          },
+          {
+            "title": "Journalist privacy",
+            "description": "Explore a privacy setup for journalists."
+          },
+          {
+            "title": "Creators and tips",
+            "description": "Discover tools for creators and supporters."
+          },
+          {
+            "title": "Payment requests",
+            "description": "Learn how payment request links work."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash community and governance",
+        "audience": "Community learners",
+        "description": "Explore the organizations, funding and people shaping the ecosystem.",
+        "steps": [
+          {
+            "title": "How Zcash is organized",
+            "description": "Meet the groups working on Zcash."
+          },
+          {
+            "title": "Development fund",
+            "description": "Learn how network development is funded."
+          },
+          {
+            "title": "Funding and governance",
+            "description": "Explore governance and funding in the ecosystem."
+          },
+          {
+            "title": "Community advisory panel",
+            "description": "Learn about the community advisory panel."
+          },
+          {
+            "title": "Community projects",
+            "description": "Discover projects across the ecosystem."
+          },
+          {
+            "title": "Arborist calls",
+            "description": "Find technical community discussions."
+          },
+          {
+            "title": "Contribute to ZecHub",
+            "description": "Find ways to help the education community."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Try another path: {title}",
+    "exploreWiki": "Explore the full wiki",
+    "exploreWikiDescription": "Keep learning with all the topics and pages in the knowledgebase.",
+    "previous": "Previous",
+    "next": "Next",
+    "previousPaths": "Previous paths",
+    "nextPaths": "Next paths",
+    "stepPages": "Step pages",
+    "pageOf": "Page {page} of {total}",
+    "consentTitle": "How My Path works",
+    "consentIntro": "Follow a learning path, mark steps complete, and save pages. My Path does not send your progress to ZecHub.",
+    "consentDetails": "If you choose to save, your path, completed steps and saved pages stay in this browser. Anyone using this browser profile may be able to see them. You can clear them at any time.",
+    "consentMemory": "Continue without saving keeps progress only until you refresh or close this page. Any previously saved My Path data in this browser will be removed.",
+    "consentSave": "Save on this browser",
+    "consentNoSave": "Continue without saving",
+    "consentCancel": "Cancel"
   }
 }

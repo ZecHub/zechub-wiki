@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Link } from "@/i18n/navigation";
 
 type Price = { usd: number; change: number | null };
 
@@ -41,26 +42,30 @@ export default function ZecPrice() {
 
   const up = (price.change ?? 0) >= 0;
   return (
-    <div
-      className="hidden items-center gap-2 font-[family-name:var(--font-heading)] rounded-lg border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700 md:flex"
-      title="ZEC price in USD (24h change)"
+    <Link
+      href="/dashboard?tab=price"
+      className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+      title="View ZEC price trend"
+      aria-label="View ZEC price trend"
     >
-      <span className="font-medium text-slate-500 dark:text-slate-400">ZEC</span>
-      <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-        ${price.usd.toLocaleString("en-US", { maximumFractionDigits: 2 })}
-      </span>
-      {price.change !== null ? (
-        <span
-          className={`tabular-nums ${
-            up
-              ? "text-emerald-700 dark:text-emerald-400"
-              : "text-red-700 dark:text-red-400"
-          }`}
-        >
-          {up ? "+" : ""}
-          {price.change.toFixed(1)}%
+      <div className="hidden items-center gap-2 px-2 py-1.5 font-[family-name:var(--font-heading)] text-sm md:flex">
+        <span className="font-medium text-slate-500 dark:text-slate-400">ZEC</span>
+        <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+          ${price.usd.toLocaleString("en-US", { maximumFractionDigits: 2 })}
         </span>
-      ) : null}
-    </div>
+        {price.change !== null ? (
+          <span
+            className={`tabular-nums ${
+              up
+                ? "text-emerald-700 dark:text-emerald-400"
+                : "text-red-700 dark:text-red-400"
+            }`}
+          >
+            {up ? "+" : ""}
+            {price.change.toFixed(1)}%
+          </span>
+        ) : null}
+      </div>
+    </Link>
   );
 }

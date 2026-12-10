@@ -7,6 +7,7 @@ import type { ComponentProps } from "react";
 import DropdownMobile from "../DropdownMobile/DropdownMobile";
 import ZecPrice from "./ZecPrice";
 import SearchBar from "../SearchBar";
+import { PathEntry } from "../MyPath/PathEntry";
 import { usePathname } from "next/navigation";
 import ColorThemePicker from "../ColorThemePicker";
 import Logo from "../UI/Logo";
@@ -29,6 +30,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
+import { NAV_SHORTCUTS } from "./navShortcuts";
 import { Button } from "../UI/button";
 import { Icon } from "../UI/Icon";
 import { useDarkModeContext } from "@/hooks/useDarkModeContext";
@@ -372,7 +374,7 @@ const getTranslatedLabel = (
   );
 };
 const ROW =
-  "rounded-md px-2.5 py-1.5 text-[13px] leading-snug text-nav-foreground transition-colors duration-150 hover:bg-brand/10 hover:text-brand dark:hover:bg-white/5 dark:hover:text-white";
+  "rounded-md px-2.5 py-1.5 text-[13px] leading-snug text-nav-foreground transition-colors duration-150 hover:bg-brand/10 hover:text-brand dark:hover:bg-white/12 dark:hover:text-white dark:focus-visible:bg-white/12";
 // Keeps an open panel inside the viewport: on narrow windows a dropdown that
 // starts at its trigger can run past the screen edge. Shifts it back in, and
 // flips a nested flyout to the other side when there is no room on its side.
@@ -531,12 +533,12 @@ const FlyoutLinkItem = ({
           )}
           {label}
         </span>
-        <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rotate-180 opacity-50 rtl:rotate-0" />
+        <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rotate-180 opacity-75 rtl:rotate-0" />
       </button>
       {flyoutOpen && (
         <div
           ref={flyoutRef}
-          className="mb-1 ms-5 mt-0.5 flex flex-col border-s border-slate-200 ps-1.5 dark:border-white/10"
+          className="mb-1 ms-5 mt-0.5 flex flex-col border-s border-slate-300 ps-1.5 dark:border-white/25"
           onPointerEnter={(e) => isMouse(e) && openFlyout()}
           onPointerLeave={(e) => isMouse(e) && closeFlyout()}
         >
@@ -595,7 +597,7 @@ const GroupedLinks = ({
     />
   );
   const heading = (title: string) => (
-    <p className="mb-1.5 border-b border-slate-200 px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand dark:border-white/10">
+    <p className="mb-1.5 border-b border-slate-200 px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand dark:border-white/20 dark:text-brand-soft">
       {t.menuLabels?.[title] || title}
     </p>
   );
@@ -1253,6 +1255,17 @@ const DRAWER_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   Research: FlaskConical,
 };
 
+// Mobile drawer: renders a shared shortcut glyph at the tile size with the same
+// brand colours the tiles had before the glyphs moved into navShortcuts.tsx.
+const ShortcutGlyph = ({ svg }: { svg: React.ReactNode }) => (
+  <span
+    aria-hidden="true"
+    className="block h-4 w-4 text-brand dark:text-brand-soft [&_svg]:h-full [&_svg]:w-full"
+  >
+    {svg}
+  </span>
+);
+
 const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   const { t } = useLanguage();
   const { theme, setTheme } = useTheme();
@@ -1356,29 +1369,27 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
         </SheetClose>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <Link prefetch href="/dashboard" onClick={closeMenu} className={shortcutCls}>
-          <LayoutDashboard aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Dashboard
-        </Link>
-        <Link prefetch href="/visualizer" onClick={closeMenu} className={shortcutCls}>
-          <Share2 aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Visualizer
-        </Link>
-        <Link prefetch href="/developers" onClick={closeMenu} className={shortcutCls}>
-          <Code aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Builders
-        </Link>
-        <Link
-          prefetch
-          href="https://bounties.zechub.wiki/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={closeMenu}
-          className={shortcutCls}
-        >
-          <Trophy aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
-          Bounties
-        </Link>
+        {NAV_SHORTCUTS.map((s) =>
+          s.external ? (
+            <Link
+              key={s.href}
+              prefetch
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className={shortcutCls}
+            >
+              <ShortcutGlyph svg={s.svg} />
+              {s.label}
+            </Link>
+          ) : (
+            <Link key={s.href} prefetch href={s.href} onClick={closeMenu} className={shortcutCls}>
+              <ShortcutGlyph svg={s.svg} />
+              {s.label}
+            </Link>
+          ),
+        )}
       </div>
       <nav aria-label="Sections">
         <p className={groupLabel}>Explore</p>
@@ -1499,37 +1510,16 @@ const IconTab = ({
   );
 };
 
-// The four icon shortcuts (Dashboard, Visualizer, Builders, Bounties). Shown in the top tabs on wide
-// screens and in a row under the header on small screens.
+// The four icon shortcuts (Dashboard, Visualizer, Builders, Bounties), shown in
+// the top bar on wide screens. Glyphs come from the shared NAV_SHORTCUTS list —
+// the same set the mobile drawer tiles use — so both surfaces stay identical.
 const NavShortcuts = () => (
   <div className="flex items-center gap-1">
-    <IconTab href="/dashboard" label="Dashboard">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-        <rect x="3.5" y="3.5" width="7" height="9" rx="1.6" />
-        <rect x="13.5" y="3.5" width="7" height="5" rx="1.6" />
-        <rect x="13.5" y="11.5" width="7" height="9" rx="1.6" />
-        <rect x="3.5" y="15.5" width="7" height="5" rx="1.6" />
-      </svg>
-    </IconTab>
-    <IconTab href="/visualizer" label="Visualizer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-        <circle cx="6" cy="17" r="2.3" />
-        <circle cx="12" cy="6.5" r="2.3" />
-        <circle cx="18.5" cy="15" r="2.3" />
-        <path d="m7.2 15 3.6-6.6M14 8.2l3.4 4.9M8.3 17.3l7.9-1.9" />
-      </svg>
-    </IconTab>
-    <IconTab href="/developers" label="Builders">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-      </svg>
-    </IconTab>
-    <IconTab href="https://bounties.zechub.wiki/" label="Bounties" external>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-        <path d="M12 3.5 5 6.2v5.6c0 4.4 2.9 7.6 7 9.2 4.1-1.6 7-4.8 7-9.2V6.2L12 3.5Z" />
-        <circle cx="12" cy="11.5" r="2.6" />
-      </svg>
-    </IconTab>
+    {NAV_SHORTCUTS.map((s) => (
+      <IconTab key={s.href} href={s.href} label={s.label} external={s.external}>
+        <span className="block h-5 w-5 [&_svg]:h-full [&_svg]:w-full">{s.svg}</span>
+      </IconTab>
+    ))}
   </div>
 );
 
@@ -1563,8 +1553,10 @@ const TopTabs = () => {
           {getTranslatedLabel(dao.name, dao.label, t, dao.label)}
         </Link>
       ) : null}
-      {/* The icon shortcuts only appear when the bar has room for them. */}
-      <div className="hidden min-[1440px]:flex items-center gap-3">
+      {/* The icon shortcuts only appear when the bar has room for them. 1240px
+          is the tightest gate where even the longest translated tab rows (ru/uk)
+          still leave room for the 169px shortcuts block. */}
+      <div className="hidden min-[1240px]:flex items-center gap-3">
         <span aria-hidden="true" className="h-5 w-px bg-slate-300 dark:bg-slate-600" />
         <NavShortcuts />
       </div>
@@ -1632,27 +1624,28 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <Logo theme={mounted && isDark} />
           </Link>
           <TopTabs />
-          <div className="flex items-center space-x-2 md:space-x-3 shrink-0">
-            <div className="hidden min-[1180px]:flex items-center space-x-2 md:space-x-3">
-              <div className="hidden min-[1600px]:block">
-                <ZecPrice />
-              </div>
-              <LanguageSwitcher />
-            </div>
-            {/* Donate and Shop: always one click away on wide screens. Narrower screens
-                have them in the menu drawer and the footer. */}
-            <div className="hidden min-[1320px]:flex items-center gap-1">
-              <DonationBtn />
-              <IconTab href="https://zechub.store/" label="Shop" external>
-                <ShoppingBag aria-hidden="true" className="h-5 w-5" />
-              </IconTab>
-            </div>
+          <div className="flex items-center gap-1 shrink-0">
             <SearchBar
               openSearch={openSearch}
               setOpenSearch={setOpenSearch}
               searchItems={searchItems}
             />
-            <div className="flex items-center gap-1">
+            {/* Information, then pages, then tools, then the one action. */}
+            <div className="hidden min-[1600px]:flex items-center">
+              <ZecPrice />
+              <span aria-hidden="true" className="mx-2 h-5 w-px bg-slate-300 dark:bg-slate-600" />
+            </div>
+            <PathEntry />
+            <a
+              href="https://zechub.store/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Store (opens in a new tab)"
+              className="hidden min-[1320px]:inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-nav-foreground hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              Store
+            </a>
+            <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-slate-300 dark:bg-slate-600 min-[1180px]:block" />
             <button
               type="button"
               onClick={() => setOpenSearch(true)}
@@ -1660,20 +1653,26 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
               title={`Search (${isMac ? "⌘K" : "Ctrl K"})`}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              <Search aria-hidden="true" className="h-4 w-4" />
+              <Search aria-hidden="true" className="h-[18px] w-[18px]" />
             </button>
+            <div className="hidden min-[1180px]:flex items-center">
+              <LanguageSwitcher iconOnly />
+            </div>
             <button
               type="button"
               onClick={() => setTheme(!isDark ? "dark" : "light")}
               aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-[1180px]:hidden"
             >
-              {mounted && isDark ? <Sun aria-hidden="true" className="h-4 w-4" /> : <Moon aria-hidden="true" className="h-4 w-4" />}
+              {mounted && isDark ? <Sun aria-hidden="true" className="h-[18px] w-[18px]" /> : <Moon aria-hidden="true" className="h-[18px] w-[18px]" />}
             </button>
             {/* One "Appearance" control (mode + colour theme) on wide screens. */}
             <div className="hidden min-[1180px]:flex items-center">
               <ColorThemePicker withMode />
             </div>
+            {/* Donate stays the only outlined button. Narrower screens have it in the menu drawer and the footer. */}
+            <div className="ml-2 hidden min-[1320px]:block">
+              <DonationBtn />
             </div>
             {/* Below 1180px the top tabs are hidden, so the menu opens from here. */}
             <div className="min-[1180px]:hidden">
