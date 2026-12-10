@@ -70,6 +70,16 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 
+test("the viewing key inspector can be linked to and decodes an example", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=viewing-key`);
+  await expect(heading(page)).toHaveText("Viewing Key Inspector");
+
+  await expect(async () => {
+    await page.getByRole("button", { name: "Try an example" }).click();
+    await expect(page.getByText("Unified Full Viewing Key")).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+});
+
 test("an unknown slug falls back to the first tool", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=not-a-real-tool`);
   await expect(heading(page)).toHaveText("ZEC ↔ Zats");

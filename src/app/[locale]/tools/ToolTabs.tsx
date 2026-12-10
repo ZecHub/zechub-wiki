@@ -3,6 +3,7 @@
 import ZecToZatsConverter from "@/components/Converter/ZecToZatsConverter";
 import { useSearchParams } from "next/navigation";
 import AddressDecoder from "./AddressDecoder";
+import ViewingKeyInspector from "./ViewingKeyInspector";
 import LinkabilityCheck from "./LinkabilityCheck";
 import PaymentRequestBuilder from "./PaymentRequestBuilder";
 import PaymentRequestWidget from "./zcash-payment-widget/PaymentRequestWidget";
@@ -19,6 +20,7 @@ type TabId =
   | "payment-request"
   | "payment-request-widget"
   | "address-decoder"
+  | "viewing-key"
   | "fee-calculator"
   | "linkability"
   | "faucet"
@@ -67,6 +69,14 @@ const TABS: Tab[] = [
     badge: "Unified Address",
     title: "Address Decoder",
     subtitle: "Extract transparent, sapling & orchard receivers from a UA",
+  },
+  {
+    id: "viewing-key",
+    label: "Viewing Key",
+    shortLabel: "View key",
+    badge: "ZIP-316",
+    title: "Viewing Key Inspector",
+    subtitle: "See which pools a viewing key covers and what it reveals before you share it",
   },
   {
     id: "fee-calculator",
@@ -208,6 +218,7 @@ export default function ToolTabs() {
           {active === "payment-request" && <PaymentRequestBuilder />}
           {active === "payment-request-widget" && <PaymentRequestWidget />}
           {active === "address-decoder" && <AddressDecoder />}
+          {active === "viewing-key" && <ViewingKeyInspector />}
           {active === "fee-calculator" && <FeeCalculator />}
           {active === "linkability" && <LinkabilityCheck />}
           {active === "faucet" && <Faucet />}
