@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { QRCodeSVG as QRCode } from "qrcode.react";
 import { useEffect, useState } from "react";
-import { FiCheck, FiCopy, FiHeart, FiShield } from "react-icons/fi";
-import { BsArrowUpRight } from "react-icons/bs";
+import { FiArrowUpRight, FiCheck, FiCopy, FiHeart, FiShield } from "react-icons/fi";
 import PenumbraWalletConnect from "../Penumbra/PenumbraWalletConnect";
 import useClipboardFeedback from "@/hooks/useClipboardFeedback";
 
@@ -94,12 +93,12 @@ const DonationComp = () => {
               <div className="mb-4 flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-on-brand"><FiShield aria-hidden="true" className="h-4 w-4" /></div><div><p className="text-sm font-bold text-slate-950 dark:text-white">{asset.label} donation address</p><p className="text-xs text-slate-500 dark:text-slate-400">Scan or copy to send {asset.symbol}</p></div></div>
               <div className="flex justify-center rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10"><QRCode value={address} size={190} level="M" includeMargin bgColor="#ffffff" fgColor="#06192F" data-testid="donation-qr" /></div>
               <div className="mt-4 flex items-stretch gap-2"><div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 dark:border-white/10 dark:bg-white/[0.04]">{status === "error" ? <textarea aria-label="Donation address" readOnly value={address} rows={4} onFocus={(event) => event.currentTarget.select()} className="block w-full resize-none bg-transparent font-mono text-xs leading-5 text-slate-700 outline-none dark:text-slate-200" /> : <p className="break-all font-mono text-xs leading-5 text-slate-700 dark:text-slate-200">{address}</p>}</div><button type="button" onClick={copy} disabled={!address || isCopying || imgFade} className="flex w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950" title="Copy address" aria-label="Copy address">{status === "copied" ? <FiCheck aria-hidden="true" className="h-5 w-5" /> : <FiCopy aria-hidden="true" className="h-5 w-5" />}</button></div>
-              <p role="status" aria-live="polite" className="min-h-5 pt-2 text-center text-xs text-slate-500 dark:text-slate-400">{isCopying ? "Copying…" : status === "copied" ? "Copied to clipboard" : status === "error" ? "Could not copy. Select the address to copy manually." : ""}</p>
+              <p role="status" aria-live="polite" className="min-h-5 pt-2 text-center text-xs text-slate-500 dark:text-slate-400">{isCopying ? "Copying…" : status === "copied" ? "Copied to clipboard" : status === "error" ? "Could not copy. Select and copy the address manually." : ""}</p>
             </div>
           </div>
 
           {isPenumbraVisible && <div className="mt-7 rounded-2xl border border-brand/20 bg-brand/5 p-4 dark:bg-brand/10"><PenumbraWalletConnect /></div>}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span className="inline-flex items-center gap-1.5"><FiShield aria-hidden="true" className="text-brand" /> Shielded-first giving</span><a href="https://zechub.wiki" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand no-underline hover:underline dark:text-brand-soft">Learn about ZecHub <BsArrowUpRight aria-hidden="true" /></a></div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span className="inline-flex items-center gap-1.5"><FiShield aria-hidden="true" className="text-brand" /> Shielded-first giving</span><a href="https://zechub.wiki" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand no-underline hover:underline dark:text-brand-soft">Learn about ZecHub <FiArrowUpRight aria-hidden="true" /></a></div>
         </div>
       </div>
     </section>

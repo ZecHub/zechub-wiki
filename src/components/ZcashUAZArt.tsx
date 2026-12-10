@@ -51,7 +51,7 @@ export default function ZcashUAZArt() {
               {status === "copied" ? <FiCheck aria-hidden="true" className="h-5 w-5" /> : <FiCopy aria-hidden="true" className="h-5 w-5" />}
               {isCopying ? "Copying…" : status === "copied" ? "Copied!" : "Copy Full Unified Address"}
             </button>
-            <p role="status" aria-live="polite" className="min-h-5 pt-3 text-center text-xs text-slate-300">{isCopying ? "Copying…" : status === "copied" ? "Copied to clipboard" : status === "error" ? "Could not copy. Select the address manually." : ""}</p>
+            <p role="status" aria-live="polite" className="min-h-5 pt-3 text-center text-xs text-slate-300">{isCopying ? "Copying…" : status === "copied" ? "Copied to clipboard" : status === "error" ? "Could not copy. Select and copy the address manually." : ""}</p>
             {status === "error" && <label className="mt-3 block text-xs font-semibold text-slate-200">Full unified address<textarea readOnly value={ua} rows={5} onFocus={(event) => event.currentTarget.select()} aria-label="Full unified address" className="mt-2 block w-full rounded-xl border border-white/15 bg-black/25 p-3 font-mono text-xs leading-5 text-white outline-none" /></label>}
           </div>
         </div>
