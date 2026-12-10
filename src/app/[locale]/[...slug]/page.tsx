@@ -340,9 +340,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
     "кратко", "коротко",                                    // ru, uk
     "en bref", "kurz gesagt", "kurzfassung", "resumen", "en resumen", "resumo", "em resumo", "in breve", // fr, de, es/pt, it
     "kısaca", "özet", "özetle", "ringkasan",                // tr, id
-    "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", // ha, ee, ig
-    "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", // yo, sw, id
-    "요약", "핵심 요약", "要約", "要点", "摘要", "简而言之", "太长不看", // ko (2), ja (2), zh (4)
+    "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", "kpuie ko", "nchịkọta dị mkpirikpi", "nchịkọta nkenke", // ha, ee, ig (3)
+    "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", "ringkasan singkat", "àkótán ojú-ẹsẹ̀", // yo, sw, id
+    "요약", "핵심 요약", "要約", "要点", "摘要", "简而言之", "太长不看", "要点速览", // ko/ja/zh variants
     "le kpui me",                                           // ee (Overwinter)
     "με λίγα λόγια", "باختصار", "خلاصه", "الخلاصة",          // el, ar (2), fa
     "संक्षेप में", "सारांश",                                   // hi (2)
