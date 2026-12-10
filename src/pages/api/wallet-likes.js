@@ -1,7 +1,7 @@
 // pages/api/wallet-likes.js
 import { Pool } from 'pg';
 import crypto from 'crypto';
-import { getKnownWalletTitles, MAX_WALLET_TITLE_LENGTH } from '../../lib/walletTitles';
+import { getKnownWalletTitles } from '../../lib/walletTitles';
 
 const dailyLimit4WalletVotes = 5;
 
@@ -59,9 +59,7 @@ export default async function handler(req, res) {
     // Tally reads (delta === 0) are called by the frontend with title: "".
     // Votes require a valid title and a delta of ±1.
     const isTally = delta === 0;
-    if (isTally) {
-      // allow empty/missing title for the list fetch
-    } else if (!isValidTitle(title) || (delta !== 1 && delta !== -1)) {
+    if (!isTally && (!isValidTitle(title) || (delta !== 1 && delta !== -1))) {
       return res.status(400).json({ message: "Invalid request body" });
     }
 
