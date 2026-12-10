@@ -1,6 +1,7 @@
 // pages/api/wallet-likes.js
 import { Pool } from 'pg';
 import crypto from 'crypto';
+import { getKnownWalletTitles, MAX_WALLET_TITLE_LENGTH } from '../../lib/walletTitles';
 
 const dailyLimit4WalletVotes = 5;
 
@@ -9,8 +10,7 @@ const dailyLimit4WalletVotes = 5;
 const MAX_TITLE_LENGTH = 64;
 
 // A title is accepted only when it is a short, single-line, control-char-free
-// string. This bounds the size of inserted rows and blocks log/term injection,
-// without coupling this endpoint to the (content-repo-sourced) wallet list.
+// string. This bounds the size of inserted rows and blocks log/term injection.
 const isValidTitle = (title) =>
   typeof title === 'string' &&
   title.length >= 1 &&
@@ -92,10 +92,16 @@ export default async function handler(req, res) {
     const pool = getPool();
 
     // Read path: no transaction needed, so use the pool directly.
+    // Filter to titles that currently exist on /wallets (from #1220).
     if (delta === 0) {
       try {
         const resLikes = await pool.query('SELECT title, likes FROM wallet_likes');
+        // Rows stored before the allow-list existed (probe titles, "", a
+        // 200-char string) stay in the table but are no longer sent to every
+        // visitor. If the list can't be read, return the tally unfiltered as before.
+        const listed = await getKnownWalletTitles();
         const likesData = resLikes.rows.reduce((acc, row) => {
+          if (listed && !listed.has(row.title)) return acc;
           acc[row.title] = row.likes;
           return acc;
         }, {});
@@ -104,6 +110,15 @@ export default async function handler(req, res) {
         console.error('Error reading likes:', error);
         return unavailable();
       }
+    }
+
+    // Vote path: reject titles that are not currently listed on /wallets.
+    const listed = await getKnownWalletTitles();
+    if (!listed) {
+      return res.status(503).json({ message: "Ratings are temporarily unavailable." });
+    }
+    if (!listed.has(title)) {
+      return res.status(400).json({ message: "Unknown wallet" });
     }
 
     // Vote path: hold one pooled client for the serialized transaction.
@@ -198,4 +213,3 @@ export default async function handler(req, res) {
     res.status(405).json({ message: `Method ${req.method} not allowed` });
   }
 }
-
