@@ -93,6 +93,18 @@ export default async function handler(req, res) {
       return unavailable();
     }
 
+    // Vote path: reject titles that are not currently listed on /wallets
+    // before opening any database connection.
+    if (delta !== 0) {
+      const listed = await getKnownWalletTitles();
+      if (!listed) {
+        return res.status(503).json({ message: "Ratings are temporarily unavailable." });
+      }
+      if (!listed.has(title)) {
+        return res.status(400).json({ message: "Unknown wallet" });
+      }
+    }
+
     const pool = getPool();
 
     // Read path: no transaction needed, so use the pool directly.
@@ -114,15 +126,6 @@ export default async function handler(req, res) {
         console.error('Error reading likes:', error);
         return unavailable();
       }
-    }
-
-    // Vote path: reject titles that are not currently listed on /wallets.
-    const listed = await getKnownWalletTitles();
-    if (!listed) {
-      return res.status(503).json({ message: "Ratings are temporarily unavailable." });
-    }
-    if (!listed.has(title)) {
-      return res.status(400).json({ message: "Unknown wallet" });
     }
 
     // Vote path: hold one pooled client for the serialized transaction.
