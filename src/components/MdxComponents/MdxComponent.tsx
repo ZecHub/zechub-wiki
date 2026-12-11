@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import React, { HTMLProps, JSX } from "react";
 import { transformGithubFilePathToWikiLink } from "@/lib/helpers";
+import { isContentFileLink } from "@/lib/urlAllowlist";
 import { unicodeSlugify } from "@/lib/unicodeSlug";
 import LiteYouTube from "@/components/LiteYouTube";
 import type { MDXComponents } from "mdx/types";
@@ -130,6 +131,20 @@ const MdxComponents = {
     const isInternal = resolved.startsWith("/") && !resolved.startsWith("//");
     const isButton = (props as Record<string, unknown>)["data-button"] === "true";
     const className = isButton ? BUTTON : LINK;
+    // A relative link to another content file ("./Sprout.md", "../Using_Zcash/Unified_Addresses.md") names that
+    // file's wiki page. A page URL ending in .md serves the Markdown source, so link to the page itself, in this tab.
+    // Only a link the content sanitizer lets through as a content file qualifies (isContentFileLink): ASCII
+    // path segments, no scheme, host, whitespace or control character. The fragment is kept as written.
+    if (isContentFileLink(href)) {
+      const hash = href.indexOf("#");
+      const path = hash < 0 ? href : href.slice(0, hash);
+      const page = path.slice(0, -".md".length).toLowerCase().replace(/_/g, "-") + (hash < 0 ? "" : href.slice(hash));
+      return (
+        <a href={page} className={className}>
+          {props.children}
+        </a>
+      );
+    }
     // Internal links use the locale-aware next-intl Link so navigation stays
     // within the active locale (e.g. /it/...). External links open in a new tab.
     if (isInternal) {
