@@ -10,6 +10,7 @@ import {
 } from "react-icons/md";
 import { Icon } from "../UI/Icon";
 import { getFeatureLink } from "@/lib/walletFeatureLinks";
+import type { WalletNetworkUpgrade } from "@/lib/walletFilterInfo";
 
 interface WalletItemProps {
   title: string;
@@ -19,6 +20,7 @@ interface WalletItemProps {
   likes: number;
   syncSpeed: string;
   nu7?: string;
+  networkUpgrades?: WalletNetworkUpgrade[];
   stage?: string;
   nymMixnet?: string;
   sourceCode?: string;
@@ -58,8 +60,8 @@ const walletNotes: { [key: string]: string } = {
   mayaprotocol: "Cross-chain DEX, not a wallet",
 };
 
-// NU7 compatibility status -> badge colours (the status text comes from Wallets.md).
-const nu7BadgeStyles: { [key: string]: { pill: string; dot: string } } = {
+// Network upgrade compatibility status -> badge colours (the status text comes from Wallets.md).
+const networkUpgradeBadgeStyles: { [key: string]: { pill: string; dot: string } } = {
   "compatible": {
     pill: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
     dot: "bg-emerald-500",
@@ -82,7 +84,7 @@ const nu7BadgeStyles: { [key: string]: { pill: string; dot: string } } = {
   },
 };
 
-const nu7FallbackStyle = {
+const networkUpgradeFallbackStyle = {
   pill: "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
   dot: "bg-slate-500",
 };
@@ -94,6 +96,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
   tags,
   syncSpeed,
   nu7,
+  networkUpgrades,
   stage,
   nymMixnet,
   sourceCode,
@@ -148,7 +151,12 @@ const WalletItem: React.FC<WalletItemProps> = ({
     hasShielded || hasTransparent
       ? [...(hasShielded ? ["Shielded"] : []), ...(hasTransparent ? ["Transparent"] : [])]
       : allFeatures.slice(0, 3);
-  const nu7Style = nu7 ? (nu7BadgeStyles[nu7.trim().toLowerCase()] ?? nu7FallbackStyle) : null;
+  const upgrades: WalletNetworkUpgrade[] =
+    networkUpgrades && networkUpgrades.length > 0
+      ? networkUpgrades
+      : nu7
+        ? [{ version: "NU7", status: nu7 }]
+        : [];
 
   return (
     <div className="wallet-item flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand/40">
@@ -192,7 +200,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
           ) : null}
         </div>
 
-        {/* Deprecated: a red badge and the reason, in place of the NU7 badge */}
+        {/* Deprecated: a red badge and the reason, in place of the network upgrade badges */}
         {deprecated !== undefined && (
           <div className="mt-3">
             <span className="inline-flex items-center rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold text-white dark:bg-rose-700">
@@ -204,18 +212,25 @@ const WalletItem: React.FC<WalletItemProps> = ({
           </div>
         )}
 
-        {/* NU7 compatibility badge, plus the release stage when not final */}
-        {deprecated === undefined && (nu7 || stage) && (
+        {/* Network upgrade compatibility badges, plus the release stage when not final */}
+        {deprecated === undefined && (upgrades.length > 0 || stage) && (
           <div className="mt-3 flex flex-wrap gap-2">
-            {nu7 && nu7Style && (
-              <span
-                title="NU7 network upgrade compatibility status"
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${nu7Style.pill}`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${nu7Style.dot}`} />
-                NU7: {nu7}
-              </span>
-            )}
+            {upgrades.map(({ version, status }) => {
+              const style =
+                networkUpgradeBadgeStyles[status.trim().toLowerCase()] ??
+                networkUpgradeFallbackStyle;
+
+              return (
+                <span
+                  key={version}
+                  title={`${version} network upgrade compatibility status`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${style.pill}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+                  {version}: {status}
+                </span>
+              );
+            })}
             {stage && (
               <span
                 title="Release stage"
