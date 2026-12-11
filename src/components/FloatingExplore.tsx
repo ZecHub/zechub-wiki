@@ -19,6 +19,8 @@ export default function FloatingExplore() {
   const tx = (label: string): string => t?.exploreMenu?.[label] ?? label;
   const { dark } = useContext(DarkModeContext) || { dark: false };
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
 
   const [isMobile, setIsMobile] = useState(false);
   const mounted = useSyncExternalStore(
@@ -66,7 +68,10 @@ export default function FloatingExplore() {
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      // Closing removes the focused link; send focus back to the button that opened the menu.
+      if (menuRef.current?.contains(document.activeElement)) openerRef.current?.focus();
+      setOpen(false);
     };
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
@@ -120,7 +125,10 @@ export default function FloatingExplore() {
         }}
       >
         <Button
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={(e) => {
+            openerRef.current = e.currentTarget;
+            setOpen((prev) => !prev);
+          }}
           aria-label={tx("Explore")}
           aria-expanded={open}
           className="imd:hidden h-11 w-11 rounded-full shadow-lg bg-amber-500/90 hover:bg-amber-600 ring-2 ring-amber-400/30 dark:ring-amber-900/50 transition-all active:scale-95 flex items-center justify-center p-0 overflow-hidden cursor-pointer"
@@ -150,7 +158,10 @@ export default function FloatingExplore() {
         {/* Desktop: round outlined hamburger button (raised so it clears the footer's Shop button), same menu as the round Z button. */}
         <button
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={(e) => {
+            openerRef.current = e.currentTarget;
+            setOpen((prev) => !prev);
+          }}
           aria-haspopup="true"
           aria-expanded={open}
           aria-label={tx("Explore")}
@@ -162,6 +173,7 @@ export default function FloatingExplore() {
 
         {open && (
           <div
+            ref={menuRef}
             className="fixed md:absolute bottom-20 left-4 right-4 md:left-auto md:right-0 md:bottom-full md:mb-4 w-full max-w-[280px] md:w-72 max-h-[65vh] md:max-h-[75vh] overflow-hidden bg-slate-50 dark:bg-card border border-border shadow-2xl rounded-3xl p-4 text-sm backdrop-blur-2xl z-[62] transition-all duration-200 flex flex-col"
             onMouseEnter={() => {
               if (!isMobile && timeoutRef.current) {

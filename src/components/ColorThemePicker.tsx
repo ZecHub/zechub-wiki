@@ -41,6 +41,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const [current, setCurrent] = useState("default");
   const [currentInterface, setCurrentInterface] = useState<string>(DEFAULT_INTERFACE);
   const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     // current restored from localStorage in the useState initializer
@@ -62,7 +63,10 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      // Closing removes the focused item; send focus back to the button.
+      if (ref.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      setOpen(false);
     };
     const onPointer = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -94,6 +98,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   return (
     <div ref={ref} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-label={label}
         aria-haspopup="dialog"
