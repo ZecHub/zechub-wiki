@@ -348,6 +348,11 @@ const ZebradTab = () => {
         </div>
       </div>
 
+      {/* NU8 note */}
+      <InfoBox>
+        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on public Testnet at height 4,726,000. Use Zebra 8.0.0-rc.0 (or later) to follow the NU8 Testnet. Mainnet activation is expected shortly after. Zakura 1.9.2+ also supports it.
+      </InfoBox>
+
       {/* Step 1 — Installing */}
       <SectionCard title={qs?.installation ?? "Installation"}>
         {/* OS Tab bar */}
@@ -396,13 +401,13 @@ const ZebradTab = () => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
             />
           </>
         )}
@@ -419,13 +424,13 @@ const ZebradTab = () => {
               {qs?.manualDownload ?? "Manual Download"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
             />
           </>
         )}
@@ -444,13 +449,13 @@ const ZebradTab = () => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.1.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.1.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
             />
           </>
         )}
@@ -534,6 +539,7 @@ use_color = true`}
                 qs?.noteInitialSync ?? "Initial sync can take several hours",
                 qs?.noteKeepSecure ??
                   "Keep your zebrad.toml secure and private",
+                "Older releases (including 7.1.0) have reached end of support and will shut down. Upgrade before following NU8.",
               ].map((note, i) => (
                 <li
                   key={i}
@@ -565,7 +571,7 @@ use_color = true`}
             lightwalletd
           </strong>{" "}
           {qs?.lightwalletdInfo ??
-            "is a server that provides a lightweight interface to the Zcash blockchain, designed for mobile and desktop wallets that don't need to run a full node."}
+            "is a server that provides a lightweight interface to the Zcash blockchain, designed for mobile and desktop wallets that don't need to run a full node. Zinder (from the Zcash Foundation) is a newer high-performance alternative."}
         </InfoBox>
 
         <div className="grid grid-cols-1 imd:grid-cols-2 gap-5">
@@ -795,7 +801,7 @@ const ZakuraTab = () => {
             Zakura
           </strong>{" "}
           {qs?.zakuraInfo ??
-            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows."}
+            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows. Version 1.9.2+ supports NU8 on Testnet."}
         </InfoBox>
 
         <div className="grid gap-5">
@@ -834,7 +840,7 @@ source "$HOME/.cargo/env"`}
           <SectionCard title={qs?.fromSource ?? "From GitHub"}>
             <SubLabel>{qs?.pinnedRelease ?? "Install Pinned Release"}</SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/zakura-core/zakura --tag v1.8.9 zakura`}
+              code={`cargo install --git https://github.com/zakura-core/zakura --tag v1.9.2 zakura`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.verifyInstallation ?? "Verify Installation"}
@@ -922,6 +928,9 @@ docker start zakura`}
           <ResourceLink href="https://zakura.com/snapshots">
             {qs?.snapshots ?? "Snapshots"}
           </ResourceLink>
+          <ResourceLink href="https://zakura.com/bonsai-testnet/">
+            Bonsai / NU8 Testnet
+          </ResourceLink>
         </div>
       </section>
     </div>
@@ -959,6 +968,12 @@ const ResourcesSection = () => {
             </ResourceLink>
             <ResourceLink href="https://appliedzcash.com/">
               {qs?.appliedZcash ?? "AppliedZcash"}
+            </ResourceLink>
+            <ResourceLink href="https://zakura.com/bonsai-testnet/">
+              Bonsai / NU8 Testnet
+            </ResourceLink>
+            <ResourceLink href="https://github.com/ZcashFoundation/zinder">
+              Zinder Indexer
             </ResourceLink>
           </div>
         </div>
@@ -1027,6 +1042,16 @@ const STACK_ROWS: StackRow[] = [
     status: "Beta",
     hardware: "Light · runs beside a full node",
     rpc: "gRPC (lightwalletd-compatible)",
+  },
+  {
+    name: "Zinder",
+    href: "https://github.com/ZcashFoundation/zinder",
+    role: "High-performance indexer (wallets & explorers)",
+    language: "Rust",
+    platforms: "Linux · macOS · Windows (WSL)",
+    status: "Beta",
+    hardware: "Light · runs beside a full node",
+    rpc: "gRPC (native + lightwalletd-compatible)",
   },
   {
     name: "lightwalletd",
