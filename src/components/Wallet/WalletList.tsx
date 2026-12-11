@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
+import { baseFeatureName } from "@/lib/walletFeatureLinks";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface Wallet {
@@ -139,7 +140,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
         wallet.operatingSystem?.forEach((os) => operatingSystemSet.add(os.trim()));
         wallet.pools.forEach((p) => poolsSet.add(p.trim()));
         wallet.walletSupport?.forEach((ws) => walletSupportSet.add(ws.trim()));
-        wallet.features.forEach((f) => featuresSet.add(f.trim()));
+        wallet.features.forEach((f) => featuresSet.add(baseFeatureName(f)));
         if (wallet.nu7) nu7Set.add(wallet.nu7.trim());
         if (wallet.stage) stageSet.add(wallet.stage.trim());
         if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
@@ -244,7 +245,8 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       if (category === "Operating System") return wallet.operatingSystem?.includes(value) ?? false;
       if (category === "Pools") return wallet.pools.includes(value);
       if (category === "Wallet Support") return wallet.walletSupport?.includes(value) ?? false;
-      if (category === "Features") return wallet.features.includes(value);
+      if (category === "Features")
+        return wallet.features.some((f) => baseFeatureName(f) === value);
       if (category === "Stage") return wallet.stage === value;
       if (category === "Nym Mixnet") return wallet.nymMixnet === value;
       if (category === "Source") return sourceStatus(wallet) === value;

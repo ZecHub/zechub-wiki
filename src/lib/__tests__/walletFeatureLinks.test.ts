@@ -25,6 +25,7 @@ describe("getFeatureLink", () => {
     ["Flexa Payments", "/using-zcash/payment-processors"],
     ["Near Intents", "/dex"],
     ["CrossPay", `${GLOSSARY_URL}#c`],
+    ["Batch Payments", "/using-zcash/transactions"],
     ["Web App", "/web-wallets"],
   ])("links %s to its own page", (feature, expected) => {
     expect(getFeatureLink(feature, WALLET)).toBe(expected);
@@ -66,5 +67,17 @@ describe("getFeatureLink", () => {
     expect(getFeatureLink("Address Book")).toBe(GLOSSARY_URL);
     expect(getFeatureLink("Address Book", "")).toBe(GLOSSARY_URL);
     expect(getFeatureLink("Address Book", "javascript:alert(1)")).toBe(GLOSSARY_URL);
+  });
+
+  it("strips a platform qualifier before linking", () => {
+    expect(getFeatureLink("Batch Payments (desktop only)", WALLET)).toBe(
+      "/using-zcash/transactions",
+    );
+  });
+
+  it("keeps real parenthetical names intact", () => {
+    expect(getWikiFeatureLink("Dynamic Fee (ZIP-317)")).toBe(
+      "/using-zcash/transactions",
+    );
   });
 });

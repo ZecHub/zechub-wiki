@@ -79,6 +79,7 @@ const featureLinks: Record<string, string> = {
   // Payments
   "payment request": PAYMENT_REQUESTS,
   "payment requests": PAYMENT_REQUESTS,
+  "batch payments": "/using-zcash/transactions",
   "flexa payments": PAYMENT_PROCESSORS,
   cipherpay: PAYMENT_PROCESSORS,
   crosspay: `${GLOSSARY_URL}#c`,
@@ -105,8 +106,21 @@ const featureLinks: Record<string, string> = {
   "end-to-end encrypted messenger": "/privacy-tools/secure-messengers",
 };
 
+// A feature may carry a trailing platform qualifier, e.g. "Batch Payments
+// (Desktop)" or "Batch Payments (desktop only)". The qualifier shows on the
+// wallet card, but links and the directory filter use the base name so one
+// button covers every platform. Only platform words are stripped, so real
+// parenthetical names like "Dynamic Fee (ZIP-317)" and "AI Agent (MCP)" stay
+// intact.
+const PLATFORM_QUALIFIER =
+  /\s*\((?:desktop|mobile|web|ios|android|windows|macos|linux)(?:\s+only)?\)\s*$/i;
+
+/** A feature name with any trailing platform qualifier removed. */
+export const baseFeatureName = (feature: string) =>
+  feature.replace(PLATFORM_QUALIFIER, "").trim();
+
 const normalize = (feature: string) =>
-  feature.trim().replace(/\s+/g, " ").toLowerCase();
+  baseFeatureName(feature).replace(/\s+/g, " ").toLowerCase();
 
 /** The ZecHub page for a feature, or undefined if there isn't one. */
 export const getWikiFeatureLink = (feature: string): string | undefined =>
