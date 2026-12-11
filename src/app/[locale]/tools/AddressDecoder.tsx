@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useId, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 
 /*
@@ -116,6 +116,7 @@ export default function AddressDecoder() {
   const [selectedQR, setSelectedQR] = useState<string | null>(null);
 
   const moduleRef = useRef<ZaddrModuleAny | null>(null);
+  const id = useId();
 
   useEffect(() => {
     let cancelled = false;
@@ -273,8 +274,9 @@ export default function AddressDecoder() {
       )}
 
       <div>
-        <label className={LABEL_CLASS}>Zcash Address</label>
+        <label htmlFor={`${id}-address`} className={LABEL_CLASS}>Zcash Address</label>
         <input
+          id={`${id}-address`}
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -286,6 +288,8 @@ export default function AddressDecoder() {
                 : 'Loading WASM decoder...'
           }
           disabled={!wasmReady}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           className={`${INPUT_CLASS} ${!wasmReady ? 'opacity-50 cursor-not-allowed' : ''}`}
         />
       </div>
@@ -313,7 +317,7 @@ export default function AddressDecoder() {
 
       {error && (
         <div className="rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3">
-          <p className="text-[13px] text-red-400 font-medium">{error}</p>
+          <p id={`${id}-error`} role="alert" className="text-[13px] text-red-400 font-medium">{error}</p>
         </div>
       )}
 
