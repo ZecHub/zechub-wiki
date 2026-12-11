@@ -9,7 +9,8 @@ import {
   getName,
   resolveContentPath,
 } from "@/lib/helpers";
-import { keyToWikiPath, toWikiUrl } from "@/lib/localeCoverage";
+import { manifestFileForSlug } from "@/lib/contentPaths";
+import { toWikiUrl } from "@/lib/localeCoverage";
 import { routing } from "@/i18n/routing";
 
 // Raw-markdown endpoint for LLM/crawler discovery. Every content page is also
@@ -41,23 +42,10 @@ function notFound() {
   });
 }
 
-// Exact content-repo path for a wiki slug, read back out of the menu-titles
-// manifest. Slug -> path resolution has to guess the original casing, and for
-// irregularly-cased files it guesses wrong: `guides/coinholder_log_parser/
-// help.md` and `tutorials/shieldedNewsletter/readme.md` both 404'd here while
-// their HTML pages rendered fine. The manifest already holds the exact path,
-// so consult it first and keep the slug resolver as the fallback for anything
-// the manifest doesn't name.
-function manifestContentPath(
-  slugArray: string[],
-  manifestKeys: readonly string[],
-): string | null {
-  const want = ("/" + slugArray.join("/")).toLowerCase();
-  for (const key of manifestKeys) {
-    if (keyToWikiPath(key).toLowerCase() === want) return `/site/${key}`;
-  }
-  return null;
-}
+// Exact content-repo path for a wiki slug comes from the menu-titles manifest
+// (manifestFileForSlug, shared with the HTML route): slug -> path resolution
+// has to guess the original casing and gets irregularly-cased files wrong.
+// The slug resolver stays the fallback for anything the manifest doesn't name.
 
 // English menu-titles manifest keys, or [] when it cannot be loaded.
 async function englishManifestKeys(): Promise<string[]> {
@@ -177,7 +165,7 @@ export async function GET(req: NextRequest) {
   // to the same one-folder-deeper, case-preserving path the HTML page renders
   // from — otherwise their `.md` URL 404s while the page serves 200.
   const contentPath =
-    manifestContentPath(slugArray, manifestKeys) ?? resolveContentPath(slugArray);
+    manifestFileForSlug(slugArray, manifestKeys) ?? resolveContentPath(slugArray);
   const markdown = await getLocalizedFileContentCached(contentPath, locale).catch(
     () => null,
   );

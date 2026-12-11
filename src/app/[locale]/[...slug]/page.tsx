@@ -130,6 +130,7 @@ import { Link } from "@/i18n/navigation";
 import {
   isKnownContentPath,
   isServableContentPath,
+  manifestFileForSlug,
   sectionPagesFromManifest,
 } from "@/lib/contentPaths";
 import {
@@ -6042,9 +6043,11 @@ export async function generateMetadata({
   // it here each made-up folder still costs a GitHub listing when the read
   // misses. If the manifest can't be loaded, every path is allowed as before.
   const enMenuTitles = await getMenuTitlesCached("en").catch(() => ({}));
-  const mayExist = isServableContentPath(slug, Object.keys(enMenuTitles ?? {}));
+  const enKeys = Object.keys(enMenuTitles ?? {});
+  const mayExist = isServableContentPath(slug, enKeys);
 
-  let contentUrl = getDynamicRoute(slug);
+  // Exact file from the manifest when it lists this URL (same as Page below).
+  let contentUrl = manifestFileForSlug(slug, enKeys) ?? getDynamicRoute(slug);
   if (mayExist && isResearchArticle && !isResearchSeries) {
     const rootsRaw = await getRootCached(`/site/${slug[0]}`).catch(() => []);
     const roots = Array.isArray(rootsRaw) ? rootsRaw : [];
@@ -6143,7 +6146,10 @@ export default async function Page(props: {
     return notFound();
   }
 
-  const url = getDynamicRoute(slug);
+  // The manifest key this URL was generated from names the exact file; the
+  // title-casing guess in getDynamicRoute misses lowercase/camelCase folders
+  // such as site/archive/ and site/tutorials/.
+  const url = manifestFileForSlug(slug, manifestPaths) ?? getDynamicRoute(slug);
   const urlRoot = `/site/${slug[0]}`;
 
   const isResearchIndex = slug.length === 1 && slug[0] === "research";

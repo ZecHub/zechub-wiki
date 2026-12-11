@@ -12,9 +12,39 @@
  * listing fails, sectionPagesFromManifest below can stand in for it.
  */
 
+import { keyToWikiPath } from "./wikiPaths";
+
 /** Manifest keys are Title_Case_With_Underscores, URLs are kebab-case. */
 const norm = (segment: string): string =>
   segment.toLowerCase().replace(/[-_ ]/g, "");
+
+/**
+ * The content-repo file a wiki URL was generated from, read off the manifest.
+ *
+ * The sitemap and side menu build each page URL with keyToWikiPath(key). The
+ * route used to rebuild the file path from the URL instead (getDynamicRoute,
+ * which title-cases every folder), and that guess is wrong for folders that are
+ * not Title_Case: /archive/coinholder-log-parser/help became
+ * site/Archive/Coinholder_Log_Parser/Help.md, but the file is
+ * site/archive/coinholder_log_parser/help.md. The case-insensitive fallback in
+ * readFileAtRef only repairs the file name, not the folders, so those pages
+ * 404 while the sitemap and menu link to them.
+ *
+ * Inverting the same mapping the URL came from gives the exact file. Returns
+ * null when no manifest key maps to this URL (or the manifest failed to load),
+ * so callers keep their existing resolution.
+ */
+export function manifestFileForSlug(
+  slug: readonly string[],
+  manifestKeys: readonly string[],
+): string | null {
+  if (slug.length === 0) return null;
+  const want = ("/" + slug.join("/")).toLowerCase();
+  const key = manifestKeys.find(
+    (k) => /\.md$/i.test(k) && keyToWikiPath(k).toLowerCase() === want,
+  );
+  return key ? `/site/${key.replace(/^site\//i, "")}` : null;
+}
 
 export function isKnownContentPath(
   slug: readonly string[],
