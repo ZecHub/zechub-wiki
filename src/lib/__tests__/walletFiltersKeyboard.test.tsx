@@ -134,6 +134,14 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.tab({ shift: true });
 
+      expect(
+        within(dialog).getByRole("button", {
+          name: "Copy filter URL",
+        })
+      ).toHaveFocus();
+
+      await user.tab({ shift: true });
+
       // Network upgrades are the final filter group.
       const nu8Info = within(dialog).getByRole("button", {
         name: "About NU8",
@@ -152,6 +160,14 @@ describe("Wallet filtering keyboard access", () => {
       await user.tab();
 
       expect(nu8Info).toHaveFocus();
+
+      await user.tab();
+
+      expect(
+        within(dialog).getByRole("button", {
+          name: "Copy filter URL",
+        })
+      ).toHaveFocus();
 
       await user.tab();
 

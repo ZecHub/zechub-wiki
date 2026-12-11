@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
@@ -13,6 +13,8 @@ import {
 import {
   buildWalletFilterSearch,
   parseWalletFilters,
+  toWalletFilterToken,
+  type WalletFilterValueResolver,
 } from "@/lib/walletFilterUrl";
 
 interface Wallet {
@@ -74,23 +76,92 @@ const splitFilterKey = (filter: string): [string, string] => {
     : [filter.slice(0, separator), filter.slice(separator + 1)];
 };
 
+const buildWalletFilterOptions = (allWallets: Wallet[]) => {
+  const activeWallets = allWallets.filter((wallet) => !isDeprecated(wallet));
+  const devicesSet = new Set<string>();
+  const operatingSystemSet = new Set<string>();
+  const poolsSet = new Set<string>();
+  const walletSupportSet = new Set<string>();
+  const featuresSet = new Set<string>();
+  const stageSet = new Set<string>();
+  const nymMixnetSet = new Set<string>();
+
+  activeWallets.forEach((wallet) => {
+    wallet.devices.forEach((device) => devicesSet.add(device.trim()));
+    wallet.operatingSystem?.forEach((os) => operatingSystemSet.add(os.trim()));
+    wallet.pools.forEach((pool) => poolsSet.add(pool.trim()));
+    wallet.walletSupport?.forEach((support) =>
+      walletSupportSet.add(support.trim()),
+    );
+    wallet.features.forEach((feature) => featuresSet.add(feature.trim()));
+    if (wallet.stage) stageSet.add(wallet.stage.trim());
+    if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
+  });
+
+  const sorted = (values: Set<string>) =>
+    new Set(Array.from(values).sort((a, b) => a.localeCompare(b)));
+
+  return {
+    Devices: sorted(devicesSet),
+    "Operating System": sorted(operatingSystemSet),
+    Pools: sorted(poolsSet),
+    "Wallet Support": sorted(walletSupportSet),
+    Features: sorted(featuresSet),
+    Stage: sorted(stageSet),
+    "Nym Mixnet": sorted(nymMixnetSet),
+    Source: new Set(["Open Source", "Closed Source"]),
+    [NETWORK_UPGRADE_CATEGORY]: new Set(
+      getNetworkUpgradeFilterValues(activeWallets),
+    ),
+  };
+};
+
 interface Props {
   allWallets: Wallet[];
 }
 
 const WalletList: React.FC<Props> = ({ allWallets }) => {
+  const filters = useMemo(
+    () => buildWalletFilterOptions(allWallets),
+    [allWallets],
+  );
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [urlFiltersApplied, setUrlFiltersApplied] = useState(false);
+  const urlFiltersAppliedRef = useRef(false);
+  const [copiedFilterUrl, setCopiedFilterUrl] = useState(false);
+
+  const resolveFilterValue: WalletFilterValueResolver = useCallback(
+    (category, value) => {
+      const options = filters[category];
+      if (!options) return undefined;
+
+      const needle = value.toLowerCase();
+      const token = toWalletFilterToken(value).toLowerCase();
+
+      return [...options].find(
+        (option) =>
+          option.toLowerCase() === needle ||
+          toWalletFilterToken(option).toLowerCase() === token,
+      );
+    },
+    [filters],
+  );
 
   useEffect(() => {
-    const initialFilters = parseWalletFilters(window.location.search);
+    if (urlFiltersAppliedRef.current) return;
+    urlFiltersAppliedRef.current = true;
+
+    const initialFilters = parseWalletFilters(
+      window.location.search,
+      resolveFilterValue,
+    );
     if (initialFilters.length > 0) {
       setActiveFilters((prev) =>
         Array.from(new Set([...prev, ...initialFilters])),
       );
     }
     setUrlFiltersApplied(true);
-  }, []);
+  }, [resolveFilterValue]);
 
   useEffect(() => {
     if (!urlFiltersApplied) return;
@@ -107,17 +178,6 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     }
   }, [activeFilters, urlFiltersApplied]);
 
-  const [filters, setFilters] = useState({
-    Devices: new Set<string>(),
-    "Operating System": new Set<string>(),
-    Pools: new Set<string>(),
-    "Wallet Support": new Set<string>(),
-    Features: new Set<string>(),
-    Stage: new Set<string>(),
-    "Nym Mixnet": new Set<string>(),
-    Source: new Set<string>(["Open Source", "Closed Source"]),
-    [NETWORK_UPGRADE_CATEGORY]: new Set<string>(),
-  });
   const [likes, setLikes] = useState<{ [key: string]: number }>({});
   const [error, setError] = useState<{ [key: string]: string }>({});
   const [success, setSuccess] = useState<{ [key: string]: string }>({});
@@ -156,6 +216,39 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       ? (t?.wallets?.showWallet ?? "Show 1 wallet")
       : (t?.wallets?.showWallets ?? "Show {count} wallets").replace("{count}", String(count));
 
+  const copyFilterUrl = async () => {
+    const search = buildWalletFilterSearch(
+      window.location.search,
+      activeFilters,
+    );
+    const url = new URL(window.location.href);
+    url.search = search;
+
+    const markCopied = () => {
+      setCopiedFilterUrl(true);
+      window.setTimeout(() => setCopiedFilterUrl(false), 2000);
+    };
+
+    try {
+      await navigator.clipboard.writeText(url.href);
+      markCopied();
+    } catch {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = url.href;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        markCopied();
+      } catch {
+        // Clipboard access is unavailable; leave the button unchanged.
+      }
+    }
+  };
+
   const activeWallets = allWallets.filter((w) => !isDeprecated(w));
   const deprecatedWallets = allWallets
     .filter(isDeprecated)
@@ -163,46 +256,6 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
 
   useEffect(() => {
     const fetchLikes = async () => {
-      const devicesSet = new Set<string>();
-      const operatingSystemSet = new Set<string>();
-      const poolsSet = new Set<string>();
-      const walletSupportSet = new Set<string>();
-      const featuresSet = new Set<string>();
-      const stageSet = new Set<string>();
-      const nymMixnetSet = new Set<string>();
-
-      allWallets.filter((w) => !isDeprecated(w)).forEach((wallet) => {
-        wallet.devices.forEach((d) => devicesSet.add(d.trim()));
-        wallet.operatingSystem?.forEach((os) => operatingSystemSet.add(os.trim()));
-        wallet.pools.forEach((p) => poolsSet.add(p.trim()));
-        wallet.walletSupport?.forEach((ws) => walletSupportSet.add(ws.trim()));
-        wallet.features.forEach((f) => featuresSet.add(f.trim()));
-        if (wallet.stage) stageSet.add(wallet.stage.trim());
-        if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
-      });
-
-      const networkUpgradeValues = getNetworkUpgradeFilterValues(
-        allWallets.filter((wallet) => !isDeprecated(wallet)),
-      );
-
-      setFilters({
-        Devices: new Set(Array.from(devicesSet).sort((a, b) => a.localeCompare(b))),
-        "Operating System": new Set(
-          Array.from(operatingSystemSet).sort((a, b) => a.localeCompare(b)),
-        ),
-        Pools: new Set(Array.from(poolsSet).sort((a, b) => a.localeCompare(b))),
-        "Wallet Support": new Set(
-          Array.from(walletSupportSet).sort((a, b) => a.localeCompare(b)),
-        ),
-        Features: new Set(Array.from(featuresSet).sort((a, b) => a.localeCompare(b))),
-        Stage: new Set(Array.from(stageSet).sort((a, b) => a.localeCompare(b))),
-        "Nym Mixnet": new Set(
-          Array.from(nymMixnetSet).sort((a, b) => a.localeCompare(b)),
-        ),
-        Source: new Set(["Open Source", "Closed Source"]),
-        [NETWORK_UPGRADE_CATEGORY]: new Set(networkUpgradeValues),
-      });
-
       let initialLikes: { [key: string]: number } = {};
       try {
         const response = await fetch("/api/wallet-likes", {
@@ -335,6 +388,47 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     />
   );
 
+  const renderCopyFilterUrlButton = () => (
+    <button
+      type="button"
+      className="wl-copy-filter-url"
+      onClick={copyFilterUrl}
+      aria-label={copiedFilterUrl ? "Filter URL copied" : "Copy filter URL"}
+      title={copiedFilterUrl ? "Copied" : "Copy filter URL"}
+    >
+      {copiedFilterUrl ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      ) : (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+      )}
+    </button>
+  );
+
   return (
     <>
       <div className="wl-root">
@@ -397,7 +491,10 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
         <div className="wl-layout">
           {/* Desktop sidebar */}
           <aside className="wl-sidebar">
-            <p className="wl-sidebar-title">{filtersLabel}</p>
+            <div className="wl-sidebar-header">
+              <p className="wl-sidebar-title">{filtersLabel}</p>
+              {renderCopyFilterUrlButton()}
+            </div>
             <div className="wl-sidebar-panel">
               <FilterToggle
                 filters={filters}
@@ -468,6 +565,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
               <div className="wl-drawer-header px-6 py-4 border-b flex items-center justify-between gap-3">
                 <DialogTitle as="span" className="text-lg font-semibold">{filtersLabel}</DialogTitle>
                 <div className="flex items-center gap-4">
+                  {renderCopyFilterUrlButton()}
                   {activeFilters.length > 0 && (
                     <button
                       type="button"

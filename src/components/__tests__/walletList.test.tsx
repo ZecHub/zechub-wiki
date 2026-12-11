@@ -48,6 +48,7 @@ beforeEach(() => {
 
 afterEach(() => {
   window.history.replaceState({}, "", "/wallets");
+  delete (navigator as any).clipboard;
 });
 
 describe("WalletList", () => {
@@ -390,7 +391,7 @@ describe("WalletList", () => {
     );
     expect(screen.queryByRole("heading", { name: "Other" })).not.toBeInTheDocument();
     await waitFor(() =>
-      expect(window.location.search).toContain("filter=Features%3AVoting"),
+      expect(window.location.search).toContain("filter=features:voting"),
     );
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
@@ -402,6 +403,39 @@ describe("WalletList", () => {
     await waitFor(() =>
       expect(screen.getByRole("heading", { name: "Other" })).toBeInTheDocument(),
     );
-    await waitFor(() => expect(window.location.search).not.toContain("Voting"));
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it("copies the canonical filter URL from the sidebar header", async () => {
+    window.history.replaceState({}, "", "/wallets?feature=Voting");
+    const user = userEvent.setup();
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const list = parseMarkdown(`
+## [Voter](https://voter.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Voting
+- NU7: Compatible
+`);
+    render(<WalletList allWallets={list} />);
+
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    const voting = await within(sidebar).findByRole("checkbox", { name: "Voting" });
+    await waitFor(() => expect(voting).toBeChecked());
+
+    await user.click(
+      within(sidebar).getByRole("button", { name: "Copy filter URL" }),
+    );
+
+    await waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(
+        "http://localhost/wallets?filter=features:voting",
+      ),
+    );
   });
 });
