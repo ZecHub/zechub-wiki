@@ -3,7 +3,7 @@ import type {
   SiteLink,
   SiteLinkSection,
 } from "@/constants/siteLinks";
-import { keyToWikiPath } from "@/lib/wikiPaths";
+import { isHiddenContentPath, keyToWikiPath } from "@/lib/wikiPaths";
 
 export type MenuTitles = Record<string, string>;
 
@@ -64,7 +64,8 @@ const manifestEntries = (englishTitles: MenuTitles): ManifestEntry[] => {
     const href = keyToWikiPath(key);
     const path = normalizePath(href);
     const category = key.split("/")[0] ?? "";
-    if (!path || !category || byPath.has(path)) continue;
+    // Pages in folders the site does not serve would be dead links.
+    if (!path || !category || byPath.has(path) || isHiddenContentPath(path)) continue;
 
     byPath.set(path, { key, englishTitle: title, href, category });
   }
