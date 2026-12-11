@@ -5,7 +5,7 @@
 - Pick a wallet that lists **Sapling** or **Ironwood** under Pools. Those are the shielded pools, so your balance and payments stay private.
 - A wallet that lists only **Transparent** works like Bitcoin: everything is public on the blockchain.
 - Each entry shows the devices it runs on, what it supports, which pools it can use, and whether it is ready for Ironwood.
-- Wallets marked **Deprecated** (Ywallet, zcashd) no longer follow the network. Do not use them for new funds.
+- Wallets marked **Deprecated** (YWallet, eZcash, zcashd, Zend) no longer follow the network. Do not use them for new funds.
 
 ## How to choose
 
@@ -540,7 +540,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Devices: Desktop
 - Operating System: Windows | Linux | macOS
 - Wallet Support: Seed Phrase | Spending Key | Private Key | 24-Word Seed Phrase
-- Pools: Transparent | Sprout | Sapling | Orchard | Ironwood
+- Pools: Transparent | Sapling | Orchard | Ironwood
 - Features: Command Line Interface | Shielded Memo | Testnet Support | Wallet Recovery
 - NU7: Compatible
 - Source: Open Source
@@ -602,7 +602,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | Windows | Linux
 - Wallet Support: 24-Word Seed Phrase | Wallet Import | Offline Signing | Viewing Keys | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Shielded Transactions | QR Payments | Pool Transfers | Offline Signing | Encrypted Backup
+- Features: Shielded Transactions | QR Payments | Pool Transfer | Offline Signing | Encrypted Backup
 - NU7: Not Ready
 - Source: Open Source
 
@@ -664,7 +664,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Source Code: https://github.com/zecky-app
 - Devices: Mobile | Desktop
 - Operating System: iOS | macOS | Windows | Android (In Development)
-- Wallet Support: Self-Custodial | Full Node | Watch-only Monitoring | Offline Signing
+- Wallet Support: Self-Custodial | Full Node | Watch-only Wallet | Offline Signing
 - Pools: Transparent | Sapling | Orchard
 - Features: Local Node Support | Secure Enclave | Tor Support | Security Key Support
 - NU7: Compatible
@@ -688,46 +688,47 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
 </div>
 
----
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
 
-## [Cupcake Wallet](https://cupcakewallet.com/)
+## <img src="/content-images/wallets/cupcake-wallet-icon.webp" alt="Cupcake Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [Cupcake Wallet](https://cupcakewallet.com/)
 
+- Devices: Mobile | Hardware
 
- ![logo](/content-images/wallets/Cupcake Wallet.webp "Cupcake Wallet")
  - Source Code: https://github.com/cake-tech/cupcake
- - Devices: Mobile | Hardware
  - Operating System: Android | iOS
- - Wallet Support: Seed Phrase | Offline Signing | QR Code Transaction Signing
+ - Wallet Support: Seed Phrase | Offline Signing | QR Code Transaction Signing | Self-Custodial
  - Pools: Transparent | Sapling | Orchard | Ironwood
  - Features: Self-Custodial | Air-Gapped Signing | Shielded Transactions | On-Demand Shielding | QR Code Communication | Offline Private Key Storage
  - NU7: Ready
  - Source: Open Source
 
----
+</div>
 
-## [Wizard Wallet](https://wizardwallet.app/)
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
 
+## <img src="/content-images/wallets/wizard-wallet-icon.webp" alt="Wizard Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [Wizard Wallet](https://wizardwallet.app/)
 
- ![logo](/content-images/wallets/Wizard Wallet.webp "Wizard Wallet")
- - Devices: Mobile | Desktop
+- Devices: Mobile | Desktop
+
  - Operating System: Android | iOS | macOS
- - Wallet Support: 24-Word Recovery Phrase | Self-Custodial | Secure Key Storage
+ - Wallet Support: Seed Phrase | 24-Word Seed Phrase | Self-Custodial | Secure Key Storage
  - Pools: Transparent | Shielded (Pool Specification Not Disclosed)
  - Features: Private Payments | Shielded Transactions | Payment Requests | QR Code Payments | .zcash Names | Payment Notifications | Biometric Authentication
  - NU7: Not Verified
  - Stage: Beta
  - Source: Closed Source
 
+</div>
+
 ---
 
-## [ShapeShift](https://shapeshift.com/)
+## <img src="/content-images/wallets/shapeshift-icon.webp" alt="ShapeShift logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [ShapeShift](https://shapeshift.com/)
 
 
- ![logo](/content-images/wallets/shapeshift.webp "ShapeShift")
  - Source Code: https://github.com/ShapeShift/web
- - Devices: Web | Mobile
- - Operating System: Web Browser | Android | iOS
- - Wallet Support: Self-Custodial Wallet | Hardware Wallet Integration
+ - Devices: Mobile | Web
+ - Operating System: Android | iOS | Browser
+ - Wallet Support: Self-Custodial | Hardware
  - Pools: Transparent | Shielded (Sapling)
  - Features: Self-Custodial | Multi-Chain | Decentralized Exchange (DEX) | Cross-Chain Swaps | ZEC Support | Shielded Transactions
  - NU7: Not Verified
