@@ -1,5 +1,5 @@
 import type { Searcher } from "@/types";
-import { keyToWikiPath } from "@/lib/wikiPaths";
+import { isHiddenContentPath, keyToWikiPath } from "@/lib/wikiPaths";
 
 export type MenuTitles = Record<string, string>;
 
@@ -70,7 +70,8 @@ const manifestEntries = (
     const title = (localizedTitles[key] || englishTitle).trim();
     const url = keyToWikiPath(key);
     const normalizedUrl = normalizeUrl(url);
-    if (!title || !normalizedUrl || byUrl.has(normalizedUrl)) continue;
+    // Pages in folders the site does not serve would be dead search results.
+    if (!title || !normalizedUrl || byUrl.has(normalizedUrl) || isHiddenContentPath(url)) continue;
 
     byUrl.set(normalizedUrl, { englishTitle, title, url });
   }
