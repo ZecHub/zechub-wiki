@@ -59,7 +59,7 @@ export const READING_GROUPS: Record<string, ReadingGroup[]> = {
     },
     {
       title: "Proofs and cryptography",
-      slugs: ["zk-snarks", "halo", "equihash", "frost", "frost-threshold-custody", "is-zcash-post-quantum", "post-quantum-security", "private-information-retrieval"],
+      slugs: ["zk-snarks", "halo", "equihash", "frost", "frost-threshold-custody", "frost-escrow", "is-zcash-post-quantum", "post-quantum-security", "private-information-retrieval", "bonsai"],
     },
     { title: "Shielded pools and addresses", slugs: ["orchard", "ironwood", "zcash-shielded-assets", "unified-addresses", "the-turnstile"] },
     {
@@ -69,7 +69,7 @@ export const READING_GROUPS: Record<string, ReadingGroup[]> = {
     { title: "Protocol and roadmap", slugs: ["crosslink-protocol", "project-tachyon", "network-sustainability-mechanism", "zap1-attestation-protocol"] },
     {
       title: "Nodes and indexers",
-      slugs: ["full-nodes", "zebra-full-node", "zakura-node", "lightwallet-nodes", "z3-stack", "zaino", "zinder", "indexer-benchmark-zaino-vs-ztreamer"],
+      slugs: ["full-nodes", "zebra-full-node", "zakura-node", "lightwallet-nodes", "z3-stack", "zaino", "zinder", "indexer-benchmark-zaino-vs-ztreamer", "oblivious-http"],
     },
     { title: "Wallet software", slugs: ["zallet", "zecd", "zcash-wallet-syncing", "pepper-sync"] },
   ],
