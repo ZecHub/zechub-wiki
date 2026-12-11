@@ -4,7 +4,7 @@
     "name": "ZecHub",
     "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
     "member_count": 24,
-    "proposal_count": 198,
+    "proposal_count": 202,
     "config": {
       "name": "ZecHub",
       "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
@@ -8087,7 +8087,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "passed",
           "votes": {
             "yes": "9",
             "no": "4",
@@ -8126,7 +8126,7 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "1",
+            "yes": "3",
             "no": "5",
             "abstain": "0"
           },
@@ -8134,6 +8134,184 @@
         },
         "source": "lcd",
         "createdAt": "2026-12-12T16:11:27Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 199,
+        "proposal": {
+          "title": "Add Ankita Singh (Researcher) as ZecHub DAO Member",
+          "description": "## Background\nI'm Ankita Singh, a cryptography researcher (M.S. Mathematics & Computing, IIT (ISM) Dhanbad). I've contributed to ZecHub through the Zcash Foundations Series and the Zcash Formal Verification Series, and I'm named as ZecHub's researcher in the ZecHub 2027 proposal.\n\n## Why?\n- To take part in ZecHub governance alongside the core team\n- To help with DAO participation and quorum on community proposals\n- To bring a research perspective to decisions on education and technical content\n\n## Proposal\nAdd my Juno address as a member of the ZecHub DAO with a voting weight of 1. I will recuse myself from votes that directly concern my own compensation.\n\n## Action\nOn a successful vote, the Manage Members action adds juno1xxxx… to the DAO with voting weight 1.",
+          "proposer": "juno1u5yusl6lghkx403wfxdz80kx3qn0la92a3hzz3",
+          "start_height": 44601232,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797359815631037285"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [
+            {
+              "wasm": {
+                "execute": {
+                  "contract_addr": "juno1re0pu5hdafdcexmvuvdngn0d5sttkp6wz4wfjdd3p9cwfhmg8h9s8ek80w",
+                  "msg": "eyJ1cGRhdGVfbWVtYmVycyI6eyJhZGQiOlt7IndlaWdodCI6MSwiYWRkciI6Imp1bm8xdTV5dXNsNmxnaGt4NDAzd2Z4ZHo4MGt4M3FuMGxhOTJhM2h6ejMifV0sInJlbW92ZSI6W119fQ==",
+                  "funds": []
+                }
+              }
+            }
+          ],
+          "status": "open",
+          "votes": {
+            "yes": "7",
+            "no": "0",
+            "abstain": "0"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-15T18:36:55Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 200,
+        "proposal": {
+          "title": "Proposal for a new DAO member: Palmar",
+          "description": "Palmar is the leader of Zcash Mexico and has been an active member of the Zcash community since 2024. That year, he founded the first Zcash Club, a Zcash en Español project: Zcash Club Querétaro.\n\nSince then, he has been actively building the community in Mexico by organizing several meetups in Querétaro and, thanks to the support of the ZecHub DAO and the Zcash Community Grants, has expanded Zcash’s presence in the country through Zcash Mexico. This allowed him to form a team with Diana and Eric to build local communities and actively participate in tech and crypto events in three cities: Queretaro, Puebla, and Mexico City. An example of his most recent impact on this community was at Mexico Tech Week in October 2026.\n\nPalmar is also an active member of the Zcash forum, participating in various discussions on development, community, and governance, as well as an active user on X, where he shares ideas, engages in debate, and educates others about Zcash through both his personal account and the Zcash Mexico account.\n\nHe is currently a candidate for the Zcash Community Grants in the December 2026 voting round.\n\nMy proposal is to include Palmar as a member of the ZecHub DAO so that he can have an active voice in ZecHub’s governance, helping to advance its educational and community mission.\n\nMore information\n\n· ZecHub DAO Proposal. Club Zcash Querétaro - Zcash México (October-November 2026): https://daodao.zone/dao/juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y/proposals/A178\n\n· Zcash Community Grants Grant: https://forum.zcashcommunity.com/t/grant-application-mexico-tech-week-october-2026-zcash-mexico/57829\n\n· Zcash Club Queretaro: https://forum.zcashcommunity.com/t/zcash-club-queretaro-mexico-advancing-financial-privacy-in-mexico/55764\n\n· Mexico Tech Week in October 2026: https://forum.zcashcommunity.com/t/grant-application-mexico-tech-week-october-2026-zcash-mexico/57829/19\n\n· Palmar X account: https://x.com/palmarzk\n\n· Zcash Mexico X account: https://x.com/ZcashMx\n\n· Candidate for the Zcash Community Grants: https://forum.zcashcommunity.com/t/palmar-for-zcg-december-2026/59662",
+          "proposer": "juno1a74c3ltj84u53wl3lmy0jgw64enqd76sqssxvz",
+          "start_height": 44604740,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797368909472553896"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [
+            {
+              "wasm": {
+                "execute": {
+                  "contract_addr": "juno1re0pu5hdafdcexmvuvdngn0d5sttkp6wz4wfjdd3p9cwfhmg8h9s8ek80w",
+                  "msg": "eyJ1cGRhdGVfbWVtYmVycyI6eyJhZGQiOlt7IndlaWdodCI6MSwiYWRkciI6Imp1bm8xYTc0YzNsdGo4NHU1M3dsM2xteTBqZ3c2NGVucWQ3NnNxc3N4dnoifV0sInJlbW92ZSI6W119fQ==",
+                  "funds": []
+                }
+              }
+            }
+          ],
+          "status": "open",
+          "votes": {
+            "yes": "4",
+            "no": "0",
+            "abstain": "1"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-15T21:08:29Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 201,
+        "proposal": {
+          "title": "Add tokidoki back as a DAO member",
+          "description": "## Background\nHi everyone! I was a ZecHub DAO member until 2023, then I was away for a while. This year I came back, and it has been great to work with all of you again.\n\n## Why?\nHere is what I have worked on in 2026:\n- Over 20 merged PRs in zec-bounties, zechub and zechub-wiki. Some were same-day fixes when main broke.\n- Reviews on over 80 PRs from other contributors. Maintainers also asked me for two reviews: one in zec-bounties and the translation check in zechub.\n- CI checks for every zec-bounties PR.\n- I'm in Tokyo (UTC+9), so I can help with reviews and questions when most of the team is offline.\n\nI would love to take part in DAO decisions again and support the team where I can.\n\n## Proposal\nAdd me back as a DAO member, with the same voting weight as other members.\n\n## Action\nIf it passes, juno1f4jtty9zl633694qtlwnzpauslejg9ps7z3pvm joins the DAO. I'll also put my profile back on the DAO page of the wiki.\n\nThank you for reading, and thank you for your vote!",
+          "proposer": "juno1f4jtty9zl633694qtlwnzpauslejg9ps7z3pvm",
+          "start_height": 44618829,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797405315098321060"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [
+            {
+              "wasm": {
+                "execute": {
+                  "contract_addr": "juno1re0pu5hdafdcexmvuvdngn0d5sttkp6wz4wfjdd3p9cwfhmg8h9s8ek80w",
+                  "msg": "eyJ1cGRhdGVfbWVtYmVycyI6eyJhZGQiOlt7IndlaWdodCI6MSwiYWRkciI6Imp1bm8xZjRqdHR5OXpsNjMzNjk0cXRsd256cGF1c2xlamc5cHM3ejNwdm0ifV0sInJlbW92ZSI6W119fQ==",
+                  "funds": []
+                }
+              }
+            }
+          ],
+          "status": "open",
+          "votes": {
+            "yes": "6",
+            "no": "0",
+            "abstain": "0"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-16T07:15:15Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 202,
+        "proposal": {
+          "title": "ZecHub Communities Incubation Manager and sub-DAO (six-month 2027 pilot)",
+          "description": "## Purpose\n\nTo provide new Ambassadors, new regions and emerging communities with a clear route to small, staged funding, dedicated support and the opportunity to build a track record before graduating to more established funding arrangements, including direct ZCG funding where appropriate.\n\nFollowing two months of community discussion, the proposal combines a paid, non-voting Communities Incubation Manager with a small sub-DAO of six paid voting reviewers.\n\n- The manager supports applicants, helps develop viable proposals, agrees measurable success criteria, verifies delivery and provides continuity between funding tranches.\n- Six voting reviewers (three regional practitioners and three independents) exercise independent judgement and decide funding. Reviews and votes are public, with geographical limits, mandatory recusals and minimum participation requirements.\n- The main ZecHub DAO retains ultimate authority, including control of appointments, budget, configuration and the power to veto decisions before execution.\n\n**One accountable person does the operational work; several independent people exercise the judgement.**\n\n## Six-month pilot budget\n\n| Item | USD |\n| --- | ---: |\n| Ambassador and emerging-community awards | 25,000 |\n| Communities Incubation Manager (USD 1,500/month) | 9,000 |\n| Six voting reviewers (USD 300 each per quarter) | 3,600 |\n| **Total** | **37,600** |\n\nThe pilot would be funded through a separate, ring-fenced Communities line in ZecHub's 2027 ZCG grant application, or a supplementary application if necessary. This represents approximately 48.70 ZEC at the illustrative grant price of USD 772/ZEC, a 6.03% increase in the submitted grant request. The existing 30 ZEC Community Proposals allocation remains intact. The Donations treasury is not used. Nothing is funded twice.\n\nA continuation review begins during the fourth month, assessing effectiveness and value for money, community outcomes, workload and opportunities for economies of scale. There is no automatic continuation or commitment to further funding.\n\n## Decision requested\n\nThe main DAO is asked to:\n\n- Approve the six-month Communities pilot in accordance with the detailed specification linked below.\n- Authorise the inclusion of an additional USD 37,600 Communities funding line in ZecHub's 2027 ZCG grant application, or a supplementary application if necessary.\n- Authorise the core team, following ZCG funding approval, to initiate manager recruitment, reviewer nominations and preparation of the executable DAO configuration.\n- Retain final approval of appointments, configuration and any subsequent continuation.\n\nNo expenditure is authorised by this proposal. Implementation is conditional on ZCG funding approval and completion of the pre-launch requirements. The six-month pilot begins once the manager, reviewers and governance configuration are in place.\n\n## Detailed proposal\n\nThe two parts of the final specification form an integral part of this proposal:\n\n- [Part 1: Decision requested, questions and objections, motivation and specification](https://forum.zcashcommunity.com/t/draft-proposal-zechub-communities-sub-dao-for-ambassadors-and-emerging-communities/58135/2)\n- [Part 2: Remaining specification, budget, success metrics, reporting and implementation](https://forum.zcashcommunity.com/t/draft-proposal-zechub-communities-sub-dao-for-ambassadors-and-emerging-communities/58135/3)\n\n## Voting question\n\nDo you wish to support this proposal?\n",
+          "proposer": "juno1zyegrfva453l09k83v9xpsuflslhpdc05xypy6",
+          "start_height": 44624321,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797419519120923561"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [],
+          "status": "open",
+          "votes": {
+            "yes": "0",
+            "no": "1",
+            "abstain": "3"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-16T11:11:59Z"
       }
     ]
   },
