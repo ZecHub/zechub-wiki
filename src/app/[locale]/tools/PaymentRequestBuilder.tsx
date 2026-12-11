@@ -283,24 +283,26 @@ export default function PaymentRequestBuilder() {
               className="rounded space-y-2 border-b border-zinc-100 dark:border-[#1e2d3d]"
             >
               {payments.length > 1 && (
-                <div
+                <button
+                  type="button"
+                  aria-expanded={isActive}
                   onClick={() => setActiveIndex(i)}
-                  className="flex justify-between items-center cursor-pointer dark:bg-slate-600 p-2.5 mb-4"
+                  className="flex w-full justify-between items-center text-left cursor-pointer dark:bg-slate-600 p-2.5 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
-                  <div
+                  <span
                     className={`text-xs font-mono block text-[11px] font-semibold uppercase tracking-widest text-zinc-400 dark:text-slate-400`}
                   >
                     {p.address
                       ? `${p.address.slice(0, 12)}...`
                       : `Recipient ${i + 1}`}
-                  </div>
+                  </span>
 
-                  <div className="text-xs">
+                  <span className="text-xs">
                     {v.status === "valid" && "✓"}
                     {v.status === "invalid" && "⚠"}
                     {v.status === "validating" && "..."}
-                  </div>
-                </div>
+                  </span>
+                </button>
               )}
 
               {isActive && (
