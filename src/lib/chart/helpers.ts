@@ -501,6 +501,22 @@ export function blockHeightToYear(height: number): number {
   return 2016;
 }
 
+// A week is 8,064 blocks at 75 s. ZIP 218 cuts the target to 25 s at NU7,
+// so from then on one block is a third of a 75-second block.
+const BLOCKS_PER_WEEK_75S = 8_064;
+const NU7_SPACING_RATIO = 3;
+
+/**
+ * Week number for a block height, counted in target block time: weeks of
+ * 8,064 blocks before NU7 and 24,192 blocks after it.
+ */
+export function blockHeightToWeek(height: number): number {
+  const in75sBlocks = height <= NU7_ACTIVATION_HEIGHT
+    ? height
+    : NU7_ACTIVATION_HEIGHT + (height - NU7_ACTIVATION_HEIGHT) / NU7_SPACING_RATIO;
+  return Math.floor(in75sBlocks / BLOCKS_PER_WEEK_75S);
+}
+
 export function transformSupplyData(
   d: SupplyData | null,
 ): { timestamp: string; supply: number } | null {
