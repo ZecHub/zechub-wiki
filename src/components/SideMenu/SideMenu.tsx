@@ -3,7 +3,7 @@ import { getName, transformGithubFilePathToWikiLink } from "@/lib/helpers";
 import { menuLabelFor } from "@/lib/menuLabel";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/context/LanguageContext";
-import { Fragment, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   BiRightArrowAlt as Arrow,
@@ -103,6 +103,7 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
   }
   const name = folder[0].toUpperCase() + folder.slice(1);
   const fold = getName(name);
+  const navId = useId();
 
   const exploreLink = (
     <Link
@@ -116,7 +117,13 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
 
   return (
     <div className="relative min-w-0 w-full flex flex-wrap items-center lg:items-start order-1 justify-between lg:flex-col">
-      <button onClick={toggleMenu} className="lg:hidden flex cursor-pointer">
+      <button
+        type="button"
+        onClick={toggleMenu}
+        aria-expanded={isMenuOpen}
+        aria-controls={navId}
+        className="lg:hidden flex cursor-pointer"
+      >
         <BurgerMenuIcon size={24} />{" "}
         <h3 className="ms-2 font-bold">{t?.sideMenu?.navigation ?? "Navigation"}</h3>
       </button>
@@ -126,6 +133,7 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
       </div>
 
       <nav
+        id={navId}
         aria-label={chromeLabel(fold)}
         className={`w-full shrink-0 px-3 py-4 order-3 lg:order-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto ${
           isMenuOpen ? "block mt-7" : "hidden lg:block"
