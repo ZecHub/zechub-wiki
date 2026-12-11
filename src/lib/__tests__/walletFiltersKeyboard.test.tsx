@@ -67,6 +67,7 @@ describe("Wallet filtering keyboard access", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
+    window.history.replaceState({}, "", "/wallets");
   });
 
   it.each(["{Enter}", " "])(
@@ -133,24 +134,24 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.tab({ shift: true });
 
-      // NU7 compatibility is the final filter group.
-      const compatibleInfo = within(dialog).getByRole("button", {
-        name: "About Compatible",
+      // Network upgrades are the final filter group.
+      const nu8Info = within(dialog).getByRole("button", {
+        name: "About NU8",
       });
 
-      expect(compatibleInfo).toHaveFocus();
+      expect(nu8Info).toHaveFocus();
 
       await user.tab({ shift: true });
 
       expect(
         within(dialog).getByRole("checkbox", {
-          name: "Compatible",
+          name: "NU8",
         })
       ).toHaveFocus();
 
       await user.tab();
 
-      expect(compatibleInfo).toHaveFocus();
+      expect(nu8Info).toHaveFocus();
 
       await user.tab();
 

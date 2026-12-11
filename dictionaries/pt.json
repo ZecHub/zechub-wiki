@@ -645,11 +645,6 @@
           "Open Source": "**Open Source** significa que o código-fonte da carteira está disponível publicamente para revisão e reutilização. O cartão da carteira inclui um link para o repositório quando um é listado.",
           "Closed Source": "**Closed Source** significa que o código-fonte da carteira não é publicado para revisão pública. Você ainda pode verificar o site da carteira e avaliações independentes antes de usá-la."
         },
-        "NU7": {
-          "Compatible": "**Compatible** – the wallet is compatible with the current Zcash network.",
-          "Not Ready": "**Not Ready** – the wallet does not yet support the latest Zcash network upgrade.",
-          "Not Verified": "**Not Verified** – the wallet's network upgrade support has not been assessed."
-        },
         "Nym Mixnet": {
           "Supported": "**Supported** – the wallet routes traffic through the Nym mixnet for enhanced privacy."
         },
@@ -668,18 +663,22 @@
           "Not Ready": "**Not Ready** – the wallet does not yet meet the project’s readiness criteria.",
           "Not Verified": "**Not Verified** – the wallet’s status has not been assessed.",
           "Production": "**Production** – the wallet is actively maintained and released."
+        },
+        "Network Upgrades": {
+          "NU7": "**NU7** is the current Zcash network upgrade, active since November 2026. It introduced 25-second target blocks, the Network Sustainability Mechanism, and the end of version 4 transactions. Wallets marked **Compatible** or **Compatible for Transparent ZEC** are included; **In Progress**, **Not Ready**, and **Not Verified** are not.",
+          "NU8": "**NU8** is the next planned Zcash network upgrade. It is not active yet. A wallet appears under this filter when the directory reports NU8 compatibility; until then, the filter returns no wallets."
         }
       },
       "categories": {
         "Devices": "Filter by the kind of device the wallet runs on. **Mobile** wallets run as an app on a phone or tablet, while **Desktop** wallets run as a program on a computer. Many wallets support more than one device.",
         "Features": "Filter by optional features a wallet offers, such as voting, transparent exchange addresses, pool transfers or background sync.",
-        "NU7": "Filter by the wallet's support for Zcash network upgrades and compatibility, such as the Orchard pool introduced in NU5.",
         "Nym Mixnet": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
         "Operating System": "Filter by the operating system the wallet supports, such as Windows, macOS, Linux, Android or iOS. Pick one or several operating systems to see only wallets that run on them.",
         "Pools": "Filter by the Zcash privacy pools a wallet can send and receive funds from. To learn more about pools, see [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). Note that the newer **Ironwood** pool supersedes the earlier **Orchard** pool.",
         "Source": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
         "Stage": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
-        "Wallet Support": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing."
+        "Wallet Support": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing.",
+        "Network Upgrades": "Filter by the Zcash network upgrades a wallet supports. Each option is a network upgrade version; selecting one shows wallets that report compatibility with it. The compatibility status is also shown on each wallet card."
       }
     }
   },

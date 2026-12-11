@@ -774,7 +774,7 @@
         "Stage": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
         "Nym Mixnet": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
         "Source": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
-        "NU7": "Filter by the wallet's support for Zcash network upgrades and compatibility, such as the Orchard pool introduced in NU5."
+        "Network Upgrades": "Filter by the Zcash network upgrades a wallet supports. Each option is a network upgrade version; selecting one shows wallets that report compatibility with it. The compatibility status is also shown on each wallet card."
       },
       "items": {
         "Devices": {
@@ -906,10 +906,9 @@
           "Browser": "**Browser** – the wallet runs inside a browser, usually as a browser extension or a web page. Even as an extension it is still installed, just into the browser rather than as a standalone app.",
           "Android (In Development)": "**Android (In Development)** – the Android app is not yet released; development is still in progress."
         },
-        "NU7": {
-          "Compatible": "**Compatible** – the wallet is compatible with the current Zcash network.",
-          "Not Ready": "**Not Ready** – the wallet does not yet support the latest Zcash network upgrade.",
-          "Not Verified": "**Not Verified** – the wallet's network upgrade support has not been assessed."
+        "Network Upgrades": {
+          "NU7": "**NU7** is the current Zcash network upgrade, active since November 2026. It introduced 25-second target blocks, the Network Sustainability Mechanism, and the end of version 4 transactions. Wallets marked **Compatible** or **Compatible for Transparent ZEC** are included; **In Progress**, **Not Ready**, and **Not Verified** are not.",
+          "NU8": "**NU8** is the next planned Zcash network upgrade. It is not active yet. A wallet appears under this filter when the directory reports NU8 compatibility; until then, the filter returns no wallets."
         }
       }
     }

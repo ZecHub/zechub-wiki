@@ -4,6 +4,16 @@ import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  NETWORK_UPGRADE_CATEGORY,
+  getNetworkUpgradeFilterValues,
+  walletSupportsNetworkUpgrade,
+  type WalletNetworkUpgrade,
+} from "@/lib/walletFilterInfo";
+import {
+  buildWalletFilterSearch,
+  parseWalletFilters,
+} from "@/lib/walletFilterUrl";
 
 interface Wallet {
   title: string;
@@ -16,6 +26,7 @@ interface Wallet {
   walletSupport: string[];
   syncSpeed: string;
   nu7?: string;
+  networkUpgrades?: WalletNetworkUpgrade[];
   nymMixnet?: string;
   sourceCode?: string;
   source?: string;
@@ -52,7 +63,16 @@ const nu7Index = (value?: string) => {
   const i = NU7_ORDER.indexOf(value?.trim().toLowerCase() ?? "");
   return i === -1 ? NU7_ORDER.length : i;
 };
-const nu7Rank = (w: Wallet) => nu7Index(w.nu7);
+const walletNu7Status = (w: Wallet) =>
+  w.nu7 ?? w.networkUpgrades?.find((upgrade) => upgrade.version === "NU7")?.status;
+const nu7Rank = (w: Wallet) => nu7Index(walletNu7Status(w));
+
+const splitFilterKey = (filter: string): [string, string] => {
+  const separator = filter.indexOf(":");
+  return separator === -1
+    ? [filter, ""]
+    : [filter.slice(0, separator), filter.slice(separator + 1)];
+};
 
 interface Props {
   allWallets: Wallet[];
@@ -60,15 +80,33 @@ interface Props {
 
 const WalletList: React.FC<Props> = ({ allWallets }) => {
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [urlFiltersApplied, setUrlFiltersApplied] = useState(false);
 
-  // /hardware-wallets, /mobile-wallets, /desktop-wallets and /web-wallets open this list with ?device=<type>
-  // so the matching Devices filter is already on.
   useEffect(() => {
-    const device = new URLSearchParams(window.location.search).get("device");
-    if (!device) return;
-    const key = `Devices:${device.charAt(0).toUpperCase()}${device.slice(1).toLowerCase()}`;
-    setActiveFilters((prev) => (prev.includes(key) ? prev : [...prev, key]));
+    const initialFilters = parseWalletFilters(window.location.search);
+    if (initialFilters.length > 0) {
+      setActiveFilters((prev) =>
+        Array.from(new Set([...prev, ...initialFilters])),
+      );
+    }
+    setUrlFiltersApplied(true);
   }, []);
+
+  useEffect(() => {
+    if (!urlFiltersApplied) return;
+
+    const search = buildWalletFilterSearch(
+      window.location.search,
+      activeFilters,
+    );
+    const url = new URL(window.location.href);
+    url.search = search;
+
+    if (url.href !== window.location.href) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [activeFilters, urlFiltersApplied]);
+
   const [filters, setFilters] = useState({
     Devices: new Set<string>(),
     "Operating System": new Set<string>(),
@@ -78,7 +116,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     Stage: new Set<string>(),
     "Nym Mixnet": new Set<string>(),
     Source: new Set<string>(["Open Source", "Closed Source"]),
-    NU7: new Set<string>(),
+    [NETWORK_UPGRADE_CATEGORY]: new Set<string>(),
   });
   const [likes, setLikes] = useState<{ [key: string]: number }>({});
   const [error, setError] = useState<{ [key: string]: string }>({});
@@ -132,7 +170,6 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       const featuresSet = new Set<string>();
       const stageSet = new Set<string>();
       const nymMixnetSet = new Set<string>();
-      const nu7Set = new Set<string>();
 
       allWallets.filter((w) => !isDeprecated(w)).forEach((wallet) => {
         wallet.devices.forEach((d) => devicesSet.add(d.trim()));
@@ -140,10 +177,13 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
         wallet.pools.forEach((p) => poolsSet.add(p.trim()));
         wallet.walletSupport?.forEach((ws) => walletSupportSet.add(ws.trim()));
         wallet.features.forEach((f) => featuresSet.add(f.trim()));
-        if (wallet.nu7) nu7Set.add(wallet.nu7.trim());
         if (wallet.stage) stageSet.add(wallet.stage.trim());
         if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
       });
+
+      const networkUpgradeValues = getNetworkUpgradeFilterValues(
+        allWallets.filter((wallet) => !isDeprecated(wallet)),
+      );
 
       setFilters({
         Devices: new Set(Array.from(devicesSet).sort((a, b) => a.localeCompare(b))),
@@ -160,7 +200,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
           Array.from(nymMixnetSet).sort((a, b) => a.localeCompare(b)),
         ),
         Source: new Set(["Open Source", "Closed Source"]),
-        NU7: new Set(Array.from(nu7Set).sort((a, b) => nu7Index(a) - nu7Index(b) || a.localeCompare(b))),
+        [NETWORK_UPGRADE_CATEGORY]: new Set(networkUpgradeValues),
       });
 
       let initialLikes: { [key: string]: number } = {};
@@ -239,7 +279,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
 
   const matchesFilters = (wallet: Wallet) =>
     activeFilters.every((filter) => {
-      const [category, value] = filter.split(":");
+      const [category, value] = splitFilterKey(filter);
       if (category === "Devices") return wallet.devices.includes(value);
       if (category === "Operating System") return wallet.operatingSystem?.includes(value) ?? false;
       if (category === "Pools") return wallet.pools.includes(value);
@@ -248,7 +288,8 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       if (category === "Stage") return wallet.stage === value;
       if (category === "Nym Mixnet") return wallet.nymMixnet === value;
       if (category === "Source") return sourceStatus(wallet) === value;
-      if (category === "NU7") return wallet.nu7 === value;
+      if (category === NETWORK_UPGRADE_CATEGORY)
+        return walletSupportsNetworkUpgrade(wallet, value);
       return true;
     });
   const filteredWallets = activeWallets.filter(matchesFilters);
@@ -281,6 +322,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       likes={likes[wallet.title] || 0}
       syncSpeed={wallet.syncSpeed}
       nu7={wallet.nu7}
+      networkUpgrades={wallet.networkUpgrades}
       stage={wallet.stage}
       nymMixnet={wallet.nymMixnet}
       sourceCode={wallet.sourceCode}
@@ -329,22 +371,26 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
         {/* Active filter chips */}
         {activeFilters.length > 0 && (
           <div className="wl-active-chips">
-            {activeFilters.map((item) => (
-              <button
-                type="button"
-                key={item}
-                className="wl-chip focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                onClick={(event) => {
-                  const neighbor = event.currentTarget.nextElementSibling ?? event.currentTarget.previousElementSibling;
-                  setActiveFilters((prev) => prev.filter((filter) => filter !== item));
-                  if (neighbor instanceof HTMLButtonElement) neighbor.focus();
-                  else filterTriggerRef.current?.focus();
-                }}
-              >
-                {item.split(":")[1]}
-                <span className="wl-chip-x">{closeLabel}</span>
-              </button>
-            ))}
+            {activeFilters.map((item) => {
+              const [, value] = splitFilterKey(item);
+
+              return (
+                <button
+                  type="button"
+                  key={item}
+                  className="wl-chip focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  onClick={(event) => {
+                    const neighbor = event.currentTarget.nextElementSibling ?? event.currentTarget.previousElementSibling;
+                    setActiveFilters((prev) => prev.filter((filter) => filter !== item));
+                    if (neighbor instanceof HTMLButtonElement) neighbor.focus();
+                    else filterTriggerRef.current?.focus();
+                  }}
+                >
+                  {value}
+                  <span className="wl-chip-x">{closeLabel}</span>
+                </button>
+              );
+            })}
           </div>
         )}
 

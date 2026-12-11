@@ -12,6 +12,7 @@ const md = `
 - Devices: Mobile
 - Pools: Transparent | Sapling | Orchard | Ironwood
 - NU7: Compatible
+- NU8: Compatible
 - Nym Mixnet: Supported
 - Source Code: https://github.com/example/active
 - Source: Open Source
@@ -37,6 +38,10 @@ describe("parseMarkdown", () => {
     expect(active.status).toBe("");
     expect(active.statusReason).toBe("");
     expect(active.nu7).toBe("Compatible");
+    expect(active.networkUpgrades).toEqual([
+      { version: "NU7", status: "Compatible" },
+      { version: "NU8", status: "Compatible" },
+    ]);
     expect(active.nymMixnet).toBe("Supported");
     expect(active.sourceCode).toBe(
       "https://github.com/example/active"
@@ -90,5 +95,20 @@ describe("parseMarkdown", () => {
 
       expect(result[0].nu7).toBe(status);
     });
+  });
+
+  it("reads every network upgrade version, not just NU7", () => {
+    const [wallet] = parseMarkdown(`
+## [Test](https://example.com)
+- NU7: Compatible
+- NU8: In Progress
+- NU6.3: Compatible
+    `);
+
+    expect(wallet.networkUpgrades).toEqual([
+      { version: "NU6.3", status: "Compatible" },
+      { version: "NU7", status: "Compatible" },
+      { version: "NU8", status: "In Progress" },
+    ]);
   });
 });

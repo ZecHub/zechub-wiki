@@ -24,6 +24,7 @@ describe("getFeatureLink", () => {
     ["MultiSignature", "/zcash-tech/frost"],
     ["Flexa Payments", "/using-zcash/payment-processors"],
     ["Near Intents", "/dex"],
+    ["Voting", "/zcash-tech/shielded-coinholder-voting"],
     ["CrossPay", `${GLOSSARY_URL}#c`],
     ["Web App", "/web-wallets"],
   ])("links %s to its own page", (feature, expected) => {

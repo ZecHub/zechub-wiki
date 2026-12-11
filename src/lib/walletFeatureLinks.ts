@@ -92,6 +92,9 @@ const featureLinks: Record<string, string> = {
   "lending & borrowing": DEFI,
   "dapp connections": DEFI,
 
+  // Governance
+  voting: "/zcash-tech/shielded-coinholder-voting",
+
   // Network
   "testnet support": TESTNET,
   testnet: TESTNET,
