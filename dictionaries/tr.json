@@ -251,11 +251,7 @@
     "languageSearch": "Dil ara",
     "languageSuggested": "Önerilen",
     "languageAll": "Tüm diller",
-    "languageNone": "Dil bulunamadı",
-    "openMenu": "Menüyü aç",
-    "closeMenu": "Menüyü kapat",
-    "toggleTheme": "Temayı değiştir",
-    "sections": "Bölümler"
+    "languageNone": "Dil bulunamadı"
   },
   "navigation": {
     "wallets": "Cüzdanlar",
@@ -361,16 +357,7 @@
       "zeroKnowledgeVsDecoys": "Sıfır bilgi kanıtları ile yanıltıcı girdilere dayalı sistemlerin karşılaştırılması"
     },
     "overview": "Genel Bakış",
-    "shop": "Mağaza",
-    "drawer": {
-      "Dashboard": "Gösterge paneli",
-      "Visualizer": "Görselleştirici",
-      "Builders": "Geliştiriciler",
-      "Bounties": "Ödüllü görevler",
-      "Explore": "Keşfet",
-      "Pages": "Sayfalar"
-    },
-    "preferences": "Tercihler"
+    "shop": "Mağaza"
   },
   "home": {
     "heroTitle": "ZecHub'a hoş geldiniz",
@@ -587,22 +574,149 @@
       "items": {
         "Devices": {
           "Mobile": "**Mobile**, cüzdanın telefon veya tablette uygulama olarak çalıştığı anlamına gelir. Mobil cüzdanlar genellikle tüm blockchain'i saklamak yerine bir lightwallet sunucusu üzerinden senkronize olur, bu da onları günlük ödemeler için pratik kılar.",
-          "Desktop": "**Desktop**, cüzdanın bilgisayarda uygulama olarak çalıştığı anlamına gelir. Cüzdana bağlı olarak tam bir düğümü senkronize edebilir veya bir lightwallet sunucusuna bağlanabilir."
+          "Desktop": "**Desktop**, cüzdanın bilgisayarda uygulama olarak çalıştığı anlamına gelir. Cüzdana bağlı olarak tam bir düğümü senkronize edebilir veya bir lightwallet sunucusuna bağlanabilir.",
+          "Hardware": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline.",
+          "Web": "**Web** means the wallet runs as a web app in a browser, so no software install is needed."
         },
         "Pools": {
           "Orchard": "**Orchard**, NU5 ile sunulan Zcash korumalı havuzudur. Orchard havuzu tasarımıyla korumalı işlemleri destekler ve en yeni korumalı özellikleri sunan cüzdanlar tarafından kullanılır.",
-          "Transparent": "**Transparent**, cüzdanın işlemleri herkese açık blockchain'de görülebilen şeffaf ZEC'i desteklediği anlamına gelir. Şeffaf adresler `t` ile başlar ve göndereni, alıcıyı veya tutarı gizlemez."
+          "Transparent": "**Transparent**, cüzdanın işlemleri herkese açık blockchain'de görülebilen şeffaf ZEC'i desteklediği anlamına gelir. Şeffaf adresler `t` ile başlar ve göndereni, alıcıyı veya tutarı gizlemez.",
+          "Ironwood": "**Ironwood** is Zcash's newest shielded pool, where funds are private. It supersedes the earlier **Orchard** pool. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sapling": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sprout": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Penumbra Shielded": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn).",
+          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
         },
         "Wallet Support": {
-          "Unified Address": "**Unified Address**, korumalı ve şeffaf alıcıları tek bir adreste barındırabilen bir Zcash adres biçimidir. Bunu destekleyen cüzdanlar, farklı adres türleriyle uyumluluğu korurken ödemeye uygun alıcıyı kullanabilir."
+          "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types. See [Unified Addresses](https://zechub.wiki/using-zcash/unified-addresses).",
+          "Cold Signing": "**Cold Signing** – the wallet can sign transactions offline, without an internet connection.",
+          "Keystone": "**Keystone** – a hardware wallet made by Keystone that keeps your keys offline. Manage your wallet in the [Keystone web UI](https://keystonewallet.com).",
+          "Offline Signing": "**Offline Signing** – similar to cold signing; the private key never leaves the offline device.",
+          "Hardware": "**Hardware** – the wallet keeps your keys on a dedicated physical hardware device, keeping them offline and safe from malware.",
+          "Ledger": "**Ledger** – the wallet works with Ledger hardware wallets to keep your keys offline. See [Ledger Zcash](https://www.ledger.com/coin/wallet/zcash) for Zcash support.",
+          "UFVK": "**UFVK** (Unified Full Viewing Key) lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only": "**Watch-only** – the wallet can monitor an account's balances and transactions without holding the spending keys. This is useful for tracking a wallet you do not control.",
+          "12-Word Seed Phrase": "**12-Word Seed Phrase** – the wallet uses a 12-word recovery phrase to back up and restore your keys.",
+          "24-Word Seed Phrase": "**24-Word Seed Phrase** – the wallet uses a 24-word recovery phrase to back up and restore your keys.",
+          "Full Node": "**Full Node** – the wallet can run a full node, downloading and verifying the entire blockchain by itself.",
+          "MPC Vault": "**MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key.",
+          "Private Key": "**Private Key** – the wallet lets you import and manage your raw private keys directly.",
+          "Seed Phrase": "**Seed Phrase** – the wallet uses a recovery phrase to back up and restore your keys.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Spending Key": "**Spending Key** – the secret key that authorizes spending your shielded funds.",
+          "Viewing Keys": "**Viewing Keys** – keys that let you or a third party view an account's transactions without being able to spend. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Wallet Import": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet.",
+          "Leek": "**Leek** – a hardware wallet for Zcash that keeps your keys offline.",
+          "Self-Custody": "**Self-Custody** – you hold and control your own keys and funds, with no third party in control.",
+          "SafePal": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline.",
+          "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support.",
+          "Unified Full Viewing Key (UFVK)": "**Unified Full Viewing Key (UFVK)** – lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only Monitoring": "**Watch-only Monitoring** – the wallet can monitor an account's balances and transactions without holding the spending keys.",
+          "Watch-only Wallet": "**Watch-only Wallet** – the wallet can watch another wallet's activity without holding its spending keys."
         },
         "Features": {
-          "Automatic Shielding": "**Automatic Shielding**, cüzdanın şeffaf ZEC'i otomatik olarak korumalı bir havuza taşıdığı anlamına gelir. Bu, fonların herkese açık blockchain'de görünür kaldığı süreyi azaltır, ancak kendi gizlilik uygulamalarınızın yerini almaz."
+          "Automatic Shielding": "**Automatic Shielding**, cüzdanın şeffaf ZEC'i otomatik olarak korumalı bir havuza taşıdığı anlamına gelir. Bu, fonların herkese açık blockchain'de görünür kaldığı süreyi azaltır, ancak kendi gizlilik uygulamalarınızın yerini almaz.",
+          "Background Sync": "**Background Sync** – the wallet synchronises its address pool in the background, keeping balances up-to-date without user interaction.",
+          "NEAR Intents": "**NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps.",
+          "Pool Transfer": "**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Pool Transfers": "**Pool Transfers** – moving ZEC between the transparent and shielded pools. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "TEX Address": "**TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses).",
+          "Voting": "**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals.",
+          "AI Agent (MCP)": "**AI Agent (MCP)** – the wallet can be controlled by AI agents through the Model Context Protocol.",
+          "Address Book": "**Address Book** – the wallet lets you save and reuse your frequent recipient addresses.",
+          "Address Check": "**Address Check** – the wallet validates or double-checks addresses before sending to avoid mistakes.",
+          "Address Rotation": "**Address Rotation** – the wallet generates a fresh shielded address for each transaction to improve privacy.",
+          "Atomic Swaps": "**Atomic Swaps** – the wallet can swap ZEC for other assets without a trusted intermediary. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "CipherPay": "**CipherPay** – a payment feature that lets you pay for content and subscriptions with ZEC.",
+          "Command Line Interface": "**Command Line Interface** – the wallet offers a terminal interface for scripting and power users.",
+          "Cross-Chain Bridge": "**Cross-Chain Bridge** – the wallet can move assets between Zcash and other blockchains.",
+          "CrossPay": "**CrossPay** – a payment feature for paying online merchants with ZEC. See [CrossPay with Zashi](https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/) for details.",
+          "DApp Connections": "**DApp Connections** – the wallet can connect to and interact with decentralized applications.",
+          "Discord Bot": "**Discord Bot** – the wallet can be used through a Discord bot.",
+          "Encrypted Backup": "**Encrypted Backup** – the wallet backs up your data in an encrypted form.",
+          "Fiat Off-ramp": "**Fiat Off-ramp** – the wallet lets you convert ZEC into fiat currency.",
+          "Financial Insights": "**Financial Insights** – the wallet offers analytics on your balances and spending.",
+          "Flexa Payments": "**Flexa Payments** – the wallet works with Flexa for in-store and online retail payments. See [Flexa Payments](https://flexa.co/payments).",
+          "Gift Cards": "**Gift Cards** – the wallet lets you buy gift cards using ZEC.",
+          "I2P Support": "**I2P Support** – the wallet can route traffic through the I2P anonymity network.",
+          "Lending & Borrowing": "**Lending & Borrowing** – the wallet supports lending or borrowing assets.",
+          "Messenger": "**Messenger** – the wallet includes an encrypted messaging feature.",
+          "Multi Account": "**Multi Account** – the wallet supports multiple accounts.",
+          "Multi Coin": "**Multi Coin** – the wallet supports multiple cryptocurrencies besides ZEC.",
+          "Multisig": "**Multisig** – the wallet requires multiple signatures before funds can be spent.",
+          "Multisig - FROST": "**Multisig - FROST** – the wallet uses the FROST threshold signature scheme for multisig.",
+          "OHTTP": "**OHTTP** – the wallet uses Oblivious HTTP to hide request metadata from intermediaries.",
+          "Offline Signing": "**Offline Signing** – the wallet can sign transactions without exposing keys online.",
+          "P2P Payments": "**P2P Payments** – the wallet supports direct peer-to-peer payments.",
+          "P2P Trading": "**P2P Trading** – the wallet supports trading directly with other users.",
+          "Payment Request": "**Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris).",
+          "PepperSync": "**PepperSync** – a synchronization feature that protects your metadata while syncing.",
+          "QR Payments": "**QR Payments** – the wallet supports paying by scanning or showing QR codes.",
+          "RPC Interface": "**RPC Interface** – the wallet exposes a remote procedure call interface for developers.",
+          "Reproducible Build": "**Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source.",
+          "Shielded Memo": "**Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos).",
+          "Shielded Transactions": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions).",
+          "Shielded USDC": "**Shielded USDC** – the wallet supports a shielded (private) version of the USDC stablecoin.",
+          "Spend before Sync": "**Spend before Sync** – the wallet lets you spend before it has fully synced the blockchain.",
+          "Swaps": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "Testnet Support": "**Testnet Support** – the wallet can be used on the Zcash testnet for testing.",
+          "Tor Support": "**Tor Support** – the wallet can route traffic through the Tor network for privacy.",
+          "Transaction Export": "**Transaction Export** – the wallet can export your transaction history.",
+          "Wallet Recovery": "**Wallet Recovery** – the wallet can recover your funds from a recovery phrase.",
+          "X Tipping": "**X Tipping** – the wallet supports tipping on X (Twitter).",
+          "ZNS Names": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).",
+          "Hardware": "**Hardware** – the wallet works with a dedicated hardware wallet device for offline key storage.",
+          "Payment Links": "**Payment Links** – the wallet can generate shareable payment links that let someone pay a fixed amount.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Balance Chart": "**Balance Chart** – the wallet shows a chart of your balance over time.",
+          "Batch Payments": "**Batch Payments** – the wallet can send payments to multiple recipients in one transaction.",
+          "Local Node Support": "**Local Node Support** – the wallet can connect to and use your own local node.",
+          "Memo Viewing": "**Memo Viewing** – the wallet can read the encrypted memos attached to shielded transactions.",
+          "Passphrase Protection": "**Passphrase Protection** – the wallet supports an extra passphrase to protect your recovery phrase.",
+          "Secure Enclave": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.",
+          "Security Key Support": "**Security Key Support** – the wallet supports hardware security keys for signing.",
+          "Transaction History": "**Transaction History** – the wallet shows a full history of your transactions.",
+          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
         },
         "Source": {
           "Open Source": "**Open Source**, cüzdanın kaynak kodunun incelenmek ve yeniden kullanılmak üzere herkese açık olduğu anlamına gelir. Cüzdan kartı, listelenmişse depoya bağlantı verir.",
           "Closed Source": "**Closed Source**, cüzdanın kaynak kodunun herkese açık inceleme için yayımlanmadığı anlamına gelir. Yine de kullanmadan önce cüzdanın web sitesini ve bağımsız incelemeleri kontrol edebilirsiniz."
+        },
+        "NU7": {
+          "Compatible": "**Compatible** – the wallet is compatible with the current Zcash network.",
+          "Not Ready": "**Not Ready** – the wallet does not yet support the latest Zcash network upgrade.",
+          "Not Verified": "**Not Verified** – the wallet's network upgrade support has not been assessed."
+        },
+        "Nym Mixnet": {
+          "Supported": "**Supported** – the wallet routes traffic through the Nym mixnet for enhanced privacy."
+        },
+        "Operating System": {
+          "Android": "**Android** – the wallet runs as an app on Android devices.",
+          "Browser": "**Browser** – the wallet runs as a web app inside a browser, so no install is needed.",
+          "Linux": "**Linux** – the wallet runs on Linux distributions.",
+          "Windows": "**Windows** – the wallet runs on the Windows operating system.",
+          "iOS": "**iOS** – the wallet runs as an app on iOS devices.",
+          "macOS": "**macOS** – the wallet runs on macOS.",
+          "Android (In Development)": "**Android (In Development)** – the Android app is not yet released; development is still in progress."
+        },
+        "Stage": {
+          "Beta": "**Beta** – features are functional but may still have bugs.",
+          "In Progress": "**In Progress** – development is ongoing, releases are irregular.",
+          "Not Ready": "**Not Ready** – the wallet does not yet meet the project’s readiness criteria.",
+          "Not Verified": "**Not Verified** – the wallet’s status has not been assessed.",
+          "Production": "**Production** – the wallet is actively maintained and released."
         }
+      },
+      "categories": {
+        "Devices": "Filter by the kind of device the wallet runs on. **Mobile** wallets run as an app on a phone or tablet, while **Desktop** wallets run as a program on a computer. Many wallets support more than one device.",
+        "Features": "Filter by optional features a wallet offers, such as voting, transparent exchange addresses, pool transfers or background sync.",
+        "NU7": "Filter by the wallet's support for Zcash network upgrades and compatibility, such as the Orchard pool introduced in NU5.",
+        "Nym Mixnet": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
+        "Operating System": "Filter by the operating system the wallet supports, such as Windows, macOS, Linux, Android or iOS. Pick one or several operating systems to see only wallets that run on them.",
+        "Pools": "Filter by the Zcash privacy pools a wallet can send and receive funds from. To learn more about pools, see [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). Note that the newer **Ironwood** pool supersedes the earlier **Orchard** pool.",
+        "Source": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
+        "Stage": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
+        "Wallet Support": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing."
       }
     }
   },
@@ -1384,9 +1498,8 @@
       "heading": "Okumaya devam edin",
       "previous": "Önceki",
       "next": "Sonraki",
-      "nextStep": "Sonraki adım"
-    },
-    "overview": "Genel bakış"
+    "nextStep": "Sonraki adım"
+    }
   },
   "meta": {
     "title": "ZecHub Wiki",
@@ -1587,5 +1700,348 @@
       "shieldedShare": "Dolaşımdaki arzın %{percentage}'i",
       "latestBlock": "Zcash ana ağındaki en son blok"
     }
+  },
+  "myPath": {
+    "myPath": "Yolum",
+    "closeMyPath": "Yolumu Kapat",
+    "pageActions": "Yolum sayfası eylemleri",
+    "learningPaths": "Öğrenme yolları",
+    "heading": "Zcash ile yolunuzu bulun.",
+    "intro": "Bir yol seçin, adımları tamamlandı olarak işaretleyin ve sayfaları daha sonra kullanmak üzere kaydedin.",
+    "privacy": "Hesap veya cüzdan bağlantısına gerek yok.",
+    "storageUnavailable": "Tarayıcı depolama alanı kullanılamıyor. İlerlemeniz geçicidir ve bu görünümden çıktığınızda kaybolabilir.",
+    "currentPath": "Geçerli yol",
+    "completeCount": "{total}'nin {done}'si tamamlandı",
+    "progress": "{title} ilerleme",
+    "continueStep": "Devam: {title}",
+    "completedPath": "Bu yolu tamamladınız. Öğrenmeye devam etmek için başka bir yol seçin.",
+    "completed": "Tamamlandı",
+    "markComplete": "Tamamlandı olarak işaretle",
+    "resetConfirm": "{title} için ilerleme sıfırlansın mı? Kaydedilen sayfalar kalacak.",
+    "resetPath": "Bu yolu sıfırla",
+    "allPaths": "Tüm yollar",
+    "choosePath": "Bir yol seç",
+    "stepCount": "{count} adım",
+    "returnPath": "Yola dön",
+    "startPath": "Bu yolu başlat",
+    "completedCount": "{count} tamamlandı",
+    "savedPages": "Kayıtlı sayfalar",
+    "savedDescription": "Daha sonra tekrar bulmak için wiki sayfalarını kaydedin.",
+    "noSaved": "Henüz kayıtlı sayfa yok.",
+    "saveHint": "Wiki'yi keşfederken Kaydet sayfasını kullanın.",
+    "remove": "Kaldır",
+    "clearConfirm": "Bu tarayıcıdaki tüm My Path ilerlemesi ve kayıtlı sayfalar temizlensin mi?",
+    "clearAll": "Tüm Yolum verilerini temizle",
+    "headerProgress": "Yolum: {total} adımlarından {done} tamamlandı",
+    "homeHeading": "Kendi hızınızda öğrenin",
+    "homeProgress": "{total} adımlarından {done} tamamlandı",
+    "nextTitle": "Sonraki: {title}",
+    "pathComplete": "Yol tamamlandı",
+    "homeIntro": "Bir yol seçin, ilerlemenizi takip edin ve sayfaları daha sonra kullanmak üzere kaydedin.",
+    "continuePath": "Yolunuza devam edin",
+    "viewPath": "Yolunuzu görüntüleyin",
+    "explorePaths": "Öğrenme yollarını keşfedin",
+    "stepPosition": "{total}'nin {current} adımı",
+    "keepPage": "Bu sayfayı daha sonra kullanmak üzere saklayın",
+    "saved": "Kaydedildi",
+    "savePage": "Sayfayı kaydet",
+    "paths": {
+      "learn": {
+        "title": "Zcash'yi öğrenin",
+        "audience": "Zcash'de yeni",
+        "description": "Zcash, finansal gizlilik ve ağın temellerini öğrenin.",
+        "steps": [
+          {
+            "title": "Zcash Temelleri",
+            "description": "Zcash ve ZEC'nin ne olduğunu öğrenin."
+          },
+          {
+            "title": "Zcash Yeni Kullanıcı Rehberi",
+            "description": "Zcash kullanım kılavuzuyla başlayın."
+          },
+          {
+            "title": "Zcash Değer Havuzları",
+            "description": "Zcash işlem gizliliği hakkında bilgi edinin."
+          },
+          {
+            "title": "Zcash Ağ Yükseltmeleri",
+            "description": "Zcash'nin nasıl geliştiğini görün."
+          },
+          {
+            "title": "Para politikası",
+            "description": "ZEC arzını ve verilmesini anlayın."
+          },
+          {
+            "title": "Ödemeyi kimler görebilir?",
+            "description": "Farklı insanların neler görebileceğini keşfedin."
+          },
+          {
+            "title": "ZEC'yi kullanma yolları",
+            "description": "Zcash'nin pratik kullanımlarını keşfedin."
+          }
+        ]
+      },
+      "use": {
+        "title": "Zcash'yi özel olarak kullanın",
+        "audience": "ZEC kullanıma hazır",
+        "description": "Cüzdanları, işlemleri ve gizliliği etkileyen seçenekleri keşfedin.",
+        "steps": [
+          {
+            "title": "ZEC'i özel olarak kullanma",
+            "description": "ZEC'i özel olarak nasıl kullanacağınızı öğrenin."
+          },
+          {
+            "title": "Cüzdanları keşfedin",
+            "description": "Cüzdanları ve özelliklerini karşılaştırın."
+          },
+          {
+            "title": "Zcash Edinme",
+            "description": "ZEC'yi edinmenin yolları hakkında bilgi edinin."
+          },
+          {
+            "title": "İşlemler",
+            "description": "Zcash işlemlerinin nasıl çalıştığını öğrenin."
+          },
+          {
+            "title": "Zcash Değer Havuzları",
+            "description": "Zcash'in işlem gizliliğini nasıl koruduğunu öğrenin."
+          },
+          {
+            "title": "Birleşik adresler",
+            "description": "Zcash'yi almak için kullanılan adresleri anlayın."
+          },
+          {
+            "title": "Korumalı notlar",
+            "description": "Korumalı ödemelerde notların nasıl çalıştığını öğrenin."
+          },
+          {
+            "title": "Fonların kurtarılması",
+            "description": "Cüzdan kurtarma ve yedeklemeler hakkında bilgi edinin."
+          }
+        ]
+      },
+      "build": {
+        "title": "Zcash ile oluşturun",
+        "audience": "Geliştiriciler",
+        "description": "Oluşturmaya başlamak için teknik kaynakları ve araçları bulun.",
+        "steps": [
+          {
+            "title": "Geliştirici kaynakları",
+            "description": "Zcash geliştirme kaynaklarını bulun."
+          },
+          {
+            "title": "Geliştirici hızlı başlangıç",
+            "description": "Zcash geliştirme araçlarını kullanmaya başlayın."
+          },
+          {
+            "title": "Zcash Devtool",
+            "description": "Zcash Devtool'nin nasıl kullanılacağını öğrenin."
+          },
+          {
+            "title": "Zcash görselleştiricileri",
+            "description": "Etkileşimli Zcash görselleştirmelerini keşfedin."
+          },
+          {
+            "title": "Zcash test ağı",
+            "description": "Uygulamaları test etmek için bir ağı keşfedin."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "JavaScript geliştirici kılavuzunu keşfedin."
+          },
+          {
+            "title": "Düğümler ve indeksleme",
+            "description": "Düğüm RPC'si ve blockchain indeksleme hakkında bilgi edinin."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "ZecHub'ye katkıda bulunun",
+        "audience": "Topluluğa katkıda bulunanlar",
+        "description": "Topluluğun nasıl çalıştığını ve nerede yardımcı olabileceğinizi öğrenin.",
+        "steps": [
+          {
+            "title": "ZecHub nedir?",
+            "description": "ZecHub ve misyonu hakkında bilgi edinin."
+          },
+          {
+            "title": "ZecHub Oluşturmaya Yardım Edin",
+            "description": "Katkıda bulunmanın yollarını keşfedin."
+          },
+          {
+            "title": "ZecHub'ye Katkıda Bulunma",
+            "description": "Katkı iş akışını anlayın."
+          },
+          {
+            "title": "ZecHub Stil Rehberi",
+            "description": "Topluluğun içerik kurallarını öğrenin."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "ZecHub topluluğunun nasıl organize olduğunu keşfedin."
+          },
+          {
+            "title": "ZecWeekly",
+            "description": "Topluluk bülteni hakkında bilgi edinin."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Ödemelerin ötesinde gizlilik",
+        "audience": "Gizlilik öğrenenler",
+        "description": "İşlem görünürlüğünü ve günlük gizliliği destekleyen araçları anlayın.",
+        "steps": [
+          {
+            "title": "Ödemeyi kimler görebilir?",
+            "description": "Hangi ödeme bilgilerinin görünebileceğini öğrenin."
+          },
+          {
+            "title": "Gezgin görünürlüğünü engelle",
+            "description": "Herkese açık blockchain verilerinin neler ortaya çıkarabileceğini anlayın."
+          },
+          {
+            "title": "Anahtarları görüntüleme",
+            "description": "İşlem bilgilerinin seçici paylaşımını keşfedin."
+          },
+          {
+            "title": "Güvenli mesajlaşma programları",
+            "description": "Özel iletişime yönelik araçları keşfedin."
+          },
+          {
+            "title": "Web tarayıcıları",
+            "description": "Tarayıcı gizlilik seçenekleri hakkında bilgi edinin."
+          },
+          {
+            "title": "VPN ve dVPN",
+            "description": "Ağ gizlilik araçlarını ve bunların sunduğu avantajları keşfedin."
+          },
+          {
+            "title": "PGP şifrelemesi",
+            "description": "İletileri şifreleme ve imzalama hakkında bilgi edinin."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Zcash nasıl çalışır?",
+        "audience": "Teknik öğrenenler",
+        "description": "Korumalı işlemler, kriptografi, düğümler ve protokol araştırmalarının derinliklerine inin.",
+        "steps": [
+          {
+            "title": "Zcash temelleri",
+            "description": "Korumalı işlemlerin temellerini inceleyin."
+          },
+          {
+            "title": "Karma işlevler",
+            "description": "Temel bir şifreleme yapı taşını öğrenin."
+          },
+          {
+            "title": "Sıfır bilgi kanıtları",
+            "description": "Korumalı işlemler için kullanılan kanıtları keşfedin."
+          },
+          {
+            "title": "Tam düğümler",
+            "description": "Düğümlerin ağa nasıl katıldığını öğrenin."
+          },
+          {
+            "title": "Lightwallet düğümleri",
+            "description": "Light cüzdanların kullandığı altyapıyı keşfedin."
+          },
+          {
+            "title": "Resmi doğrulama",
+            "description": "Protokol güvenliğinin nasıl doğrulanabileceğini keşfedin."
+          },
+          {
+            "title": "Ağ yükseltmeleri",
+            "description": "Protokol değişikliklerinin geçmişini takip edin."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash gerçek dünyada",
+        "audience": "Günlük kullanımlar",
+        "description": "Ödemeleri, bağışları, yaratıcıları ve pratik gizlilik senaryolarını keşfedin.",
+        "steps": [
+          {
+            "title": "Zcash kullanım örnekleri",
+            "description": "ZEC'yi kullanma yollarına genel bir bakışla başlayın."
+          },
+          {
+            "title": "Satıcı ödemeleri",
+            "description": "Zcash'yi satıcı olarak kabul etmeyi keşfedin."
+          },
+          {
+            "title": "Özel bağışlar",
+            "description": "Korumalı bağış alma hakkında bilgi edinin."
+          },
+          {
+            "title": "Serbest çalışan gizliliği",
+            "description": "Serbest çalışanlara yönelik gizlilik kurulumunu keşfedin."
+          },
+          {
+            "title": "Gazeteci mahremiyeti",
+            "description": "Gazetecilere yönelik bir gizlilik kurulumunu keşfedin."
+          },
+          {
+            "title": "Yaratıcılar ve ipuçları",
+            "description": "Yaratıcılara ve destekçilere yönelik araçları keşfedin."
+          },
+          {
+            "title": "Ödeme talepleri",
+            "description": "Ödeme isteği bağlantılarının nasıl çalıştığını öğrenin."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash topluluğu ve yönetişim",
+        "audience": "Topluluk öğrencileri",
+        "description": "Ekosistemi şekillendiren kuruluşları, finansmanı ve kişileri keşfedin.",
+        "steps": [
+          {
+            "title": "Zcash nasıl organize edilir?",
+            "description": "Zcash üzerinde çalışan gruplarla tanışın."
+          },
+          {
+            "title": "Geliştirme fonu",
+            "description": "Ağ geliştirmenin nasıl finanse edildiğini öğrenin."
+          },
+          {
+            "title": "Finansman ve yönetişim",
+            "description": "Ekosistemdeki yönetişimi ve finansmanı keşfedin."
+          },
+          {
+            "title": "Topluluk danışma paneli",
+            "description": "Topluluk danışma paneli hakkında bilgi edinin."
+          },
+          {
+            "title": "Topluluk projeleri",
+            "description": "Ekosistemdeki projeleri keşfedin."
+          },
+          {
+            "title": "Ağaç uzmanı çağrıları",
+            "description": "Teknik topluluk tartışmalarını bulun."
+          },
+          {
+            "title": "ZecHub'ye katkıda bulunun",
+            "description": "Eğitim topluluğuna yardım etmenin yollarını bulun."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Başka bir yol deneyin: {title}",
+    "exploreWiki": "Wiki'nin tamamını keşfedin",
+    "exploreWikiDescription": "Bilgi tabanındaki tüm konu ve sayfalarla öğrenmeye devam edin.",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "previousPaths": "Önceki yollar",
+    "nextPaths": "Sonraki yollar",
+    "stepPages": "Adım sayfaları",
+    "pageOf": "{total}'nin {page} sayfası",
+    "consentTitle": "My Path nasıl çalışır?",
+    "consentIntro": "Bir öğrenme yolunu takip edin, adımları tamamlandı olarak işaretleyin ve sayfaları kaydedin. My Path, ilerlemenizi ZecHub'ye göndermez.",
+    "consentDetails": "Kaydetmeyi seçerseniz yolunuz, tamamladığınız adımlar ve kayıtlı sayfalarınız bu tarayıcıda kalır. Bu tarayıcı profilini kullanan herkes bunları görebilir. Bunları istediğiniz zaman temizleyebilirsiniz.",
+    "consentMemory": "Kaydetmeden devam et, ilerlemeyi yalnızca siz bu sayfayı yenileyene veya kapatana kadar sürdürür. Bu tarayıcıya önceden kaydedilmiş tüm My Path verileri kaldırılacaktır.",
+    "consentSave": "Bu tarayıcıya kaydet",
+    "consentNoSave": "Kaydetmeden devam et",
+    "consentCancel": "İptal"
   }
 }

@@ -43,10 +43,21 @@ export type DepositRecord = {
   outcomes: {
     total: number;
     trouble: number;
-    latest: { label: string; tone: "ok" | "warn" | "bad"; week: string } | null;
+    latest: { label: string; tone: "ok" | "warn" | "bad"; week: string; weekOf: string | null } | null;
   };
+  /** Can you withdraw shielded ZEC from this service? null when Can I Shield did not send it. */
+  withdrawal: {
+    readiness: Readiness;
+    label: string;
+    shielded: boolean | null;
+    date: string | null;
+  } | null;
 };
 
+export type Readiness = "ironwood" | "shielded_other" | "transparent_only" | "rejected" | "untested";
+const READINESS = new Set<Readiness>(["ironwood", "shielded_other", "transparent_only", "rejected", "untested"]);
+
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const str = (v: unknown, max = 120): string | null =>
   typeof v === "string" && v.length > 0 && v.length <= max ? v : null;
 const count = (v: unknown): number =>
@@ -90,7 +101,7 @@ export function parseRecord(body: unknown, slug: string): DepositRecord | null {
   if (!name) return null;
 
   const d = b.deposit;
-  const date = typeof d?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : null;
+  const date = typeof d?.date === "string" && DAY_RE.test(d.date) ? d.date : null;
   const label = str(d?.label, 40);
   const to = str(d?.to, 40);
   const deposit =
@@ -103,7 +114,19 @@ export function parseRecord(body: unknown, slug: string): DepositRecord | null {
   const tone = RESULT_TONE[l?.result];
   const latestLabel = str(l?.label, 40);
   const week = str(l?.week, 40);
-  const latest = tone && latestLabel && week ? { label: latestLabel, tone, week } : null;
+  const weekOf = typeof l?.weekOf === "string" && DAY_RE.test(l.weekOf) ? l.weekOf : null;
+  const latest = tone && latestLabel && week ? { label: latestLabel, tone, week, weekOf } : null;
+
+  const w = b.withdrawal;
+  const withdrawal =
+    w && READINESS.has(w.readiness) && str(w.label, 40)
+      ? {
+          readiness: w.readiness as Readiness,
+          label: w.label as string,
+          shielded: typeof w.shielded === "boolean" ? w.shielded : null,
+          date: typeof w.date === "string" && DAY_RE.test(w.date) ? w.date : null,
+        }
+      : null;
 
   // The report link carries the service's id; accept it only in Can I Shield's exact shape.
   const reportUrl =
@@ -117,6 +140,7 @@ export function parseRecord(body: unknown, slug: string): DepositRecord | null {
     reportUrl,
     deposit,
     outcomes: { total: count(o?.total), trouble: count(o?.trouble), latest },
+    withdrawal,
   };
 }
 
@@ -125,4 +149,49 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function shortDay(day: string): string {
   const [y, m, d] = day.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+export type Verdict = { tone: "ok" | "warn" | "bad" | "info"; title: string; detail: string };
+
+/**
+ * One plain answer to "can I send shielded ZEC here?". The newest evidence
+ * decides: an on-chain check dated by the day the payment landed, a report by
+ * the week it happened. When older evidence disagrees, the detail says so.
+ */
+export function depositVerdict(r: Pick<DepositRecord, "name" | "deposit" | "outcomes">): Verdict {
+  const d = r.deposit;
+  const rep = r.outcomes.latest;
+  if (!d && !rep) {
+    return { tone: "info", title: "Not tested yet", detail: `No one has checked shielded deposits to ${r.name} yet. Send a small test amount first.` };
+  }
+  const repDay = rep?.weekOf ?? null;
+  const depositIsNewer = d && (!rep || !repDay || d.date >= repDay);
+  if (depositIsNewer) {
+    const older = rep && rep.tone !== "ok" ? ` An older report (${rep.week}) says ${rep.label.toLowerCase()}; this newer check decides.` : "";
+    return d.ok
+      ? { tone: "ok", title: "Shielded deposits work", detail: `Credited${d.credit ? ` in ${d.credit}` : ""} on ${shortDay(d.date)}, checked on-chain.${older}` }
+      : { tone: "bad", title: "Shielded deposits did not go through", detail: `${d.label} on ${shortDay(d.date)}, checked on-chain.${older}` };
+  }
+  const olderCheck = d ? ` The on-chain check on ${shortDay(d.date)} was ${d.label.toLowerCase()}; this newer report decides.` : "";
+  if (rep!.tone === "ok") return { tone: "ok", title: "Shielded deposits work", detail: `Reported ${rep!.label.toLowerCase()}, ${rep!.week}.${olderCheck}` };
+  if (rep!.tone === "warn") return { tone: "warn", title: "Mixed: deposits may be held or refunded", detail: `Latest report: ${rep!.label.toLowerCase()}, ${rep!.week}.${olderCheck}` };
+  return { tone: "bad", title: "Shielded deposits refused", detail: `Latest report: ${rep!.label.toLowerCase()}, ${rep!.week}.${olderCheck}` };
+}
+
+/** One plain answer to "can I withdraw straight to a shielded wallet?". */
+export function withdrawalVerdict(r: Pick<DepositRecord, "name" | "withdrawal">): Verdict {
+  const w = r.withdrawal;
+  const on = w?.date ? ` (${shortDay(w.date)})` : "";
+  switch (w?.readiness) {
+    case "ironwood":
+      return { tone: "ok", title: "Shielded withdrawals work", detail: `A withdrawal from ${r.name} landed in the Ironwood shielded pool, verified on-chain${on}.` };
+    case "shielded_other":
+      return { tone: "ok", title: "Shielded withdrawals work", detail: `A withdrawal landed in an older shielded pool, verified on-chain${on}.` };
+    case "transparent_only":
+      return { tone: "warn", title: "Withdrawals are transparent only", detail: `Withdraw to a transparent address, then shield it in your wallet${on}.` };
+    case "rejected":
+      return { tone: "bad", title: "Rejects shielded addresses", detail: `The withdrawal form refused unified addresses${on}. Use a transparent address, then shield.` };
+    default:
+      return { tone: "info", title: "Withdrawals not tested yet", detail: "No on-chain withdrawal check yet. You can help by running one on Can I Shield." };
+  }
 }

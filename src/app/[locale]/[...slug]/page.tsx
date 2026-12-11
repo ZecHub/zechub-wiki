@@ -1,5 +1,6 @@
 import { BookOpen, ShieldCheck } from "lucide-react";
 import MdxContainer from "@/components/MdxContainer";
+import { mirroredContentImage } from "@/lib/mirroredContentImage";
 import { rewriteMetamaskSnap } from "@/lib/pageOverrides/metamaskSnap";
 import { rewriteMerchantGuide } from "@/lib/pageOverrides/merchantGuide";
 import { rewriteNonprofitGuide } from "@/lib/pageOverrides/nonprofitGuide";
@@ -49,6 +50,7 @@ import { rewriteBuyingZecGuide } from "@/lib/pageOverrides/buyingZecGuide";
 import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
+import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -123,8 +125,14 @@ import { rewriteWhatIsZecHub, ZECHUB_MARKERS } from "@/lib/pageOverrides/whatIsZ
 import { rewritePaymentProcessorsGuide, PROCESSORS_MARKER, type ProcessorCardData } from "@/lib/pageOverrides/paymentProcessorsGuide";
 import ResearchIndexGrid from "@/components/Research/ResearchIndexGrid";
 import SideMenu from "@/components/SideMenu/SideMenu";
+import SectionIndex from "@/components/SectionIndex/SectionIndex";
 import { Link } from "@/i18n/navigation";
-import { isKnownContentPath } from "@/lib/contentPaths";
+import {
+  isKnownContentPath,
+  isServableContentPath,
+  manifestFileForSlug,
+  sectionPagesFromManifest,
+} from "@/lib/contentPaths";
 import {
   getFileContentCached,
   getLocalizedFileContentCached,
@@ -164,51 +172,18 @@ import { headers } from "next/headers";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";
 import MdxReady from "@/components/MdxReady";
-import { visit, SKIP } from "unist-util-visit";
+import { rehypeStripDangerous } from "@/lib/rehypeStripDangerous";
 import { stripFrontmatter } from "@/lib/stripFrontmatter";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { rehypeJsxYouTubeFacade } from "@/lib/rehypeJsxYouTubeFacade";
 
-// Defense-in-depth: content markdown is rendered via rehypeRaw (raw HTML
-// passthrough) with no allow-list sanitizer, so a malicious content-repo change
-// could otherwise inject executable markup. Strip the direct XSS vectors —
-// <script>/<style> elements, on* event-handler attributes, and javascript: URLs.
-// (A full allow-list sanitizer or nonce-based CSP is the complete fix; this
-// closes the obvious holes without risking removal of legitimate content HTML.)
-function rehypeStripDangerous() {
-  return (tree: any) => {
-    (visit as any)(tree, "element", (node: any, index: number | undefined, parent: any) => {
-      if (
-        (node.tagName === "script" || node.tagName === "style") &&
-        parent &&
-        typeof index === "number"
-      ) {
-        parent.children.splice(index, 1);
-        return [SKIP, index];
-      }
-      const props = node.properties || {};
-      for (const key of Object.keys(props)) {
-        const k = key.toLowerCase();
-        // Event handlers, and attributes that can carry an executable document
-        // (srcdoc) or override a form's action to a script URL (formaction).
-        if (k.startsWith("on") || k === "srcdoc" || k === "formaction") {
-          delete props[key];
-          continue;
-        }
-        // Script-executing URL schemes on any URL-bearing attribute.
-        const v = props[key];
-        if (
-          ["href", "src", "xlinkhref", "action", "poster"].includes(k) &&
-          typeof v === "string" &&
-          /^\s*(javascript|vbscript):/i.test(v)
-        ) {
-          delete props[key];
-        }
-      }
-    });
-  };
-}
+// Defense-in-depth sanitizer for content markdown rendered via rehypeRaw.
+// The implementation lives in @/lib/rehypeStripDangerous so the page uses one
+// hardened version — it also visits MDX nodes (mdxJsxFlowElement /
+// mdxJsxTextElement) and filters their `attributes`, which literal HTML in MDX
+// parses to. The previous inline copy only visited `element` nodes, so those
+// MDX-parsed nodes (and their on*/srcdoc attributes) slipped through.
 
 // Content HTML such as <p><a><p>…</p></a></p> nests a paragraph inside a
 // paragraph, which is invalid HTML and makes React throw a hydration error
@@ -290,11 +265,65 @@ function rehypePruneShortJumpNav() {
 //  - a paragraph that is only **[Label](url)** becomes a call-to-action button
 //  - a paragraph that is only a [Link](url) becomes a titled entry link
 function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boolean; snap?: boolean; sol?: boolean; swap?: boolean; tnet?: boolean; txn?: boolean; ua?: boolean; mine?: boolean; zal?: boolean; uc?: boolean; ucHub?: boolean; ucNoJump?: boolean; compact?: boolean; boldLinkButtons?: boolean; videoCards?: boolean; sectionHeadings?: boolean; faucets?: boolean; recovery?: boolean; memos?: boolean; tex?: boolean; comm?: boolean; cz?: boolean; gov?: boolean; zcap?: boolean; sec?: boolean; eo?: boolean; amb?: boolean; media?: boolean; pod?: boolean; zcon?: boolean | string; node?: boolean; rpi5?: boolean; rpi4z?: boolean; hz?: boolean; akash?: boolean; akashBtn?: boolean; akashz?: boolean; mig?: boolean; mstake?: boolean; wb?: boolean; nym?: boolean; nymvpn?: boolean; defi?: boolean; vrel?: boolean; vkx?: boolean; vaddr?: boolean; vnet?: boolean; yfrost?: boolean; dtool?: boolean; zips?: boolean; nrpc?: boolean; zenith?: boolean; whz?: boolean; pproc?: boolean; zkdecoy?: boolean; zgo?: boolean; z3zaino?: boolean; zkool?: boolean; btcpay?: boolean; maya?: boolean; redbridge?: boolean; shapeshift?: boolean; free2z?: boolean; usezec?: boolean; keystone?: boolean; ledger?: boolean; brave?: boolean; explorers?: boolean; numberedSteps?: boolean } = {}) {
+  // Translated pages have localized headings, so ENGLISH-TEXT probes (/^what does
+  // an ambassador do/i) never match them and the whole per-page transform
+  // silently no-ops — the page renders as the raw markdown list/table while the
+  // English page gets cards. Every heading-probe block below therefore falls
+  // back to STRUCTURE: the English page's H2 order is fixed and verified equal
+  // across all 22 translated locales (content-repo audit, 2026-12), so
+  // "the Nth h2" identifies the same section in every language. The text probe
+  // stays first: it is immune to heading reordering, and the ordinal fallback
+  // only engages when the probe missed (i.e. exactly the translated case).
+  // nthH2(n) — 1-based ordinal among this block's H2s. Always relative to the
+  // FULL heading list of the page (zero-based internal index n-1), never to a
+  // moving subset, so two callers asking for the same ordinal agree.
+  const nthH2 = (tree: any, n: number): number => {
+    if (!tree || !Array.isArray(tree.children)) return -1;
+    let seen = 0;
+    for (let i = 0; i < tree.children.length; i++) {
+      const x = tree.children[i];
+      if (x && x.type === "element" && x.tagName === "h2") {
+        seen++;
+        if (seen === n) return i;
+      }
+    }
+    return -1;
+  };
+  // h1Ordinal(tree, node) — 1-based ordinal of node among the tree's H1s, 0 if absent.
+  const h1Ordinal = (tree: any, node: any): number => {
+    if (!tree || !Array.isArray(tree.children)) return 0;
+    let seen = 0;
+    for (const x of tree.children) {
+      if (x && x.type === "element" && x.tagName === "h1") {
+        seen++;
+        if (x === node) return seen;
+      }
+    }
+    return 0;
+  };
   const textOf = (n: any): string =>
     n.type === "text" ? n.value : (n.children || []).map(textOf).join("");
+  // TL;DR headings across the 22 wiki locales (verified against translations/* first-h2, 2026-12).
+  const TLDR_HEADINGS = new Set([
+    "tl;dr", "tl dr", "tldr", "summary", "key takeaways",
+    "кратко", "коротко",                                    // ru, uk
+    "en bref", "kurz gesagt", "kurzfassung", "resumen", "en resumen", "resumo", "em resumo", "in breve", // fr, de, es/pt, it
+    "kısaca", "özet", "özetle", "ringkasan",                // tr, id
+    "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", "kpuie ko", "nchịkọta dị mkpirikpi", "nchịkọta nkenke", // ha, ee, ig (3)
+    "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", "ringkasan singkat", "àkótán ojú-ẹsẹ̀", // yo, sw, id
+    "요약", "핵심 요약", "要約", "要点", "摘要", "简而言之", "太长不看", "要点速览", // ko/ja/zh variants
+    "le kpui me",                                           // ee (Overwinter)
+    "με λίγα λόγια", "باختصار", "خلاصه", "الخلاصة",          // el, ar (2), fa
+    "संक्षेप में", "सारांश",                                   // hi (2)
+  ]);
   const variantFor = (heading: string): string | null => {
-    const h = heading.trim().toLowerCase();
-    if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h)) return "tldr";
+    let h = heading.trim().toLowerCase();
+    // some locales append a qualifier, e.g. hi "सारांश (TL;DR)" or inline markers like
+    // es "Resumen [TL;DR]", ja "要約（tl;dr）", zh "简而言之 [tl;dr]" — drop bracketed/parenthesised
+    // TL;DR markers anywhere in the heading, then any trailing parenthetical:
+    h = h.replace(/[\[（(][^\]）)]*tl\s*;?\s?dr[^\]）)]*[\]）)]/g, " ").trim();
+    h = h.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h) || TLDR_HEADINGS.has(h)) return "tldr";
     if (/mistake|pitfall|warning|things to avoid/.test(h)) return "warn";
     if (/^related|^see also|^next steps|^resources$/.test(h)) return "related";
     return null;
@@ -318,7 +347,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       (n.children || []).forEach(renameDiscord);
     };
     renameDiscord(tree);
-    const stepCount = { n: 0, leadDone: false };
+    const stepCount = { n: 0, leadDone: false, walletBtnDone: false };
     if (opts.pools && Array.isArray(tree.children)) {
       // Shielded pools guide: shortcuts, numbered sections, status pills, framed charts and a
       // four-way comparison of the transfer types.
@@ -587,15 +616,42 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const rows: any[] = tree.children;
       const el = (x: any, tag?: string) => x && x.type === "element" && (!tag || x.tagName === tag);
       const h2At = (re: RegExp) => rows.findIndex((x) => el(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
-      // Number the main sections.
-      let num = 0;
-      for (const re of [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i]) {
-        const k = h2At(re);
-        if (k > -1) {
-          num++;
-          rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
+      // Number the main sections. Translations localize the headings, so fall back
+      // to ordinal positions (verified section count/order across all locales).
+      // Claim-based, two-pass: pass 1 resolves ALL regex probes (so a fallback can
+      // never steal an h2 a later probe would have matched); pass 2 fills misses
+      // with the next unclaimed ordinal. No index claimed twice; if a fallback finds no free h2 the step is simply left unnumbered.
+      const stepRe = [/^what you actually hold/i, /^why move it/i, /^pick a zcash wallet/i, /^move it/i, /^shield it and check/i];
+      const claimed = new Set<number>();
+      // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
+      const nextUnclaimedH2 = (start: number): number => {
+        let ord = start;
+        for (;;) {
+          const k = nthH2(tree, ord);
+          if (k < 0) return -1;
+          if (!claimed.has(k)) return k;
+          ord++;
+        }
+      };
+      const picks: number[] = [];
+      for (let si = 0; si < stepRe.length; si++) {
+        const k = h2At(stepRe[si]);
+        if (k > -1 && !claimed.has(k)) {
+          claimed.add(k);
+          picks[si] = k;
         }
       }
+      for (let si = 0; si < stepRe.length; si++) {
+        if (picks[si] !== undefined) continue;
+        const k = nextUnclaimedH2(si + 1);
+        if (k > -1) {
+          claimed.add(k);
+          picks[si] = k;
+        }
+      }
+      picks.forEach((k, i) => {
+        rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(i + 1) };
+      });
       // Warnings as highlighted notes.
       for (let k = 0; k < rows.length; k++) {
         if (el(rows[k], "p") && /^phantom asks you to sign/i.test(textOf(rows[k]).trim())) {
@@ -603,7 +659,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
       // Shortcuts above the first section.
-      const first = h2At(/^what you actually hold/i);
+      let first = h2At(/^what you actually hold/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "What you hold", hint: "A token on Solana", href: "#what-you-actually-hold" },
@@ -645,8 +702,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (/^already holding zec on solana/i.test(t)) rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Already hold ZEC on Solana?" }, children: [rows[k]] };
         else if (/^a zec token bought with phantom/i.test(t)) rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Heads up" }, children: [rows[k]] };
       }
-      // Shortcuts above the first section.
-      const first = h2At(/^native zec or a zec token/i);
+      // Shortcuts above the first section. The heading "**Native ZEC or a ZEC token?**"
+      // is this page's first h2 in every locale (verified), so fall back to ordinal 1.
+      let first = h2At(/^native zec or a zec token/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "Native or token", hint: "Know what you pay for", href: "#native-zec-or-a-zec-token" },
@@ -673,17 +732,28 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           rows[k] = { type: "element", tagName: "h3", properties: { ...(r.properties || {}), ...(stacked ? {} : { dataRule: "true" }) }, children: r.children };
         }
       }
-      // Key note as a highlighted callout.
-      for (let k = 0; k < rows.length; k++) {
-        if (el(rows[k], "p") && /^think of taz as/i.test(textOf(rows[k]).trim())) {
-          rows[k] = { type: "element", tagName: "guidecallout", properties: { title: "Keep in mind" }, children: [rows[k]] };
+      // Key note as a highlighted callout. Translations localize the sentence, so
+      // anchor structurally instead: the FIRST paragraph under the "What Is TAZ?"
+      // section = ordinal h2 #6 (verified order in all 22 locales).
+      let taz = h2At(/^what is taz\??$/i);
+      if (taz < 0) taz = nthH2(tree, 6);
+      if (taz > -1) {
+        let q = taz + 1;
+        while (q < rows.length && !(el(rows[q], "p") && textOf(rows[q]).trim()) && !isBlank(rows[q]) && !el(rows[q], "h2")) q++;
+        while (q < rows.length && isBlank(rows[q])) q++;
+        if (q < rows.length && el(rows[q], "p")) {
+          rows[q] = { type: "element", tagName: "guidecallout", properties: { title: "Keep in mind" }, children: [rows[q]] };
         }
       }
       // Number the main sections, except the closing summary; hairline between sections.
+      // Summary exclusion: English text probe first; structural fallback (h2 #11,
+      // verified last in every locale) only when the probe missed.
       let num = 0;
+      let summaryAt = rows.findIndex((x) => el(x, "h2") && /^quick summary/i.test(textOf(x).replace(/#$/, "").trim()));
+      if (summaryAt < 0) summaryAt = nthH2(tree, 11);
       for (let k = 0; k < rows.length; k++) {
         if (!el(rows[k], "h2")) continue;
-        if (!/^quick summary/i.test(textOf(rows[k]).replace(/#$/, "").trim())) {
+        if (k !== summaryAt && !/^quick summary/i.test(textOf(rows[k]).replace(/#$/, "").trim())) {
           num++;
           rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
         }
@@ -698,7 +768,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
       // Shortcuts above the first section.
-      const first = h2At(/^what is the zcash testnet/i);
+      let first = h2At(/^what is the zcash testnet/i);
+      if (first < 0) first = nthH2(tree, 1);
       if (first > -1) {
         const items = [
           { label: "What it is", hint: "A parallel sandbox chain", href: "#what-is-the-zcash-testnet" },
@@ -729,15 +800,43 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           rows.splice(k, 1);
         }
       }
-      // Number the guide sections.
-      let num = 0;
-      for (const re of [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i]) {
-        const k = h2At(re);
-        if (k > -1) {
-          num++;
-          rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(num) };
+      // Number the guide sections. Translations localize the headings, so fall back
+      // to ordinals 2–12 (TL;DR is ordinal 1 and stays unnumbered; verified section
+      // order identical in all locales). Claim-based, two-pass like the sol block:
+      // pass 1 resolves ALL regex probes; pass 2 fills misses with the next
+      // unclaimed ordinal (starting at 2 — TL;DR is ordinal 1, unnumbered). No
+      // index claimed twice, gaps impossible.
+      const stepRe = [/^shielded transactions$/i, /^transparent transactions$/i, /^a simple way to picture it$/i, /^zcash fees$/i, /^troubleshooting stuck transactions$/i, /^pending, expired, dropped/i, /^when not to resend$/i, /^privacy-safe checks$/i, /^what not to share publicly$/i, /^what support teams need$/i, /^common mistakes/i];
+      const claimed = new Set<number>();
+      // Fallback: first h2 at ordinal >= start that is NOT already claimed by a probe.
+      const nextUnclaimedH2 = (start: number): number => {
+        let ord = start;
+        for (;;) {
+          const k = nthH2(tree, ord);
+          if (k < 0) return -1;
+          if (!claimed.has(k)) return k;
+          ord++;
+        }
+      };
+      const picks: number[] = [];
+      for (let si = 0; si < stepRe.length; si++) {
+        const k = h2At(stepRe[si]);
+        if (k > -1 && !claimed.has(k)) {
+          claimed.add(k);
+          picks[si] = k;
         }
       }
+      for (let si = 0; si < stepRe.length; si++) {
+        if (picks[si] !== undefined) continue;
+        const k = nextUnclaimedH2(si + 2);
+        if (k > -1) {
+          claimed.add(k);
+          picks[si] = k;
+        }
+      }
+      picks.forEach((k, i) => {
+        rows[k].properties = { ...(rows[k].properties || {}), dataStep: String(i + 1) };
+      });
       // Hairline between sections.
       for (let k = 1; k < rows.length; k++) {
         if (!el(rows[k], "h2")) continue;
@@ -1298,7 +1397,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Organizations: <p><strong>Name</strong></p> + <ul>; the "-> See full profile / Official site" lines become buttons.
-      const orgs = h2At(/^2\.\s*the core organizations/i);
+      // The headings carry stable ordinal NUMBERS ("## 2. …") that all 22 translated
+      // locales keep, so the probe matches on the number, not the words.
+      let orgs = h2At(/^2\.\s*the core organizations/i);
+      if (orgs < 0) orgs = h2At(/^2\.\s*/);
+      if (orgs < 0) orgs = nthH2(tree, 2);
       if (orgs > -1) {
         const end = sectionEnd(orgs);
         const cards: any[] = [];
@@ -1342,7 +1445,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Related resources: one link card per entry.
-      const res = h2At(/^5\.\s*related resources/i);
+      let res = h2At(/^5\.\s*related resources/i);
+      if (res < 0) res = h2At(/^5\.\s*/);
+      if (res < 0) res = nthH2(tree, 5);
       if (res > -1) {
         let ri = res + 1;
         while (ri < rows.length && rows[ri].type === "text" && !String(rows[ri].value).trim()) ri++;
@@ -1393,7 +1498,20 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Votes: paragraphs that start with a link, between the lead and the "idea behind" paragraph.
-      const endVotes = rows.findIndex((x, i) => i > lead && isEl(x, "p") && /^the idea behind zcap/i.test(textOf(x).trim()));
+      // Translations localize that sentence, so fall back structurally: the SECOND-to-last
+      // paragraph before the page's only H2. Verified shape in EN + all 22 locales:
+      // [lead] [vote paragraphs…] [idea-behind para] [as-of-2023 para] [## only h2].
+      // endVotes marks where the vote cards stop; in English the probe anchors it on
+      // "the idea behind ZCAP", so the fallback is the paragraph BEFORE the last one.
+      let endVotes = rows.findIndex((x, i) => i > lead && isEl(x, "p") && /^the idea behind zcap/i.test(textOf(x).trim()));
+      if (endVotes < 0 && lead > -1) {
+        const h2Any = rows.map((x, i) => (isEl(x, "h2") ? i : -1)).filter((i: number) => i > lead);
+        const limit = h2Any.length ? h2Any[0] : rows.length;
+        const proseBefore = rows.map((x, i) => [x, i] as const)
+          .filter(([x, i]) => i < limit && i > lead && isEl(x, "p") && textOf(x).trim())
+          .map(([, i]) => i);
+        endVotes = proseBefore.length >= 2 ? proseBefore[proseBefore.length - 2] : proseBefore[proseBefore.length - 1] ?? -1;
+      }
       if (lead > -1 && endVotes > lead) {
         const cards: any[] = [];
         for (const r of rows.slice(lead + 1, endVotes)) {
@@ -1414,7 +1532,16 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // "Prominent Members" is an unsourced list of named people (ZF publishes no such list), so it is not shown.
-      const pm = rows.findIndex((x) => isEl(x, "h2") && /prominent members/i.test(textOf(x)));
+      // Translations localize the heading, so fall back structurally: it is the page's ONLY h2 (verified 22 locales).
+      let pm = rows.findIndex((x) => isEl(x, "h2") && /prominent members/i.test(textOf(x)));
+      if (pm < 0) {
+        const only = rows.reduce((acc: number, x: any) => {
+          if (!isEl(x, "h2")) return acc;
+          // -1 = none yet -> claim; any later h2 poisons to -2 permanently.
+          return acc === -1 ? rows.indexOf(x) : -2;
+        }, -1);
+        if (only > -1) pm = only;
+      }
       if (pm > -1) {
         let ui = pm + 1;
         while (ui < rows.length && !isEl(rows[ui], "ul") && !isEl(rows[ui], "h2")) ui++;
@@ -1447,7 +1574,10 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       };
       const items = (ul: any) => (ul.children || []).filter((li: any) => isEl(li, "li") && textOf(li).trim());
 
-      const roleH = h2At(/^ecosystem security lead/i);
+      // H2 order on this page (all locales, verified): 1 lead · 2 ZCG initiative ·
+      // 3 recent updates · 4 responsible disclosure · 5 resources.
+      let roleH = h2At(/^ecosystem security lead/i);
+      if (roleH < 0) roleH = nthH2(tree, 1);
       if (roleH > -1) {
         const lead = rows.findIndex((x, i) => i > roleH && isEl(x, "p") && textOf(x).trim().length > 60);
         if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
@@ -1465,7 +1595,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
 
-      const upd = h2At(/^recent security updates/i);
+      let upd = h2At(/^recent security updates/i);
+      if (upd < 0) upd = nthH2(tree, 3);
       if (upd > -1) {
         const ui = nextUl(upd);
         if (ui > -1) {
@@ -1478,7 +1609,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
       }
 
-      const res = h2At(/^security resources/i);
+      let res = h2At(/^security resources/i);
+      if (res < 0) res = nthH2(tree, 5);
       if (res > -1) {
         const ui = nextUl(res);
         if (ui > -1) {
@@ -1504,8 +1636,12 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const dump = JSON.stringify(rows);
       const list = (dump.match(/list=(PL[\w-]{10,40})/) || [])[1];
       // The short "Collection of ..." line sits above the H1; move it below as a normal paragraph.
+      // Translations localize that line, so the English probe misses: fall back to
+      // "the LAST paragraph above the H1" — above it there is only the edit-badge
+      // JSX (dropped above), verified identical in all 22 locales.
       const h1 = rows.findIndex((x) => isEl(x, "h1"));
-      const note = rows.findIndex((x, i) => i < h1 && isEl(x, "p") && /^collection of/i.test(textOf(x).trim()));
+      let note = rows.findIndex((x, i) => i < h1 && isEl(x, "p") && /^collection of/i.test(textOf(x).trim()));
+      if (note < 0 && h1 > -1) note = rows.map((x, i) => [x, i] as const).filter(([x, i]) => i < h1 && isEl(x, "p") && textOf(x).trim()).map(([, i]) => i).pop() ?? -1;
       if (h1 > -1 && note > -1) {
         const [n] = rows.splice(note, 1);
         rows.splice(h1, 0, rows.splice(rows.findIndex((x) => isEl(x, "h1")), 1)[0]);
@@ -1569,17 +1705,15 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (lead > -1) rows[lead].properties = { ...(rows[lead].properties || {}), dataLead: "true" };
 
       // Website heading -> buttons right under the lead (the link on the wiki is an archived snapshot).
-      const web = h2At(/^global ambassador website/i);
+      // H2 order on this page (all locales, verified): 1 duties · 2 communities · 3 apply.
+      // The archived-website heading was removed from the content (PR ZecHub/zechub#2972),
+      // so English has no probe target here either — structural only.
       let buttons: any[] = [];
-      if (web > -1) {
-        const href = findHref(rows[web]);
-        rows.splice(web, 1);
-        if (href) buttons.push({ type: "element", tagName: "linkbutton", properties: { href, label: "Global Ambassador Website" }, children: [] });
-      }
       buttons.push({ type: "element", tagName: "linkbutton", properties: { href: "/zcash-global-ambassadors", label: "Explore the ambassador map" }, children: [] });
 
       // Duties.
-      const duty = h2At(/^what does an ambassador do/i);
+      let duty = h2At(/^what does an ambassador do/i);
+      if (duty < 0) duty = nthH2(tree, 1);
       if (duty > -1) {
         const ui = nextOf(duty, "ul");
         if (ui > -1) {
@@ -1597,7 +1731,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Communities table -> cards.
-      const comm = h2At(/^active ambassador communities/i);
+      let comm = h2At(/^active ambassador communities/i);
+      if (comm < 0) comm = nthH2(tree, 2);
       if (comm > -1) {
         let ti = comm + 1;
         let table: any = null;
@@ -1622,7 +1757,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       }
 
       // Get involved links.
-      const apply = h2At(/^apply to become an ambassador/i);
+      let apply = h2At(/^apply to become an ambassador/i);
+      if (apply < 0) apply = nthH2(tree, 3);
       if (apply > -1) {
         const ui = nextOf(apply, "ul");
         if (ui > -1) {
@@ -2242,7 +2378,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         title: "Jump to",
         items: JSON.stringify([
           { label: "Prerequisites", hint: "Wallet and funds", href: "#prerequisites" },
-          { label: "Deploy", hint: "Seven steps", href: "#connect-your-wallet" },
+          { label: "Deploy", hint: "Seven steps", href: "#connect" },
           { label: "Configuration", hint: "Testnet, RPC, metrics", href: "#configuration-options" },
           { label: "Troubleshooting", hint: "Common problems", href: "#troubleshooting" },
           { label: "Costs", hint: "Keep spending in check", href: "#cost-management" },
@@ -5324,16 +5460,33 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           }
         }
         // TEX page: subheadings, lead paragraph, flow diagram and a wallets button.
+        // Heading-text probes are English-only and translations localize every heading
+        // (verified: heading SHAPE identical in all 23 files), so each probe gets an
+        // ordinal fallback: h2 #2 = Core Explanation, h3 #1/#2 in section 2, etc.
         if (opts.tex && n.type === "element") {
           const t = textOf(n).trim();
+          const headingKey = (x: any): string => {
+            // "h3#2-in-h2#3"-style coordinate, computed once per heading node.
+            let h2 = 0, h3 = 0, h4 = 0;
+            for (const r of tree.children || []) {
+              if (r.type !== "element") continue;
+              if (r.tagName === "h2") { h2++; h3 = 0; h4 = 0; }
+              else if (r.tagName === "h3") { h3++; h4 = 0; }
+              else if (r.tagName === "h4") h4++;
+              if (r === x) return h4 > 0 ? `h4:${h2}.${h3}.${h4}` : h3 > 0 ? `h3:${h2}.${h3}` : `h2:${h2}`;
+            }
+            return "";
+          };
+          const coord = ["h2", "h3", "h4", "h5", "h6"].includes(n.tagName) ? headingKey(n) : "";
           if (
             ["p", "h4", "h5", "h6", "h3"].includes(n.tagName) &&
-            /^(when do i need a tex address|which wallets support tex addresses\??|how a tex address is built|paying a tex address from a shielded balance|what the blockchain shows)$/i.test(t)
+            (/^(when do i need a tex address|which wallets support tex addresses\??|how a tex address is built|paying a tex address from a shielded balance|what the blockchain shows)$/i.test(t)
+              || ["h3:2.1", "h3:2.2", "h3:3.1", "h3:3.3", "h3:3.4"].includes(coord))
           ) {
             kids[i] = { type: "element", tagName: "h3", properties: { dataRule: "true" }, children: [{ type: "text", value: t }] };
             continue;
           }
-          if (["h4", "h5", "h6"].includes(n.tagName) && /^you need a tex address when/i.test(t)) {
+          if (["h4", "h5", "h6"].includes(n.tagName) && (/^you need a tex address when/i.test(t) || ["h4:2.1.1", "h4:2.1.2"].includes(coord))) {
             kids[i] = {
               type: "element",
               tagName: "p",
@@ -5343,6 +5496,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             continue;
           }
           // Break the long Binance paragraph into short ones at sentence starts (links are kept).
+          // ("Binance is the reason…" no longer exists on the page; the probe is dead on EN
+          // too, kept harmless. Its localized-paragraph counterpart never matched.)
           if (n.tagName === "p" && /^binance is the reason tex addresses exist/i.test(t)) {
             const splitAt = /(?<=\.\s)(?=ZIP 320 does not expect|TEX addresses inform a compatible|If an exchange like Binance rejects)/;
             const paras: any[][] = [[]];
@@ -5363,7 +5518,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               continue;
             }
           }
-          if (n.tagName === "h2" && /^core explanation/i.test(t)) {
+          if (n.tagName === "h2" && (/^core explanation/i.test(t) || coord === "h2:2")) {
             stepCount.n = 1;
             const items = [
               { label: "What is it?", hint: "Short explanation", href: "#core-explanation" },
@@ -5401,7 +5556,14 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
             n.properties = { ...(n.properties || {}), dataLead: "true" };
             stepCount.leadDone = true;
           }
-          if (n.tagName === "p" && /^you can view the most up-to-date list on our wallets page/i.test(t)) {
+          // Wallets-page link button. Translations localize the sentence, so anchor on
+          // a cheaper signal: inside the "Which wallets" section (coord h3:2.2 in the
+          // verified heading shape), the FIRST paragraph linking /using-zcash/wallets.
+          // Once-only guard: at most one button per page.
+          if (n.tagName === "p" && !stepCount.walletBtnDone &&
+              (/^you can view the most up-to-date list on our wallets page/i.test(t) ||
+               (coord === "h3:2.2" && JSON.stringify(n).includes("/using-zcash/wallets")))) {
+            stepCount.walletBtnDone = true;
             kids.splice(i + 1, 0, {
               type: "element",
               tagName: "linkbutton",
@@ -5505,11 +5667,22 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         // Recovery guide: subheadings, safety callout, jump buttons, readable tables.
         if (opts.recovery) {
           const tg = (x: any): string => x.tagName || x.name || "";
+          // Bold-paragraph pseudo-headings. Translations localize the text, so a
+          // locale-blind fallback runs first: a bold-ONLY paragraph becomes an h3
+          // regardless of language (EN keeps the regex for its exact wording).
           const SUBHEADINGS = /^(five-question decision flow|seed recovery|wallet files and standalone keys|sprout notes|before you open argos|restoring a seed from a different wallet)$/i;
           if (n.type === "element" && n.tagName === "p") {
             const txt = textOf(n).trim();
             const strong = onlyChild(n);
             const boldOnly = strong && strong.type === "element" && strong.tagName === "strong";
+            if (
+              boldOnly && SUBHEADINGS.test(txt) === false &&
+              !/^why keep your recovery material\??$/i.test(txt) &&
+              txt.length < 120 && txt === textOf(strong).trim()
+            ) {
+              kids[i] = { type: "element", tagName: "h3", properties: {}, children: [{ type: "text", value: txt }] };
+              continue;
+            }
             if (SUBHEADINGS.test(txt) || (boldOnly && /^why keep your recovery material\??$/i.test(txt))) {
               kids[i] = { type: "element", tagName: boldOnly ? "h2" : "h3", properties: {}, children: [{ type: "text", value: txt }] };
               continue;
@@ -5523,7 +5696,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               continue;
             }
           }
-          if (n.type === "element" && /^h[1-4]$/.test(n.tagName) && /^security and responsibility/i.test(textOf(n).trim())) {
+          // Translations localize the "Security and Responsibility" heading, so anchor
+          // structurally: the SECOND of the page's exactly-two H1s (verified in all 22
+          // locales + EN), the one immediately followed by the intro paragraph. The
+          // English text probe stays first.
+          if (n.type === "element" && (/^h[1-4]$/.test(n.tagName) && /^security and responsibility/i.test(textOf(n).trim()) || (n.tagName === "h1" && h1Ordinal(tree, n) === 2))) {
             let j = i + 1;
             while (j < kids.length && isBlank(kids[j])) j++;
             const body = kids[j];
@@ -5862,8 +6039,26 @@ export async function generateMetadata({
     });
   }
 
-  let contentUrl = getDynamicRoute(slug);
-  if (isResearchArticle && !isResearchSeries) {
+  // Same check as Page below. Next runs generateMetadata separately, so without
+  // it here each made-up folder still costs a GitHub listing when the read
+  // misses. If the manifest can't be loaded, every path is allowed as before.
+  const enMenuTitles = await getMenuTitlesCached("en").catch(() => ({}));
+  const enKeys = Object.keys(enMenuTitles ?? {});
+  const mayExist = isServableContentPath(slug, enKeys);
+
+  // Archive and tutorials are not public.
+  if (slug[0] === "archive" || slug[0] === "tutorials") {
+    return genMetadata({
+      title: "Not Found | ZecHub",
+      url: canonicalUrl,
+      locale,
+      alternates,
+    });
+  }
+
+  // Exact file from the manifest when it lists this URL (same as Page below).
+  let contentUrl = manifestFileForSlug(slug, enKeys) ?? getDynamicRoute(slug);
+  if (mayExist && isResearchArticle && !isResearchSeries) {
     const rootsRaw = await getRootCached(`/site/${slug[0]}`).catch(() => []);
     const roots = Array.isArray(rootsRaw) ? rootsRaw : [];
     contentUrl = resolveResearchArticleContentUrl(slug, roots);
@@ -5878,9 +6073,9 @@ export async function generateMetadata({
   const lastSegment = slug[slug.length - 1];
   const fallbackHeadline = slugToTitle(lastSegment);
 
-  const md = await getLocalizedFileContentCached(contentUrl, locale).catch(
-    () => null,
-  );
+  const md = mayExist
+    ? await getLocalizedFileContentCached(contentUrl, locale).catch(() => null)
+    : null;
 
   if (md) {
     const articleMeta = extractArticleMeta(
@@ -5951,7 +6146,25 @@ export default async function Page(props: {
   // covers what has been translated, so it would under-report folders.
   const manifestPaths = Object.keys(enMenuTitles ?? {});
 
-  const url = getDynamicRoute(slug);
+  // If the English manifest is loaded and this path is not known content,
+  // short-circuit to notFound() before any directory or file fetches.
+  // This protects the shared GITHUB_TOKEN from scanner-induced rate-limit
+  // exhaustion: made-up folders 404 without a directory listing (see also
+  // generateMetadata). A page in a known folder still proceeds, since the
+  // manifest omits a few live files.
+  if (manifestPaths.length > 0 && !isServableContentPath(slug, manifestPaths)) {
+    return notFound();
+  }
+
+  // Archive and tutorials are not public. Do not serve them even if the
+  // manifest lists them.
+  if (slug[0] === "archive" || slug[0] === "tutorials") {
+    return notFound();
+  }
+
+  // The manifest key this URL was generated from names the exact file; the
+  // title-casing guess in getDynamicRoute misses lowercase/camelCase folders.
+  const url = manifestFileForSlug(slug, manifestPaths) ?? getDynamicRoute(slug);
   const urlRoot = `/site/${slug[0]}`;
 
   const isResearchIndex = slug.length === 1 && slug[0] === "research";
@@ -5978,7 +6191,11 @@ export default async function Page(props: {
 
   try {
     if (isResearchIndex) {
-      const topLevel = await getRootCached(urlRoot);
+      const topLevelRaw = await getRootCached(urlRoot).catch(() => []);
+      let topLevel = Array.isArray(topLevelRaw) ? topLevelRaw : [];
+      if (topLevel.length === 0) {
+        topLevel = sectionPagesFromManifest(slug[0], manifestPaths);
+      }
       // Series cards come from RESEARCH_SERIES. Their article trees are only
       // needed on the individual series pages, not on this index.
       const nonSeriesRoots = topLevel.filter(
@@ -5998,7 +6215,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               indexDynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
@@ -6121,7 +6338,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               dynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
@@ -6196,12 +6413,25 @@ export default async function Page(props: {
       markdown = md;
     }
   } catch (e) {
-    // Listing failures belong to Next's default error boundary; optional
-    // thumbnail failures are handled separately above.
+    // getRootCached returns [] when a listing fails, so those failures never
+    // reach here (the manifest fallback is below). The research index and series
+    // views still rethrow: falling through would render the generic browse
+    // view of every Research file, or — with the manifest also down — 404 a
+    // real series during an outage. The route error boundary is the honest
+    // answer for those. Optional thumbnail failures are handled above.
     if (isResearchIndex || isResearchSeries) throw e;
     console.error("Failed to fetch and parse .md file: ", e);
     markdown = null;
     roots = [];
+  }
+
+  // A failed listing looks the same as an empty one. For a section landing,
+  // rebuild it from the manifest before the side menu is decided below, so the
+  // page has something to browse. A section with no pages directly in it, such
+  // as /tutorials, stays empty and is still a 404. Articles are left alone: if
+  // one can't be read, a section page at its URL would be the wrong answer.
+  if (!markdown && roots.length === 0 && slug.length === 1) {
+    roots = sectionPagesFromManifest(slug[0], manifestPaths);
   }
 
   // Preprocessing
@@ -6628,11 +6858,10 @@ export default async function Page(props: {
   if (!markdown) {
     // A null `markdown` has two very different causes. Section landing pages
     // (e.g. /guides, /start-here) have no single article file but DO have a
-    // populated `roots` folder listing, and correctly render the browse view
-    // below. A genuinely missing URL (e.g. /qwerty-nonsense) has neither an
-    // article NOR a folder to browse — `getRootCached` caught its 404 and
-    // returned []. Only that second case is a real 404; return notFound() so
-    // the app stops serving HTTP 200 empty placeholder pages for dead URLs.
+    // populated `roots` folder listing (or the manifest copy built above), and
+    // correctly render the browse view below. A genuinely missing URL has
+    // neither an article NOR a folder to browse, so it is a real 404; return
+    // notFound() so the app stops serving HTTP 200 empty placeholder pages.
     //
     // A dead article URL under a real section (e.g. /zcash-tech/light-wallet-
     // node) passes the `roots` check, because `roots` lists the section rather
@@ -6655,6 +6884,31 @@ export default async function Page(props: {
           breadcrumbs={breadcrumbTrail}
         >
           <GlossaryHub />
+        </MdxContainer>
+      );
+    }
+    // Zcash Tech has no index article: show its groups as a list of links instead of an empty page.
+    if (slug.length === 1 && slug[0] === "zcash-tech") {
+      return (
+        <MdxContainer
+          hasSideMenu={showSideMenu}
+          sideMenu={
+            showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
+          }
+          roots={roots}
+          hideBanner
+          breadcrumbs={breadcrumbTrail}
+        >
+          <div className="px-3 pt-8">
+            <h1 className="text-4xl font-bold tracking-tight">Zcash Tech</h1>
+          </div>
+          <SectionIndex
+            folder="zcash-tech"
+            roots={roots}
+            intro="Inside the technology powering Zcash: network upgrades, proofs and cryptography, shielded pools, keys, nodes and wallet software."
+            titles={menuTitles}
+            enTitles={enMenuTitles}
+          />
         </MdxContainer>
       );
     }
@@ -6777,6 +7031,7 @@ export default async function Page(props: {
             zcon: slug[0] === "zcash-community" && (slug[1] === "zcon-archive" ? "archive" : slug[1] === "zcon-vozes" ? "vozes" : false),
           },
         ],
+        rehypeLinkCardGrids,
         rehypePruneShortJumpNav,
       ],
   };

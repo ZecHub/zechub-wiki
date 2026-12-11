@@ -217,192 +217,350 @@
     "languageNone": "A ko ri ede kankan"
   },
   "navigation": {
-    "wallets": "Àwọn pọ́ọ̀sì",
-    "guides": "Àwọn ìwé atọ́nà",
-    "tutorials": "Àwọn ẹ̀kọ́",
-    "governance": "Ìdarí",
-    "visualizer": "Àwòrán-ìwòye",
-    "dao": "DAO (ìmọ̀ ọ̀nà)",
-    "newsletter": "Ìwé ìròyìn",
-    "donate": "Ẹ fi tọrẹ",
-    "explore": "Ṣàwárí",
-    "developers": "Àwọn Olùgbéejáde",
-    "community": "Ìpínlẹ̀",
-    "contribute": "Ṣètìlẹyìn",
-    "dashboard": "Àpótí ìdarí",
-    "more": "Àwọn míì",
+    "wallets": "Wallets",
+    "guides": "Guides",
+    "tutorials": "Tutorials",
+    "governance": "Governance",
+    "visualizer": "Visualizer",
+    "dao": "DAO",
+    "newsletter": "Newsletter",
+    "donate": "Donate",
+    "explore": "Explore",
+    "developers": "Developers",
+    "community": "Community",
+    "contribute": "Contribute",
+    "dashboard": "Dashboard",
+    "more": "More",
     "usingZcash": {
-      "label": "Lo owó Zcash",
-      "buyingZec": "Rírà ZEC",
-      "faucets": "Awọn faucets",
-      "wallets": "Àwọn pọ́ọ̀sì",
+      "label": "Use Zcash",
+      "buyingZec": "Buying ZEC",
+      "faucets": "Faucets",
+      "wallets": "Wallets",
       "metamaskSnap": "MetaMask Snap",
-      "exchanges": "Ìpàdé",
-      "blockExplorers": "Àwọn Olùwádìí Àpáàdì",
-      "shieldedPools": "Àwọn Erékùṣù Tí Wọ́n Fi Ààbò Bo",
-      "transparentExchangeAddresses": "Àwọn Adirẹsi Àdásílẹ̀",
-      "transactions": "Àwọn Àdéhùn",
-      "memos": "Àwọn ìwé ìrántí",
-      "mobileTopUps": "Àwọn Ohun Èlò Tó Wà Lára Ìtòlẹ́sẹẹsẹ",
-      "paymentRequestUris": "Àwọn URI fún Ìbéèrè fún Ìsanwó",
-      "paymentProcessors": "Awọn Oluṣakoso Isanwo",
-      "recoveringFunds": "Gbígba Owó Pa Dà",
-      "testnet": "Àyẹ̀wò àwọ̀n",
-      "tools": "Àwọn irinṣẹ́",
-      "useCases": "Lo Àwọn Àkọsílẹ̀",
+      "exchanges": "Exchanges",
+      "blockExplorers": "Block Explorers",
+      "shieldedPools": "Shielded Pools",
+      "transparentExchangeAddresses": "Transparent Exchange Addresses",
+      "transactions": "Transactions",
+      "memos": "Memos",
+      "mobileTopUps": "Mobile Top Ups",
+      "paymentRequestUris": "Payment Request URIs",
+      "paymentProcessors": "Payment Processors",
+      "recoveringFunds": "Recovering Funds",
+      "testnet": "Testnet",
+      "tools": "Tools",
+      "useCases": "Use Cases",
       "useCasesSubmenu": {
-        "startHere": "Bẹ̀rẹ̀ Níbí",
-        "acceptPayments": "Gba Àwọn Ìsanwó",
-        "freelancePrivacy": "Ìpamọ́ Ọ̀rọ̀ Òmìnira",
-        "journalistPrivacy": "Ìpamọ́ fún Oníròyìn",
-        "keepingRecords": "Fífi Àkọsílẹ̀ Pa Mọ́",
-        "privateCommunityTreasury": "Ìkáwọ́ Ìpínlẹ̀ Àdáni",
-        "donations": "Àwọn Ẹ̀bùn",
-        "sendMoneyPrivately": "Fi Owó Ránṣẹ́ Láìsí Ẹnì Kan Tó Mọ"
+        "startHere": "Start Here",
+        "acceptPayments": "Accept Payments",
+        "freelancePrivacy": "Freelance Privacy",
+        "journalistPrivacy": "Journalist Privacy",
+        "keepingRecords": "Keeping Records",
+        "privateCommunityTreasury": "Private Community Treasury",
+        "donations": "Donations",
+        "sendMoneyPrivately": "Send Money Privately"
       }
     },
     "zcashCommunity": {
-      "label": "Àwọn ohun abẹ̀mí",
+      "label": "Ecosystem",
       "arboristCalls": "Arborist Calls",
-      "communityBlogs": "Àwọn Ìkànnì Àwùjọ",
-      "communityLinks": "Àwọn Ìjápọ̀ Àjọ",
-      "communityForum": "Àjọ Ìparapọ̀",
-      "communityProjects": "Àwọn Iṣẹ́ Àjọṣe",
-      "globalAmbassadors": "Àwọn Aṣojú Àgbáyé Zcash",
-      "zcashMedia": "Ìròyìn Zcash",
+      "communityBlogs": "Community Blogs",
+      "communityLinks": "Community Links",
+      "communityForum": "Community Forum",
+      "communityProjects": "Community Projects",
+      "globalAmbassadors": "Zcash Global Ambassadors",
+      "zcashMedia": "Zcash Media",
       "zcap": "ZCAP",
-      "zcashPodcasts": "Àwọn ìtòlẹ́sẹẹsẹ Zcash Podcasts",
-      "ecosystemSecurity": "Ààbò Ìpínlẹ̀ Ọ̀rọ̀-ayé Zcash",
+      "zcashPodcasts": "Zcash Podcasts",
+      "ecosystemSecurity": "Zcash Ecosystem Security",
       "cypherpunkZeroNFT": "Cypherpunk Zero NFT",
-      "zconArchive": "Àpamọ́ Zcon"
+      "zconArchive": "Zcon Archive"
     },
     "organizations": {
-      "label": "Àwọn àjọ",
+      "label": "Organizations",
       "electricCoinCompany": "Electric Coin Company",
       "zcashFoundation": "Zcash Foundation",
-      "communityGrants": "Awọn Ifunni Agbegbe Zcash",
-      "financialPrivacyFoundation": "Ẹ̀ka Ìdáàbòbò Ìṣúnná owó",
-      "shieldedLabs": "Àwọn Ilé Iṣẹ́ Ààbò",
-      "zingoLabs": "Àwọn ilé-ìwádìí Zingo",
-      "brand": "Àmì ọ̀pá",
-      "zkavClub": "Ẹgbẹ́ ZKAV",
-      "coinholderDirectedRetroactiveGrants": "Awọn Ẹbun Ipadà Sẹ́yìn tí CoinHolder Darí",
-      "obscuraLabs": "Obscura Labs",
-      "sovright": "Sovright",
+      "communityGrants": "Zcash Community Grants",
+      "financialPrivacyFoundation": "Financial Privacy Foundation",
+      "shieldedLabs": "Shielded Labs",
+      "zingoLabs": "Zingo Labs",
+      "brand": "Brand",
+      "zkavClub": "ZKAV Club",
+      "zodl": "ZODL",
       "valarGroup": "Valar Group",
       "zcashLabs": "Zcash Labs",
-      "zodl": "ZODL"
+      "coinholderDirectedRetroactiveGrants": "CoinHolder Directed Retroactive Grants",
+      "sovright": "Sovright",
+      "obscuraLabs": "Obscura Labs"
     },
     "guidesSubmenu": {
-      "zgoPaymentProcessor": "Olùṣiṣẹ́ Ìsanwó Zgo",
-      "free2zLive": "Free2z Ìgbé ayé",
+      "zgoPaymentProcessor": "Zgo Payment Processor",
+      "free2zLive": "Free2z Live",
       "keystoneZashi": "Keystone Zashi",
-      "mayaProtocol": "Ìlànà Maya",
-      "nymVpn": "Nym VPN (ì í ë ì ì)",
-      "usingZecInDefi": "Lílo ZEC nínú DeFi",
-      "usingZecPrivately": "Lílo ZEC ní Ìkọ̀kọ̀",
-      "raspberryPiZcashdNode": "Raspberry Pi Zcashd Node (ì í ì ì ì ë° ì ì)",
-      "raspberryPi5ZebraLightwalletdZingo": "Raspberry pi5 Zebra Lightwalletd Zingo ì í ì ì ë ¤ì ' ì ì í êμ¬ë§¤í ì ì ' ë ¤.",
-      "raspberryPiZebraNode": "Raspberry Pi Zebra Node[àtúnṣe _ àtúnṣe àmìọ̀rọ̀]",
-      "akashNetwork": "Àjọ Akash",
-      "avalancheRedbridge": "Avalanche RedBridge[àtúnṣe _ àtúnṣe àmìọ̀rọ̀]",
+      "mayaProtocol": "Maya Protocol",
+      "nymVpn": "Nym VPN",
+      "usingZecInDefi": "Using ZEC in DeFi",
+      "usingZecPrivately": "Using ZEC Privately",
+      "raspberryPiZcashdNode": "Raspberry Pi Zcashd Node",
+      "raspberryPi5ZebraLightwalletdZingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
+      "raspberryPiZebraNode": "Raspberry Pi Zebra Node",
+      "akashNetwork": "Akash Network",
+      "avalancheRedbridge": "Avalanche RedBridge",
       "zkoolMultisig": "Zkool Multisig",
-      "ywalletFrostDemo": "Ywallet FROST Àwòṣe",
-      "blockchainExplorers": "Àwọn Olùwádìí Blockchain",
-      "braveWallet": "Ojúlówó Wọléètì",
-      "btcPayServerPlugin": "BTCPayServer Àwòrán-ìdílé",
-      "visualizingZcashNetwork": "Ṣíṣe àwòrán Ìpínlẹ̀ Zcash",
-      "visualizingZcashAddresses": "Fífi ojú wo àwọn Adirẹsi Zcash",
+      "ywalletFrostDemo": "Ywallet FROST Demo",
+      "blockchainExplorers": "Blockchain Explorers",
+      "braveWallet": "Brave Wallet",
+      "btcPayServerPlugin": "BTCPayServer Plugin",
+      "visualizingZcashNetwork": "Visualizing the Zcash Network",
+      "visualizingZcashAddresses": "Visualizing Zcash Addresses",
       "zcashDevtool": "Zcash Devtool",
-      "zcashImprovementProposals": "Àwọn Àbá fún Àtúnṣe Zcash",
-      "zingolibAndZainoTutorial": "Zingolib àti Zaino Tutorial",
-      "zenithInstallation": "Ìfipèsè Zenith",
-      "zeroKnowledgeVsDecoys": "Ìmọ̀ Nítòkèdì sí Àwọn Ẹ̀rọ Àgbélébùú"
+      "zcashImprovementProposals": "Zcash Improvement Proposals",
+      "zingolibAndZainoTutorial": "Zingolib and Zaino Tutorial",
+      "zenithInstallation": "Zenith Installation",
+      "zeroKnowledgeVsDecoys": "Zero Knowledge vs Decoy Systems"
     },
-    "overview": "Àkópọ̀",
-    "shop": "Ilé ìtajà"
+    "overview": "Overview",
+    "shop": "Shop"
+  },
+  "homeLanding": {
+    "hero": {
+      "tagline": "Wiki àwùjọ fún kíkọ́ ẹ̀kọ́ nípa Zcash, lílo rẹ̀ àti kíkọ́ ohun tuntun pẹ̀lú rẹ̀.",
+      "openSource": "Orísun ṣíṣí",
+      "communityDriven": "Àwùjọ ló ń darí rẹ̀",
+      "educationHub": "Ibùdó ẹ̀kọ́ fún Zcash"
+    },
+    "featured": {
+      "learn": {
+        "title": "Kọ́ ẹ̀kọ́",
+        "description": "Kí ni Zcash, báwo ni ìpamọ́ rẹ̀ ṣe ń ṣiṣẹ́, àti ibo ni o ti lè bẹ̀rẹ̀.",
+        "links": {
+          "first": "Ìtọ́sọ́nà fún olùlò tuntun",
+          "second": "Kí ni Zcash?",
+          "third": "Àwọn àtúnṣe nẹ́tíwọ́ọ̀kì"
+        }
+      },
+      "wallet": {
+        "title": "Yan àpamọ́ owó kan",
+        "description": "Àpamọ́ owó jẹ́ kí o gba ZEC kí o sì ná a ní ìkọ̀kọ̀.",
+        "links": {
+          "first": "Gbogbo àwọn àpamọ́ owó",
+          "second": "Àwọn àpamọ́ owó alágbèéká",
+          "third": "Àwọn àpamọ́ owó ẹ̀rọ"
+        }
+      },
+      "use": {
+        "title": "Lo ZEC",
+        "description": "Gba ZEC, fi ránṣẹ́, kí o sì wá àwọn ibi tí wọ́n ti ń gbà á.",
+        "links": {
+          "first": "Rírà ZEC",
+          "second": "Àwọn ìdúnàádúrà",
+          "third": "Àwọn ibi láti ná ZEC"
+        }
+      },
+      "build": {
+        "title": "Kọ́ nǹkan",
+        "description": "Àwọn ohun àmúṣọrọ̀ àti irinṣẹ́ fún olùgbéejáde, àti àwọn ọ̀nà láti ṣètìlẹ́yìn fún wiki náà.",
+        "links": {
+          "first": "Àwọn Olùgbéejáde",
+          "second": "Zcash Devtool",
+          "third": "Ṣètìlẹyìn"
+        }
+      }
+    },
+    "start": {
+      "title": "Bẹ̀rẹ̀ Níbí",
+      "subtitle": "Ṣé o ṣẹ̀ṣẹ̀ mọ Zcash? Bẹ̀rẹ̀ pẹ̀lú àwọn mẹ́rin wọ̀nyí."
+    },
+    "videos": {
+      "title": "Wo fídíò",
+      "pinnedDescription": "Ọ̀nà kúkúrú fún àwọn olùbẹ̀rẹ̀, ní ìtẹ̀léra.",
+      "latestDescription": "Àwọn ohun tó ṣẹ̀ṣẹ̀ jáde lórí ikanni ZecHub.",
+      "allVideos": "Gbogbo àwọn fídíò",
+      "previous": "Àwọn fídíò tó ṣáájú",
+      "next": "Àwọn fídíò tó tẹ̀lé",
+      "play": "Mu {title} ṣiṣẹ́",
+      "step": "Ìgbésẹ̀ {number}"
+    },
+    "explore": {
+      "title": "Ṣàwárí sí i",
+      "subtitle": "Àwọn ìwé atọ́sọ́nà, ìwádìí, irinṣẹ́ àti àwùjọ Zcash tó gbòòrò."
+    },
+    "groups": {
+      "deeper": {
+        "title": "Kọ́ sí i ní ìjìnlẹ̀",
+        "subtitle": "Àwọn ẹ̀kọ́, ìwé atọ́sọ́nà àti ìwádìí fún ìgbà tí o bá fẹ́ àlàyé sí i."
+      },
+      "tools": {
+        "title": "Àwọn irinṣẹ́ láti dán wò",
+        "subtitle": "Àwọn irinṣẹ́ ìbánisọ̀rọ̀ àti àkójọ ojúlé tí a kọ́ ní àyíká Zcash."
+      },
+      "community": {
+        "title": "Àwùjọ àti àwọn àjọ",
+        "subtitle": "Àwọn ènìyàn àti ẹgbẹ́ tó ń ṣe àtìlẹ́yìn fún àyíká Zcash."
+      }
+    },
+    "items": {
+      "tutorials": {
+        "title": "Àwọn ẹ̀kọ́",
+        "description": "Àwọn ẹ̀kọ́ fídíò ní ìgbésẹ̀-ní-ìgbésẹ̀"
+      },
+      "guides": {
+        "title": "Àwọn ìwé atọ́nà",
+        "description": "Àwọn node, irinṣẹ́, DeFi àti bẹ́ẹ̀ bẹ́ẹ̀ lọ"
+      },
+      "tech": {
+        "title": "Ìmọ̀-ẹ̀rọ Zcash",
+        "description": "zk-SNARKs àti ìlànà náà"
+      },
+      "research": {
+        "title": "Ìwádìí",
+        "description": "Àwọn àpilẹ̀kọ àti ìwádìí nípa Zcash"
+      },
+      "privacy": {
+        "title": "Àwọn irinṣẹ Ìpamọ́",
+        "description": "Àwọn irinṣẹ́ tó ń ràn ọ́ lọ́wọ́ láti dáàbò bo ìpamọ́ rẹ"
+      },
+      "glossary": {
+        "title": "Àkójọ ọ̀rọ̀ àti FAQs",
+        "description": "Àwọn ìdáhùn kíákíá àti ìtumọ̀ ọ̀rọ̀"
+      },
+      "visualizer": {
+        "description": "Àwọn irinṣẹ́ ìbánisọ̀rọ̀ láti lóye ìmọ̀ ẹ̀rọ ìpamọ́ Zcash."
+      },
+      "map": {
+        "description": "Máàpù àwọn oníṣòwò àti ATM tí wọ́n ń gba Zcash, tí àwùjọ ń tọ́jú."
+      },
+      "pay": {
+        "description": "Àkójọ ibi tí o ti lè sanwó pẹ̀lú ZEC láìsan owó."
+      },
+      "organizations": {
+        "title": "Àwọn àjọ",
+        "description": "ZODL, Zcash Foundation, ZCG àti àwọn mìíràn"
+      },
+      "community": {
+        "title": "Àwùjọ",
+        "description": "Àwọn ìjápọ̀, búlọọ̀gì, iṣẹ́ àkànṣe àti aṣojú"
+      },
+      "ambassadors": {
+        "title": "Àwọn Aṣojú Àgbáyé Zcash",
+        "description": "Àwọn aṣáájú àwùjọ tó ń gbé ẹ̀kọ́ nípa Zcash lárugẹ kárí ayé."
+      },
+      "hackathon": {
+        "title": "Àpamọ́ ZecHub Hackathon",
+        "description": "Àwọn iṣẹ́ àkànṣe tí a fi sílẹ̀ fún ZecHub Hackathon ti 2026."
+      }
+    },
+    "involved": {
+      "title": "Kópa",
+      "subtitle": "Darapọ̀ mọ́ DAO, bá àwùjọ pàdé, kí o sì ran wa lọ́wọ́ láti kọ́ wiki náà.",
+      "dao": {
+        "description": "Bí ZecHub ṣe ń ṣe ìpinnu, àti àwọn àbá tí ìdìbò ṣí sílẹ̀ fún.",
+        "meet": "Mọ DAO",
+        "proposals": "Wo àwọn àbá"
+      },
+      "community": {
+        "title": "Darapọ̀ mọ́ àwùjọ",
+        "description": "Bá àwọn olùlò Zcash mìíràn sọ̀rọ̀, kí o sì máa tọ́pa ohun tí ZecHub ń ṣe.",
+        "discord": "Darapọ̀ mọ́ Discord"
+      },
+      "contribute": {
+        "title": "Ran wa lọ́wọ́ láti kọ́ ZecHub",
+        "description": "Àwùjọ ló ń darí ZecHub. Fi àkóónú kún un tàbí gba iṣẹ́ tó ní ẹ̀bùn.",
+        "action": "Ṣètìlẹyìn",
+        "support": "Ṣe àtìlẹ́yìn fún iṣẹ́ àkànṣe náà"
+      }
+    },
+    "stats": {
+      "circulation": "Iye owó tó wà ní ìyíká",
+      "shielded": "Iye owó tí a fi ààbò bo",
+      "blocks": "Gíga bulọọki",
+      "maxSupply": "{percentage}% nínú iye tó pọ̀ jù lọ, 21M",
+      "maxSupplyAria": "{percentage}% nínú iye owó tó pọ̀ jù lọ, 21 mílíọ̀nù",
+      "shieldedShare": "{percentage}% nínú iye owó tó wà ní ìyíká",
+      "latestBlock": "Bulọọki tó ṣẹ̀ṣẹ̀ dé lórí mainnet Zcash"
+    }
   },
   "home": {
-    "heroTitle": "A kí ọ káàbò sí ZecHub",
-    "heroSubtitle": "Aarin ẹkọ orisun ṣiṣi fun Zcash",
-    "heroDescription": "Mọ nipa imọ-ẹrọ aṣiri Zcash, ṣawari awọn oluṣiro ibaraenisepo, ki o si ṣe alabapin si ilolupo eda abemi",
-    "description": "ZecHub ni ibudo eto-ẹkọ ti agbegbe n dari fun Zcash (ZEC), owo oni-nọmba ti a ko kaakiri ti a ṣe fun awọn isanwo ikọkọ ati aabo ti o kọju si idena. Zcash nlo imọ-ọrọ ti o ni ilọsiwaju odo-imọ, nitorinaa a le jẹrisi otitọ awọn iṣowo laisi fi alaye inawo ti o ni oye han. Ni ọdun 2026 o ṣe agbekalẹ adagun aabo Ironwood, eyiti a ṣe idanwo ni deede pẹlu awọn ẹri iṣiro ti a ṣayẹwo nipasẹ ẹrọ ati ṣe idaniloju iduroṣinṣin ti awọn iwọntunwọnsi. Project Tachyon n ṣe agbekalẹ ilana aabo iran tuntun ti a ṣe apẹrẹ lati mu iwọn awọn isanwo ikọkọ dara si pupọ, dinku idagbasoke ti ipo afọwọsi, ati gbe Zcash si ikọkọ ti o ni aabo patapata lodi si awọn kọnputa kuatomu.",
-    "featuredSection": "Àwọn Àlàfo tó Wà",
-    "latestUpdates": "Àwọn Àtúnṣe Tẹ́lẹ̀",
-    "getInvolved": "Kọ́wọ́ Rẹ Dí Nínú Ọ̀ràn Náà",
-    "exploreEcosystem": "Ṣíṣàyẹ̀wò Àyíká",
-    "exploreZcash": "Ṣawari Zcash",
+    "heroTitle": "Welcome to ZecHub",
+    "heroSubtitle": "An open source education hub for Zcash",
+    "heroDescription": "Learn about Zcash privacy technology, explore interactive visualizers, and contribute to the ecosystem",
+    "description": "ZecHub is the community-driven education hub for Zcash (ZEC), a decentralized digital currency built for censorship-resistant, secure and private payments. Zcash uses advanced zero-knowledge cryptography to enable transactions whose validity can be verified without revealing sensitive financial information. In 2026 introduced the Ironwood shielded pool, formally verified using machine-checked mathematical proofs it guarantees balance integrity. Project Tachyon is developing a proposed next-generation shielded protocol designed to dramatically improve the scalability of private payments, reduce validator state growth and advance Zcash toward fully post-quantum secure privacy.",
+    "featuredSection": "Featured Resources",
+    "latestUpdates": "Latest Updates",
+    "getInvolved": "Get Involved",
+    "exploreEcosystem": "Explore the Ecosystem",
+    "exploreZcash": "Explore Zcash",
     "cards": {
       "startHere": {
-        "title": "Bẹ̀rẹ̀ Níbí",
-        "content": "Mọ ohun ti Zcash jẹ ati awọn ọran lilo ZEC"
+        "title": "Start Here",
+        "content": "Find out what Zcash is and ZEC use cases"
       },
       "pickWallet": {
-        "title": "Yan Àpamọ́ kan",
-        "content": "Awọn apamọwọ gba ọ laaye lati gba ati lo Zcash ni ikọkọ. Diẹ ninu tun ṣe atilẹyin awọn akọsilẹ ti a fi pamọ"
+        "title": "Pick a Wallet",
+        "content": "Wallets allow you to receive and spend Zcash privately. Some also support encrypted memos"
       },
       "resources": {
-        "title": "Awọn orisun Zcash",
-        "content": "Eyi ni awọn itọnisọna ti o ṣe iranlọwọ fun awọn olumulo lati ni oye Zcash Full Nodes, zk-SNARKs ati diẹ sii"
+        "title": "Zcash Resources",
+        "content": "Here are guides that help users understand Zcash Full Nodes, zk-SNARKs and more"
       }
     },
     "sections": {
       "whatIsZcash": {
-        "title": "Kí ni Zcash?",
-        "description": "O jẹ orisun ṣiṣi, blockchain ledger ti o ni eto idanimọ imọ-aini-imọ ti o dara julọ. O ṣe amọja ni fifunni ni ipele ti o ga julọ ti asiri nipasẹ eto idaniloju rẹ ti o tọju asiri ti metadata iṣowo. Ni ipilẹ rẹ, Zcash jẹ ohun-ini data aladani ti a gbe laisi igbanilaaye nigbati awọn iṣowo ba waye.",
-        "mainLink": "Kí ni Zcash?",
-        "techLink": "Ìmọ̀-ẹ̀rọ Zcash"
+        "title": "What is Zcash?",
+        "description": "It is an open-source, blockchain ledger that features a sophisticated zero-knowledge proving system. It specializes in offering a higher standard of privacy through its proving system preserving confidentiality of transaction metadata. At its core, Zcash is private data ownership that is permissionlessly transferred when transactions are made.",
+        "mainLink": "What is Zcash?",
+        "techLink": "Zcash Technology"
       },
       "zcashMe": {
         "title": "Zcash.me",
-        "description": "Zcash.Me jẹ́ ìwé-àkọsílẹ̀ tí ó wà fún gbogbo ènìyàn tí ó ní àwọn oníṣe Zcash tí ó ń fi ìsọfúnni ìdánilẹ́kọ̀ọ́ hàn, àwọn àkọlé-ìdíje, àti àwọn oníṣẹ́ tí wọ́n ti jẹ́rìí sí.",
-        "link": "Lọ sí Zcash.Me"
+        "description": "Zcash.Me is a public directory of Zcash users featuring private messaging, leaderboards, and verified users. Connect, explore, and interact with the Zcash community.",
+        "link": "Visit Zcash.Me"
       },
       "globalAmbassadors": {
-        "title": "Àwọn Aṣojú Àgbáyé Zcash",
-        "description": "Zcash Global Ambassadors jẹ awọn oludari agbegbe ti a ṣe iyasọtọ si igbega gbigba ati ẹkọ cryptocurrency ti o ni idojukọ asiri ni kariaye. Iṣẹ akanṣe aṣoju kọọkan fojusi lori kikọ imoye ati adehun laarin awọn agbegbe wọn.",
-        "link": "Mọ Àwọn Aṣojú Náà"
+        "title": "Zcash Global Ambassadors",
+        "description": "Zcash Global Ambassadors are community leaders dedicated to promoting privacy-focused cryptocurrency adoption and education worldwide. Each ambassador project focuses on building awareness and engagement within their respective regions.",
+        "link": "Meet the Ambassadors"
+      },
+      "visualizer": {
+        "title": "ZecHub Visualizer",
+        "description": "Interactive educational tools to understand Zcash privacy technology, infrastructure, and zero-knowledge proofs",
+        "link": "Open the Visualizer"
+      },
+      "zecMap": {
+        "title": "ZecMap",
+        "description": "ZecMap is a community-maintained world map of merchants, services and ATMs that accept Zcash. Find somewhere to spend ZEC near you, or add a business you know to help grow real-world adoption.",
+        "link": "Visit ZecMap"
       },
       "free2z": {
         "title": "Free2Z",
-        "description": "Free2Z jẹ́ ìkànnì àjọṣepọ̀ tí Zcash ń darí. pẹ̀lú àwọn ọrẹ ojú-ọ̀rẹ́, ètò pínpín owó-ìmọ̀, àwọn irinṣẹ́ ìṣèdá tó ti gòkè àgbà àti àwùjọ orí ayélujára ńlá kan.",
+        "description": "Free2Z is a social platform powered by Zcash. With peer-to-peer donations, a revenue sharing program, advanced creative tools and a massive online global community.",
         "link": "Free2Z"
       },
       "payWithZcash": {
-        "title": "Sanwó pẹ̀lú Zcash",
-        "description": "Oju opo wẹẹbu yii jẹ idahun si ibeere naa: Nibo ni MO ti le sanwo pẹlu Zcash? Awọn itọsọna jẹ ọfẹ lati lo. Awọn nkan ti a ṣe akojọ ni fun awọn idi alaye nikan, ati kii ṣe awọn ifọwọsi ti eyikeyi iru. Gbadun!",
-        "mainLink": "sanwó pẹ̀lú z. cash",
-        "mapLink": "SPEDN ì ì"
+        "title": "Pay with Zcash",
+        "description": "This website is an answer to the question: Where can I pay with Zcash? The directory is free to use. The items listed are for informational purposes only, and not endorsements of any kind. Enjoy!",
+        "mainLink": "paywithz.cash",
+        "mapLink": "SPEDN"
       },
       "hackathon": {
-        "description": "ZecHub Hackathon ti ọdun 2026 ti pari. Ṣawari awọn iṣẹ akanṣe ti a fi silẹ kọja Awọn amayederun, Awọn ere, FROST, Wiwọle Zcash, ati Akọọlẹ.",
-        "mainLink": "Wo awọn iṣẹ akanṣe",
-        "title": "Àkójọ ìwé ZecHub Hackathon"
-      },
-      "visualizer": {
-        "description": "Àwọn irinṣẹ́ ẹ̀kọ́ ìbánisọ̀rọ̀ láti lóye ìmọ̀ ẹ̀rọ ìpamọ́ Zcash, àwọn ètò ìṣiṣẹ́, àti àwọn ẹ̀rí zero-knowledge",
-        "link": "Ṣí Visualizer",
-        "title": "ZecHub Visualizer"
-      },
-      "zecMap": {
-        "description": "ZecMap jẹ́ máàpù àgbáyé tí àwùjọ ń tọ́jú, tí ó ní àwọn oníṣòwò, iṣẹ́ àti ATM tí wọ́n ń gba Zcash. Wá ibìkan tí o lè ná ZEC nítòsí rẹ, tàbí kí o fi iṣẹ́ tí o mọ̀ kún un láti ran ọ́ lọ́wọ́ láti mú kí ìgbàgbé ayé gidi dàgbà.",
-        "link": "Ṣabẹwo si ZecMap",
-        "title": "ZecMap"
+        "title": "ZecHub Hackathon Archive",
+        "description": "The 2026 ZecHub Hackathon has ended. Explore the projects submitted across Infrastructure, Games, FROST, Zcash Login, and Accounting.",
+        "mainLink": "View projects"
       }
     },
     "explore": {
-      "startHere": "Bẹrẹ níbí",
-      "tutorials": "Àwọn ẹ̀kọ́",
-      "usingZcash": "Lílo_Zcash",
-      "guides": "Àwọn ìwé atọ́nà",
+      "startHere": "Start_Here",
+      "tutorials": "Tutorials",
+      "usingZcash": "Using_Zcash",
+      "guides": "Guides",
       "zcashTech": "Zcash_Tech",
-      "organizations": "Àwọn àjọ Zcash_Organizations",
-      "community": "Zcash_Community ì í ì ë ¤",
-      "zkavClub": "ZKAV_Club (Àwùjọ àwọn òṣèré)",
-      "privacyTools": "Ìpamọ́_Àwọn irinṣẹ́",
-      "research": "Ìwádìí",
+      "organizations": "Zcash_Organizations",
+      "community": "Zcash_Community",
+      "zkavClub": "ZKAV_Club",
+      "privacyTools": "Privacy_Tools",
+      "research": "Research",
       "glossary": "Glossary_and_FAQs",
-      "contribute": "Ṣètìlẹyìn"
+      "contribute": "Contribute"
     }
   },
   "footer": {
@@ -537,32 +695,159 @@
       "items": {
         "Devices": {
           "Mobile": "**Mobile** túmọ̀ sí pé wàléètì náà ń ṣiṣẹ́ gẹ́gẹ́ bí áàpù lórí fọ́nù tàbí tábùlẹ́tì. Àwọn wàléètì alágbèéká sábà máa ń ṣe ìsopọ̀ nípasẹ̀ sèfà lightwallet dípò kí wọ́n tọ́jú gbogbo blockchain, èyí sì jẹ́ kí wọ́n rọrùn fún ìsanwó ojoojúmọ́.",
-          "Desktop": "**Desktop** túmọ̀ sí pé wàléètì náà ń ṣiṣẹ́ gẹ́gẹ́ bí áàpù lórí kọ̀m̀pútà. Gbàrà tí wàléètì náà bá yẹ, ó lè ṣe ìsopọ̀ pẹ̀lú node kíkún tàbí ó lè sopọ̀ mọ́ sèfà lightwallet."
+          "Desktop": "**Desktop** túmọ̀ sí pé wàléètì náà ń ṣiṣẹ́ gẹ́gẹ́ bí áàpù lórí kọ̀m̀pútà. Gbàrà tí wàléètì náà bá yẹ, ó lè ṣe ìsopọ̀ pẹ̀lú node kíkún tàbí ó lè sopọ̀ mọ́ sèfà lightwallet.",
+          "Hardware": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline.",
+          "Web": "**Web** means the wallet runs as a web app in a browser, so no software install is needed."
         },
         "Pools": {
           "Orchard": "**Orchard** ni àdúrà omi ààbò Zcash tí wọ́n ṣàgbékalẹ̀ ní NU5. Ó ń gbé àwọn ìṣòwò ààbò jáde pẹ̀lú àpẹẹrẹ àdúrà Orchard, àwọn wàléètì tó ń pèsè àwọn ẹ̀yà ààbò tuntun sì ń lò ó.",
-          "Transparent": "**Transparent** túmọ̀ sí pé wàléètì náà ń gba ZEC tó ṣe kedere, tí àwọn ìṣòwò rẹ̀ ń hàn lórí blockchain gbogbo ènìyàn. Àwọn adírẹ́sì tó ṣe kedere bẹ̀rẹ̀ pẹ̀lú `t` wọn kì í sì fi olùránṣẹ́, olùgbà, tàbí iye pamọ́."
+          "Transparent": "**Transparent** túmọ̀ sí pé wàléètì náà ń gba ZEC tó ṣe kedere, tí àwọn ìṣòwò rẹ̀ ń hàn lórí blockchain gbogbo ènìyàn. Àwọn adírẹ́sì tó ṣe kedere bẹ̀rẹ̀ pẹ̀lú `t` wọn kì í sì fi olùránṣẹ́, olùgbà, tàbí iye pamọ́.",
+          "Ironwood": "**Ironwood** is Zcash's newest shielded pool, where funds are private. It supersedes the earlier **Orchard** pool. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sapling": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sprout": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Penumbra Shielded": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn).",
+          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
         },
         "Wallet Support": {
-          "Unified Address": "**Unified Address** jẹ́ ọ̀nà adírẹ́sì Zcash tí ó lè ní àwọn olùgbà tí wọ́n fi ààbò bo àti àwọn tó ṣe kedere nínú adírẹ́sì kan. Àwọn wàléètì tó ń gba á lè lo olùgbà tó bá ìsanwó mu láìpadà ìbámu pẹ̀lú onírúurú adírẹ́sì."
+          "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types. See [Unified Addresses](https://zechub.wiki/using-zcash/unified-addresses).",
+          "Cold Signing": "**Cold Signing** – the wallet can sign transactions offline, without an internet connection.",
+          "Keystone": "**Keystone** – a hardware wallet made by Keystone that keeps your keys offline. Manage your wallet in the [Keystone web UI](https://keystonewallet.com).",
+          "Offline Signing": "**Offline Signing** – similar to cold signing; the private key never leaves the offline device.",
+          "Hardware": "**Hardware** – the wallet keeps your keys on a dedicated physical hardware device, keeping them offline and safe from malware.",
+          "Ledger": "**Ledger** – the wallet works with Ledger hardware wallets to keep your keys offline. See [Ledger Zcash](https://www.ledger.com/coin/wallet/zcash) for Zcash support.",
+          "UFVK": "**UFVK** (Unified Full Viewing Key) lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only": "**Watch-only** – the wallet can monitor an account's balances and transactions without holding the spending keys. This is useful for tracking a wallet you do not control.",
+          "12-Word Seed Phrase": "**12-Word Seed Phrase** – the wallet uses a 12-word recovery phrase to back up and restore your keys.",
+          "24-Word Seed Phrase": "**24-Word Seed Phrase** – the wallet uses a 24-word recovery phrase to back up and restore your keys.",
+          "Full Node": "**Full Node** – the wallet can run a full node, downloading and verifying the entire blockchain by itself.",
+          "MPC Vault": "**MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key.",
+          "Private Key": "**Private Key** – the wallet lets you import and manage your raw private keys directly.",
+          "Seed Phrase": "**Seed Phrase** – the wallet uses a recovery phrase to back up and restore your keys.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Spending Key": "**Spending Key** – the secret key that authorizes spending your shielded funds.",
+          "Viewing Keys": "**Viewing Keys** – keys that let you or a third party view an account's transactions without being able to spend. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Wallet Import": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet.",
+          "Leek": "**Leek** – a hardware wallet for Zcash that keeps your keys offline.",
+          "Self-Custody": "**Self-Custody** – you hold and control your own keys and funds, with no third party in control.",
+          "SafePal": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline.",
+          "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support.",
+          "Unified Full Viewing Key (UFVK)": "**Unified Full Viewing Key (UFVK)** – lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only Monitoring": "**Watch-only Monitoring** – the wallet can monitor an account's balances and transactions without holding the spending keys.",
+          "Watch-only Wallet": "**Watch-only Wallet** – the wallet can watch another wallet's activity without holding its spending keys."
         },
         "Features": {
-          "Automatic Shielding": "**Automatic Shielding** túmọ̀ sí pé wàléètì náà ń gbé ZEC tó ṣe kedere lọ sínú àdúrà omi ààbò fúnra rẹ̀. Èyí máa ń dín àkókò tí owó ń hàn lórí blockchain gbogbo ènìyàn kù, ṣùgbọ́n kò rọ́pò àwọn ọ̀nà ìpamọ́ tìrẹ."
+          "Automatic Shielding": "**Automatic Shielding** túmọ̀ sí pé wàléètì náà ń gbé ZEC tó ṣe kedere lọ sínú àdúrà omi ààbò fúnra rẹ̀. Èyí máa ń dín àkókò tí owó ń hàn lórí blockchain gbogbo ènìyàn kù, ṣùgbọ́n kò rọ́pò àwọn ọ̀nà ìpamọ́ tìrẹ.",
+          "Background Sync": "**Background Sync** – the wallet synchronises its address pool in the background, keeping balances up-to-date without user interaction.",
+          "NEAR Intents": "**NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps.",
+          "Pool Transfer": "**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Pool Transfers": "**Pool Transfers** – moving ZEC between the transparent and shielded pools. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "TEX Address": "**TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses).",
+          "Voting": "**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals.",
+          "AI Agent (MCP)": "**AI Agent (MCP)** – the wallet can be controlled by AI agents through the Model Context Protocol.",
+          "Address Book": "**Address Book** – the wallet lets you save and reuse your frequent recipient addresses.",
+          "Address Check": "**Address Check** – the wallet validates or double-checks addresses before sending to avoid mistakes.",
+          "Address Rotation": "**Address Rotation** – the wallet generates a fresh shielded address for each transaction to improve privacy.",
+          "Atomic Swaps": "**Atomic Swaps** – the wallet can swap ZEC for other assets without a trusted intermediary. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "CipherPay": "**CipherPay** – a payment feature that lets you pay for content and subscriptions with ZEC.",
+          "Command Line Interface": "**Command Line Interface** – the wallet offers a terminal interface for scripting and power users.",
+          "Cross-Chain Bridge": "**Cross-Chain Bridge** – the wallet can move assets between Zcash and other blockchains.",
+          "CrossPay": "**CrossPay** – a payment feature for paying online merchants with ZEC. See [CrossPay with Zashi](https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/) for details.",
+          "DApp Connections": "**DApp Connections** – the wallet can connect to and interact with decentralized applications.",
+          "Discord Bot": "**Discord Bot** – the wallet can be used through a Discord bot.",
+          "Encrypted Backup": "**Encrypted Backup** – the wallet backs up your data in an encrypted form.",
+          "Fiat Off-ramp": "**Fiat Off-ramp** – the wallet lets you convert ZEC into fiat currency.",
+          "Financial Insights": "**Financial Insights** – the wallet offers analytics on your balances and spending.",
+          "Flexa Payments": "**Flexa Payments** – the wallet works with Flexa for in-store and online retail payments. See [Flexa Payments](https://flexa.co/payments).",
+          "Gift Cards": "**Gift Cards** – the wallet lets you buy gift cards using ZEC.",
+          "I2P Support": "**I2P Support** – the wallet can route traffic through the I2P anonymity network.",
+          "Lending & Borrowing": "**Lending & Borrowing** – the wallet supports lending or borrowing assets.",
+          "Messenger": "**Messenger** – the wallet includes an encrypted messaging feature.",
+          "Multi Account": "**Multi Account** – the wallet supports multiple accounts.",
+          "Multi Coin": "**Multi Coin** – the wallet supports multiple cryptocurrencies besides ZEC.",
+          "Multisig": "**Multisig** – the wallet requires multiple signatures before funds can be spent.",
+          "Multisig - FROST": "**Multisig - FROST** – the wallet uses the FROST threshold signature scheme for multisig.",
+          "OHTTP": "**OHTTP** – the wallet uses Oblivious HTTP to hide request metadata from intermediaries.",
+          "Offline Signing": "**Offline Signing** – the wallet can sign transactions without exposing keys online.",
+          "P2P Payments": "**P2P Payments** – the wallet supports direct peer-to-peer payments.",
+          "P2P Trading": "**P2P Trading** – the wallet supports trading directly with other users.",
+          "Payment Request": "**Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris).",
+          "PepperSync": "**PepperSync** – a synchronization feature that protects your metadata while syncing.",
+          "QR Payments": "**QR Payments** – the wallet supports paying by scanning or showing QR codes.",
+          "RPC Interface": "**RPC Interface** – the wallet exposes a remote procedure call interface for developers.",
+          "Reproducible Build": "**Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source.",
+          "Shielded Memo": "**Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos).",
+          "Shielded Transactions": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions).",
+          "Shielded USDC": "**Shielded USDC** – the wallet supports a shielded (private) version of the USDC stablecoin.",
+          "Spend before Sync": "**Spend before Sync** – the wallet lets you spend before it has fully synced the blockchain.",
+          "Swaps": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "Testnet Support": "**Testnet Support** – the wallet can be used on the Zcash testnet for testing.",
+          "Tor Support": "**Tor Support** – the wallet can route traffic through the Tor network for privacy.",
+          "Transaction Export": "**Transaction Export** – the wallet can export your transaction history.",
+          "Wallet Recovery": "**Wallet Recovery** – the wallet can recover your funds from a recovery phrase.",
+          "X Tipping": "**X Tipping** – the wallet supports tipping on X (Twitter).",
+          "ZNS Names": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).",
+          "Hardware": "**Hardware** – the wallet works with a dedicated hardware wallet device for offline key storage.",
+          "Payment Links": "**Payment Links** – the wallet can generate shareable payment links that let someone pay a fixed amount.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Balance Chart": "**Balance Chart** – the wallet shows a chart of your balance over time.",
+          "Batch Payments": "**Batch Payments** – the wallet can send payments to multiple recipients in one transaction.",
+          "Local Node Support": "**Local Node Support** – the wallet can connect to and use your own local node.",
+          "Memo Viewing": "**Memo Viewing** – the wallet can read the encrypted memos attached to shielded transactions.",
+          "Passphrase Protection": "**Passphrase Protection** – the wallet supports an extra passphrase to protect your recovery phrase.",
+          "Secure Enclave": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.",
+          "Security Key Support": "**Security Key Support** – the wallet supports hardware security keys for signing.",
+          "Transaction History": "**Transaction History** – the wallet shows a full history of your transactions.",
+          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
         },
         "Source": {
           "Open Source": "**Open Source** túmọ̀ sí pé kóòdù orísun wàléètì náà wà ní gbangba fún àyẹ̀wò àti ìlò padà. Káàdì wàléètì náà máa ń so mọ́ ibi ìpamọ́ kóòdù tí wọ́n bá tọ́ka sí.",
           "Closed Source": "**Closed Source** túmọ̀ sí pé wọ́n kò tẹ kóòdù orísun wàléètì náà jáde fún àyẹ̀wò gbogbo ènìyàn. Síbẹ̀, o lè yẹ ojú-ìwé wàléètì náà àti àwọn àtúnyèwò olómìnira kí o tó lò ó."
+        },
+        "NU7": {
+          "Compatible": "**Compatible** – the wallet is compatible with the current Zcash network.",
+          "Not Ready": "**Not Ready** – the wallet does not yet support the latest Zcash network upgrade.",
+          "Not Verified": "**Not Verified** – the wallet's network upgrade support has not been assessed."
+        },
+        "Nym Mixnet": {
+          "Supported": "**Supported** – the wallet routes traffic through the Nym mixnet for enhanced privacy."
+        },
+        "Operating System": {
+          "Android": "**Android** – the wallet runs as an app on Android devices.",
+          "Browser": "**Browser** – the wallet runs as a web app inside a browser, so no install is needed.",
+          "Linux": "**Linux** – the wallet runs on Linux distributions.",
+          "Windows": "**Windows** – the wallet runs on the Windows operating system.",
+          "iOS": "**iOS** – the wallet runs as an app on iOS devices.",
+          "macOS": "**macOS** – the wallet runs on macOS.",
+          "Android (In Development)": "**Android (In Development)** – the Android app is not yet released; development is still in progress."
+        },
+        "Stage": {
+          "Beta": "**Beta** – features are functional but may still have bugs.",
+          "In Progress": "**In Progress** – development is ongoing, releases are irregular.",
+          "Not Ready": "**Not Ready** – the wallet does not yet meet the project’s readiness criteria.",
+          "Not Verified": "**Not Verified** – the wallet’s status has not been assessed.",
+          "Production": "**Production** – the wallet is actively maintained and released."
         }
+      },
+      "categories": {
+        "Devices": "Filter by the kind of device the wallet runs on. **Mobile** wallets run as an app on a phone or tablet, while **Desktop** wallets run as a program on a computer. Many wallets support more than one device.",
+        "Features": "Filter by optional features a wallet offers, such as voting, transparent exchange addresses, pool transfers or background sync.",
+        "NU7": "Filter by the wallet's support for Zcash network upgrades and compatibility, such as the Orchard pool introduced in NU5.",
+        "Nym Mixnet": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
+        "Operating System": "Filter by the operating system the wallet supports, such as Windows, macOS, Linux, Android or iOS. Pick one or several operating systems to see only wallets that run on them.",
+        "Pools": "Filter by the Zcash privacy pools a wallet can send and receive funds from. To learn more about pools, see [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). Note that the newer **Ironwood** pool supersedes the earlier **Orchard** pool.",
+        "Source": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
+        "Stage": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
+        "Wallet Support": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing."
       }
     }
   },
   "guides": {
-    "title": "Àwọn ìwé atọ́nà",
-    "description": "Awọn itọnisọna igbesẹ-ni-igbesẹ fun lilo Zcash",
-    "allGuides": "Gbogbo Àwọn Atọ́nà",
-    "beginner": "Olùbẹ̀rẹ̀",
-    "intermediate": "Àárín-àárín",
-    "advanced": "Àgbàṣe"
+    "title": "Guides",
+    "description": "Step-by-step guides for using Zcash",
+    "allGuides": "All Guides",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   },
   "tutorials": {
     "title": "Àwọn ẹ̀kọ́",
@@ -573,39 +858,39 @@
   },
   "dao": {
     "title": "ZecHub DAO",
-    "description": "Ìdarí tí a kò dá sí fún ZecHub",
-    "headerTitle": "ZecHub DAO & Ìdarí",
-    "headerDescription": "Ojú-iṣẹ́ ìkọ́nilẹ́kọ̀ọ́ tí a ṣí sílẹ̀ níbi tí àwọn ọmọ ìjọ ti ń fọwọ́sowọ́pọ̀ lórí dídá, àyẹ̀wò, àti gbígbé ìsọfúnni lárugẹ tí ó ń ṣètìlẹ́yìn fún ètò ìsálú ayé Zcash",
+    "description": "Decentralized governance for ZecHub",
+    "headerTitle": "ZecHub DAO & Governance",
+    "headerDescription": "An open source educational platform where community members collaborate on creating, validating, and promoting content that supports the Zcash ecosystem",
     "beliefs": [
-      "Ẹ̀tọ́ ẹ̀dá ni kéèyàn máa dá wà",
-      "Ẹ̀kọ́ yẹ kí ó jẹ́ ti àpapọ̀-ìmọ̀ àti wíwọlé káàkiri àgbáyé",
-      "Àwọn ọmọ ìjọ ní ẹ̀tọ́ láti gba ZEC ní ìdákọ́ńkọ́",
-      "Ìfọ̀rọ̀wéròpọ̀ kárí ayé ń mú àtúnṣe wá"
+      "Privacy is a human right",
+      "Education should be open-source and accessible worldwide",
+      "Community members have a right to earn ZEC privately",
+      "Global collaboration drives innovation"
     ],
     "features": [
       {
         "icon": "🛡️",
-        "title": "First Zcash Ecosystem DAO ì í ì ì ë ¤ì ' ì ì",
-        "description": "ZecHub jẹ́ aṣáájú-ọ̀nà ètò ìṣàkóso tí a kò pín sí ìkáwọ́ ní agbègbè Zcash, pẹ̀lú owó tí ó wà lábẹ́ ààbò Zcash fún ìpamọ́ tí ó pọ̀jù."
+        "title": "First Zcash Ecosystem DAO",
+        "description": "ZecHub is pioneering decentralized governance in the Zcash community, with funds held primarily within the Zcash shielded pool for maximum privacy."
       },
       {
         "icon": "🌍",
-        "title": "Ìfọwọ́sowọ́pọ̀ Lágbàáyé",
-        "description": "Àwọn Aṣojú Àgbáyé, àwọn ọmọ ẹgbẹ Ẹ̀bùn Ìjọ, àti àwọn ògbóǹkangí aráàlú darapọ̀ láti darí ọ̀nà tí ẹ̀kọ́ nípa Zcash àti Ẹ̀rọ Ìpamọ́ ní ń gbà."
+        "title": "Global Collaboration",
+        "description": "Global Ambassadors, Community Grants members, and community experts unite to guide the direction of Zcash and Privacy Technology education."
       },
       {
         "icon": "🔄",
-        "title": "Àlàfo SubDAO",
-        "description": "Ẹgbẹ eyikeyi le ṣẹda SubDAOs lati ṣe awọn iṣẹ akanṣe, ṣẹda awọn igbero, tabi beere fun isanpada Retroactive nipasẹ DAO DAO module."
+        "title": "SubDAO Framework",
+        "description": "Any group can create SubDAOs to form projects, create proposals, or request Retroactive Compensation via the DAO DAO module."
       }
     ],
-    "governanceDescription": "Gbogbo àwọn ìfilọ̀ DAO jẹ́ ti gbogbo ènìyàn àti ìmọ̀lára. Ẹnikẹ́ni lè dá àbá kan láti dìbò lé lórí. Láti ṣe ìtìlẹ́yìn fún ìmọ̀lẹ̀ láwùjọ, ZecHub DAO fi gbogbo àwọn ìfipèsè ìṣàkóso sínú Zcash Community Forum Zec Hub Governance thread.",
-    "membersTitle": "Àwọn ọmọ ẹgbẹ DAO",
-    "proposals": "Àwọn Àbá",
-    "vote": "Ìdìbò",
-    "createProposal": "Ṣẹda Àbá",
-    "activeProposals": "Àwọn Àmọ̀ràn Tó Wà Nílẹ̀",
-    "pastProposals": "Àwọn Àbá Tẹ́lẹ̀"
+    "governanceDescription": "All DAO proposals are public and transparent. Anyone can create a proposal to vote on. In support of community transparency, ZecHub DAO posts all governance proposals in the Zcash Community Forum ZecHub Governance thread.",
+    "membersTitle": "DAO Members",
+    "proposals": "Proposals",
+    "vote": "Vote",
+    "createProposal": "Create Proposal",
+    "activeProposals": "Active Proposals",
+    "pastProposals": "Past Proposals"
   },
   "newsletter": {
     "title": "Ìwé ìròyìn",
@@ -1248,24 +1533,24 @@
   },
   "developers": {
     "quickStart": {
-      "tableOfContents": "Àkópọ̀ Àwọn Ohun Tó Wà Nínú Ìwé Yìí",
-      "toc1": "1. Bí wọ́n ṣe ń gbé Zebrad",
+      "tableOfContents": "Table of Contents",
+      "toc1": "1. Installing Zebrad",
       "toc2": "2. Running zebrad",
-      "toc3": "3. Asopọmọ pẹlu lightwalletd",
-      "installingHeading": "1. Bí wọ́n ṣe ń gbé Zebrad",
+      "toc3": "3. Connecting with lightwalletd",
+      "installingHeading": "1. Installing Zebrad",
       "runningHeading": "2. Running zebrad",
-      "connectingHeading": "3. Asopọmọ pẹlu lightwalletd",
-      "systemRequirements": "Àwọn Ohun Tí Ètò Náà Ń Fẹ́",
-      "linux": "Àwọn Linux",
+      "connectingHeading": "3. Connecting with lightwalletd",
+      "systemRequirements": "System Requirements",
+      "linux": "Linux",
       "ubuntuDebian": "Ubuntu/Debian:",
-      "fromSource": "Orísun:",
+      "fromSource": "From Source:",
       "macos": "macOS",
-      "homebrew": "Oúnjẹ ilé:",
-      "windows": "Àwọn fèrèsé",
-      "importantNotes": "Àwọn Àkíyèsí Pàtàkì",
-      "nextSteps": "Àwọn Ìgbésẹ̀ Tó Máa Tẹ̀ Lé E",
-      "readyToBuild": "Ṣé O Ti Múra Tán Láti Bẹ̀rẹ̀?",
-      "needHelp": "Ṣé O Nílò Ìrànlọ́wọ́?"
+      "homebrew": "Homebrew:",
+      "windows": "Windows",
+      "importantNotes": "Important Notes",
+      "nextSteps": "Next Steps",
+      "readyToBuild": "Ready to Build?",
+      "needHelp": "Need Help?"
     }
   },
   "components": {
@@ -1379,162 +1664,347 @@
       "sub": "Wo ó, kí o sì tẹ̀lé e"
     }
   },
-  "homeLanding": {
-    "hero": {
-      "tagline": "Wiki àwùjọ fún kíkọ́ ẹ̀kọ́ nípa Zcash, lílo rẹ̀ àti kíkọ́ ohun tuntun pẹ̀lú rẹ̀.",
-      "openSource": "Orísun ṣíṣí",
-      "communityDriven": "Àwùjọ ló ń darí rẹ̀",
-      "educationHub": "Ibùdó ẹ̀kọ́ fún Zcash"
-    },
-    "featured": {
+  "myPath": {
+    "myPath": "Ona mi",
+    "closeMyPath": "Pa Ona Mi",
+    "pageActions": "Awọn iṣe oju-iwe Ona Mi",
+    "learningPaths": "Awọn ọna ikẹkọ",
+    "heading": "Wa ọna rẹ pẹlu Zcash.",
+    "intro": "Yan ọna kan, samisi awọn igbesẹ ti pari, ati fi awọn oju-iwe pamọ fun igbamiiran. Ilọsiwaju rẹ duro ni ẹrọ aṣawakiri yii.",
+    "privacy": "Ko si iroyin tabi asopọ apamọwọ nilo.",
+    "storageUnavailable": "Ibi ipamọ ẹrọ aṣawakiri ko si. Ilọsiwaju rẹ jẹ igba diẹ ati pe o le sọnu nigbati o ba lọ kuro ni wiwo yii.",
+    "currentPath": "Ona lọwọlọwọ",
+    "completeCount": "{done} ti {total} ti pari",
+    "progress": "{title} itesiwaju",
+    "continueStep": "Tesiwaju: {title}",
+    "completedPath": "O pari ọna yii. Yan ọna miiran lati tẹsiwaju ẹkọ.",
+    "completed": "Ti pari",
+    "markComplete": "Samisi ni pipe",
+    "resetConfirm": "Ilọsiwaju tunto fun {title}? Awọn oju-iwe ti o fipamọ yoo duro.",
+    "resetPath": "Tun ọna yii ṣe",
+    "allPaths": "Gbogbo awọn ọna",
+    "choosePath": "Yan ọna kan",
+    "stepCount": "{count} awọn igbesẹ",
+    "returnPath": "Pada si ọna",
+    "startPath": "Bẹrẹ ọna yii",
+    "completedCount": "{count} ti pari",
+    "savedPages": "Awọn oju-iwe ti a fipamọ",
+    "savedDescription": "Fi awọn oju-iwe wiki pamọ lati wa wọn lẹẹkansi nigbamii.",
+    "noSaved": "Ko si awọn oju-iwe ti o fipamọ sibẹsibẹ.",
+    "saveHint": "Lo Oju-iwe Fipamọ lakoko ti o n ṣawari wiki naa.",
+    "remove": "Yọ kuro",
+    "clearConfirm": "Ko gbogbo ilọsiwaju Ọna Mi kuro ati awọn oju-iwe ti o fipamọ lati ẹrọ aṣawakiri yii bi?",
+    "clearAll": "Ko gbogbo data Oju-ọna Mi kuro",
+    "headerProgress": "Ona Mi: {done} ti awọn igbesẹ {total} ti pari",
+    "homeHeading": "Kọ ẹkọ ni iyara tirẹ",
+    "homeProgress": "{done} ti {total} awọn igbesẹ ti pari",
+    "nextTitle": "Next: {title}",
+    "pathComplete": "Ona pari",
+    "homeIntro": "Yan ọna kan, tọpa ilọsiwaju rẹ, ati fi awọn oju-iwe pamọ fun igbamiiran.",
+    "continuePath": "Tẹsiwaju ọna rẹ",
+    "viewPath": "Wo ọna rẹ",
+    "explorePaths": "Ṣawari awọn ipa ọna ẹkọ",
+    "stepPosition": "Igbesẹ {current} ti {total}",
+    "keepPage": "Jeki oju-iwe yii fun igbamiiran",
+    "saved": "Ti fipamọ",
+    "savePage": "Fi oju-iwe pamọ",
+    "paths": {
       "learn": {
-        "title": "Kọ́ ẹ̀kọ́",
-        "description": "Kí ni Zcash, báwo ni ìpamọ́ rẹ̀ ṣe ń ṣiṣẹ́, àti ibo ni o ti lè bẹ̀rẹ̀.",
-        "links": {
-          "first": "Ìtọ́sọ́nà fún olùlò tuntun",
-          "second": "Kí ni Zcash?",
-          "third": "Àwọn àtúnṣe nẹ́tíwọ́ọ̀kì"
-        }
-      },
-      "wallet": {
-        "title": "Yan àpamọ́ owó kan",
-        "description": "Àpamọ́ owó jẹ́ kí o gba ZEC kí o sì ná a ní ìkọ̀kọ̀.",
-        "links": {
-          "first": "Gbogbo àwọn àpamọ́ owó",
-          "second": "Àwọn àpamọ́ owó alágbèéká",
-          "third": "Àwọn àpamọ́ owó ẹ̀rọ"
-        }
+        "title": "Kọ ẹkọ Zcash",
+        "audience": "Tuntun si Zcash",
+        "description": "Kọ ẹkọ awọn ipilẹ ti Zcash, aṣiri owo, ati nẹtiwọọki.",
+        "steps": [
+          {
+            "title": "Àwọn Ìpìlẹ̀ Zcash",
+            "description": "Kọ ẹkọ kini Zcash ati ZEC jẹ."
+          },
+          {
+            "title": "Atọ́nà Olùṣàmúlò Tuntun Zcash",
+            "description": "Bẹrẹ pẹlu itọsọna olumulo Zcash."
+          },
+          {
+            "title": "Àwọn Àpò Ìye Zcash",
+            "description": "Kọ ẹkọ nipa asiri iṣowo iṣowo Zcash."
+          },
+          {
+            "title": "Àwọn Ìmúdàgbàsókè Nẹ́tíwọ́ọ̀kì Zcash",
+            "description": "Wo bi Zcash ti wa."
+          },
+          {
+            "title": "Eto imulo owo",
+            "description": "Ni oye ipese ati ipinfunni ZEC."
+          },
+          {
+            "title": "Tani o le wo isanwo kan?",
+            "description": "Ye ohun ti o yatọ si eniyan le ri."
+          },
+          {
+            "title": "Awọn ọna lati lo ZEC",
+            "description": "Ṣawari awọn lilo ti o wulo fun Zcash."
+          }
+        ]
       },
       "use": {
-        "title": "Lo ZEC",
-        "description": "Gba ZEC, fi ránṣẹ́, kí o sì wá àwọn ibi tí wọ́n ti ń gbà á.",
-        "links": {
-          "first": "Rírà ZEC",
-          "second": "Àwọn ìdúnàádúrà",
-          "third": "Àwọn ibi láti ná ZEC"
-        }
+        "title": "Lo Zcash ni ikọkọ",
+        "audience": "Ṣetan lati lo ZEC",
+        "description": "Ṣawari awọn apamọwọ, awọn iṣowo ati awọn yiyan ti o ni ipa lori aṣiri.",
+        "steps": [
+          {
+            "title": "Lílò ZEC, ní ìdákọ̀kọ́",
+            "description": "Kọ ẹkọ bi o ṣe le lo ZEC ni ikọkọ."
+          },
+          {
+            "title": "Ṣawari awọn apamọwọ",
+            "description": "Ṣe afiwe awọn apamọwọ ati awọn ẹya wọn."
+          },
+          {
+            "title": "Gbígba Zcash",
+            "description": "Kọ ẹkọ nipa awọn ọna lati gba ZEC."
+          },
+          {
+            "title": "Awọn iṣowo",
+            "description": "Kọ ẹkọ bii awọn iṣowo Zcash ṣe n ṣiṣẹ."
+          },
+          {
+            "title": "Àwọn Àpò Ìye Zcash",
+            "description": "Kọ ẹkọ bii Zcash ṣe aabo fun aṣiri idunadura."
+          },
+          {
+            "title": "Awọn adirẹsi isokan",
+            "description": "Loye awọn adirẹsi ti a lo lati gba Zcash."
+          },
+          {
+            "title": "Awọn akọsilẹ idabobo",
+            "description": "Kọ ẹkọ bi awọn akọsilẹ ṣe n ṣiṣẹ ni awọn sisanwo idabobo."
+          },
+          {
+            "title": "Awọn owo ti n bọlọwọ pada",
+            "description": "Kọ ẹkọ nipa imularada apamọwọ ati awọn afẹyinti."
+          }
+        ]
       },
       "build": {
-        "title": "Kọ́ nǹkan",
-        "description": "Àwọn ohun àmúṣọrọ̀ àti irinṣẹ́ fún olùgbéejáde, àti àwọn ọ̀nà láti ṣètìlẹ́yìn fún wiki náà.",
-        "links": {
-          "first": "Àwọn Olùgbéejáde",
-          "second": "Zcash Devtool",
-          "third": "Ṣètìlẹyìn"
-        }
-      }
-    },
-    "start": {
-      "title": "Bẹ̀rẹ̀ Níbí",
-      "subtitle": "Ṣé o ṣẹ̀ṣẹ̀ mọ Zcash? Bẹ̀rẹ̀ pẹ̀lú àwọn mẹ́rin wọ̀nyí."
-    },
-    "videos": {
-      "title": "Wo fídíò",
-      "pinnedDescription": "Ọ̀nà kúkúrú fún àwọn olùbẹ̀rẹ̀, ní ìtẹ̀léra.",
-      "latestDescription": "Àwọn ohun tó ṣẹ̀ṣẹ̀ jáde lórí ikanni ZecHub.",
-      "allVideos": "Gbogbo àwọn fídíò",
-      "previous": "Àwọn fídíò tó ṣáájú",
-      "next": "Àwọn fídíò tó tẹ̀lé",
-      "play": "Mu {title} ṣiṣẹ́",
-      "step": "Ìgbésẹ̀ {number}"
-    },
-    "explore": {
-      "title": "Ṣàwárí sí i",
-      "subtitle": "Àwọn ìwé atọ́sọ́nà, ìwádìí, irinṣẹ́ àti àwùjọ Zcash tó gbòòrò."
-    },
-    "groups": {
-      "deeper": {
-        "title": "Kọ́ sí i ní ìjìnlẹ̀",
-        "subtitle": "Àwọn ẹ̀kọ́, ìwé atọ́sọ́nà àti ìwádìí fún ìgbà tí o bá fẹ́ àlàyé sí i."
-      },
-      "tools": {
-        "title": "Àwọn irinṣẹ́ láti dán wò",
-        "subtitle": "Àwọn irinṣẹ́ ìbánisọ̀rọ̀ àti àkójọ ojúlé tí a kọ́ ní àyíká Zcash."
-      },
-      "community": {
-        "title": "Àwùjọ àti àwọn àjọ",
-        "subtitle": "Àwọn ènìyàn àti ẹgbẹ́ tó ń ṣe àtìlẹ́yìn fún àyíká Zcash."
-      }
-    },
-    "items": {
-      "tutorials": {
-        "title": "Àwọn ẹ̀kọ́",
-        "description": "Àwọn ẹ̀kọ́ fídíò ní ìgbésẹ̀-ní-ìgbésẹ̀"
-      },
-      "guides": {
-        "title": "Àwọn ìwé atọ́nà",
-        "description": "Àwọn node, irinṣẹ́, DeFi àti bẹ́ẹ̀ bẹ́ẹ̀ lọ"
-      },
-      "tech": {
-        "title": "Ìmọ̀-ẹ̀rọ Zcash",
-        "description": "zk-SNARKs àti ìlànà náà"
-      },
-      "research": {
-        "title": "Ìwádìí",
-        "description": "Àwọn àpilẹ̀kọ àti ìwádìí nípa Zcash"
-      },
-      "privacy": {
-        "title": "Àwọn irinṣẹ Ìpamọ́",
-        "description": "Àwọn irinṣẹ́ tó ń ràn ọ́ lọ́wọ́ láti dáàbò bo ìpamọ́ rẹ"
-      },
-      "glossary": {
-        "title": "Àkójọ ọ̀rọ̀ àti FAQs",
-        "description": "Àwọn ìdáhùn kíákíá àti ìtumọ̀ ọ̀rọ̀"
-      },
-      "visualizer": {
-        "description": "Àwọn irinṣẹ́ ìbánisọ̀rọ̀ láti lóye ìmọ̀ ẹ̀rọ ìpamọ́ Zcash."
-      },
-      "map": {
-        "description": "Máàpù àwọn oníṣòwò àti ATM tí wọ́n ń gba Zcash, tí àwùjọ ń tọ́jú."
-      },
-      "pay": {
-        "description": "Àkójọ ibi tí o ti lè sanwó pẹ̀lú ZEC láìsan owó."
-      },
-      "organizations": {
-        "title": "Àwọn àjọ",
-        "description": "ZODL, Zcash Foundation, ZCG àti àwọn mìíràn"
-      },
-      "community": {
-        "title": "Àwùjọ",
-        "description": "Àwọn ìjápọ̀, búlọọ̀gì, iṣẹ́ àkànṣe àti aṣojú"
-      },
-      "ambassadors": {
-        "title": "Àwọn Aṣojú Àgbáyé Zcash",
-        "description": "Àwọn aṣáájú àwùjọ tó ń gbé ẹ̀kọ́ nípa Zcash lárugẹ kárí ayé."
-      },
-      "hackathon": {
-        "title": "Àpamọ́ ZecHub Hackathon",
-        "description": "Àwọn iṣẹ́ àkànṣe tí a fi sílẹ̀ fún ZecHub Hackathon ti 2026."
-      }
-    },
-    "involved": {
-      "title": "Kópa",
-      "subtitle": "Darapọ̀ mọ́ DAO, bá àwùjọ pàdé, kí o sì ran wa lọ́wọ́ láti kọ́ wiki náà.",
-      "dao": {
-        "description": "Bí ZecHub ṣe ń ṣe ìpinnu, àti àwọn àbá tí ìdìbò ṣí sílẹ̀ fún.",
-        "meet": "Mọ DAO",
-        "proposals": "Wo àwọn àbá"
-      },
-      "community": {
-        "title": "Darapọ̀ mọ́ àwùjọ",
-        "description": "Bá àwọn olùlò Zcash mìíràn sọ̀rọ̀, kí o sì máa tọ́pa ohun tí ZecHub ń ṣe.",
-        "discord": "Darapọ̀ mọ́ Discord"
+        "title": "Kọ pẹlu Zcash",
+        "audience": "Awọn olupilẹṣẹ",
+        "description": "Wa awọn orisun imọ-ẹrọ ati awọn irinṣẹ lati bẹrẹ kikọ.",
+        "steps": [
+          {
+            "title": "Olùgbéejáde oro",
+            "description": "Wa awọn orisun idagbasoke Zcash."
+          },
+          {
+            "title": "Developer awọn ọna ibere",
+            "description": "Bẹrẹ pẹlu awọn irinṣẹ idagbasoke Zcash."
+          },
+          {
+            "title": "Ọpa Devọl Zcash",
+            "description": "Kọ ẹkọ bi o ṣe le lo Zcash Devtool."
+          },
+          {
+            "title": "Zcash visualizers",
+            "description": "Ṣawari awọn iworan Zcash ibaraenisepo."
+          },
+          {
+            "title": "Zcash testnet",
+            "description": "Ṣawari nẹtiwọki kan fun idanwo awọn ohun elo."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "Ṣabẹwo itọsọna idagbasoke JavaScript."
+          },
+          {
+            "title": "Awọn apa ati titọka",
+            "description": "Kọ ẹkọ nipa ipade RPC ati titọka blockchain."
+          }
+        ]
       },
       "contribute": {
-        "title": "Ran wa lọ́wọ́ láti kọ́ ZecHub",
-        "description": "Àwùjọ ló ń darí ZecHub. Fi àkóónú kún un tàbí gba iṣẹ́ tó ní ẹ̀bùn.",
-        "action": "Ṣètìlẹyìn",
-        "support": "Ṣe àtìlẹ́yìn fún iṣẹ́ àkànṣe náà"
+        "title": "Ṣe alabapin si ZecHub",
+        "audience": "awujo olùkópa",
+        "description": "Kọ ẹkọ bii agbegbe ṣe n ṣiṣẹ ati ibiti o ti le ṣe iranlọwọ.",
+        "steps": [
+          {
+            "title": "Kí ni ZecHub?",
+            "description": "Kọ ẹkọ nipa ZecHub ati iṣẹ apinfunni rẹ."
+          },
+          {
+            "title": "Ran lọwọ lati kọ ZecHub",
+            "description": "Ṣawari awọn ọna lati ṣe alabapin."
+          },
+          {
+            "title": "Ṣe àfikún sí ZecHub",
+            "description": "Loye iṣan-iṣẹ ilowosi."
+          },
+          {
+            "title": "Atọ́nà Ọ̀nà Ìmúlò ZecHub",
+            "description": "Kọ ẹkọ awọn apejọ akoonu ti agbegbe."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "Ṣawari bi agbegbe ZecHub ṣe ṣeto."
+          },
+          {
+            "title": "Zecly osẹ",
+            "description": "Kọ ẹkọ nipa iwe iroyin agbegbe."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Asiri kọja awọn sisanwo",
+        "audience": "Awọn akẹkọ ikọkọ",
+        "description": "Loye hihan idunadura ati awọn irinṣẹ ti o ṣe atilẹyin aṣiri lojoojumọ.",
+        "steps": [
+          {
+            "title": "Tani o le wo isanwo kan?",
+            "description": "Kọ ẹkọ kini alaye sisanwo le han."
+          },
+          {
+            "title": "Dina hihan oluwakiri",
+            "description": "Loye kini data blockchain ti gbogbo eniyan le ṣafihan."
+          },
+          {
+            "title": "Wiwo awọn bọtini",
+            "description": "Ye yiyan pinpin ti idunadura alaye."
+          },
+          {
+            "title": "Awọn ojiṣẹ to ni aabo",
+            "description": "Ṣawari awọn irinṣẹ fun ibaraẹnisọrọ aladani."
+          },
+          {
+            "title": "Awọn aṣawakiri wẹẹbu",
+            "description": "Kọ ẹkọ nipa awọn yiyan aṣiri aṣawakiri."
+          },
+          {
+            "title": "VPN ati dVPN",
+            "description": "Ṣawari awọn irinṣẹ aṣiri nẹtiwọki ati awọn iṣowo wọn."
+          },
+          {
+            "title": "PGP ìsekóòdù",
+            "description": "Kọ ẹkọ nipa fifi ẹnọ kọ nkan ati fowo si awọn ifiranṣẹ."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Bawo ni Zcash ṣiṣẹ",
+        "audience": "Awọn akẹkọ imọ-ẹrọ",
+        "description": "Lọ jinle sinu awọn iṣowo idabobo, cryptography, awọn apa ati iwadii ilana.",
+        "steps": [
+          {
+            "title": "Awọn ipilẹ Zcash",
+            "description": "Ṣe iwadi awọn ipilẹ ti awọn iṣowo idaabobo."
+          },
+          {
+            "title": "Awọn iṣẹ Hash",
+            "description": "Kọ ẹkọ bulọọki ile cryptographic kan."
+          },
+          {
+            "title": "Awọn ẹri imọ-odo",
+            "description": "Ṣawari awọn ẹri ti a lo fun awọn iṣowo idabobo."
+          },
+          {
+            "title": "Awọn apa kikun",
+            "description": "Kọ ẹkọ bii awọn apa ṣe kopa ninu nẹtiwọọki."
+          },
+          {
+            "title": "Awọn apa ina apamọwọ",
+            "description": "Ṣawari awọn amayederun ti a lo nipasẹ awọn apamọwọ ina."
+          },
+          {
+            "title": "Ijẹrisi deede",
+            "description": "Ṣawari bi aabo ilana ṣe le rii daju."
+          },
+          {
+            "title": "Awọn iṣagbega nẹtiwọki",
+            "description": "Tẹle itan-akọọlẹ ti awọn iyipada ilana."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash ni aye gidi",
+        "audience": "Awọn lilo ojoojumọ",
+        "description": "Ṣawari awọn sisanwo, awọn ẹbun, awọn olupilẹṣẹ ati awọn oju iṣẹlẹ ikọkọ ti o wulo.",
+        "steps": [
+          {
+            "title": "Zcash lilo igba",
+            "description": "Bẹrẹ pẹlu akopọ awọn ọna lati lo ZEC."
+          },
+          {
+            "title": "Awọn sisanwo oniṣowo",
+            "description": "Ṣawari gbigba Zcash bi oniṣowo kan."
+          },
+          {
+            "title": "Awọn ẹbun aladani",
+            "description": "Kọ ẹkọ nipa gbigba awọn ẹbun aabo."
+          },
+          {
+            "title": "Freelancer ìpamọ",
+            "description": "Ṣawakiri iṣeto aṣiri kan fun awọn alamọdaju."
+          },
+          {
+            "title": "Asiri onise iroyin",
+            "description": "Ṣawakiri iṣeto aṣiri fun awọn oniroyin."
+          },
+          {
+            "title": "Ẹlẹda ati awọn italologo",
+            "description": "Ṣawari awọn irinṣẹ fun awọn olupilẹṣẹ ati awọn alatilẹyin."
+          },
+          {
+            "title": "Awọn ibeere sisanwo",
+            "description": "Kọ ẹkọ bii awọn ọna asopọ ibeere isanwo ṣe n ṣiṣẹ."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash awujo ati isejoba",
+        "audience": "Awọn akẹkọ agbegbe",
+        "description": "Ṣawari awọn ajo, igbeowosile ati awọn eniyan ti n ṣatunṣe ilolupo.",
+        "steps": [
+          {
+            "title": "Bawo ni Zcash ti ṣeto",
+            "description": "Pade awọn ẹgbẹ ti n ṣiṣẹ lori Zcash."
+          },
+          {
+            "title": "Owo idagbasoke",
+            "description": "Kọ ẹkọ bii idagbasoke nẹtiwọki ṣe n ṣe inawo."
+          },
+          {
+            "title": "Igbeowo ati isejoba",
+            "description": "Ye isejoba ati igbeowosile ni ilolupo."
+          },
+          {
+            "title": "Community Advisory nronu",
+            "description": "Kọ ẹkọ nipa igbimọ imọran agbegbe."
+          },
+          {
+            "title": "Agbegbe ise agbese",
+            "description": "Ṣe afẹri awọn iṣẹ akanṣe ilolupo."
+          },
+          {
+            "title": "Arborist awọn ipe",
+            "description": "Wa awọn ijiroro agbegbe imọ-ẹrọ."
+          },
+          {
+            "title": "Ṣe alabapin si ZecHub",
+            "description": "Wa awọn ọna lati ṣe iranlọwọ fun agbegbe ẹkọ."
+          }
+        ]
       }
     },
-    "stats": {
-      "circulation": "Iye owó tó wà ní ìyíká",
-      "shielded": "Iye owó tí a fi ààbò bo",
-      "blocks": "Gíga bulọọki",
-      "maxSupply": "{percentage}% nínú iye tó pọ̀ jù lọ, 21M",
-      "maxSupplyAria": "{percentage}% nínú iye owó tó pọ̀ jù lọ, 21 mílíọ̀nù",
-      "shieldedShare": "{percentage}% nínú iye owó tó wà ní ìyíká",
-      "latestBlock": "Bulọọki tó ṣẹ̀ṣẹ̀ dé lórí mainnet Zcash"
-    }
+    "tryNextPath": "Gbiyanju ona miiran: {title}",
+    "exploreWiki": "Ye ni kikun wiki",
+    "exploreWikiDescription": "Jeki kikọ ẹkọ pẹlu gbogbo awọn koko-ọrọ ati awọn oju-iwe ni ipilẹ oye.",
+    "previous": "Ti tẹlẹ",
+    "next": "Itele",
+    "previousPaths": "Awọn ọna ti tẹlẹ",
+    "nextPaths": "Awọn ọna atẹle",
+    "stepPages": "Awọn oju-iwe igbesẹ",
+    "pageOf": "Oju-iwe {page} ti {total}",
+    "consentCancel": "Cancel",
+    "consentDetails": "If you choose to save, your path, completed steps and saved pages stay in this browser. Anyone using this browser profile may be able to see them. You can clear them at any time.",
+    "consentIntro": "Follow a learning path, mark steps complete, and save pages. My Path does not send your progress to ZecHub.",
+    "consentMemory": "Continue without saving keeps progress only until you refresh or close this page. Any previously saved My Path data in this browser will be removed.",
+    "consentNoSave": "Continue without saving",
+    "consentSave": "Save on this browser",
+    "consentTitle": "How My Path works"
   }
 }

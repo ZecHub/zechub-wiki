@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-30T02:09:22.978Z",
-  "filesScanned": 249,
-  "linksFound": 4628,
-  "uniqueExternalChecked": 1703,
-  "retriedAfterNetworkFailure": 34,
+  "generatedAt": "2026-12-07T17:14:19.087Z",
+  "filesScanned": 253,
+  "linksFound": 4730,
+  "uniqueExternalChecked": 1750,
+  "retriedAfterNetworkFailure": 32,
   "allowlistEntries": 6,
   "totals": {
-    "dns": 2,
-    "broken": 11,
+    "dns": 3,
+    "broken": 8,
     "route": 2,
-    "asset": 0,
-    "tls": 1,
+    "asset": 3,
+    "tls": 2,
     "timeout": 0,
-    "error": 9,
+    "error": 7,
     "invalid": 0,
-    "blocked": 194,
-    "redirect": 219,
-    "duplicate": 332,
-    "revived": 2
+    "blocked": 198,
+    "redirect": 217,
+    "duplicate": 333,
+    "revived": 0
   },
-  "serious": 15,
+  "serious": 16,
   "findings": [
     {
       "kind": "dns",
@@ -38,13 +38,12 @@
       "detail": "ENOTFOUND"
     },
     {
-      "kind": "broken",
-      "url": "https://z.cash/investors/",
-      "file": "site/Glossary_and_FAQs/Zcash_Library.md",
-      "line": 92,
+      "kind": "dns",
+      "url": "https://www.zallet.io/",
+      "file": "site/Zcash_Tech/Zallet.md",
+      "line": 203,
       "alsoIn": 0,
-      "status": 520,
-      "detail": "HTTP 520"
+      "detail": "ENOTFOUND"
     },
     {
       "kind": "broken",
@@ -57,12 +56,12 @@
     },
     {
       "kind": "broken",
-      "url": "https://zfnd.org/zebra-2-3-0-release/",
-      "file": "site/guides/Migration_Guide_Zcashd_To_Zebrad_Zallet.md",
-      "line": 60,
+      "url": "https://www.imf.org/en/about",
+      "file": "site/Research/Navigating_the_Central_Bank_Digital_Currency.md",
+      "line": 104,
       "alsoIn": 0,
-      "status": 520,
-      "detail": "HTTP 520"
+      "status": 404,
+      "detail": "HTTP 404"
     },
     {
       "kind": "broken",
@@ -111,24 +110,6 @@
     },
     {
       "kind": "broken",
-      "url": "https://github.com/ZcashFoundation/zinder/blob/main/docs/architecture/indexer-wallet-boundary.md",
-      "file": "site/Zcash_Tech/Zinder.md",
-      "line": 133,
-      "alsoIn": 0,
-      "status": 404,
-      "detail": "HTTP 404"
-    },
-    {
-      "kind": "broken",
-      "url": "https://github.com/ZcashFoundation/zinder/blob/main/docs/runbooks/deploying-wallet-serving.md",
-      "file": "site/Zcash_Tech/Zinder.md",
-      "line": 134,
-      "alsoIn": 0,
-      "status": 404,
-      "detail": "HTTP 404"
-    },
-    {
-      "kind": "broken",
       "url": "https://zcashesp.com/zcast/",
       "file": "site/Zero_to_Zero_Knowledge/Podcasts/Zcast_Podcast.md",
       "line": 7,
@@ -151,6 +132,35 @@
       "detail": "no file at site/Zcash_Tech/Zcash_Monetary_Policy.md"
     },
     {
+      "kind": "asset",
+      "url": "/content-images/wallets/Cupcake",
+      "file": "site/Using_Zcash/Wallets.md",
+      "line": 583,
+      "detail": "not found in zechub-wiki/public"
+    },
+    {
+      "kind": "asset",
+      "url": "/content-images/wallets/Wizard",
+      "file": "site/Using_Zcash/Wallets.md",
+      "line": 596,
+      "detail": "not found in zechub-wiki/public"
+    },
+    {
+      "kind": "asset",
+      "url": "/content-images/wallets/shapeshift.webp",
+      "file": "site/Using_Zcash/Wallets.md",
+      "line": 609,
+      "detail": "not found in zechub-wiki/public"
+    },
+    {
+      "kind": "tls",
+      "url": "https://swarb.co.uk/miller-v-race-1758/",
+      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "line": 84,
+      "alsoIn": 0,
+      "detail": "CERT_HAS_EXPIRED"
+    },
+    {
       "kind": "tls",
       "url": "https://blog.infura.io/post/an-introduction-to-ipfs",
       "file": "site/ZFAV_Club/Guides_for_Creators/Publish_Site_on_IPFS.md",
@@ -163,14 +173,6 @@
       "url": "https://zavax-oracle.red.dev/",
       "file": "site/guides/Avalanche_RedBridge.md",
       "line": 18,
-      "alsoIn": 0,
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "kind": "error",
-      "url": "https://dark.fi/",
-      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
-      "line": 88,
       "alsoIn": 0,
       "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
@@ -197,14 +199,6 @@
       "line": 162,
       "alsoIn": 0,
       "detail": "UND_ERR_SOCKET"
-    },
-    {
-      "kind": "error",
-      "url": "https://dark.fi/book/arch/arch.html",
-      "file": "site/Zcash_Tech/Halo.md",
-      "line": 99,
-      "alsoIn": 0,
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "kind": "error",
@@ -286,15 +280,6 @@
     },
     {
       "kind": "blocked",
-      "url": "https://www.mayaprotocol.com/ecosystem#user-interfaces/",
-      "file": "site/Glossary_and_FAQs/Zcash_Library.md",
-      "line": 44,
-      "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
-    },
-    {
-      "kind": "blocked",
       "url": "https://www.coindesk.com/indices/zcx/",
       "file": "site/Glossary_and_FAQs/Zcash_Library.md",
       "line": 89,
@@ -322,12 +307,21 @@
     },
     {
       "kind": "blocked",
-      "url": "https://dash.cloudflare.com/",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "line": 557,
+      "url": "https://3xpl.com/zcash",
+      "file": "site/guides/Blockchain_Explorers.md",
+      "line": 75,
       "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/guides/BTCPayServer_Zcash_Plugin.md",
+      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
     },
     {
       "kind": "blocked",
@@ -385,7 +379,7 @@
     },
     {
       "kind": "blocked",
-      "url": "https://github.com/henryquincy/zechub/edit/main/site/guides/Raspberry_pi_4_Zebra_Node.md",
+      "url": "https://github.com/zechub/zechub/edit/main/site/guides/Raspberry_pi_4_Zebra_Node.md",
       "file": "site/guides/Raspberry_pi_4_Zebra_Node.md",
       "line": 1,
       "alsoIn": 0,
@@ -412,6 +406,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/guides/Thus_Spoke_Zakura_Local.md",
+      "file": "site/guides/Thus_Spoke_Zakura_Local.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/guides/Using_ZEC_in_DeFi.md",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
       "line": 1,
@@ -421,27 +424,9 @@
     },
     {
       "kind": "blocked",
-      "url": "https://www.mayaprotocol.com/blog-maya-academy/zcash-integrates-maya",
-      "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 27,
-      "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
-    },
-    {
-      "kind": "blocked",
-      "url": "https://www.templarfi.org/",
-      "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 123,
-      "alsoIn": 0,
-      "status": 429,
-      "detail": "HTTP 429"
-    },
-    {
-      "kind": "blocked",
       "url": "https://markets.morpho.org/fixed",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 261,
+      "line": 259,
       "alsoIn": 0,
       "status": 429,
       "detail": "HTTP 429"
@@ -450,7 +435,7 @@
       "kind": "blocked",
       "url": "https://matcha.xyz/",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 297,
+      "line": 295,
       "alsoIn": 0,
       "status": 429,
       "detail": "HTTP 429"
@@ -459,7 +444,7 @@
       "kind": "blocked",
       "url": "https://matcha.xyz/swap/base/0xb2000000000000000000008501b13360000cb2ec?buyAddress=0xb2000000000000000000008501b13360000cb2ec&buyChain=8453&sellAddress=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&sellChain=8453",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 309,
+      "line": 307,
       "alsoIn": 0,
       "status": 429,
       "detail": "HTTP 429"
@@ -522,6 +507,15 @@
       "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/guides/Zcash_Improvement_Proposals.md",
       "file": "site/guides/Zcash_Improvement_Proposals.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/guides/Zcash_NixOS.md",
+      "file": "site/guides/Zcash_NixOS.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
@@ -778,6 +772,33 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Start_Here/Fungibility_Explained_Simply.md",
+      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://www.coindesk.com/policy/2022/08/09/someone-is-trolling-celebs-by-sending-eth-from-tornado-cash/",
+      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "line": 85,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://www.theblock.co/post/163586/aave-says-on-chain-wallet-address-censorship-will-require-dao-consensus",
+      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "line": 86,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
     },
     {
       "kind": "blocked",
@@ -1075,6 +1096,15 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://veritaglobal.net/Poolin",
+      "file": "site/Using_Zcash/Zcash_Mining_Pools.md",
+      "line": 81,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
     },
     {
       "kind": "blocked",
@@ -1555,7 +1585,7 @@
     },
     {
       "kind": "blocked",
-      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Outgoing_Viewing_Keys.md",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Outgoing_View_Keys.md",
       "file": "site/Zcash_Tech/Outgoing_View_Keys.md",
       "line": 1,
       "alsoIn": 0,
@@ -1852,6 +1882,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://claude.ai/",
+      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
+      "line": 19,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
       "url": "https://imgnai.com/",
       "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
       "line": 33,
@@ -1882,15 +1921,6 @@
       "url": "https://www.midjourney.com/app/rank-pairs/",
       "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
       "line": 49,
-      "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
-    },
-    {
-      "kind": "blocked",
-      "url": "https://creator.nightcafe.studio/",
-      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
-      "line": 53,
       "alsoIn": 0,
       "status": 403,
       "detail": "HTTP 403"
@@ -2023,6 +2053,15 @@
     },
     {
       "kind": "redirect",
+      "url": "https://www.mayaprotocol.com/ecosystem#user-interfaces/",
+      "file": "site/Glossary_and_FAQs/Zcash_Library.md",
+      "line": 44,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://mayaprotocol.com/ecosystem"
+    },
+    {
+      "kind": "redirect",
       "url": "https://app.thorswap.finance/",
       "file": "site/Glossary_and_FAQs/Zcash_Library.md",
       "line": 44,
@@ -2050,12 +2089,12 @@
     },
     {
       "kind": "redirect",
-      "url": "https://z.cash/zcash-for-business/",
+      "url": "https://z.cash/investors/",
       "file": "site/Glossary_and_FAQs/Zcash_Library.md",
-      "line": 90,
+      "line": 92,
       "alsoIn": 0,
       "status": 301,
-      "detail": "→ /ecosystem"
+      "detail": "→ /learn"
     },
     {
       "kind": "redirect",
@@ -2101,24 +2140,6 @@
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://www.mintscan.io/chains/ibc-network"
-    },
-    {
-      "kind": "redirect",
-      "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-remote-tunnel/",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "line": 912,
-      "alsoIn": 0,
-      "status": 301,
-      "detail": "→ /cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/"
-    },
-    {
-      "kind": "redirect",
-      "url": "https://free2z.com/ZecHub/zpage/zcash-101-zebra-lightwalletd-sync-journal-on-raspberry-pi-5",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "line": 914,
-      "alsoIn": 0,
-      "status": 301,
-      "detail": "→ https://free2z.cash/ZecHub/zpage/zcash-101-zebra-lightwalletd-sync-journal-on-raspberry-pi-5"
     },
     {
       "kind": "redirect",
@@ -2212,6 +2233,15 @@
     },
     {
       "kind": "redirect",
+      "url": "https://www.mayaprotocol.com/blog-maya-academy/zcash-integrates-maya",
+      "file": "site/guides/Using_ZEC_in_DeFi.md",
+      "line": 27,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://mayaprotocol.com/blog-maya-academy/zcash-integrates-maya"
+    },
+    {
+      "kind": "redirect",
       "url": "https://kamino.com/docs/learn/guides",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
       "line": 54,
@@ -2223,7 +2253,7 @@
       "kind": "redirect",
       "url": "https://clearstar.xyz/",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 263,
+      "line": 261,
       "alsoIn": 0,
       "status": 307,
       "detail": "→ https://www.clearstar.xyz/"
@@ -2232,7 +2262,7 @@
       "kind": "redirect",
       "url": "https://bankr.bot/terminal",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 279,
+      "line": 277,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /"
@@ -2241,7 +2271,7 @@
       "kind": "redirect",
       "url": "https://bankr.bot/terminal/trade?in=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&out=0xb2000000000000000000008501b13360000cb2ec&chain=base",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 291,
+      "line": 289,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /trade?in=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&out=0xb2000000000000000000008501b13360000cb2ec&chain=base"
@@ -2250,7 +2280,7 @@
       "kind": "redirect",
       "url": "https://pro.bananagun.io/app",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 327,
+      "line": 325,
       "alsoIn": 0,
       "status": 307,
       "detail": "→ /"
@@ -2259,7 +2289,7 @@
       "kind": "redirect",
       "url": "https://youtu.be/vCvMk2-CJN8",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 367,
+      "line": 365,
       "alsoIn": 0,
       "status": 303,
       "detail": "→ https://www.youtube.com/watch?v=vCvMk2-CJN8&feature=youtu.be"
@@ -2268,7 +2298,7 @@
       "kind": "redirect",
       "url": "https://youtu.be/EGjcYhovty0",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 369,
+      "line": 367,
       "alsoIn": 0,
       "status": 303,
       "detail": "→ https://www.youtube.com/watch?v=EGjcYhovty0&feature=youtu.be"
@@ -2277,7 +2307,7 @@
       "kind": "redirect",
       "url": "https://electriccoin.co/blog/proof-of-stake-research-overview-1/",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
-      "line": 373,
+      "line": 371,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://zodl.com/proof-of-stake-research-overview-1/"
@@ -2540,7 +2570,7 @@
       "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
       "line": 51,
       "alsoIn": 0,
-      "status": 302,
+      "status": 308,
       "detail": "→ https://fairy-swap.gitbook.io/fairyswap-v2"
     },
     {
@@ -2644,15 +2674,6 @@
     },
     {
       "kind": "redirect",
-      "url": "http://zechub.xyz/",
-      "file": "site/Start_Here/What_is_ZecHub.md",
-      "line": 9,
-      "alsoIn": 0,
-      "status": 301,
-      "detail": "→ https://zechub.wiki"
-    },
-    {
-      "kind": "redirect",
       "url": "https://www.zingolabs.org/",
       "file": "site/Start_Here/Who_Can_See_Your_Zcash_Payment.md",
       "line": 67,
@@ -2747,7 +2768,7 @@
       "file": "site/Using_Zcash/Custodial_Exchanges.md",
       "line": 76,
       "alsoIn": 2,
-      "status": 302,
+      "status": 301,
       "detail": "→ https://www.coinbase.com/"
     },
     {
@@ -2961,7 +2982,7 @@
       "kind": "redirect",
       "url": "https://chromewebstore.google.com/detail/zafu-wallet-beta/bhlogefpcebekhjpomlodifcelldoimn",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 91,
+      "line": 95,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://chromewebstore.google.com/detail/zafu-beta-private-zcash-w/bhlogefpcebekhjpomlodifcelldoimn"
@@ -2970,7 +2991,7 @@
       "kind": "redirect",
       "url": "https://openzcash.org/",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 160,
+      "line": 164,
       "alsoIn": 0,
       "status": 307,
       "detail": "→ /zcg"
@@ -2979,7 +3000,7 @@
       "kind": "redirect",
       "url": "https://free2z.cash/zCat/zpage/zecsite-static-javascript-free-website-generator-in-java-for-zcash-news",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 201,
+      "line": 205,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /zCat/zecsite-static-javascript-free-website-generator-in-java-for-zcash-news"
@@ -2988,7 +3009,7 @@
       "kind": "redirect",
       "url": "https://forum.zcashcommunity.com/t/rhea-finance-zcash-gateway-browser-wallet-cross-chain-defi/55073",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 290,
+      "line": 294,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://forum.zcashcommunity.com/t/zcash-gateway-browser-wallet-cross-chain-defi/55073"
@@ -2997,7 +3018,7 @@
       "kind": "redirect",
       "url": "https://nano-gpt.com/conversation/new",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 306,
+      "line": 310,
       "alsoIn": 0,
       "status": 307,
       "detail": "→ /chat"
@@ -3006,8 +3027,8 @@
       "kind": "redirect",
       "url": "https://cypherpunk.com/",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 326,
-      "alsoIn": 0,
+      "line": 330,
+      "alsoIn": 1,
       "status": 308,
       "detail": "→ https://www.cypherpunk.com/"
     },
@@ -3198,7 +3219,7 @@
       "line": 100,
       "alsoIn": 2,
       "status": 302,
-      "detail": "→ https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19"
+      "detail": "→ https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20"
     },
     {
       "kind": "redirect",
@@ -3348,7 +3369,7 @@
       "kind": "redirect",
       "url": "https://electriccoin.co/blog/zcash-sprout-launch/",
       "file": "site/Zcash_Tech/Sprout.md",
-      "line": 74,
+      "line": 98,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://zodl.com/zcash-sprout-launch/"
@@ -3357,7 +3378,7 @@
       "kind": "redirect",
       "url": "https://electriccoin.co/blog/the-design-of-the-ceremony/",
       "file": "site/Zcash_Tech/Sprout.md",
-      "line": 76,
+      "line": 100,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://zodl.com/the-design-of-the-ceremony/"
@@ -3738,7 +3759,7 @@
       "line": 23,
       "alsoIn": 2,
       "status": 301,
-      "detail": "→ http://invoke.ai/"
+      "detail": "→ http://v6.invoke.ai/"
     },
     {
       "kind": "redirect",
@@ -3757,15 +3778,6 @@
       "alsoIn": 2,
       "status": 302,
       "detail": "→ https://www.nomic.ai/gpt4all"
-    },
-    {
-      "kind": "redirect",
-      "url": "https://claude.ai/",
-      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
-      "line": 19,
-      "alsoIn": 0,
-      "status": 302,
-      "detail": "→ https://claude.ai/login"
     },
     {
       "kind": "redirect",
@@ -3818,7 +3830,7 @@
       "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
       "line": 33,
       "alsoIn": 0,
-      "status": 302,
+      "status": 308,
       "detail": "→ https://imgnai.gitbook.io/imgnai"
     },
     {
@@ -4026,49 +4038,21 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/hhanh00/zkool2/",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "count": 2,
-      "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "duplicate",
-      "url": "https://zingolabs.org/",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "count": 2,
-      "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "duplicate",
-      "url": "https://zechub.wiki/wallets",
+      "url": "https://github.com/btcpay-zcash/btcpayserver-zcash-plugin/releases/tag/v2.0.0",
       "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
       "count": 3,
       "detail": "appears 3 times in this file"
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/btcpay-zcash/btcpayserver-zcash-plugin",
+      "url": "https://github.com/btcpay-zcash/btcpayserver-zcash-plugin/tree/v2.0.0#configuration",
       "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/btcpay-zcash/btcpayserver-zcash-plugin/blob/master/docs/zcash-lightwalletd.custom.yml",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "count": 2,
-      "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "duplicate",
-      "url": "https://github.com/ZcashFoundation/zebra/blob/main/docker/docker-compose.lwd.yml",
-      "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
-      "count": 2,
-      "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "duplicate",
-      "url": "https://btcpay.example.com/i/abc123",
+      "url": "https://github.com/btcpayserver/btcpayserver-docker/blob/master/docker-compose-generator/docker-fragments/zcash.yml",
       "file": "site/guides/BTCPayServer_Zcash_Plugin.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -4250,8 +4234,43 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://docs.cakewallet.com/cupcake/zcash",
+      "file": "site/guides/Zcash_Cold_Storage_Cupcake_LeekWallet.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://docs.cakewallet.com/cupcake/zcash#pair-it-with-cake-wallet",
+      "file": "site/guides/Zcash_Cold_Storage_Cupcake_LeekWallet.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/0xOucan/leekwallet-zcash-android/tree/v3.17.0-leek.2#what-it-adds-to-zodl",
+      "file": "site/guides/Zcash_Cold_Storage_Cupcake_LeekWallet.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://zcashlabs.github.io/zcashjs/api/walkthrough.html",
       "file": "site/guides/Zcash_Js.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/cypherpunktech/zcash.nix",
+      "file": "site/guides/Zcash_NixOS.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/cypherpunktech/zcash.nix/blob/main/docs/options.md",
+      "file": "site/guides/Zcash_NixOS.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
@@ -6270,24 +6289,6 @@
       "file": "site/ZFAV_Club/Guides_for_Creators/Video_Subtitle_Generation_with_Translation.md",
       "count": 2,
       "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "revived",
-      "url": "https://web.archive.org/web/20260708111341/https://www.imf.org/en/about",
-      "file": "site/Research/Navigating_the_Central_Bank_Digital_Currency.md",
-      "line": 104,
-      "alsoIn": 0,
-      "status": 200,
-      "detail": "https://www.imf.org/en/about answers 200 again (snapshot taken 2026-07-08)"
-    },
-    {
-      "kind": "revived",
-      "url": "https://web.archive.org/web/20260725175130/https://sienna.network/",
-      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
-      "line": 35,
-      "alsoIn": 0,
-      "status": 200,
-      "detail": "https://sienna.network/ answers 200 again (snapshot taken 2026-07-25)"
     }
   ]
 }
