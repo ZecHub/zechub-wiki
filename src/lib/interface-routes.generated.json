@@ -1,0 +1,577 @@
+{
+  "contractVersion": 1,
+  "types": [
+    "home",
+    "static",
+    "content",
+    "content-section",
+    "not-found",
+    "redirect",
+    "rewrite",
+    "embed",
+    "route-handler",
+    "metadata"
+  ],
+  "staticPaths": [
+    "/",
+    "/arborist-calls",
+    "/chain-stats",
+    "/dao",
+    "/dashboard",
+    "/desktop-wallets",
+    "/developers",
+    "/developers/quick-start",
+    "/dex",
+    "/donation",
+    "/embed/zcash",
+    "/explore",
+    "/gallery",
+    "/governance-howto",
+    "/guides/btcpay-zcash",
+    "/hackathon",
+    "/hardware-wallets",
+    "/map",
+    "/mobile-wallets",
+    "/my-path",
+    "/network",
+    "/newsletter",
+    "/omniflix",
+    "/payment-processors",
+    "/privacy",
+    "/proposals",
+    "/protocol-parameters",
+    "/research/zec-pool-migration/view",
+    "/sitemap",
+    "/tools",
+    "/using-zcash/blockchain-explorers",
+    "/using-zcash/centralized-swaps",
+    "/using-zcash/custodial-exchanges",
+    "/using-zcash/shielded-pools",
+    "/visual-identity",
+    "/visualizer",
+    "/visualizer/consensus",
+    "/visualizer/hash-function",
+    "/visualizer/zcash-key",
+    "/wallets",
+    "/web-wallets",
+    "/welcome",
+    "/zcash-community/building",
+    "/zcash-community/building/event",
+    "/zcash-community/building/funding",
+    "/zcash-community/building/mentoring",
+    "/zcash-community/building/progression",
+    "/zcash-community/building/proposals",
+    "/zcash-community/building/reporting",
+    "/zcash-community/community-projects",
+    "/zcash-evolution",
+    "/zcash-global-ambassadors",
+    "/zcash-infrastructure-visualizer",
+    "/zcash-organizations/brand",
+    "/zcash-payment-uri",
+    "/zcash-pool-visualizer",
+    "/zcash-projects",
+    "/zebra",
+    "/zechub-tutorial",
+    "/zechub-tutorials",
+    "/zips-grants",
+    "/zksnark-proof-visualizer"
+  ],
+  "contentSections": [
+    "/archive",
+    "/contribute",
+    "/glossary-and-faqs",
+    "/guides",
+    "/privacy-tools",
+    "/research",
+    "/start-here",
+    "/tutorials",
+    "/using-zcash",
+    "/zcash-community",
+    "/zcash-organizations",
+    "/zcash-tech",
+    "/zcash-use-cases",
+    "/zero-to-zero-knowledge",
+    "/zfav-club"
+  ],
+  "handlerPaths": [
+    "/api/ai",
+    "/api/amilinkable/shields",
+    "/api/canishield/services",
+    "/api/content-md",
+    "/api/csp-report",
+    "/api/data-updated",
+    "/api/faucet/claim",
+    "/api/github/file",
+    "/api/latest-videos",
+    "/api/newsletter",
+    "/api/payment-request-uri/qrcode",
+    "/api/payment-request-uri/shorten",
+    "/api/payment-request-uri/widget-telemetry",
+    "/api/payment-request-uri/zcash-price-feed",
+    "/api/prices/history",
+    "/api/prices/simple",
+    "/api/revalidate",
+    "/api/security-updates",
+    "/api/treasury/zec",
+    "/api/youtube-playlist",
+    "/rss.xml"
+  ],
+  "metadataPaths": [
+    "/sitemap.xml",
+    "/robots.txt"
+  ],
+  "routes": [
+    {
+      "type": "home",
+      "path": "/",
+      "url": "/",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "static",
+      "path": "/dao",
+      "url": "/dao",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "static",
+      "path": "/dex",
+      "url": "/dex",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": [
+        "client-heavy"
+      ]
+    },
+    {
+      "type": "static",
+      "path": "/governance-howto",
+      "url": "/ar/governance-howto",
+      "locale": "ar",
+      "source": "app",
+      "shell": "wrap",
+      "features": [
+        "rtl"
+      ]
+    },
+    {
+      "type": "static",
+      "path": "/governance-howto",
+      "url": "/governance-howto",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": [
+        "no-locale-prefix"
+      ]
+    },
+    {
+      "type": "static",
+      "path": "/governance-howto",
+      "url": "/es/governance-howto",
+      "locale": "es",
+      "source": "app",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "static",
+      "path": "/network",
+      "url": "/network",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": [
+        "client-heavy"
+      ]
+    },
+    {
+      "type": "static",
+      "path": "/tools",
+      "url": "/tools",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": [
+        "client-heavy"
+      ]
+    },
+    {
+      "type": "content",
+      "path": "/archive/coinholder-log-parser/help",
+      "url": "/archive/coinholder-log-parser/help",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/contribute/community-infrastructure",
+      "url": "/contribute/community-infrastructure",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/glossary-and-faqs/faq",
+      "url": "/glossary-and-faqs/faq",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/guides/akash-network-zakura",
+      "url": "/guides/akash-network-zakura",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/privacy-tools/2fa-hardware-devices",
+      "url": "/privacy-tools/2fa-hardware-devices",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/research/confidentiality-compared",
+      "url": "/research/confidentiality-compared",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/start-here/developer-resources",
+      "url": "/start-here/developer-resources",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/tutorials/shieldednewsletter/readme",
+      "url": "/tutorials/shieldednewsletter/readme",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/using-zcash/buying-zec",
+      "url": "/using-zcash/buying-zec",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zcash-community/arborist-calls",
+      "url": "/zcash-community/arborist-calls",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zcash-organizations/coinholder-directed-retroactive-grants",
+      "url": "/zcash-organizations/coinholder-directed-retroactive-grants",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zcash-tech/blossom",
+      "url": "/zcash-tech/blossom",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zcash-use-cases/about",
+      "url": "/zcash-use-cases/about",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zero-to-zero-knowledge/cryptonote",
+      "url": "/zero-to-zero-knowledge/cryptonote",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content",
+      "path": "/zfav-club/guides-for-creators",
+      "url": "/zfav-club/guides-for-creators",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/archive",
+      "url": "/archive",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/contribute",
+      "url": "/contribute",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/glossary-and-faqs",
+      "url": "/glossary-and-faqs",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/guides",
+      "url": "/guides",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/privacy-tools",
+      "url": "/privacy-tools",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/research",
+      "url": "/research",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/start-here",
+      "url": "/start-here",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/tutorials",
+      "url": "/tutorials",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/using-zcash",
+      "url": "/using-zcash",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zcash-community",
+      "url": "/zcash-community",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zcash-organizations",
+      "url": "/zcash-organizations",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zcash-tech",
+      "url": "/zcash-tech",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zcash-use-cases",
+      "url": "/zcash-use-cases",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zero-to-zero-knowledge",
+      "url": "/zero-to-zero-knowledge",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "content-section",
+      "path": "/zfav-club",
+      "url": "/zfav-club",
+      "locale": "en",
+      "source": "content",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "not-found",
+      "path": "/this-page-does-not-exist",
+      "url": "/this-page-does-not-exist",
+      "locale": "en",
+      "source": "app",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "redirect",
+      "path": "/guides/free2z-livestreaming",
+      "url": "/guides/free2z-livestreaming",
+      "target": "/guides/free2z-live",
+      "locale": "en",
+      "source": "redirect",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "redirect",
+      "path": "/guides/raspberry-pi-4-zebra-node",
+      "url": "/guides/raspberry-pi-4-zebra-node",
+      "target": "/guides/raspberry-pi-4-full-node",
+      "locale": "en",
+      "source": "redirect",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "redirect",
+      "path": "/using-zcash/centralizedswaps",
+      "url": "/using-zcash/centralizedswaps",
+      "target": "/using-zcash/centralized-swaps",
+      "locale": "en",
+      "source": "redirect",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "redirect",
+      "path": "/zcash-social-media",
+      "url": "/zcash-social-media",
+      "target": "/zero-to-zero-knowledge",
+      "locale": "en",
+      "source": "redirect",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "rewrite",
+      "path": "/start-here/network-upgrades",
+      "url": "/start-here/network-upgrades",
+      "target": "/zcash-evolution",
+      "locale": "en",
+      "source": "rewrite",
+      "shell": "wrap",
+      "features": []
+    },
+    {
+      "type": "embed",
+      "path": "/embed/zcash",
+      "url": "/embed/zcash",
+      "locale": "en",
+      "source": "app",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "route-handler",
+      "path": "/rss.xml",
+      "url": "/rss.xml",
+      "locale": "en",
+      "source": "handler",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "metadata",
+      "path": "/robots.txt",
+      "url": "/robots.txt",
+      "locale": "en",
+      "source": "metadata",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "metadata",
+      "path": "/sitemap.xml",
+      "url": "/sitemap.xml",
+      "locale": "en",
+      "source": "metadata",
+      "shell": "skip",
+      "features": []
+    }
+  ],
+  "counts": {
+    "explicitPages": 62,
+    "contentPages": 247,
+    "locales": 23
+  }
+}

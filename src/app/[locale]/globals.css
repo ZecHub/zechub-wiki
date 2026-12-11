@@ -1075,3 +1075,243 @@ main table tbody tr:hover {
   --nav-fg: #cbd5e1;
   --nav-hover: rgb(255 255 255 / 0.08);
 }
+@theme {
+  --color-desktop-vault: var(--desktop-vault);
+  --color-desktop-vault-2: var(--desktop-vault-2);
+  --color-desktop-vault-line: var(--desktop-vault-line);
+  --color-desktop-vault-text: var(--desktop-vault-text);
+  --color-desktop-vault-muted: var(--desktop-vault-muted);
+  --color-desktop-paper: var(--desktop-paper);
+  --color-desktop-paper-2: var(--desktop-paper-2);
+  --color-desktop-paper-3: var(--desktop-paper-3);
+  --color-desktop-ink: var(--desktop-ink);
+  --color-desktop-muted: var(--desktop-muted);
+  --color-desktop-line: var(--desktop-line);
+  --color-desktop-gold: var(--desktop-gold);
+  --color-desktop-gold-deep: var(--desktop-gold-deep);
+  --color-desktop-gold-ink: var(--desktop-gold-ink);
+  --color-desktop-rust: var(--desktop-rust);
+  --color-desktop-green: var(--desktop-green);
+  --color-desktop-cream: var(--desktop-cream);
+}
+
+:root[data-interface="desktop"] {
+  --desktop-vault: #ded4c2;
+  --desktop-vault-2: #e9e1d2;
+  --desktop-vault-line: #c9bda9;
+  --desktop-vault-text: #14130f;
+  --desktop-vault-muted: #6d6558;
+  --desktop-paper: #f3eee3;
+  --desktop-paper-2: #e9e1d2;
+  --desktop-paper-3: #ded4c2;
+  --desktop-ink: #14130f;
+  --desktop-muted: #6d6558;
+  --desktop-line: #d3c9b8;
+  --desktop-gold: #f4b728;
+  --desktop-gold-deep: #8a5c00;
+  --desktop-gold-ink: #14130f;
+  --desktop-rust: #b6402e;
+  --desktop-green: #2e6b4f;
+  --desktop-cream: #fffdf7;
+  --desktop-grid: rgba(20, 19, 15, 0.08);
+}
+
+:root[data-interface="desktop"].dark {
+  --desktop-vault: #080807;
+  --desktop-vault-2: #11100d;
+  --desktop-vault-line: #2e2a22;
+  --desktop-vault-text: #fffdf7;
+  --desktop-vault-muted: #b8b0a0;
+  --desktop-paper: #0b0b0a;
+  --desktop-paper-2: #17150f;
+  --desktop-paper-3: #221f18;
+  --desktop-ink: #fffdf7;
+  --desktop-muted: #b8b0a0;
+  --desktop-line: #2e2a22;
+  --desktop-gold: #f4b728;
+  --desktop-gold-deep: #f4b728;
+  --desktop-gold-ink: #14130f;
+  --desktop-rust: #e06a55;
+  --desktop-green: #6fcf97;
+  --desktop-cream: #fffdf7;
+  --desktop-grid: rgba(255, 253, 247, 0.035);
+}
+
+.desktop-window {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  top: 7%;
+  z-index: 20;
+  width: 88%;
+  max-width: 1280px;
+  height: 78%;
+  transition:
+    top 300ms ease,
+    left 300ms ease,
+    right 300ms ease,
+    width 300ms ease,
+    height 300ms ease,
+    margin 300ms ease;
+}
+
+.desktop-window.is-maximized {
+  top: 30px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - 120px);
+  margin-inline: 0;
+}
+
+.desktop-window.is-maximized .window-frame {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .desktop-window {
+    top: 30px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - 94px);
+    margin-inline: 0;
+  }
+
+  .desktop-window .window-frame {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .desktop-window.is-maximized {
+    height: calc(100dvh - 94px);
+  }
+}
+
+.desktop-grid {
+  background-image:
+    linear-gradient(var(--desktop-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desktop-grid) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.window-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--desktop-line) transparent;
+}
+
+.window-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.window-scroll::-webkit-scrollbar-thumb {
+  background: var(--desktop-line);
+  border-radius: 999px;
+}
+
+.window-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root[data-interface="desktop"] [data-desktop-hide] {
+  display: none !important;
+}
+
+
+:root[data-interface="desktop"] [data-desktop-shell] header.sticky {
+  display: none !important;
+}
+
+:root[data-interface="desktop"] [data-desktop-shell] [data-site-footer] {
+  display: none !important;
+}
+
+[data-desktop-ai] {
+  font-family: var(--font-desktop-sans);
+  scrollbar-width: thin;
+  scrollbar-color: var(--desktop-line) transparent;
+}
+
+[data-desktop-ai] [class*="bg-slate-50"],
+[data-desktop-ai] [class*="bg-slate-900"],
+[data-desktop-ai] [class*="bg-slate-950"] {
+  background-color: var(--desktop-paper) !important;
+}
+
+[data-desktop-ai] [class*="bg-slate-100"],
+[data-desktop-ai] [class*="bg-slate-800"],
+[data-desktop-ai] [class*="bg-white"] {
+  background-color: var(--desktop-paper-2) !important;
+}
+
+[data-desktop-ai] [class*="bg-slate-200"],
+[data-desktop-ai] [class*="bg-slate-700"],
+[data-desktop-ai] [class*="bg-blue"],
+[data-desktop-ai] [class*="bg-amber"],
+[data-desktop-ai] [class*="bg-red"] {
+  background-color: var(--desktop-paper-3) !important;
+}
+
+[data-desktop-ai] [class*="bg-blue-500"] {
+  background-color: var(--desktop-gold) !important;
+}
+
+[data-desktop-ai] [class*="text-slate-"],
+[data-desktop-ai] [class*="text-gray-"] {
+  color: var(--desktop-muted) !important;
+}
+
+[data-desktop-ai] [class*="text-slate-900"],
+[data-desktop-ai] [class*="text-slate-800"],
+[data-desktop-ai] [class*="text-slate-700"],
+[data-desktop-ai] [class*="text-white"] {
+  color: var(--desktop-ink) !important;
+}
+
+[data-desktop-ai] [class*="text-black"] {
+  color: var(--desktop-gold-ink) !important;
+}
+
+[data-desktop-ai] [class*="text-blue"],
+[data-desktop-ai] [class*="text-amber"] {
+  color: var(--desktop-gold-deep) !important;
+}
+
+[data-desktop-ai] [class*="text-red"] {
+  color: var(--desktop-rust) !important;
+}
+
+[data-desktop-ai] [class*="text-emerald"] {
+  color: var(--desktop-green) !important;
+}
+
+[data-desktop-ai] [class*="border-slate"] {
+  border-color: var(--desktop-line) !important;
+}
+
+[data-desktop-ai] [class*="border-blue"],
+[data-desktop-ai] [class*="border-amber"] {
+  border-color: var(--desktop-gold) !important;
+}
+
+[data-desktop-ai] [class*="border-red"] {
+  border-color: var(--desktop-rust) !important;
+}
+
+[data-desktop-ai] textarea::placeholder {
+  color: var(--desktop-muted);
+}
+
+[data-desktop-ai] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--desktop-line) transparent;
+}

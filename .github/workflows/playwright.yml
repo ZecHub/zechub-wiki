@@ -1,4 +1,5 @@
 name: Playwright Tests
+
 on:
   push:
     branches: [main, master]
@@ -10,21 +11,12 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    timeout-minutes: 25
+  setup:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
+    outputs:
+      types: ${{ steps.types.outputs.types }}
     env:
-      # Match the existing egress job: no production credentials are required.
-      NEXT_PUBLIC_SUPABASE_URL: "https://dummy.supabase.co"
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy"
-      SUPABASE_SERVICE_ROLE_KEY: "dummy"
-      OPENAI_API_KEY: ""
-      NEXT_TELEMETRY_DISABLED: "1"
-      # Serve real content pages. Without a content source every wiki route is
-      # the not-found page, so the checks below ran against it and passed
-      # without exercising the page. ZecHub/zechub is public: raw files come
-      # from the CDN. GITHUB_TOKEN (read-only) is set only on the steps that
-      # build and serve the site, to lift the contents-API rate limit.
       OWNER: "ZecHub"
       REPO: "zechub"
       BRANCH: "main"
@@ -35,6 +27,36 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Check interface route manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: yarn check:interface-routes
+      - id: types
+        run: echo "types=$(node -e 'const m=require("./src/lib/interface-routes.generated.json"); console.log(JSON.stringify(m.types))')" >> "$GITHUB_OUTPUT"
+
+  test:
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://dummy.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy"
+      SUPABASE_SERVICE_ROLE_KEY: "dummy"
+      OPENAI_API_KEY: ""
+      NEXT_TELEMETRY_DISABLED: "1"
+      OWNER: "ZecHub"
+      REPO: "zechub"
+      BRANCH: "main"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
       - name: Install dependencies
         run: yarn install --frozen-lockfile --ignore-scripts
       - name: Install Playwright Chromium
@@ -66,7 +88,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: yarn build
-      # playwright.config.ts starts the built app and enforces readiness.
+      - name: Upload Next build
+        uses: actions/upload-artifact@v7
+        with:
+          name: next-build
+          path: .next
+          include-hidden-files: true
+          retention-days: 1
       - name: Run all Playwright tests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -76,6 +104,81 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  route-matrix:
+    needs: [test, setup]
+    if: ${{ needs.setup.outputs.types != '' }}
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        type: ${{ fromJSON(needs.setup.outputs.types) }}
+    env:
+      OWNER: "ZecHub"
+      REPO: "zechub"
+      BRANCH: "main"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+      - name: Install Playwright Chromium
+        run: |
+          sudo apt-get update
+          sudo add-apt-repository -y universe
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb \
+            fonts-noto-color-emoji \
+            fonts-liberation \
+            fonts-unifont \
+            libfontconfig1 \
+            libfreetype6 \
+            libnss3 \
+            libatk-bridge2.0-0t64 \
+            libcups2t64 \
+            libasound2t64 \
+            libxdamage1 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxrandr2 \
+            libgbm1 \
+            libpango-1.0-0 \
+            libcairo2 \
+            || true
+          yarn playwright install chromium
+      - name: Download Next build
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+      - name: Copy generated public assets
+        run: node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs
+      - name: Run route matrix
+        env:
+          ROUTE_TYPE: ${{ matrix.type }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: yarn playwright test e2e/interface-route-matrix.spec.ts
+      - name: Upload route matrix report and traces
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: route-matrix-${{ matrix.type }}
           path: |
             playwright-report/
             test-results/

@@ -3,12 +3,20 @@ import userEvent from "@testing-library/user-event";
 import ColorThemePicker from "@/components/ColorThemePicker";
 import { INTERFACE_KEY, applyInterface } from "@/lib/interfaces";
 
+const mockRefresh = jest.fn();
+
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: mockRefresh }),
+}));
+
 describe("Appearance menu: Interface section", () => {
   const user = userEvent.setup();
 
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute("data-interface");
+    document.cookie = `${INTERFACE_KEY}=; max-age=0; path=/`;
+    mockRefresh.mockClear();
   });
 
   it("shows Interface above Mode and Color theme", async () => {
@@ -35,6 +43,7 @@ describe("Appearance menu: Interface section", () => {
     expect(localStorage.getItem(INTERFACE_KEY)).toBe("reader");
     expect(reader).toHaveAttribute("aria-pressed", "true");
     expect(classic).toHaveAttribute("aria-pressed", "false");
+    expect(mockRefresh).toHaveBeenCalledTimes(1);
 
     await user.click(classic);
     expect(document.documentElement.hasAttribute("data-interface")).toBe(false);
