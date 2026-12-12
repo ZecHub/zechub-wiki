@@ -8124,7 +8124,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "rejected",
           "votes": {
             "yes": "3",
             "no": "5",
@@ -8220,7 +8220,7 @@
           ],
           "status": "open",
           "votes": {
-            "yes": "4",
+            "yes": "5",
             "no": "0",
             "abstain": "1"
           },
@@ -8304,9 +8304,9 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "0",
+            "yes": "1",
             "no": "1",
-            "abstain": "3"
+            "abstain": "2"
           },
           "allow_revoting": true
         },
