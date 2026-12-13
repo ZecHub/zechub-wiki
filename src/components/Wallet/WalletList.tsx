@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
+import { baseFeatureName } from "@/lib/walletFeatureLinks";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   NETWORK_UPGRADE_CATEGORY,
@@ -337,7 +338,8 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       if (category === "Operating System") return wallet.operatingSystem?.includes(value) ?? false;
       if (category === "Pools") return wallet.pools.includes(value);
       if (category === "Wallet Support") return wallet.walletSupport?.includes(value) ?? false;
-      if (category === "Features") return wallet.features.includes(value);
+      if (category === "Features")
+        return wallet.features.some((f) => baseFeatureName(f) === value);
       if (category === "Stage") return wallet.stage === value;
       if (category === "Nym Mixnet") return wallet.nymMixnet === value;
       if (category === "Source") return sourceStatus(wallet) === value;
