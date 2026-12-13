@@ -1760,7 +1760,7 @@
     "pq_inputs_seen": 121462
   },
   {
-    "height": 4741986,
+    "height": 4742000,
     "close": "12/13/2026",
     "transparent_total_zec": 15658710.46045287,
     "classic_zec": 15657492.72202027,
@@ -1768,6 +1768,39 @@
     "pq_created_zec": 1653.38331892,
     "pq_spent_zec": 435.64488632,
     "pq_outputs_seen": 168091,
+    "pq_inputs_seen": 121462
+  },
+  {
+    "height": 4742100,
+    "close": "12/13/2026",
+    "transparent_total_zec": 15658712.54386615,
+    "classic_zec": 15657492.72202027,
+    "pq_zec": 1219.82184588,
+    "pq_created_zec": 1655.4667322,
+    "pq_spent_zec": 435.64488632,
+    "pq_outputs_seen": 168099,
+    "pq_inputs_seen": 121462
+  },
+  {
+    "height": 4742200,
+    "close": "12/13/2026",
+    "transparent_total_zec": 15658714.61690277,
+    "classic_zec": 15657492.97202027,
+    "pq_zec": 1221.6448825,
+    "pq_created_zec": 1657.28976882,
+    "pq_spent_zec": 435.64488632,
+    "pq_outputs_seen": 168106,
+    "pq_inputs_seen": 121462
+  },
+  {
+    "height": 4742246,
+    "close": "12/13/2026",
+    "transparent_total_zec": 15658715.26273609,
+    "classic_zec": 15657493.09702027,
+    "pq_zec": 1222.1657158199998,
+    "pq_created_zec": 1657.81060214,
+    "pq_spent_zec": 435.64488632,
+    "pq_outputs_seen": 168108,
     "pq_inputs_seen": 121462
   }
 ]
