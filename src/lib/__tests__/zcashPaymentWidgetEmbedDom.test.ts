@@ -163,7 +163,7 @@ describe("zcash-payment-request-widget.embed.v2.js DOM construction", () => {
     const modal = overlay().querySelector(".zwg-modal")!;
     expect(modal.classList.contains("zwg-dark")).toBe(true);
     expect(modal.querySelector(".zwg-x")!.getAttribute("aria-label")).toBe("Close");
-    expect(modal.querySelector(".zwg-amt-val b")!.textContent).toBe("1.500");
+    expect(modal.querySelector(".zwg-amt-val b")!.textContent).toBe("1.5");
     expect(modal.querySelector(".zwg-amt-val small")!.textContent).toBe("ZEC");
     expect(modal.querySelector(".zwg-amt")!.textContent).toContain("≈ $3.00 USD");
     expect(modal.querySelector(".zwg-fld-txt")!.textContent).toBe(address);
@@ -192,5 +192,15 @@ describe("zcash-payment-request-widget.embed.v2.js DOM construction", () => {
     const inst = await render({ address: "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC" });
     inst.open();
     expect(overlay().querySelector(".zwg-memo")).toBeNull();
+  });
+
+  it("shows sub-milliZEC amounts exactly as the wallet URI requests them", async () => {
+    const address = "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC";
+    const inst = await render({ address, amount: "0.0001" });
+    inst.open();
+    expect(overlay().querySelector(".zwg-amt-val b")!.textContent).toBe("0.0001");
+    expect(overlay().querySelector<HTMLInputElement>(".zwg-fld-inp")!.value).toBe(
+      `zcash:${address}?amount=0.0001`,
+    );
   });
 });
