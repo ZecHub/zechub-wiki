@@ -133,6 +133,7 @@ import {
   manifestFileForSlug,
   sectionPagesFromManifest,
 } from "@/lib/contentPaths";
+import { isHiddenContentPath } from "@/lib/wikiPaths";
 import {
   getFileContentCached,
   getLocalizedFileContentCached,
@@ -6047,7 +6048,7 @@ export async function generateMetadata({
   const mayExist = isServableContentPath(slug, enKeys);
 
   // Archive and tutorials are not public.
-  if (slug[0] === "archive" || slug[0] === "tutorials") {
+  if (isHiddenContentPath(slug.join("/"))) {
     return genMetadata({
       title: "Not Found | ZecHub",
       url: canonicalUrl,
@@ -6157,8 +6158,8 @@ export default async function Page(props: {
   }
 
   // Archive and tutorials are not public. Do not serve them even if the
-  // manifest lists them.
-  if (slug[0] === "archive" || slug[0] === "tutorials") {
+  // manifest lists them. The sitemap and search skip the same folders.
+  if (isHiddenContentPath(slug.join("/"))) {
     return notFound();
   }
 

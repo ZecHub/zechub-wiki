@@ -733,3 +733,19 @@ Before you send a large amount, send a small test payment first. Wallet details 
  - Features: Self-Custodial | Multi-Chain | Decentralized Exchange (DEX) | Cross-Chain Swaps | ZEC Support | Shielded Transactions
  - NU7: Not Verified
  - Source: Open Source
+
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
+
+## <img src="/content-images/wallets/atomic-icon.webp" alt="Atomic Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [Atomic Wallet](https://atomicwallet.io/)
+
+- Devices: Mobile | Desktop
+- Operating System: Android | iOS | Windows | Linux | macOS
+- Wallet Support: Seed Phrase | Self-Custodial
+- Pools: Transparent
+- Features: Multi Coin | Swaps
+- NU7: Compatible
+- Source: Closed Source
+
+</div>
+
+---

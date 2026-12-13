@@ -46,6 +46,11 @@ beforeEach(() => {
   global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({}) })) as any;
 });
 
+afterEach(() => {
+  window.history.replaceState({}, "", "/wallets");
+  delete (navigator as any).clipboard;
+});
+
 describe("WalletList", () => {
   it("lists a deprecated wallet only in the bottom section, with its reason", async () => {
     render(<WalletList allWallets={wallets} />);
@@ -302,7 +307,7 @@ describe("WalletList", () => {
 `);
     render(<WalletList allWallets={list} />);
 
-    const titles = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual([
       "Early",
       "Transp",
@@ -313,18 +318,124 @@ describe("WalletList", () => {
     ]);
   });
 
-  it("filters by NU7 status", async () => {
+  it("filters by network upgrade version, not compatibility status", async () => {
     const user = userEvent.setup();
-    render(<WalletList allWallets={wallets} />);
+    const list = parseMarkdown(`
+## [Compatible](https://a.example)
+- Devices: Mobile
+- Pools: Ironwood
+- NU7: Compatible
+- NU8: Compatible
+
+---
+
+## [NotReady](https://b.example)
+- Devices: Mobile
+- Pools: Ironwood
+- NU7: Not Ready
+
+---
+
+## [Transparent](https://c.example)
+- Devices: Mobile
+- Pools: Transparent
+- NU7: Compatible for Transparent ZEC
+`);
+    render(<WalletList allWallets={list} />);
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
-    const compatible = await within(sidebar).findByRole("checkbox", {
-      name: "Compatible",
+    const nu7 = await within(sidebar).findByRole("checkbox", { name: "NU7" });
+    const nu8 = within(sidebar).getByRole("checkbox", { name: "NU8" });
+
+    expect(
+      within(sidebar).queryByRole("checkbox", { name: "Compatible" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(nu7);
+
+    expect(screen.getByRole("heading", { name: "Compatible" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Transparent" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "NotReady" })).not.toBeInTheDocument();
+
+    await user.click(nu7);
+    await user.click(nu8);
+
+    expect(screen.getByRole("heading", { name: "Compatible" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Transparent" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "NotReady" })).not.toBeInTheDocument();
+  });
+
+  it("loads filters from the URL and keeps the URL in sync", async () => {
+    window.history.replaceState({}, "", "/wallets?feature=Voting");
+
+    const list = parseMarkdown(`
+## [Voter](https://voter.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Voting
+- NU7: Compatible
+
+---
+
+## [Other](https://other.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Swaps
+- NU7: Compatible
+`);
+    const user = userEvent.setup();
+    render(<WalletList allWallets={list} />);
+
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Voter" })).toBeInTheDocument(),
+    );
+    expect(screen.queryByRole("heading", { name: "Other" })).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(window.location.search).toContain("filter=features:voting"),
+    );
+
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    const voting = await within(sidebar).findByRole("checkbox", { name: "Voting" });
+    expect(voting).toBeChecked();
+
+    await user.click(voting);
+
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Other" })).toBeInTheDocument(),
+    );
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it("copies the canonical filter URL from the sidebar header", async () => {
+    window.history.replaceState({}, "", "/wallets?feature=Voting");
+    const user = userEvent.setup();
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
     });
 
-    await user.click(compatible);
+    const list = parseMarkdown(`
+## [Voter](https://voter.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Voting
+- NU7: Compatible
+`);
+    render(<WalletList allWallets={list} />);
 
-    expect(screen.getByText("Alive")).toBeInTheDocument();
-    expect(screen.queryByText("Gone")).not.toBeInTheDocument();
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    const voting = await within(sidebar).findByRole("checkbox", { name: "Voting" });
+    await waitFor(() => expect(voting).toBeChecked());
+
+    await user.click(
+      within(sidebar).getByRole("button", { name: "Copy filter URL" }),
+    );
+
+    await waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(
+        "http://localhost/wallets?filter=features:voting",
+      ),
+    );
   });
 });

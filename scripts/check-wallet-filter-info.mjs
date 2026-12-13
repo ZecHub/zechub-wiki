@@ -42,6 +42,7 @@ const walletsPath =
 // The filter categories the UI renders, and the WalletList.tsx field that
 // contributes each category's values. "Source" is not derived from content —
 // it is a fixed pair.
+const NETWORK_UPGRADE_VERSIONS = ["NU7", "NU8"];
 const CATEGORY_FIELDS = [
   ["Devices", "devices"],
   ["Operating System", "operatingSystem"],
@@ -50,7 +51,7 @@ const CATEGORY_FIELDS = [
   ["Features", "features"],
   ["Stage", "stage"],
   ["Nym Mixnet", "nymMixnet"],
-  ["NU7", "nu7"],
+  ["Network Upgrades", "networkUpgrades"],
 ];
 const SOURCE = ["Open Source", "Closed Source"];
 
@@ -76,6 +77,7 @@ function parseWallets(md) {
         stage: "",
         nymMixnet: "",
         nu7: "",
+        networkUpgrades: [],
       };
       for (const line of section.trim().split("\n")) {
         if (line.startsWith("## [")) {
@@ -100,9 +102,19 @@ function parseWallets(md) {
         } else if (line.startsWith("- Nym Mixnet:")) {
           const v = line.split(": ")[1];
           if (v) wallet.nymMixnet = v.trim();
-        } else if (line.startsWith("- NU7:")) {
-          const v = line.split(": ")[1];
-          if (v) wallet.nu7 = v.trim();
+        } else if (/^- NU\d+(?:\.\d+)?:/i.test(line)) {
+          const m = line.match(/^- (NU\d+(?:\.\d+)?):\s*(.+)$/i);
+          if (m) {
+            const version = m[1].toUpperCase();
+            const status = m[2].trim();
+            if (version === "NU7") wallet.nu7 = status;
+            const existing = wallet.networkUpgrades.findIndex(
+              (upgrade) => upgrade.version === version,
+            );
+            if (existing > -1)
+              wallet.networkUpgrades[existing] = { version, status };
+            else wallet.networkUpgrades.push({ version, status });
+          }
         }
       }
       return wallet;
@@ -125,6 +137,12 @@ function collectFilterValues(wallets) {
   for (const w of wallets) {
     if ((w.status || "").toLowerCase() === "deprecated") continue;
     for (const [category, field] of CATEGORY_FIELDS) {
+      if (category === "Network Upgrades") {
+        NETWORK_UPGRADE_VERSIONS.forEach((version) => sets[category].add(version));
+        for (const { version } of w.networkUpgrades ?? []) sets[category].add(version);
+        if (w.nu7) sets[category].add("NU7");
+        continue;
+      }
       const value = w[field];
       if (Array.isArray(value)) value.forEach((v) => v && sets[category].add(v));
       else if (value) sets[category].add(value);
