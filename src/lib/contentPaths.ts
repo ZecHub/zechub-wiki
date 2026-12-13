@@ -12,6 +12,8 @@
  * listing fails, sectionPagesFromManifest below can stand in for it.
  */
 
+import { keyToWikiPath } from "@/lib/wikiPaths";
+
 /** Manifest keys are Title_Case_With_Underscores, URLs are kebab-case. */
 const norm = (segment: string): string =>
   segment.toLowerCase().replace(/[-_ ]/g, "");
@@ -59,6 +61,26 @@ export function isServableContentPath(
 ): boolean {
   if (isKnownContentPath(slug, manifestKeys)) return true;
   return slug.length > 1 && isKnownContentPath(slug.slice(0, -1), manifestKeys);
+}
+
+/**
+ * Exact content file for a slug, looked up by the same key→URL mapping the
+ * sitemap uses. Returns null when the manifest does not name the page or is
+ * empty. Callers fall back to getDynamicRoute.
+ */
+export function manifestFileForSlug(
+  slug: readonly string[],
+  manifestKeys: readonly string[],
+): string | null {
+  if (slug.length === 0 || manifestKeys.length === 0) return null;
+
+  const want = ("/" + slug.join("/")).toLowerCase();
+
+  const key = manifestKeys.find(
+    (k) => /\.md$/i.test(k) && keyToWikiPath(k).toLowerCase() === want,
+  );
+
+  return key ? `/site/${key.replace(/^site\//i, "")}` : null;
 }
 
 /**

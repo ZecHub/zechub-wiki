@@ -1,5 +1,6 @@
 import { BookOpen, ShieldCheck } from "lucide-react";
 import MdxContainer from "@/components/MdxContainer";
+import { mirroredContentImage } from "@/lib/mirroredContentImage";
 import { rewriteMetamaskSnap } from "@/lib/pageOverrides/metamaskSnap";
 import { rewriteMerchantGuide } from "@/lib/pageOverrides/merchantGuide";
 import { rewriteNonprofitGuide } from "@/lib/pageOverrides/nonprofitGuide";
@@ -129,8 +130,10 @@ import { Link } from "@/i18n/navigation";
 import {
   isKnownContentPath,
   isServableContentPath,
+  manifestFileForSlug,
   sectionPagesFromManifest,
 } from "@/lib/contentPaths";
+import { isHiddenContentPath } from "@/lib/wikiPaths";
 import {
   getFileContentCached,
   getLocalizedFileContentCached,
@@ -170,51 +173,18 @@ import { headers } from "next/headers";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";
 import MdxReady from "@/components/MdxReady";
-import { visit, SKIP } from "unist-util-visit";
+import { rehypeStripDangerous } from "@/lib/rehypeStripDangerous";
 import { stripFrontmatter } from "@/lib/stripFrontmatter";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { rehypeJsxYouTubeFacade } from "@/lib/rehypeJsxYouTubeFacade";
 
-// Defense-in-depth: content markdown is rendered via rehypeRaw (raw HTML
-// passthrough) with no allow-list sanitizer, so a malicious content-repo change
-// could otherwise inject executable markup. Strip the direct XSS vectors —
-// <script>/<style> elements, on* event-handler attributes, and javascript: URLs.
-// (A full allow-list sanitizer or nonce-based CSP is the complete fix; this
-// closes the obvious holes without risking removal of legitimate content HTML.)
-function rehypeStripDangerous() {
-  return (tree: any) => {
-    (visit as any)(tree, "element", (node: any, index: number | undefined, parent: any) => {
-      if (
-        (node.tagName === "script" || node.tagName === "style") &&
-        parent &&
-        typeof index === "number"
-      ) {
-        parent.children.splice(index, 1);
-        return [SKIP, index];
-      }
-      const props = node.properties || {};
-      for (const key of Object.keys(props)) {
-        const k = key.toLowerCase();
-        // Event handlers, and attributes that can carry an executable document
-        // (srcdoc) or override a form's action to a script URL (formaction).
-        if (k.startsWith("on") || k === "srcdoc" || k === "formaction") {
-          delete props[key];
-          continue;
-        }
-        // Script-executing URL schemes on any URL-bearing attribute.
-        const v = props[key];
-        if (
-          ["href", "src", "xlinkhref", "action", "poster"].includes(k) &&
-          typeof v === "string" &&
-          /^\s*(javascript|vbscript):/i.test(v)
-        ) {
-          delete props[key];
-        }
-      }
-    });
-  };
-}
+// Defense-in-depth sanitizer for content markdown rendered via rehypeRaw.
+// The implementation lives in @/lib/rehypeStripDangerous so the page uses one
+// hardened version — it also visits MDX nodes (mdxJsxFlowElement /
+// mdxJsxTextElement) and filters their `attributes`, which literal HTML in MDX
+// parses to. The previous inline copy only visited `element` nodes, so those
+// MDX-parsed nodes (and their on*/srcdoc attributes) slipped through.
 
 // Content HTML such as <p><a><p>…</p></a></p> nests a paragraph inside a
 // paragraph, which is invalid HTML and makes React throw a hydration error
@@ -2409,7 +2379,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         title: "Jump to",
         items: JSON.stringify([
           { label: "Prerequisites", hint: "Wallet and funds", href: "#prerequisites" },
-          { label: "Deploy", hint: "Seven steps", href: "#connect-your-wallet" },
+          { label: "Deploy", hint: "Seven steps", href: "#connect" },
           { label: "Configuration", hint: "Testnet, RPC, metrics", href: "#configuration-options" },
           { label: "Troubleshooting", hint: "Common problems", href: "#troubleshooting" },
           { label: "Costs", hint: "Keep spending in check", href: "#cost-management" },
@@ -6074,9 +6044,21 @@ export async function generateMetadata({
   // it here each made-up folder still costs a GitHub listing when the read
   // misses. If the manifest can't be loaded, every path is allowed as before.
   const enMenuTitles = await getMenuTitlesCached("en").catch(() => ({}));
-  const mayExist = isServableContentPath(slug, Object.keys(enMenuTitles ?? {}));
+  const enKeys = Object.keys(enMenuTitles ?? {});
+  const mayExist = isServableContentPath(slug, enKeys);
 
-  let contentUrl = getDynamicRoute(slug);
+  // Archive and tutorials are not public.
+  if (isHiddenContentPath(slug.join("/"))) {
+    return genMetadata({
+      title: "Not Found | ZecHub",
+      url: canonicalUrl,
+      locale,
+      alternates,
+    });
+  }
+
+  // Exact file from the manifest when it lists this URL (same as Page below).
+  let contentUrl = manifestFileForSlug(slug, enKeys) ?? getDynamicRoute(slug);
   if (mayExist && isResearchArticle && !isResearchSeries) {
     const rootsRaw = await getRootCached(`/site/${slug[0]}`).catch(() => []);
     const roots = Array.isArray(rootsRaw) ? rootsRaw : [];
@@ -6175,7 +6157,15 @@ export default async function Page(props: {
     return notFound();
   }
 
-  const url = getDynamicRoute(slug);
+  // Archive and tutorials are not public. Do not serve them even if the
+  // manifest lists them. The sitemap and search skip the same folders.
+  if (isHiddenContentPath(slug.join("/"))) {
+    return notFound();
+  }
+
+  // The manifest key this URL was generated from names the exact file; the
+  // title-casing guess in getDynamicRoute misses lowercase/camelCase folders.
+  const url = manifestFileForSlug(slug, manifestPaths) ?? getDynamicRoute(slug);
   const urlRoot = `/site/${slug[0]}`;
 
   const isResearchIndex = slug.length === 1 && slug[0] === "research";
@@ -6226,7 +6216,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               indexDynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
@@ -6349,7 +6339,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               dynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
