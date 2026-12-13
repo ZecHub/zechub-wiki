@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "scheme": "Dewey-decimal wallet filter registry",
+  "categories": [
+    {
+      "id": "1",
+      "name": "Devices",
+      "description": "Filter by the kind of device the wallet runs on. **Mobile** wallets run as an app on a phone or tablet, while **Desktop** wallets run as a program on a computer. Many wallets support more than one device.",
+      "values": [
+        {
+          "id": "1.1",
+          "label": "Mobile",
+          "definition": "**Mobile** means the wallet runs as an app on a phone or tablet. Mobile wallets usually sync through a lightwallet server instead of storing the full blockchain, which makes them convenient for everyday payments."
+        },
+        {
+          "id": "1.2",
+          "label": "Desktop",
+          "definition": "**Desktop** means the wallet runs as an application on a computer. Depending on the wallet, it may sync a full node or connect to a lightwallet server."
+        },
+        {
+          "id": "1.3",
+          "label": "Web",
+          "definition": "**Web** means the wallet runs in the browser, usually as a browser extension or a web page. Browser extensions are installed into your browser like any other extension."
+        },
+        {
+          "id": "1.4",
+          "label": "Hardware",
+          "definition": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Operating System",
+      "description": "Filter by the operating system the wallet supports, such as Windows, macOS, Linux, Android or iOS. Pick one or several operating systems to see only wallets that run on them.",
+      "values": [
+        {
+          "id": "2.1",
+          "label": "Android",
+          "definition": "**Android** – the wallet runs as an app on Android devices."
+        },
+        {
+          "id": "2.2",
+          "label": "iOS",
+          "definition": "**iOS** – the wallet runs as an app on iOS devices."
+        },
+        {
+          "id": "2.3",
+          "label": "Windows",
+          "definition": "**Windows** – the wallet runs on the Windows operating system."
+        },
+        {
+          "id": "2.4",
+          "label": "macOS",
+          "definition": "**macOS** – the wallet runs on macOS."
+        },
+        {
+          "id": "2.5",
+          "label": "Linux",
+          "definition": "**Linux** – the wallet runs on Linux distributions."
+        },
+        {
+          "id": "2.6",
+          "label": "Browser",
+          "definition": "**Browser** – the wallet runs inside a browser, usually as a browser extension or a web page. Even as an extension it is still installed, just into the browser rather than as a standalone app."
+        },
+        {
+          "id": "2.7",
+          "label": "Android (In Development)",
+          "definition": "**Android (In Development)** – the Android app is not yet released; development is still in progress."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Pools",
+      "description": "Filter by the Zcash privacy pools a wallet can send and receive funds from. To learn more about pools, see [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). Note that the newer **Ironwood** pool supersedes the earlier **Orchard** pool.",
+      "values": [
+        {
+          "id": "3.1",
+          "label": "Transparent",
+          "definition": "**Transparent** means the wallet supports transparent ZEC, whose transactions are visible on the public blockchain. Transparent addresses start with `t` and do not hide the sender, receiver, or amount. See [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools) to understand how this differs from shielded pools."
+        },
+        {
+          "id": "3.2",
+          "label": "Sprout",
+          "definition": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+        },
+        {
+          "id": "3.3",
+          "label": "Sapling",
+          "definition": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+        },
+        {
+          "id": "3.4",
+          "label": "Orchard",
+          "definition": "**Orchard** is a Zcash shielded pool introduced in NU5 where funds are private. Think of a pool like a private room: anyone can throw money in, but only you can see and spend your own share. Ironwood is the newer pool that supersedes Orchard. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+        },
+        {
+          "id": "3.5",
+          "label": "Ironwood",
+          "definition": "**Ironwood** is Zcash's newest shielded pool, where funds are private. It supersedes the earlier **Orchard** pool. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+        },
+        {
+          "id": "3.6",
+          "label": "Penumbra Shielded",
+          "definition": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn)."
+        },
+        {
+          "id": "3.7",
+          "label": "RAILGUN (0zkUSDC)",
+          "definition": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Wallet Support",
+      "description": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing.",
+      "values": [
+        {
+          "id": "4.1",
+          "label": "Seed Phrase",
+          "definition": "**Seed Phrase** – the wallet uses a recovery phrase to back up and restore your keys."
+        },
+        {
+          "id": "4.2",
+          "label": "12-Word Seed Phrase",
+          "definition": "**12-Word Seed Phrase** – the wallet uses a 12-word recovery phrase to back up and restore your keys."
+        },
+        {
+          "id": "4.3",
+          "label": "24-Word Seed Phrase",
+          "definition": "**24-Word Seed Phrase** – the wallet uses a 24-word recovery phrase to back up and restore your keys."
+        },
+        {
+          "id": "4.4",
+          "label": "Viewing Keys",
+          "definition": "**Viewing Keys** – keys that let you or a third party view an account's transactions without being able to spend. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys)."
+        },
+        {
+          "id": "4.5",
+          "label": "UFVK",
+          "aliases": [
+            "Unified Full Viewing Key (UFVK)"
+          ],
+          "definition": "**UFVK** (Unified Full Viewing Key) lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys)."
+        },
+        {
+          "id": "4.6",
+          "label": "Watch-only",
+          "aliases": [
+            "Watch-only Monitoring",
+            "Watch-only Wallet"
+          ],
+          "definition": "**Watch-only** – the wallet can monitor an account's balances and transactions without holding the spending keys. This is useful for tracking a wallet you do not control."
+        },
+        {
+          "id": "4.7",
+          "label": "Unified Address",
+          "definition": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types. See [Unified Addresses](https://zechub.wiki/using-zcash/unified-addresses)."
+        },
+        {
+          "id": "4.8",
+          "label": "Spending Key",
+          "definition": "**Spending Key** – the secret key that authorizes spending your shielded funds."
+        },
+        {
+          "id": "4.9",
+          "label": "Private Key",
+          "definition": "**Private Key** – the wallet lets you import and manage your raw private keys directly."
+        },
+        {
+          "id": "4.10",
+          "label": "Wallet Import",
+          "definition": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet."
+        },
+        {
+          "id": "4.11",
+          "label": "Full Node",
+          "definition": "**Full Node** – the wallet can run a full node, downloading and verifying the entire blockchain by itself."
+        },
+        {
+          "id": "4.12",
+          "label": "Self-Custodial",
+          "aliases": [
+            "Self-Custody"
+          ],
+          "definition": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control."
+        },
+        {
+          "id": "4.13",
+          "label": "Hardware",
+          "definition": "**Hardware** – the wallet keeps your keys on a dedicated physical hardware device, keeping them offline and safe from malware."
+        },
+        {
+          "id": "4.14",
+          "label": "Ledger",
+          "definition": "**Ledger** – the wallet works with Ledger hardware wallets to keep your keys offline. See [Ledger Zcash](https://www.ledger.com/coin/wallet/zcash) for Zcash support."
+        },
+        {
+          "id": "4.15",
+          "label": "Keystone",
+          "definition": "**Keystone** – a hardware wallet made by Keystone that keeps your keys offline. Manage your wallet in the [Keystone web UI](https://keystonewallet.com)."
+        },
+        {
+          "id": "4.16",
+          "label": "SafePal",
+          "definition": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline."
+        },
+        {
+          "id": "4.17",
+          "label": "Trezor",
+          "definition": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support."
+        },
+        {
+          "id": "4.18",
+          "label": "Leek",
+          "definition": "**Leek** – a hardware wallet for Zcash that keeps your keys offline."
+        },
+        {
+          "id": "4.19",
+          "label": "Cold Signing",
+          "definition": "**Cold Signing** – the wallet can sign transactions offline, without an internet connection."
+        },
+        {
+          "id": "4.20",
+          "label": "Offline Signing",
+          "definition": "**Offline Signing** – similar to cold signing; the private key never leaves the offline device."
+        },
+        {
+          "id": "4.21",
+          "label": "MPC Vault",
+          "definition": "**MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Features",
+      "description": "Filter by optional features a wallet offers, such as voting, transparent exchange addresses, pool transfers or background sync.",
+      "values": [
+        {
+          "id": "5.1",
+          "label": "Address Book",
+          "definition": "**Address Book** – the wallet lets you save and reuse your frequent recipient addresses."
+        },
+        {
+          "id": "5.2",
+          "label": "Address Check",
+          "definition": "**Address Check** – the wallet validates or double-checks addresses before sending to avoid mistakes."
+        },
+        {
+          "id": "5.3",
+          "label": "Address Rotation",
+          "definition": "**Address Rotation** – the wallet generates a fresh shielded address for each transaction to improve privacy."
+        },
+        {
+          "id": "5.4",
+          "label": "AI Agent (MCP)",
+          "definition": "**AI Agent (MCP)** – the wallet can be controlled by AI agents through the Model Context Protocol."
+        },
+        {
+          "id": "5.5",
+          "label": "Atomic Swaps",
+          "definition": "**Atomic Swaps** – the wallet can swap ZEC for other assets without a trusted intermediary. See [Zcash DEX](https://zechub.wiki/using-zcash/dex)."
+        },
+        {
+          "id": "5.6",
+          "label": "Automatic Shielding",
+          "definition": "**Automatic Shielding** means the wallet moves transparent ZEC into a shielded pool automatically. This reduces how often funds remain visible on the public blockchain, but it does not replace your own privacy practices."
+        },
+        {
+          "id": "5.7",
+          "label": "Background Sync",
+          "definition": "**Background Sync** – the wallet synchronises its address pool in the background, keeping balances up-to-date without user interaction."
+        },
+        {
+          "id": "5.8",
+          "label": "Balance Chart",
+          "definition": "**Balance Chart** – the wallet shows a chart of your balance over time."
+        },
+        {
+          "id": "5.9",
+          "label": "Batch Payments",
+          "definition": "**Batch Payments** – the wallet can send payments to multiple recipients in one transaction."
+        },
+        {
+          "id": "5.10",
+          "label": "CipherPay",
+          "definition": "**CipherPay** – a payment feature that lets you pay for content and subscriptions with ZEC."
+        },
+        {
+          "id": "5.11",
+          "label": "Command Line Interface",
+          "definition": "**Command Line Interface** – the wallet offers a terminal interface for scripting and power users."
+        },
+        {
+          "id": "5.12",
+          "label": "Cross-Chain Bridge",
+          "definition": "**Cross-Chain Bridge** – the wallet can move assets between Zcash and other blockchains."
+        },
+        {
+          "id": "5.13",
+          "label": "CrossPay",
+          "definition": "**CrossPay** – a payment feature for paying online merchants with ZEC. See [CrossPay with Zashi](https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/) for details."
+        },
+        {
+          "id": "5.14",
+          "label": "DApp Connections",
+          "definition": "**DApp Connections** – the wallet can connect to and interact with decentralized applications."
+        },
+        {
+          "id": "5.15",
+          "label": "Discord Bot",
+          "definition": "**Discord Bot** – the wallet can be used through a Discord bot."
+        },
+        {
+          "id": "5.16",
+          "label": "Encrypted Backup",
+          "definition": "**Encrypted Backup** – the wallet backs up your data in an encrypted form."
+        },
+        {
+          "id": "5.17",
+          "label": "Fiat Off-ramp",
+          "definition": "**Fiat Off-ramp** – the wallet lets you convert ZEC into fiat currency."
+        },
+        {
+          "id": "5.18",
+          "label": "Financial Insights",
+          "definition": "**Financial Insights** – the wallet offers analytics on your balances and spending."
+        },
+        {
+          "id": "5.19",
+          "label": "Flexa Payments",
+          "definition": "**Flexa Payments** – the wallet works with Flexa for in-store and online retail payments. See [Flexa Payments](https://flexa.co/payments)."
+        },
+        {
+          "id": "5.20",
+          "label": "Gift Cards",
+          "definition": "**Gift Cards** – the wallet lets you buy gift cards using ZEC."
+        },
+        {
+          "id": "5.21",
+          "label": "I2P Support",
+          "definition": "**I2P Support** – the wallet can route traffic through the I2P anonymity network."
+        },
+        {
+          "id": "5.22",
+          "label": "Lending & Borrowing",
+          "definition": "**Lending & Borrowing** – the wallet supports lending or borrowing assets."
+        },
+        {
+          "id": "5.23",
+          "label": "Local Node Support",
+          "definition": "**Local Node Support** – the wallet can connect to and use your own local node."
+        },
+        {
+          "id": "5.24",
+          "label": "Memo Viewing",
+          "definition": "**Memo Viewing** – the wallet can read the encrypted memos attached to shielded transactions."
+        },
+        {
+          "id": "5.25",
+          "label": "Messenger",
+          "definition": "**Messenger** – the wallet includes an encrypted messaging feature."
+        },
+        {
+          "id": "5.26",
+          "label": "Multi Account",
+          "definition": "**Multi Account** – the wallet supports multiple accounts."
+        },
+        {
+          "id": "5.27",
+          "label": "Multi Coin",
+          "definition": "**Multi Coin** – the wallet supports multiple cryptocurrencies besides ZEC."
+        },
+        {
+          "id": "5.28",
+          "label": "Multisig",
+          "definition": "**Multisig** – the wallet requires multiple signatures before funds can be spent."
+        },
+        {
+          "id": "5.29",
+          "label": "Multisig - FROST",
+          "definition": "**Multisig - FROST** – the wallet uses the FROST threshold signature scheme for multisig."
+        },
+        {
+          "id": "5.30",
+          "label": "NEAR Intents",
+          "definition": "**NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps."
+        },
+        {
+          "id": "5.31",
+          "label": "Offline Signing",
+          "definition": "**Offline Signing** – the wallet can sign transactions without exposing keys online."
+        },
+        {
+          "id": "5.32",
+          "label": "OHTTP",
+          "definition": "**OHTTP** – the wallet uses Oblivious HTTP to hide request metadata from intermediaries."
+        },
+        {
+          "id": "5.33",
+          "label": "P2P Payments",
+          "definition": "**P2P Payments** – the wallet supports direct peer-to-peer payments."
+        },
+        {
+          "id": "5.34",
+          "label": "P2P Trading",
+          "definition": "**P2P Trading** – the wallet supports trading directly with other users."
+        },
+        {
+          "id": "5.35",
+          "label": "Passphrase Protection",
+          "definition": "**Passphrase Protection** – the wallet supports an extra passphrase to protect your recovery phrase."
+        },
+        {
+          "id": "5.36",
+          "label": "Payment Request",
+          "aliases": [
+            "Payment Links"
+          ],
+          "definition": "**Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris)."
+        },
+        {
+          "id": "5.37",
+          "label": "PepperSync",
+          "definition": "**PepperSync** – a synchronization feature that protects your metadata while syncing."
+        },
+        {
+          "id": "5.38",
+          "label": "Pool Transfer",
+          "aliases": [
+            "Pool Transfers"
+          ],
+          "definition": "**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+        },
+        {
+          "id": "5.39",
+          "label": "QR Payments",
+          "definition": "**QR Payments** – the wallet supports paying by scanning or showing QR codes."
+        },
+        {
+          "id": "5.40",
+          "label": "Reproducible Build",
+          "definition": "**Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source."
+        },
+        {
+          "id": "5.41",
+          "label": "RPC Interface",
+          "definition": "**RPC Interface** – the wallet exposes a remote procedure call interface for developers."
+        },
+        {
+          "id": "5.42",
+          "label": "Secure Enclave",
+          "definition": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave."
+        },
+        {
+          "id": "5.43",
+          "label": "Security Key Support",
+          "definition": "**Security Key Support** – the wallet supports hardware security keys for signing."
+        },
+        {
+          "id": "5.44",
+          "label": "Shielded Memo",
+          "definition": "**Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos)."
+        },
+        {
+          "id": "5.45",
+          "label": "Shielded Transactions",
+          "definition": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions)."
+        },
+        {
+          "id": "5.46",
+          "label": "Shielded USDC",
+          "definition": "**Shielded USDC** – the wallet supports a shielded (private) version of the USDC stablecoin."
+        },
+        {
+          "id": "5.47",
+          "label": "Spend before Sync",
+          "definition": "**Spend before Sync** – the wallet lets you spend before it has fully synced the blockchain."
+        },
+        {
+          "id": "5.48",
+          "label": "Swaps",
+          "definition": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex)."
+        },
+        {
+          "id": "5.49",
+          "label": "Testnet Support",
+          "definition": "**Testnet Support** – the wallet can be used on the Zcash testnet for testing."
+        },
+        {
+          "id": "5.50",
+          "label": "TEX Address",
+          "definition": "**TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses)."
+        },
+        {
+          "id": "5.51",
+          "label": "Tor Support",
+          "definition": "**Tor Support** – the wallet can route traffic through the Tor network for privacy."
+        },
+        {
+          "id": "5.52",
+          "label": "Transaction Export",
+          "definition": "**Transaction Export** – the wallet can export your transaction history."
+        },
+        {
+          "id": "5.53",
+          "label": "Transaction History",
+          "definition": "**Transaction History** – the wallet shows a full history of your transactions."
+        },
+        {
+          "id": "5.54",
+          "label": "Transaction Notifications",
+          "definition": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
+        },
+        {
+          "id": "5.55",
+          "label": "Voting",
+          "definition": "**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals."
+        },
+        {
+          "id": "5.56",
+          "label": "Wallet Recovery",
+          "definition": "**Wallet Recovery** – the wallet can recover your funds from a recovery phrase."
+        },
+        {
+          "id": "5.57",
+          "label": "X Tipping",
+          "definition": "**X Tipping** – the wallet supports tipping on X (Twitter)."
+        },
+        {
+          "id": "5.58",
+          "label": "ZNS Names",
+          "definition": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/)."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Stage",
+      "description": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
+      "values": [
+        {
+          "id": "6.1",
+          "label": "Production",
+          "definition": "**Production** – the wallet is actively maintained and released."
+        },
+        {
+          "id": "6.2",
+          "label": "Beta",
+          "definition": "**Beta** – features are functional but may still have bugs."
+        },
+        {
+          "id": "6.3",
+          "label": "In Progress",
+          "definition": "**In Progress** – development is ongoing, releases are irregular."
+        },
+        {
+          "id": "6.4",
+          "label": "Not Ready",
+          "definition": "**Not Ready** – the wallet does not yet meet the project’s readiness criteria."
+        },
+        {
+          "id": "6.5",
+          "label": "Not Verified",
+          "definition": "**Not Verified** – the wallet’s status has not been assessed."
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Nym Mixnet",
+      "description": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
+      "values": [
+        {
+          "id": "7.1",
+          "label": "Supported",
+          "definition": "**Supported** – the wallet routes traffic through the Nym mixnet for enhanced network privacy. The Nym mixnet mixes network traffic to protect your metadata; learn more at [Nym](https://nymtech.net)."
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Source",
+      "description": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
+      "values": [
+        {
+          "id": "8.1",
+          "label": "Open Source",
+          "definition": "**Open Source** means the wallet's source code is publicly available for review and reuse. The wallet card links to the repository when one is listed."
+        },
+        {
+          "id": "8.2",
+          "label": "Closed Source",
+          "definition": "**Closed Source** means the wallet's source code is not published for public review. You can still check the wallet's website and independent reviews before using it."
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Network Upgrades",
+      "description": "Filter by the Zcash network upgrades a wallet supports. Each option is a network upgrade version; selecting one shows wallets that report compatibility with it. The compatibility status is also shown on each wallet card.",
+      "values": [
+        {
+          "id": "9.1",
+          "label": "NU7",
+          "definition": "**NU7** is the current Zcash network upgrade, active since November 2026. It introduced 25-second target blocks, the Network Sustainability Mechanism, and the end of version 4 transactions. Wallets marked **Compatible** or **Compatible for Transparent ZEC** are included; **In Progress**, **Not Ready**, and **Not Verified** are not."
+        },
+        {
+          "id": "9.2",
+          "label": "NU8",
+          "definition": "**NU8** is the next planned Zcash network upgrade. It is not active yet. A wallet appears under this filter when the directory reports NU8 compatibility; until then, the filter returns no wallets. See [Zakura's NU8 guide](https://zakura.com/nu8/) for details."
+        }
+      ]
+    }
+  ]
+}

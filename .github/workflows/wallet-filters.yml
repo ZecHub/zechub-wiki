@@ -1,0 +1,69 @@
+name: Wallet filter registry
+
+# Gates the wallet directory's Dewey-decimal filter registry:
+#   1. the registry JSON is valid and every generated Markdown table is current;
+#   2. every raw value used by ZecHub/zechub's Wallets.md is registered, either
+#      as a canonical label or an alias;
+#   3. every canonical value still has an English modal definition that matches
+#      the registry; and
+#   4. no English dictionary definition is unknown to the registry.
+#
+# The content repo is public, so this fetches Wallets.md anonymously. If content
+# moves, update both the URL and the path passed to --wallets.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/data/walletFilterRegistry.json"
+      - "src/lib/walletFilterRegistry.ts"
+      - "src/components/FilterToggle.tsx"
+      - "src/components/Wallet/WalletList.tsx"
+      - "scripts/check-wallet-filter-registry.mjs"
+      - "scripts/check-wallet-filter-info.mjs"
+      - "docs/wallet-filter-registry.md"
+      - "dictionaries/en.json"
+      - "package.json"
+      - ".github/workflows/wallet-filters.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/data/walletFilterRegistry.json"
+      - "src/lib/walletFilterRegistry.ts"
+      - "src/components/FilterToggle.tsx"
+      - "src/components/Wallet/WalletList.tsx"
+      - "scripts/check-wallet-filter-registry.mjs"
+      - "scripts/check-wallet-filter-info.mjs"
+      - "docs/wallet-filter-registry.md"
+      - "dictionaries/en.json"
+      - "package.json"
+      - ".github/workflows/wallet-filters.yml"
+
+jobs:
+  wallet-filters:
+    runs-on: ubuntu-latest
+    steps:
+      # TODO: pin actions to full commit SHAs (supply-chain hardening).
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Fetch wallet content
+        run: |
+          mkdir -p content/site/Using_Zcash
+          curl -fsSL \
+            https://raw.githubusercontent.com/ZecHub/zechub/main/site/Using_Zcash/Wallets.md \
+            -o content/site/Using_Zcash/Wallets.md
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # matches the other secretless gates
+
+      - name: Check registry shape and generated tables
+        run: node scripts/check-wallet-filter-registry.mjs
+
+      - name: Check wallet values are registered and defined
+        run: node scripts/check-wallet-filter-info.mjs --wallets content/site/Using_Zcash/Wallets.md --strict
