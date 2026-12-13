@@ -89,7 +89,10 @@
         {
           "id": "3.3",
           "label": "Sapling",
-          "definition": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
+          "definition": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "aliases": [
+            "Shielded (Sapling)"
+          ]
         },
         {
           "id": "3.4",
@@ -110,6 +113,11 @@
           "id": "3.7",
           "label": "RAILGUN (0zkUSDC)",
           "definition": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
+        },
+        {
+          "id": "3.8",
+          "label": "Shielded (Pool Specification Not Disclosed)",
+          "definition": "**Shielded (Pool Specification Not Disclosed)** means the wallet supports a shielded pool but does not publish which pool specification it uses, so its privacy guarantees cannot be independently verified. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
         }
       ]
     },
@@ -232,6 +240,16 @@
           "id": "4.21",
           "label": "MPC Vault",
           "definition": "**MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key."
+        },
+        {
+          "id": "4.22",
+          "label": "QR Code Transaction Signing",
+          "definition": "**QR Code Transaction Signing** – the wallet can sign a transaction by scanning a QR code, usually to approve the transaction on another device."
+        },
+        {
+          "id": "4.23",
+          "label": "Secure Key Storage",
+          "definition": "**Secure Key Storage** – the wallet stores keys in the device's protected keystore or secure hardware instead of exposing them to the app."
         }
       ]
     },
@@ -393,7 +411,10 @@
         {
           "id": "5.31",
           "label": "Offline Signing",
-          "definition": "**Offline Signing** – the wallet can sign transactions without exposing keys online."
+          "definition": "**Offline Signing** – the wallet can sign transactions without exposing keys online.",
+          "aliases": [
+            "Air-Gapped Signing"
+          ]
         },
         {
           "id": "5.32",
@@ -419,7 +440,8 @@
           "id": "5.36",
           "label": "Payment Request",
           "aliases": [
-            "Payment Links"
+            "Payment Links",
+            "Payment Requests"
           ],
           "definition": "**Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris)."
         },
@@ -439,7 +461,10 @@
         {
           "id": "5.39",
           "label": "QR Payments",
-          "definition": "**QR Payments** – the wallet supports paying by scanning or showing QR codes."
+          "definition": "**QR Payments** – the wallet supports paying by scanning or showing QR codes.",
+          "aliases": [
+            "QR Code Payments"
+          ]
         },
         {
           "id": "5.40",
@@ -469,7 +494,10 @@
         {
           "id": "5.45",
           "label": "Shielded Transactions",
-          "definition": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions)."
+          "definition": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions).",
+          "aliases": [
+            "Private Payments"
+          ]
         },
         {
           "id": "5.46",
@@ -484,7 +512,11 @@
         {
           "id": "5.48",
           "label": "Swaps",
-          "definition": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex)."
+          "definition": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "aliases": [
+            "Cross-Chain Swaps",
+            "Decentralized Exchange (DEX)"
+          ]
         },
         {
           "id": "5.49",
@@ -514,7 +546,10 @@
         {
           "id": "5.54",
           "label": "Transaction Notifications",
-          "definition": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
+          "definition": "**Transaction Notifications** – the wallet notifies you when you send or receive funds.",
+          "aliases": [
+            "Payment Notifications"
+          ]
         },
         {
           "id": "5.55",
@@ -534,7 +569,40 @@
         {
           "id": "5.58",
           "label": "ZNS Names",
-          "definition": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/)."
+          "definition": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).",
+          "aliases": [
+            ".zcash Names"
+          ]
+        },
+        {
+          "id": "5.59",
+          "label": "Biometric Authentication",
+          "definition": "**Biometric Authentication** – the wallet can unlock or approve actions with a fingerprint, face, or other biometric check."
+        },
+        {
+          "id": "5.60",
+          "label": "Multi-Chain",
+          "definition": "**Multi-Chain** – the wallet supports assets or transactions on more than one blockchain, not only Zcash."
+        },
+        {
+          "id": "5.61",
+          "label": "Offline Private Key Storage",
+          "definition": "**Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions."
+        },
+        {
+          "id": "5.62",
+          "label": "On-Demand Shielding",
+          "definition": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically."
+        },
+        {
+          "id": "5.63",
+          "label": "QR Code Communication",
+          "definition": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes."
+        },
+        {
+          "id": "5.64",
+          "label": "ZEC Support",
+          "definition": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it."
         }
       ]
     },

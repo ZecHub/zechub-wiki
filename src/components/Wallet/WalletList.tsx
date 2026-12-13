@@ -15,6 +15,7 @@ import {
   canonicalizeWalletFilterValue,
   compareWalletFilterValues,
   getWalletFilterCategoryOrder,
+  getWalletFilterRegistryEntry,
 } from "@/lib/walletFilterRegistry";
 import {
   buildWalletFilterSearch,
@@ -90,7 +91,9 @@ const addCanonicalFilterValue = (
 ) => {
   const trimmed = value?.trim();
   if (!trimmed) return;
-  values.add(canonicalizeWalletFilterValue(category, trimmed));
+  const entry = getWalletFilterRegistryEntry(category, trimmed);
+  if (!entry) return;
+  values.add(entry.label);
 };
 
 const sortFilterValues = (
@@ -109,8 +112,8 @@ const canonicalFilterValues = (
 ) => [
   ...new Set(
     (values ?? [])
-      .map((value) => canonicalizeWalletFilterValue(category, value))
-      .filter(Boolean),
+      .map((value) => getWalletFilterRegistryEntry(category, value)?.label)
+      .filter((value): value is string => Boolean(value)),
   ),
 ];
 
@@ -398,7 +401,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     filterValue: string,
   ) =>
     walletValue !== undefined &&
-    canonicalizeWalletFilterValue(category, walletValue) === filterValue;
+    getWalletFilterRegistryEntry(category, walletValue)?.label === filterValue;
 
   const matchesFilterList = (
     category: WalletFilterCategory,

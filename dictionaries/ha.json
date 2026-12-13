@@ -813,7 +813,8 @@
           "Sprout": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
           "Transparent": "**Bayyane ga jama'a** yana nufin wallet ɗin yana tallafa wa ZEC na bayyane, wanda mu'amalolinsa suke bayyana a sarkar tubalan ta jama'a. Adireshoshin bayyane suna farawa da `t`, kuma ba sa ɓoye mai aikawa, mai karɓa ko adadin kuɗi.",
           "Penumbra Shielded": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn).",
-          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
+          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org).",
+          "Shielded (Pool Specification Not Disclosed)": "**Shielded (Pool Specification Not Disclosed)** means the wallet supports a shielded pool but does not publish which pool specification it uses, so its privacy guarantees cannot be independently verified. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
         },
         "Wallet Support": {
           "Unified Address": "**Adireshin Haɗe-haɗe (Unified Address)** wani tsarin adireshin Zcash ne da zai iya ƙunsar adireshoshin karɓa masu kariya ta sirri da na bayyane a adireshi ɗaya. Wallet ɗin da ke tallafa masa na iya amfani da adireshin karɓar da ya dace da biyan kuɗin, tare da jituwa da nau'ikan adireshi daban-daban.",
@@ -836,7 +837,9 @@
           "Wallet Import": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet.",
           "Leek": "**Leek** – a hardware wallet for Zcash that keeps your keys offline.",
           "SafePal": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline.",
-          "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support."
+          "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support.",
+          "QR Code Transaction Signing": "**QR Code Transaction Signing** – the wallet can sign a transaction by scanning a QR code, usually to approve the transaction on another device.",
+          "Secure Key Storage": "**Secure Key Storage** – the wallet stores keys in the device's protected keystore or secure hardware instead of exposing them to the app."
         },
         "Features": {
           "Address Book": "**Address Book** – the wallet lets you save and reuse your frequent recipient addresses.",
@@ -896,7 +899,13 @@
           "Secure Enclave": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.",
           "Security Key Support": "**Security Key Support** – the wallet supports hardware security keys for signing.",
           "Transaction History": "**Transaction History** – the wallet shows a full history of your transactions.",
-          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
+          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds.",
+          "Biometric Authentication": "**Biometric Authentication** – the wallet can unlock or approve actions with a fingerprint, face, or other biometric check.",
+          "Multi-Chain": "**Multi-Chain** – the wallet supports assets or transactions on more than one blockchain, not only Zcash.",
+          "Offline Private Key Storage": "**Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions.",
+          "On-Demand Shielding": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically.",
+          "QR Code Communication": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes.",
+          "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it."
         },
         "Source": {
           "Open Source": "**Buɗaɗɗen Tushen Lamba (Open Source)** yana nufin ana iya samun lambar tushe ta wallet ɗin a bainar jama'a domin dubawa da sake amfani da ita. Katin wallet ɗin yana haɗa hanyar zuwa ma'ajiyar lambar idan an jera ta.",

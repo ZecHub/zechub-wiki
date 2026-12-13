@@ -23,9 +23,11 @@ exact English definition under `dictionaries/en.json` →
 spellings; aliases live only in the registry and resolve to the canonical label.
 Put hardware, viewing-key, and self-custody claims
 under `Wallet Support`, not `Features`; that is where contributors and readers
-expect to compare wallets. Because `filterInfo.items` is translated, adding an
-English definition also adds a dictionary key; every locale must include that
-key, and the dictionary gate fails an English-only addition.
+expect to compare wallets. The check reports a value that is canonical in a
+different category, so move it to the matching content line instead of
+registering a duplicate label. Because `filterInfo.items` is translated, adding
+an English definition also adds a dictionary key; every locale must include that
+key, and `yarn check:dictionaries --strict` fails an English-only addition.
 
 Before opening a PR, run the parity checks from the wiki repository:
 

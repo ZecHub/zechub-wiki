@@ -37,8 +37,8 @@ const wallets = [
   url: "https://example.com",
   imageUrl: "/wallet.png",
   pools: ["Orchard"],
-  features: ["Shielded"],
-  walletSupport: ["Unified"],
+  features: ["Shielded Transactions"],
+  walletSupport: ["Unified Address"],
   syncSpeed: "",
   nu7: "Compatible",
 }));
@@ -354,7 +354,7 @@ describe("Wallet filtering keyboard access", () => {
       for (const name of [
         "Mobile",
         "Orchard",
-        "Shielded",
+        "Shielded Transactions",
       ]) {
         await user.click(
           within(drawer).getByRole("checkbox", {
@@ -389,7 +389,7 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.click(
         screen.getByRole("button", {
-          name: "Shielded Close",
+          name: "Shielded Transactions Close",
         })
       );
 

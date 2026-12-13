@@ -10,7 +10,9 @@
 //   2. Every raw value used by a wallet is registered in
 //      src/data/walletFilterRegistry.json, either as a canonical label or an
 //      alias. Unregistered values would be invisible to the filter registry and
-//      are reported with the wallet and line that use them.
+//      are reported with the wallet and line that use them. A value that is
+//      canonical in a different category is reported separately so it can be
+//      moved to the right line in Wallets.md.
 //   3. Every dictionary definition is a canonical registry label. Leftover
 //      alias or duplicate definitions are reported as unknown so they cannot
 //      silently drift away from the registry.
@@ -239,6 +241,28 @@ const registry = JSON.parse(
 const registryCategories = new Map(
   registry.categories.map((category) => [category.name, category]),
 );
+const canonicalCategoryByValue = new Map();
+for (const category of registry.categories) {
+  for (const value of category.values) {
+    canonicalCategoryByValue.set(
+      `label:${normalize(value.label)}`,
+      category.name,
+    );
+    canonicalCategoryByValue.set(
+      `compact:${compact(value.label)}`,
+      category.name,
+    );
+  }
+}
+
+const findCanonicalCategory = (value) => {
+  const needle = normalize(value);
+  if (!needle) return undefined;
+  return (
+    canonicalCategoryByValue.get(`label:${needle}`) ??
+    canonicalCategoryByValue.get(`compact:${compact(value)}`)
+  );
+};
 
 function findRegistryEntry(category, value) {
   const registryCategory = registryCategories.get(category);
@@ -309,6 +333,7 @@ for (const occurrence of occurrences) {
 }
 
 const unregistered = [];
+const crossCategoryValues = [];
 const aliasValues = [];
 const canonicalFilterValues = {};
 for (const [category, values] of Object.entries(filterValues)) {
@@ -316,6 +341,16 @@ for (const [category, values] of Object.entries(filterValues)) {
   for (const value of values) {
     const entry = findRegistryEntry(category, value);
     if (!entry) {
+      const canonicalCategory = findCanonicalCategory(value);
+      if (canonicalCategory && canonicalCategory !== category) {
+        crossCategoryValues.push({
+          category,
+          value,
+          canonicalCategory,
+          occurrences: occurrencesByValue.get(`${category}\0${value}`) ?? [],
+        });
+        continue;
+      }
       unregistered.push({
         category,
         value,
@@ -361,6 +396,7 @@ if (asJson) {
       {
         missing,
         unregistered,
+        crossCategoryValues,
         aliasValues,
         unknownDefinitions,
         filterValues,
@@ -399,6 +435,30 @@ if (asJson) {
             .join(", ")
         : "fixed value";
       console.log(`  - ${category} / "${value}" — ${context}`);
+    }
+  } else {
+    console.log("  (none)");
+  }
+
+  console.log("");
+  console.log(
+    `Values canonical in another category (move to the matching line): ${crossCategoryValues.length}`,
+  );
+  if (crossCategoryValues.length) {
+    for (const {
+      category,
+      value,
+      canonicalCategory,
+      occurrences: usedBy,
+    } of crossCategoryValues) {
+      const context = usedBy.length
+        ? usedBy
+            .map(({ wallet, line }) => `${wallet} (line ${line})`)
+            .join(", ")
+        : "fixed value";
+      console.log(
+        `  - ${category} / "${value}" -> ${canonicalCategory} — ${context}`,
+      );
     }
   } else {
     console.log("  (none)");

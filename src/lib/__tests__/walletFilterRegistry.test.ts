@@ -25,7 +25,7 @@ describe("walletFilterRegistry", () => {
     expect(WALLET_FILTER_REGISTRY.categories).toHaveLength(9);
     expect(
       WALLET_FILTER_REGISTRY.categories.flatMap((category) => category.values),
-    ).toHaveLength(107);
+    ).toHaveLength(116);
   });
 
   it("uses unique category-prefixed value ids without renumbering", () => {
@@ -40,6 +40,7 @@ describe("walletFilterRegistry", () => {
       "4.21",
     );
     expect(getWalletFilterRegistryId("Features", "ZNS Names")).toBe("5.58");
+    expect(getWalletFilterRegistryId("Features", "ZEC Support")).toBe("5.64");
   });
 
   it.each([
@@ -49,8 +50,12 @@ describe("walletFilterRegistry", () => {
     ["Wallet Support", "Watch-only Wallet", "Watch-only"],
     ["Wallet Support", "selfCustody", "Self-Custodial"],
     ["Features", "Payment Links", "Payment Request"],
+    ["Features", "Payment Requests", "Payment Request"],
     ["Features", "Pool Transfers", "Pool Transfer"],
     ["Features", "poolTransfers", "Pool Transfer"],
+    ["Features", ".zcash Names", "ZNS Names"],
+    ["Features", "Private Payments", "Shielded Transactions"],
+    ["Pools", "Shielded (Sapling)", "Sapling"],
   ])("canonicalizes %s alias %s to %s", (category, alias, canonical) => {
     expect(canonicalizeWalletFilterValue(category, alias)).toBe(canonical);
   });

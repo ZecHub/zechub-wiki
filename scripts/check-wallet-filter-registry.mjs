@@ -85,7 +85,7 @@ const renderDocument = (registry) =>
     "",
     "1. Append it to the category's `values` array in",
     "   `src/data/walletFilterRegistry.json` with the next free number",
-    "   (for example, `5.59`). Never renumber an existing entry.",
+    "   (for example, `5.65`). Never renumber an existing entry.",
     "2. Write a non-empty Markdown definition. Mirror the same text under",
     "   `dictionaries/en.json` → `wallets.filterInfo.items`; this check enforces",
     "   English parity. Add `aliases` for spellings the content may use; alias",

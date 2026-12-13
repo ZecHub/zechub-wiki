@@ -12,7 +12,7 @@ before editing the registry or `Wallets.md`.
 
 1. Append it to the category's `values` array in
    `src/data/walletFilterRegistry.json` with the next free number
-   (for example, `5.59`). Never renumber an existing entry.
+   (for example, `5.65`). Never renumber an existing entry.
 2. Write a non-empty Markdown definition. Mirror the same text under
    `dictionaries/en.json` → `wallets.filterInfo.items`; this check enforces
    English parity. Add `aliases` for spellings the content may use; alias
@@ -57,11 +57,12 @@ Filter by the Zcash privacy pools a wallet can send and receive funds from. To l
 | --- | --- | --- | --- |
 | 3.1 | Transparent | — | **Transparent** means the wallet supports transparent ZEC, whose transactions are visible on the public blockchain. Transparent addresses start with `t` and do not hide the sender, receiver, or amount. See [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools) to understand how this differs from shielded pools. |
 | 3.2 | Sprout | — | **Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
-| 3.3 | Sapling | — | **Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
+| 3.3 | Sapling | Shielded (Sapling) | **Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
 | 3.4 | Orchard | — | **Orchard** is a Zcash shielded pool introduced in NU5 where funds are private. Think of a pool like a private room: anyone can throw money in, but only you can see and spend your own share. Ironwood is the newer pool that supersedes Orchard. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
 | 3.5 | Ironwood | — | **Ironwood** is Zcash's newest shielded pool, where funds are private. It supersedes the earlier **Orchard** pool. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
 | 3.6 | Penumbra Shielded | — | **Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn). |
 | 3.7 | RAILGUN (0zkUSDC) | — | **RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org). |
+| 3.8 | Shielded (Pool Specification Not Disclosed) | — | **Shielded (Pool Specification Not Disclosed)** means the wallet supports a shielded pool but does not publish which pool specification it uses, so its privacy guarantees cannot be independently verified. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
 
 ## 4. Wallet Support
 
@@ -90,6 +91,8 @@ Filter by the address and key features a wallet supports, such as unified addres
 | 4.19 | Cold Signing | — | **Cold Signing** – the wallet can sign transactions offline, without an internet connection. |
 | 4.20 | Offline Signing | — | **Offline Signing** – similar to cold signing; the private key never leaves the offline device. |
 | 4.21 | MPC Vault | — | **MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key. |
+| 4.22 | QR Code Transaction Signing | — | **QR Code Transaction Signing** – the wallet can sign a transaction by scanning a QR code, usually to approve the transaction on another device. |
+| 4.23 | Secure Key Storage | — | **Secure Key Storage** – the wallet stores keys in the device's protected keystore or secure hardware instead of exposing them to the app. |
 
 ## 5. Features
 
@@ -127,34 +130,40 @@ Filter by optional features a wallet offers, such as voting, transparent exchang
 | 5.28 | Multisig | — | **Multisig** – the wallet requires multiple signatures before funds can be spent. |
 | 5.29 | Multisig - FROST | — | **Multisig - FROST** – the wallet uses the FROST threshold signature scheme for multisig. |
 | 5.30 | NEAR Intents | — | **NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps. |
-| 5.31 | Offline Signing | — | **Offline Signing** – the wallet can sign transactions without exposing keys online. |
+| 5.31 | Offline Signing | Air-Gapped Signing | **Offline Signing** – the wallet can sign transactions without exposing keys online. |
 | 5.32 | OHTTP | — | **OHTTP** – the wallet uses Oblivious HTTP to hide request metadata from intermediaries. |
 | 5.33 | P2P Payments | — | **P2P Payments** – the wallet supports direct peer-to-peer payments. |
 | 5.34 | P2P Trading | — | **P2P Trading** – the wallet supports trading directly with other users. |
 | 5.35 | Passphrase Protection | — | **Passphrase Protection** – the wallet supports an extra passphrase to protect your recovery phrase. |
-| 5.36 | Payment Request | Payment Links | **Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris). |
+| 5.36 | Payment Request | Payment Links, Payment Requests | **Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris). |
 | 5.37 | PepperSync | — | **PepperSync** – a synchronization feature that protects your metadata while syncing. |
 | 5.38 | Pool Transfer | Pool Transfers | **Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). |
-| 5.39 | QR Payments | — | **QR Payments** – the wallet supports paying by scanning or showing QR codes. |
+| 5.39 | QR Payments | QR Code Payments | **QR Payments** – the wallet supports paying by scanning or showing QR codes. |
 | 5.40 | Reproducible Build | — | **Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source. |
 | 5.41 | RPC Interface | — | **RPC Interface** – the wallet exposes a remote procedure call interface for developers. |
 | 5.42 | Secure Enclave | — | **Secure Enclave** – the wallet stores keys in the device's hardware secure enclave. |
 | 5.43 | Security Key Support | — | **Security Key Support** – the wallet supports hardware security keys for signing. |
 | 5.44 | Shielded Memo | — | **Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos). |
-| 5.45 | Shielded Transactions | — | **Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions). |
+| 5.45 | Shielded Transactions | Private Payments | **Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions). |
 | 5.46 | Shielded USDC | — | **Shielded USDC** – the wallet supports a shielded (private) version of the USDC stablecoin. |
 | 5.47 | Spend before Sync | — | **Spend before Sync** – the wallet lets you spend before it has fully synced the blockchain. |
-| 5.48 | Swaps | — | **Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex). |
+| 5.48 | Swaps | Cross-Chain Swaps, Decentralized Exchange (DEX) | **Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex). |
 | 5.49 | Testnet Support | — | **Testnet Support** – the wallet can be used on the Zcash testnet for testing. |
 | 5.50 | TEX Address | — | **TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses). |
 | 5.51 | Tor Support | — | **Tor Support** – the wallet can route traffic through the Tor network for privacy. |
 | 5.52 | Transaction Export | — | **Transaction Export** – the wallet can export your transaction history. |
 | 5.53 | Transaction History | — | **Transaction History** – the wallet shows a full history of your transactions. |
-| 5.54 | Transaction Notifications | — | **Transaction Notifications** – the wallet notifies you when you send or receive funds. |
+| 5.54 | Transaction Notifications | Payment Notifications | **Transaction Notifications** – the wallet notifies you when you send or receive funds. |
 | 5.55 | Voting | — | **Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals. |
 | 5.56 | Wallet Recovery | — | **Wallet Recovery** – the wallet can recover your funds from a recovery phrase. |
 | 5.57 | X Tipping | — | **X Tipping** – the wallet supports tipping on X (Twitter). |
-| 5.58 | ZNS Names | — | **ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/). |
+| 5.58 | ZNS Names | .zcash Names | **ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/). |
+| 5.59 | Biometric Authentication | — | **Biometric Authentication** – the wallet can unlock or approve actions with a fingerprint, face, or other biometric check. |
+| 5.60 | Multi-Chain | — | **Multi-Chain** – the wallet supports assets or transactions on more than one blockchain, not only Zcash. |
+| 5.61 | Offline Private Key Storage | — | **Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions. |
+| 5.62 | On-Demand Shielding | — | **On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically. |
+| 5.63 | QR Code Communication | — | **QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes. |
+| 5.64 | ZEC Support | — | **ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it. |
 
 ## 6. Stage
 
