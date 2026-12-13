@@ -1,58 +1,131 @@
 {
   "menuLabels": {
     "Accept Payments": "Приймати платежі",
+    "Addresses & assets": "Адреси й активи",
+    "Akash Network Zcashd": "Мережа Akash Zcashd",
     "Akash Network Zebra": "Akash Network Zebra",
+    "All Visualizers": "Усі візуалізатори",
     "Arborist Calls": "Arborist Calls",
     "Avalanche RedBridge": "Avalanche RedBridge",
     "BTCPayServer Zcash Plugin": "Плагін Zcash для BTCPayServer",
+    "Block Explorers": "Блок-експлорери",
     "Blockchain Explorers": "Блокчейн-експлорери",
     "Brand": "Бренд",
     "Brave Wallet": "Brave Wallet",
+    "Brave Wallet Guide": "Посібник із Brave Wallet",
+    "Browse all Ecosystem": "Переглянути всю екосистему",
+    "Browse all Guides": "Переглянути всі посібники",
+    "Browse all Learn Zcash": "Browse all Learn Zcash",
+    "Browse all Use Zcash": "Browse all Use Zcash",
+    "Browse all articles": "Переглянути всі статті",
     "Buying ZEC": "Купівля ZEC",
+    "Chain State Explorer": "Оглядач стану блокчейну",
+    "CoinHolder Directed Retroactive Grants": "Ретроактивні гранти, спрямовані CoinHolder",
+    "Community": "Спільнота",
     "Community Blogs": "Блоги спільноти",
+    "Community Building": "Розбудова спільноти",
     "Community Forum": "Форум спільноти",
     "Community Links": "Посилання спільноти",
     "Community Projects": "Проєкти спільноти",
+    "Consensus": "Консенсус",
     "Contribute": "Зробити внесок",
+    "Crosslink Protocol": "Протокол Crosslink",
+    "Cryptography": "Криптографія",
+    "Custodial Exchanges": "Кастодіальні біржі",
     "Cypherpunk Zero NFT": "Cypherpunk Zero NFT",
     "DAO": "DAO",
+    "Data": "Дані",
+    "DeFi & swaps": "DeFi й обмін",
+    "Developer tools": "Інструменти для розробників",
     "Developers": "Розробники",
     "Discord": "Discord",
     "Donations": "Пожертви",
+    "Ecosystem": "Екосистема",
+    "Ecosystem Dashboard": "Панель екосистеми",
     "Electric Coin Company": "Electric Coin Company",
     "Exchanges": "Біржі",
     "Extras": "Додатково",
+    "FAQ": "FAQ",
+    "FROST Threshold Signatures": "Порогові підписи FROST",
     "Faucets": "Крани",
     "Financial Privacy Foundation": "Financial Privacy Foundation",
+    "Free2Z Livestreaming": "Free2Z Прямі трансляції",
     "Free2z Live": "Free2z Live",
     "Freelance Privacy": "Фрилансова приватність",
+    "Full Nodes": "Повні вузли",
+    "Get started": "Початок роботи",
     "Github": "Github",
+    "Glossary & FAQ's": "Глосарій і FAQ",
+    "Go deeper": "Заглибитися",
     "Governance": "Управління",
     "Guides": "Посібники",
+    "Halo": "Halo",
+    "Hardened Zebrad": "Зміцнений Zebrad",
+    "Hash Function": "Хеш-функція",
+    "How Zcash Is Organized": "How Zcash Is Organized",
+    "How Zcash works": "Як працює Zcash",
     "How to Participate": "Як взяти участь",
+    "Ironwood": "Ironwood",
     "Journalist Privacy": "Приватність журналістів",
     "Keeping Records": "Ведення записів",
     "Keystone Zashi": "Keystone Zashi",
+    "Keystone Zodl (Zashi)": "Keystone Zodl (Zashi)",
+    "Learn Zcash": "Вивчайте Zcash",
+    "Live data": "Дані в реальному часі",
     "Maya Protocol": "Maya Protocol",
+    "Media & events": "Медіа й події",
     "Memos": "Мемо",
     "MetaMask Snap": "MetaMask Snap",
+    "Metamask Snap": "Metamask Snap",
+    "Migration Guide Zcashd To Zebrad Zallet": "Посібник з міграції Zcashd до Zebrad Zallet",
     "Mobile Top Ups": "Поповнення мобільного",
+    "Monetary Policy": "Монетарна політика",
+    "More": "Більше",
+    "More orgs": "Більше організацій",
+    "My First Zcash Workbook": "Мій перший робочий зошит Zcash",
+    "Network": "Мережа",
+    "Network & Infrastructure": "Мережа та інфраструктура",
+    "Network Upgrades": "Оновлення мережі",
+    "New User Guide": "Посібник для нових користувачів",
     "Newsletter": "Інформаційний бюлетень",
-    "Nym VPN": "Nym VPN",
+    "Nym Mixnet Wallet Setup": "Налаштування гаманця для мікснету Nym",
+    "Nym VPN": "VPN Nym",
+    "Obscura Labs": "Obscura Labs",
+    "Organizations": "Організації",
+    "Organizations & governance": "Організації й управління",
+    "Pay for AI": "Оплата ШІ",
     "Payment Processors": "Платіжні процесори",
     "Payment Request URIs": "URI запиту платежу",
+    "Payments & creators": "Платежі й автори",
+    "Places to Spend ZEC": "Місця, де можна витратити ZEC",
     "Podcast": "Подкаст",
+    "Post-Quantum Security": "Постквантова безпека",
+    "Privacy & networks": "Приватність і мережі",
+    "Privacy Tools": "Інструменти приватності",
     "Private Community Treasury": "Приватна скарбниця спільноти",
+    "Project Tachyon": "Project Tachyon",
+    "Protocol": "Протокол",
+    "Protocol Parameters": "Параметри протоколу",
     "Raspberry Pi 4 Full Node": "Повний вузол на Raspberry Pi 4",
+    "Raspberry Pi Zcashd Node": "Вузол Raspberry Pi Zcashd",
+    "Raspberry Pi Zebra Node": "Вузол Raspberry Pi Zebra",
     "Raspberry pi 4 Zebra Node": "Вузол Zebra на Raspberry Pi 4",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Відновлення коштів",
+    "Reference": "Довідник",
     "Research": "Дослідження",
+    "Run a node": "Запустити вузол",
     "Send Money Privately": "Надсилайте гроші приватно",
+    "ShapeShift Zcash": "ShapeShift Zcash",
+    "Shielded Assets (ZSAs)": "Захищені активи (ZSA)",
     "Shielded Labs": "Shielded Labs",
     "Shielded Pools": "Shielded пули",
     "Sitemap": "Мапа сайту",
+    "Sovright": "Sovright",
+    "Spend & pay": "Витрачати й платити",
+    "Spend Zcash": "Витратити Zcash",
     "Start Here": "Почніть тут",
+    "Start here": "Почніть звідси",
     "Store": "Магазин",
     "Testnet": "Testnet",
     "Tools": "Інструменти",
@@ -60,119 +133,69 @@
     "Transparent Exchange Addresses": "Прозорі адреси бірж",
     "Tutorials": "Посібники",
     "Twitter": "Twitter",
+    "Understand": "Розібратися",
+    "Unified Addresses": "Уніфіковані адреси",
+    "Upgrade & verify": "Оновити й перевірити",
     "Use Cases": "Варіанти використання",
+    "Use Zcash": "Використовуйте Zcash",
     "Using ZEC Privately": "Приватне використання ZEC",
     "Using ZEC in DeFi": "Використання ZEC у DeFi",
     "Using Zcash": "Використання Zcash",
+    "Valar Group": "Valar Group",
+    "Value Pools": "Пули вартості",
+    "Verifying Zcash Releases": "Перевірка релізів Zcash",
+    "Viewing Key Transaction Export": "Експорт транзакцій Viewing Key",
+    "Viewing Keys": "Ключі перегляду",
     "Visual Identity": "Візуальна ідентичність",
+    "Visualize": "Візуалізувати",
     "Visualizer": "Візуалізатор",
     "Visualizing Zcash Addresses": "Візуалізація адрес Zcash",
     "Visualizing the Zcash Network": "Візуалізація мережі Zcash",
     "Wallets": "Гаманці",
-    "Youtube": "Youtube",
+    "Wallets & signing": "Гаманці й підписання",
+    "Who Can See Your Payment?": "Хто може бачити ваш платіж?",
+    "Youtube": "YouTube",
     "Ywallet FROST Demo": "Демонстрація Ywallet FROST",
     "ZCAP": "ZCAP",
     "ZIPs & Grants": "ZIPs і гранти",
     "ZKAV Club": "ZKAV Club",
     "ZODL": "ZODL",
+    "Zakura Node": "Zakura Node",
+    "Zakura on Akash": "Zakura on Akash",
+    "Zallet Quick Reference Guide": "Zallet Quick Reference Guide",
+    "Zcash Basics": "Zcash Basics",
     "Zcash Community": "Спільнота Zcash",
     "Zcash Community Grants": "Zcash Community Grants",
     "Zcash Devtool": "Zcash Devtool",
     "Zcash Ecosystem Security": "Безпека екосистеми Zcash",
+    "Zcash Engineering Office Hours": "Zcash Engineering Office Hours",
+    "Zcash Evolution": "Zcash Evolution",
     "Zcash Foundation": "Zcash Foundation",
     "Zcash Global Ambassadors": "Zcash Global Ambassadors",
     "Zcash Governance": "Управління Zcash",
     "Zcash Improvement Proposals": "Пропозиції щодо вдосконалення Zcash",
+    "Zcash Keys": "Zcash Keys",
+    "Zcash Labs": "Zcash Labs",
+    "Zcash Library": "Zcash Library",
     "Zcash Login": "Zcash Login",
     "Zcash Media": "Медіа Zcash",
     "Zcash Organizations": "Організації Zcash",
     "Zcash Podcasts": "Подкасти Zcash",
+    "Zcash Tech": "Технології Zcash",
+    "Zcash Use Cases": "Варіанти використання Zcash",
     "Zcon Archive": "Архів Zcon",
     "Zcon Vozes Archive": "Архів Zcon Vozes",
+    "Zebra + Zallet on Raspberry Pi 4": "Zebra + Zallet on Raspberry Pi 4",
     "Zenith Installation": "Встановлення Zenith",
+    "Zero Knowledge vs Decoy Systems": "Системи нульового розголошення vs системи-обманки",
+    "Zero to Zero Knowledge": "Від нуля до нульового розголошення знань",
     "Zero-Knowledge vs Decoys": "Нульове розголошення vs приманки",
     "Zgo Payment Processor": "Платіжний процесор Zgo",
     "Zingo Labs": "Zingo Labs",
     "Zingolib and Zaino Tutorial": "Посібник із Zingolib та Zaino",
     "Zkool Multisig": "Мультипідпис Zkool",
-    "Custodial Exchanges": "Кастодіальні біржі",
-    "Zcash Use Cases": "Варіанти використання Zcash",
-    "Zcash Tech": "Технології Zcash",
-    "Privacy Tools": "Інструменти приватності",
-    "Glossary & FAQ's": "Глосарій і FAQ",
-    "Use Zcash": "Використовуйте Zcash",
-    "Block Explorers": "Блок-експлорери",
-    "Ecosystem": "Екосистема",
-    "Raspberry Pi Zcashd Node": "Вузол Raspberry Pi Zcashd",
-    "Raspberry Pi Zebra Node": "Вузол Raspberry Pi Zebra",
-    "Zero Knowledge vs Decoy Systems": "Системи нульового розголошення vs системи-обманки",
-    "Organizations": "Організації",
-    "Sovright": "Sovright",
-    "Zallet Quick Reference Guide": "Zallet Quick Reference Guide",
-    "Zcash Engineering Office Hours": "Zcash Engineering Office Hours",
-    "Obscura Labs": "Obscura Labs",
-    "Pay for AI": "Оплата ШІ",
-    "Spend Zcash": "Витратити Zcash",
-    "Places to Spend ZEC": "Місця, де можна витратити ZEC",
-    "Free2Z Livestreaming": "Free2Z Прямі трансляції",
-    "Hardened Zebrad": "Зміцнений Zebrad",
-    "Migration Guide Zcashd To Zebrad Zallet": "Посібник з міграції Zcashd до Zebrad Zallet",
-    "My First Zcash Workbook": "Мій перший робочий зошит Zcash",
-    "Verifying Zcash Releases": "Перевірка релізів Zcash",
-    "Viewing Key Transaction Export": "Експорт транзакцій Viewing Key",
-    "Brave Wallet Guide": "Посібник із Brave Wallet",
-    "Valar Group": "Valar Group",
-    "Zcash Labs": "Zcash Labs",
-    "ShapeShift Zcash": "ShapeShift Zcash",
-    "Akash Network Zcashd": "Мережа Akash Zcashd",
-    "CoinHolder Directed Retroactive Grants": "Ретроактивні гранти, спрямовані CoinHolder",
-    "Community Building": "Community Building",
-    "Zero to Zero Knowledge": "Zero to Zero Knowledge",
-    "Nym Mixnet Wallet Setup": "Nym Mixnet Wallet Setup",
-    "Browse all Use Zcash": "Browse all Use Zcash",
-    "More orgs": "More orgs",
-    "Browse all Guides": "Browse all Guides",
-    "Data": "Data",
-    "Network": "Network",
-    "Ecosystem Dashboard": "Ecosystem Dashboard",
-    "Protocol Parameters": "Protocol Parameters",
-    "All Visualizers": "All Visualizers",
-    "Network & Infrastructure": "Network & Infrastructure",
-    "Value Pools": "Value Pools",
     "zk-SNARK Proofs": "zk-SNARK Proofs",
-    "Consensus": "Consensus",
-    "Hash Function": "Hash Function",
-    "Zcash Keys": "Zcash Keys",
-    "Metamask Snap": "Metamask Snap",
-    "Keystone Zodl (Zashi)": "Keystone Zodl (Zashi)",
-    "Learn Zcash": "Learn Zcash",
-    "Zcash Basics": "Zcash Basics",
-    "Who Can See Your Payment?": "Who Can See Your Payment?",
-    "New User Guide": "New User Guide",
-    "Monetary Policy": "Monetary Policy",
-    "How Zcash Is Organized": "How Zcash Is Organized",
-    "Zcash Evolution": "Zcash Evolution",
-    "Ironwood": "Ironwood",
-    "Crosslink Protocol": "Crosslink Protocol",
-    "Project Tachyon": "Project Tachyon",
-    "Zcash Library": "Zcash Library",
-    "FAQ": "FAQ",
-    "Full Nodes": "Full Nodes",
-    "Zebra + Zallet on Raspberry Pi 4": "Zebra + Zallet on Raspberry Pi 4",
-    "Zakura Node": "Zakura Node",
-    "Zakura on Akash": "Zakura on Akash",
-    "Chain State Explorer": "Chain State Explorer",
-    "Network Upgrades": "Network Upgrades",
-    "zk-SNARKs": "zk-SNARKs",
-    "Halo": "Halo",
-    "Unified Addresses": "Unified Addresses",
-    "Viewing Keys": "Viewing Keys",
-    "FROST Threshold Signatures": "FROST Threshold Signatures",
-    "Shielded Assets (ZSAs)": "Shielded Assets (ZSAs)",
-    "Post-Quantum Security": "Post-Quantum Security",
-    "Browse all Learn Zcash": "Browse all Learn Zcash",
-    "Browse all Ecosystem": "Browse all Ecosystem",
-    "Browse all articles": "Browse all articles"
+    "zk-SNARKs": "zk-SNARKs"
   },
   "exploreMenu": {
     "Full Explore": "Повне дослідження",
@@ -537,22 +560,148 @@
       "items": {
         "Devices": {
           "Mobile": "**Mobile** означає, що гаманець працює як застосунок на телефоні або планшеті. Мобільні гаманці зазвичай синхронізуються через сервер lightwallet, а не зберігають увесь блокчейн, тому вони зручні для повсякденних платежів.",
-          "Desktop": "**Desktop** означає, що гаманець працює як застосунок на комп'ютері. Залежно від гаманця він може синхронізувати повний вузол або підключатися до сервера lightwallet."
+          "Desktop": "**Desktop** означає, що гаманець працює як застосунок на комп'ютері. Залежно від гаманця він може синхронізувати повний вузол або підключатися до сервера lightwallet.",
+          "Hardware": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline.",
+          "Web": "**Web** means the wallet runs as a web app in a browser, so no software install is needed."
         },
         "Pools": {
           "Orchard": "**Orchard** — це захищений пул Zcash, запроваджений у NU5. Він підтримує захищені транзакції з дизайном пулу Orchard і використовується гаманцями, які пропонують новітні захищені функції.",
-          "Transparent": "**Transparent** означає, що гаманець підтримує прозорі ZEC, транзакції яких видно в публічному блокчейні. Прозорі адреси починаються з `t` і не приховують відправника, отримувача чи суму."
+          "Transparent": "**Transparent** означає, що гаманець підтримує прозорі ZEC, транзакції яких видно в публічному блокчейні. Прозорі адреси починаються з `t` і не приховують відправника, отримувача чи суму.",
+          "Ironwood": "**Ironwood** is Zcash's newest shielded pool, where funds are private. It supersedes the earlier **Orchard** pool. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sapling": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Sprout": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Penumbra Shielded": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn).",
+          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
         },
         "Wallet Support": {
-          "Unified Address": "**Unified Address** — це формат адреси Zcash, який може містити захищених і прозорих отримувачів в одній адресі. Гаманці з підтримкою можуть обирати відповідного отримувача для платежу, зберігаючи сумісність із різними типами адрес."
+          "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types. See [Unified Addresses](https://zechub.wiki/using-zcash/unified-addresses).",
+          "Cold Signing": "**Cold Signing** – the wallet can sign transactions offline, without an internet connection.",
+          "Keystone": "**Keystone** – a hardware wallet made by Keystone that keeps your keys offline. Manage your wallet in the [Keystone web UI](https://keystonewallet.com).",
+          "Offline Signing": "**Offline Signing** – similar to cold signing; the private key never leaves the offline device.",
+          "Hardware": "**Hardware** – the wallet keeps your keys on a dedicated physical hardware device, keeping them offline and safe from malware.",
+          "Ledger": "**Ledger** – the wallet works with Ledger hardware wallets to keep your keys offline. See [Ledger Zcash](https://www.ledger.com/coin/wallet/zcash) for Zcash support.",
+          "UFVK": "**UFVK** (Unified Full Viewing Key) lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only": "**Watch-only** – the wallet can monitor an account's balances and transactions without holding the spending keys. This is useful for tracking a wallet you do not control.",
+          "12-Word Seed Phrase": "**12-Word Seed Phrase** – the wallet uses a 12-word recovery phrase to back up and restore your keys.",
+          "24-Word Seed Phrase": "**24-Word Seed Phrase** – the wallet uses a 24-word recovery phrase to back up and restore your keys.",
+          "Full Node": "**Full Node** – the wallet can run a full node, downloading and verifying the entire blockchain by itself.",
+          "MPC Vault": "**MPC Vault** – the wallet uses multi-party computation to split your keys across devices, so no single device ever holds the full key.",
+          "Private Key": "**Private Key** – the wallet lets you import and manage your raw private keys directly.",
+          "Seed Phrase": "**Seed Phrase** – the wallet uses a recovery phrase to back up and restore your keys.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Spending Key": "**Spending Key** – the secret key that authorizes spending your shielded funds.",
+          "Viewing Keys": "**Viewing Keys** – keys that let you or a third party view an account's transactions without being able to spend. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Wallet Import": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet.",
+          "Leek": "**Leek** – a hardware wallet for Zcash that keeps your keys offline.",
+          "Self-Custody": "**Self-Custody** – you hold and control your own keys and funds, with no third party in control.",
+          "SafePal": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline.",
+          "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support.",
+          "Unified Full Viewing Key (UFVK)": "**Unified Full Viewing Key (UFVK)** – lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
+          "Watch-only Monitoring": "**Watch-only Monitoring** – the wallet can monitor an account's balances and transactions without holding the spending keys.",
+          "Watch-only Wallet": "**Watch-only Wallet** – the wallet can watch another wallet's activity without holding its spending keys."
         },
         "Features": {
-          "Automatic Shielding": "**Automatic Shielding** означає, що гаманець автоматично переносить прозорі ZEC у захищений пул. Це зменшує час, протягом якого кошти видно в публічному блокчейні, але не замінює ваші власні практики конфіденційності."
+          "Automatic Shielding": "**Automatic Shielding** означає, що гаманець автоматично переносить прозорі ZEC у захищений пул. Це зменшує час, протягом якого кошти видно в публічному блокчейні, але не замінює ваші власні практики конфіденційності.",
+          "Background Sync": "**Background Sync** – the wallet synchronises its address pool in the background, keeping balances up-to-date without user interaction.",
+          "NEAR Intents": "**NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps.",
+          "Pool Transfer": "**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "Pool Transfers": "**Pool Transfers** – moving ZEC between the transparent and shielded pools. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
+          "TEX Address": "**TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses).",
+          "Voting": "**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals.",
+          "AI Agent (MCP)": "**AI Agent (MCP)** – the wallet can be controlled by AI agents through the Model Context Protocol.",
+          "Address Book": "**Address Book** – the wallet lets you save and reuse your frequent recipient addresses.",
+          "Address Check": "**Address Check** – the wallet validates or double-checks addresses before sending to avoid mistakes.",
+          "Address Rotation": "**Address Rotation** – the wallet generates a fresh shielded address for each transaction to improve privacy.",
+          "Atomic Swaps": "**Atomic Swaps** – the wallet can swap ZEC for other assets without a trusted intermediary. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "CipherPay": "**CipherPay** – a payment feature that lets you pay for content and subscriptions with ZEC.",
+          "Command Line Interface": "**Command Line Interface** – the wallet offers a terminal interface for scripting and power users.",
+          "Cross-Chain Bridge": "**Cross-Chain Bridge** – the wallet can move assets between Zcash and other blockchains.",
+          "CrossPay": "**CrossPay** – a payment feature for paying online merchants with ZEC. See [CrossPay with Zashi](https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/) for details.",
+          "DApp Connections": "**DApp Connections** – the wallet can connect to and interact with decentralized applications.",
+          "Discord Bot": "**Discord Bot** – the wallet can be used through a Discord bot.",
+          "Encrypted Backup": "**Encrypted Backup** – the wallet backs up your data in an encrypted form.",
+          "Fiat Off-ramp": "**Fiat Off-ramp** – the wallet lets you convert ZEC into fiat currency.",
+          "Financial Insights": "**Financial Insights** – the wallet offers analytics on your balances and spending.",
+          "Flexa Payments": "**Flexa Payments** – the wallet works with Flexa for in-store and online retail payments. See [Flexa Payments](https://flexa.co/payments).",
+          "Gift Cards": "**Gift Cards** – the wallet lets you buy gift cards using ZEC.",
+          "I2P Support": "**I2P Support** – the wallet can route traffic through the I2P anonymity network.",
+          "Lending & Borrowing": "**Lending & Borrowing** – the wallet supports lending or borrowing assets.",
+          "Messenger": "**Messenger** – the wallet includes an encrypted messaging feature.",
+          "Multi Account": "**Multi Account** – the wallet supports multiple accounts.",
+          "Multi Coin": "**Multi Coin** – the wallet supports multiple cryptocurrencies besides ZEC.",
+          "Multisig": "**Multisig** – the wallet requires multiple signatures before funds can be spent.",
+          "Multisig - FROST": "**Multisig - FROST** – the wallet uses the FROST threshold signature scheme for multisig.",
+          "OHTTP": "**OHTTP** – the wallet uses Oblivious HTTP to hide request metadata from intermediaries.",
+          "Offline Signing": "**Offline Signing** – the wallet can sign transactions without exposing keys online.",
+          "P2P Payments": "**P2P Payments** – the wallet supports direct peer-to-peer payments.",
+          "P2P Trading": "**P2P Trading** – the wallet supports trading directly with other users.",
+          "Payment Request": "**Payment Request** – the wallet can generate payment request URIs. See [Using Zcash / Payment Request URIs](https://zechub.wiki/using-zcash/payment-request-uris).",
+          "PepperSync": "**PepperSync** – a synchronization feature that protects your metadata while syncing.",
+          "QR Payments": "**QR Payments** – the wallet supports paying by scanning or showing QR codes.",
+          "RPC Interface": "**RPC Interface** – the wallet exposes a remote procedure call interface for developers.",
+          "Reproducible Build": "**Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source.",
+          "Shielded Memo": "**Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos).",
+          "Shielded Transactions": "**Shielded Transactions** – the wallet supports private shielded transactions that hide sender, receiver, and amount. See [Using Zcash / Transactions](https://zechub.wiki/using-zcash/transactions).",
+          "Shielded USDC": "**Shielded USDC** – the wallet supports a shielded (private) version of the USDC stablecoin.",
+          "Spend before Sync": "**Spend before Sync** – the wallet lets you spend before it has fully synced the blockchain.",
+          "Swaps": "**Swaps** – the wallet supports swapping ZEC for other assets. See [Zcash DEX](https://zechub.wiki/using-zcash/dex).",
+          "Testnet Support": "**Testnet Support** – the wallet can be used on the Zcash testnet for testing.",
+          "Tor Support": "**Tor Support** – the wallet can route traffic through the Tor network for privacy.",
+          "Transaction Export": "**Transaction Export** – the wallet can export your transaction history.",
+          "Wallet Recovery": "**Wallet Recovery** – the wallet can recover your funds from a recovery phrase.",
+          "X Tipping": "**X Tipping** – the wallet supports tipping on X (Twitter).",
+          "ZNS Names": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).",
+          "Hardware": "**Hardware** – the wallet works with a dedicated hardware wallet device for offline key storage.",
+          "Payment Links": "**Payment Links** – the wallet can generate shareable payment links that let someone pay a fixed amount.",
+          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
+          "Balance Chart": "**Balance Chart** – the wallet shows a chart of your balance over time.",
+          "Batch Payments": "**Batch Payments** – the wallet can send payments to multiple recipients in one transaction.",
+          "Local Node Support": "**Local Node Support** – the wallet can connect to and use your own local node.",
+          "Memo Viewing": "**Memo Viewing** – the wallet can read the encrypted memos attached to shielded transactions.",
+          "Passphrase Protection": "**Passphrase Protection** – the wallet supports an extra passphrase to protect your recovery phrase.",
+          "Secure Enclave": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.",
+          "Security Key Support": "**Security Key Support** – the wallet supports hardware security keys for signing.",
+          "Transaction History": "**Transaction History** – the wallet shows a full history of your transactions.",
+          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
         },
         "Source": {
           "Open Source": "**Open Source** означає, що вихідний код гаманця відкритий для публічного огляду та повторного використання. Картка гаманця посилається на репозиторій, якщо його вказано.",
           "Closed Source": "**Closed Source** означає, що вихідний код гаманця не опублікований для публічного огляду. Ви все одно можете переглянути вебсайт гаманця та незалежні відгуки перед використанням."
+        },
+        "Nym Mixnet": {
+          "Supported": "**Supported** – the wallet routes traffic through the Nym mixnet for enhanced privacy."
+        },
+        "Operating System": {
+          "Android": "**Android** – the wallet runs as an app on Android devices.",
+          "Browser": "**Browser** – the wallet runs as a web app inside a browser, so no install is needed.",
+          "Linux": "**Linux** – the wallet runs on Linux distributions.",
+          "Windows": "**Windows** – the wallet runs on the Windows operating system.",
+          "iOS": "**iOS** – the wallet runs as an app on iOS devices.",
+          "macOS": "**macOS** – the wallet runs on macOS.",
+          "Android (In Development)": "**Android (In Development)** – the Android app is not yet released; development is still in progress."
+        },
+        "Stage": {
+          "Beta": "**Beta** – features are functional but may still have bugs.",
+          "In Progress": "**In Progress** – development is ongoing, releases are irregular.",
+          "Not Ready": "**Not Ready** – the wallet does not yet meet the project’s readiness criteria.",
+          "Not Verified": "**Not Verified** – the wallet’s status has not been assessed.",
+          "Production": "**Production** – the wallet is actively maintained and released."
+        },
+        "Network Upgrades": {
+          "NU7": "**NU7** is the current Zcash network upgrade, active since November 2026. It introduced 25-second target blocks, the Network Sustainability Mechanism, and the end of version 4 transactions. Wallets marked **Compatible** or **Compatible for Transparent ZEC** are included; **In Progress**, **Not Ready**, and **Not Verified** are not.",
+          "NU8": "**NU8** is the next planned Zcash network upgrade. It is not active yet. A wallet appears under this filter when the directory reports NU8 compatibility; until then, the filter returns no wallets. See [Zakura's NU8 guide](https://zakura.com/nu8/) for details."
         }
+      },
+      "categories": {
+        "Devices": "Filter by the kind of device the wallet runs on. **Mobile** wallets run as an app on a phone or tablet, while **Desktop** wallets run as a program on a computer. Many wallets support more than one device.",
+        "Features": "Filter by optional features a wallet offers, such as voting, transparent exchange addresses, pool transfers or background sync.",
+        "Nym Mixnet": "Filter by whether the wallet routes Zcash traffic through the Nym mixnet for enhanced network privacy.",
+        "Operating System": "Filter by the operating system the wallet supports, such as Windows, macOS, Linux, Android or iOS. Pick one or several operating systems to see only wallets that run on them.",
+        "Pools": "Filter by the Zcash privacy pools a wallet can send and receive funds from. To learn more about pools, see [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools). Note that the newer **Ironwood** pool supersedes the earlier **Orchard** pool.",
+        "Source": "Filter by whether the wallet's source code is open and publicly reviewable, or closed.",
+        "Stage": "Filter by how mature and ready a wallet is, from early **In Progress** builds to **Production** wallets that are actively maintained and released.",
+        "Wallet Support": "Filter by the address and key features a wallet supports, such as unified addresses, hardware wallets like Keystone, or offline signing.",
+        "Network Upgrades": "Filter by the Zcash network upgrades a wallet supports. Each option is a network upgrade version; selecting one shows wallets that report compatibility with it. The compatibility status is also shown on each wallet card."
       }
     }
   },
@@ -1536,5 +1685,348 @@
       "shieldedShare": "{percentage}% від пропозиції в обігу",
       "latestBlock": "Останній блок в основній мережі Zcash"
     }
+  },
+  "myPath": {
+    "myPath": "Мій шлях",
+    "closeMyPath": "Закрийте мій шлях",
+    "pageActions": "Дії на сторінці «Мій шлях».",
+    "learningPaths": "Навчальні шляхи",
+    "heading": "Знайдіть свій шлях із Zcash.",
+    "intro": "Виберіть шлях, позначте кроки як виконані та збережіть сторінки на потім.",
+    "privacy": "Не потрібне підключення до облікового запису чи гаманця.",
+    "storageUnavailable": "Сховище веб-переглядача недоступне. Ваш прогрес тимчасовий і може бути втрачений, коли ви вийдете з цього перегляду.",
+    "currentPath": "Поточний шлях",
+    "completeCount": "{done} із {total} завершено",
+    "progress": "прогрес {title}",
+    "continueStep": "Продовжити: {title}",
+    "completedPath": "Ви пройшли цей шлях. Виберіть інший шлях, щоб продовжувати вчитися.",
+    "completed": "Виконано",
+    "markComplete": "Позначити як завершене",
+    "resetConfirm": "Скинути прогрес для {title}? Збережені сторінки залишаться.",
+    "resetPath": "Скинути цей шлях",
+    "allPaths": "Всі шляхи",
+    "choosePath": "Виберіть шлях",
+    "stepCount": "{count} кроків",
+    "returnPath": "Повернення до шляху",
+    "startPath": "Почніть цей шлях",
+    "completedCount": "{count} завершено",
+    "savedPages": "Збережені сторінки",
+    "savedDescription": "Збережіть вікі-сторінки, щоб знайти їх пізніше.",
+    "noSaved": "Ще немає збережених сторінок.",
+    "saveHint": "Використовуйте Зберегти сторінку під час вивчення вікі.",
+    "remove": "видалити",
+    "clearConfirm": "Очистити весь прогрес у My Path і збережені сторінки з цього браузера?",
+    "clearAll": "Очистити всі дані My Path",
+    "headerProgress": "Мій шлях: виконано {done} із {total} кроків",
+    "homeHeading": "Навчайтеся у своєму власному темпі",
+    "homeProgress": "Виконано {done} із {total} кроків",
+    "nextTitle": "Далі: {title}",
+    "pathComplete": "Шлях завершено",
+    "homeIntro": "Виберіть шлях, відстежуйте прогрес і зберігайте сторінки на потім.",
+    "continuePath": "Продовжуйте свій шлях",
+    "viewPath": "Переглянути свій шлях",
+    "explorePaths": "Досліджуйте шляхи навчання",
+    "stepPosition": "Крок {current} із {total}",
+    "keepPage": "Збережіть цю сторінку на потім",
+    "saved": "Збережено",
+    "savePage": "Зберегти сторінку",
+    "paths": {
+      "learn": {
+        "title": "Дізнайтеся Zcash",
+        "audience": "Нове в Zcash",
+        "description": "Дізнайтеся про основи Zcash, фінансової конфіденційності та мережі.",
+        "steps": [
+          {
+            "title": "Основи Zcash",
+            "description": "Дізнайтеся, що таке Zcash і ZEC."
+          },
+          {
+            "title": "Посібник для нового користувача Zcash",
+            "description": "Почніть із посібника користувача Zcash."
+          },
+          {
+            "title": "Пули вартості Zcash",
+            "description": "Дізнайтеся про конфіденційність транзакцій Zcash."
+          },
+          {
+            "title": "Zcash Оновлення мережі",
+            "description": "Подивіться, як розвивався Zcash."
+          },
+          {
+            "title": "Монетарна політика",
+            "description": "Зрозумійте постачання та випуск ZEC."
+          },
+          {
+            "title": "Хто може бачити платіж?",
+            "description": "Дізнайтеся, що можуть бачити різні люди."
+          },
+          {
+            "title": "Способи використання ZEC",
+            "description": "Дослідіть практичне використання Zcash."
+          }
+        ]
+      },
+      "use": {
+        "title": "Використовуйте Zcash приватно",
+        "audience": "Готовий до використання ZEC",
+        "description": "Досліджуйте гаманці, транзакції та вибір, що впливає на конфіденційність.",
+        "steps": [
+          {
+            "title": "Використання ZEC приватно",
+            "description": "Дізнайтеся, як користуватися ZEC приватно."
+          },
+          {
+            "title": "Дослідіть гаманці",
+            "description": "Порівняйте гаманці та їх особливості."
+          },
+          {
+            "title": "Отримання Zcash",
+            "description": "Дізнайтеся про способи придбання ZEC."
+          },
+          {
+            "title": "Транзакції",
+            "description": "Дізнайтеся, як працюють транзакції Zcash."
+          },
+          {
+            "title": "Пули вартості Zcash",
+            "description": "Дізнайтеся, як Zcash захищає конфіденційність транзакцій."
+          },
+          {
+            "title": "Уніфіковані адреси",
+            "description": "Зрозумійте адреси, які використовуються для отримання Zcash."
+          },
+          {
+            "title": "Захищені записки",
+            "description": "Дізнайтеся, як працюють нотатки в захищених платежах."
+          },
+          {
+            "title": "Повернення коштів",
+            "description": "Дізнайтеся про відновлення та резервне копіювання гаманця."
+          }
+        ]
+      },
+      "build": {
+        "title": "Створюйте з Zcash",
+        "audience": "Розробники",
+        "description": "Знайдіть технічні ресурси та інструменти, щоб розпочати будівництво.",
+        "steps": [
+          {
+            "title": "Ресурси розробника",
+            "description": "Знайдіть ресурси розробки Zcash."
+          },
+          {
+            "title": "Швидкий старт розробника",
+            "description": "Почніть роботу з інструментами розробки Zcash."
+          },
+          {
+            "title": "Інструмент розробника Zcash",
+            "description": "Дізнайтеся, як використовувати Zcash Devtool."
+          },
+          {
+            "title": "Візуалізатори Zcash",
+            "description": "Досліджуйте інтерактивні візуалізації Zcash."
+          },
+          {
+            "title": "Тестова мережа Zcash",
+            "description": "Дослідіть мережу для тестування програм."
+          },
+          {
+            "title": "Zcash JS",
+            "description": "Перегляньте посібник розробника JavaScript."
+          },
+          {
+            "title": "Вузли та індексація",
+            "description": "Дізнайтеся про RPC вузла та індексацію блокчейна."
+          }
+        ]
+      },
+      "contribute": {
+        "title": "Зробіть внесок у ZecHub",
+        "audience": "Дописувачі спільноти",
+        "description": "Дізнайтеся, як працює спільнота та де ви можете допомогти.",
+        "steps": [
+          {
+            "title": "Що таке ZecHub?",
+            "description": "Дізнайтеся про ZecHub та його місію."
+          },
+          {
+            "title": "Допоможіть розбудовувати ZecHub",
+            "description": "Досліджуйте способи внести свій внесок."
+          },
+          {
+            "title": "Внесок до ZecHub",
+            "description": "Зрозумійте робочий процес внеску."
+          },
+          {
+            "title": "Посібник зі стилю ZecHub",
+            "description": "Вивчіть конвенції щодо вмісту спільноти."
+          },
+          {
+            "title": "ZecHub DAO",
+            "description": "Дізнайтеся, як організована спільнота ZecHub."
+          },
+          {
+            "title": "ZecWeekly",
+            "description": "Дізнайтеся про інформаційний бюлетень спільноти."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Конфіденційність поза межами платежів",
+        "audience": "Конфіденційність учнів",
+        "description": "Зрозумійте видимість транзакцій та інструменти, які підтримують щоденну конфіденційність.",
+        "steps": [
+          {
+            "title": "Хто може бачити платіж?",
+            "description": "Дізнайтеся, яка платіжна інформація може бути видимою."
+          },
+          {
+            "title": "Блокувати видимість провідника",
+            "description": "Зрозумійте, що можуть відкрити загальнодоступні дані блокчейна."
+          },
+          {
+            "title": "Перегляд ключів",
+            "description": "Досліджуйте вибірковий обмін інформацією про транзакції."
+          },
+          {
+            "title": "Безпечні месенджери",
+            "description": "Дослідіть інструменти для приватного спілкування."
+          },
+          {
+            "title": "Веб-браузери",
+            "description": "Дізнайтеся про параметри конфіденційності браузера."
+          },
+          {
+            "title": "VPN і dVPN",
+            "description": "Ознайомтеся з інструментами конфіденційності в мережі та їхніми компромісами."
+          },
+          {
+            "title": "Шифрування PGP",
+            "description": "Дізнайтеся про шифрування та підписання повідомлень."
+          }
+        ]
+      },
+      "protocol": {
+        "title": "Як працює Zcash",
+        "audience": "Технічні учні",
+        "description": "Поглибтеся в дослідження захищених транзакцій, криптографії, вузлів і протоколів.",
+        "steps": [
+          {
+            "title": "Zcash основи",
+            "description": "Вивчіть основи захищених транзакцій."
+          },
+          {
+            "title": "Хеш-функції",
+            "description": "Вивчіть основний криптографічний будівельний блок."
+          },
+          {
+            "title": "Докази з нульовим знанням",
+            "description": "Ознайомтеся з доказами, які використовуються для захищених транзакцій."
+          },
+          {
+            "title": "Повні вузли",
+            "description": "Дізнайтеся, як вузли беруть участь у мережі."
+          },
+          {
+            "title": "Вузли Lightwallet",
+            "description": "Досліджуйте інфраструктуру, яку використовують легкі гаманці."
+          },
+          {
+            "title": "Формальна перевірка",
+            "description": "Дізнайтеся, як можна перевірити безпеку протоколу."
+          },
+          {
+            "title": "Оновлення мережі",
+            "description": "Слідкуйте за історією змін протоколу."
+          }
+        ]
+      },
+      "real-world": {
+        "title": "Zcash в реальному світі",
+        "audience": "Щоденне використання",
+        "description": "Дізнайтеся про платежі, пожертви, творців і практичні сценарії конфіденційності.",
+        "steps": [
+          {
+            "title": "Варіанти використання Zcash",
+            "description": "Почніть з огляду способів використання ZEC."
+          },
+          {
+            "title": "Торгові платежі",
+            "description": "Дізнайтесь, як прийняти Zcash як торговця."
+          },
+          {
+            "title": "Приватні пожертви",
+            "description": "Дізнайтеся про отримання захищених пожертв."
+          },
+          {
+            "title": "Конфіденційність фрілансера",
+            "description": "Дослідіть налаштування конфіденційності для фрілансерів."
+          },
+          {
+            "title": "Конфіденційність журналіста",
+            "description": "Дослідіть налаштування конфіденційності для журналістів."
+          },
+          {
+            "title": "Творці та поради",
+            "description": "Відкрийте для себе інструменти для творців і прихильників."
+          },
+          {
+            "title": "Платіжні запити",
+            "description": "Дізнайтеся, як працюють посилання для запитів на оплату."
+          }
+        ]
+      },
+      "community": {
+        "title": "Zcash спільнота та управління",
+        "audience": "Учні спільноти",
+        "description": "Дослідіть організації, фінансування та людей, які формують екосистему.",
+        "steps": [
+          {
+            "title": "Як організовано Zcash",
+            "description": "Познайомтеся з групами, які працюють над Zcash."
+          },
+          {
+            "title": "Фонд розвитку",
+            "description": "Дізнайтеся, як фінансується розвиток мережі."
+          },
+          {
+            "title": "Фінансування та управління",
+            "description": "Дослідіть управління та фінансування в екосистемі."
+          },
+          {
+            "title": "Консультативна рада громади",
+            "description": "Дізнайтеся про консультативну панель спільноти."
+          },
+          {
+            "title": "Громадські проекти",
+            "description": "Відкрийте для себе проекти в екосистемі."
+          },
+          {
+            "title": "Дзвінок арборист",
+            "description": "Знайдіть обговорення технічної спільноти."
+          },
+          {
+            "title": "Зробіть внесок у ZecHub",
+            "description": "Знайдіть способи допомогти освітянській спільноті."
+          }
+        ]
+      }
+    },
+    "tryNextPath": "Спробуйте інший шлях: {title}",
+    "exploreWiki": "Ознайомтеся з повною вікі",
+    "exploreWikiDescription": "Продовжуйте навчатися з усіма темами та сторінками в базі знань.",
+    "previous": "Попередній",
+    "next": "Далі",
+    "previousPaths": "Попередні шляхи",
+    "nextPaths": "Наступні шляхи",
+    "stepPages": "Крокові сторінки",
+    "pageOf": "Сторінка {page} із {total}",
+    "consentTitle": "Як працює My Path",
+    "consentIntro": "Дотримуйтеся навчального шляху, позначайте виконані кроки та зберігайте сторінки. My Path не надсилає ваш прогрес до ZecHub.",
+    "consentDetails": "Якщо ви вирішите зберегти, ваш шлях, виконані кроки та збережені сторінки залишаться в цьому браузері. Будь-хто, хто користується цим профілем браузера, може бачити їх. Ви можете очистити їх у будь-який час.",
+    "consentMemory": "Продовжити без збереження зберігає прогрес, лише доки ви не оновите або не закриєте цю сторінку. Будь-які раніше збережені дані My Path у цьому браузері буде видалено.",
+    "consentSave": "Економте в цьому браузері",
+    "consentNoSave": "Продовжити без збереження",
+    "consentCancel": "Скасувати"
   }
 }

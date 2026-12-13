@@ -68,6 +68,17 @@ for (const width of [520, 700, 1280]) {
   });
 }
 
+test("the shortcut icons fill the 1180-1439 gap once the bar has room", async ({ page }) => {
+  await page.setViewportSize({ width: 1250, height: 900 });
+  await page.goto("/");
+  await page.waitForTimeout(800);
+  await expect(page.locator('header a[aria-label="Dashboard"]')).toBeVisible();
+  // Just below the gate the icons hide again (bar keeps room for long locales).
+  await page.setViewportSize({ width: 1230, height: 900 });
+  await page.waitForTimeout(400);
+  await expect(page.locator('header a[aria-label="Dashboard"]')).toBeHidden();
+});
+
 test("a mouse click after hovering keeps the menu open", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

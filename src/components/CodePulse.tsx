@@ -538,11 +538,11 @@ export default function CodePulse() {
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               </div>
             </div>
-            <div className="h-64 w-full">
+            <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={linkTrendData}
-                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                  margin={{ top: 8, right: 8, left: 0, bottom: 32 }}
                 >
                   <CartesianGrid
                     strokeDasharray="4 4"
@@ -551,6 +551,7 @@ export default function CodePulse() {
                   />
                   <XAxis
                     dataKey="date"
+                    height={36}
                     tickFormatter={(date) =>
                       new Date(String(date)).toLocaleDateString(undefined, {
                         month: "short",
@@ -566,7 +567,7 @@ export default function CodePulse() {
                     tick={{ fontSize: 11 }}
                     tickLine={false}
                     axisLine={false}
-                    width={36}
+                    width={48}
                   />
                   <Tooltip
                     labelFormatter={(date) =>
@@ -708,11 +709,11 @@ export default function CodePulse() {
                   </div>
                 </div>
               </div>
-              <div className="h-64 w-full">
+              <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
                     data={trendData}
-                    margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                    margin={{ top: 8, right: 8, left: 0, bottom: 32 }}
                   >
                     <CartesianGrid
                       strokeDasharray="4 4"
@@ -721,6 +722,7 @@ export default function CodePulse() {
                     />
                     <XAxis
                       dataKey="date"
+                      height={36}
                       tickFormatter={(date) =>
                         new Date(String(date)).toLocaleDateString(undefined, {
                           month: "short",
@@ -736,7 +738,7 @@ export default function CodePulse() {
                       tick={{ fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
-                      width={36}
+                      width={48}
                     />
                     <Tooltip
                       labelFormatter={(date) =>

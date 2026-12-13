@@ -40,6 +40,7 @@ export const LANGUAGES: Language[] = [
   { code: 'id',  label: 'Indonesian', nativeLabel: 'Bahasa Indonesia', flag: '🇮🇩' },
   { code: 'el',  label: 'Greek',      nativeLabel: 'Ελληνικά',   flag: '🇬🇷' },
   { code: 'fa',  label: 'Persian',    nativeLabel: 'فارسی',      flag: '🇮🇷', dir: 'rtl' },
+    { code: 'ha',  label: 'Hausa',      nativeLabel: 'Hausa',       flag: '🇳🇬' },
 ];
 
 export type Locale = string;

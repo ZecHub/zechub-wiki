@@ -23,7 +23,8 @@ describe("parseRecord", () => {
       url: `${CANISHIELD_ORIGIN}/services/binance`,
       reportUrl: "https://canishield.vercel.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
       deposit: { label: "Credited", ok: true, to: "a TEX", date: "2026-11-07", credit: "about 10 min" },
-      outcomes: { total: 2, trouble: 2, latest: { label: "Refused", tone: "bad", week: "week of 14 Sep 2026" } },
+      outcomes: { total: 2, trouble: 2, latest: { label: "Refused", tone: "bad", week: "week of 14 Sep 2026", weekOf: "2026-09-14" } },
+      withdrawal: null,
     });
   });
 

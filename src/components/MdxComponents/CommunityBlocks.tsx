@@ -1,4 +1,5 @@
-import { ArrowUpRight, CalendarDays, Code, Coins, Cpu, FileText, Globe, HandCoins, Languages, Megaphone, MessageSquareText, Presentation, Scale, ShieldAlert, ShieldCheck, UserPlus, Users, Video, Vote } from "lucide-react";
+import { Children, isValidElement } from "react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Code, Coins, Cpu, FileText, Globe, HandCoins, Languages, Megaphone, MessageSquareText, Presentation, Scale, ShieldAlert, ShieldCheck, UserPlus, Users, Video, Vote } from "lucide-react";
 import { SiDiscord, SiElement } from "react-icons/si";
 import { socialIcons } from "@/components/UI/SvgIcons";
 import { Link } from "@/i18n/navigation";
@@ -32,8 +33,93 @@ const ICONS: Record<string, React.ReactNode> = {
 const TILE =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand dark:text-brand-soft";
 
+const GENERIC_LINK_ICONS = new Set(["globe", "file", "code", "video", "cpu"]);
+
+// Where a resource link points, shown small on the right so readers see the destination before they click.
+function linkTarget(href: string): string {
+  if (href.startsWith("/")) return "ZecHub wiki";
+  try {
+    const u = new URL(href);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "github.com") {
+      const [owner, repo] = u.pathname.split("/").filter(Boolean);
+      return repo ? `${host}/${owner}/${repo}` : owner ? `${host}/${owner}` : host;
+    }
+    // Social profiles: the handle says more than a bare "x.com" repeated on every row.
+    if (["x.com", "twitter.com", "t.me", "instagram.com", "youtube.com", "linkedin.com"].includes(host)) {
+      const first = u.pathname.split("/").filter(Boolean)[0];
+      return first ? `${host}/${first}` : host;
+    }
+    return host;
+  } catch {
+    return href;
+  }
+}
+
+// A plain reference row: name, one-line description, and the destination on the right. Used when every card in a grid
+// is a generic link (no platform icon), such as an "Additional resources" section.
+function ResourceRow(props: Record<string, unknown>) {
+  const href = String(props.href ?? "");
+  const external = !href.startsWith("/");
+  const body = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-medium leading-snug text-slate-900 group-hover:text-brand dark:text-white dark:group-hover:text-brand-soft">
+          {String(props.name ?? "")}
+        </span>
+        {props.desc ? (
+          <span className="mt-0.5 block text-sm leading-snug text-slate-600 dark:text-slate-400">{String(props.desc)}</span>
+        ) : null}
+      </span>
+      {href && (
+        <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 imd:max-w-[45%]">
+          <span className="min-w-0 break-all font-mono imd:break-normal imd:truncate">{linkTarget(href)}</span>
+          {external ? (
+            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          ) : (
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          )}
+        </span>
+      )}
+    </>
+  );
+  const cls =
+    "group flex flex-col gap-1 py-3.5 no-underline imd:flex-row imd:items-center imd:justify-between imd:gap-6";
+  if (!href) return <div className={cls}>{body}</div>;
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {body}
+    </a>
+  ) : (
+    <Link href={href} className={cls}>
+      {body}
+    </Link>
+  );
+}
+
 // Two-column grid that holds the community cards.
 export function CommunityGrid(props: Record<string, unknown> & { children?: React.ReactNode }) {
+  // A grid of plain link cards reads better as a reference list than as tiles. That is when every card links somewhere
+  // and either all the icons are generic link icons (globe, document, code, video, chip) or they are all the same, since
+  // an icon repeated on every card says nothing. Grids whose icons differ by topic or platform (Telegram, Discord,
+  // votes, ...) keep the card layout.
+  const items = Children.toArray(props.children).filter(isValidElement) as React.ReactElement<Record<string, unknown>>[];
+  const icons = items.map((c) => c.props?.icon);
+  const allGenericLinks =
+    items.length > 0 &&
+    items.every((c) => Boolean(c.props?.href) && Boolean(c.props?.name)) &&
+    (icons.every((i) => i === undefined || GENERIC_LINK_ICONS.has(String(i))) || icons.every((i) => i === icons[0]));
+  if (allGenericLinks) {
+    return (
+      <ul className="not-prose clear-both my-6 max-w-3xl list-none divide-y divide-slate-200 border-t border-slate-200 p-0 dark:divide-white/10 dark:border-white/10">
+        {items.map((c, i) => (
+          <li key={i} className="m-0 p-0">
+            <ResourceRow {...c.props} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   const cols = String(props.cols ?? "2") === "3" ? "imd:grid-cols-2 lg:grid-cols-3" : "imd:grid-cols-2";
   return <div className={`not-prose clear-both my-6 grid gap-4 ${cols}`}>{props.children}</div>;
 }

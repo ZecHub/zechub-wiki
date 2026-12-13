@@ -1,0 +1,708 @@
+{
+ "contribute/contributing-guide": [
+  [
+   "contributingGuide.ts",
+   "rewriteContributingGuide"
+  ]
+ ],
+ "contribute/help-build-zechub": [
+  [
+   "helpBuildGuide.ts",
+   "rewriteHelpBuildGuide"
+  ]
+ ],
+ "contribute/style-guide": [
+  [
+   "styleGuideGuide.ts",
+   "rewriteStyleGuide"
+  ]
+ ],
+ "glossary-and-faqs/faq": [
+  [
+   "faqPage.ts",
+   "rewriteFaqPage"
+  ]
+ ],
+ "glossary-and-faqs/gallery": [
+  [
+   "galleryPages.ts",
+   "rewriteGalleryPage"
+  ]
+ ],
+ "glossary-and-faqs/gallery/infographics": [
+  [
+   "galleryPages.ts",
+   "rewriteInfographicsPage"
+  ]
+ ],
+ "glossary-and-faqs/zcash-library": [
+  [
+   "zcashLibrary.ts",
+   "rewriteZcashLibrary"
+  ]
+ ],
+ "glossary-and-faqs/zechub-hackathon-builders-guide": [
+  [
+   "hackathonBuildersGuide.ts",
+   "rewriteHackathonBuildersGuide"
+  ]
+ ],
+ "guides/raspberry-pi-4-zebra-node": [
+  [
+   "piZebraGuide.ts",
+   "rewritePiZebraGuide"
+  ]
+ ],
+ "guides/verifying-zcash-releases": [
+  [
+   "verifyReleasesGuide.ts",
+   "rewriteVerifyReleasesGuide"
+  ]
+ ],
+ "guides/zcash-improvement-proposals": [
+  [
+   "zipListGuide.ts",
+   "rewriteZipListGuide"
+  ]
+ ],
+ "privacy-tools/2fa-hardware-devices": [
+  [
+   "hardwareKeysGuide.ts",
+   "rewriteHardwareKeysGuide"
+  ]
+ ],
+ "privacy-tools/arti-tor": [
+  [
+   "artiGuide.ts",
+   "rewriteArtiGuide"
+  ]
+ ],
+ "privacy-tools/grapheneos": [
+  [
+   "grapheneOsGuide.ts",
+   "rewriteGrapheneOsGuide"
+  ]
+ ],
+ "privacy-tools/namada-protocol": [
+  [
+   "namadaGuide.ts",
+   "rewriteNamadaGuide"
+  ]
+ ],
+ "privacy-tools/nym-zcash-anonymity": [
+  [
+   "nymZcashGuide.ts",
+   "rewriteNymZcashGuide"
+  ]
+ ],
+ "privacy-tools/penumbra": [
+  [
+   "penumbraGuide.ts",
+   "rewritePenumbraGuide"
+  ]
+ ],
+ "privacy-tools/pgp-encryption": [
+  [
+   "pgpGuide.ts",
+   "rewritePgpGuide"
+  ]
+ ],
+ "privacy-tools/secure-messengers": [
+  [
+   "secureMessengersGuide.ts",
+   "rewriteSecureMessengersGuide"
+  ]
+ ],
+ "privacy-tools/shade-protocol": [
+  [
+   "shadeGuide.ts",
+   "rewriteShadeGuide"
+  ]
+ ],
+ "privacy-tools/tor-and-i2p": [
+  [
+   "torI2pGuide.ts",
+   "rewriteTorI2pGuide"
+  ]
+ ],
+ "privacy-tools/vpn-and-dvpn": [
+  [
+   "vpnGuide.ts",
+   "rewriteVpnGuide"
+  ]
+ ],
+ "privacy-tools/web-browsers": [
+  [
+   "webBrowsersGuide.ts",
+   "rewriteWebBrowsersGuide"
+  ]
+ ],
+ "start-here/development-fund": [
+  [
+   "developmentFundGuide.ts",
+   "rewriteDevelopmentFundGuide"
+  ]
+ ],
+ "start-here/how-zcash-is-organized": [
+  [
+   "howZcashIsOrganizedPage.ts",
+   "rewriteHowZcashIsOrganizedPage"
+  ]
+ ],
+ "start-here/network-upgrades": [
+  [
+   "networkUpgradesGuide.ts",
+   "rewriteNetworkUpgradesGuide"
+  ]
+ ],
+ "start-here/new-user-guide": [
+  [
+   "newUserGuide.ts",
+   "rewriteNewUserGuide"
+  ]
+ ],
+ "start-here/using-this-wiki": [
+  [
+   "usingThisWikiPage.ts",
+   "rewriteUsingThisWikiPage"
+  ]
+ ],
+ "start-here/what-is-zec-and-zcash": [
+  [
+   "zcashBasicsGuide.ts",
+   "rewriteZcashBasicsGuide"
+  ]
+ ],
+ "start-here/what-is-zechub": [
+  [
+   "whatIsZecHub.ts",
+   "rewriteWhatIsZecHub"
+  ]
+ ],
+ "start-here/who-can-see-your-zcash-payment": [
+  [
+   "whoCanSeePaymentPage.ts",
+   "rewriteWhoCanSeePaymentPage"
+  ]
+ ],
+ "start-here/zcash-monetary-policy": [
+  [
+   "monetaryPolicyGuide.ts",
+   "rewriteMonetaryPolicyGuide"
+  ]
+ ],
+ "start-here/zcash-resources": [
+  [
+   "zcashResourcesPage.ts",
+   "rewriteZcashResourcesPage"
+  ]
+ ],
+ "start-here/zec-use-cases": [
+  [
+   "zecUseCasesPage.ts",
+   "rewriteZecUseCasesPage"
+  ]
+ ],
+ "using-zcash/buying-zec": [
+  [
+   "buyingZecGuide.ts",
+   "rewriteBuyingZecGuide"
+  ]
+ ],
+ "using-zcash/creators-and-tips": [
+  [
+   "creatorsTipsGuide.ts",
+   "rewriteCreatorsTipsGuide"
+  ]
+ ],
+ "using-zcash/metamask-snap": [
+  [
+   "metamaskSnap.ts",
+   "rewriteMetamaskSnap"
+  ]
+ ],
+ "using-zcash/payment-processors": [
+  [
+   "paymentProcessorsGuide.ts",
+   "rewritePaymentProcessorsGuide"
+  ]
+ ],
+ "using-zcash/recovering-funds": [
+  [
+   "recoveringFundsGuide.ts",
+   "rewriteRecoveringFundsGuide"
+  ]
+ ],
+ "using-zcash/shielded-pools": [
+  [
+   "shieldedPoolsGuide.ts",
+   "rewriteShieldedPoolsGuide"
+  ]
+ ],
+ "using-zcash/spend-zcash/top-10-places-to-spend-zec": [
+  [
+   "placesToSpendGuide.ts",
+   "rewritePlacesToSpendGuide"
+  ]
+ ],
+ "using-zcash/testnet": [
+  [
+   "testnetGuide.ts",
+   "rewriteTestnetGuide"
+  ]
+ ],
+ "using-zcash/transactions": [
+  [
+   "transactionsGuide.ts",
+   "rewriteTransactionsGuide"
+  ]
+ ],
+ "using-zcash/wallets": [
+  [
+   "walletsGuide.ts",
+   "rewriteWalletsGuide"
+  ]
+ ],
+ "using-zcash/zcash-mining-guide": [
+  [
+   "miningGuide.ts",
+   "rewriteMiningGuide"
+  ]
+ ],
+ "zcash-community/arborist-calls": [
+  [
+   "arboristCallsPage.ts",
+   "rewriteArboristCallsPage"
+  ]
+ ],
+ "zcash-community/zcash-governance": [
+  [
+   "governanceGuide.ts",
+   "rewriteGovernanceGuide"
+  ]
+ ],
+ "zcash-community/zcash-media": [
+  [
+   "zcashMediaGuide.ts",
+   "rewriteZcashMediaGuide"
+  ]
+ ],
+ "zcash-organizations/coinholder-directed-retroactive-grants": [
+  [
+   "retroactiveGrantsPage.ts",
+   "rewriteRetroactiveGrantsPage"
+  ]
+ ],
+ "zcash-organizations/electric-coin-company": [
+  [
+   "electricCoinCompanyPage.ts",
+   "rewriteEccPage"
+  ]
+ ],
+ "zcash-organizations/financial-privacy-foundation": [
+  [
+   "financialPrivacyFoundationPage.ts",
+   "rewriteFpfPageFull"
+  ]
+ ],
+ "zcash-organizations/obscura-labs": [
+  [
+   "obscuraLabsPage.ts",
+   "rewriteObscuraLabsPage"
+  ]
+ ],
+ "zcash-organizations/shielded-labs": [
+  [
+   "shieldedLabsPage.ts",
+   "rewriteShieldedLabsPage"
+  ]
+ ],
+ "zcash-organizations/sovright": [
+  [
+   "sovrightPage.ts",
+   "rewriteSovrightPageFull"
+  ]
+ ],
+ "zcash-organizations/valar-group": [
+  [
+   "valarGroupPage.ts",
+   "rewriteValarGroupPage"
+  ]
+ ],
+ "zcash-organizations/zcash-community-grants": [
+  [
+   "zcgPageFull.ts",
+   "rewriteZcgPageFull"
+  ]
+ ],
+ "zcash-organizations/zcash-foundation": [
+  [
+   "zcashFoundationPage.ts",
+   "rewriteZcashFoundationPage"
+  ]
+ ],
+ "zcash-organizations/zcash-labs": [
+  [
+   "zcashLabsPage.ts",
+   "rewriteZcashLabsPage"
+  ]
+ ],
+ "zcash-organizations/zingo-labs": [
+  [
+   "zingoLabsPage.ts",
+   "rewriteZingoLabsPage"
+  ]
+ ],
+ "zcash-organizations/zkav": [
+  [
+   "zkavPage.ts",
+   "rewriteZkavPage"
+  ]
+ ],
+ "zcash-organizations/zodl": [
+  [
+   "zodlPage.ts",
+   "rewriteZodlPage"
+  ]
+ ],
+ "zcash-tech/blossom": [
+  [
+   "blossomGuide.ts",
+   "rewriteBlossomGuide"
+  ]
+ ],
+ "zcash-tech/canopy": [
+  [
+   "canopyGuide.ts",
+   "rewriteCanopyGuide"
+  ]
+ ],
+ "zcash-tech/crosslink-protocol": [
+  [
+   "crosslinkGuide.ts",
+   "rewriteCrosslinkGuide"
+  ]
+ ],
+ "zcash-tech/frost": [
+  [
+   "frostGuide.ts",
+   "rewriteFrostGuide"
+  ]
+ ],
+ "zcash-tech/frost-threshold-custody": [
+  [
+   "frostCustodyGuide.ts",
+   "rewriteFrostCustodyGuide"
+  ]
+ ],
+ "zcash-tech/full-nodes": [
+  [
+   "fullNodesGuide.ts",
+   "rewriteFullNodesGuide"
+  ]
+ ],
+ "zcash-tech/halo": [
+  [
+   "haloGuide.ts",
+   "rewriteHaloGuide"
+  ]
+ ],
+ "zcash-tech/heartwood": [
+  [
+   "heartwoodGuide.ts",
+   "rewriteHeartwoodGuide"
+  ]
+ ],
+ "zcash-tech/indexer-benchmark-zaino-vs-ztreamer": [
+  [
+   "indexerBenchmarkGuide.ts",
+   "rewriteIndexerBenchmark"
+  ]
+ ],
+ "zcash-tech/ironwood": [
+  [
+   "ironwoodGuide.ts",
+   "rewriteIronwoodGuide"
+  ]
+ ],
+ "zcash-tech/is-zcash-post-quantum": [
+  [
+   "postQuantumAnswer.ts",
+   "rewritePostQuantumAnswer"
+  ]
+ ],
+ "zcash-tech/lightwallet-nodes": [
+  [
+   "lightwalletNodesGuide.ts",
+   "rewriteLightwalletNodes"
+  ]
+ ],
+ "zcash-tech/nu5": [
+  [
+   "nu5Guide.ts",
+   "rewriteNu5Guide"
+  ]
+ ],
+ "zcash-tech/nu6": [
+  [
+   "nu6Guide.ts",
+   "rewriteNu6Guide"
+  ]
+ ],
+ "zcash-tech/nu6-1": [
+  [
+   "nu61Guide.ts",
+   "rewriteNu61Guide"
+  ]
+ ],
+ "zcash-tech/nu6-2": [
+  [
+   "nu62Guide.ts",
+   "rewriteNu62Guide"
+  ]
+ ],
+ "zcash-tech/nu7": [
+  [
+   "nu7Guide.ts",
+   "rewriteNu7Guide"
+  ]
+ ],
+ "zcash-tech/overwinter": [
+  [
+   "overwinterGuide.ts",
+   "rewriteOverwinterGuide"
+  ]
+ ],
+ "zcash-tech/pepper-sync": [
+  [
+   "pepperSyncGuide.ts",
+   "rewritePepperSyncGuide"
+  ]
+ ],
+ "zcash-tech/post-quantum-security": [
+  [
+   "postQuantumSecurityGuide.ts",
+   "rewritePostQuantumSecurity"
+  ]
+ ],
+ "zcash-tech/private-information-retrieval": [
+  [
+   "pirGuide.ts",
+   "rewritePirGuide"
+  ]
+ ],
+ "zcash-tech/project-tachyon": [
+  [
+   "tachyonGuide.ts",
+   "rewriteTachyonGuide"
+  ]
+ ],
+ "zcash-tech/sapling": [
+  [
+   "saplingGuide.ts",
+   "rewriteSaplingGuide"
+  ]
+ ],
+ "zcash-tech/shielded-coinholder-voting": [
+  [
+   "shieldedVotingGuide.ts",
+   "rewriteShieldedVotingGuide"
+  ]
+ ],
+ "zcash-tech/shielded-cold-signing": [
+  [
+   "shieldedColdSigningGuide.ts",
+   "rewriteShieldedColdSigning"
+  ]
+ ],
+ "zcash-tech/sprout": [
+  [
+   "sproutGuide.ts",
+   "rewriteSproutGuide"
+  ]
+ ],
+ "zcash-tech/the-turnstile": [
+  [
+   "turnstileGuide.ts",
+   "rewriteTurnstileGuide"
+  ]
+ ],
+ "zcash-tech/unified-addresses": [
+  [
+   "unifiedAddressesGuide.ts",
+   "rewriteUnifiedAddressesGuide"
+  ]
+ ],
+ "zcash-tech/viewing-keys": [
+  [
+   "viewingKeysGuide.ts",
+   "rewriteViewingKeysGuide"
+  ]
+ ],
+ "zcash-tech/what-a-block-explorer-can-see": [
+  [
+   "blockExplorerGuide.ts",
+   "rewriteBlockExplorerGuide"
+  ]
+ ],
+ "zcash-tech/zaino": [
+  [
+   "zainoGuide.ts",
+   "rewriteZainoGuide"
+  ]
+ ],
+ "zcash-tech/zakura-node": [
+  [
+   "zakuraNodeGuide.ts",
+   "rewriteZakuraNodeGuide"
+  ],
+  [
+   "nodeReleaseNotes.ts",
+   "rewriteZakuraNode"
+  ]
+ ],
+ "zcash-tech/zallet": [
+  [
+   "zalletGuide.ts",
+   "rewriteZalletGuide"
+  ]
+ ],
+ "zcash-tech/zap1-attestation-protocol": [
+  [
+   "zap1Guide.ts",
+   "rewriteZap1Guide"
+  ]
+ ],
+ "zcash-tech/zcash-shielded-assets": [
+  [
+   "shieldedAssetsGuide.ts",
+   "rewriteShieldedAssetsGuide"
+  ]
+ ],
+ "zcash-tech/zcash-wallet-syncing": [
+  [
+   "walletSyncingGuide.ts",
+   "rewriteWalletSyncing"
+  ]
+ ],
+ "zcash-tech/zebra-full-node": [
+  [
+   "nodeReleaseNotes.ts",
+   "rewriteZebraNode"
+  ]
+ ],
+ "zcash-tech/zk-snarks": [
+  [
+   "zkSnarksGuide.ts",
+   "rewriteZkSnarksGuide"
+  ]
+ ],
+ "zcash-use-cases/accept-payments-as-a-merchant": [
+  [
+   "merchantGuide.ts",
+   "rewriteMerchantGuide"
+  ]
+ ],
+ "zcash-use-cases/accept-private-donations-as-a-us-nonprofit": [
+  [
+   "nonprofitGuide.ts",
+   "rewriteNonprofitGuide"
+  ]
+ ],
+ "zcash-use-cases/freelance-privacy-setup": [
+  [
+   "freelancerGuide.ts",
+   "rewriteFreelancerGuide"
+  ]
+ ],
+ "zcash-use-cases/journalist-privacy-setup": [
+  [
+   "journalistGuide.ts",
+   "rewriteJournalistGuide"
+  ]
+ ],
+ "zcash-use-cases/keeping-records-with-shielded-zec": [
+  [
+   "recordsGuide.ts",
+   "rewriteRecordsGuide"
+  ]
+ ],
+ "zcash-use-cases/pay-for-ai-with-shielded-zec": [
+  [
+   "payForAiGuide.ts",
+   "rewritePayForAiGuide"
+  ]
+ ],
+ "zcash-use-cases/private-community-treasury": [
+  [
+   "treasuryGuide.ts",
+   "rewriteTreasuryGuide"
+  ]
+ ],
+ "zcash-use-cases/receive-donations-privately": [
+  [
+   "donationsGuide.ts",
+   "rewriteDonationsGuide"
+  ]
+ ],
+ "zcash-use-cases/send-money-without-linking-identity": [
+  [
+   "sendMoneyGuide.ts",
+   "rewriteSendMoneyGuide"
+  ]
+ ],
+ "zcash-use-cases/sign-in-with-zcash": [
+  [
+   "signInGuide.ts",
+   "rewriteSignInGuide"
+  ]
+ ],
+ "zcash-use-cases/where-to-donate-zec": [
+  [
+   "whereToDonateGuide.ts",
+   "rewriteWhereToDonateGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/cryptonote": [
+  [
+   "cryptonoteGuide.ts",
+   "rewriteCryptonoteGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/hash-functions": [
+  [
+   "hashFunctionsGuide.ts",
+   "rewriteHashFunctionsGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/lelantus": [
+  [
+   "lelantusGuide.ts",
+   "rewriteLelantusGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/mnemonic-seed-phrases": [
+  [
+   "seedPhrasesGuide.ts",
+   "rewriteSeedPhrasesGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/tees": [
+  [
+   "teesGuide.ts",
+   "rewriteTeesGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/zcash-addresses": [
+  [
+   "zeroAddressesGuide.ts",
+   "rewriteZeroAddressesGuide"
+  ]
+ ],
+ "zero-to-zero-knowledge/zero-to-zero-knowledge": [
+  [
+   "zeroToZeroIndex.ts",
+   "rewriteZeroToZeroIndex"
+  ]
+ ]
+}
