@@ -21,15 +21,20 @@ type Network = "mainnet" | "testnet";
 
 type TransparentSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
+  network?: Network;
 };
 
 export default function TransparentSupplyChart(props: TransparentSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [supplyData, setSupplyData] = useState<SupplyData[]>([]);
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useState<Network>(props.network ?? "mainnet");
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
+
+  useEffect(() => {
+    if (props.network) setNetwork(props.network);
+  }, [props.network]);
 
   useEffect(() => {
     const controller = new AbortController();
