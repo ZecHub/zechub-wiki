@@ -105,7 +105,7 @@
     {
       "title": "Conheça a P2P.me: Plataforma para comprar e vender USDC de forma anônima",
       "video_id": "9C9Tnc8dEGI",
-      "views": 713
+      "views": 715
     },
     {
       "title": "O futuro das provas de conhecimento zero.",
@@ -145,7 +145,7 @@
     {
       "title": "Por que a Zcash é melhor que a Monero para privacidade.",
       "video_id": "XW53tyjerd4",
-      "views": 616
+      "views": 618
     },
     {
       "title": "Soberania Econômica e Blockchain.",
@@ -165,7 +165,7 @@
     {
       "title": "Zcash na Cake Wallet - Tutorial Completo",
       "video_id": "ngzYYqcRa84",
-      "views": 553
+      "views": 565
     },
     {
       "title": "Compre e apoie Zcash até o fim.",
@@ -205,17 +205,17 @@
     {
       "title": "Noir Wallet do zero: instalar, blindar e enviar ZEC",
       "video_id": "csSW8_3pBUw",
-      "views": 462
+      "views": 463
     },
     {
       "title": "Key Derivation na Zcash: Como Sua Spending Key Vira Endereço Shielded",
       "video_id": "YTFIW4S2c0A",
-      "views": 460
+      "views": 461
     },
     {
       "title": "Como Usar a Vizor Wallet Para Zcash",
       "video_id": "SqPIYvzsg5M",
-      "views": 431
+      "views": 437
     },
     {
       "title": "A evolução da privacidade em criptomoedas: de Zerocoin a Zcash",
@@ -385,7 +385,7 @@
     {
       "title": "Privacidade Centralizada é Contradição",
       "video_id": "T4XK2Ez0Ol0",
-      "views": 285
+      "views": 286
     },
     {
       "title": "Caso de sequestro envolvendo criptomoedas.",
@@ -405,7 +405,7 @@
     {
       "title": "Tutorial Zingo! Carteira para Zcash",
       "video_id": "gg6YKmdrxAs",
-      "views": 263
+      "views": 265
     },
     {
       "title": "Desacelerar na Vida",
@@ -438,13 +438,13 @@
       "views": 243
     },
     {
-      "title": "A #Ilusão da #Liberdade #Financeira.",
-      "video_id": "W1Kn-usmrLk",
-      "views": 242
-    },
-    {
       "title": "Nas Trincheiras Web3",
       "video_id": "hoexJAaSots",
+      "views": 243
+    },
+    {
+      "title": "A #Ilusão da #Liberdade #Financeira.",
+      "video_id": "W1Kn-usmrLk",
       "views": 242
     },
     {
@@ -478,14 +478,14 @@
       "views": 231
     },
     {
-      "title": "Zcash Vibe | Zcash Soundtrack",
-      "video_id": "FDcKJuLMypw",
+      "title": "Comprando Zcash no PIX na Coinbase usando a carteira Zashi!",
+      "video_id": "7eUzfSeCk5k",
       "views": 222
     },
     {
-      "title": "Comprando Zcash no PIX na Coinbase usando a carteira Zashi!",
-      "video_id": "7eUzfSeCk5k",
-      "views": 221
+      "title": "Zcash Vibe | Zcash Soundtrack",
+      "video_id": "FDcKJuLMypw",
+      "views": 222
     },
     {
       "title": "Vitalik explica porque defende a privacidade.",
@@ -543,9 +543,14 @@
       "views": 207
     },
     {
+      "title": "Workshop Zodl em Português | ZK AV Club x Zcash Brasil",
+      "video_id": "sfl4z9AfOy0",
+      "views": 206
+    },
+    {
       "title": "Como usar ZEC como garantia na RHEA Finance",
       "video_id": "p6rLMOPPyBk",
-      "views": 201
+      "views": 202
     },
     {
       "title": "Como o Zcash usa provas de conhecimento zero para privacidade.",
@@ -555,11 +560,6 @@
     {
       "title": "Shielded Mark e Note Traceability Set, Por Que Zcash é Diferente",
       "video_id": "N_01N1STojo",
-      "views": 200
-    },
-    {
-      "title": "Workshop Zodl em Português | ZK AV Club x Zcash Brasil",
-      "video_id": "sfl4z9AfOy0",
       "views": 200
     },
     {
@@ -586,6 +586,11 @@
       "title": "Desenvolvendo soluções para a liberdade financeira",
       "video_id": "gQ3w46Pwf-M",
       "views": 190
+    },
+    {
+      "title": "NFTs em 2026: o que realmente sobrou?",
+      "video_id": "MqkVt0nHfSw",
+      "views": 189
     },
     {
       "title": "Quanto dinheiro você tem?",
@@ -680,7 +685,7 @@
     {
       "title": "A IA é o Apocalipse?",
       "video_id": "H9UofLSfRrU",
-      "views": 171
+      "views": 172
     },
     {
       "title": "A pobreza nas redes sociais. #Privacidade #Cripto #Zcash #direitohumano",
@@ -688,7 +693,7 @@
       "views": 170
     },
     {
-      "title": "A Golden Year for Zcash | Christimas Zcash Soundtrack",
+      "title": "A Golden Year for Zcash | Christmas Zcash Soundtrack",
       "video_id": "hSBTvWw8bUI",
       "views": 170
     },
@@ -765,7 +770,12 @@
     {
       "title": "Mundo em Mudança - O grande Reset com Casta Crypto.",
       "video_id": "lNKn-eP8OiA",
-      "views": 155
+      "views": 156
+    },
+    {
+      "title": "Como Fazer Bridge de ZEC Para Solana",
+      "video_id": "78NKlajioL8",
+      "views": 156
     },
     {
       "title": "#skibidi #zcash",
@@ -785,11 +795,6 @@
     {
       "title": "O Básico da Web3 Que Pode Mudar Sua Jornada | José Santos e Ruan Antony | Zcon Vozes 2",
       "video_id": "_NaiW_jcdY8",
-      "views": 153
-    },
-    {
-      "title": "Como Fazer Bridge de ZEC Para Solana",
-      "video_id": "78NKlajioL8",
       "views": 153
     },
     {
@@ -838,14 +843,14 @@
       "views": 148
     },
     {
+      "title": "LiveZEC: doações em Zcash na sua live (OBS) | Tutorial completo",
+      "video_id": "NmfEKZtjQjY",
+      "views": 148
+    },
+    {
       "title": "Uso Ilegal de #Dados para #Treinamento de #IA",
       "video_id": "-i2oHBPMeo4",
       "views": 147
-    },
-    {
-      "title": "LiveZEC: doações em Zcash na sua live (OBS) | Tutorial completo",
-      "video_id": "NmfEKZtjQjY",
-      "views": 146
     },
     {
       "title": "A Ilusão do Crédito",
@@ -868,13 +873,18 @@
       "views": 142
     },
     {
+      "title": "Trocar SOL por ZEC na Solswap: Tutorial Completo",
+      "video_id": "YEccCDMsOa0",
+      "views": 141
+    },
+    {
       "title": "Intent to Connect | Zcash Soundtrack",
       "video_id": "mdizWdKz57Q",
       "views": 141
     },
     {
-      "title": "Trocar SOL por ZEC na Solswap: Tutorial Completo",
-      "video_id": "YEccCDMsOa0",
+      "title": "O que é o Tachyon da Zcash? Sean Bowe explica",
+      "video_id": "9KJsdP5BjUw",
       "views": 140
     },
     {
@@ -933,13 +943,13 @@
       "views": 133
     },
     {
-      "title": "O que é a Implementação Zebra? - Com Conrado Gouvea",
-      "video_id": "hHi2TxHY2Ww",
-      "views": 131
-    },
-    {
       "title": "Tutorial #ZEC Faucet: A #liberdade começa conhecimento com  e um pouco de #Zcash.",
       "video_id": "aWK956D8M1w",
+      "views": 132
+    },
+    {
+      "title": "O que é a Implementação Zebra? - Com Conrado Gouvea",
+      "video_id": "hHi2TxHY2Ww",
       "views": 131
     },
     {
@@ -1023,6 +1033,11 @@
       "views": 121
     },
     {
+      "title": "Alerta da NSA, Bonsai e resultado da NU7.1 | Zec Insider",
+      "video_id": "It1k-LWKs1o",
+      "views": 121
+    },
+    {
       "title": "Zcash Shielded Assets e o ZIP NSM.",
       "video_id": "3aQjXU9U57E",
       "views": 120
@@ -1045,6 +1060,11 @@
     {
       "title": "Liberdade e Escolhas",
       "video_id": "Golt57HyDrk",
+      "views": 118
+    },
+    {
+      "title": "Não é um produto, é liberdade | Zcash Brasil na Zcon7",
+      "video_id": "1vj8yKRWqR0",
       "views": 118
     },
     {
@@ -1108,6 +1128,11 @@
       "views": 114
     },
     {
+      "title": "Special Edition: THERE IS NO BACKDOOR | Zcash Office Hours",
+      "video_id": "jrWNz29nHKk",
+      "views": 114
+    },
+    {
       "title": "Propriedade intelectual descentralizada na Web3",
       "video_id": "vq0eMki-UmU",
       "views": 113
@@ -1115,11 +1140,6 @@
     {
       "title": "Zero-Index e 0xramp pra BRL | Zec Insider",
       "video_id": "XL9nanDnLZQ",
-      "views": 113
-    },
-    {
-      "title": "Alerta da NSA, Bonsai e resultado da NU7.1 | Zec Insider",
-      "video_id": "It1k-LWKs1o",
       "views": 113
     },
     {
@@ -1145,11 +1165,6 @@
     {
       "title": "Privacidade como escolha. #zcash",
       "video_id": "aGH7Dn8pOnw",
-      "views": 111
-    },
-    {
-      "title": "Special Edition: THERE IS NO BACKDOOR | Zcash Office Hours",
-      "video_id": "jrWNz29nHKk",
       "views": 111
     },
     {
@@ -1240,7 +1255,7 @@
     {
       "title": "Zebra Talk | Privacidade e escala infinita, Bem-vindo ao ZTARKNET",
       "video_id": "8GicVD9KfhA",
-      "views": 104
+      "views": 105
     },
     {
       "title": "Já escolheram por você!",
@@ -1313,13 +1328,13 @@
       "views": 97
     },
     {
-      "title": "A Verdadeira Amarra",
-      "video_id": "mCkOpZJvGDM",
-      "views": 96
-    },
-    {
       "title": "Como trocar ZEC por USDC no 0xramp (passo a passo)",
       "video_id": "26jGJP5M3Ks",
+      "views": 97
+    },
+    {
+      "title": "A Verdadeira Amarra",
+      "video_id": "mCkOpZJvGDM",
       "views": 96
     },
     {
@@ -1403,6 +1418,11 @@
       "views": 91
     },
     {
+      "title": "Como transcrever e traduzir simultaneamente ao vivo | Akkadu com OBS",
+      "video_id": "ujv2IWXKOcY",
+      "views": 91
+    },
+    {
       "title": "O que você acha do pior tweet de Zookos de todos os tempos?",
       "video_id": "dC8_72fzJn0",
       "views": 90
@@ -1420,11 +1440,6 @@
     {
       "title": "IA e Privacidade: A Visão Otimista que Pouca Gente Espera",
       "video_id": "m9LVqge620Y",
-      "views": 90
-    },
-    {
-      "title": "Como transcrever e traduzir simultaneamente ao vivo | Akkadu com OBS",
-      "video_id": "ujv2IWXKOcY",
       "views": 90
     },
     {
@@ -1475,7 +1490,7 @@
     {
       "title": "Mundo em Mudança: Por Que Estamos em Caos? | Rafael Castaneda | Zcon Vozes 2",
       "video_id": "Six9DE25QWM",
-      "views": 87
+      "views": 88
     },
     {
       "title": "A Ilusão do Controle",
@@ -1525,11 +1540,6 @@
     {
       "title": "As Faces da Zcash que você não conhece",
       "video_id": "Pic-vktppSk",
-      "views": 84
-    },
-    {
-      "title": "Não é um produto, é liberdade | Zcash Brasil na Zcon7",
-      "video_id": "1vj8yKRWqR0",
       "views": 84
     },
     {
@@ -1678,6 +1688,11 @@
       "views": 75
     },
     {
+      "title": "Zcash Ficou Mais Fácil: Ledger, Onboarding e Velocidade",
+      "video_id": "57gsTSXFA4Y",
+      "views": 75
+    },
+    {
       "title": "Descubra o Real Valor do Protocolo Zcash!",
       "video_id": "s0S8sfl7ezA",
       "views": 74
@@ -1708,11 +1723,6 @@
       "views": 74
     },
     {
-      "title": "Zcash Ficou Mais Fácil: Ledger, Onboarding e Velocidade",
-      "video_id": "57gsTSXFA4Y",
-      "views": 74
-    },
-    {
       "title": "Oportunidade de contestar precedentes legais.",
       "video_id": "mB9zI_3wr2E",
       "views": 73
@@ -1725,6 +1735,11 @@
     {
       "title": "Tachyon Sky | Zcash Soundtrack",
       "video_id": "Y0uosmq4Uo8",
+      "views": 73
+    },
+    {
+      "title": "ZEC Shielded com Cake Wallet em Poucos Passos",
+      "video_id": "xtBPgzaKzYc",
       "views": 73
     },
     {
@@ -1748,8 +1763,8 @@
       "views": 72
     },
     {
-      "title": "ZEC Shielded com Cake Wallet em Poucos Passos",
-      "video_id": "xtBPgzaKzYc",
+      "title": "Como trocar ZEC por Pix sem corretora 0xramp.",
+      "video_id": "yg2afPxq9mM",
       "views": 72
     },
     {
@@ -1923,7 +1938,7 @@
       "views": 64
     },
     {
-      "title": "Zcash Protocol Walkthroug §1.1–1.2 | Engineering #8",
+      "title": "Zcash Protocol Walkthrough §1.1–1.2 | Engineering #8",
       "video_id": "gLqT_0B4tSU",
       "views": 64
     },
@@ -1938,6 +1953,11 @@
       "views": 64
     },
     {
+      "title": "Computador quântico e Zcash: o risco é publicar seu endereço",
+      "video_id": "uhWmHGMCFvQ",
+      "views": 63
+    },
+    {
       "title": "Be Free - A utilidade das transações blindadas #Zcash",
       "video_id": "DjcQylI96_s",
       "views": 62
@@ -1948,11 +1968,6 @@
       "views": 62
     },
     {
-      "title": "Como trocar ZEC por Pix sem corretora 0xramp.",
-      "video_id": "yg2afPxq9mM",
-      "views": 62
-    },
-    {
       "title": "Blockchain como adoção global: simplicidade e confiança.",
       "video_id": "FbEpGTVpeJQ",
       "views": 61
@@ -1960,11 +1975,6 @@
     {
       "title": "Zcash Brasil no Blockchain Rio: Comunidade, Privacidade e Presença Real",
       "video_id": "tx0WTBihM3U",
-      "views": 61
-    },
-    {
-      "title": "Computador quântico e Zcash: o risco é publicar seu endereço",
-      "video_id": "uhWmHGMCFvQ",
       "views": 61
     },
     {
@@ -1998,6 +2008,11 @@
       "views": 58
     },
     {
+      "title": "Votação da NU7.1, mineradores e ETF da Bitwise | Zec Insider",
+      "video_id": "Y5GNjcxX7no",
+      "views": 58
+    },
+    {
       "title": "A Filosofia do Bitcoin e o Padrão Ouro",
       "video_id": "nXVqsAzFiZQ",
       "views": 57
@@ -2018,8 +2033,8 @@
       "views": 57
     },
     {
-      "title": "Votação da NU7.1, mineradores e ETF da Bitwise | Zec Insider",
-      "video_id": "Y5GNjcxX7no",
+      "title": "Dinheiro, Confiança e Liberdade: O Experimento Cripto",
+      "video_id": "s7Nx_noJKlw",
       "views": 57
     },
     {
@@ -2113,11 +2128,6 @@
       "views": 54
     },
     {
-      "title": "Dinheiro, Confiança e Liberdade: O Experimento Cripto",
-      "video_id": "s7Nx_noJKlw",
-      "views": 54
-    },
-    {
       "title": "Privacidade, Anonimato e Democracia.",
       "video_id": "G8-WxV1kwP4",
       "views": 53
@@ -2170,6 +2180,11 @@
     {
       "title": "Chamath e CZ | Sem Privacidade Não Há Futuro Para o Dinheiro Digital",
       "video_id": "p9CQExmrxnk",
+      "views": 52
+    },
+    {
+      "title": "Protocol Study #4: Transactions Unpacked: JoinSplit to Actions | Engineering #12",
+      "video_id": "ZmA57p318rI",
       "views": 52
     },
     {
@@ -2243,13 +2258,13 @@
       "views": 50
     },
     {
-      "title": "Protocol Study #4: Transactions Unpacked: JoinSplit to Actions | Engineering #12",
-      "video_id": "ZmA57p318rI",
+      "title": "NU7 e a Cultura de Shipping na Zcash",
+      "video_id": "9jDkHufBVM0",
       "views": 50
     },
     {
-      "title": "NU7 e a Cultura de Shipping na Zcash",
-      "video_id": "9jDkHufBVM0",
+      "title": "O lugar do Bitcoin num mundo com Zcash",
+      "video_id": "TXpXbmND5KU",
       "views": 50
     },
     {
@@ -2378,6 +2393,11 @@
       "views": 45
     },
     {
+      "title": "Balaji fala sobre privacidade com Eli Ben Sasson.",
+      "video_id": "DnotWPMe9r0",
+      "views": 45
+    },
+    {
       "title": "Não foi só o protocolo Zcash que cresceu, a comunidade também.",
       "video_id": "qoX_DvFaDwE",
       "views": 45
@@ -2390,6 +2410,16 @@
     {
       "title": "A Linha Esquecida da Cripto: Privacidade, Cypherpunks e Zcash.",
       "video_id": "6h8iJesmBZU",
+      "views": 45
+    },
+    {
+      "title": "Blockchain Não é Anônima: Laura Viana Explica o Rastro On-chain",
+      "video_id": "C9rS5SyjQ54",
+      "views": 45
+    },
+    {
+      "title": "Zcash Depois do Ironwood: Mais Segurança e UX Muito Melhor",
+      "video_id": "JfhWu8eSeig",
       "views": 45
     },
     {
@@ -2428,6 +2458,11 @@
       "views": 44
     },
     {
+      "title": "Gasto Duplo: Como a Rede Detecta em Tempo Real",
+      "video_id": "q1qnm_I2GaE",
+      "views": 44
+    },
+    {
       "title": "Zcash e o futuro da privacidade regulada",
       "video_id": "6cYI-2-hSNA",
       "views": 44
@@ -2435,11 +2470,6 @@
     {
       "title": "Privacidade Não É Sumir do Mundo. É Saber o Que Você Compartilha",
       "video_id": "3CCfHqcF5NQ",
-      "views": 44
-    },
-    {
-      "title": "Zcash Depois do Ironwood: Mais Segurança e UX Muito Melhor",
-      "video_id": "JfhWu8eSeig",
       "views": 44
     },
     {
@@ -2488,11 +2518,6 @@
       "views": 43
     },
     {
-      "title": "Gasto Duplo: Como a Rede Detecta em Tempo Real",
-      "video_id": "q1qnm_I2GaE",
-      "views": 43
-    },
-    {
       "title": "Conectando a nova geração à economia digital e ao universo Web3 com a Educar+",
       "video_id": "srRbgWJ9x-Q",
       "views": 43
@@ -2500,11 +2525,6 @@
     {
       "title": "Como a Zcash Foundation Se Sustenta Sem Recompensa de Bloco",
       "video_id": "1dHN_J1vGWs",
-      "views": 43
-    },
-    {
-      "title": "Blockchain Não é Anônima: Laura Viana Explica o Rastro On-chain",
-      "video_id": "C9rS5SyjQ54",
       "views": 43
     },
     {
@@ -2578,6 +2598,11 @@
       "views": 42
     },
     {
+      "title": "Não tenho nada a esconder? A resposta de Cameron e Tyler Winklevoss",
+      "video_id": "84oSeNX3sww",
+      "views": 42
+    },
+    {
       "title": "Modular Crypto X Zcash Brasil -Twitter Spaces",
       "video_id": "uGG-_Ge_Nq8",
       "views": 41
@@ -2618,11 +2643,6 @@
       "views": 41
     },
     {
-      "title": "Não tenho nada a esconder? A resposta de Cameron e Tyler Winklevoss",
-      "video_id": "84oSeNX3sww",
-      "views": 41
-    },
-    {
       "title": "Peter Van Valkenburg - Três ramos principais da Política Regulatória LEGENDADO",
       "video_id": "DSles5pY-PQ",
       "views": 40
@@ -2633,7 +2653,7 @@
       "views": 40
     },
     {
-      "title": "Vivek Arte  -  Futuro do Shilded Assets LEGENDADO",
+      "title": "Vivek Arte: o futuro dos Shielded Assets (legendado)",
       "video_id": "2bdmPmMhBJI",
       "views": 40
     },
@@ -2683,6 +2703,11 @@
       "views": 40
     },
     {
+      "title": "Zcash Protocol Study #11: Network Upgrades, Sprout to NU7",
+      "video_id": "dH7vbAxGgX4",
+      "views": 40
+    },
+    {
       "title": "Zcash Community Grants - Recorded Call - Planos e Futuro da #Zcash.",
       "video_id": "zroRRgbP8L8",
       "views": 39
@@ -2718,11 +2743,6 @@
       "views": 39
     },
     {
-      "title": "Balaji fala sobre privacidade com Eli Ben Sasson.",
-      "video_id": "DnotWPMe9r0",
-      "views": 39
-    },
-    {
       "title": "A influencia feminina nas decisões financeiras",
       "video_id": "XSvnkJzOySw",
       "views": 39
@@ -2743,8 +2763,13 @@
       "views": 39
     },
     {
-      "title": "Coin Holder & NU7 Dashboartd - Zec Insider",
+      "title": "Coin Holder & NU7 Dashboard | ZEC Insider",
       "video_id": "RfXdcH07Cbw",
+      "views": 39
+    },
+    {
+      "title": "Zcash direto na sua carteira #zcash #cipherpay #zcashbrasil",
+      "video_id": "5C83Xw_5Q9k",
       "views": 39
     },
     {
@@ -2798,8 +2823,8 @@
       "views": 38
     },
     {
-      "title": "Zcash Protocol Study #11: Network Upgrades, Sprout to NU7",
-      "video_id": "dH7vbAxGgX4",
+      "title": "Regulação Cripto: Proteção ou Barreira de Entrada?",
+      "video_id": "hghYei5wa6Q",
       "views": 38
     },
     {
@@ -2835,11 +2860,6 @@
     {
       "title": "FROST Multisig: Carteiras Familiares e Regras de Assinatura",
       "video_id": "RjKV4Rj9psw",
-      "views": 37
-    },
-    {
-      "title": "Regulação Cripto: Proteção ou Barreira de Entrada?",
-      "video_id": "hghYei5wa6Q",
       "views": 37
     },
     {
@@ -2883,6 +2903,11 @@
       "views": 36
     },
     {
+      "title": "Criptografia: de proibida a obrigatória em uns 13 anos",
+      "video_id": "WsyRxAXaFns",
+      "views": 36
+    },
+    {
       "title": "O Custo Oculto do Compartilhamento Excessivo na Era Digital",
       "video_id": "5e4hfz_8YVs",
       "views": 35
@@ -2918,6 +2943,11 @@
       "views": 35
     },
     {
+      "title": "Protocol Study #2: Addresses, Keys, and the Privacy Onion | Engineering #9",
+      "video_id": "z6V-NhTWE3Q",
+      "views": 35
+    },
+    {
       "title": "Zingo Wallet Beta e App Zec Map | Zec Insider",
       "video_id": "x73tDR-zNHE",
       "views": 35
@@ -2930,6 +2960,11 @@
     {
       "title": "Como Zakura Remove Gargalos da Sincronização",
       "video_id": "Z2f1B7bB_78",
+      "views": 35
+    },
+    {
+      "title": "Camila Nikolaus: o erro está na camada de cima, não na blockchain",
+      "video_id": "AAQ0IUOWHvA",
       "views": 35
     },
     {
@@ -2963,13 +2998,13 @@
       "views": 34
     },
     {
-      "title": "Protocol Study #2: Addresses, Keys, and the Privacy Onion | Engineering #9",
-      "video_id": "z6V-NhTWE3Q",
+      "title": "Protocol Study #3.5: Notes, commitments and nullifier | Engineering #11",
+      "video_id": "q-AS5IpnycU",
       "views": 34
     },
     {
-      "title": "Protocol Study #3.5: Notes, commitments and nullifier | Engineering #11",
-      "video_id": "q-AS5IpnycU",
+      "title": "Laura Viana: Na Blockchain, Um Deslize Pode Entregar Tudo",
+      "video_id": "aiE7hyzkKi4",
       "views": 34
     },
     {
@@ -3063,11 +3098,6 @@
       "views": 33
     },
     {
-      "title": "Zcash direto na sua carteira #zcash #cipherpay #zcashbrasil",
-      "video_id": "5C83Xw_5Q9k",
-      "views": 33
-    },
-    {
       "title": "Zcash Brasil - Weekly Call - 2 Edição",
       "video_id": "T7G4DoPWB_U",
       "views": 32
@@ -3110,11 +3140,6 @@
     {
       "title": "Quando o compliance vira vigilância?",
       "video_id": "JGoLizC1x84",
-      "views": 32
-    },
-    {
-      "title": "Laura Viana: Na Blockchain, Um Deslize Pode Entregar Tudo",
-      "video_id": "aiE7hyzkKi4",
       "views": 32
     },
     {
@@ -3170,11 +3195,6 @@
     {
       "title": "Michael Explica Por Que Privacidade Importa",
       "video_id": "g3hyyK1X820",
-      "views": 31
-    },
-    {
-      "title": "Criptografia: de proibida a obrigatória em uns 13 anos",
-      "video_id": "WsyRxAXaFns",
       "views": 31
     },
     {
@@ -3403,6 +3423,11 @@
       "views": 27
     },
     {
+      "title": "A correção: um endereço novo a cada swap",
+      "video_id": "UQOd2zWI5SE",
+      "views": 27
+    },
+    {
       "title": "Zooko - O Visionário por trás da #Zcash",
       "video_id": "ekCUOdqyLyg",
       "views": 26
@@ -3435,6 +3460,11 @@
     {
       "title": "Bitcoin para instituições, Zcash para indivíduos",
       "video_id": "mxY-uD5aj6Q",
+      "views": 26
+    },
+    {
+      "title": "Como votar na NU7.1 da Zcash com a Vizor",
+      "video_id": "3nPjhlF080s",
       "views": 26
     },
     {
@@ -3500,11 +3530,6 @@
     {
       "title": "Como Buscar Seu Saldo Sem Revelar Quem Você é",
       "video_id": "1xsqkbg_8r4",
-      "views": 25
-    },
-    {
-      "title": "Como votar na NU7.1 da Zcash com a Vizor",
-      "video_id": "3nPjhlF080s",
       "views": 25
     },
     {
@@ -3668,6 +3693,11 @@
       "views": 22
     },
     {
+      "title": "Por que ela não quis dançar? Josh Swihart sobre privacidade",
+      "video_id": "B8U6_bYzl9g",
+      "views": 22
+    },
+    {
       "title": "WEEKLYCALL #5 - My First Zcash Project!",
       "video_id": "mQz7MRlb1CA",
       "views": 21
@@ -3748,8 +3778,8 @@
       "views": 21
     },
     {
-      "title": "Por que ela não quis dançar? Josh Swihart sobre privacidade",
-      "video_id": "B8U6_bYzl9g",
+      "title": "E se você tuitasse cada compra? Eli Ben-Sasson explica",
+      "video_id": "M2P-EOFceOY",
       "views": 21
     },
     {
@@ -3785,6 +3815,11 @@
     {
       "title": "Zooko na Bankless: O Futuro da Zcash, Privacidade e Liberdade Financeira | Zec Insider",
       "video_id": "82kFUCqjmAw",
+      "views": 20
+    },
+    {
+      "title": "Zcash e Solana Colaboram no Brasil e Atualizações no Zebra | Zec Insider",
+      "video_id": "UfzFK-axPTo",
       "views": 20
     },
     {
@@ -3848,11 +3883,6 @@
       "views": 19
     },
     {
-      "title": "Zcash e Solana Colaboram no Brasil e Atualizações no Zebra | Zec Insider",
-      "video_id": "UfzFK-axPTo",
-      "views": 19
-    },
-    {
       "title": "Sean Bowe Explica Por Que Escala e Privacidade Andam Juntas.",
       "video_id": "Cami0mLnOao",
       "views": 19
@@ -3908,8 +3938,8 @@
       "views": 18
     },
     {
-      "title": "E se você tuitasse cada compra? Eli Ben-Sasson explica",
-      "video_id": "M2P-EOFceOY",
+      "title": "Como nasceu a Zcash, contado por Eli Ben-Sasson",
+      "video_id": "sJkKuzyhWvs",
       "views": 18
     },
     {
@@ -3968,11 +3998,6 @@
       "views": 17
     },
     {
-      "title": "Camila Nikolaus: o erro está na camada de cima, não na blockchain",
-      "video_id": "AAQ0IUOWHvA",
-      "views": 17
-    },
-    {
       "title": "WEEKLYCALL #4 - Integração com a Maya?",
       "video_id": "8HFxH4Lz3pY",
       "views": 16
@@ -4028,6 +4053,11 @@
       "views": 16
     },
     {
+      "title": "0xOucan: as lojas nunca vão saber que é uma hardware wallet",
+      "video_id": "tayBKSVvQ7w",
+      "views": 16
+    },
+    {
       "title": "Sorteio Zcash - Camisetas e Canetas",
       "video_id": "EciRJQdW6L8",
       "views": 15
@@ -4063,8 +4093,8 @@
       "views": 15
     },
     {
-      "title": "0xOucan: as lojas nunca vão saber que é uma hardware wallet",
-      "video_id": "tayBKSVvQ7w",
+      "title": "Daira-Emma Hopwood: a IA provavelmente resolveu o problema das agências",
+      "video_id": "X_pRUlAGSBg",
       "views": 15
     },
     {
@@ -4120,11 +4150,6 @@
     {
       "title": "Como votar usando ZEC em menos de 1 minuto | Coinholder Voting NU7",
       "video_id": "J9QVQXbE_vI",
-      "views": 14
-    },
-    {
-      "title": "Daira-Emma Hopwood: a IA provavelmente resolveu o problema das agências",
-      "video_id": "X_pRUlAGSBg",
       "views": 14
     },
     {
@@ -4253,6 +4278,11 @@
       "views": 11
     },
     {
+      "title": "Zcash + Fedi BTC: Diferentes Caminhos Para Soberania Financeira",
+      "video_id": "VVN18ZFJKsA",
+      "views": 11
+    },
+    {
       "title": "WEEKLYCALL  #7 - Competição de Zemes",
       "video_id": "QYKsw3l1KNI",
       "views": 10
@@ -4280,11 +4310,6 @@
     {
       "title": "A Era da Vigilância e a Liberdade.",
       "video_id": "ofDnnVjRMtk",
-      "views": 10
-    },
-    {
-      "title": "Zcash + Fedi BTC: Diferentes Caminhos Para Soberania Financeira",
-      "video_id": "VVN18ZFJKsA",
       "views": 10
     },
     {
@@ -4408,8 +4433,8 @@
       "views": 3
     },
     {
-      "title": "NFTs em 2026: o que realmente sobrou?",
-      "video_id": "MqkVt0nHfSw",
+      "title": "Os desafios superados e as perspectivas para 2027",
+      "video_id": "JYH2ymLANWk",
       "views": 0
     }
   ]

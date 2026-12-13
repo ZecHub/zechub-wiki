@@ -544,6 +544,40 @@ code::-webkit-scrollbar-track {
   margin-bottom: 16px;
 }
 
+.wl-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wl-sidebar-header .wl-sidebar-title {
+  margin-bottom: 0;
+}
+
+.wl-copy-filter-url {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: var(--clr-muted);
+  transition: background var(--wl-transition), color var(--wl-transition);
+}
+
+.wl-copy-filter-url:hover {
+  background: var(--clr-border);
+  color: var(--clr-text);
+}
+
+.wl-copy-filter-url:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
 .wl-sidebar-panel {
   background: var(--clr-surface);
   border: 1px solid var(--clr-border);
