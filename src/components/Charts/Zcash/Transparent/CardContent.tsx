@@ -3,6 +3,7 @@ import ChartFooter from "../../ChartFooter";
 import { CardContent } from "@/components/UI/shadcn/card";
 import TransparentSupplyChart from "./TransparentSupplyChart";
 import TransparentSplitChart from "./TransparentSplitChart";
+import PqActivityChart from "./PqActivityChart";
 
 type Network = "mainnet" | "testnet";
 
@@ -24,6 +25,7 @@ type ZcashChartProps = {
 const CardContentTxn = (props: ZcashChartProps) => {
   const [network, setNetwork] = useState<Network>("mainnet");
   const [showSplit, setShowSplit] = useState(false);
+  const [pqView, setPqView] = useState<"value" | "activity">("value");
 
   return (
     <CardContent>
@@ -71,11 +73,48 @@ const CardContentTxn = (props: ZcashChartProps) => {
         >
           {showSplit ? "Showing PQ / TU" : "Show PQ / TU"}
         </button>
+
+        {/* Value / Activity sub-toggle, only when PQ is shown */}
+        {showSplit && (
+          <div className="relative flex rounded-full bg-slate-800/60 p-0.5 text-xs font-medium">
+            <div
+              className={`absolute top-0.5 bottom-0.5 rounded-full transition-all duration-200 shadow-sm ${
+                pqView === "value"
+                  ? "bg-emerald-700 left-0.5 right-[calc(50%+2px)]"
+                  : "bg-sky-700 left-[calc(50%+2px)] right-0.5"
+              }`}
+            />
+            <button
+              onClick={() => setPqView("value")}
+              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+                pqView === "value"
+                  ? "text-white"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Value
+            </button>
+            <button
+              onClick={() => setPqView("activity")}
+              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+                pqView === "activity"
+                  ? "text-white"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Activity
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Swap the chart instead of stacking */}
+      {/* Swap the chart */}
       {showSplit ? (
-        <TransparentSplitChart network={network} chartRef={props.divChartRef} />
+        pqView === "activity" ? (
+          <PqActivityChart network={network} chartRef={props.divChartRef} />
+        ) : (
+          <TransparentSplitChart network={network} chartRef={props.divChartRef} />
+        )
       ) : (
         <TransparentSupplyChart chartRef={props.divChartRef} network={network} />
       )}
