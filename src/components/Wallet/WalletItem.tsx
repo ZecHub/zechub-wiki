@@ -1,7 +1,7 @@
 import Image from "next/image";
 import WalletLogo from "./WalletLogo";
 import { Link } from "@/i18n/navigation";
-import React, { useMemo, useState } from "react";
+import React, { useId, useMemo, useState } from "react";
 import {
   MdThumbDown as Dislike,
   MdThumbUp as Like,
@@ -10,6 +10,7 @@ import {
 } from "react-icons/md";
 import { Icon } from "../UI/Icon";
 import { getFeatureLink } from "@/lib/walletFeatureLinks";
+import type { WalletNetworkUpgrade } from "@/lib/walletFilterInfo";
 
 interface WalletItemProps {
   title: string;
@@ -19,6 +20,7 @@ interface WalletItemProps {
   likes: number;
   syncSpeed: string;
   nu7?: string;
+  networkUpgrades?: WalletNetworkUpgrade[];
   stage?: string;
   nymMixnet?: string;
   sourceCode?: string;
@@ -50,9 +52,7 @@ const chip =
 const walletLogoOverrides: { [key: string]: { src: string; keepColors?: boolean } } = {
   zallet: { src: "/dex-logos/zebra-icon.png", keepColors: true }, // Zcash Foundation zebra
   noirwallet: { src: "/dex-logos/noirwallet-text.png" }, // wordmark only, no grey backdrop
-  shapeshift: { src: "/content-images/wallets/Shapeshift.webp" },
-  cupcake: { src: "/content-images/wallets/Cupcake Wallet.webp" },
-  wizard: { src: "/content-images/wallets/Wizard Wallet.webp" },
+  atomicwallet: { src: "/content-images/wallets/atomic.webp", keepColors: true }, // preserve dark blue circle in dark mode
 };
 
 // Short descriptors that the wallet list in the content repo does not carry yet.
@@ -61,8 +61,8 @@ const walletNotes: { [key: string]: string } = {
   mayaprotocol: "Cross-chain DEX, not a wallet",
 };
 
-// NU7 compatibility status -> badge colours (the status text comes from Wallets.md).
-const nu7BadgeStyles: { [key: string]: { pill: string; dot: string } } = {
+// Network upgrade compatibility status -> badge colours (the status text comes from Wallets.md).
+const networkUpgradeBadgeStyles: { [key: string]: { pill: string; dot: string } } = {
   "compatible": {
     pill: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
     dot: "bg-emerald-500",
@@ -85,7 +85,7 @@ const nu7BadgeStyles: { [key: string]: { pill: string; dot: string } } = {
   },
 };
 
-const nu7FallbackStyle = {
+const networkUpgradeFallbackStyle = {
   pill: "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
   dot: "bg-slate-500",
 };
@@ -97,6 +97,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
   tags,
   syncSpeed,
   nu7,
+  networkUpgrades,
   stage,
   nymMixnet,
   sourceCode,
@@ -111,6 +112,9 @@ const WalletItem: React.FC<WalletItemProps> = ({
   const [liked, setLiked] = useState(false);
   const [disliked, setDisliked] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
+  // Not derived from the title: "SSP Wallet" gave an id with a space, which
+  // aria-controls reads as two ids.
+  const featuresId = useId();
   const key = title.toLowerCase().replace(/[^a-z0-9]/g, "");
   const logoOverride = walletLogoOverrides[key];
   const note = walletNotes[key];
@@ -151,7 +155,12 @@ const WalletItem: React.FC<WalletItemProps> = ({
     hasShielded || hasTransparent
       ? [...(hasShielded ? ["Shielded"] : []), ...(hasTransparent ? ["Transparent"] : [])]
       : allFeatures.slice(0, 3);
-  const nu7Style = nu7 ? (nu7BadgeStyles[nu7.trim().toLowerCase()] ?? nu7FallbackStyle) : null;
+  const upgrades: WalletNetworkUpgrade[] =
+    networkUpgrades && networkUpgrades.length > 0
+      ? networkUpgrades
+      : nu7
+        ? [{ version: "NU7", status: nu7 }]
+        : [];
 
   return (
     <div className="wallet-item flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand/40">
@@ -195,7 +204,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
           ) : null}
         </div>
 
-        {/* Deprecated: a red badge and the reason, in place of the NU7 badge */}
+        {/* Deprecated: a red badge and the reason, in place of the network upgrade badges */}
         {deprecated !== undefined && (
           <div className="mt-3">
             <span className="inline-flex items-center rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold text-white dark:bg-rose-700">
@@ -207,18 +216,25 @@ const WalletItem: React.FC<WalletItemProps> = ({
           </div>
         )}
 
-        {/* NU7 compatibility badge, plus the release stage when not final */}
-        {deprecated === undefined && (nu7 || stage) && (
+        {/* Network upgrade compatibility badges, plus the release stage when not final */}
+        {deprecated === undefined && (upgrades.length > 0 || stage) && (
           <div className="mt-3 flex flex-wrap gap-2">
-            {nu7 && nu7Style && (
-              <span
-                title="NU7 network upgrade compatibility status"
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${nu7Style.pill}`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${nu7Style.dot}`} />
-                NU7: {nu7}
-              </span>
-            )}
+            {upgrades.map(({ version, status }) => {
+              const style =
+                networkUpgradeBadgeStyles[status.trim().toLowerCase()] ??
+                networkUpgradeFallbackStyle;
+
+              return (
+                <span
+                  key={version}
+                  title={`${version} network upgrade compatibility status`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${style.pill}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+                  {version}: {status}
+                </span>
+              );
+            })}
             {stage && (
               <span
                 title="Release stage"
@@ -294,7 +310,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
                   onClick={() => setFeaturesOpen((v) => !v)}
                   className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   aria-expanded={featuresOpen}
-                  aria-controls={`${title}-features`}
+                  aria-controls={featuresId}
                 >
                   <span>{featuresOpen ? "Hide" : "Show all"}</span>
                   <Icon
@@ -304,7 +320,7 @@ const WalletItem: React.FC<WalletItemProps> = ({
                   />
                 </button>
               </div>
-              <div id={`${title}-features`} className="mt-1.5 flex flex-wrap gap-1.5">
+              <div id={featuresId} className="mt-1.5 flex flex-wrap gap-1.5">
                 {(featuresOpen ? allFeatures : collapsedFeatures).map((value, index) => {
                   const displayValue = typeof value === "string" ? value : (value as FeatureLink).name;
                   const linkUrl =
@@ -340,14 +356,26 @@ const WalletItem: React.FC<WalletItemProps> = ({
       {/* Rating pinned at bottom */}
       <div className="mt-auto flex items-center border-t border-slate-200 px-4 py-3 dark:border-white/10">
         <div className="flex-grow text-sm text-gray-400">Rating: {likes}</div>
-        <div className="pr-2 text-xs text-pink-700 dark:text-red-300">{error}</div>
-        <div className="pr-2 text-xs text-green-700 dark:text-green-300">{success}</div>
+        <div role="status" className="pr-2 text-xs text-pink-700 dark:text-red-300">{error}</div>
+        <div role="status" className="pr-2 text-xs text-green-700 dark:text-green-300">{success}</div>
         <div className="flex gap-4">
-          <button onClick={handleLike} className={`cursor-pointer text-gray-600 hover:text-blue-500 ${liked ? "text-blue-500" : ""}`}>
-            <Icon icon={Like} size="small" />
+          <button
+            type="button"
+            onClick={handleLike}
+            aria-label={`Like ${title}`}
+            aria-pressed={liked}
+            className={`cursor-pointer text-gray-600 hover:text-blue-500 ${liked ? "text-blue-500" : ""}`}
+          >
+            <Icon icon={Like} size="small" aria-hidden="true" />
           </button>
-          <button onClick={handleDislike} className={`cursor-pointer text-gray-600 hover:text-red-500 ${disliked ? "text-red-500" : ""}`}>
-            <Icon icon={Dislike} size="small" />
+          <button
+            type="button"
+            onClick={handleDislike}
+            aria-label={`Dislike ${title}`}
+            aria-pressed={disliked}
+            className={`cursor-pointer text-gray-600 hover:text-red-500 ${disliked ? "text-red-500" : ""}`}
+          >
+            <Icon icon={Dislike} size="small" aria-hidden="true" />
           </button>
         </div>
       </div>
