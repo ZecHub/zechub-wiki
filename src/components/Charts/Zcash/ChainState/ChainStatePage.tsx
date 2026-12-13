@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   LineChart,
   Line,
@@ -13,6 +13,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { topExpiryDeltas } from "@/lib/chart/chainState";
 const DATA_URL = "/data/zcash/chain-state/results.json";
 type Day = {
   day: number;
@@ -295,9 +296,11 @@ export default function ChainStatePage() {
     cumul.set(d.start, { sap: sapC, orch: orchC, iron: ironC, sprout: sproutC });
   }
   const filtered = days.filter((d) => d.end >= zoomStart && d.start <= zoomEnd);
+  // The reserve is cumulative from NU7, so sum every NSM window, not only the
+  // zoomed ones: a zoom must not drop the NU7 seed and earlier fees.
   let nsmCumul = 0;
   const nsmCumulMap = new Map<number, number>();
-  for (const d of filtered) {
+  for (const d of data.per_day || []) {
     if (d.end >= NU7_HEIGHT) {
       nsmCumul += n(d.shielded?.nsm_value_balance) / 1e8;
     }
@@ -380,12 +383,6 @@ export default function ChainStatePage() {
         return out;
       })
     : withSets;
-  const expiryEntries = Object.entries(data.expiry.delta_histogram || {})
-    .map(([delta, count]) => ({ delta: Number(delta), count }))
-    .sort((a, b) => b.count - a.count);
-  const expiryTop = expiryEntries.slice(0, 30);
-  const expiryRest = expiryEntries.slice(30).reduce((sum, e) => sum + e.count, 0);
-  const expiryChart = expiryRest > 0 ? [...expiryTop, { delta: "other", count: expiryRest }] : expiryTop;
   const active = CHARTS.find((c) => c.id === chartId) || CHARTS[0];
   const shieldedCb = data.shielded_coinbases ?? [];
   const poolCounts = shieldedCb.reduce(

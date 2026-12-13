@@ -4,6 +4,7 @@ import { SITE_LINKS } from "@/constants/siteLinks";
 import { routing } from "@/i18n/routing";
 import { getMenuTitlesCached } from "@/lib/authAndFetch";
 import { keyToWikiPath, toWikiUrl as toUrl } from "@/lib/localeCoverage";
+import { isHiddenContentPath } from "@/lib/wikiPaths";
 
 // keyToWikiPath / toUrl are shared with head-level hreflang alternates
 // (src/lib/localeCoverage.ts) so the sitemap's per-page locale coverage and the
@@ -11,8 +12,9 @@ import { keyToWikiPath, toWikiUrl as toUrl } from "@/lib/localeCoverage";
 // derivation.
 
 // The DAO section is deliberately kept out of both robots.txt and the sitemap.
+// Archive and tutorials pages are not served (the page route 404s them).
 const isExcluded = (path: string): boolean =>
-  path === "/dao" || path.startsWith("/dao/");
+  path === "/dao" || path.startsWith("/dao/") || isHiddenContentPath(path);
 
 // Normalize a SITE_LINKS href to a clean internal path, or null if it is
 // external (absolute URL or opens in a new tab).
