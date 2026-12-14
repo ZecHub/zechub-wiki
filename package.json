@@ -52,7 +52,7 @@
     "date-fns": "^4.1.0",
     "eslint": "^10",
     "eslint-config-next": "^16.5.0",
-    "flowbite": "^4.0.2",
+    "flowbite": "^5.0.0",
     "framer-motion": "14.14.0",
     "googleapis": "^190.0.0",
     "html2canvas": "^1.4.1",
