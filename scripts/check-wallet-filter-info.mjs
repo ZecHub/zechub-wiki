@@ -236,6 +236,15 @@ function collectValueOccurrences(md, deprecatedTitles) {
 const normalize = (value) => value.trim().replace(/\s+/g, " ").toLowerCase();
 const compact = (value) => normalize(value).replace(/[^a-z0-9]+/g, "");
 
+// Keep in sync with src/lib/walletFeatureLinks.ts. A trailing platform
+// qualifier is display-only; filter values and registry lookups use the base
+// feature name.
+const PLATFORM_QUALIFIER =
+  /\s*\((?:desktop|mobile|web|ios|android|windows|macos|linux)(?:\s+only)?\)\s*$/i;
+const baseFeatureName = (value) => value.replace(PLATFORM_QUALIFIER, "").trim();
+const registryLookupValue = (category, value) =>
+  category === "Features" ? baseFeatureName(value) : value;
+
 const registry = readRegistryCsv(
   join(root, "src", "data", "walletFilterRegistry.csv"),
 );
@@ -268,8 +277,9 @@ const findCanonicalCategory = (value) => {
 function findRegistryEntry(category, value) {
   const registryCategory = registryCategories.get(category);
   if (!registryCategory) return undefined;
-  const needle = normalize(value);
-  const compactNeedle = compact(value);
+  const candidate = registryLookupValue(category, value);
+  const needle = normalize(candidate);
+  const compactNeedle = compact(candidate);
   if (!needle) return undefined;
   return registryCategory.values.find(
     (entry) =>
@@ -342,7 +352,9 @@ for (const [category, values] of Object.entries(filterValues)) {
   for (const value of values) {
     const entry = findRegistryEntry(category, value);
     if (!entry) {
-      const canonicalCategory = findCanonicalCategory(value);
+      const canonicalCategory = findCanonicalCategory(
+        registryLookupValue(category, value),
+      );
       if (canonicalCategory && canonicalCategory !== category) {
         crossCategoryValues.push({
           category,
