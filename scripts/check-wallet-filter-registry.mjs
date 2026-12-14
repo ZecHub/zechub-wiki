@@ -20,9 +20,14 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  REGISTRY_SCHEME,
+  REGISTRY_VERSION,
+  readRegistryCsv,
+} from "./lib/wallet-filter-registry-csv.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const registryPath = join(root, "src", "data", "walletFilterRegistry.json");
+const registryPath = join(root, "src", "data", "walletFilterRegistry.csv");
 const tablePath = join(root, "docs", "wallet-filter-registry.md");
 const args = new Set(process.argv.slice(2));
 const asJson = args.has("--json");
@@ -83,19 +88,20 @@ const renderDocument = (registry) =>
     "",
     "**To add a value**",
     "",
-    "1. Append it to the category's `values` array in",
-    "   `src/data/walletFilterRegistry.json` with the next free number",
-    "   (for example, `5.65`). Never renumber an existing entry.",
-    "2. Write a non-empty Markdown definition. Mirror the same text under",
-    "   `dictionaries/en.json` → `wallets.filterInfo.items`; this check enforces",
-    "   English parity. Add `aliases` for spellings the content may use; alias",
+    "1. Append a row to `src/data/walletFilterRegistry.csv` with the next free",
+    "   number (for example, `5.65`). The columns are `id,label,aliases,definition`;",
+    "   category rows use a bare integer id and value rows use `<category>.<n>`.",
+    "   Never renumber an existing entry.",
+    "2. Write a non-empty Markdown definition. Separate multiple aliases with",
+    "   `|`. Mirror the same text under `dictionaries/en.json` →",
+    "   `wallets.filterInfo.items`; this check enforces English parity. Alias",
     "   spellings do not get separate dictionary entries.",
     "3. Run `node scripts/check-wallet-filter-registry.mjs --write` to update this",
     "   page, then `node scripts/check-wallet-filter-info.mjs --strict` to confirm",
     "   every value used in `Wallets.md` is registered and every dictionary",
     "   definition is known to the registry.",
     "",
-    "The tables below are generated. Edit the JSON registry, not this file.",
+    "The tables below are generated. Edit the CSV registry, not this file.",
     "",
     ...registry.categories.map(renderCategoryTable),
   ].join("\n");
@@ -104,15 +110,16 @@ const errors = [];
 
 let registry;
 try {
-  registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  registry = readRegistryCsv(registryPath);
 } catch (error) {
   console.error(`Could not read ${registryPath}: ${error.message}`);
   process.exit(2);
 }
 
-if (registry.version !== 1) errors.push("version must be 1");
-if (!registry.scheme || typeof registry.scheme !== "string")
-  errors.push("scheme must be a non-empty string");
+if (registry.version !== REGISTRY_VERSION)
+  errors.push(`version must be ${REGISTRY_VERSION}`);
+if (registry.scheme !== REGISTRY_SCHEME)
+  errors.push(`scheme must be ${JSON.stringify(REGISTRY_SCHEME)}`);
 if (!Array.isArray(registry.categories) || registry.categories.length === 0) {
   errors.push("categories must be a non-empty array");
 }

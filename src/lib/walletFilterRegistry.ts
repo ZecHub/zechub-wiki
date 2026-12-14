@@ -1,4 +1,5 @@
-import registryData from "@/data/walletFilterRegistry.json";
+import registryCsv from "@/data/walletFilterRegistry.csv";
+import { parseCsv } from "@/lib/csv";
 import type { WalletFilterCategory } from "@/lib/walletFilterInfo";
 
 export interface WalletFilterRegistryValue {
@@ -21,8 +22,93 @@ export interface WalletFilterRegistry {
   categories: WalletFilterRegistryCategory[];
 }
 
-export const WALLET_FILTER_REGISTRY =
-  registryData as unknown as WalletFilterRegistry;
+const REGISTRY_COLUMNS = ["id", "label", "aliases", "definition"] as const;
+const REGISTRY_VERSION = 1;
+const REGISTRY_SCHEME = "Dewey-decimal wallet filter registry";
+
+const parseRegistryCsv = (text: string): WalletFilterRegistryCategory[] => {
+  const rows = parseCsv(text).filter((row) =>
+    row.some((cell) => cell.trim() !== ""),
+  );
+  const [header, ...dataRows] = rows;
+
+  if (
+    !header ||
+    header.length !== REGISTRY_COLUMNS.length ||
+    header.some((cell, index) => cell.trim() !== REGISTRY_COLUMNS[index])
+  ) {
+    throw new Error(
+      `Wallet filter registry CSV header must be ${REGISTRY_COLUMNS.join(",")}`,
+    );
+  }
+
+  const categories: WalletFilterRegistryCategory[] = [];
+  const categoryById = new Map<string, WalletFilterRegistryCategory>();
+
+  for (const row of dataRows) {
+    if (row.length !== REGISTRY_COLUMNS.length) {
+      throw new Error(
+        `Wallet filter registry CSV row must have ${REGISTRY_COLUMNS.length} columns: ${row.join(",")}`,
+      );
+    }
+
+    const [id, label, aliases, definition] = row;
+    if (id.includes(".")) continue;
+
+    if (categoryById.has(id)) {
+      throw new Error(`Duplicate wallet filter category id ${id}`);
+    }
+
+    if (aliases.trim()) {
+      throw new Error(`Wallet filter category ${id} must not have aliases`);
+    }
+
+    const category: WalletFilterRegistryCategory = {
+      id,
+      name: label as WalletFilterCategory,
+      description: definition,
+      values: [],
+    };
+
+    categories.push(category);
+    categoryById.set(id, category);
+  }
+
+  for (const row of dataRows) {
+    const [id, label, aliases, definition] = row;
+    if (!id.includes(".")) continue;
+
+    const categoryId = id.slice(0, id.indexOf("."));
+    const category = categoryById.get(categoryId);
+    if (!category) {
+      throw new Error(
+        `Wallet filter registry value ${id} has no category ${categoryId}`,
+      );
+    }
+
+    category.values.push({
+      id,
+      label,
+      ...(aliases.trim()
+        ? {
+            aliases: aliases
+              .split("|")
+              .map((alias) => alias.trim())
+              .filter(Boolean),
+          }
+        : {}),
+      definition,
+    });
+  }
+
+  return categories;
+};
+
+export const WALLET_FILTER_REGISTRY: WalletFilterRegistry = {
+  version: REGISTRY_VERSION,
+  scheme: REGISTRY_SCHEME,
+  categories: parseRegistryCsv(registryCsv),
+};
 
 const normalize = (value: string) =>
   value.trim().replace(/\s+/g, " ").toLowerCase();

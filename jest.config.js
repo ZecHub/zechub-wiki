@@ -11,6 +11,9 @@ const customJestConfig = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
+  transform: {
+    "\\.csv$": "<rootDir>/jest-csv-transformer.cjs",
+  },
   collectCoverageFrom: [
     "**/*.{js,jsx}",
     "!**/node_modules/**",

@@ -1,7 +1,7 @@
 name: Wallet filter registry
 
 # Gates the wallet directory's Dewey-decimal filter registry:
-#   1. the registry JSON is valid and every generated Markdown table is current;
+#   1. the registry CSV is valid and every generated Markdown table is current;
 #   2. every raw value used by ZecHub/zechub's Wallets.md is registered, either
 #      as a canonical label or an alias;
 #   3. every canonical value still has an English modal definition that matches
@@ -18,12 +18,14 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "src/data/walletFilterRegistry.json"
+      - "src/data/walletFilterRegistry.csv"
+      - "src/lib/csv.ts"
       - "src/lib/walletFilterRegistry.ts"
       - "src/components/FilterToggle.tsx"
       - "src/components/Wallet/WalletList.tsx"
       - "scripts/check-wallet-filter-registry.mjs"
       - "scripts/check-wallet-filter-info.mjs"
+      - "scripts/lib/wallet-filter-registry-csv.mjs"
       - "docs/wallet-filter-registry.md"
       - "dictionaries/en.json"
       - "package.json"
@@ -31,12 +33,14 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/data/walletFilterRegistry.json"
+      - "src/data/walletFilterRegistry.csv"
+      - "src/lib/csv.ts"
       - "src/lib/walletFilterRegistry.ts"
       - "src/components/FilterToggle.tsx"
       - "src/components/Wallet/WalletList.tsx"
       - "scripts/check-wallet-filter-registry.mjs"
       - "scripts/check-wallet-filter-info.mjs"
+      - "scripts/lib/wallet-filter-registry-csv.mjs"
       - "docs/wallet-filter-registry.md"
       - "dictionaries/en.json"
       - "package.json"

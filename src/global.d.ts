@@ -4,6 +4,11 @@ declare module "*.css" {
   export default classes;
 }
 
+declare module "*.csv" {
+  const content: string;
+  export default content;
+}
+
 // Allow side-effect imports
 declare module "*.css" {}
 

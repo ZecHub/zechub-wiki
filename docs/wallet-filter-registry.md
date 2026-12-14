@@ -10,19 +10,20 @@ before editing the registry or `Wallets.md`.
 
 **To add a value**
 
-1. Append it to the category's `values` array in
-   `src/data/walletFilterRegistry.json` with the next free number
-   (for example, `5.65`). Never renumber an existing entry.
-2. Write a non-empty Markdown definition. Mirror the same text under
-   `dictionaries/en.json` → `wallets.filterInfo.items`; this check enforces
-   English parity. Add `aliases` for spellings the content may use; alias
+1. Append a row to `src/data/walletFilterRegistry.csv` with the next free
+   number (for example, `5.65`). The columns are `id,label,aliases,definition`;
+   category rows use a bare integer id and value rows use `<category>.<n>`.
+   Never renumber an existing entry.
+2. Write a non-empty Markdown definition. Separate multiple aliases with
+   `|`. Mirror the same text under `dictionaries/en.json` →
+   `wallets.filterInfo.items`; this check enforces English parity. Alias
    spellings do not get separate dictionary entries.
 3. Run `node scripts/check-wallet-filter-registry.mjs --write` to update this
    page, then `node scripts/check-wallet-filter-info.mjs --strict` to confirm
    every value used in `Wallets.md` is registered and every dictionary
    definition is known to the registry.
 
-The tables below are generated. Edit the JSON registry, not this file.
+The tables below are generated. Edit the CSV registry, not this file.
 
 ## 1. Devices
 

@@ -8,7 +8,7 @@
 //      dictionaries/en.json → wallets.filterInfo.items, otherwise FilterToggle
 //      falls back to the generic template.
 //   2. Every raw value used by a wallet is registered in
-//      src/data/walletFilterRegistry.json, either as a canonical label or an
+//      src/data/walletFilterRegistry.csv, either as a canonical label or an
 //      alias. Unregistered values would be invisible to the filter registry and
 //      are reported with the wallet and line that use them. A value that is
 //      canonical in a different category is reported separately so it can be
@@ -29,6 +29,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readRegistryCsv } from "./lib/wallet-filter-registry-csv.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
@@ -235,8 +236,8 @@ function collectValueOccurrences(md, deprecatedTitles) {
 const normalize = (value) => value.trim().replace(/\s+/g, " ").toLowerCase();
 const compact = (value) => normalize(value).replace(/[^a-z0-9]+/g, "");
 
-const registry = JSON.parse(
-  readFileSync(join(root, "src", "data", "walletFilterRegistry.json"), "utf8"),
+const registry = readRegistryCsv(
+  join(root, "src", "data", "walletFilterRegistry.csv"),
 );
 const registryCategories = new Map(
   registry.categories.map((category) => [category.name, category]),

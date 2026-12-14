@@ -1,10 +1,11 @@
 # Wallet feature guide
 
 The wallet directory separates content from identity. `Wallets.md` lists what a
-wallet supports, while `src/data/walletFilterRegistry.json` is the canonical
-dictionary for every filter value. Each category has a stable Dewey-decimal
-prefix, and each value has a permanent ID such as `4.12` or `5.55`. Never
-renumber an existing value; append the next free number when a category grows.
+wallet supports, while `src/data/walletFilterRegistry.csv` is the canonical
+table for every filter value. The columns are `id,label,aliases,definition`;
+category rows use a bare integer id and value rows use `<category>.<n>`. Each
+value has a permanent ID such as `4.12` or `5.55`. Never renumber an existing
+value; append the next free number when a category grows.
 Use the category that matches the claim: `Devices` for where the wallet runs,
 `Pools` for shielded/transparent support, `Wallet Support` for address, key,
 hardware, and custody features, `Features` for optional capabilities, `Stage`
@@ -16,9 +17,9 @@ To add a feature to an existing wallet, edit only that wallet's relevant line in
 `Wallets.md`, for example `- Features: Address Book | Voting | Pool Transfer`.
 Use the canonical label from the registry when possible; aliases such as
 `Pool Transfers` still resolve, but the canonical label keeps the card and URL
-stable. If the feature is new, append it to the correct registry category with
-the next ID, write a short Markdown definition, add known aliases, and mirror the
-exact English definition under `dictionaries/en.json` →
+stable. If the feature is new, append a row to the correct registry category
+with the next ID, write a short Markdown definition, separate known aliases
+with `|`, and mirror the exact English definition under `dictionaries/en.json` →
 `wallets.filterInfo.items`. Do not add separate dictionary entries for alias
 spellings; aliases live only in the registry and resolve to the canonical label.
 Put hardware, viewing-key, and self-custody claims
