@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
+import { baseFeatureName } from "@/lib/walletFeatureLinks";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   NETWORK_UPGRADE_CATEGORY,
@@ -112,8 +113,11 @@ const canonicalFilterValues = (
 ) => [
   ...new Set(
     (values ?? [])
-      .map((value) => getWalletFilterRegistryEntry(category, value)?.label)
-      .filter((value): value is string => Boolean(value)),
+      .map((value) => {
+        const trimmed = value.trim();
+        return getWalletFilterRegistryEntry(category, trimmed)?.label ?? trimmed;
+      })
+      .filter(Boolean),
   ),
 ];
 
@@ -148,7 +152,11 @@ const buildWalletFilterOptions = (allWallets: Wallet[]): WalletFilterGroups => {
       ),
     );
     wallet.features.forEach((feature) =>
-      addCanonicalFilterValue(valuesByCategory.Features, "Features", feature),
+      addCanonicalFilterValue(
+        valuesByCategory.Features,
+        "Features",
+        baseFeatureName(feature),
+      ),
     );
     addCanonicalFilterValue(valuesByCategory.Stage, "Stage", wallet.stage);
     addCanonicalFilterValue(
@@ -399,9 +407,15 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     category: WalletFilterCategory,
     walletValue: string | undefined,
     filterValue: string,
-  ) =>
-    walletValue !== undefined &&
-    getWalletFilterRegistryEntry(category, walletValue)?.label === filterValue;
+  ) => {
+    if (walletValue === undefined) return false;
+
+    const registryValue =
+      category === "Features" ? baseFeatureName(walletValue) : walletValue;
+    return (
+      getWalletFilterRegistryEntry(category, registryValue)?.label === filterValue
+    );
+  };
 
   const matchesFilterList = (
     category: WalletFilterCategory,
