@@ -1,0 +1,61 @@
+name: Translation language audit
+
+# Advisory report: estimates which wallet filter definitions are still
+# English fallbacks instead of localized text. This is deliberately not a
+# blocking gate because the current dictionaries contain a large English
+# fallback backlog and detector thresholds need calibration over time.
+#
+# Use the uploaded Markdown report to prioritize translation work. Add
+# --strict to the run command when the backlog is cleared if this should
+# become a hard gate later.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "dictionaries/**"
+      - "src/lib/translationLanguage.ts"
+      - "src/lib/__tests__/translationLanguage.test.ts"
+      - "scripts/audit-translations.ts"
+      - "package.json"
+      - "yarn.lock"
+      - ".github/workflows/translation-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "dictionaries/**"
+      - "src/lib/translationLanguage.ts"
+      - "src/lib/__tests__/translationLanguage.test.ts"
+      - "scripts/audit-translations.ts"
+      - "package.json"
+      - "yarn.lock"
+      - ".github/workflows/translation-audit.yml"
+
+jobs:
+  translation-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      - name: Audit wallet filter translations
+        run: yarn tsx scripts/audit-translations.ts --markdown --output translation-audit.md
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: translation-audit
+          path: translation-audit.md
+          if-no-files-found: warn

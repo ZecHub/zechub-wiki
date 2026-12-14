@@ -3,6 +3,8 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
+    "audit:translations": "tsx scripts/audit-translations.ts",
+    "benchmark:translation-models": "python3 scripts/benchmark-translation-models.py",
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
     "mirror:images": "node scripts/mirror-content-images.mjs",
