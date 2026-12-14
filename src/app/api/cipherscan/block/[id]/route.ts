@@ -9,13 +9,30 @@ const HEIGHT_RE = /^\d{1,8}$/;
 const HASH_RE = /^[0-9a-f]{64}$/i;
 
 function parseId(raw: string): string | null {
-  const id = decodeURIComponent(raw).trim();
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  const id = decoded.trim();
   if (HEIGHT_RE.test(id)) {
     const height = Number(id);
     if (!Number.isInteger(height) || height < 0) return null;
     return String(height);
   }
   if (HASH_RE.test(id)) return id.toLowerCase();
+  return null;
+}
+
+function parseHeight(value: unknown): number | null {
+  if (typeof value === "number") {
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  }
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+    const n = Number(value.trim());
+    return Number.isSafeInteger(n) && n >= 0 ? n : null;
+  }
   return null;
 }
 
@@ -69,10 +86,10 @@ export async function GET(
 
   const body = await upstream.json().catch(() => null);
   const timestamp = parseUnix(body?.timestamp ?? body?.time);
-  const height = Number(body?.height);
+  const height = parseHeight(body?.height);
   const hash = typeof body?.hash === "string" ? body.hash : null;
 
-  if (timestamp == null || !Number.isInteger(height) || !hash) {
+  if (timestamp == null || height == null || !hash) {
     return NextResponse.json(
       { error: "CipherScan returned an unexpected block payload." },
       { status: 502 },
