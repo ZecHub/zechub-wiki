@@ -107,7 +107,7 @@
     "@types/rss": "^0.0.32",
     "@types/serviceworker": "^0.0.211",
     "cross-env": "^10.1.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "tailwindcss-animate": "^1.0.7",
