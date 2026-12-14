@@ -3,6 +3,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { getDictionary } from "@/lib/getDictionary";
 import { Metadata } from "next";
 import AuroraBackground from "@/components/Background/AuroraBackground";
+import SnowEffect from "@/components/Seasonal/SnowEffect";
 import { Inter, JetBrains_Mono, Literata } from "next/font/google";
 import "./globals.css";
 import ColorThemeInit from "@/components/ColorThemeInit";
@@ -169,6 +170,7 @@ export default async function RootLayout({
             enableColorScheme={true}
           >
             <AuroraBackground />
+            <SnowEffect />
             <LanguageProvider
               initialLocale={locale}
               initialDictionary={initialDictionary}

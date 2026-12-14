@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import SnowToggle from "@/components/Seasonal/SnowToggle";
 
 const Footer = () => {
   const { t } = useLanguage();
@@ -28,6 +29,7 @@ const Footer = () => {
             <Link href={"/privacy"} className="inline-block px-1 py-2 hover:underline">
               {t.footer?.privacy || "Privacy"}
             </Link>
+            <SnowToggle />
           </span>
         </div>
       </div>
