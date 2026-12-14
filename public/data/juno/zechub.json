@@ -8087,7 +8087,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "passed",
+          "status": "executed",
           "votes": {
             "yes": "9",
             "no": "4",
@@ -8173,7 +8173,7 @@
           ],
           "status": "open",
           "votes": {
-            "yes": "8",
+            "yes": "11",
             "no": "0",
             "abstain": "0"
           },
@@ -8220,7 +8220,7 @@
           ],
           "status": "open",
           "votes": {
-            "yes": "7",
+            "yes": "8",
             "no": "0",
             "abstain": "1"
           },
@@ -8267,7 +8267,7 @@
           ],
           "status": "open",
           "votes": {
-            "yes": "8",
+            "yes": "11",
             "no": "0",
             "abstain": "0"
           },
@@ -8304,9 +8304,9 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "1",
+            "yes": "4",
             "no": "2",
-            "abstain": "3"
+            "abstain": "2"
           },
           "allow_revoting": true
         },
