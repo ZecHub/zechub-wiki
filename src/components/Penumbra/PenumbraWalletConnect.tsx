@@ -4,7 +4,8 @@ import Image from "next/image";
 import useConnect from "@/hooks/penumbra/useConnect";
 import useInfo from "@/hooks/penumbra/useInfo";
 import { useWalletManifests } from "@/hooks/penumbra/useWalletManifests";
-import { truncateString } from "@/lib/penumbra/format";
+import { formatBalanceAmount, truncateString } from "@/lib/penumbra/format";
+import { getDisplayDenomExponent } from "@penumbra-zone/getters/metadata";
 import { AddressViewComponent } from "@penumbra-zone/ui/AddressView";
 import { useEffect } from "react";
 import "./penumbra.css";
@@ -104,12 +105,13 @@ export default function PenumbraWalletConnect() {
                           />
                         </span>
                         <span>
-                          {String(
-                            Number(
-                              bal.balanceView?.valueView.value?.amount
-                                ?.lo as unknown as bigint
-                            ) /
-                              10 ** 6
+                          {formatBalanceAmount(
+                            bal.balanceView?.valueView.value?.amount,
+                            "metadata" in bal.balanceView?.valueView.value!
+                              ? getDisplayDenomExponent.optional(
+                                  bal.balanceView?.valueView.value.metadata
+                                )
+                              : undefined
                           )}{" "}
                         </span>
                         <span className="text-slate-300 text-sm self-center">
