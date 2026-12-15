@@ -77,6 +77,16 @@ describe("translationLanguage", () => {
     expect(result.scriptRatio).toBeGreaterThan(0.9);
   });
 
+  it("gets no script signal for Latin-script locales", () => {
+    const result = detectScript({
+      locale: "yo",
+      text: englishText,
+      englishText,
+    });
+    expect(result.probability).toBe(0);
+    expect(result.reasons).toHaveLength(0);
+  });
+
   it("uses English function words to flag an English fallback", () => {
     const result = detectStopword({
       locale: "de",

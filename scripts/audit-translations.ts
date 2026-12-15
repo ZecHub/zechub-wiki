@@ -136,7 +136,7 @@ const parseArgs = (argv: string[]): AuditOptions => {
 const printUsage = () => {
   console.log(`Usage: yarn audit:translations [options]
 
-Audit wallet filter definitions for untranslated English fallbacks.
+Audit wallet filter definitions for likely untranslated English fallbacks.
 
 Options:
   --json                 Print machine-readable findings
@@ -145,12 +145,12 @@ Options:
   --locale <codes>       Comma-separated locale codes, e.g. de,ja,yo
   --scope <scope>        wallet-filter-info (default) or all dictionary strings
   --detector <name>      exact, script, stopword, trigram, or hybrid (default)
-  --threshold <0..1>     Untranslated threshold (default 0.8)
+  --threshold <0..1>     English-fallback threshold (default 0.8)
   --review-threshold <0..1>  Review threshold (default 0.5)
   --bench                Compare detectors on current dictionary entries
   --export-samples <path>  Export labeled samples for external model benchmarks
   --samples-per-locale <n> Max samples per class per locale (default 5)
-  --strict               Exit 1 when any entry is untranslated
+  --strict               Exit 1 when any entry is flagged as an English fallback
   --help                 Show this help
 `);
 };
@@ -417,13 +417,19 @@ const printConsole = (
     `Scanned ${summary.total} entries across ${summary.byLocale.size} locales.`,
   );
   console.log(
-    `Flagged: ${summary.counts.untranslated} untranslated, ${summary.counts.review} review, ${summary.counts.translated} translated.`,
+    "Heuristic English-fallback candidates, not per-locale translation coverage:",
+  );
+  console.log(
+    `  ${summary.counts.untranslated} fallback candidates, ${summary.counts.review} review, ${summary.counts.translated} unflagged.`,
+  );
+  console.log(
+    "  Script checks add no signal for Latin-script locales; yo/ig/ha/ak/ee/sw rely on small dictionary-derived profiles.",
   );
   console.log("");
 
   for (const [locale, counts] of [...summary.byLocale.entries()].sort()) {
     console.log(
-      `${locale}  total ${counts.total}  untranslated ${counts.untranslated}  review ${counts.review}`,
+      `${locale}  total ${counts.total}  fallback ${counts.untranslated}  review ${counts.review}`,
     );
   }
 
@@ -464,11 +470,15 @@ const renderMarkdown = (
     "",
     `Scanned **${summary.total}** entries across **${summary.byLocale.size}** locales.`,
     "",
-    `Flagged **${summary.counts.untranslated}** untranslated and **${summary.counts.review}** review entries.`,
+    `Heuristic flags: **${summary.counts.untranslated}** likely English-fallback candidates (raw dictionary) and **${summary.counts.review}** review entries.`,
+    "",
+    "> These are candidate counts from a heuristic audit, not per-locale translation coverage. Do not cite aggregate fallback counts as coverage.",
+    ">",
+    "> Script checks cannot separate Latin-script locales. For `yo`, `ig`, `ha`, `ak`, `ee`, and `sw`, verdicts rely on small dictionary-derived stopword/trigram profiles, so treat them as lower-confidence review hints.",
     "",
     "## Summary by locale",
     "",
-    "| Locale | Total | Untranslated | Review | Translated |",
+    "| Locale | Total | English fallback candidates | Review | Unflagged |",
     "| --- | ---: | ---: | ---: | ---: |",
     ...[...summary.byLocale.entries()]
       .sort(([left], [right]) => left.localeCompare(right))
