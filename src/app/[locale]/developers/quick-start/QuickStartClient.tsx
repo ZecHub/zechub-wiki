@@ -352,7 +352,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
 
       {/* NU8 note */}
       <InfoBox>
-        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on public Testnet at height 4,726,000. Use Zebra 8.0.0-rc.0 (or later) to follow the NU8 Testnet. Mainnet activation is expected shortly after. Zakura 1.9.2+ also supports it.
+        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on Mainnet at block 3,685,000 (around 03:22 UTC on 17 Dec 2026). It is already active on public Testnet at height 4,726,000. Upgrade to Zebra 8.0.0 (or Zakura 1.10.0+) before activation. NU8 brings post-quantum transparent (Bonsai) addresses, V7 transactions, and freezes new Sapling deposits.
       </InfoBox>
 
       {/* Step 1 — Installing */}
@@ -403,13 +403,13 @@ const ZebradTab = ({ network }: { network: Network }) => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v8.0.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v8.0.0 zebrad`}
             />
           </>
         )}
@@ -426,13 +426,13 @@ const ZebradTab = ({ network }: { network: Network }) => {
               {qs?.manualDownload ?? "Manual Download"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v8.0.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v8.0.0 zebrad`}
             />
           </>
         )}
@@ -451,13 +451,13 @@ const ZebradTab = ({ network }: { network: Network }) => {
               {qs?.fromSource ?? "From Source"}
             </SubLabel>
             <CodeBlock
-              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v7.3.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
+              code={`git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ngit checkout v8.0.0\ncargo build --release --bin zebrad\nexport PATH="$PATH:$(pwd)/target/release"`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.alternatively ?? "Alternatively"}
             </SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v7.3.0 zebrad`}
+              code={`cargo install --git https://github.com/ZcashFoundation/zebra --tag v8.0.0 zebrad`}
             />
           </>
         )}
@@ -541,7 +541,7 @@ use_color = true`}
                 qs?.noteInitialSync ?? "Initial sync can take several hours",
                 qs?.noteKeepSecure ??
                   "Keep your zebrad.toml secure and private",
-                "Older releases (including 7.1.0) have reached end of support and will shut down. Upgrade before following NU8.",
+                "Upgrade to Zebra 8.0.0 before Mainnet block 3,685,000 (NU8). From 7.x the state migration to v30 is one-way — back up state/v29 first. RCs and older 7.x stop before activation.",
               ].map((note, i) => (
                 <li
                   key={i}
@@ -808,7 +808,7 @@ const ZakuraTab = ({ network }: { network: Network }) => {
             Zakura
           </strong>{" "}
           {qs?.zakuraInfo ??
-            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows. Version 1.9.2+ supports NU8 on Testnet."}
+            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows. Version 1.10.0+ supports NU8 on Mainnet."}
         </InfoBox>
 
         <div className="grid gap-5">
@@ -847,7 +847,7 @@ source "$HOME/.cargo/env"`}
           <SectionCard title={qs?.fromSource ?? "From GitHub"}>
             <SubLabel>{qs?.pinnedRelease ?? "Install Pinned Release"}</SubLabel>
             <CodeBlock
-              code={`cargo install --git https://github.com/zakura-core/zakura --tag v1.9.2 zakura`}
+              code={`cargo install --git https://github.com/zakura-core/zakura --tag v1.10.0 zakura`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.verifyInstallation ?? "Verify Installation"}
