@@ -18,21 +18,21 @@ import {
   fmtZec,
 } from "./shared";
 
-const PER_ASSET_OVERHEAD_BYTES = 32 + 8 + 1 + 16; // asset_id + balance + flag + framing
+// asset_id + balance + flag + framing. asset_desc is not stored: ZIP 227 puts only its 32 B hash
+// (assetDescHash) in the asset identifier, so its length does not change global state.
+const PER_ASSET_BYTES = 32 + 8 + 1 + 16;
 const ISSUANCE_FEE_ZEC = 0.01;
 
 export default function Sandbox227() {
   const [assets, setAssets] = useState(1000);
-  const [descLen, setDescLen] = useState(64); // bytes
 
-  const perAsset = PER_ASSET_OVERHEAD_BYTES + descLen;
-  const stateBytes = perAsset * assets;
+  const stateBytes = PER_ASSET_BYTES * assets;
   const totalFeesZec = assets * ISSUANCE_FEE_ZEC;
 
   // Curve: state size as #assets grows (other things equal)
   const N = 40;
   const xs = Array.from({ length: N }, (_, i) => Math.round(1 + (i / (N - 1)) * (assets - 1)));
-  const stateCurve = xs.map((a) => a * perAsset);
+  const stateCurve = xs.map((a) => a * PER_ASSET_BYTES);
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-9 pt-7 pb-16">
@@ -47,7 +47,7 @@ export default function Sandbox227() {
       <BaselineStrip
         items={[
           { value: "1 asset", caption: "today (ZEC only)" },
-          { value: "~57 B", caption: "per-asset state (32+8+1+desc+framing)" },
+          { value: "~57 B", caption: "per-asset state (32+8+1+framing; asset_desc is only hashed)" },
           { value: "0.01 ZEC", caption: "issuance fee (per ZIP 227 PR)" },
         ]}
       />
@@ -79,16 +79,6 @@ export default function Sandbox227() {
                 format={(v) => v.toLocaleString()}
                 minLabel="1"
                 maxLabel="100k"
-              />
-              <Slider
-                label="Avg asset_desc length"
-                help="Human-readable description string. Spec allows up to 512 B; 64 B is typical."
-                value={descLen}
-                onChange={setDescLen}
-                min={10}
-                max={200}
-                step={2}
-                unit="B"
               />
             </SbCard>
           </>
@@ -139,7 +129,7 @@ export default function Sandbox227() {
             <Assumptions
               items={[
                 <>
-                  <strong>Per-asset state estimate:</strong> 32 B asset_id + 8 B balance + 1 B finalized flag + asset_desc bytes + ~16 B framing. Real encoding may shift this by a few bytes.
+                  <strong>Per-asset state estimate:</strong> 32 B asset_id + 8 B balance + 1 B finalized flag + ~16 B framing. Real encoding may shift this by a few bytes. The issuance map in ZIP 227 also keeps a reference note per asset, which is not counted here.
                 </>,
                 <>
                   <strong>Issuance fee = 0.01 ZEC/asset</strong> per the original ZIP 227 PR discussion. <em>This number should be re-verified against the current spec</em>; the byte math is independent of it.
@@ -148,7 +138,7 @@ export default function Sandbox227() {
                   <strong>State is a flat map:</strong> we don't model index structures, witness data, or the additional cost of proving issuance.
                 </>,
                 <>
-                  <strong>asset_desc bounds:</strong> ZIP 227 caps asset_desc; we assume average use rather than maximum allocation.
+                  <strong>asset_desc is not stored:</strong> ZIP 227 keeps only its 32-byte BLAKE2b-256 hash (assetDescHash) on chain, and the description can be longer than 512 bytes without incurring chain costs, so its length is not a parameter here.
                 </>,
                 <>
                   <strong>Issuance is one-time:</strong> the fee is paid once at issuance, not per transfer. Fees from transfers are out of scope for this sandbox (see ZIP 235 for fee burning).
