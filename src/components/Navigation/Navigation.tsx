@@ -55,6 +55,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { Searcher } from "@/types";
+import { SeasonalNavbarDecorations } from "@/components/SeasonalTheme/SeasonalTheme";
 const liStyle = `hover:bg-yellow-300 dark:hover:bg-yellow-500 rounded-sm dark:text-slate-300 hover:text-slate-900 dark:hover:text-white`;
 const PRIMARY_NAV_COUNT = 4;
 const overflowNavigations = navigations.slice(PRIMARY_NAV_COUNT);
@@ -1616,10 +1617,11 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 w-full border-b border-slate-300 dark:border-slate-600 backdrop-blur supports-[backdrop-filter]:bg-nav-background/95 z-200"
+      className="relative sticky top-0 z-200 w-full border-b border-slate-300 dark:border-slate-600 backdrop-blur supports-[backdrop-filter]:bg-nav-background/95"
     >
+      <SeasonalNavbarDecorations />
       <div className="w-full px-4 md:px-6 lg:px-8">
-        <div className="relative flex items-center justify-between py-3 md:py-4">
+        <div className="relative z-10 flex items-center justify-between py-3 md:py-4">
           <Link prefetch href="/" className="shrink-0 hover:cursor-pointer">
             <Logo theme={mounted && isDark} />
           </Link>
