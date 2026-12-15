@@ -7,6 +7,7 @@ import { MAIN_CONTENT_ID } from "@/components/SkipToContent";
 import type { Searcher } from "@/types";
 import { PathProvider } from "@/components/MyPath/PathProvider";
 import { PagePathActions } from "@/components/MyPath/PathEntry";
+import { SeasonalTheme } from "@/components/SeasonalTheme/SeasonalTheme";
 
 const EXEMPT_ROUTES = ["/welcome"];
 
@@ -25,6 +26,7 @@ export default function NavigationWrapper({
       {!isExempt && (
         <>
           <div className="min-h-screen mx-auto">
+            <SeasonalTheme />
             <ProgressBar />
             <Navigation searchItems={searchItems} />
             <PagePathActions searchItems={searchItems} />
