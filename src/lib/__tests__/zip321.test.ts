@@ -118,6 +118,8 @@ describe("ZIP-321 Address Types & Memo Restrictions", () => {
   it("distinguishes transparent and shielded addresses", () => {
     expect(isTransparentAddress(transparentT1)).toBe(true);
     expect(isTransparentAddress(transparentT3)).toBe(true);
+    // Testnet P2SH ("t2") is transparent too, so it cannot carry a memo.
+    expect(isTransparentAddress("t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw")).toBe(true);
     expect(isTransparentAddress("tex1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq54stdn")).toBe(true);
     expect(isTransparentAddress(shieldedSapling)).toBe(false);
     expect(isTransparentAddress(shieldedUnified)).toBe(false);
