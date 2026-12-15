@@ -20,12 +20,12 @@
     {
       "title": "Reviewing all Zcash Shielded Wallets #privacy #cryptocurrency",
       "video_id": "6IIRRZ17Q74",
-      "views": 2507
+      "views": 2508
     },
     {
       "title": "How to Buy and use Zcash Orchard 🌳",
       "video_id": "3xyKKer1Qvk",
-      "views": 2464
+      "views": 2467
     },
     {
       "title": "Zcashd Wallet Tool - Generate & Import Private Key",
@@ -35,7 +35,7 @@
     {
       "title": "Guide: Using Shielded Zcash (ZEC) on Brave",
       "video_id": "D0uSI5sYD7I",
-      "views": 2268
+      "views": 2270
     },
     {
       "title": "How to use ZEC on Metamask",
@@ -50,12 +50,12 @@
     {
       "title": "Crosschain Swaps with Zcash x NEAR Intents",
       "video_id": "mKVvXY4yjjA",
-      "views": 2056
+      "views": 2059
     },
     {
       "title": "Zcash Explained: Zcash Shielded Transactions",
       "video_id": "bZM3o_eIovU",
-      "views": 2017
+      "views": 2018
     },
     {
       "title": "How to spend your ⓩ Zcash on Everyday Items 🧾",
@@ -100,7 +100,7 @@
     {
       "title": "Comparing On-Chain Privacy Technologies ⚖️",
       "video_id": "U7QkhNkmgZk",
-      "views": 1262
+      "views": 1265
     },
     {
       "title": "How to swap Shielded ZEC for SOL using Zashi and Solflare",
@@ -115,12 +115,12 @@
     {
       "title": "Z|ECC Summit 2025 | Daira-Emma Hopwood",
       "video_id": "EECpPZxq7B0",
-      "views": 1160
+      "views": 1163
     },
     {
       "title": "Brave Wallet Tutorial : Defi with Near Intents and Shielded Zcash",
       "video_id": "AmTMa5HXa2w",
-      "views": 1142
+      "views": 1143
     },
     {
       "title": "Zcash Explained: Namada-Zcash Strategic Alliance🤝",
@@ -173,13 +173,13 @@
       "views": 853
     },
     {
-      "title": "how to spend zcash on real world items 💵🌎 #zcash #defi #zec #shielded #cryptocurrency #privacycoin",
-      "video_id": "z9UDOxHb8mg",
-      "views": 847
-    },
-    {
       "title": "How to Submit a ZCG Grant Proposal",
       "video_id": "ItEwc1lzvzc",
+      "views": 848
+    },
+    {
+      "title": "how to spend zcash on real world items 💵🌎 #zcash #defi #zec #shielded #cryptocurrency #privacycoin",
+      "video_id": "z9UDOxHb8mg",
       "views": 847
     },
     {
@@ -280,7 +280,7 @@
     {
       "title": "How to use ZEC on Brave",
       "video_id": "TNcHY-GXFVo",
-      "views": 601
+      "views": 604
     },
     {
       "title": "Fully Homomorphic Encryption explained! (FHE) 🔒",
@@ -335,7 +335,7 @@
     {
       "title": "Cake Wallet x ZEC: an introduction",
       "video_id": "Qikdx--M4Ko",
-      "views": 503
+      "views": 504
     },
     {
       "title": "Privacy for the public good with Amber Baldet",
@@ -365,7 +365,7 @@
     {
       "title": "What is a Zcash Full Node? 💽",
       "video_id": "oEgl2lujAkQ",
-      "views": 469
+      "views": 470
     },
     {
       "title": "Zkool Demo | The Successor to Ywallet",
@@ -438,6 +438,11 @@
       "views": 416
     },
     {
+      "title": "Zcash Extensible Wallet Interchange Format (ZeWIF) Explained",
+      "video_id": "n3fG38Jsr2M",
+      "views": 409
+    },
+    {
       "title": "How to Swap Ethereum to Zcash on LeoDex",
       "video_id": "f1k6xhNfTV8",
       "views": 409
@@ -446,11 +451,6 @@
       "title": "Zcash Security and Lightwalletd with Taylor Hornby",
       "video_id": "18-xowScNpw",
       "views": 408
-    },
-    {
-      "title": "Zcash Extensible Wallet Interchange Format (ZeWIF) Explained",
-      "video_id": "n3fG38Jsr2M",
-      "views": 407
     },
     {
       "title": "Exchange Zcash into Ubiq #defi #ZEC #shielded #MATIC #UBQ",
@@ -465,17 +465,17 @@
     {
       "title": "How to Contribute to ZecHub!",
       "video_id": "8eYDTyV39a4",
-      "views": 367
-    },
-    {
-      "title": "ZecBounties Explained | Earn ZEC by Contributing",
-      "video_id": "Lb5Bvl1GkRQ",
-      "views": 359
+      "views": 368
     },
     {
       "title": "NEAR x Zcash: Intents, AI Agents, and Cross‑Chain Privacy with Shai & Guille",
       "video_id": "J5WZ2yDyl4E",
-      "views": 357
+      "views": 360
+    },
+    {
+      "title": "ZecBounties Explained | Earn ZEC by Contributing",
+      "video_id": "Lb5Bvl1GkRQ",
+      "views": 360
     },
     {
       "title": "Who is Juan and What's Nillion? | ProtocolBerg v2, Blockchain Week 2025",
@@ -505,16 +505,16 @@
     {
       "title": "Zcash Full Node setup on Akash Network (Part 2)",
       "video_id": "fzR6oa_3l3k",
-      "views": 330
-    },
-    {
-      "title": "DeFi and privacy with Railgun",
-      "video_id": "jLd7J5BY_aM",
-      "views": 323
+      "views": 331
     },
     {
       "title": "How to Buy $ZEC P2P with Peer",
       "video_id": "WVKkqn9EZDw",
+      "views": 324
+    },
+    {
+      "title": "DeFi and privacy with Railgun",
+      "video_id": "jLd7J5BY_aM",
       "views": 323
     },
     {
@@ -575,7 +575,7 @@
     {
       "title": "Vizor Wallet: An Introduction",
       "video_id": "X3HB6qTPFXA",
-      "views": 291
+      "views": 293
     },
     {
       "title": "using cash in a free society 💵 #cryptocurrency #zcash #financialfreedom #privacy #defi #shielded",
@@ -718,14 +718,14 @@
       "views": 233
     },
     {
-      "title": "How to Enable Testnet ZEC (TAZ) on Zingo",
-      "video_id": "To7WAkiBldA",
+      "title": "What is Zebra? EXPLAINED🦓 #Zcash #cryptocurrency #privacy #web3 #defi",
+      "video_id": "NqA0S6OHyzs",
       "views": 227
     },
     {
-      "title": "What is Zebra? EXPLAINED🦓 #Zcash #cryptocurrency #privacy #web3 #defi",
-      "video_id": "NqA0S6OHyzs",
-      "views": 226
+      "title": "How to Enable Testnet ZEC (TAZ) on Zingo",
+      "video_id": "To7WAkiBldA",
+      "views": 227
     },
     {
       "title": "The ZFAV Club with Ryan Taylor (aka AdjyLeak)",
@@ -918,6 +918,11 @@
       "views": 169
     },
     {
+      "title": "How to Earn Crypto with ZecHub & Zcash!  #cryptocurrency",
+      "video_id": "fT_nXc8TspU",
+      "views": 169
+    },
+    {
       "title": "What Makes a Workshop Truly Rewarding",
       "video_id": "pxr-KjLE0-I",
       "views": 168
@@ -930,11 +935,6 @@
     {
       "title": "new services & business accepting zcash! 🔰🏪 #crypto #giftcards #privacy #defi #shielded #zec #zcash",
       "video_id": "ZOc9YorlJe4",
-      "views": 166
-    },
-    {
-      "title": "How to Earn Crypto with ZecHub & Zcash!  #cryptocurrency",
-      "video_id": "fT_nXc8TspU",
       "views": 166
     },
     {
@@ -1078,6 +1078,11 @@
       "views": 131
     },
     {
+      "title": "Earning Crypto through ZecHub Bounties #cryptocurrency",
+      "video_id": "8TYl8_qsIv0",
+      "views": 131
+    },
+    {
       "title": "End-to-End Encrypted P2P File Transfer Over The NYM Mixnet | Tutorial",
       "video_id": "wTTrs_W2WOw",
       "views": 131
@@ -1085,11 +1090,6 @@
     {
       "title": "ZecDaily #7",
       "video_id": "XSvYktnd3Sc",
-      "views": 130
-    },
-    {
-      "title": "Earning Crypto through ZecHub Bounties #cryptocurrency",
-      "video_id": "8TYl8_qsIv0",
       "views": 130
     },
     {
@@ -1203,13 +1203,13 @@
       "views": 100
     },
     {
-      "title": "Zcon Sessions: ZecMec gives a Sneak Peak of the Zebra Lounge",
-      "video_id": "qbyCe1pZgpI",
-      "views": 98
-    },
-    {
       "title": "ZecHub Updates | August 18, 2026",
       "video_id": "T9-bICK-0D0",
+      "views": 99
+    },
+    {
+      "title": "Zcon Sessions: ZecMec gives a Sneak Peak of the Zebra Lounge",
+      "video_id": "qbyCe1pZgpI",
       "views": 98
     },
     {
