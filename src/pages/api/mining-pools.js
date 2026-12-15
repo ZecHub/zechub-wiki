@@ -1,4 +1,6 @@
 const MINING_POOLS_ENDPOINT = "https://api.zcashinfo.com/api/v1/mining/pools";
+// Same upstream data for every visitor and it moves by the block: let the CDN absorb repeats.
+const CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=900";
 const VALID_INTERVALS = new Set(["24h", "3d", "1w", "1m", "3m", "6m", "1y", "all"]);
 
 export default async function handler(req, res) {
@@ -33,6 +35,7 @@ export default async function handler(req, res) {
       return;
     }
 
+    res.setHeader("Cache-Control", CACHE_CONTROL);
     res.status(200).json(data);
   } catch (error) {
     console.error("Error fetching mining pools:", error);
