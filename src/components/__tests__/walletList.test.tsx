@@ -438,4 +438,30 @@ describe("WalletList", () => {
       ),
     );
   });
+  it("offers one Features filter for a platform-qualified tag and matches every wallet with it", async () => {
+    const list = parseMarkdown(`
+## [Desk](https://desk.example)
+- Devices: Desktop
+- Pools: Orchard
+- Features: Batch Payments (desktop only)
+- NU7: Compatible
+
+---
+
+## [Phone](https://phone.example)
+- Devices: Mobile
+- Pools: Orchard
+- Features: Batch Payments
+- NU7: Compatible
+`);
+    const user = userEvent.setup();
+    render(<WalletList allWallets={list} />);
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+
+    expect(within(sidebar).queryByRole("checkbox", { name: "Batch Payments (desktop only)" })).not.toBeInTheDocument();
+    await user.click(await within(sidebar).findByRole("checkbox", { name: "Batch Payments" }));
+    expect(screen.getByRole("heading", { name: "Desk" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Phone" })).toBeInTheDocument();
+  });
+
 });

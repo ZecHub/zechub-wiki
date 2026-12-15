@@ -94,7 +94,9 @@ const buildWalletFilterOptions = (allWallets: Wallet[]) => {
     wallet.walletSupport?.forEach((support) =>
       walletSupportSet.add(support.trim()),
     );
-    wallet.features.forEach((feature) => featuresSet.add(feature.trim()));
+    wallet.features.forEach((feature) =>
+      featuresSet.add(baseFeatureName(feature)),
+    );
     if (wallet.stage) stageSet.add(wallet.stage.trim());
     if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
   });
