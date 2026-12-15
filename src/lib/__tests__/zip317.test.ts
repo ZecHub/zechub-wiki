@@ -8,6 +8,7 @@ import {
   P2PKH_STANDARD_INPUT_SIZE,
   P2PKH_STANDARD_OUTPUT_SIZE,
   conventionalFee,
+  feeForActions,
   logicalActions,
   marginalFeeAt,
   simpleTransfer,
@@ -188,5 +189,18 @@ describe("simpleTransfer", () => {
       nActionsOrchard: MIN_ORCHARD_ACTIONS,
       nActionsIronwood: MIN_ORCHARD_ACTIONS,
     });
+  });
+});
+
+describe("feeForActions", () => {
+  it("bills at least grace_actions logical actions (ZIP 317)", () => {
+    // The ZIP 235 sandbox's "Avg actions per TX" slider starts at 1.
+    expect(feeForActions(1)).toBe(2 * MARGINAL_FEE_ZATOSHIS);
+    expect(feeForActions(2)).toBe(2 * MARGINAL_FEE_ZATOSHIS);
+  });
+
+  it("charges marginal_fee per action above the grace window", () => {
+    expect(feeForActions(5)).toBe(5 * MARGINAL_FEE_ZATOSHIS);
+    expect(feeForActions(1, LEGACY_MARGINAL_FEE_ZATOSHIS)).toBe(10_000);
   });
 });
