@@ -10,7 +10,7 @@
 // releases pages, zakura.com and the existing Zebra / Zakura wiki pages.
 // Dec 2026: the release row links to the releases pages instead of naming a version. Every Zebra and
 // Zakura release halts on Mainnet at a built-in end-of-support height (Zebra 7.x:
-// zebrad/src/components/sync/end_of_support.rs, 7 to 56 days), so a pinned number stops working within weeks.
+// zebrad/src/components/sync/end_of_support.rs, 4 to 56 days), so a pinned number stops working within weeks.
 // If the page no longer has this shape, the original markdown is returned untouched.
 const GLANCE = JSON.stringify([
   { label: "Zebra · Recommended", text: "Zcash Foundation, written in Rust. Independent implementation. Wallet is separate (Zallet).", href: "/zcash-tech/zebra-full-node" },
@@ -61,7 +61,7 @@ A full node keeps a complete copy of the Zcash blockchain and checks every new b
 
 Sync speeds and snapshot times for Zakura are the project's own figures, not independent tests.
 
-Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (one to eight weeks after release for Zebra 7.x), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
+Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (as little as four days and at most eight weeks after release for Zebra 7.x and 8.0), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
 
 > **NU7 upgrade:** NU7 activated on mainnet on November 6, 2026 at block height 3,543,405, and Zebra 7.0.0 and later releases support it. Mainnet nodes must run a version that supports NU7 to follow the consensus chain. Zebra 7 also moves its database from format v28 to v29 on first start, without a resync, but Zebra 6.x cannot read v29, so downgrading means a full resync. Back up the \`state/v28\` directory before upgrading. Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current version.
 

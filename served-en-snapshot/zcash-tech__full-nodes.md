@@ -27,7 +27,7 @@ A full node keeps a complete copy of the Zcash blockchain and checks every new b
 
 Sync speeds and snapshot times for Zakura are the project's own figures, not independent tests.
 
-Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (one to eight weeks after release for Zebra 7.x), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
+Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (as little as four days and at most eight weeks after release for Zebra 7.x and 8.0), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
 
 > **NU7 upgrade:** NU7 activated on mainnet on November 6, 2026 at block height 3,543,405, and Zebra 7.0.0 and later releases support it. Mainnet nodes must run a version that supports NU7 to follow the consensus chain. Zebra 7 also moves its database from format v28 to v29 on first start, without a resync, but Zebra 6.x cannot read v29, so downgrading means a full resync. Back up the `state/v28` directory before upgrading. Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current version.
 
