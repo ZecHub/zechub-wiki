@@ -21,7 +21,7 @@
   "dependencies": {
     "@bufbuild/protobuf": "^1.10.0",
     "@connectrpc/connect": "^1.6.1",
-    "@elemental-zcash/zaddr_wasm_parser": "^0.2.0",
+    "@dismad/zaddr-wasm-parser": "git+https://github.com/dismad/zaddr-wasm-parser.git#main",
     "@headlessui/react": "^2.0.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
