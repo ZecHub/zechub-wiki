@@ -19,7 +19,7 @@ import {
   ISSUED_NOW_ZEC,
   SNAPSHOT_LABEL,
 } from "./shared";
-import { MARGINAL_FEE_ZATOSHIS } from "@/lib/zip317";
+import { MARGINAL_FEE_ZATOSHIS, feeForActions } from "@/lib/zip317";
 
 const TOTAL_SUPPLY_ZEC = ISSUED_NOW_ZEC;
 const ZATS_PER_ZEC = 1e8;
@@ -30,7 +30,7 @@ export default function Sandbox235() {
   const [actions, setActions] = useState(2); // actions/tx
   const [feePerAction, setFeePerAction] = useState(MARGINAL_FEE_ZATOSHIS); // zats
 
-  const dailyFeesZats = volume * actions * feePerAction;
+  const dailyFeesZats = volume * feeForActions(actions, feePerAction);
   const dailyBurnZats = dailyFeesZats * BURN_FRACTION;
   const dailyMinerZats = dailyFeesZats * (1 - BURN_FRACTION);
   const annualBurnZats = dailyBurnZats * 365;
@@ -174,7 +174,7 @@ export default function Sandbox235() {
                   <strong>Burn fraction fixed at 60%:</strong> drawn directly from ZIP 235 draft. The remaining 40% goes to miners.
                 </>,
                 <>
-                  <strong>Fee model:</strong> per-tx fee = actions × fee_per_action. Real fees include any user tip above conventional, which we ignore.
+                  <strong>Fee model:</strong> per-tx fee = max(2, actions) × fee_per_action (ZIP 317 grace window). Real fees include any user tip above conventional, which we ignore.
                 </>,
                 <>
                   <strong>Volume is held constant in time:</strong> we don't model congestion, fee bidding, or feedback effects from the burn itself.
