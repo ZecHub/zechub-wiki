@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import {
   buildLanguageProfile,
   buildTrigrams,
@@ -7,9 +9,34 @@ import {
   detectScript,
   detectStopword,
   detectTrigram,
+  expectedScriptsForLocale,
   normalizeForLanguage,
   toFinding,
+  type ScriptName,
 } from "../translationLanguage";
+
+const dictionaryLocales = readdirSync(join(process.cwd(), "dictionaries"))
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => file.replace(/\.json$/, ""))
+  .sort();
+
+const englishLocale = "en";
+const latinLocales = dictionaryLocales.filter((locale) =>
+  expectedScriptsForLocale(locale).includes("Latin"),
+);
+const latinLocale = latinLocales.find(
+  (locale) =>
+    locale !== englishLocale &&
+    buildLanguageProfile(locale, []).stopwords.size > 0,
+)!;
+const latinStopwords = Array.from(
+  buildLanguageProfile(latinLocale, []).stopwords,
+);
+const localizedTexts = [
+  latinStopwords.slice(0, 10).join(" "),
+  [...latinStopwords.slice(5), ...latinStopwords.slice(0, 5)].join(" "),
+];
+const localizedText = localizedTexts[0];
 
 const englishTexts = [
   "The wallet supports sending and receiving Zcash privately with shielded transactions.",
@@ -17,24 +44,44 @@ const englishTexts = [
   "You can use the wallet to make payments with shielded transactions.",
   "The address book saves the addresses you use most often for later payments.",
 ];
-
-const germanTexts = [
-  "Die Wallet unterstützt das Senden und Empfangen von Zcash privat mit abgeschirmten Transaktionen.",
-  "Diese Funktion zeigt dir deine Transaktionshistorie und deinen Kontostand.",
-  "Du kannst mit der Wallet Zahlungen mit abgeschirmten Transaktionen senden.",
-  "Das Adressbuch speichert die Adressen, die du am häufigsten für spätere Zahlungen verwendest.",
-];
-
 const englishText = englishTexts[0];
-const germanText = germanTexts[0];
-const arabicText = "تدعم المحفظة إرسال واستقبال زيكاش بشكل خاص.";
 
-const englishProfile = buildLanguageProfile("en", englishTexts);
-const germanProfile = buildLanguageProfile("de", germanTexts);
+const scriptSamples: Partial<Record<ScriptName, string>> = {
+  Arabic: "تدعم المحفظة إرسال واستقبال زيكاش بشكل خاص.",
+  Cyrillic: "Кошелек поддерживает отправку и получение Zcash.",
+  Greek: "Το πορτοφόλι υποστηρίζει αποστολή και λήψη Zcash.",
+  Devanagari: "वॉलेट Zcash भेजने और प्राप्त करने का समर्थन करता है।",
+  Han: "钱包支持发送和接收 Zcash。",
+  Hiragana: "ウォレットは Zcash を送受信できます。",
+  Katakana: "ウォレットは Zcash を送受信できます。",
+  Hangul: "지갑은 Zcash를 보내고 받을 수 있습니다.",
+};
+
+const nonLatinCase = dictionaryLocales
+  .map((locale) => {
+    const scripts = expectedScriptsForLocale(locale);
+    if (scripts.includes("Latin")) return null;
+    const text = scripts
+      .map((script) => scriptSamples[script])
+      .find((sample): sample is string => Boolean(sample));
+    return text ? { locale, text } : null;
+  })
+  .find((item): item is { locale: string; text: string } => item !== null)!;
+
+const latinProfile = buildLanguageProfile(latinLocale, localizedTexts);
+const englishProfile = buildLanguageProfile(englishLocale, englishTexts);
 
 describe("translationLanguage", () => {
+  it("derives an expected script profile for every dictionary locale", () => {
+    for (const locale of dictionaryLocales) {
+      expect(expectedScriptsForLocale(locale).length).toBeGreaterThan(0);
+    }
+  });
+
   it("counts scripts and ignores punctuation", () => {
-    const counts = countScripts("Zcash — مرحبا 123");
+    const counts = countScripts(
+      `Zcash — ${scriptSamples.Arabic ?? ""} 123`,
+    );
     expect(counts.totalLetters).toBeGreaterThan(0);
     expect(counts.counts.Latin).toBeGreaterThan(0);
     expect(counts.counts.Arabic).toBeGreaterThan(0);
@@ -50,7 +97,7 @@ describe("translationLanguage", () => {
 
   it("flags an exact English definition", () => {
     const result = detectExact({
-      locale: "de",
+      locale: latinLocale,
       text: englishText,
       englishText,
     });
@@ -60,7 +107,7 @@ describe("translationLanguage", () => {
 
   it("flags Latin text in a non-Latin locale", () => {
     const result = detectScript({
-      locale: "ar",
+      locale: nonLatinCase.locale,
       text: englishText,
       englishText,
     });
@@ -68,31 +115,33 @@ describe("translationLanguage", () => {
     expect(result.latinRatio).toBeGreaterThan(0.9);
   });
 
-  it("does not flag Arabic text in an Arabic locale", () => {
+  it("does not flag localized text in its own script", () => {
     const result = detectScript({
-      locale: "ar",
-      text: arabicText,
+      locale: nonLatinCase.locale,
+      text: nonLatinCase.text,
     });
     expect(result.probability).toBeLessThan(0.2);
     expect(result.scriptRatio).toBeGreaterThan(0.9);
   });
 
-  it("gets no script signal for Latin-script locales", () => {
-    const result = detectScript({
-      locale: "yo",
-      text: englishText,
-      englishText,
-    });
-    expect(result.probability).toBe(0);
-    expect(result.reasons).toHaveLength(0);
+  it("gets no script signal for any Latin-script locale", () => {
+    for (const locale of latinLocales) {
+      const result = detectScript({
+        locale,
+        text: englishText,
+        englishText,
+      });
+      expect(result.probability).toBe(0);
+      expect(result.reasons).toHaveLength(0);
+    }
   });
 
   it("uses English function words to flag an English fallback", () => {
     const result = detectStopword({
-      locale: "de",
+      locale: latinLocale,
       text: englishText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
     });
     expect(result.probability).toBeGreaterThan(0.8);
     expect(result.englishStopwordRatio).toBeGreaterThan(
@@ -100,12 +149,12 @@ describe("translationLanguage", () => {
     );
   });
 
-  it("does not flag German text as English", () => {
+  it("does not flag localized text as English", () => {
     const result = detectStopword({
-      locale: "de",
-      text: germanText,
+      locale: latinLocale,
+      text: localizedText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
     });
     expect(result.probability).toBeLessThan(0.4);
     expect(result.localeStopwordRatio).toBeGreaterThan(
@@ -115,10 +164,10 @@ describe("translationLanguage", () => {
 
   it("compares character trigrams against English and locale profiles", () => {
     const englishResult = detectTrigram({
-      locale: "de",
+      locale: latinLocale,
       text: englishText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
       englishProfile,
     });
     expect(englishResult.englishSimilarity).toBeGreaterThan(
@@ -126,17 +175,17 @@ describe("translationLanguage", () => {
     );
     expect(englishResult.probability).toBeGreaterThan(0.7);
 
-    const germanResult = detectTrigram({
-      locale: "de",
-      text: germanText,
+    const localizedResult = detectTrigram({
+      locale: latinLocale,
+      text: localizedText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
       englishProfile,
     });
-    expect(germanResult.localeSimilarity).toBeGreaterThan(
-      germanResult.englishSimilarity,
+    expect(localizedResult.localeSimilarity).toBeGreaterThan(
+      localizedResult.englishSimilarity,
     );
-    expect(germanResult.probability).toBeLessThan(0.4);
+    expect(localizedResult.probability).toBeLessThan(0.4);
   });
 
   it("builds non-empty trigram maps", () => {
@@ -147,20 +196,20 @@ describe("translationLanguage", () => {
 
   it("combines detectors into a high-confidence finding", () => {
     const result = detectHybrid({
-      locale: "de",
+      locale: latinLocale,
       text: englishText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
       englishProfile,
     });
     expect(result.probability).toBeGreaterThanOrEqual(0.8);
 
     const finding = toFinding(
       {
-        locale: "de",
+        locale: latinLocale,
         text: englishText,
         englishText,
-        profile: germanProfile,
+        profile: latinProfile,
         englishProfile,
         path: "wallets.filterInfo.items.Features.Shielded Transactions",
         category: "Features",
@@ -174,10 +223,10 @@ describe("translationLanguage", () => {
 
   it("leaves a translated entry unflagged", () => {
     const result = detectHybrid({
-      locale: "de",
-      text: germanText,
+      locale: latinLocale,
+      text: localizedText,
       englishText,
-      profile: germanProfile,
+      profile: latinProfile,
       englishProfile,
     });
     expect(result.probability).toBeLessThan(0.5);
@@ -185,20 +234,20 @@ describe("translationLanguage", () => {
 
   it("does not review a weak signal without supporting reasons", () => {
     const result = detectStopword({
-      locale: "de",
+      locale: latinLocale,
       text: "Zcash wallet",
       englishText: "Zcash wallet",
-      profile: germanProfile,
+      profile: latinProfile,
     });
     expect(result.probability).toBe(0.5);
     expect(result.reasons).toHaveLength(0);
 
     const finding = toFinding(
       {
-        locale: "de",
+        locale: latinLocale,
         text: "Zcash wallet",
         englishText: "Zcash wallet",
-        profile: germanProfile,
+        profile: latinProfile,
         englishProfile,
         path: "wallets.filterInfo.items.Features.Zcash",
       },

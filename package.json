@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "audit:translations": "tsx scripts/audit-translations.ts",
-    "benchmark:translation-models": "python3 scripts/benchmark-translation-models.py",
+    "benchmark:translation-models": "tsx scripts/benchmark-translation-models.ts",
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
     "mirror:images": "node scripts/mirror-content-images.mjs",
@@ -91,6 +91,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@huggingface/transformers": "4.3.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.4",
     "@testing-library/dom": "^10.4.2",

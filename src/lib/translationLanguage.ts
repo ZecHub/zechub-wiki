@@ -90,31 +90,34 @@ const emptyScriptCounts = (): Record<ScriptName, number> => ({
   Other: 0,
 });
 
-export const EXPECTED_SCRIPTS: Record<string, ScriptName[]> = {
-  en: ["Latin"],
-  de: ["Latin"],
-  es: ["Latin"],
-  fr: ["Latin"],
-  it: ["Latin"],
-  pt: ["Latin"],
-  id: ["Latin"],
-  sw: ["Latin"],
-  tr: ["Latin"],
-  yo: ["Latin"],
-  ig: ["Latin"],
-  ak: ["Latin"],
-  ee: ["Latin"],
-  ha: ["Latin"],
-  ar: ["Arabic"],
-  fa: ["Arabic"],
-  ru: ["Cyrillic"],
-  uk: ["Cyrillic"],
-  el: ["Greek"],
-  hi: ["Devanagari"],
-  ja: ["Han", "Hiragana", "Katakana"],
-  ko: ["Hangul", "Han"],
-  zh: ["Han"],
+const SCRIPTS_BY_UNICODE: Record<string, ScriptName[]> = {
+  Latn: ["Latin"],
+  Arab: ["Arabic"],
+  Cyrl: ["Cyrillic"],
+  Grek: ["Greek"],
+  Deva: ["Devanagari"],
+  Jpan: ["Han", "Hiragana", "Katakana"],
+  Kore: ["Hangul", "Han"],
+  Hans: ["Han"],
+  Hant: ["Han"],
 };
+
+const expectedScriptsCache = new Map<string, ScriptName[]>();
+
+export function expectedScriptsForLocale(locale: string): ScriptName[] {
+  const cached = expectedScriptsCache.get(locale);
+  if (cached) return cached;
+
+  let scripts: ScriptName[] = ["Latin"];
+  try {
+    const script = new Intl.Locale(locale).maximize().script;
+    scripts = (script && SCRIPTS_BY_UNICODE[script]) || ["Latin"];
+  } catch {
+    scripts = ["Latin"];
+  }
+  expectedScriptsCache.set(locale, scripts);
+  return scripts;
+}
 
 const ENGLISH_STOPWORDS = new Set([
   "a",
@@ -457,7 +460,7 @@ export function buildLanguageProfile(
 
   return {
     locale,
-    expectedScripts: EXPECTED_SCRIPTS[locale] ?? ["Latin"],
+    expectedScripts: expectedScriptsForLocale(locale),
     stopwords: new Set(LATIN_LOCALE_STOPWORDS[locale] ?? []),
     trigrams,
     trigramNorm: trigramNorm(trigrams),
@@ -494,7 +497,7 @@ export function detectExact(input: DetectInput): DetectorResult {
 export function detectScript(input: DetectInput): DetectorResult {
   const result = emptyResult("script");
   const counts = countScripts(input.text);
-  const expected = EXPECTED_SCRIPTS[input.locale] ?? ["Latin"];
+  const expected = expectedScriptsForLocale(input.locale);
   const expectedLetters = expected.reduce(
     (total, script) => total + counts.counts[script],
     0,
@@ -607,7 +610,7 @@ export function detectHybrid(input: DetectInput): DetectorResult {
     return result;
   }
 
-  const expected = EXPECTED_SCRIPTS[input.locale] ?? ["Latin"];
+  const expected = expectedScriptsForLocale(input.locale);
   if (!expected.includes("Latin")) {
     result.probability = Math.max(script.probability, exact.probability);
     result.reasons = mergeReasons(script, stopword, trigram);

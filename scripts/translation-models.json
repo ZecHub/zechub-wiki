@@ -1,0 +1,26 @@
+{
+  "locked": "llama-3.2-1b-instruct",
+  "models": {
+    "llama-3.2-1b-instruct": {
+      "label": "Llama 3.2 1B Instruct (q4f16)",
+      "repo": "onnx-community/Llama-3.2-1B-Instruct-ONNX",
+      "revision": "82ac69368916173bad498ad390290faab92d4fb0",
+      "dtype": "q4f16",
+      "notes": "Locked default decision model; q4f16 ONNX build for cross-platform local inference."
+    },
+    "qwen2.5-1.5b-instruct": {
+      "label": "Qwen2.5 1.5B Instruct (q4f16)",
+      "repo": "onnx-community/Qwen2.5-1.5B-Instruct",
+      "revision": "d54957e3af1be04546436e874a60fe386041b244",
+      "dtype": "q4f16",
+      "notes": "Larger ChatML candidate retained for cross-platform benchmark comparisons."
+    },
+    "qwen2.5-0.5b-instruct": {
+      "label": "Qwen2.5 0.5B Instruct (q4f16)",
+      "repo": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "dtype": "q4f16",
+      "notes": "Small ChatML candidate retained for speed and diversity comparisons."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+omg — https://github.com/bokuweb/omg
+Copyright 2026 bokuweb
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Pinned browser runtime files copied from https://bokuweb.github.io/omg/pkg/:
+  omg.js   -> omg.mjs     sha256 8f3a57732bd027b0ca4b343a57eab1a49d9ea46ac0414aaac20c5fe9da2389ec
+  omg_bg.wasm             sha256 c00d19dafe7d2a4bcab2bf68fc62cec40e4bb55e0ee378fb4a792761683773af
+Reference source commit inspected for this integration:
+  4fbbceeac03adb994be97ab4c806696b70389f0e

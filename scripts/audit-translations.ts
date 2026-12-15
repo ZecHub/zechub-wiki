@@ -4,13 +4,13 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   DETECTOR_NAMES,
-  EXPECTED_SCRIPTS,
   buildLanguageProfile,
   countScripts,
   detectScript,
   detectStopword,
   detectTranslation,
   detectTrigram,
+  expectedScriptsForLocale,
   normalizeForLanguage,
   toFinding,
   type DetectorName,
@@ -142,7 +142,7 @@ Options:
   --json                 Print machine-readable findings
   --markdown             Print a Markdown report
   --output <path>        Write the Markdown report to a file
-  --locale <codes>       Comma-separated locale codes, e.g. de,ja,yo
+  --locale <codes>       Comma-separated locale codes from dictionaries/*.json
   --scope <scope>        wallet-filter-info (default) or all dictionary strings
   --detector <name>      exact, script, stopword, trigram, or hybrid (default)
   --threshold <0..1>     English-fallback threshold (default 0.8)
@@ -221,7 +221,7 @@ const collectEntries = (
 const entryKey = (entry: DictionaryEntry) => entry.path;
 
 const isLikelyEnglishByScript = (locale: string, text: string) => {
-  const expected = EXPECTED_SCRIPTS[locale] ?? ["Latin"];
+  const expected = expectedScriptsForLocale(locale);
   if (expected.includes("Latin")) return false;
   const counts = countScripts(text);
   if (counts.totalLetters === 0) return false;
@@ -404,6 +404,11 @@ const summarize = (findings: TranslationFinding[]) => {
 
 const formatPercent = (value: number) => `${(value * 100).toFixed(0)}%`;
 
+const latinLocalesFrom = (locales: Iterable<string>) =>
+  Array.from(locales)
+    .filter((locale) => expectedScriptsForLocale(locale).includes("Latin"))
+    .sort();
+
 const printConsole = (
   options: AuditOptions,
   findings: TranslationFinding[],
@@ -422,9 +427,12 @@ const printConsole = (
   console.log(
     `  ${summary.counts.untranslated} fallback candidates, ${summary.counts.review} review, ${summary.counts.translated} unflagged.`,
   );
-  console.log(
-    "  Script checks add no signal for Latin-script locales; yo/ig/ha/ak/ee/sw rely on small dictionary-derived profiles.",
-  );
+  const latinLocales = latinLocalesFrom(summary.byLocale.keys());
+  if (latinLocales.length > 0) {
+    console.log(
+      `  Script checks add no signal for Latin-script locales; stopword/trigram verdicts for ${latinLocales.join(", ")} rely on dictionary-derived profiles.`,
+    );
+  }
   console.log("");
 
   for (const [locale, counts] of [...summary.byLocale.entries()].sort()) {
@@ -463,6 +471,8 @@ const renderMarkdown = (
   findings: TranslationFinding[],
   summary: ReturnType<typeof summarize>,
 ) => {
+  const latinLocales = latinLocalesFrom(summary.byLocale.keys());
+  const latinLocaleList = latinLocales.map((locale) => `\`${locale}\``).join(", ");
   const lines = [
     "# Wallet filter translation audit",
     "",
@@ -474,7 +484,7 @@ const renderMarkdown = (
     "",
     "> These are candidate counts from a heuristic audit, not per-locale translation coverage. Do not cite aggregate fallback counts as coverage.",
     ">",
-    "> Script checks cannot separate Latin-script locales. For `yo`, `ig`, `ha`, `ak`, `ee`, and `sw`, verdicts rely on small dictionary-derived stopword/trigram profiles, so treat them as lower-confidence review hints.",
+    `> Script checks cannot separate Latin-script locales.${latinLocales.length > 0 ? ` For ${latinLocaleList}, verdicts rely on small dictionary-derived stopword/trigram profiles, so treat them as lower-confidence review hints.` : ""}`,
     "",
     "## Summary by locale",
     "",
@@ -526,7 +536,7 @@ const renderMarkdown = (
 const buildSamples = (data: ReturnType<typeof loadAuditData>): Sample[] => {
   const samples: Sample[] = [];
   for (const { locale, entries, profile } of data.localeData) {
-    const expected = EXPECTED_SCRIPTS[locale] ?? ["Latin"];
+    const expected = expectedScriptsForLocale(locale);
     const latinLocale = expected.includes("Latin");
 
     for (const entry of entries) {
@@ -657,7 +667,7 @@ const runBenchmark = (
   let drift = 0;
   for (const [key, hybridProbability] of hybrid) {
     const [locale] = key.split("\0");
-    const latinLocale = (EXPECTED_SCRIPTS[locale] ?? ["Latin"]).includes("Latin");
+    const latinLocale = expectedScriptsForLocale(locale).includes("Latin");
     for (const detector of DETECTOR_NAMES) {
       if (detector === "hybrid") continue;
       if (detector === "script" && latinLocale) continue;
