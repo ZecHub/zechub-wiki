@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
+    "generate:interface-routes": "tsx scripts/generate-interface-routes.mjs",
+    "check:interface-routes": "tsx scripts/check-interface-routes.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
     "mirror:images": "node scripts/mirror-content-images.mjs",
     "predev": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs",
-    "dev": "node --max-old-space-size=4096 --experimental-require-module node_modules/next/dist/bin/next dev --turbo",
+    "dev": "node --max-old-space-size=1536 --experimental-require-module node_modules/next/dist/bin/next dev --turbo",
     "prebuild": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs && tsx scripts/generate-llms-txt.mjs && tsx scripts/generate-search-index.mjs",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
     "start": "next start",

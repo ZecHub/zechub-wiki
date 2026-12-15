@@ -6,6 +6,9 @@ const baseURL = externalBaseURL || "http://localhost:3000";
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: process.env.ROUTE_TYPE
+    ? undefined
+    : /interface-route-matrix\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
