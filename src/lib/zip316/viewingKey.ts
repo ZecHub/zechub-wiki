@@ -72,13 +72,13 @@ const SEES = {
     0x00: 'All transparent addresses of the account (receiving and change) and every transparent payment in or out.',
     0x01: 'All transparent multisig addresses of this policy (receiving and change) and every payment in or out.',
     0x02: 'Incoming and outgoing Sapling payments: amounts, memos, recipients, and when funds are spent. Cannot spend.',
-    0x03: 'Incoming and outgoing Orchard payments: amounts, memos, recipients, and when funds are spent. Cannot spend.',
+    0x03: 'Incoming and outgoing Orchard/Ironwood payments: amounts, memos, recipients, and when funds are spent. Cannot spend.',
   } as Record<number, string>,
   uivk: {
     0x00: 'Transparent receiving addresses of the account and payments into them. Not change addresses.',
     0x01: 'Transparent multisig receiving addresses of this policy and payments into them. Not change addresses.',
     0x02: 'Incoming Sapling payments only: amounts and memos. Cannot see outgoing payments or when funds are spent.',
-    0x03: 'Incoming Orchard payments only: amounts and memos. Cannot see outgoing payments or when funds are spent.',
+    0x03: 'Incoming Orchard/Ironwood payments only: amounts and memos. Cannot see outgoing payments or when funds are spent.',
   } as Record<number, string>,
 };
 
@@ -86,7 +86,7 @@ const NAMES: Record<number, string> = {
   0x00: 'Transparent (P2PKH)',
   0x01: 'Transparent multisig (P2SH)',
   0x02: 'Sapling',
-  0x03: 'Orchard',
+  0x03: 'Orchard/Ironwood',
   0xe0: 'Expiry height',
   0xe1: 'Expiry time',
 };
