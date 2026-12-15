@@ -17,6 +17,8 @@ const spaceMono = Space_Mono({
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
+type Network = "mainnet" | "testnet";
+
 interface CodeBlockProps {
   code: string;
   language?: string;
@@ -313,7 +315,7 @@ const InfoBox = ({ children }: { children: ReactNode }) => (
 
 // ── Tab content ──────────────────────────────────────────────────────────────
 
-const ZebradTab = () => {
+const ZebradTab = ({ network }: { network: Network }) => {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
   const [osTab, setOsTab] = useState<"linux" | "macos" | "windows">("linux");
@@ -493,12 +495,12 @@ tx_cost_limit = 80000000
 [network]
 cache_dir = true
 crawl_new_peer_interval = "1m 1s"
-listen_addr = "[::]:8233"
-network = "Mainnet"
+listen_addr = "[::]:${network === "testnet" ? "18233" : "8233"}"
+network = "${network === "testnet" ? "Testnet" : "Mainnet"}"
 peerset_initial_target_size = 25
 
 [rpc]
-listen_addr = "127.0.0.1:8232"
+listen_addr = "127.0.0.1:${network === "testnet" ? "18232" : "8232"}"
 cookie_dir = "/home/your_username/.cache/zebra"
 enable_cookie_auth = false
 
@@ -592,27 +594,27 @@ sudo apt install golang-go
 
           <SectionCard title={qs?.configuration ?? "Configuration"}>
             <SubLabel>
-              {qs?.basicSetupMainnet ?? "Basic Setup (Mainnet)"}
+              {network === "testnet"
+                ? (qs?.basicSetupTestnet ?? "Basic Setup (Testnet)")
+                : (qs?.basicSetupMainnet ?? "Basic Setup (Mainnet)")}
             </SubLabel>
             <CodeBlock
-              code={`cat > ~/.config/zcash.conf << EOF
+              code={
+                network === "testnet"
+                  ? `cat > ~/.config/zcash.conf << EOF
+testnet=1
+rpcport=18232
+rpcbind=127.0.0.1
+rpcuser=your_rpc_username
+rpcpassword=your_rpc_password
+EOF`
+                  : `cat > ~/.config/zcash.conf << EOF
 rpcport=8232
 rpcbind=127.0.0.1
 rpcuser=your_rpc_username
 rpcpassword=your_rpc_password
-EOF`}
-            />
-            <SubLabel className="pt-4">
-              {qs?.basicSetupTestnet ?? "Basic Setup (Testnet)"}
-            </SubLabel>
-            <CodeBlock
-              code={`cat > ~/.config/zcash.conf << EOF
-testnet=1
-rpcport=18238
-rpcbind=127.0.0.1
-rpcuser=your_rpc_username
-rpcpassword=your_rpc_password
-EOF`}
+EOF`
+              }
             />
           </SectionCard>
         </div>
@@ -630,7 +632,7 @@ EOF`}
   );
 };
 
-const ZainodTab = () => {
+const ZainodTab = ({ network }: { network: Network }) => {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
   return (
@@ -676,7 +678,7 @@ const ZainodTab = () => {
               language="toml"
               code={`# Backend type: "rpc" connects to Zebra over JSON-RPC / gRPC
 backend = "rpc"
-network = "Mainnet" # Use "PubTestnet" for testnet
+network = "${network === "testnet" ? "PubTestnet" : "Mainnet"}"
 
 [grpc_settings]
 # gRPC listen address for light client traffic
@@ -684,7 +686,7 @@ listen_address = "127.0.0.1:8137"
 
 [validator_settings]
 # Zebra validator addresses and optional credentials
-validator_jsonrpc_listen_address = "127.0.0.1:8232" # 18232 for testnet
+validator_jsonrpc_listen_address = "127.0.0.1:${network === "testnet" ? "18232" : "8232"}"
 # validator_user = "rpcuser"
 # validator_password = "rpcpassword"`}
             />
@@ -777,12 +779,17 @@ cp target/release/nym-proxy ~/.cargo/bin/`}
         </div>
       </section>
 
+      <InfoBox>
+        {qs?.zingoNetworkNote ??
+          "Zingolib has no Mainnet/Testnet switch of its own \u2014 it follows whichever network the lightwalletd or Zaino instance you point --server at is running on."}
+      </InfoBox>
+
       <ResourcesSection />
     </div>
   );
 };
 
-const ZakuraTab = () => {
+const ZakuraTab = ({ network }: { network: Network }) => {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
 
@@ -853,13 +860,16 @@ source "$HOME/.cargo/env"`}
             <CodeBlock
               code={`docker run -d \
   --name zakura \
-  -p 8233:8233 \
+  -p ${network === "testnet" ? "18233:18233" : "8233:8233"} \
   -v zakurad-cache:/home/zakura/.cache/zakura \
   zakuracore/zakura:latest`}
             />
             <div className="mt-[14px] p-[12px_14px] rounded-lg text-[13px] leading-relaxed bg-amber-500/[0.06] border border-amber-500/20 text-amber-700 dark:text-amber-400">
-              {qs?.zakuraDockerNote ??
-                "Port 8233 exposes the Mainnet P2P service. Use port 18233 when configuring a Testnet container."}
+              {network === "testnet"
+                ? (qs?.zakuraDockerNoteTestnet ??
+                    "Port 18233 exposes the Testnet P2P service.")
+                : (qs?.zakuraDockerNote ??
+                    "Port 8233 exposes the Mainnet P2P service.")}
             </div>
           </SectionCard>
         </div>
@@ -1009,6 +1019,7 @@ interface StackRow {
   platforms: string;
   status: "Active" | "Beta";
   hardware: string;
+  hardwareTestnet?: string;
   rpc: string;
 }
 
@@ -1021,6 +1032,7 @@ const STACK_ROWS: StackRow[] = [
     platforms: "Linux · macOS · Windows (WSL)",
     status: "Active",
     hardware: "4 cores · 16 GB RAM · 300 GB disk",
+    hardwareTestnet: "4 cores · 16 GB RAM · ~10 GB disk",
     rpc: "JSON-RPC (subset of zcashd methods)",
   },
   {
@@ -1081,7 +1093,7 @@ const STATUS_STYLES: Record<StackRow["status"], string> = {
   Beta: "bg-amber-500/10 border-amber-500/25 text-amber-600 dark:text-amber-400",
 };
 
-const StackComparison = () => {
+const StackComparison = ({ network }: { network: Network }) => {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
 
@@ -1157,7 +1169,9 @@ const StackComparison = () => {
                       </span>
                     </td>
                     <td className="py-3 px-3 text-slate-500 dark:text-slate-400">
-                      {row.hardware}
+                      {network === "testnet"
+                        ? (row.hardwareTestnet ?? row.hardware)
+                        : row.hardware}
                     </td>
                     <td className="py-3 px-3 text-slate-500 dark:text-slate-400">
                       {row.rpc}
@@ -1171,6 +1185,23 @@ const StackComparison = () => {
             <span className="text-amber-500 mr-1">⚠</span>
             {qs?.compareFootnote ??
               "zcashd reached end of life at block 3417100 on July 18, 2026 — new projects should build on the software above."}
+          </p>
+          <p className="text-[12.5px] text-slate-500 dark:text-slate-500 leading-relaxed mt-2 mb-0">
+            {qs?.compareExplorerLabel ?? "Block explorer"}:{" "}
+            <a
+              href={
+                network === "testnet"
+                  ? "https://testnet.zcashexplorer.app/"
+                  : "https://mainnet.zcashexplorer.app/"
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-500 hover:underline"
+            >
+              {network === "testnet"
+                ? "testnet.zcashexplorer.app"
+                : "mainnet.zcashexplorer.app"}
+            </a>
           </p>
         </SectionCard>
       </section>
@@ -1189,12 +1220,13 @@ export default function QuickStartClient() {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
   const [activeTab, setActiveTab] = useState<Tab>("Zebrad");
+  const [network, setNetwork] = useState<Network>("mainnet");
 
   const tabContent: Record<Tab, ReactNode> = {
-    Compare: <StackComparison />,
-    Zebrad: <ZebradTab />,
-    Zakura: <ZakuraTab />,
-    Zaino: <ZainodTab />,
+    Compare: <StackComparison network={network} />,
+    Zebrad: <ZebradTab network={network} />,
+    Zakura: <ZakuraTab network={network} />,
+    Zaino: <ZainodTab network={network} />,
     Zingolib: <ZingolibTab />,
   };
 
@@ -1303,6 +1335,33 @@ export default function QuickStartClient() {
                 {tab}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Network toggle */}
+        <div className="sticky top-[49px] z-10 bg-white/90 dark:bg-[#030712]/90 backdrop-blur-[12px] border-b border-black/[0.06] dark:border-white/[0.06] px-4 sam:px-6 lg:px-10">
+          <div className="max-w-[1024px] mx-auto flex items-center gap-3 py-2.5">
+            <span className="text-[12px] uppercase tracking-wide text-slate-400 dark:text-slate-500">
+              {qs?.networkLabel ?? "Network"}
+            </span>
+            <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] p-0.5">
+              {(["mainnet", "testnet"] as const).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setNetwork(n)}
+                  className={`px-3 py-1 rounded-md text-[13px] font-medium transition-colors ${
+                    network === n
+                      ? "bg-sky-500 text-white"
+                      : "bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  }`}
+                >
+                  {n === "mainnet"
+                    ? (qs?.networkMainnet ?? "Mainnet")
+                    : (qs?.networkTestnet ?? "Testnet")}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
