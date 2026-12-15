@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import QRCode from "qrcode";
-import * as bindings from "@elemental-zcash/zaddr_wasm_parser/zaddr_wasm_parser_bg.js";
+import * as bindings from "@dismad/zaddr-wasm-parser/zaddr_wasm_parser_bg.js";
 import { qrCodeBodySchema } from "./schema/qrcode.schema";
 import { buildZip321Uri, validateZip321Payment } from "@/lib/zip321";
 import { readBoundedJsonBody } from "@/lib/apiRequestGuards";
