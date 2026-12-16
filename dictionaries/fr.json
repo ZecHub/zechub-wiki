@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Derniers articles",
     "hero": {
       "tagline": "Le wiki communautaire pour apprendre, utiliser et développer avec Zcash.",
       "openSource": "Open source",

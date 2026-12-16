@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "أحدث المقالات",
     "hero": {
       "tagline": "ويكي المجتمع لتعلّم Zcash واستخدامه والبناء عليه.",
       "openSource": "مفتوح المصدر",

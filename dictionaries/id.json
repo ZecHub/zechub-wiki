@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Artikel terbaru",
     "hero": {
       "tagline": "Wiki komunitas untuk mempelajari, menggunakan, dan membangun dengan Zcash.",
       "openSource": "Sumber terbuka",

@@ -410,7 +410,7 @@ function brandTagline(tagline: string): ReactNode {
   return <>{tagline.slice(0, brand)}<span className="font-medium text-brand">Zcash</span>{tagline.slice(brand + "Zcash".length)}</>;
 }
 
-const Home = () => {
+const Home = ({ children }: { children?: ReactNode }) => {
   const { t } = useLanguage();
   const { dark } = useDarkModeContext();
   const h = t?.homeLanding;
@@ -528,6 +528,8 @@ const Home = () => {
           ))}
         </div>
       </section>
+
+      {children}
 
       {/* 1b. Video path for newcomers */}
       <div className={wrap}>

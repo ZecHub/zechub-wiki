@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "최신 글",
     "hero": {
       "tagline": "Zcash를 배우고, 사용하고, 개발하기 위한 커뮤니티 위키.",
       "openSource": "오픈 소스",

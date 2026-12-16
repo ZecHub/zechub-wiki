@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Makala mpya",
     "hero": {
       "tagline": "Wiki ya jumuiya ya kujifunza, kutumia na kujenga kwa kutumia Zcash.",
       "openSource": "Chanzo huria",

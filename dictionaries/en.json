@@ -253,6 +253,7 @@
     "shop": "Shop"
   },
   "homeLanding": {
+    "latestArticles": "Latest articles",
     "hero": {
       "tagline": "The community wiki for learning, using and building with Zcash.",
       "openSource": "Open source",

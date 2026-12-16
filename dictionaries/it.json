@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Ultimi articoli",
     "hero": {
       "tagline": "La wiki della community per conoscere Zcash, usarlo e contribuire al suo sviluppo.",
       "openSource": "Open source",

@@ -1543,6 +1543,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Son yazılar",
     "hero": {
       "tagline": "Zcash'i öğrenmek, kullanmak ve onunla geliştirmek için topluluk vikisi.",
       "openSource": "Açık kaynak",
