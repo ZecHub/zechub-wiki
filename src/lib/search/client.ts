@@ -18,6 +18,7 @@
  */
 
 import { tokenize, tokenSet } from "./tokenize";
+import { expandIndex } from "./compact";
 
 export interface SearchIndex {
   v: number;
@@ -81,7 +82,7 @@ export function loadIndex(locale: string, base = ""): Promise<SearchIndex | null
   if (existing) return existing;
 
   const p = fetch(`${base}/search-index/${locale}.json`)
-    .then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : null))
+    .then(async (res) => (res.ok ? expandIndex(await res.json()) : null))
     .catch(() => null);
 
   cache.set(key, p);

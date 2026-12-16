@@ -273,6 +273,7 @@ export function buildIndex(locale, pages, curatedByUrl, tokenize, tokenSet, mark
 
 async function main() {
   const { tokenize, tokenSet, markdownToText } = await importTs("src/lib/search/tokenize.ts");
+  const { compactIndex } = await importTs("src/lib/search/compact.ts");
 
   // Curated list, keyed by path, so aliases survive into the ranking.
   let curatedByUrl = new Map();
@@ -344,9 +345,17 @@ async function main() {
 
   const writeLocale = (locale, pages) => {
     const index = buildIndex(locale, pages, curatedByUrl, tokenize, tokenSet, markdownToText);
-    const json = JSON.stringify(index);
+    let json = JSON.stringify(index);
+    let gz = gzipSync(Buffer.from(json)).length;
+    if (gz > SIZE_BUDGET_GZIP) {
+      const compact = JSON.stringify(compactIndex(index));
+      const size = gzipSync(Buffer.from(compact)).length;
+      if (size < gz) {
+        json = compact;
+        gz = size;
+      }
+    }
     writeFileSync(join(outDir, `${locale}.json`), json);
-    const gz = gzipSync(Buffer.from(json)).length;
     report.push({ locale, pages: index.docs.length, bytes: json.length, gzip: gz });
     if (gz > SIZE_BUDGET_GZIP) {
       warn(`${locale}: ${(gz / 1024).toFixed(0)} KB gzipped exceeds the ${SIZE_BUDGET_GZIP / 1024} KB budget`);

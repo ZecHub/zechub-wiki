@@ -37,8 +37,8 @@ const importTs = (rel) => import(pathToFileURL(join(root, rel)).href);
  * neither is space-delimited, so both are indexed as overlapping character
  * bigrams, which produces roughly one distinct key per character. The weight is
  * in the rare bigrams, which are exactly the ones that make a specific page
- * findable, so pruning them would trade Chinese search for a number. Measured:
- * zh 427 KB, ja 315 KB. The budget is set above both rather than below.
+ * findable. Large indexes group these bigrams by first character on disk.
+ * The client restores every posting before ranking.
  */
 const BUDGET_GZIP = 450 * 1024;
 
