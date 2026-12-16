@@ -66,6 +66,11 @@ const LATEST_LOCALES = (
   .map((l) => l.trim())
   .filter(Boolean);
 const CONTENT_BRANCH = process.env.CONTENT_BRANCH ?? "main";
+// i18n strings only for the newest N entries — exactly the slice the home
+// block renders. Shipping all 22 locales × 40 entries inside the client
+// bundle grew the home chunk ~24× (129 KB gz) for data one locale × 6
+// cards ever shows.
+const I18N_MAX_ENTRIES = Number(process.env.I18N_MAX_ENTRIES ?? 6);
 // How many pages to keep in the manifest (the home block shows the newest 6;
 // the extra headroom lets a future /latest page render from the same file
 // without a schema change).
@@ -114,10 +119,16 @@ function isNearTopHeading(body, headingLine) {
   const idx = lines.indexOf(headingLine);
   if (idx < 0) return false;
   const h1 = lines.findIndex((l) => /^#\s/.test(l.trim()));
+  // h1 === -1 (no H1) must NOT pass: without an anchor heading the
+  // proximity check is meaningless and would hijack ordinary prose pages.
+  if (h1 < 0) return false;
   return idx > h1 && idx - h1 <= 3;
 }
 
-function extractExcerpt(md) {
+function extractExcerpt(md, opts = {}) {
+  // In TL;DR-tail mode we ARE reading a summary section: its bullet lines
+  // are the payload, not noise (localized summaries are list-form).
+  const includeLists = opts.includeLists === true;
   const body = md.replace(/^---\n[\s\S]*?\n---/, ""); // frontmatter
   const lines = body.split("\n");
   const prose = [];
@@ -127,13 +138,16 @@ function extractExcerpt(md) {
     if (/^#{1,6}\s/.test(t)) continue; // headings
     if (/^(---|___|\*\*\*)$/.test(t)) continue; // rules
     // "Edit on GitHub" badge blocks (raw <a>/<img> HTML), quotes, images,
-    // embeds, list items, table rows, JSX/MDX component lines, and the
-    // recursion marker used for TL;DR extraction.
+    // embeds, list items (unless reading a summary tail), table rows,
+    // JSX/MDX component lines, and the recursion marker.
     if (/^<[^>]+>/.test(t)) continue;
-    if (/^[>|![*\-+]/.test(t)) continue;
+    if (!includeLists && /^[>|![*\-+]/.test(t)) continue;
+    else if (includeLists && /^[>|!]/.test(t)) continue;
+    // In summary-tail mode a bullet marker is formatting, not content.
+    const clean = includeLists ? t.replace(/^[-*+]\s+/, "") : t;
     if (/^\{/.test(t) || /<\/?[A-Z]/.test(t)) continue;
-    if (/^__skip__$/.test(t)) continue;
-    if (prose.push(t) >= 3) break;
+    if (/^__skip__$/.test(clean)) continue;
+    if (prose.push(clean) >= 3) break;
   }
   const text = prose
     .join(" ")
@@ -150,18 +164,22 @@ function extractExcerpt(md) {
   };
   // Prefer an actual TL;DR/summary bullet when the page opens with one —
   // those read far better in a card than whichever prose line comes first.
-  const tldrLine = body
-    .split("\n")
-    .find((l) =>
-      // TL;DR is the English convention; translated pages localize the
-      // heading (it: "In breve", fr: "En bref", de: "Kurzfassung"…), and a
-      // prose-only fallback misses their list-form summaries entirely.
-      /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()) ||
-      /^#{1,3}\s*.{0,40}$/.test(l.trim()) && isNearTopHeading(body, l),
-    );
+  const headLines = body.split("\n");
+  // Priority 1: explicit English TL;DR/Summary heading, wherever it sits.
+  let tldrLine = headLines
+    .find((l) => /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()));
+  // Priority 2: a LOCALIZED summary heading — same role, translated
+  // (it: "In breve", fr: "En bref", de: "Kurzfassung"…) — only when no
+  // explicit one exists, so English pages keep their upstream excerpts.
+  if (!tldrLine) {
+    tldrLine = headLines
+      .find((l) => /^#{1,3}\s*.{0,40}$/.test(l.trim()) && isNearTopHeading(body, l));
+  }
   if (tldrLine) {
     const after = body.slice(body.indexOf(tldrLine) + tldrLine.length);
-    const fromTldr = extractExcerpt("__skip__\n\n" + after);
+    const fromTldr = extractExcerpt("__skip__\n\n" + after, {
+      includeLists: true,
+    });
     if (fromTldr) return firstSentences(fromTldr);
   }
   return firstSentences(text);
@@ -381,7 +399,8 @@ function buildPayload(firstSeen) {
     // bodies live at translations/<locale>/site/<key> and mirror the EN path.
     const manifestKey = parts.category + "/" + parts.file;
     const i18n = {};
-    for (const locale of LATEST_LOCALES) {
+    const doI18n = entries.length < I18N_MAX_ENTRIES;
+    for (const locale of doI18n ? LATEST_LOCALES : []) {
       const lt = localeTitles[locale]?.[manifestKey];
       let lexcerpt;
       try {
@@ -393,6 +412,10 @@ function buildPayload(firstSeen) {
       } catch {
         /* no translated body for this locale — title-only localization */
       }
+      // An empty extraction (heading matched but nothing readable after)
+      // must NOT be stored: the renderer would honor "" over the English
+      // excerpt and show a blank card line.
+      if (lexcerpt === "") lexcerpt = undefined;
       if (lt || lexcerpt !== undefined) {
         i18n[locale] = {};
         if (lt) i18n[locale].title = lt;

@@ -59,9 +59,24 @@ export interface LatestManifest {
   entries: LatestArticle[];
 }
 
-import raw from "../../public/latest-manifest.json";
+// The manifest is a build artifact (gitignored), so it may be absent — in CI
+// unit tests, old deploys, or a generator outage. Load it defensively instead
+// of a static import: absence degrades to null exactly like a corrupt file,
+// and jest suites can import this module without running the generator first.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const manifest = raw as LatestManifest | null;
+function loadManifest(): LatestManifest | null {
+  try {
+    const raw = JSON.parse(
+      readFileSync(resolve(process.cwd(), "public/latest-manifest.json"), "utf8"),
+    ) as LatestManifest | null;
+    return raw ?? null;
+  } catch {
+    return null; // absent (CI/old deploy) or unreadable — same degrade path
+  }
+}
+const manifest = loadManifest();
 
 /**
  * The newest pages, newest first, optionally excluding hidden/empty ones.
@@ -96,11 +111,15 @@ export function localizeLatestArticle(
 ): LocalizedLatestArticle {
   const override =
     locale && locale !== "en" ? article.i18n?.[locale] : undefined;
-  const localized = override?.title ? override : undefined;
+  // Title and excerpt resolve INDEPENDENTLY (per-field fallback); title
+  // presence alone is the coverage signal for the href prefix.
+  const ltitle = override?.title;
+  // An empty localized excerpt must fall back, never render blank.
+  const lexcerpt = override?.excerpt || undefined;
   return {
     ...article,
-    title: localized?.title ?? article.title,
-    excerpt: localized?.excerpt ?? article.excerpt,
-    href: localized ? `/${locale}${article.path}` : article.path,
+    title: ltitle ?? article.title,
+    excerpt: lexcerpt ?? article.excerpt,
+    href: ltitle ? `/${locale}${article.path}` : article.path,
   };
 }
