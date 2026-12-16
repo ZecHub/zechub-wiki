@@ -108,7 +108,6 @@ function keyToWikiPath(key) {
   );
 }
 
-/** First ~2 sentences of prose from a page, markdown stripped. Best-effort. */
 /**
  * True when `headingLine` sits within the first ~15 lines of the body and
  * right after the page's H1 — i.e. it IS the localized summary heading
@@ -125,6 +124,7 @@ function isNearTopHeading(body, headingLine) {
   return idx > h1 && idx - h1 <= 3;
 }
 
+/** First ~2 sentences of a page's prose or summary, markdown stripped. Best-effort. */
 function extractExcerpt(md, opts = {}) {
   // In TL;DR-tail mode we ARE reading a summary section: its bullet lines
   // are the payload, not noise (localized summaries are list-form).
