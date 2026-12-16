@@ -55,6 +55,16 @@ const CONTENT_DIR = resolve(root, process.env.CONTENT_DIR ?? "../zechub");
 // full clone of the public content repo (same source search-index uses via
 // raw.githubusercontent). Cheap: ~1 min, cached across builds on Vercel.
 const CONTENT_REPO = process.env.CONTENT_REPO ?? "ZecHub/zechub";
+// Locales whose titles/excerpts ship in the manifest (routing.locales minus
+// 'en', which is the base entries themselves). Per-locale data is SMALL:
+// only the ~MAX_ENTRIES newest pages carry localized strings, not the corpus.
+const LATEST_LOCALES = (
+  process.env.LATEST_LOCALES ??
+  "it,fr,es,de,pt,ar,zh,hi,ru,ja,ko,tr,uk,sw,yo,ig,ak,ee,id,el,fa,ha"
+)
+  .split(",")
+  .map((l) => l.trim())
+  .filter(Boolean);
 const CONTENT_BRANCH = process.env.CONTENT_BRANCH ?? "main";
 // How many pages to keep in the manifest (the home block shows the newest 6;
 // the extra headroom lets a future /latest page render from the same file
@@ -296,6 +306,23 @@ function buildPayload(firstSeen) {
     warn(`menu-titles manifest not found at ${titlesPath} — filenames only.`);
   }
 
+  // Per-locale titles, same manifests the site menu/sitemap read. A locale
+  // whose manifest is absent or corrupt simply falls back to English per
+  // field at render time — a locale map missing keys is never an error.
+  const localeTitles = {};
+  for (const locale of LATEST_LOCALES) {
+    const p = join(dir, "translation", "menu-titles", `${locale}.json`);
+    if (!existsSync(p)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(p, "utf8"));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        localeTitles[locale] = parsed;
+      }
+    } catch {
+      warn(`${p} is not valid JSON — locale falls back to English.`);
+    }
+  }
+
   // Section display names, matching sitemapSections' humanizeCategory.
   const humanize = (c) =>
     c
@@ -330,6 +357,30 @@ function buildPayload(firstSeen) {
       /* file deleted since; still list it with no excerpt */
     }
 
+    // Localized title + excerpt for the locales that carry this page. The
+    // manifest key is site-relative WITHOUT the "site/" prefix; translation
+    // bodies live at translations/<locale>/site/<key> and mirror the EN path.
+    const manifestKey = parts.category + "/" + parts.file;
+    const i18n = {};
+    for (const locale of LATEST_LOCALES) {
+      const lt = localeTitles[locale]?.[manifestKey];
+      let lexcerpt;
+      try {
+        const md = readFileSync(
+          join(dir, "translations", locale, key),
+          "utf8",
+        );
+        lexcerpt = extractExcerpt(md);
+      } catch {
+        /* no translated body for this locale — title-only localization */
+      }
+      if (lt || lexcerpt !== undefined) {
+        i18n[locale] = {};
+        if (lt) i18n[locale].title = lt;
+        if (lexcerpt !== undefined) i18n[locale].excerpt = lexcerpt;
+      }
+    }
+
     entries.push({
       path: slugPath,
       // menu-titles keys are site-relative WITHOUT the "site/" prefix;
@@ -339,6 +390,7 @@ function buildPayload(firstSeen) {
       firstCommit: date,
       excerpt,
       key, // manifest key, for consumers that want the raw identity
+      ...(Object.keys(i18n).length > 0 ? { i18n } : {}),
     });
   }
 

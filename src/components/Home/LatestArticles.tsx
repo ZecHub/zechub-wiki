@@ -6,6 +6,11 @@
 // public/latest-manifest.json by scripts/generate-latest-manifest.mjs —
 // pure git history, no manual edits per page, no trackers. Renders nothing
 // when the manifest is absent, so old deploys degrade to the current design.
+//
+// Each entry may carry per-locale title/excerpt overrides (same menu-titles
+// manifests the menu/sitemap read). localizeLatestArticle resolves the active
+// locale per field and prefixes the href only when that locale covers the
+// page — untranslated pages keep the English title, excerpt and URL.
 
 import { useLanguage } from "@/context/LanguageContext";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +18,8 @@ import { ArrowRight } from "lucide-react";
 import {
   getLatestArticles,
   getLatestGeneratedAt,
-  type LatestArticle,
+  localizeLatestArticle,
+  type LocalizedLatestArticle,
 } from "@/lib/latestArticles";
 
 const focusRing =
@@ -60,7 +66,7 @@ function ageInDays(iso: string): number {
   return Math.round((nowUtc - then) / 86_400_000);
 }
 
-function isNewAtRender(article: LatestArticle): boolean {
+function isNewAtRender(article: LocalizedLatestArticle): boolean {
   // isNew was frozen in the manifest at build time (reviewer MAJOR: stale
   // "New" badges on old deploys). Recompute from the same window at render.
   const days = ageInDays(article.firstCommit);
@@ -68,12 +74,13 @@ function isNewAtRender(article: LatestArticle): boolean {
 }
 const NEW_WINDOW_DAYS = 14;
 
-function LatestCard({ article, styles, locale }: { article: LatestArticle; styles: CardStyle; locale?: string }) {
+function LatestCard({ article, styles, locale }: { article: LocalizedLatestArticle; styles: CardStyle; locale?: string }) {
   const days = ageInDays(article.firstCommit);
   const isNew = isNewAtRender(article);
   return (
     <Link
-      href={article.path}
+      href={article.href}
+      locale={locale}
       aria-labelledby={`latest-title-${article.path}`}
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
@@ -131,7 +138,7 @@ export default function LatestArticles() {
         {articles.map((article) => (
           <LatestCard
             key={article.path}
-            article={article}
+            article={localizeLatestArticle(article, t?.locale)}
             styles={cardStyles[homePageCards]}
             locale={t?.locale}
           />

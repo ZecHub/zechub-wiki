@@ -2,10 +2,23 @@
 //
 // The manifest is generated at build time by
 // scripts/generate-latest-manifest.mjs into public/latest-manifest.json —
-// purely from the content repo's git history and menu-titles manifest, no
+// purely from the content repo's git history and menu-titles manifests, no
 // network, no trackers. When the file is missing (generator skipped, old
 // deploy, manifest outage) this answers null and the home block renders
 // nothing: exactly today's behaviour, never an error.
+//
+// Localization: entries carry an optional `i18n` map of per-locale
+// title/excerpt overrides (built from the same menu-titles manifests and
+// translated page bodies the site itself serves). `localizeLatestArticle`
+// picks the active locale's strings, falling back to English PER FIELD, so a
+// page half-translated into a locale still renders completely. When a locale
+// covers a page the card links to the `/<locale>`-prefixed URL; untranslated
+// pages keep the English URL so no reader lands on a 404.
+
+export interface LatestArticleI18n {
+  title?: string;
+  excerpt?: string;
+}
 
 export interface LatestArticle {
   /** Wiki path, e.g. "/zcash-tech/nu8". */
@@ -20,6 +33,18 @@ export interface LatestArticle {
   excerpt: string;
   /** Within NEW_WINDOW_DAYS of the first commit. */
   isNew: boolean;
+  /** Per-locale title/excerpt overrides, when the build had locale data. */
+  i18n?: Record<string, LatestArticleI18n>;
+}
+
+/** An article as rendered for ONE locale (i18n resolved, href final). */
+export interface LocalizedLatestArticle extends LatestArticle {
+  /** Title after locale resolution (never empty when the entry is usable). */
+  title: string;
+  /** Excerpt after locale resolution (English when untranslated). */
+  excerpt: string;
+  /** Final href: `/<locale><path>` when that locale covers the page. */
+  href: string;
 }
 
 export interface LatestManifest {
@@ -49,4 +74,27 @@ export function getLatestArticles(
 /** ISO date (yyyy-mm-dd) the manifest was generated, for a "as of" caption. */
 export function getLatestGeneratedAt(): string | null {
   return manifest?.generatedAt ?? null;
+}
+
+/**
+ * Resolve one article for a locale: localized title/excerpt when the manifest
+ * carries them for `locale`, English per field otherwise, and a locale-
+ * prefixed href only when the locale actually overrides the title — the same
+ * menu-titles manifest that drives the override is what makes the localized
+ * page exist, so title-present is the honest coverage signal we have in this
+ * static, runtime-free module.
+ */
+export function localizeLatestArticle(
+  article: LatestArticle,
+  locale: string | undefined,
+): LocalizedLatestArticle {
+  const override =
+    locale && locale !== "en" ? article.i18n?.[locale] : undefined;
+  const localized = override?.title ? override : undefined;
+  return {
+    ...article,
+    title: localized?.title ?? article.title,
+    excerpt: localized?.excerpt ?? article.excerpt,
+    href: localized ? `/${locale}${article.path}` : article.path,
+  };
 }
