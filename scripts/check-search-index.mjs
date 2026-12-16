@@ -94,6 +94,16 @@ async function structural() {
     fail("llms-full.txt parsing broke — English pages would vanish from the index");
   } else pass("llms-full.txt parses to pages");
 
+  // A page may itself start with front matter or contain horizontal rules.
+  const body = "---\ntitle: Field notes\n---\n\n# Notes\n\nBefore\n\n---\n\n# After\n\nNeedle";
+  const records = parseLlmsFull(
+    sample + "\n---\n\n# Notes\nSource: https://zechub.wiki/guides/notes\n\n" +
+    body + "\n\n---\n\n# Next\nSource: https://zechub.wiki/guides/next\n\nNext page.",
+  );
+  if (records.length !== 3 || records[1].markdown.trim() !== body || records[2].markdown.trim() !== "Next page.") {
+    fail("a Markdown divider split an article or two articles ran together");
+  } else pass("front matter and internal rules stay with the right page");
+
   // Index shape and ranking.
   const curated = new Map([
     ["/using-zcash/buying-zec", { desc: "where to buy", aliases: ["exchanges", "onboarding"] }],

@@ -176,7 +176,9 @@ async function pooled(items, worker, limit) {
  */
 export function parseLlmsFull(text) {
   const pages = [];
-  for (const chunk of text.split(/\n---\n/)) {
+  // The separator alone is also a horizontal rule or YAML fence. Split
+  // only when the next lines start a record from generate-llms-txt.mjs.
+  for (const chunk of text.split(/\r?\n---\r?\n(?=\s*#\s+[^\r\n]+\r?\n\s*Source:\s*\S+)/)) {
     const m = chunk.match(/^\s*#\s+(.+?)\n\s*Source:\s*(\S+)\s*\n(?:\s*Markdown:\s*\S+\s*\n)?([\s\S]*)$/);
     if (!m) continue;
     const [, title, url, body] = m;
