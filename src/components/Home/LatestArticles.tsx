@@ -107,7 +107,7 @@ export default function LatestArticles() {
         // "as of" keeps an evergreen page honest when deploys lag
         caption={generatedAt ? `updated ${formatDate(generatedAt)}` : undefined}
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {articles.map((article) => (
           <LatestCard
             key={article.path}
