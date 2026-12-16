@@ -59,24 +59,15 @@ export interface LatestManifest {
   entries: LatestArticle[];
 }
 
-// The manifest is a build artifact (gitignored), so it may be absent — in CI
-// unit tests, old deploys, or a generator outage. Load it defensively instead
-// of a static import: absence degrades to null exactly like a corrupt file,
-// and jest suites can import this module without running the generator first.
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+// The manifest is a build artifact gitignored into public/ and imported
+// statically — the client bundle inlines it at build time, which is exactly
+// what we want for the deployed site. CI's src/lib jest job runs WITHOUT the
+// prebuild, so jest.config.js maps this module to a stub when the artifact
+// is absent; absent/empty manifest degrades to null (no section), never an
+// error. Keep this a STATIC import: node:fs is forbidden in the client graph.
+import raw from "../../public/latest-manifest.json";
 
-function loadManifest(): LatestManifest | null {
-  try {
-    const raw = JSON.parse(
-      readFileSync(resolve(process.cwd(), "public/latest-manifest.json"), "utf8"),
-    ) as LatestManifest | null;
-    return raw ?? null;
-  } catch {
-    return null; // absent (CI/old deploy) or unreadable — same degrade path
-  }
-}
-const manifest = loadManifest();
+const manifest = raw as LatestManifest | null;
 
 /**
  * The newest pages, newest first, optionally excluding hidden/empty ones.
