@@ -195,7 +195,7 @@ function collectFirstSeenDates() {
     // --no-checkout leaves no working tree; materialize the files we read
     // (menu-titles JSON + page markdown) by piping git archive into tar.
     execFileSync("sh", ["-c",
-      `git -C '${tmp}' archive HEAD translation/menu-titles site | tar -x -C '${tmp}'`,
+      `git -C '${tmp}' archive HEAD translation/menu-titles translations site | tar -x -C '${tmp}'`,
     ], { stdio: "ignore" });
   }
   const dir = contentDirOverride ?? CONTENT_DIR;
