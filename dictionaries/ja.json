@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "最新の記事",
     "hero": {
       "tagline": "Zcashについて学び、利用し、構築するためのコミュニティWikiです。",
       "openSource": "オープンソース",

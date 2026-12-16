@@ -32,6 +32,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
+import { articleHistory } from "./lib/article-history.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -338,6 +339,26 @@ async function main() {
   if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
+  // Reuse the Markdown already fetched for search. History is optional:
+  // missing git or an unavailable remote must never take search down.
+  const latest = {};
+  let collectLatest = () => {};
+  if (manifestKeys.length) {
+    try {
+      const { firstAdditions, latestArticles } = await importTs("src/lib/latestArticles.ts");
+      const dates = firstAdditions(articleHistory(OWNER, REPO, BRANCH));
+      collectLatest = (locale, pages) => {
+        try {
+          latest[locale] = latestArticles(locale, pages, dates);
+        } catch (err) {
+          warn(`${locale}: latest articles skipped: ${err.message}`);
+        }
+      };
+    } catch (err) {
+      warn(`article history unavailable, latest articles skipped: ${err.message}`);
+    }
+  }
+
   const report = [];
 
   const writeLocale = (locale, pages) => {
@@ -357,6 +378,7 @@ async function main() {
   const keyed = english
     .map((p) => ({ ...p, key: urlToManifestKey(p.url, manifestKeys) }))
     .filter((p) => p.key);
+  collectLatest("en", keyed);
   if (manifestKeys.length && keyed.length < english.length) {
     warn(`${english.length - keyed.length} english page(s) had no manifest key and are English-only`);
   }
@@ -372,7 +394,7 @@ async function main() {
         const md = await fetchText(
           `${RAW}/${OWNER}/${REPO}/${BRANCH}/translations/${locale}/site/${keyUrl}`,
         );
-        return md ? { title: p.title, url: `/${locale}${path}`, markdown: md } : null;
+        return md ? { key: p.key, title: p.title, url: `/${locale}${path}`, markdown: md } : null;
       },
       CONCURRENCY,
     );
@@ -382,11 +404,12 @@ async function main() {
       continue;
     }
     writeLocale(locale, pages);
+    collectLatest(locale, pages);
   }
 
   writeFileSync(
     join(outDir, "manifest.json"),
-    JSON.stringify({ v: 1, generated: new Date().toISOString(), locales: report }),
+    JSON.stringify({ v: 1, generated: new Date().toISOString(), locales: report, latest }),
   );
 
   const total = report.reduce((a, r) => a + r.gzip, 0);

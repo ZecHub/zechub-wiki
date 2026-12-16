@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "最新文章",
     "hero": {
       "tagline": "用于学习、使用和构建 Zcash 的社区 wiki。",
       "openSource": "开源",

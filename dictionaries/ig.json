@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "Edemede ọhụrụ",
     "hero": {
       "tagline": "Wiki obodo maka ịmụ banyere Zcash, iji ya eme ihe na iji ya wuo ihe.",
       "openSource": "Koodu mepere emepe",

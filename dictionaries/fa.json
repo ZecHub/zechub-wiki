@@ -1529,6 +1529,7 @@
     }
   },
   "homeLanding": {
+    "latestArticles": "تازه‌ترین مقاله‌ها",
     "hero": {
       "tagline": "ویکی کامیونیتی برای یادگیری، استفاده و ساخت با Zcash.",
       "openSource": "متن‌باز",

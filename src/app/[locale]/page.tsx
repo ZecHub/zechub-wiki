@@ -4,6 +4,7 @@ import { genMetadata } from "@/lib/helpers";
 import { buildAlternates } from "@/lib/localeCoverage";
 import { routing } from "@/i18n/routing";
 import HomeClient from "./HomeClient";
+import LatestArticles from "@/components/Home/LatestArticles";
 
 // The homepage renders for every locale (localized homepages are verified to
 // serve for all locales), so it gets the same full reciprocal-hreflang set the
@@ -31,6 +32,11 @@ export async function generateMetadata({
   });
 }
 
-export default function Home() {
-  return <HomeClient />;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return (
+    <HomeClient>
+      <LatestArticles locale={locale} />
+    </HomeClient>
+  );
 }
