@@ -37,41 +37,61 @@ const cardStyles: Record<"filled" | "outline", CardStyle> = {
 };
 const homePageCards = "filled";
 
-function formatDate(iso: string): string {
-  try {
-    return new Date(iso + "T12:00:00Z").toLocaleDateString(undefined, {
-      day: "numeric",
-      month: "short",
-    });
-  } catch {
-    return iso;
-  }
+function formatDate(iso: string, locale?: string): string {
+  // timeZone UTC + noon anchor: the date is a calendar day, not an instant —
+  // reviewer finding: host-locale/host-TZ formatting shifted dates a day in
+  // e.g. Pacific/Auckland. Invalid dates format as "Invalid Date" without
+  // throwing, so validate instead of relying on try/catch.
+  const d = new Date(iso + "T12:00:00Z");
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(locale, {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
 }
 
 function ageInDays(iso: string): number {
-  return Math.round((Date.now() - new Date(iso + "T12:00:00Z").getTime()) / 86_400_000);
+  // Calendar-day difference against the UTC day, not elapsed ms — stable
+  // across a day boundary during SSR/hydration (reviewer MAJOR).
+  const then = Date.parse(iso + "T00:00:00Z");
+  if (Number.isNaN(then)) return -1;
+  const nowUtc = Math.floor(Date.now() / 86_400_000) * 86_400_000;
+  return Math.round((nowUtc - then) / 86_400_000);
 }
 
-function LatestCard({ article, styles }: { article: LatestArticle; styles: CardStyle }) {
+function isNewAtRender(article: LatestArticle): boolean {
+  // isNew was frozen in the manifest at build time (reviewer MAJOR: stale
+  // "New" badges on old deploys). Recompute from the same window at render.
   const days = ageInDays(article.firstCommit);
+  return days >= 0 && days <= NEW_WINDOW_DAYS;
+}
+const NEW_WINDOW_DAYS = 14;
+
+function LatestCard({ article, styles, locale }: { article: LatestArticle; styles: CardStyle; locale?: string }) {
+  const days = ageInDays(article.firstCommit);
+  const isNew = isNewAtRender(article);
   return (
     <Link
       href={article.path}
+      aria-labelledby={`latest-title-${article.path}`}
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
       <div className="mb-2 flex items-center gap-2 text-xs font-semibold">
         <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">
           {article.section}
         </span>
-        <span className="ml-auto font-medium text-slate-500 dark:text-slate-400">
-          {article.isNew ? (
+        <span className="ml-auto whitespace-nowrap font-medium text-slate-500 dark:text-slate-400">
+          {isNew ? (
             <b className="font-bold text-green-600 dark:text-green-400">New · </b>
           ) : null}
-          {formatDate(article.firstCommit)}
-          {article.isNew && days >= 0 ? ` · ${days}d` : ""}
+          {formatDate(article.firstCommit, locale)}
         </span>
       </div>
-      <h3 className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
+      <h3
+        id={`latest-title-${article.path}`}
+        className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100"
+      >
         {article.title}
       </h3>
       {article.excerpt ? (
@@ -113,6 +133,7 @@ export default function LatestArticles() {
             key={article.path}
             article={article}
             styles={cardStyles[homePageCards]}
+            locale={t?.locale}
           />
         ))}
       </div>

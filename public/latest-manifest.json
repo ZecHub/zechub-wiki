@@ -1,0 +1,366 @@
+{
+  "generatedAt": "2026-12-16",
+  "newWindowDays": 14,
+  "entries": [
+    {
+      "path": "/zcash-tech/post-quantum-designs",
+      "title": "Post-Quantum Designs",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-12-14",
+      "excerpt": "The site is explicit that it is research and analysis. Not every candidate is practically deployable, and trade-offs may shift as knowledge about discrete-logarithm vulnerabilities evolves.",
+      "key": "site/Zcash_Tech/Post_Quantum_Designs.md",
+      "isNew": true
+    },
+    {
+      "path": "/zcash-tech/nu8",
+      "title": "NU8, Explained Simply",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-12-12",
+      "excerpt": "Picture Zcash as a house with three doors. A large quantum computer could one day pick the old locks, because they rely on elliptic-curve math.",
+      "key": "site/Zcash_Tech/NU8.md",
+      "isNew": true
+    },
+    {
+      "path": "/start-here/shielded-zcash-explained-simply",
+      "title": "Shielded Zcash, Explained Simply",
+      "section": "Start Here",
+      "firstCommit": "2026-12-11",
+      "excerpt": "Every transaction on a transparent blockchain leaves a public record. Anyone can look up an address, see how much it holds, and trace where its funds came from and where they go next.",
+      "key": "site/Start_Here/Shielded_Zcash_Explained_Simply.md",
+      "isNew": true
+    },
+    {
+      "path": "/zcash-tech/bonsai",
+      "title": "Bonsai, Explained Simply",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-12-04",
+      "excerpt": "Every crypto payment carries a digital signature. It proves that the owner of the coins approved the payment.",
+      "key": "site/Zcash_Tech/Bonsai.md",
+      "isNew": true
+    },
+    {
+      "path": "/guides/zcash-cold-storage-cupcake-leekwallet",
+      "title": "Zcash cold storage with Cupcake and LeekWallet",
+      "section": "Guides",
+      "firstCommit": "2026-12-01",
+      "excerpt": "Cold storage keeps the keys that can spend your ZEC on a separate device. An online wallet checks your balance and prepares transactions.",
+      "key": "site/guides/Zcash_Cold_Storage_Cupcake_LeekWallet.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/orchard",
+      "title": "Orchard",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-27",
+      "excerpt": "A Sapling transaction is like a post office with two counters, one for parcels going out and one for parcels coming in. Nobody can look inside the parcels, but anyone in the queue can count how many people used each c…",
+      "key": "site/Zcash_Tech/Orchard.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/thus-spoke-zakura-local",
+      "title": "Thus Spoke Zakura (THS) — Local Regtest Development",
+      "section": "Guides",
+      "firstCommit": "2026-11-27",
+      "excerpt": "Thus Spoke Zakura (ths) is a disposable Zcash Regtest environment that runs Zakura, lightwalletd, and a wallet-backed dashboard. It is the fastest way to test wallets, applications, and protocol behaviour (including N…",
+      "key": "site/guides/Thus_Spoke_Zakura_Local.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/equihash",
+      "title": "Equihash",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-26",
+      "excerpt": "Imagine you are dealt about two million cards, each printed with a random 200-symbol pattern that depends on the block you want to mine. Your job is to find 512 cards whose patterns cancel out completely when you stac…",
+      "key": "site/Zcash_Tech/Equihash.md",
+      "isNew": false
+    },
+    {
+      "path": "/start-here/fungibility-explained-simply",
+      "title": "Fungibility, Explained Simply",
+      "section": "Start Here",
+      "firstCommit": "2026-11-24",
+      "excerpt": "In 1758 an English innkeeper named Miller took a banknote from a guest as payment. The note had been stolen from the mail.",
+      "key": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/oblivious-http",
+      "title": "Oblivious HTTP (OHTTP) in Zcash Wallets",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-23",
+      "excerpt": "A light wallet asks a server for compact blocks, tree states and fee information, and hands it finished transactions to broadcast. Your keys stay on your device and the server can't read shielded amounts or memos.",
+      "key": "site/Zcash_Tech/Oblivious_HTTP.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/frost-escrow",
+      "title": "FROST 2-of-3 Escrow",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-19",
+      "excerpt": "An escrow lets two people who don't trust each other trade: the buyer's money is locked until the deal is settled, and a neutral third party resolves disputes. With FROST this works on Zcash as an ordinary shielded tr…",
+      "key": "site/Zcash_Tech/FROST_Escrow.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/zcash-nixos",
+      "title": "Running Zcash Services on NixOS (zcash.nix)",
+      "section": "Guides",
+      "firstCommit": "2026-11-18",
+      "excerpt": "Versions pinned on main as of 18 November 2026. The project bumps them as upstream releases land (on 17 November alone: Zebra 7.1.0, Zakura 1.8.9, Zinder 0.16.4), so check packages/ for the current pins.",
+      "key": "site/guides/Zcash_NixOS.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/detecting-shielded-payments",
+      "title": "Detecting shielded payments: what scanning costs",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-17",
+      "excerpt": "With transparent addresses, a node can read the address on every output and build an index from address to outputs. Zebra exposes this through getaddressutxos and getaddresstxids.",
+      "key": "site/Zcash_Tech/Detecting_Shielded_Payments.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/zcash-agent-skills",
+      "title": "Zcash Agent Skills: Current Zcash Knowledge for AI Coding Agents",
+      "section": "Guides",
+      "firstCommit": "2026-11-15",
+      "excerpt": "The zcash- skills are written to work with whatever node or library a project uses. The ths- skills describe one repository, and the project tells agents to confirm their behaviour against that repository's own AGENTS…",
+      "key": "site/guides/Zcash_Agent_Skills.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/zinder",
+      "title": "Zinder Indexer",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-15",
+      "excerpt": "Light wallets never talk to a full node directly. They ask an indexer for compact blocks, tree states and transaction data (see Lightwallet Nodes).",
+      "key": "site/Zcash_Tech/Zinder.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/zcash-stack",
+      "title": "Zcash Stack: Run a Light Wallet Server on Kubernetes or Docker",
+      "section": "Guides",
+      "firstCommit": "2026-11-15",
+      "excerpt": "",
+      "key": "site/guides/Zcash_Stack.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/network-sustainability-mechanism",
+      "title": "Network Sustainability Mechanism (NSM)",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-14",
+      "excerpt": "Think of a savings jar next to the till. Every time a block is mined, 60% of the tips (fees) go into the jar instead of the miner's pocket.",
+      "key": "site/Zcash_Tech/Network_Sustainability_Mechanism.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/nu7",
+      "title": "NU7",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-14",
+      "excerpt": "In plain words: blocks now arrive every 25 seconds, the amount of new ZEC per day stays the same, part of every fee is saved for future miners, and the old Sprout pool is closed. Think of the chain as a train line.",
+      "key": "site/Zcash_Tech/NU7.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/outgoing-view-keys",
+      "title": "Outgoing Viewing Keys (OVKs)",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-11-05",
+      "excerpt": "Wallets built on zcashclientbackend select an OvkPolicy when they build a transaction: A convenience constructor creates a Custom policy from a single 32-byte value so that both the external and internal OVK are the s…",
+      "key": "site/Zcash_Tech/Outgoing_View_Keys.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/akash-network-zakura",
+      "title": "How to run Zakura on Akash Network",
+      "section": "Guides",
+      "firstCommit": "2026-11-03",
+      "excerpt": "Step-by-step path for a Zakura Zcash full node using the awesome-akash zcash-zakura template. Zakura is a consensus-compatible Zcash node (forked from Zebra) with faster sync, native pruning, and snapshot bootstrap.",
+      "key": "site/guides/Akash_Network_Zakura.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/thus-spoke-zakura-akash",
+      "title": "Thus Spoke Zakura on Akash (Regtest)",
+      "section": "Guides",
+      "firstCommit": "2026-11-03",
+      "excerpt": "Run the Thus Spoke Zakura v0.4.1 stack on Akash: Zakura Regtest, lightwalletd, and the wallet dashboard / HTTP API. Test coins have no value.",
+      "key": "site/guides/Thus_Spoke_Zakura_Akash.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/zcash-js",
+      "title": "Zcash JS Developer Guide",
+      "section": "Guides",
+      "firstCommit": "2026-10-30",
+      "excerpt": "Use Node.js 22.23.4 (the version pinned by the package). bash npm install @zcashlabs/zcash.js@0.1.1",
+      "key": "site/guides/Zcash_Js.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-use-cases/run-a-zec-fundraising-campaign",
+      "title": "Run a ZEC fundraising campaign",
+      "section": "Zcash Use Cases",
+      "firstCommit": "2026-10-29",
+      "excerpt": "If you're a US nonprofit, read Accept Private Donations as a US Nonprofit first for receipts and IRS forms. Most crypto fundraisers use a transparent address so donors can watch the total grow.",
+      "key": "site/Zcash_Use_Cases/Run_A_ZEC_Fundraising_Campaign.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-use-cases/donate-zec-and-claim-a-us-tax-deduction",
+      "title": "Donate ZEC and claim a US tax deduction",
+      "section": "Zcash Use Cases",
+      "firstCommit": "2026-10-28",
+      "excerpt": "If you run the charity, see Accept Private Donations as a US Nonprofit. A shielded gift keeps the amount, your address and the charity's balance off the public record.",
+      "key": "site/Zcash_Use_Cases/Donate_ZEC_And_Claim_A_US_Tax_Deduction.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-use-cases/where-to-donate-zec",
+      "title": "Where to donate ZEC",
+      "section": "Zcash Use Cases",
+      "firstCommit": "2026-10-27",
+      "excerpt": "If you run a nonprofit and want to accept ZEC, see Accept Private Donations as a US Nonprofit. When you send ZEC from a shielded wallet to a shielded address, the amount, the sender and the receiver all stay private.",
+      "key": "site/Zcash_Use_Cases/Where_To_Donate_ZEC.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-use-cases/accept-private-donations-as-a-us-nonprofit",
+      "title": "Accept private ZEC donations as a US nonprofit",
+      "section": "Zcash Use Cases",
+      "firstCommit": "2026-10-22",
+      "excerpt": "For individuals and creators, see Receive Donations Privately. Most crypto-donation services for US charities give you a transparent address, or convert the gift for you through one.",
+      "key": "site/Zcash_Use_Cases/Accept_Private_Donations_As_A_US_Nonprofit.md",
+      "isNew": false
+    },
+    {
+      "path": "/privacy-tools/nym-zcash-anonymity",
+      "title": "Nym Mixnet Anonymity for Zcash",
+      "section": "Privacy Tools",
+      "firstCommit": "2026-10-18",
+      "excerpt": "Zcash shielded pools hide amounts, senders, and receivers on-chain. They do not hide the network path between a wallet and the lightwallet server.",
+      "key": "site/Privacy_Tools/Nym_Zcash_Anonymity.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/nym-mixnet-wallet-setup",
+      "title": "Route Zcash Wallet Traffic Over the Nym Mixnet",
+      "section": "Guides",
+      "firstCommit": "2026-10-18",
+      "excerpt": "Zcash shielded transactions protect transaction data on-chain, but wallets still communicate over the internet. Network observers can potentially learn metadata such as your IP address, when your wallet connects, and…",
+      "key": "site/guides/Nym_Mixnet_Wallet_Setup.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/ledger-shielded-zec",
+      "title": "Ledger Shielded ZEC User Guide",
+      "section": "Guides",
+      "firstCommit": "2026-10-16",
+      "excerpt": "Zcash has two kinds of balance. Transparent ZEC (t1 addresses) works like Bitcoin: amounts and addresses are public.",
+      "key": "site/guides/Ledger_Shielded_ZEC.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/indexer-benchmark-zaino-vs-ztreamer",
+      "title": "Indexer Benchmark: Zaino vs Ztreamer",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-10-11",
+      "excerpt": "The two use different designs: Medians of three runs: Zaino is usable almost at once because it forwards requests to Zebra while it builds. Ztreamer serves nothing until its index is complete.",
+      "key": "site/Zcash_Tech/Indexer_Benchmark_Zaino_vs_Ztreamer.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/mining-and-staking-privacy",
+      "title": "Mining and staking privacy",
+      "section": "Guides",
+      "firstCommit": "2026-10-10",
+      "excerpt": "Your miner payout and your finalizer are not the same thing. The chain never links them.",
+      "key": "site/guides/Mining_and_Staking_Privacy.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/shielded-cold-signing",
+      "title": "Shielded Cold Signing",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-10-10",
+      "excerpt": "Shielding in Zcash involves moving funds from a public, transparent address into a private, shielded one, hiding transaction details using Zcash's privacy features. With a transparent Zcash transaction, information su…",
+      "key": "site/Zcash_Tech/Shielded_Cold_Signing.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/crosslink-feature-net",
+      "title": "Join the Crosslink Feature Net",
+      "section": "Guides",
+      "firstCommit": "2026-10-10",
+      "excerpt": "Crosslink is a proposal, not part of Zcash today. Shielded Labs' Crosslink FAQ says it \"would need to go through the standard Zcash governance process\" before it could reach mainnet.",
+      "key": "site/guides/Crosslink_Feature_Net.md",
+      "isNew": false
+    },
+    {
+      "path": "/using-zcash/shielded-newsletter",
+      "title": "Shielded Newsletter",
+      "section": "Using Zcash",
+      "firstCommit": "2026-10-08",
+      "excerpt": "A shielded newsletter is a series of shielded transactions. Each output pays a tiny amount to a recipient Unified Address and carries the next slice of the note in the memo field.",
+      "key": "site/Using_Zcash/Shielded_Newsletter.md",
+      "isNew": false
+    },
+    {
+      "path": "/zcash-tech/shielded-coinholder-voting",
+      "title": "Shielded Coinholder Voting",
+      "section": "Zcash Tech",
+      "firstCommit": "2026-10-08",
+      "excerpt": "What you'll take away: how a vote can be weighted by how much ZEC you hold, kept private, and still counted correctly, all without anyone learning how you voted or how much you own. Shielded coinholder voting lets Zca…",
+      "key": "site/Zcash_Tech/Shielded_Coinholder_Voting.md",
+      "isNew": false
+    },
+    {
+      "path": "/research/grayscale-zcash-etf-zcsh",
+      "title": "The Grayscale Zcash ETF (ZCSH)",
+      "section": "Research",
+      "firstCommit": "2026-09-28",
+      "excerpt": "run since 2017. Zcash is a protocol — it has no company, treasury or board that could issue a fund.",
+      "key": "site/Research/Grayscale_Zcash_ETF_ZCSH.md",
+      "isNew": false
+    },
+    {
+      "path": "/using-zcash/solana-zec-to-shielded",
+      "title": "Got ZEC on Solana? Move it to shielded Zcash",
+      "section": "Using Zcash",
+      "firstCommit": "2026-09-27",
+      "excerpt": "ZEC on Solana works like a casino chip. It prices like cash, and the casino — the NEAR OmniBridge — promises real banknotes (native ZEC) to anyone who returns the chip.",
+      "key": "site/Using_Zcash/Solana_ZEC_to_Shielded.md",
+      "isNew": false
+    },
+    {
+      "path": "/guides/zcash-node-rpc-and-indexing",
+      "title": "Practical Guide: Zcash Node RPC and Blockchain Indexing",
+      "section": "Guides",
+      "firstCommit": "2026-09-18",
+      "excerpt": "Port matrix and Compose project names: Z3 Stack and z3-contract.yaml. From a Z3 checkout, after ./scripts/regtest-init.sh and docker compose --env-file .env.regtest up -d: bash",
+      "key": "site/guides/Zcash_Node_RPC_and_Indexing.md",
+      "isNew": false
+    },
+    {
+      "path": "/using-zcash/centralized-swaps",
+      "title": "Centralized Swap Platforms",
+      "section": "Using Zcash",
+      "firstCommit": "2026-09-16",
+      "excerpt": "ZecHub does not endorse any particular exchange service, please do your own research. Each ### heading below is one card on https://zechub.wiki/using-zcash/centralizedswaps.",
+      "key": "site/Using_Zcash/Centralized_Swaps.md",
+      "isNew": false
+    },
+    {
+      "path": "/using-zcash/dex",
+      "title": "Decentralised Exchanges",
+      "section": "Using Zcash",
+      "firstCommit": "2026-09-16",
+      "excerpt": "ZecHub does not endorse any particular Decentralised Exchange service, please do your own research. Each ### heading below is one card on https://zechub.wiki/dex.",
+      "key": "site/Using_Zcash/DEX.md",
+      "isNew": false
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -139,6 +140,27 @@ function collectFirstSeenDates() {
     warn(`no git checkout at ${CONTENT_DIR} — set CONTENT_DIR. Skipping.`);
     return null;
   }
+  // Reviewer MAJOR: a shallow clone (CI depth=1 checkout, tarball-extracted
+  // dir) passes the .git check but treats the boundary as root, so existing
+  // pages surface as "added" on the boundary date — old pages would look
+  // brand-new. Refuse shallow history outright.
+  try {
+    const shallow = execFileSync(
+      "git",
+      ["-C", CONTENT_DIR, "rev-parse", "--is-shallow-repository"],
+      { encoding: "utf8" },
+    ).trim();
+    if (shallow === "true") {
+      warn(
+        `${CONTENT_DIR} is a SHALLOW clone — first-seen dates would be wrong. ` +
+          `Run 'git fetch --unshallow' or set CONTENT_DIR to a full checkout. Skipping.`,
+      );
+      return null;
+    }
+  } catch (err) {
+    warn(`git rev-parse failed: ${err.message}. Skipping.`);
+    return null;
+  }
   // --diff-filter=A adds only; --format=%as is the author date (yyyy-mm-dd).
   // Newest commits print first, so the FIRST occurrence of a path in the
   // output is that path's oldest (original) commit date. Renames surface as
@@ -207,16 +229,25 @@ function writeEmptyManifest() {
 
 function main() {
   const firstSeen = collectFirstSeenDates();
+  // Payload: real entries when history exists; a valid EMPTY manifest
+  // otherwise (reviewer BLOCKER — CI/fork builds import this statically).
+  const payload = firstSeen && firstSeen.size > 0 ? buildPayload(firstSeen) : {
+    generatedAt: new Date().toISOString().slice(0, 10),
+    newWindowDays: NEW_DAYS,
+    entries: [],
+  };
   if (!firstSeen || firstSeen.size === 0) {
-    // CI/fork builds import the manifest statically — an ABSENT file breaks
-    // compilation (reviewer BLOCKER). Emit a valid empty manifest instead:
-    // same "no block" degrade, but the build stays green.
     warn("no page history available — writing EMPTY manifest (no block, buildable).");
-    writeEmptyManifest();
-    return;
   }
-
-  // Titles: the English menu-titles manifest, same file the site menu reads.
+  writeOut(payload);
+  if (payload.entries.length === 0) {
+    info("wrote EMPTY manifest (no history available) — buildable, no block shown.");
+  } else {
+    info(`wrote ${payload.entries.length} entries to ${OUT_PATH} in ${Date.now() - t0}ms`);
+  }
+}
+// Titles: the English menu-titles manifest, same file the site menu reads.
+function buildPayload(firstSeen) {
   const titlesPath = join(
     CONTENT_DIR,
     "translation",
@@ -282,7 +313,7 @@ function main() {
 
   entries.sort((a, b) => b.firstCommit.localeCompare(a.firstCommit));
   const cutoff = Date.now() - NEW_DAYS * 86400_000;
-  const out = {
+  return {
     generatedAt: new Date().toISOString().slice(0, 10),
     newWindowDays: NEW_DAYS,
     entries: entries.slice(0, MAX_ENTRIES).map((e) => ({
@@ -290,34 +321,17 @@ function main() {
       isNew: new Date(e.firstCommit + "T12:00:00Z").getTime() >= cutoff,
     })),
   };
+}
 
+function writeOut(payload) {
   mkdirSync(dirname(OUT_PATH), { recursive: true });
-  // Never serve a stale file after a failed write; but never leave the tree
-  // WITHOUT a manifest either — CI/fork builds import it statically, so an
-  // absent file breaks compilation (reviewer finding: BLOCKER). On failure
-  // to compute real entries we still emit a valid empty manifest, which the
-  // UI renders as "no block" (same degrade as before, but buildable).
+  // Atomic write (reviewer MAJOR): a plain writeFileSync can leave a half
+  // written file on crash. Write temp, rm old, rename — on POSIX rename is
+  // atomic; rmSync first keeps Windows (no rename-over-existing) happy.
+  const tmpPath = OUT_PATH + ".tmp";
+  writeFileSync(tmpPath, JSON.stringify(payload, null, 2) + "\n");
   rmSync(OUT_PATH, { force: true });
-  writeFileSync(
-    OUT_PATH,
-    JSON.stringify(
-      out ?? {
-        generatedAt: new Date().toISOString().slice(0, 10),
-        newWindowDays: NEW_DAYS,
-        entries: [],
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  if (!out) {
-    info("wrote EMPTY manifest (no history available) — buildable, no block shown.");
-  } else {
-    info(
-      `wrote ${out.entries.length} entries (${entries.length} total pages seen) ` +
-        `to ${OUT_PATH} in ${Date.now() - t0}ms`,
-    );
-  }
+  renameSync(tmpPath, OUT_PATH);
 }
 
 main();
