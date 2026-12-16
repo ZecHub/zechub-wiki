@@ -254,8 +254,11 @@ describe("/api/payment-request-uri/zcash-price-feed", () => {
     const payment = { address: TEST_T_ADDRESS, amount: data.amount };
     expect(formatZecAmount(data.amount)).toBe("0.03333333");
     expect(validateZip321Payment(payment).valid).toBe(true);
-    // Round-trip the URI so the amount is matched exactly, not as a prefix.
-    const [parsed] = parseZip321Uri(buildZip321Uri([payment]));
+    // The raw URI must carry the canonical string itself (parsing would
+    // normalize e.g. "0.033333330"), and it must round-trip unchanged.
+    const uri = buildZip321Uri([payment]);
+    expect(uri).toMatch(/[?&]amount=0\.03333333(?:&|$)/);
+    const [parsed] = parseZip321Uri(uri);
     expect(parsed.amount).toBe("0.03333333");
   });
 
