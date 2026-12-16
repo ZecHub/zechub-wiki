@@ -25,7 +25,9 @@ describe("GET /api/cipherscan/block/[id]", () => {
     for (const height of [null, "", false, -1]) {
       fetchMock.mockResolvedValueOnce(
         new Response(
-          JSON.stringify({ height, hash: validHash, timestamp: 1700000000 }),
+          JSON.stringify({
+            data: { height, hash: validHash, timestamp: 1700000000 },
+          }),
           { status: 200 },
         ),
       );
@@ -39,10 +41,13 @@ describe("GET /api/cipherscan/block/[id]", () => {
     fetchMock.mockResolvedValueOnce(
       new Response(
         JSON.stringify({
-          height: 2000000,
-          hash: validHash.toLowerCase(),
-          timestamp: 1700000000,
-          confirmations: 42,
+          data: {
+            height: "2000000",
+            hash: validHash.toLowerCase(),
+            timestamp: "1700000000",
+            confirmations: 42,
+            transactions: [{ txid: "unused" }],
+          },
         }),
         { status: 200 },
       ),
@@ -50,7 +55,10 @@ describe("GET /api/cipherscan/block/[id]", () => {
     const res = await GET({} as never, params(validHash));
     expect(res.status).toBe(200);
     expect(fetchMock.mock.calls[0][0]).toBe(
-      `https://api.mainnet.cipherscan.app/api/block/${validHash.toLowerCase()}`,
+      `https://api.zecblock.com/v1/blocks/${validHash.toLowerCase()}`,
+    );
+    expect(res.headers.get("Cache-Control")).toBe(
+      "public, s-maxage=120, stale-while-revalidate=600",
     );
     expect(await res.json()).toEqual({
       height: 2000000,
@@ -65,10 +73,12 @@ describe("GET /api/cipherscan/block/[id]", () => {
     fetchMock.mockResolvedValueOnce(
       new Response(
         JSON.stringify({
-          height: 0,
-          hash: genesisHash,
-          timestamp: 1477641360,
-          confirmations: 100,
+          data: {
+            height: 0,
+            hash: genesisHash,
+            timestamp: 1477641360,
+            confirmations: 100,
+          },
         }),
         { status: 200 },
       ),
@@ -81,5 +91,23 @@ describe("GET /api/cipherscan/block/[id]", () => {
       timestamp: 1477641360,
       confirmations: 100,
     });
+  });
+
+  it("keeps a missing block distinct from a timeout", async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
+    expect((await GET({} as never, params("456"))).status).toBe(404);
+
+    fetchMock.mockRejectedValueOnce(new DOMException("Timed out", "TimeoutError"));
+    expect((await GET({} as never, params("456"))).status).toBe(502);
+  });
+
+  it("rejects missing data and blocks belonging to a different lookup", async () => {
+    const block = { height: "123", hash: "b".repeat(64), timestamp: "1700000000" };
+    for (const id of ["456", "a".repeat(64)]) {
+      fetchMock.mockResolvedValueOnce(Response.json({ data: block }));
+      expect((await GET({} as never, params(id))).status).toBe(502);
+    }
+    fetchMock.mockResolvedValueOnce(Response.json({ data: null }));
+    expect((await GET({} as never, params("123"))).status).toBe(502);
   });
 });
