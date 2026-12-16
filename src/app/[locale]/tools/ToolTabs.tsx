@@ -106,7 +106,7 @@ const TABS: Tab[] = [
     id: "block-time",
     label: "Block Time",
     shortLabel: "Time",
-    badge: "CipherScan",
+    badge: "ZecBlock",
     title: "Block Time",
     subtitle: "Convert a Zcash block height or hash into your local timezone",
   },

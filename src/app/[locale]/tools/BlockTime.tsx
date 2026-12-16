@@ -97,7 +97,7 @@ export default function BlockTime() {
     <form onSubmit={lookup} className="space-y-5">
       <div className="rounded-xl bg-[#F4B728]/5 border border-[#F4B728]/10 px-4 py-3 text-sm text-zinc-500 dark:text-[#7a8a9e]">
         Looks up a Zcash block header time from{" "}
-        <span className="font-mono text-[#F4B728]">CipherScan</span> and converts
+        <span className="font-mono text-[#F4B728]">ZecBlock</span> and converts
         the Unix timestamp into your current timezone
         {zone !== "local" ? (
           <>
@@ -150,12 +150,12 @@ export default function BlockTime() {
             <Row label="Confirmations" value={result.confirmations.toLocaleString()} />
           )}
           <a
-            href={`https://cipherscan.app/block/${result.hash}`}
+            href={`https://zecblock.com/block/${result.hash}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block pt-1 text-sm font-semibold text-[#F4B728] hover:underline"
           >
-            View on CipherScan
+            View on ZecBlock
           </a>
         </div>
       )}
