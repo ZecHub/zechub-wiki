@@ -19,6 +19,24 @@ import {
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
 
+// Same card language as Start Here / More to Explore (Home.tsx cardStyles):
+// filled look + its hover, shared verbatim so the sections can't drift apart.
+type CardStyle = {
+  base: string;
+  hover: string;
+};
+const cardStyles: Record<"filled" | "outline", CardStyle> = {
+  filled: {
+    base: "rounded-xl bg-slate-100 dark:bg-slate-800/60",
+    hover: "transition-colors hover:bg-slate-200/70 dark:hover:bg-slate-800",
+  },
+  outline: {
+    base: "rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-800/30",
+    hover: "transition-colors hover:border-brand",
+  },
+};
+const homePageCards = "filled";
+
 function formatDate(iso: string): string {
   try {
     return new Date(iso + "T12:00:00Z").toLocaleDateString(undefined, {
@@ -34,18 +52,13 @@ function ageInDays(iso: string): number {
   return Math.round((Date.now() - new Date(iso + "T12:00:00Z").getTime()) / 86_400_000);
 }
 
-function LatestCard({ article }: { article: LatestArticle }) {
+function LatestCard({ article, styles }: { article: LatestArticle; styles: CardStyle }) {
   const days = ageInDays(article.firstCommit);
   return (
     <Link
       href={article.path}
-      className={`group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-brand ${focusRing}`}
+      className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
-      {/* brand accent bar, matches the FEATURED cards' icon badge tone */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-brand to-purple-500"
-      />
       <div className="mb-2 flex items-center gap-2 text-xs font-semibold">
         <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">
           {article.section}
@@ -96,7 +109,11 @@ export default function LatestArticles() {
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((article) => (
-          <LatestCard key={article.path} article={article} />
+          <LatestCard
+            key={article.path}
+            article={article}
+            styles={cardStyles[homePageCards]}
+          />
         ))}
       </div>
     </div>
