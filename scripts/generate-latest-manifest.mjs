@@ -104,6 +104,19 @@ function keyToWikiPath(key) {
 }
 
 /** First ~2 sentences of prose from a page, markdown stripped. Best-effort. */
+/**
+ * True when `headingLine` sits within the first ~15 lines of the body and
+ * right after the page's H1 — i.e. it IS the localized summary heading
+ * ("## In breve"), not some deep section heading further down.
+ */
+function isNearTopHeading(body, headingLine) {
+  const lines = body.split("\n").slice(0, 15);
+  const idx = lines.indexOf(headingLine);
+  if (idx < 0) return false;
+  const h1 = lines.findIndex((l) => /^#\s/.test(l.trim()));
+  return idx > h1 && idx - h1 <= 3;
+}
+
 function extractExcerpt(md) {
   const body = md.replace(/^---\n[\s\S]*?\n---/, ""); // frontmatter
   const lines = body.split("\n");
@@ -139,7 +152,13 @@ function extractExcerpt(md) {
   // those read far better in a card than whichever prose line comes first.
   const tldrLine = body
     .split("\n")
-    .find((l) => /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()));
+    .find((l) =>
+      // TL;DR is the English convention; translated pages localize the
+      // heading (it: "In breve", fr: "En bref", de: "Kurzfassung"…), and a
+      // prose-only fallback misses their list-form summaries entirely.
+      /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()) ||
+      /^#{1,3}\s*.{0,40}$/.test(l.trim()) && isNearTopHeading(body, l),
+    );
   if (tldrLine) {
     const after = body.slice(body.indexOf(tldrLine) + tldrLine.length);
     const fromTldr = extractExcerpt("__skip__\n\n" + after);
