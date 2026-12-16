@@ -143,8 +143,11 @@ function extractExcerpt(md, opts = {}) {
     if (/^<[^>]+>/.test(t)) continue;
     if (!includeLists && /^[>|![*\-+]/.test(t)) continue;
     else if (includeLists && /^[>|!]/.test(t)) continue;
-    // In summary-tail mode a bullet marker is formatting, not content.
-    const clean = includeLists ? t.replace(/^[-*+]\s+/, "") : t;
+    // In summary-tail mode a bullet marker is formatting, not content
+    // (task boxes and numbered lists included).
+    const clean = includeLists
+      ? t.replace(/^[-*+]\s+(\[[ xX]\]\s+)?/, "").replace(/^\d+[.)]\s+/, "")
+      : t;
     if (/^\{/.test(t) || /<\/?[A-Z]/.test(t)) continue;
     if (/^__skip__$/.test(clean)) continue;
     if (prose.push(clean) >= 3) break;
@@ -156,7 +159,9 @@ function extractExcerpt(md, opts = {}) {
     .replace(/[*_`~]/g, "") // inline emphasis/code
     .replace(/\s+/g, " ")
     .trim();
-  if (!text) return "";
+  // NOTE: no early empty return — a bullet-only summary page (heading +
+  // list, no prose paragraphs) still reaches the TL;DR/summary extraction
+  // below; returning "" here would discard its readable summary.
   const firstSentences = (src) => {
     const s = src.split(/(?<=[.!?])\s+/);
     const out = s.slice(0, 2).join(" ");
@@ -170,7 +175,10 @@ function extractExcerpt(md, opts = {}) {
     .find((l) => /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()));
   // Priority 2: a LOCALIZED summary heading — same role, translated
   // (it: "In breve", fr: "En bref", de: "Kurzfassung"…) — only when no
-  // explicit one exists, so English pages keep their upstream excerpts.
+  // explicit one exists anywhere in the page. Note this fallback can also
+  // fire on English pages without TL;DR/Summary; that is intended (their
+  // localized equivalents get the same treatment) and explicit headings
+  // always win.
   if (!tldrLine) {
     tldrLine = headLines
       .find((l) => /^#{1,3}\s*.{0,40}$/.test(l.trim()) && isNearTopHeading(body, l));
@@ -182,7 +190,7 @@ function extractExcerpt(md, opts = {}) {
     });
     if (fromTldr) return firstSentences(fromTldr);
   }
-  return firstSentences(text);
+  return text ? firstSentences(text) : "";
 }
 
 // ---- git history: first-commit date per content page -------------------------
@@ -394,13 +402,32 @@ function buildPayload(firstSeen) {
       /* file deleted since; still list it with no excerpt */
     }
 
-    // Localized title + excerpt for the locales that carry this page. The
-    // manifest key is site-relative WITHOUT the "site/" prefix; translation
-    // bodies live at translations/<locale>/site/<key> and mirror the EN path.
+    entries.push({
+      path: slugPath,
+      // menu-titles keys are site-relative WITHOUT the "site/" prefix;
+      // git-history keys carry it.
+      title: title || parts.file.replace(/\.md$/i, "").replace(/_/g, " "),
+      section: humanize(parts.category),
+      firstCommit: date,
+      excerpt,
+      key, // manifest key, for consumers that want the raw identity
+    });
+  }
+
+  entries.sort((a, b) => b.firstCommit.localeCompare(a.firstCommit));
+
+  // Per-locale title/excerpt, computed AFTER the date sort so the localized
+  // slice is exactly the newest I18N_MAX_ENTRIES — the cards the home block
+  // actually renders. Git-log order is commit/author-date order and can
+  // disagree with firstCommit; deciding inside the collection loop would
+  // localize the wrong pages (round-2 reviewer finding, Orchard case).
+  for (const entry of entries.slice(0, I18N_MAX_ENTRIES)) {
+    const key = entry.key;
+    const parts = splitKey(key);
+    if (!parts) continue;
     const manifestKey = parts.category + "/" + parts.file;
     const i18n = {};
-    const doI18n = entries.length < I18N_MAX_ENTRIES;
-    for (const locale of doI18n ? LATEST_LOCALES : []) {
+    for (const locale of LATEST_LOCALES) {
       const lt = localeTitles[locale]?.[manifestKey];
       let lexcerpt;
       try {
@@ -422,21 +449,10 @@ function buildPayload(firstSeen) {
         if (lexcerpt !== undefined) i18n[locale].excerpt = lexcerpt;
       }
     }
-
-    entries.push({
-      path: slugPath,
-      // menu-titles keys are site-relative WITHOUT the "site/" prefix;
-      // git-history keys carry it.
-      title: title || parts.file.replace(/\.md$/i, "").replace(/_/g, " "),
-      section: humanize(parts.category),
-      firstCommit: date,
-      excerpt,
-      key, // manifest key, for consumers that want the raw identity
-      ...(Object.keys(i18n).length > 0 ? { i18n } : {}),
-    });
+    if (Object.keys(i18n).length > 0) entry.i18n = i18n;
   }
 
-  entries.sort((a, b) => b.firstCommit.localeCompare(a.firstCommit));
+
   const cutoff = Date.now() - NEW_DAYS * 86400_000;
   return {
     generatedAt: new Date().toISOString().slice(0, 10),
@@ -450,8 +466,8 @@ function buildPayload(firstSeen) {
 
 function writeOut(payload) {
   mkdirSync(dirname(OUT_PATH), { recursive: true });
-  // Atomic write (reviewer MAJOR): a plain writeFileSync can leave a half
-  // written file on crash. Write temp, rm old, rename — on POSIX rename is
+  // Atomic write: a plain writeFileSync can leave a half-written file on
+  // crash. Write temp, rm old, rename — on POSIX rename is
   // atomic; rmSync first keeps Windows (no rename-over-existing) happy.
   const tmpPath = OUT_PATH + ".tmp";
   writeFileSync(tmpPath, JSON.stringify(payload, null, 2) + "\n");
