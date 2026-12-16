@@ -181,12 +181,38 @@ function collectFirstSeenDates() {
   return firstSeen;
 }
 
+// ---- empty-manifest fallback (reviewer BLOCKER fix) ------------------------
+// CI, forks and Vercel previews import public/latest-manifest.json statically;
+// an absent file fails compilation before getLatestArticles() can answer null.
+// When no content history is available we write a valid EMPTY manifest so the
+// build stays green and the home page degrades to "no block" as documented.
+
+function writeEmptyManifest() {
+  mkdirSync(dirname(OUT_PATH), { recursive: true });
+  writeFileSync(
+    OUT_PATH,
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString().slice(0, 10),
+        newWindowDays: NEW_DAYS,
+        entries: [],
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
+
 // ---- main ---------------------------------------------------------------------
 
 function main() {
   const firstSeen = collectFirstSeenDates();
   if (!firstSeen || firstSeen.size === 0) {
-    warn("no page history available — writing nothing (degrades to no block).");
+    // CI/fork builds import the manifest statically — an ABSENT file breaks
+    // compilation (reviewer BLOCKER). Emit a valid empty manifest instead:
+    // same "no block" degrade, but the build stays green.
+    warn("no page history available — writing EMPTY manifest (no block, buildable).");
+    writeEmptyManifest();
     return;
   }
 
@@ -266,13 +292,32 @@ function main() {
   };
 
   mkdirSync(dirname(OUT_PATH), { recursive: true });
-  // Never serve a stale file after a failed write.
+  // Never serve a stale file after a failed write; but never leave the tree
+  // WITHOUT a manifest either — CI/fork builds import it statically, so an
+  // absent file breaks compilation (reviewer finding: BLOCKER). On failure
+  // to compute real entries we still emit a valid empty manifest, which the
+  // UI renders as "no block" (same degrade as before, but buildable).
   rmSync(OUT_PATH, { force: true });
-  writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + "\n");
-  info(
-    `wrote ${out.entries.length} entries (${entries.length} total pages seen) ` +
-      `to ${OUT_PATH} in ${Date.now() - t0}ms`,
+  writeFileSync(
+    OUT_PATH,
+    JSON.stringify(
+      out ?? {
+        generatedAt: new Date().toISOString().slice(0, 10),
+        newWindowDays: NEW_DAYS,
+        entries: [],
+      },
+      null,
+      2,
+    ) + "\n",
   );
+  if (!out) {
+    info("wrote EMPTY manifest (no history available) — buildable, no block shown.");
+  } else {
+    info(
+      `wrote ${out.entries.length} entries (${entries.length} total pages seen) ` +
+        `to ${OUT_PATH} in ${Date.now() - t0}ms`,
+    );
+  }
 }
 
 main();
