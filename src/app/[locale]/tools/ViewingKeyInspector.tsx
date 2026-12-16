@@ -1,13 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { KeyRound } from 'lucide-react';
 import { inspectViewingKey, ViewingKeyError, type KeyInspection } from '@/lib/zip316/viewingKey';
+import { Modal } from './zcash-payment-widget/PaymentRequestWidgetCodeSnippet';
 
 /*
  * VIEWING KEY INSPECTOR
  * Decodes a Unified Full/Incoming Viewing Key (ZIP 316) or a Sapling extended
  * full viewing key (ZIP 32) locally and explains what a holder of it can see.
  * Nothing is sent over the network.
+ *
+ * Like the Payment Request widget's snippet, the inspector opens in a modal so a
+ * long key can never widen the /tools page. Opening the tool (a click or a
+ * `?tool=viewing-key` link) opens the modal; closing it drops the pasted key.
  */
 
 const ITEM_META: Record<string, { icon: string; accent: string; text: string }> = {
@@ -39,6 +45,64 @@ const BADGE_CLASS =
   'text-[10px] font-bold uppercase tracking-wider bg-brand/10 border border-brand/15 text-brand dark:text-brand-soft px-2.5 py-1 rounded';
 
 export default function ViewingKeyInspector() {
+  const [open, setOpen] = useState(true);
+  const openButton = useRef<HTMLButtonElement>(null);
+
+  // The tool can open straight into the modal (a deep link), so there may be
+  // no opener to return focus to: always land on the Open button instead.
+  useEffect(() => {
+    if (!open) openButton.current?.focus();
+  }, [open]);
+
+  return (
+    <div className="w-full space-y-4">
+      <div className="rounded-xl bg-brand/5 border border-brand/10 px-5 py-4">
+        <p className="text-sm text-zinc-500 dark:text-[#7a8a9e] leading-relaxed">
+          <span className="font-bold text-brand dark:text-brand-soft">Viewing keys</span> let an auditor,
+          accountant or block explorer see your shielded transactions without being able to spend. Paste one
+          to check which pools it covers and exactly what it reveals before you share it.
+        </p>
+        <p className="text-xs text-zinc-400 dark:text-[#5a6a7e] mt-2 font-mono">
+          Supports: uview / uivk (ZIP 316) · uvf / uvi (ZIP 316 rev 2) · zxviews (ZIP 32)
+        </p>
+      </div>
+
+      <button
+        ref={openButton}
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-linear-to-r from-brand to-brand-hover shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+      >
+        <KeyRound aria-hidden="true" className="h-4 w-4" />
+        Open the inspector
+      </button>
+
+      <Modal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        label="Viewing Key Inspector"
+        className="sm:max-w-2xl max-sm:p-5 [&>button]:absolute [&>button]:top-5 [&>button]:right-6 dark:bg-slate-900 dark:text-slate-200 dark:shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.1)] dark:[&>button]:text-slate-400 dark:[&>button:hover]:text-white"
+      >
+        <div className="mb-4 pr-8">
+          <span className="inline-block text-[11px] font-medium uppercase tracking-[0.1em] text-brand dark:text-brand-soft bg-brand/10 border border-brand/30 px-2 py-1 rounded mb-2">
+            ZIP-316
+          </span>
+          <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-white leading-tight">
+            Viewing Key Inspector
+          </h3>
+        </div>
+        {/* Internal scroll: the dialog never grows past the viewport, and a key
+            with no break points wraps instead of widening anything. */}
+        <div className="max-h-[calc(100dvh-14rem)] overflow-y-auto overflow-x-hidden overscroll-contain [overflow-wrap:anywhere] -mx-1 px-1 pb-1">
+          <Inspector />
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+function Inspector() {
   const [input, setInput] = useState('');
   const [result, setResult] = useState<KeyInspection | null>(null);
   const [error, setError] = useState<{ message: string; danger: boolean } | null>(null);
@@ -108,16 +172,9 @@ export default function ViewingKeyInspector() {
       )}
 
       {!input && (
-        <div className="rounded-xl bg-brand/5 border border-brand/10 px-5 py-4">
-          <p className="text-sm text-zinc-500 dark:text-[#5a6a7e] leading-relaxed">
-            <span className="font-bold text-brand dark:text-brand-soft">Viewing keys</span> let an auditor,
-            accountant or block explorer see your shielded transactions without being able to spend. Paste one
-            to check which pools it covers and exactly what it reveals before you share it.
-          </p>
-          <p className="text-xs text-zinc-400 dark:text-[#3d4e60] mt-2 font-mono">
-            Supports: uview / uivk (ZIP 316) · uvf / uvi (ZIP 316 rev 2) · zxviews (ZIP 32)
-          </p>
-        </div>
+        <p className="ml-1 text-xs text-zinc-400 dark:text-[#5a6a7e] font-mono">
+          Supports: uview / uivk (ZIP 316) · uvf / uvi (ZIP 316 rev 2) · zxviews (ZIP 32)
+        </p>
       )}
 
       {result && (
