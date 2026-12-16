@@ -1579,7 +1579,7 @@
     },
     "latest": {
       "title": "最新文章",
-      "subtitle": "来自社区的最新内容 — 根据维基的 git 历史自动添加。"
+      "subtitle": "来自社区的最新内容"
     },
     "videos": {
       "title": "观看",

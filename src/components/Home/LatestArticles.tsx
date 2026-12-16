@@ -90,10 +90,7 @@ export default function LatestArticles() {
     <div>
       <SectionHeaderLite
         title={t?.homeLanding?.latest?.title ?? "Latest articles"}
-        subtitle={
-          t?.homeLanding?.latest?.subtitle ??
-          "Fresh from the community — added automatically from the wiki's git history."
-        }
+        subtitle={t?.homeLanding?.latest?.subtitle ?? "Fresh from the community"}
         // "as of" keeps an evergreen page honest when deploys lag
         caption={generatedAt ? `updated ${formatDate(generatedAt)}` : undefined}
       />
@@ -116,8 +113,8 @@ function SectionHeaderLite({
   caption?: string;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+    <div className="mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 md:text-3xl">
         {title}
       </h2>
       {subtitle ? (
