@@ -301,6 +301,10 @@
       "title": "Start Here",
       "subtitle": "New to Zcash? Begin with these four."
     },
+    "latest": {
+      "title": "Latest articles",
+      "subtitle": "Fresh from the community."
+    },
     "videos": {
       "title": "Watch",
       "pinnedDescription": "A short path for newcomers, in order.",

@@ -1577,6 +1577,10 @@
       "title": "Inizia da qui",
       "subtitle": "Sei nuovo in Zcash? Inizia con questi quattro."
     },
+    "latest": {
+      "title": "Articoli recenti",
+      "subtitle": "Freschi dalla comunità."
+    },
     "videos": {
       "title": "Guarda",
       "pinnedDescription": "Un breve percorso per i nuovi arrivati, in ordine.",

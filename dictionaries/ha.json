@@ -574,6 +574,10 @@
       "maxSupplyAria": "{percentage}% na mafi girman adadin kuɗin da za a taɓa fitarwa, wato miliyan 21",
       "shieldedShare": "{percentage}% na kuɗin da ke yawo",
       "latestBlock": "Sabon tubalin bayanai a babban hanyar sadarwar Zcash"
+    },
+    "latest": {
+      "title": "Sabuwar labarai",
+      "subtitle": "Sababu daga al'umma."
     }
   },
   "home": {

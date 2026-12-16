@@ -1577,6 +1577,10 @@
       "title": "Commencez ici",
       "subtitle": "Vous découvrez Zcash ? Commencez par ces quatre éléments."
     },
+    "latest": {
+      "title": "Articles récents",
+      "subtitle": "Tout frais de la communauté."
+    },
     "videos": {
       "title": "Regarder",
       "pinnedDescription": "Un parcours court, dans l’ordre, pour les nouveaux arrivants.",

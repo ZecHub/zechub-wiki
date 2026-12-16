@@ -1577,6 +1577,10 @@
       "title": "从这里开始",
       "subtitle": "初次接触 Zcash？从这 4 项开始。"
     },
+    "latest": {
+      "title": "最新文章",
+      "subtitle": "来自社区的新内容"
+    },
     "videos": {
       "title": "观看",
       "pinnedDescription": "按顺序为新用户提供的简短路径。",

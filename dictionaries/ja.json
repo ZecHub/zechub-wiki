@@ -1577,6 +1577,10 @@
       "title": "ここから始める",
       "subtitle": "Zcashは初めてですか？まずはこの4つから始めましょう。"
     },
+    "latest": {
+      "title": "最新の記事",
+      "subtitle": "コミュニティの新着"
+    },
     "videos": {
       "title": "見る",
       "pinnedDescription": "初心者向けの短い手順を順番に紹介します。",

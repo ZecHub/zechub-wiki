@@ -1577,6 +1577,10 @@
       "title": "Anza Hapa",
       "subtitle": "Je, wewe ni mgeni kwenye Zcash? Anza na hivi vinne."
     },
+    "latest": {
+      "title": "Makala mpya",
+      "subtitle": "Mpya kutoka kwa jamii."
+    },
     "videos": {
       "title": "Tazama",
       "pinnedDescription": "Mfululizo mfupi uliopangwa kwa wanaoanza.",

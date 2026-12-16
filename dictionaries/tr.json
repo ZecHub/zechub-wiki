@@ -1591,6 +1591,10 @@
       "title": "Buradan Başlayın",
       "subtitle": "Zcash'e yeni misiniz? Bu dört başlıkla başlayın."
     },
+    "latest": {
+      "title": "Son makaleler",
+      "subtitle": "Topluluktan taze içerik."
+    },
     "videos": {
       "title": "İzle",
       "pinnedDescription": "Yeni başlayanlar için sırayla kısa bir yol.",
