@@ -67,8 +67,8 @@ function ageInDays(iso: string): number {
 }
 
 function isNewAtRender(article: LocalizedLatestArticle): boolean {
-  // isNew was frozen in the manifest at build time (reviewer MAJOR: stale
-  // "New" badges on old deploys). Recompute from the same window at render.
+  // isNew is frozen in the manifest at build time and goes stale on old
+  // deploys; recompute from the same window at render instead.
   const days = ageInDays(article.firstCommit);
   return days >= 0 && days <= NEW_WINDOW_DAYS;
 }
