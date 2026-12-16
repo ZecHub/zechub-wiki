@@ -537,10 +537,6 @@ const Home = () => {
       </section>
 
       {/* 1c. Video path for newcomers */}
-      <div className={wrap}>
-        <hr className="border-slate-200 dark:border-slate-800" />
-      </div>
-
       <section id="videos" className={`${wrap} py-16 md:py-20`}>
         <VideoStrip />
       </section>
