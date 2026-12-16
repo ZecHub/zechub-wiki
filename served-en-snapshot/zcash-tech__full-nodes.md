@@ -29,7 +29,13 @@ Sync speeds and snapshot times for Zakura are the project's own figures, not ind
 
 Zebra and Zakura releases stop running on mainnet at an end-of-support block height built into each release (as little as four days and at most eight weeks after release for Zebra 7.x and 8.0), so a version number copied from a guide goes out of date: install the newest release and upgrade again before it stops.
 
-> **NU7 upgrade:** NU7 activated on mainnet on November 6, 2026 at block height 3,543,405, and Zebra 7.0.0 and later releases support it. Mainnet nodes must run a version that supports NU7 to follow the consensus chain. Zebra 7 also moves its database from format v28 to v29 on first start, without a resync, but Zebra 6.x cannot read v29, so downgrading means a full resync. Back up the `state/v28` directory before upgrading. Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current version.
+> **NU8 upgrade:** NU8 activates on Mainnet at block **3,685,000** (around 03:22 UTC on 17 December 2026). Zebra 8.0.0 and later support it. Mainnet nodes must run a version that supports NU8 to follow the consensus chain after that height.
+>
+> NU8 adds V7 transactions and post-quantum transparent payments (Bonsai signatures). Funds already in Sapling can still be moved out, but no new value can enter the Sapling pool.
+>
+> **Database:** Zebra 8.0.0 moves the state database from format v29 to v30 on first start (no resync required). The move is one-way — earlier releases cannot read v30. Back up `state/v29` (outside the cache directory) before upgrading. Upgrading directly from Zebra 6.x requires a full resync.
+>
+> **End-of-support:** Zebra 8.0.0 stops on Mainnet after block 3,777,123 (around 19:00 UTC on 12 January 2027). Check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) page for the current version and any later cutoffs.
 
 ## What a full node does
 
