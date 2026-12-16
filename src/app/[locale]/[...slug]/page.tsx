@@ -36,7 +36,6 @@ import { rewriteCanopyGuide } from "@/lib/pageOverrides/canopyGuide";
 import { rewriteCrosslinkGuide } from "@/lib/pageOverrides/crosslinkGuide";
 import { rewriteFrostGuide } from "@/lib/pageOverrides/frostGuide";
 import { rewriteFrostCustodyGuide } from "@/lib/pageOverrides/frostCustodyGuide";
-import { rewriteFullNodesGuide } from "@/lib/pageOverrides/fullNodesGuide";
 import { rewriteZebraNode, rewriteZakuraNode } from "@/lib/pageOverrides/nodeReleaseNotes";
 import { rewriteHaloGuide } from "@/lib/pageOverrides/haloGuide";
 import { rewriteWalletsGuide } from "@/lib/pageOverrides/walletsGuide";
@@ -6744,9 +6743,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/frost-threshold-custody" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteFrostCustodyGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "zcash-tech/full-nodes" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteFullNodesGuide(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/zebra-full-node" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteZebraNode(processedMarkdown);
