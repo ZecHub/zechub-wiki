@@ -74,13 +74,20 @@ function isNewAtRender(article: LocalizedLatestArticle): boolean {
 }
 const NEW_WINDOW_DAYS = 14;
 
-function LatestCard({ article, styles, locale }: { article: LocalizedLatestArticle; styles: CardStyle; locale?: string }) {
+function LatestCard({
+  article,
+  styles,
+  dateLocale,
+}: {
+  article: LocalizedLatestArticle;
+  styles: CardStyle;
+  dateLocale?: string;
+}) {
   const days = ageInDays(article.firstCommit);
   const isNew = isNewAtRender(article);
   return (
     <Link
       href={article.href}
-      locale={locale}
       aria-labelledby={`latest-title-${article.path}`}
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
@@ -92,7 +99,7 @@ function LatestCard({ article, styles, locale }: { article: LocalizedLatestArtic
           {isNew ? (
             <b className="font-bold text-green-600 dark:text-green-400">New · </b>
           ) : null}
-          {formatDate(article.firstCommit, locale)}
+          {formatDate(article.firstCommit, dateLocale)}
         </span>
       </div>
       <h3
@@ -132,7 +139,7 @@ export default function LatestArticles() {
         title={t?.homeLanding?.latest?.title ?? "Latest articles"}
         subtitle={t?.homeLanding?.latest?.subtitle ?? "Fresh from the community"}
         // "as of" keeps an evergreen page honest when deploys lag
-        caption={generatedAt ? `updated ${formatDate(generatedAt)}` : undefined}
+        caption={generatedAt ? `updated ${formatDate(generatedAt, locale)}` : undefined}
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {articles.map((article) => (
@@ -140,7 +147,7 @@ export default function LatestArticles() {
             key={article.path}
             article={localizeLatestArticle(article, locale)}
             styles={cardStyles[homePageCards]}
-            locale={locale}
+            dateLocale={locale}
           />
         ))}
       </div>
