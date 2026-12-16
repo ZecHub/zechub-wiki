@@ -113,20 +113,22 @@ function SectionHeaderLite({
   caption?: string;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <div className="mb-8">
       <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 md:text-3xl">
         {title}
       </h2>
-      {subtitle ? (
-        <p className="mt-2 max-w-xl text-base text-slate-600 dark:text-slate-300">
-          {subtitle}
-        </p>
-      ) : null}
-      {caption ? (
-        <span className="ml-auto rounded-full border border-green-500/40 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-green-600 dark:text-green-400">
-          ● {caption}
-        </span>
-      ) : null}
+      <div className="mt-2 flex items-baseline justify-between gap-3">
+        {subtitle ? (
+          <p className="max-w-xl text-base text-slate-600 dark:text-slate-300">
+            {subtitle}
+          </p>
+        ) : null}
+        {caption ? (
+          <span className="shrink-0 rounded-full border border-green-500/40 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-green-600 dark:text-green-400">
+            ● {caption}
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 }
