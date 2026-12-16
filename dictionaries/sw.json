@@ -1577,6 +1577,10 @@
       "title": "Anza Hapa",
       "subtitle": "Je, wewe ni mgeni kwenye Zcash? Anza na hivi vinne."
     },
+    "latest": {
+      "title": "Makala mpya",
+      "subtitle": "Mpya kutoka kwa jamii — huongezwa kiotomatiki kutoka kwa historia ya git ya wiki."
+    },
     "videos": {
       "title": "Tazama",
       "pinnedDescription": "Mfululizo mfupi uliopangwa kwa wanaoanza.",

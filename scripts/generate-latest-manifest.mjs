@@ -1,0 +1,278 @@
+// scripts/generate-latest-manifest.mjs
+//
+// Generates public/latest-manifest.json at build time: the newest content
+// pages of the wiki, oldest-commit first-seen ordering, for the home page's
+// "Latest articles" block (issue ZecHub/zechub-wiki#1425).
+//
+// Why: new pages are published almost daily, but nothing on the site changes
+// when they land — nav (navigation.ts) and search (searcher.ts) are
+// hand-maintained lists, and the home page is fully static. Readers discover
+// new pages by luck. This manifest gives the home page a zero-runtime,
+// tracker-free "Latest articles" section driven entirely by git history.
+//
+// Design (mirrors scripts/generate-search-index.mjs / generate-llms-txt.mjs):
+//   - DATA SOURCE is git history of the CONTENT repo, not the frontend repo.
+//     CONTENT_DIR (default ../zechub relative to this repo) must be a checkout
+//     of zechub/zechub. One `git log` call, no network, no API quota.
+//   - TITLES come from the content repo's translation/menu-titles/en.json —
+//     the same manifest the site's menu and sitemap already read, so labels
+//     can never disagree with the sidebar.
+//   - EXCERPTS come from the page's first non-heading prose lines, extracted
+//     the same stripped way extract-title does (no markdown syntax leaks).
+//   - EXCLUSIONS reuse src/lib/wikiPaths.ts HIDDEN_CONTENT_SECTIONS
+//     (archive/, tutorials/ — the catch-all route 404s them) and the global
+//     pages menu-titles already excludes.
+//   - BEST-EFFORT throughout: a missing content checkout, a missing manifest,
+//     or an old git that lacks --diff-filter support writes nothing and exits
+//     0 with a warning. A missing manifest degrades the home page to "no
+//     latest block" (LatestArticles renders null), which is today's behaviour.
+//
+// Run (wired into `prebuild`):  node scripts/generate-latest-manifest.mjs
+// Plain node is fine: no TypeScript imports at runtime (constants duplicated
+// on purpose, kept tiny, and check-latest-manifest cross-checks them in CI).
+
+import { execFileSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT_PATH = join(root, "public", "latest-manifest.json");
+
+// ---- configuration ----------------------------------------------------------
+
+// Where the content repo lives. Prebuild machines check it out next to the
+// frontend repo; override with CONTENT_DIR for anything else.
+const CONTENT_DIR = resolve(root, process.env.CONTENT_DIR ?? "../zechub");
+// How many pages to keep in the manifest (the home block shows the newest 6;
+// the extra headroom lets a future /latest page render from the same file
+// without a schema change).
+const MAX_ENTRIES = Number(process.env.LATEST_MANIFEST_MAX ?? 40);
+// Pages newer than this many days are flagged isNew by the UI.
+const NEW_DAYS = 14;
+// Sections never served by the catch-all route (src/lib/wikiPaths.ts).
+// Duplicated here so the script stays plain node; CI cross-checks (see
+// scripts/check-latest-manifest.mjs).
+const HIDDEN_CONTENT_SECTIONS = ["archive", "tutorials"];
+
+const t0 = Date.now();
+const warn = (m) => console.warn(`[latest-manifest] ${m}`);
+const info = (m) => console.log(`[latest-manifest] ${m}`);
+
+// ---- helpers ----------------------------------------------------------------
+
+/** "site/Start_Here/Foo.md" -> { category: "Start_Here", file: "Foo.md" } */
+function splitKey(key) {
+  const parts = key.replace(/^site\//i, "").split("/");
+  const file = parts.pop();
+  if (!file || !parts.length) return null;
+  return { category: parts.join("/"), file };
+}
+
+/** Manifest key -> wiki URL, mirroring keyToWikiPath in src/lib/wikiPaths.ts. */
+function keyToWikiPath(key) {
+  return (
+    "/" +
+    key
+      .replace(/^site\//i, "")
+      .toLowerCase()
+      .replace(/_/g, "-")
+      .replace(/\.md$/i, "")
+  );
+}
+
+/** First ~2 sentences of prose from a page, markdown stripped. Best-effort. */
+function extractExcerpt(md) {
+  const body = md.replace(/^---\n[\s\S]*?\n---/, ""); // frontmatter
+  const lines = body.split("\n");
+  const prose = [];
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) continue;
+    if (/^#{1,6}\s/.test(t)) continue; // headings
+    if (/^(---|___|\*\*\*)$/.test(t)) continue; // rules
+    // "Edit on GitHub" badge blocks (raw <a>/<img> HTML), quotes, images,
+    // embeds, list items, table rows, JSX/MDX component lines, and the
+    // recursion marker used for TL;DR extraction.
+    if (/^<[^>]+>/.test(t)) continue;
+    if (/^[>|![*\-+]/.test(t)) continue;
+    if (/^\{/.test(t) || /<\/?[A-Z]/.test(t)) continue;
+    if (/^__skip__$/.test(t)) continue;
+    if (prose.push(t) >= 3) break;
+  }
+  const text = prose
+    .join(" ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links -> their text
+    .replace(/[*_`~]/g, "") // inline emphasis/code
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return "";
+  const firstSentences = (src) => {
+    const s = src.split(/(?<=[.!?])\s+/);
+    const out = s.slice(0, 2).join(" ");
+    return out.length > 220 ? out.slice(0, 217).trimEnd() + "…" : out;
+  };
+  // Prefer an actual TL;DR/summary bullet when the page opens with one —
+  // those read far better in a card than whichever prose line comes first.
+  const tldrLine = body
+    .split("\n")
+    .find((l) => /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()));
+  if (tldrLine) {
+    const after = body.slice(body.indexOf(tldrLine) + tldrLine.length);
+    const fromTldr = extractExcerpt("__skip__\n\n" + after);
+    if (fromTldr) return firstSentences(fromTldr);
+  }
+  return firstSentences(text);
+}
+
+// ---- git history: first-commit date per content page -------------------------
+
+function collectFirstSeenDates() {
+  if (!existsSync(join(CONTENT_DIR, ".git"))) {
+    warn(`no git checkout at ${CONTENT_DIR} — set CONTENT_DIR. Skipping.`);
+    return null;
+  }
+  // --diff-filter=A adds only; --format=%as is the author date (yyyy-mm-dd).
+  // Newest commits print first, so the FIRST occurrence of a path in the
+  // output is that path's oldest (original) commit date. Renames surface as
+  // A + D pairs: the new path starts fresh, which is the honest reading —
+  // the page at its new URL IS new.
+  let log;
+  try {
+    log = execFileSync(
+      "git",
+      [
+        "-C",
+        CONTENT_DIR,
+        "log",
+        "--diff-filter=A",
+        "--format=%as",
+        "--name-only",
+        "--",
+        "site/",
+      ],
+      { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    );
+  } catch (err) {
+    warn(`git log failed: ${err.message}. Skipping.`);
+    return null;
+  }
+
+  const firstSeen = new Map(); // "site/…/Foo.md" -> "yyyy-mm-dd"
+  let date = null;
+  for (const line of log.split("\n")) {
+    const t = line.trim();
+    if (!t) continue;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) {
+      date = t;
+      continue;
+    }
+    if (t.startsWith("site/") && t.endsWith(".md") && !firstSeen.has(t)) {
+      firstSeen.set(t, date);
+    }
+  }
+  return firstSeen;
+}
+
+// ---- main ---------------------------------------------------------------------
+
+function main() {
+  const firstSeen = collectFirstSeenDates();
+  if (!firstSeen || firstSeen.size === 0) {
+    warn("no page history available — writing nothing (degrades to no block).");
+    return;
+  }
+
+  // Titles: the English menu-titles manifest, same file the site menu reads.
+  const titlesPath = join(
+    CONTENT_DIR,
+    "translation",
+    "menu-titles",
+    "en.json",
+  );
+  let titles = {};
+  if (existsSync(titlesPath)) {
+    try {
+      titles = JSON.parse(readFileSync(titlesPath, "utf8"));
+    } catch {
+      warn(`${titlesPath} is not valid JSON — falling back to filenames.`);
+    }
+  } else {
+    warn(`menu-titles manifest not found at ${titlesPath} — filenames only.`);
+  }
+
+  // Section display names, matching sitemapSections' humanizeCategory.
+  const humanize = (c) =>
+    c
+      .split(/[_-]+/)
+      .filter(Boolean)
+      .map((w) => w[0].toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const entries = [];
+  for (const [key, date] of firstSeen) {
+    if (!date) continue;
+    const parts = splitKey(key);
+    if (!parts) continue;
+    // Hidden sections: the route 404s them, so never surface them.
+    const firstSeg = key.replace(/^site\//i, "").split("/")[0].toLowerCase();
+    if (HIDDEN_CONTENT_SECTIONS.includes(firstSeg)) continue;
+
+    // A deleted-or-renamed page whose file is gone AND whose manifest key is
+    // gone would 404 — skip anything neither the file system nor the
+    // menu-titles manifest knows about. (git keeps old paths forever; this
+    // keeps the manifest listing only pages that actually resolve.)
+    const title = titles[parts.category + "/" + parts.file];
+    const fileGone = !existsSync(join(CONTENT_DIR, key));
+    if (fileGone && !title) continue;
+
+    const slugPath = keyToWikiPath(key);
+    let excerpt = "";
+    try {
+      const md = readFileSync(join(CONTENT_DIR, key), "utf8");
+      excerpt = extractExcerpt(md);
+    } catch {
+      /* file deleted since; still list it with no excerpt */
+    }
+
+    entries.push({
+      path: slugPath,
+      // menu-titles keys are site-relative WITHOUT the "site/" prefix;
+      // git-history keys carry it.
+      title: title || parts.file.replace(/\.md$/i, "").replace(/_/g, " "),
+      section: humanize(parts.category),
+      firstCommit: date,
+      excerpt,
+      key, // manifest key, for consumers that want the raw identity
+    });
+  }
+
+  entries.sort((a, b) => b.firstCommit.localeCompare(a.firstCommit));
+  const cutoff = Date.now() - NEW_DAYS * 86400_000;
+  const out = {
+    generatedAt: new Date().toISOString().slice(0, 10),
+    newWindowDays: NEW_DAYS,
+    entries: entries.slice(0, MAX_ENTRIES).map((e) => ({
+      ...e,
+      isNew: new Date(e.firstCommit + "T12:00:00Z").getTime() >= cutoff,
+    })),
+  };
+
+  mkdirSync(dirname(OUT_PATH), { recursive: true });
+  // Never serve a stale file after a failed write.
+  rmSync(OUT_PATH, { force: true });
+  writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + "\n");
+  info(
+    `wrote ${out.entries.length} entries (${entries.length} total pages seen) ` +
+      `to ${OUT_PATH} in ${Date.now() - t0}ms`,
+  );
+}
+
+main();
