@@ -118,7 +118,9 @@ function SectionHeaderLite({
         {title}
       </h2>
       {subtitle ? (
-        <p className="text-sm text-slate-600 dark:text-slate-300">{subtitle}</p>
+        <p className="mt-2 max-w-xl text-base text-slate-600 dark:text-slate-300">
+          {subtitle}
+        </p>
       ) : null}
       {caption ? (
         <span className="ml-auto rounded-full border border-green-500/40 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-green-600 dark:text-green-400">
