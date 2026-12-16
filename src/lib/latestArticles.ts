@@ -43,7 +43,13 @@ export interface LocalizedLatestArticle extends LatestArticle {
   title: string;
   /** Excerpt after locale resolution (English when untranslated). */
   excerpt: string;
-  /** Final href: `/<locale><path>` when that locale covers the page. */
+  /**
+   * Final public URL: `/<locale><path>` when that locale covers the page,
+   * the plain English path otherwise. This is a COMPLETE URL, not a
+   * next-intl route pathname — render it with next/link (or any plain
+   * anchor), NOT next-intl `<Link locale=…>`, which would treat the
+   * already-prefixed path as a route and prefix it again (/it/it/…).
+   */
   href: string;
 }
 

@@ -13,7 +13,7 @@
 // page — untranslated pages keep the English title, excerpt and URL.
 
 import { useLanguage } from "@/context/LanguageContext";
-import { Link } from "@/i18n/navigation";
+import NextLink from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   getLatestArticles,
@@ -86,7 +86,7 @@ function LatestCard({
   const days = ageInDays(article.firstCommit);
   const isNew = isNewAtRender(article);
   return (
-    <Link
+    <NextLink
       href={article.href}
       aria-labelledby={`latest-title-${article.path}`}
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
@@ -122,7 +122,7 @@ function LatestCard({
           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
         />
       </span>
-    </Link>
+    </NextLink>
   );
 }
 
