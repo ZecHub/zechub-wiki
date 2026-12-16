@@ -120,7 +120,7 @@ function LatestCard({ article, styles, locale }: { article: LocalizedLatestArtic
 }
 
 export default function LatestArticles() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   // The generator writes nothing on failure; absent manifest = no section.
   const articles = getLatestArticles(6);
   if (!articles) return null;
@@ -138,9 +138,9 @@ export default function LatestArticles() {
         {articles.map((article) => (
           <LatestCard
             key={article.path}
-            article={localizeLatestArticle(article, t?.locale)}
+            article={localizeLatestArticle(article, locale)}
             styles={cardStyles[homePageCards]}
-            locale={t?.locale}
+            locale={locale}
           />
         ))}
       </div>
