@@ -51,6 +51,11 @@ const OUT_PATH = join(root, "public", "latest-manifest.json");
 // Where the content repo lives. Prebuild machines check it out next to the
 // frontend repo; override with CONTENT_DIR for anything else.
 const CONTENT_DIR = resolve(root, process.env.CONTENT_DIR ?? "../zechub");
+// Vercel/CI never have a sibling content checkout. Fall back to a throwaway
+// full clone of the public content repo (same source search-index uses via
+// raw.githubusercontent). Cheap: ~1 min, cached across builds on Vercel.
+const CONTENT_REPO = process.env.CONTENT_REPO ?? "ZecHub/zechub";
+const CONTENT_BRANCH = process.env.CONTENT_BRANCH ?? "main";
 // How many pages to keep in the manifest (the home block shows the newest 6;
 // the extra headroom lets a future /latest page render from the same file
 // without a schema change).
@@ -135,11 +140,36 @@ function extractExcerpt(md) {
 
 // ---- git history: first-commit date per content page -------------------------
 
+let contentDirOverride = null; // set when we clone the content repo ourselves
+
 function collectFirstSeenDates() {
-  if (!existsSync(join(CONTENT_DIR, ".git"))) {
-    warn(`no git checkout at ${CONTENT_DIR} — set CONTENT_DIR. Skipping.`);
-    return null;
+  if (contentDirOverride === null && !existsSync(join(CONTENT_DIR, ".git"))) {
+    // No sibling checkout (Vercel, CI, fresh clones). Clone the public
+    // content repo ourselves — with enough history for real first-commit
+    // dates. --shallow-since keeps it cheap without falsifying dates.
+    const tmp = join(root, ".content-clone-tmp");
+    rmSync(tmp, { force: true, recursive: true });
+    info(`no checkout at ${CONTENT_DIR} — cloning ${CONTENT_REPO}@${CONTENT_BRANCH}…`);
+    try {
+      execFileSync("git", [
+        "clone", "--no-checkout", "--single-branch",
+        "--branch", CONTENT_BRANCH,
+        "--shallow-since=2016-01-01",
+        `https://github.com/${CONTENT_REPO}.git`, tmp,
+      ], { stdio: "ignore" });
+    } catch (err) {
+      warn(`clone of ${CONTENT_REPO} failed: ${err.message}. Skipping.`);
+      rmSync(tmp, { force: true, recursive: true });
+      return null;
+    }
+    contentDirOverride = tmp;
+    // --no-checkout leaves no working tree; materialize the files we read
+    // (menu-titles JSON + page markdown) by piping git archive into tar.
+    execFileSync("sh", ["-c",
+      `git -C '${tmp}' archive HEAD translation/menu-titles site | tar -x -C '${tmp}'`,
+    ], { stdio: "ignore" });
   }
+  const dir = contentDirOverride ?? CONTENT_DIR;
   // Reviewer MAJOR: a shallow clone (CI depth=1 checkout, tarball-extracted
   // dir) passes the .git check but treats the boundary as root, so existing
   // pages surface as "added" on the boundary date — old pages would look
@@ -147,12 +177,12 @@ function collectFirstSeenDates() {
   try {
     const shallow = execFileSync(
       "git",
-      ["-C", CONTENT_DIR, "rev-parse", "--is-shallow-repository"],
+      ["-C", dir, "rev-parse", "--is-shallow-repository"],
       { encoding: "utf8" },
     ).trim();
     if (shallow === "true") {
       warn(
-        `${CONTENT_DIR} is a SHALLOW clone — first-seen dates would be wrong. ` +
+        `${dir} is a SHALLOW clone — first-seen dates would be wrong. ` +
           `Run 'git fetch --unshallow' or set CONTENT_DIR to a full checkout. Skipping.`,
       );
       return null;
@@ -172,7 +202,7 @@ function collectFirstSeenDates() {
       "git",
       [
         "-C",
-        CONTENT_DIR,
+        dir,
         "log",
         "--diff-filter=A",
         "--format=%as",
@@ -248,8 +278,9 @@ function main() {
 }
 // Titles: the English menu-titles manifest, same file the site menu reads.
 function buildPayload(firstSeen) {
+  const dir = contentDirOverride ?? CONTENT_DIR;
   const titlesPath = join(
-    CONTENT_DIR,
+    dir,
     "translation",
     "menu-titles",
     "en.json",
@@ -287,13 +318,13 @@ function buildPayload(firstSeen) {
     // menu-titles manifest knows about. (git keeps old paths forever; this
     // keeps the manifest listing only pages that actually resolve.)
     const title = titles[parts.category + "/" + parts.file];
-    const fileGone = !existsSync(join(CONTENT_DIR, key));
+    const fileGone = !existsSync(join(dir, key));
     if (fileGone && !title) continue;
 
     const slugPath = keyToWikiPath(key);
     let excerpt = "";
     try {
-      const md = readFileSync(join(CONTENT_DIR, key), "utf8");
+      const md = readFileSync(join(dir, key), "utf8");
       excerpt = extractExcerpt(md);
     } catch {
       /* file deleted since; still list it with no excerpt */
@@ -333,5 +364,8 @@ function writeOut(payload) {
   rmSync(OUT_PATH, { force: true });
   renameSync(tmpPath, OUT_PATH);
 }
+
+// Cleanup: the throwaway content clone must not linger in the deploy image.
+if (contentDirOverride) rmSync(contentDirOverride, { force: true, recursive: true });
 
 main();
