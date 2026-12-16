@@ -5,11 +5,13 @@ import ChainStatePage from "@/components/Charts/Zcash/ChainState/ChainStatePage"
 // Recharts measures a real layout; jsdom has none. Render each chart's data
 // as JSON instead so the series the page builds can be read back.
 jest.mock("recharts", () => {
-  const chart =
-    (name: string) =>
-    ({ data }: { data?: unknown[] }) => (
+  const chart = (name: string) => {
+    const MockChart = ({ data }: { data?: unknown[] }) => (
       <pre data-testid={name}>{JSON.stringify(data ?? [])}</pre>
     );
+    MockChart.displayName = name;
+    return MockChart;
+  };
   const none = () => null;
   return {
     ResponsiveContainer: ({ children }: { children: React.ReactNode }) => <>{children}</>,
