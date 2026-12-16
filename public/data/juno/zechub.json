@@ -3,8 +3,8 @@
     "dao_address": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
     "name": "ZecHub",
     "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
-    "member_count": 24,
-    "proposal_count": 202,
+    "member_count": 25,
+    "proposal_count": 203,
     "config": {
       "name": "ZecHub",
       "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
@@ -8171,9 +8171,9 @@
               }
             }
           ],
-          "status": "open",
+          "status": "executed",
           "votes": {
-            "yes": "11",
+            "yes": "16",
             "no": "0",
             "abstain": "0"
           },
@@ -8218,11 +8218,11 @@
               }
             }
           ],
-          "status": "open",
+          "status": "passed",
           "votes": {
-            "yes": "8",
+            "yes": "11",
             "no": "0",
-            "abstain": "1"
+            "abstain": "2"
           },
           "allow_revoting": true
         },
@@ -8267,7 +8267,7 @@
           ],
           "status": "open",
           "votes": {
-            "yes": "11",
+            "yes": "16",
             "no": "0",
             "abstain": "0"
           },
@@ -8304,14 +8304,51 @@
           "msgs": [],
           "status": "open",
           "votes": {
-            "yes": "4",
-            "no": "2",
+            "yes": "8",
+            "no": "5",
             "abstain": "2"
           },
           "allow_revoting": true
         },
         "source": "lcd",
         "createdAt": "2026-12-16T11:11:59Z"
+      },
+      {
+        "coreAddress": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
+        "proposalModuleAddress": "juno14futcfehnc8fn4nz6gtm25svn05mzz09ju8rtj0jvven2hpxj85s0q8a55",
+        "proposalModulePrefix": "A",
+        "id": 203,
+        "proposal": {
+          "title": "Zcash, Explained: A 3-Month Beginner Explainer Series (January to March 2027)",
+          "description": "# Zcash, Explained: A 3-Month Beginner Explainer Series (January to March 2027)\n\n## Summary\n\nI'm requesting **$4,500 in ZEC over 3 months ($1,500 per month)** to write and publish a series of plain-language Zcash explainers, about one a week, on ZecHub and the Zcash Community Forum. Each monthly payment is released only after that month's work is published and reported.\n\n## What I've already done\n\n- **Shielded Zcash, Explained Simply** (ZecHub wiki, merged): https://zechub.wiki/start-here/shielded-zcash-explained-simply\n- **Self-Custody, Explained Simply** (ZecHub wiki, merged): https://zechub.wiki/start-here/self-custody-explained-simply\n- **No Take-Backs: Crosslink** (forum), a beginner explainer reviewed by a Shielded Labs engineer before publishing: https://forum.zcashcommunity.com/t/no-take-backs-crosslink/60102\n\nBoth wiki pages fill gaps that I checked against the existing wiki, and they link to the deeper pages instead of repeating them.\n\n## The problem\n\nA lot of good Zcash information exists, but it's scattered and often written for people who already understand it. New users and curious newcomers don't have enough short, accurate pages that explain one thing clearly and point them on to the right deeper resources. Fast-moving topics like Crosslink and Ironwood make this worse, because public docs go out of date quickly.\n\n## What I'll deliver\n\n**About 12 explainers over 3 months (roughly 4 per month).**\n\nTopics (each checked against the wiki first, so nothing duplicates existing pages):\n\n- **Crosslink:** how to join the Feature Net, how staking and finalizers work, user-activated slashing\n- **Using Zcash:** Zodl wallet basics and everyday private payments\n- **New protocol changes**, explained for regular users as they ship (for example, shielded assets)\n\n**How each piece is made:**\n\n1. Check the wiki for gaps and overlap\n2. Research from primary sources (ZIPs, team docs, release notes)\n3. Get technical pieces reviewed by the team building that feature, as I did with Shielded Labs for the Crosslink post\n4. Publish on ZecHub (wiki pages through normal PRs) or the forum.\n\n## Timeline and payments\n\n| Month | Deliverables | Payment (released after delivery) |\n|---|---|---|\n| **Month 1** (January) | Content plan for the 3 months + 4 published pieces + short report | $1,500 in ZEC |\n| **Month 2** (February) | 4 published pieces + short report | $1,500 in ZEC |\n| **Month 3** (March) | 4 published pieces + final report (what was published, views, feedback, what's next) | $1,500 in ZEC |\n\n**Total: $4,500 in ZEC**, converted at the spot price when each payment is made and sent to my shielded unified address.\n\n## Reporting\n\nAt the end of each month I'll post a short update in the ZecHub Governance thread on the forum, with links to everything published, basic view counts, and any feedback or corrections from reviewers.\n\n## About me\n\nI'm **zito** on the Zcash forum. I've been creating content on X for a while, and I've been following and learning about Zcash for some time too. With that content background, I want to help people here understand Zcash by sharing what I've learned and what I'm still learning, in plain language.\n\n## Why ZecHub\n\nZecHub is Zcash's open-source education hub, and this series is built to strengthen it: new wiki pages where gaps exist, and forum explainers that link back to the wiki.",
+          "proposer": "juno1t0f73led0vhd06w523hx6an4undmrptt9tqs7r",
+          "start_height": 44766011,
+          "min_voting_period": null,
+          "expiration": {
+            "at_time": "1797786614232277625"
+          },
+          "threshold": {
+            "threshold_quorum": {
+              "threshold": {
+                "percent": "0.67"
+              },
+              "quorum": {
+                "percent": "0.4"
+              }
+            }
+          },
+          "total_power": "24",
+          "msgs": [],
+          "status": "open",
+          "votes": {
+            "yes": "1",
+            "no": "3",
+            "abstain": "0"
+          },
+          "allow_revoting": true
+        },
+        "source": "lcd",
+        "createdAt": "2026-12-20T17:10:14Z"
       }
     ]
   },

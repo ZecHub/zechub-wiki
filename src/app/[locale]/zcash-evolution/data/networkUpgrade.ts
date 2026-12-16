@@ -319,7 +319,6 @@ export const networkUpgrades: NetworkUpgrade[] = [
     title: "NU7 — Shorter block intervals and network sustainability",
     subtitle: "Faster Blocks & Network Sustainability",
     date: "November 5 2026",
-    // Official rollout sources rechecked November 5, 2026; Mainnet height is set.
     networkRollout: [
       { network: "Testnet", state: "activated", date: "October 4, 2026", activationHeight: 4465026 },
       { network: "Mainnet", state: "activated", date: "November 5, 2026", activationHeight: 3543405 },
@@ -363,5 +362,49 @@ export const networkUpgrades: NetworkUpgrade[] = [
     privacyLabel: "Sustainable Privacy",
     status: "current",
     eraColor: "265 70% 52%",
+  },
+  {
+    id: "nu8",
+    name: "NU8",
+    title: "NU8 — Post-quantum transparent addresses",
+    subtitle: "Post-Quantum Transparent (Bonsai) & Sapling Freeze",
+    date: "December 17, 2026",
+    networkRollout: [
+      { network: "Testnet", state: "activated", date: "December 11, 2026", activationHeight: 4726000 },
+      { network: "Mainnet", state: "tentative", date: "December 17, 2026" },
+    ],
+    blockHeight: 3685000,
+    description:
+      "NU8 introduces Zcash’s first post-quantum protections for transparent addresses via the hash-based Bonsai signature scheme, activates the extensible v7 transaction format, freezes new deposits into the Sapling pool, and redirects the 8% ZCG funding stream into a Future Dev & Legal Defense Fund lockbox.",
+    features: [
+      "Post-quantum transparent (Bonsai) addresses (ZIPs 273 + 274)",
+      "Extensible v7 transaction format with explicit fees (ZIPs 248 + 2002)",
+      "Disable new deposits into Sapling pool (ZIP 219); existing funds remain spendable",
+      "Redirect 8% ZCG stream + 50k ZEC to Future Dev & Legal Defense Fund / NSM (ZIP 1018)",
+      "New consensus branch ID (0x42E13092)",
+    ],
+    zips: [
+      { number: 280, title: "Deployment of the NU8 Network Upgrade" },
+      { number: 219, title: "Disabling Addition of New Value to the Sapling Chain Value Pool" },
+      { number: 248, title: "Extensible Transaction Format" },
+      { number: 273, title: "Post-Quantum Transparent Protocol" },
+      { number: 274, title: "Bonsai: A Post-Quantum Transparent Signature Scheme" },
+      { number: 1018, title: "Future Dev and Legal Defense Fund Lockbox" },
+      { number: 2002, title: "Explicit Transaction Fees" },
+    ],
+    sources: [
+      {
+        title: "Zcash Foundation / Shielded Labs NU8 update",
+        href: "https://forum.zcashcommunity.com/t/nu8-updates/60063",
+      },
+      {
+        title: "ZIP 280",
+        href: "https://zips.z.cash/zip-0280",
+      },
+    ],
+    privacyLevel: 99,
+    privacyLabel: "Post-Quantum Foundations",
+    status: "future",
+    eraColor: "280 70% 50%",
   },
 ];

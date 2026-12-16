@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import * as bindings from "@elemental-zcash/zaddr_wasm_parser/zaddr_wasm_parser_bg.js";
+import * as bindings from "@dismad/zaddr-wasm-parser/zaddr_wasm_parser_bg.js";
 
 export interface ZaddrModuleAny {
   initWasm?: () => Promise<void>;
@@ -18,6 +18,7 @@ export interface AddressReceivers {
   sapling: string | null;
   orchard: string | null;
   tex: string | null;
+  pq: string | null;
 }
 
 let wasmPromise: Promise<ZaddrModuleAny> | null = null;

@@ -36,7 +36,6 @@ import { rewriteCanopyGuide } from "@/lib/pageOverrides/canopyGuide";
 import { rewriteCrosslinkGuide } from "@/lib/pageOverrides/crosslinkGuide";
 import { rewriteFrostGuide } from "@/lib/pageOverrides/frostGuide";
 import { rewriteFrostCustodyGuide } from "@/lib/pageOverrides/frostCustodyGuide";
-import { rewriteFullNodesGuide } from "@/lib/pageOverrides/fullNodesGuide";
 import { rewriteZebraNode, rewriteZakuraNode } from "@/lib/pageOverrides/nodeReleaseNotes";
 import { rewriteHaloGuide } from "@/lib/pageOverrides/haloGuide";
 import { rewriteWalletsGuide } from "@/lib/pageOverrides/walletsGuide";
@@ -4322,7 +4321,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           const iron = el("p", {}, [
             el("strong", {}, [txt("Ironwood. ")]),
             txt("The Ironwood network upgrade (NU6.3) added a new shielded pool, active on mainnet since block 3,428,143. Funds move into it with ZIP 318 migration transactions: fully shielded, with no transparent inputs or outputs, but the amount crossing from Orchard into Ironwood shows up as a change in each pool's value balance. Explorers such as "),
-            el("a", { href: "https://cipherscan.app/ironwood", target: "_blank", rel: "noreferrer" }, [txt("CipherScan")]),
+            el("a", { href: "https://zecblock.com/ironwood", target: "_blank", rel: "noreferrer" }, [txt("ZecBlock")]),
             txt(" track Ironwood activation, migration and supply."),
           ]);
           rows.splice(sp + 1, 0, iron);
@@ -4344,7 +4343,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               cards.push(el("communitycard", { name: nm, desc, href }, []));
             }
           }
-          cards.push(el("communitycard", { name: "CipherScan", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://cipherscan.app" }, []));
+          cards.push(el("communitycard", { name: "ZecBlock", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://zecblock.com" }, []));
           if (cards.length) rows.splice(li + 1, 1, el("communitygrid", {}, cards));
         }
       }
@@ -6744,9 +6743,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/frost-threshold-custody" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteFrostCustodyGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "zcash-tech/full-nodes" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteFullNodesGuide(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/zebra-full-node" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteZebraNode(processedMarkdown);

@@ -179,7 +179,7 @@ export default function PaymentRequestWidgetCodeSnippet({ config }: Props) {
 const FOCUSABLE_SELECTOR =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export function Modal({ isOpen, onClose, label = "Dialog", children }: any) {
+export function Modal({ isOpen, onClose, label = "Dialog", className = "", children }: any) {
   const modalRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -263,11 +263,11 @@ export function Modal({ isOpen, onClose, label = "Dialog", children }: any) {
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className="w-full max-w-200 bg-white relative
+        className={`w-full max-w-200 bg-white relative
              rounded-[28px] p-7 text-[--zwg-text]
              font-sans
              shadow-[0_32px_64px_-16px_rgba(0,0,0,0.4),0_0_0_1px_var(--zwg-border)]
-             animate-fade-out"
+             animate-fade-out ${className}`}
       >
         <button
           type="button"

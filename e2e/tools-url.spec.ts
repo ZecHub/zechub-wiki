@@ -70,6 +70,61 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 
+const inspector = (page: Page) =>
+  page.getByRole("dialog", { name: "Viewing Key Inspector" });
+
+test("the viewing key inspector link opens its modal and decodes an example", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=viewing-key`);
+  await expect(heading(page)).toHaveText("Viewing Key Inspector");
+  await expect(inspector(page)).toBeVisible();
+
+  await expect(async () => {
+    await inspector(page).getByRole("button", { name: "Try an example" }).click();
+    await expect(inspector(page).getByText("Unified Full Viewing Key")).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+});
+
+test("a long viewing key never scrolls the page sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/tools?tool=viewing-key`);
+
+  // A real UFVK, then an unbroken 1,200-character string (decoding fails, but it must still wrap).
+  for (const key of [null, "uview1" + "q".repeat(1200)]) {
+    await expect(async () => {
+      if (key === null) await inspector(page).getByRole("button", { name: "Try an example" }).click();
+      else await inspector(page).getByLabel("Viewing Key", { exact: true }).fill(key);
+      await expect(
+        key === null
+          ? inspector(page).getByText("Unified Full Viewing Key")
+          : inspector(page).getByRole("button", { name: "Clear", exact: true }),
+      ).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+
+    const box = await inspector(page).boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+});
+
+test("Escape closes the viewing key inspector and the button reopens it", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=viewing-key`);
+  await expect(inspector(page)).toBeVisible();
+
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(inspector(page)).toBeHidden({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+  const open = page.getByRole("button", { name: "Open the inspector" });
+  await expect(open).toBeFocused();
+  await expect(page).toHaveURL(/\?tool=viewing-key$/);
+
+  await open.click();
+  await expect(inspector(page)).toBeVisible();
+  await expect(inspector(page)).toBeFocused();
+});
+
 test("an unknown slug falls back to the first tool", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=not-a-real-tool`);
   await expect(heading(page)).toHaveText("ZEC ↔ Zats");
@@ -79,4 +134,25 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await page.goto(`${BASE}/es/tools`);
   await clickTab(page, "Address Decoder", "address-decoder");
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
+});
+
+test("the URI inspector reads a payment link from the url", async ({ page }) => {
+  const uri =
+    "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789";
+  await page.goto(`${BASE}/tools?tool=uri-inspector&uri=${encodeURIComponent(uri)}`);
+  await expect(heading(page)).toHaveText("Payment URI Inspector");
+  await expect(page.getByTestId("zip321-status")).toHaveText("Valid ZIP 321 request");
+  await expect(page.getByTestId("zip321-payment")).toHaveCount(2);
+  await expect(page.getByText("total 124.245 ZEC")).toBeVisible();
+});
+
+test("the URI inspector names every problem in a broken link", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=uri-inspector`);
+  const box = page.getByLabel("Payment URI");
+  await expect(async () => {
+    await box.fill("zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=1,5&memo=SGk");
+    await expect(page.getByTestId("zip321-status")).toHaveText("Invalid: 2 problems");
+  }).toPass({ timeout: 30_000 });
+  await expect(page.getByText(/uses a comma/)).toBeVisible();
+  await expect(page.getByText(/transparent address, which cannot carry one/)).toBeVisible();
 });
