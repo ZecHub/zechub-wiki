@@ -489,6 +489,7 @@ const Home = () => {
           {featured(h).map((feature) => (
             <div
               key={feature.title}
+              data-snow-ledge=""
               className={`group relative flex flex-col overflow-hidden p-6 ${styles.base}`}
             >
               {feature.art ? (

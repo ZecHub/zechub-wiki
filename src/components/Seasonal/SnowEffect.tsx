@@ -3,28 +3,61 @@ import { useEffect, useRef, useState } from "react";
 import { isSnowSeason } from "@/lib/snowSeason";
 import { SNOW_EVENT, readSnowEnabled } from "@/lib/snowPreference";
 
-type Flake = { x: number; y: number; r: number; speed: number; phase: number; sway: number; logo: boolean };
+type Flake = {
+  x: number;
+  y: number;
+  r: number; // radius of the visible core; larger means nearer
+  depth: number; // 0 (far) to 1 (near)
+  speed: number;
+  phase: number;
+  sway: number;
+  logo: boolean;
+};
 
 // The Zcash brandmark, a yellow disc with the Z. It is 1080px square with the disc taking half of the width.
 const LOGO_SRC = "/org-banner/zcash-brandmark-yellow.svg";
+// Elements that snow can settle on carry this attribute; see the cards on the home page.
+const LEDGE = "[data-snow-ledge]";
+const BUCKET = 6;
+const MAX_PILE = 4;
+const CORNER_INSET = 12;
 
 const newFlake = (width: number, height: number, anywhere: boolean, logo: boolean): Flake => {
-  // Logos are a little larger than the dots, and fall a little slower, so they read as the odd one out.
-  const r = logo ? 6 + Math.random() * 3 : 0.8 + Math.random() * 1.5;
+  const depth = Math.random();
+  // Logos are larger than the flakes and fall a little slower, so they read as the odd one out.
+  const r = logo ? 6 + Math.random() * 3 : 1 + depth * 2;
   return {
     x: Math.random() * width,
-    y: anywhere ? Math.random() * height : -r * 2,
+    y: anywhere ? Math.random() * height : -r * 3,
     r,
-    speed: logo ? 16 + Math.random() * 8 : 20 + r * 12 + Math.random() * 8,
+    depth,
+    speed: logo ? 16 + Math.random() * 8 : 16 + depth * 30 + Math.random() * 6,
     phase: Math.random() * Math.PI * 2,
-    sway: 8 + Math.random() * 12,
+    sway: logo ? 10 + Math.random() * 10 : 4 + (1 - depth) * 8 + Math.random() * 6,
     logo,
   };
 };
 
-// A few quiet snowflakes over the page from 1 December to 6 January, with some Zcash logos among them. It never takes
-// clicks, stays out of the way of the header and dialogs, does not run for visitors who ask for reduced motion, and
-// can be turned off from the footer.
+// A soft round flake, drawn once and stamped for every flake: much cheaper than a gradient per flake.
+const makeSprite = (rgb: string) => {
+  const size = 32;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const g = c.getContext("2d");
+  if (!g) return c;
+  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, `rgba(${rgb},1)`);
+  grad.addColorStop(0.35, `rgba(${rgb},0.85)`);
+  grad.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+};
+
+// Snow over the page from 1 December to 6 January, with a few Zcash logos among the flakes, and a little of it
+// settling on the cards of the home page. It never takes clicks, stays below the header and dialogs, does not run for
+// visitors who ask for reduced motion, and can be turned off from the footer.
 export default function SnowEffect() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
@@ -51,12 +84,23 @@ export default function SnowEffect() {
     let width = 0;
     let height = 0;
     let flakes: Flake[] = [];
-    // The logos are skipped until the image has loaded (or for good if it fails), so the dots never wait for it.
-    const logo = new Image();
-    logo.src = LOGO_SRC;
     let frame = 0;
     let last = performance.now();
+    let time = 0;
     const root = document.documentElement;
+    const spriteDark = makeSprite("255,255,255");
+    const spriteLight = makeSprite("110,150,205");
+    // The logos are skipped until the image has loaded (or for good if it fails), so the flakes never wait for it.
+    const logo = new Image();
+    logo.src = LOGO_SRC;
+    // Snow that has settled on each element, as heights per 6px of its top edge. Kept per element, so it goes with it.
+    const piles = new WeakMap<Element, Float32Array>();
+    let ledges: HTMLElement[] = [];
+    const refreshLedges = () => {
+      ledges = Array.from(document.querySelectorAll<HTMLElement>(LEDGE));
+    };
+    refreshLedges();
+    const ledgeTimer = window.setInterval(refreshLedges, 1000);
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,7 +110,7 @@ export default function SnowEffect() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = width * height;
-      const dots = Math.round(Math.min(60, Math.max(16, area / 32000)));
+      const dots = Math.round(Math.min(110, Math.max(30, area / 15000)));
       const logos = Math.round(Math.min(8, Math.max(3, area / 170000)));
       const have = (logoFlag: boolean) => flakes.filter((f) => f.logo === logoFlag);
       flakes = [...have(false).slice(0, dots), ...have(true).slice(0, logos)];
@@ -74,35 +118,119 @@ export default function SnowEffect() {
       while (have(true).length < logos) flakes.push(newFlake(width, height, true, true));
     };
 
+    // Adds a flake to the pile on a ledge and smooths it into the neighbouring spots. Returns false when that spot is
+    // already full, and the flake then falls on past it.
+    const settle = (el: Element, left: number, x: number, count: number): boolean => {
+      let pile = piles.get(el);
+      if (!pile || pile.length !== count) {
+        pile = new Float32Array(count);
+        piles.set(el, pile);
+      }
+      const i = Math.min(count - 1, Math.max(0, Math.floor((x - left) / BUCKET)));
+      if (pile[i] >= MAX_PILE) return false;
+      pile[i] = Math.min(MAX_PILE, pile[i] + 0.6);
+      if (i > 0) pile[i - 1] = Math.min(MAX_PILE, pile[i - 1] + 0.2);
+      if (i < count - 1) pile[i + 1] = Math.min(MAX_PILE, pile[i + 1] + 0.2);
+      return true;
+    };
+
+    const drawPile = (pile: Float32Array, left: number, top: number, dark: boolean) => {
+      let any = false;
+      for (let i = 0; i < pile.length; i++) if (pile[i] > 0.3) any = true;
+      if (!any) return;
+      ctx.beginPath();
+      ctx.moveTo(left, top + 1);
+      for (let i = 0; i < pile.length; i++) {
+        // Average with the neighbours so the pile has soft, rounded drifts instead of steps.
+        const h = ((pile[i - 1] ?? pile[i]) + pile[i] * 2 + (pile[i + 1] ?? pile[i])) / 4;
+        ctx.lineTo(left + i * BUCKET + BUCKET / 2, top - h);
+      }
+      ctx.lineTo(left + pile.length * BUCKET, top + 1);
+      ctx.closePath();
+      ctx.fillStyle = dark ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.98)";
+      ctx.fill();
+      if (!dark) {
+        ctx.strokeStyle = "rgba(110,150,205,0.45)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    };
+
     const tick = (now: number) => {
       // A long gap (the tab was in the background) would make the flakes jump, so the step is capped.
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      time += dt;
       const dark = root.classList.contains("dark");
+      const sprite = dark ? spriteDark : spriteLight;
+      // A slow, soft gust that pushes every flake the same way for a moment.
+      const wind = Math.sin(time * 0.15) * 9 + Math.sin(time * 0.41) * 4;
       ctx.clearRect(0, 0, width, height);
+
+      const rects = ledges.map((el) => el.getBoundingClientRect());
+      // Snow is not drawn on an edge that is behind the header, where it would show through as a blurred smear.
+      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
+        const prevY = f.y;
         f.y += f.speed * dt;
-        f.phase += dt * 0.9;
+        f.phase += dt * (0.5 + f.depth * 0.6);
+        f.x += wind * (0.4 + f.depth * 0.6) * dt;
+        if (f.x < -20) f.x = width + 20;
+        else if (f.x > width + 20) f.x = -20;
         const x = f.x + Math.sin(f.phase) * f.sway;
-        if (f.y - f.r > height) {
+
+        if (!f.logo) {
+          // Land on the top edge of a card the flake has just crossed.
+          let landed = false;
+          for (let j = 0; j < rects.length && !landed; j++) {
+            const rc = rects[j];
+            const top = rc.top;
+            if (prevY <= top && f.y > top && top > headerBottom && top < height) {
+              const left = rc.left + CORNER_INSET;
+              const right = rc.right - CORNER_INSET;
+              if (x > left && x < right) {
+                const count = Math.max(1, Math.floor((right - left) / BUCKET));
+                landed = settle(ledges[j], left, x, count);
+              }
+            }
+          }
+          if (landed) {
+            flakes[i] = newFlake(width, height, false, false);
+            continue;
+          }
+        }
+
+        if (f.y - f.r * 2 > height) {
           flakes[i] = newFlake(width, height, false, f.logo);
           continue;
         }
+
         if (f.logo) {
           if (logo.complete && logo.naturalWidth > 0) {
-            // The disc is half of the image, so the image is drawn at twice the disc size.
+            // The disc is half of the image, so the image is drawn at twice the disc size. It tilts a little as it sways.
+            ctx.save();
             ctx.globalAlpha = dark ? 0.7 : 0.6;
-            ctx.drawImage(logo, x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
-            ctx.globalAlpha = 1;
+            ctx.translate(x, f.y);
+            ctx.rotate(Math.sin(f.phase) * 0.35);
+            ctx.drawImage(logo, -f.r * 2, -f.r * 2, f.r * 4, f.r * 4);
+            ctx.restore();
           }
           continue;
         }
-        const alpha = 0.3 + (f.r / 2.3) * 0.4;
-        ctx.fillStyle = dark ? `rgba(255,255,255,${alpha})` : `rgba(96,140,190,${alpha * 0.8})`;
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+
+        ctx.globalAlpha = 0.35 + f.depth * 0.55;
+        const size = f.r * 4;
+        ctx.drawImage(sprite, x - size / 2, f.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+
+      for (let j = 0; j < rects.length; j++) {
+        const rc = rects[j];
+        if (rc.top <= headerBottom || rc.top >= height) continue;
+        const pile = piles.get(ledges[j]);
+        if (pile) drawPile(pile, rc.left + CORNER_INSET, rc.top, dark);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -112,10 +240,11 @@ export default function SnowEffect() {
     frame = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener("resize", resize);
+      window.clearInterval(ledgeTimer);
       cancelAnimationFrame(frame);
     };
   }, [active]);
 
   if (!active) return null;
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1]" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] h-full w-full" />;
 }
