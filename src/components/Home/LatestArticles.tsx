@@ -131,15 +131,11 @@ export default function LatestArticles() {
   // The generator writes nothing on failure; absent manifest = no section.
   const articles = getLatestArticles(6);
   if (!articles) return null;
-  const generatedAt = getLatestGeneratedAt();
-
   return (
     <div>
       <SectionHeaderLite
         title={t?.homeLanding?.latest?.title ?? "Latest articles"}
         subtitle={t?.homeLanding?.latest?.subtitle ?? "Fresh from the community"}
-        // "as of" keeps an evergreen page honest when deploys lag
-        caption={generatedAt ? `updated ${formatDate(generatedAt, locale)}` : undefined}
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {articles.map((article) => (
