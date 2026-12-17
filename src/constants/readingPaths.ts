@@ -55,7 +55,7 @@ export const READING_GROUPS: Record<string, ReadingGroup[]> = {
     {
       title: "Network Upgrades",
       sequence: true,
-      slugs: ["sprout", "overwinter", "sapling", "blossom", "heartwood", "canopy", "nu5", "nu6", "nu6-1", "nu6-2", "nu7"],
+      slugs: ["sprout", "overwinter", "sapling", "blossom", "heartwood", "canopy", "nu5", "nu6", "nu6-1", "nu6-2", "nu7", "nu8"],
     },
     {
       title: "Proofs and cryptography",
