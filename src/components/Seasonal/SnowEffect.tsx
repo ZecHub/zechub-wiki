@@ -97,8 +97,8 @@ export default function SnowEffect() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = width * height;
-      const dots = Math.round(Math.min(110, Math.max(30, area / 15000)));
-      const logos = Math.round(Math.min(8, Math.max(3, area / 170000)));
+      const dots = Math.round(Math.min(70, Math.max(18, area / 26000)));
+      const logos = Math.round(Math.min(5, Math.max(2, area / 280000)));
       const have = (logoFlag: boolean) => flakes.filter((f) => f.logo === logoFlag);
       flakes = [...have(false).slice(0, dots), ...have(true).slice(0, logos)];
       while (have(false).length < dots) flakes.push(newFlake(width, height, true, false));
