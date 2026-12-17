@@ -2046,5 +2046,57 @@
     "consentSave": "Bu tarayıcıya kaydet",
     "consentNoSave": "Kaydetmeden devam et",
     "consentCancel": "İptal"
+  },
+  "privacy": {
+    "title": "Gizlilik (Privacy)",
+    "meta": {
+      "title": "Gizlilik Politikası ve İzleme Bildirimi | ZecHub",
+      "description": "Analiz, reklam ağı, izleme çerezi veya parmak izi çıkarma yok."
+    },
+    "intro": "ZecHub, gizliliği koruyan bir para birimi için açık kaynaklı bir eğitim merkezidir; bu nedenle sitenin kendisini de aynı standarda tabi tutuyoruz. Bu sayfa, sitenizi ziyaret ettiğinizi tam olarak kimlerin görebileceğini açıkça anlatır — ne fazlası ne eksiği.",
+    "noTrack": {
+      "title": "Sizi izlemiyoruz",
+      "body": "Bu sitede analiz, reklam, izleme çerezleri, parmak izi çıkarma veya üçüncü taraf izleyicileri yoktur. Wiki'yi okumak için hesap gerekmez ve sizinle ilgili profil oluşturmuyoruz. Tarayıcı reklam konuları API'lerine dahil edilmezsiniz (site genelinde devre dışıdır)."
+    },
+    "connection": {
+      "title": "Siteye bağlantınız",
+      "body": "Site, her sayfanın sunulması için gereken ağ isteklerini işleyen ve kısa süreli operasyon günlükleri tutan barındırma sağlayıcımız Vercel tarafından sunulur. Bağlantılar yalnızca HTTPS üzerinden kurulur (HSTS ile zorunlu kılınır). Siteden ayrılan bir bağlantıya tıkladığınızda, tarayıcınız yalnızca kaynak siteyi gönderir; bulunduğunuz belirli sayfayı asla göndermez."
+    },
+    "assets": {
+      "title": "Görseller, yazı tipleri ve varlıklar",
+      "body": "Yazı tipleri ve sayfalarımızdaki görseller tarafımızca barındırılır ve bu alan adından yüklenir; dolayısıyla bir sayfanın görüntülenmesi, ziyaretinizi bir içerik ağına bildirmez. Kasıtlı tek istisnalar Wikimedia tarafından sunulan az sayıdaki logo ve shields.io'dan alınan canlı durum rozetleridir — ikisi de gizliliğe saygılı kaynaklar olarak seçilmiştir."
+    },
+    "embeds": {
+      "title": "Gömülü içerikler yalnızca istediğinizde yüklenir",
+      "body": "Gömülü videolar (YouTube) ve etkileşimli haritalar, tıklayarak yükleme yer tutucusunun arkasında yüklenir. Birini yüklemek için açıkça tıklamadığınız sürece, ziyaretinizle ilgili hiçbir bilgi bu hizmetlere gönderilmez. Bir gömülü içeriği yüklediğinizde, kendi gizlilik politikası kapsamında çalışan bu üçüncü tarafa doğrudan bağlantı kurulur."
+    },
+    "features": {
+      "title": "Kullanmayı seçtiğiniz isteğe bağlı özellikler",
+      "myPath": {
+        "name": "Yolum",
+        "body": "Seçtiğiniz öğrenme yolunu, tamamlanan adımları ve kaydedilen sayfaları bu tarayıcının yerel depolamasına kaydetmeden önce izin ister. Reddederseniz, ilerleme sayfa yenilenene veya kapatılana kadar bellekte tutulur. Yolum, bu verileri izleme amacıyla ZecHub'a göndermez. Bu tarayıcı profiline erişimi olan herkes kaydedilmiş verileri görebilir. Bunları kaldırmak ve seçiminizi geri çekmek için Yolum'da Tümünü temizle seçeneğini kullanın veya bu sitenin tarayıcı verilerini temizleyin."
+      },
+      "desktop": {
+        "name": "Masaüstü arayüzü",
+        "body": "Seçtiğinizde ayrı barındırılan bir uygulamayı yükler. Uygulamanın barındırıcısı, IP adresiniz ve bu arayüzde açılan sayfalar dahil olmak üzere normal ağ isteklerini alır."
+      },
+      "newsletter": {
+        "name": "Bülten",
+        "body": "— abone olursanız, sağladığınız e-posta adresini yalnızca bülten için saklarız."
+      },
+      "likes": {
+        "name": "Cüzdan “beğenileri”",
+        "body": "— bir öğeyi beğenirseniz, sunucu yalnızca yinelenen oyları önlemek amacıyla IP adresinizin karması ve o öğe üzerinden bir oy kullanıldığını kaydeder. Bu kayıt kimliğinizle ilişkilendirilmez veya sitede sizi izlemek için kullanılmaz."
+      },
+      "assistant": {
+        "name": "Yapay zekâ asistanı",
+        "body": "— yerleşik asistan varsayılan olarak devre dışıdır; yalnızca işletmeci bir model sağlayıcı anahtarı yapılandırırsa etkinleşir. Etkin olduğunda, yanıt oluşturmak için sorunuzu ve bulunduğunuz sayfayı bu üçüncü taraf sağlayıcıya gönderir; arayüz bunu kullanmadan önce açıkça belirtir."
+      }
+    },
+    "openSource": {
+      "title": "Açık kaynak",
+      "bodyBefore": "Buradaki her şey herkese açıktır. Sitenin kodunu ve bu sayfadaki iddiaları,",
+      "bodyAfter": "üzerindeki depolarımızda okuyabilir ve denetleyebilirsiniz. Bu açıklama sitenin güncel davranışını tanımlar ve bu davranış değiştiğinde güncellenir."
+    }
   }
 }

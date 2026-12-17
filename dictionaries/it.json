@@ -2032,5 +2032,57 @@
     "consentSave": "Salva su questo browser",
     "consentNoSave": "Continua senza salvare",
     "consentCancel": "Annulla"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "meta": {
+      "title": "Informativa sulla privacy e dichiarazione sul tracciamento | ZecHub",
+      "description": "Nessuna analisi, nessuna rete pubblicitaria, nessun cookie di tracciamento, nessun fingerprinting."
+    },
+    "intro": "ZecHub è un hub educativo open source per una valuta che preserva la privacy, quindi applichiamo al sito stesso gli stessi standard. Questa pagina descrive chiaramente chi può sapere che hai visitato il sito, né più né meno.",
+    "noTrack": {
+      "title": "Non ti tracciamo",
+      "body": "Su questo sito non sono presenti analisi, pubblicità, cookie di tracciamento, fingerprinting o tracker di terze parti. Per leggere la wiki non serve un account e non creiamo alcun profilo su di te. Non ti iscriviamo alle API del browser per gli argomenti pubblicitari, che sono disabilitate sull'intero sito."
+    },
+    "connection": {
+      "title": "La tua connessione al sito",
+      "body": "Il sito è fornito dal nostro provider di hosting (Vercel), che, come qualsiasi host web, elabora le richieste di rete necessarie per mostrare ogni pagina e conserva brevi log operativi. Le connessioni sono esclusivamente HTTPS, applicato tramite HSTS. Quando fai clic su un link che porta fuori dal sito, il browser invia solo il sito di origine, mai la pagina specifica che stavi visualizzando."
+    },
+    "assets": {
+      "title": "Immagini, font e risorse",
+      "body": "I font e le immagini delle nostre pagine sono ospitati da noi e vengono caricati da questo dominio, quindi la visualizzazione di una pagina non segnala la tua visita a una rete di distribuzione dei contenuti. Le uniche eccezioni deliberate sono alcuni loghi forniti da Wikimedia e badge di stato in tempo reale da shields.io, entrambe fonti scelte perché rispettose della privacy."
+    },
+    "embeds": {
+      "title": "Gli embed vengono caricati solo quando lo richiedi",
+      "body": "I video incorporati (YouTube) e le mappe interattive vengono caricati dietro un segnaposto che richiede un clic. Finché non fai esplicitamente clic per caricarne uno, nessuna informazione sulla tua visita viene inviata a questi servizi. Dopo aver caricato un embed, viene stabilita una connessione diretta con tale terza parte, che opera secondo la propria informativa sulla privacy."
+    },
+    "features": {
+      "title": "Funzionalità opzionali che scegli di usare",
+      "myPath": {
+        "name": "Il mio percorso",
+        "body": "chiede il permesso prima di salvare il percorso di apprendimento scelto, i passaggi completati e le pagine salvate nell'archiviazione locale di questo browser. Se rifiuti, i progressi vengono conservati in memoria finché la pagina non viene aggiornata o chiusa. Il mio percorso non invia questi dati a ZecHub per il tracciamento. Chiunque abbia accesso a questo profilo del browser potrebbe vedere i dati salvati. Usa Cancella tutto in Il mio percorso oppure cancella i dati del browser di questo sito per rimuoverli e revocare la tua scelta."
+      },
+      "desktop": {
+        "name": "Interfaccia desktop",
+        "body": "carica un'app ospitata separatamente quando la selezioni. Il suo host riceve normali richieste di rete, inclusi il tuo indirizzo IP e le pagine aperte in tale interfaccia."
+      },
+      "newsletter": {
+        "name": "Newsletter",
+        "body": "— se ti iscrivi, memorizziamo l'indirizzo email che fornisci, esclusivamente per la newsletter."
+      },
+      "likes": {
+        "name": "“Mi piace” del portafoglio",
+        "body": "— se esprimi un “Mi piace” per un elemento, il server registra che è avvenuto un voto, associandolo a un hash del tuo indirizzo IP e di quell'elemento, esclusivamente per impedire voti duplicati. Non è collegato alla tua identità né viene usato per tracciarti nel sito."
+      },
+      "assistant": {
+        "name": "Assistente AI",
+        "body": "— l'assistente integrato è disattivato per impostazione predefinita; si attiva solo se l'operatore configura una chiave di un fornitore di modelli. Quando è attivo, invia la tua domanda e la pagina in cui ti trovi a quel fornitore terzo per generare una risposta, e l'interfaccia lo chiarisce prima che tu lo utilizzi."
+      }
+    },
+    "openSource": {
+      "title": "Open source",
+      "bodyBefore": "Tutto qui è pubblico. Puoi leggere e verificare il codice del sito e le affermazioni di questa pagina nei nostri repository su",
+      "bodyAfter": ". Questa dichiarazione descrive il comportamento attuale del sito e viene aggiornata quando tale comportamento cambia."
+    }
   }
 }

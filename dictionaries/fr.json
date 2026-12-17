@@ -2032,5 +2032,57 @@
     "consentSave": "Enregistrer sur ce navigateur",
     "consentNoSave": "Continuer sans enregistrer",
     "consentCancel": "Annuler"
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "meta": {
+      "title": "Politique de confidentialité et déclaration de suivi | ZecHub",
+      "description": "Aucune analyse, aucun réseau publicitaire, aucun cookie de suivi, aucune empreinte numérique."
+    },
+    "intro": "ZecHub est un hub éducatif open source consacré à une monnaie respectueuse de la confidentialité. Nous appliquons donc au site lui-même la même exigence. Cette page décrit clairement qui peut savoir que vous l’avez visité — ni plus ni moins.",
+    "noTrack": {
+      "title": "Nous ne vous suivons pas",
+      "body": "Ce site n’utilise aucun outil d’analyse, aucune publicité, aucun cookie de suivi, aucune empreinte numérique ni aucun traceur tiers. La consultation du wiki ne nécessite aucun compte et nous ne créons aucun profil vous concernant. Nous ne vous inscrivons pas aux API de sujets publicitaires du navigateur (elles sont désactivées sur l’ensemble du site)."
+    },
+    "connection": {
+      "title": "Votre connexion au site",
+      "body": "Le site est hébergé par notre fournisseur d’hébergement (Vercel) qui, comme tout hébergeur web, traite les requêtes réseau nécessaires à l’affichage de chaque page et conserve des journaux opérationnels de courte durée. Les connexions sont exclusivement en HTTPS (imposé via HSTS). Lorsque vous cliquez sur un lien quittant le site, votre navigateur n’envoie que le site d’origine, jamais la page précise que vous consultiez."
+    },
+    "assets": {
+      "title": "Images, polices et ressources",
+      "body": "Les polices et les images de nos pages sont hébergées par nos soins et se chargent depuis ce domaine ; l’affichage d’une page ne signale donc pas votre visite à un réseau de contenu. Les seules exceptions intentionnelles sont un petit nombre de logos fournis par Wikimedia et des badges d’état en direct provenant de shields.io — deux sources choisies pour leur respect de la confidentialité."
+    },
+    "embeds": {
+      "title": "Les contenus intégrés ne se chargent que si vous le demandez",
+      "body": "Les vidéos intégrées (YouTube) et les cartes interactives se chargent derrière un espace réservé nécessitant un clic. Tant que vous ne cliquez pas explicitement pour en charger un, aucune information sur votre visite n’est envoyée à ces services. Une fois un contenu intégré chargé, il devient une connexion directe avec ce tiers, qui applique sa propre politique de confidentialité."
+    },
+    "features": {
+      "title": "Fonctionnalités facultatives que vous choisissez d’utiliser",
+      "myPath": {
+        "name": "Mon parcours",
+        "body": "demande votre autorisation avant d’enregistrer votre parcours d’apprentissage choisi, les étapes terminées et les pages sauvegardées dans le stockage local de ce navigateur. Si vous refusez, votre progression est conservée en mémoire jusqu’à l’actualisation ou la fermeture de la page. Mon parcours n’envoie pas ces données à ZecHub à des fins de suivi. Toute personne ayant accès à ce profil de navigateur peut être en mesure de voir les données sauvegardées. Utilisez Tout effacer dans Mon parcours ou effacez les données de ce site dans le navigateur pour les supprimer et retirer votre choix."
+      },
+      "desktop": {
+        "name": "Interface de bureau",
+        "body": "charge une application hébergée séparément lorsque vous la sélectionnez. Son hôte reçoit des requêtes réseau habituelles, y compris votre adresse IP et les pages ouvertes dans cette interface."
+      },
+      "newsletter": {
+        "name": "Newsletter",
+        "body": "— si vous vous inscrivez, nous conservons l’adresse e-mail que vous fournissez, uniquement pour la newsletter."
+      },
+      "likes": {
+        "name": "« J’aime » du portefeuille",
+        "body": "— si vous aimez un élément, le serveur enregistre qu’un vote a eu lieu, associé à un hachage de votre adresse IP et de cet élément, uniquement pour empêcher les votes en double. Cela n’est pas lié à votre identité et n’est pas utilisé pour vous suivre sur l’ensemble du site."
+      },
+      "assistant": {
+        "name": "Assistant IA",
+        "body": "— l’assistant intégré est désactivé par défaut ; il ne s’active que si l’opérateur configure une clé de fournisseur de modèle. Lorsqu’il est actif, il envoie votre question et la page sur laquelle vous vous trouvez à ce fournisseur tiers afin de générer une réponse, et l’interface l’indique clairement avant que vous ne l’utilisiez."
+      }
+    },
+    "openSource": {
+      "title": "Open source",
+      "bodyBefore": "Tout ici est public. Vous pouvez lire et auditer le code du site ainsi que les affirmations de cette page dans nos dépôts sur",
+      "bodyAfter": ". Cette déclaration décrit le comportement actuel du site et est mise à jour lorsque ce comportement change."
+    }
   }
 }

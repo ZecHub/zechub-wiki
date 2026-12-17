@@ -2032,5 +2032,57 @@
     "consentSave": "Salvar neste navegador",
     "consentNoSave": "Continuar sem salvar",
     "consentCancel": "Cancelar"
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "meta": {
+      "title": "Política de privacidade e declaração de rastreamento | ZecHub",
+      "description": "Sem análises, redes de anúncios, cookies de rastreamento, fingerprinting ou monitoramento."
+    },
+    "intro": "O ZecHub é um hub educacional de código aberto para uma moeda que preserva a privacidade, por isso mantemos o próprio site no mesmo padrão. Esta página descreve, de forma clara, exatamente quem pode observar que você visitou o site — nem mais, nem menos.",
+    "noTrack": {
+      "title": "Não rastreamos você",
+      "body": "Não há análises, publicidade, cookies de rastreamento, fingerprinting nem rastreadores de terceiros neste site. Ler a wiki não exige uma conta, e não criamos um perfil sobre você. Não incluímos você em APIs de tópicos de anúncios do navegador (elas estão desativadas em todo o site)."
+    },
+    "connection": {
+      "title": "Sua conexão com o site",
+      "body": "O site é servido pelo nosso provedor de hospedagem (Vercel), que — como qualquer host da web — processa as solicitações de rede necessárias para entregar cada página e mantém registros operacionais de curta duração. As conexões são somente HTTPS (imposto via HSTS). Quando você clica em um link que sai do site, seu navegador envia apenas o site de origem, nunca a página específica em que você estava."
+    },
+    "assets": {
+      "title": "Imagens, fontes e recursos",
+      "body": "As fontes e as imagens em nossas páginas são hospedadas por nós e carregadas deste domínio, portanto a renderização de uma página não informa sua visita a uma rede de conteúdo. As únicas exceções deliberadas são um pequeno número de logotipos servidos pela Wikimedia e badges de status ao vivo do shields.io — ambos escolhidos como fontes que respeitam a privacidade."
+    },
+    "embeds": {
+      "title": "Incorporações são carregadas apenas quando você solicitar",
+      "body": "Vídeos incorporados (YouTube) e mapas interativos são carregados por meio de um espaço reservado que exige clique para carregar. Até você clicar explicitamente para carregar um deles, nada sobre sua visita é enviado a esses serviços. Depois que você carrega uma incorporação, ela se torna uma conexão direta com esse terceiro, que opera sob sua própria política de privacidade."
+    },
+    "features": {
+      "title": "Recursos opcionais que você escolhe usar",
+      "myPath": {
+        "name": "Meu caminho",
+        "body": "solicita permissão antes de salvar seu caminho de aprendizagem escolhido, etapas concluídas e páginas salvas no armazenamento local deste navegador. Se você recusar, o progresso será mantido na memória até que a página seja atualizada ou fechada. Meu caminho não envia esses dados ao ZecHub para rastreamento. Qualquer pessoa com acesso a este perfil do navegador poderá ver os dados salvos. Use Limpar tudo em Meu caminho ou limpe os dados deste site no navegador para removê-los e retirar sua escolha."
+      },
+      "desktop": {
+        "name": "Interface para desktop",
+        "body": "carrega um app hospedado separadamente quando você o seleciona. O host dele recebe solicitações de rede normais, incluindo seu endereço IP e as páginas abertas nessa interface."
+      },
+      "newsletter": {
+        "name": "Newsletter",
+        "body": "— se você se inscrever, armazenamos o endereço de e-mail fornecido, somente para a newsletter."
+      },
+      "likes": {
+        "name": "Curtidas de carteiras",
+        "body": "— se você curtir um item, o servidor registra que ocorreu um voto, identificado por um hash do seu endereço IP mais esse item, exclusivamente para impedir votos duplicados. Isso não está vinculado à sua identidade nem é usado para rastrear você pelo site."
+      },
+      "assistant": {
+        "name": "Assistente de IA",
+        "body": "— o assistente integrado fica desativado por padrão; ele só é ativado se o operador configurar uma chave de provedor de modelos. Quando está ativo, ele envia sua pergunta e a página em que você está para esse provedor terceirizado gerar uma resposta, e a interface deixa isso claro antes de você usá-lo."
+      }
+    },
+    "openSource": {
+      "title": "Código aberto",
+      "bodyBefore": "Tudo aqui é público. Você pode ler e auditar o código do site e as declarações desta página em nossos repositórios no",
+      "bodyAfter": ". Esta declaração descreve o comportamento atual do site e é atualizada quando esse comportamento muda."
+    }
   }
 }

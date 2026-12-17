@@ -2032,5 +2032,57 @@
     "consentSave": "Hifadhi kwenye kivinjari hiki",
     "consentNoSave": "Endelea bila kuhifadhi",
     "consentCancel": "Ghairi"
+  },
+  "privacy": {
+    "title": "Faragha",
+    "meta": {
+      "title": "Sera ya faragha & Taarifa ya kufuatilia  ZecHub",
+      "description": "Hakuna uchambuzi, hakuna mitandao ya matangazo, hakuna kuki za kufuatilia, hakuna alama za vidole."
+    },
+    "intro": "ZecHub ni wazi chanzo elimu kitovu kwa ajili ya faragha kuhifadhi sarafu, hivyo sisi kushikilia tovuti yenyewe kwa kiwango sawa. ukurasa huu inaelezea, wazi, hasa ambao wanaweza kuchunguza kwamba alitembelea  hakuna zaidi, hakuna chini.",
+    "noTrack": {
+      "title": "Sisi si kufuatilia wewe",
+      "body": "Hakuna analytics, hakuna matangazo, hakuna kufuatilia cookies, hakuna alama za vidole, na hakuna trackers ya tatu kwenye tovuti hii. Kusoma wiki inahitaji hakuna akaunti, na sisi kujenga hakuna profile ya wewe. Hatuna kuchagua wewe katika kivinjari ad-masomo APIs (wao ni walemavu tovuti nzima)."
+    },
+    "connection": {
+      "title": "Uunganisho wako kwenye tovuti",
+      "body": "Tovuti ni kuwahudumia na mtoa huduma wetu mwenyeji (Vercel), ambayo  kama yeyote mwenyeji wa mtandao  michakato ya maombi ya mtandao zinahitajika kutoa kila ukurasa na anaendelea muda mfupi uendeshaji kumbukumbu. Connections ni HTTPS-tu (zinazotekelezwa kupitia HSTS). Wakati bonyeza kiungo kwamba anatoa tovuti, browser yako hutuma tu tovuti ya awali, kamwe ukurasa maalum ulikuwa juu."
+    },
+    "assets": {
+      "title": "Picha, fonts, na mali",
+      "body": "Fonts na picha kwenye kurasa zetu ni mwenyeji wetu na kupakia kutoka kikoa hiki, hivyo kutoa ukurasa haina kutangaza ziara yako kwa mtandao wa maudhui. isipokuwa makusudi tu ni idadi ndogo ya nembo kutumika na Wikimedia na kuishi hadhi beji kutoka shields.io  wote kuchaguliwa kama vyanzo vya kuheshimu faragha."
+    },
+    "embeds": {
+      "title": "Embeds mzigo tu wakati wewe kuuliza",
+      "body": "Video zilizoingizwa (YouTube) na ramani za maingiliano hupakia nyuma ya nafasi ya kubonyeza-kupakia. Mpaka ubonyeze moja kwa moja kupakia moja, hakuna chochote kuhusu ziara yako kinatumwa kwa huduma hizo. Mara tu unapopakia kuingiza, inakuwa unganisho la moja kwa Moja kwa mtu huyo wa tatu, ambaye anafanya kazi chini ya sera yake ya faragha."
+    },
+    "features": {
+      "title": "Vipengele vya hiari unavyochagua kutumia",
+      "myPath": {
+        "name": "Njia Yangu",
+        "body": "anauliza kabla ya kuhifadhi njia yako ya kujifunza waliochaguliwa, hatua kukamilika, na kurasa kuhifadhiwa katika kuhifadhi ndani ya kivinjari hiki. Kama wewe kukataa, maendeleo ni kuhifadhiwe katika kumbukumbu mpaka ukurasa ni refreshed au kufungwa. Njia yangu haina kutuma data hii kwa ZecHub kwa kufuatilia. Mtu yeyote na upatikanaji wa profile hii browser inaweza kuwa na uwezo wa kuona data zilizohifadhiwa. Tumia wazi yote katika Njia yangu au wazi data kivinjani tovuti hii kuondoa na kuondoa uchaguzi wako."
+      },
+      "desktop": {
+        "name": "Kiunganishi cha Desktop",
+        "body": "hupakia programu tofauti mwenyeji wakati wewe kuchagua. mwenyeji wake anapokea maombi ya mtandao wa kawaida, ikiwa ni pamoja na anwani yako ya IP na kurasa kufunguliwa katika interface kwamba."
+      },
+      "newsletter": {
+        "name": "Jarida la Habari",
+        "body": " kama wewe kujiandikisha, sisi kuhifadhi anwani ya barua pepe uliyopewa, kwa jarida tu."
+      },
+      "likes": {
+        "name": "Mkoba  anapenda",
+        "body": " kama wewe kama bidhaa, server kumbukumbu kwamba kura kilichotokea, keyed na hash ya anwani yako ya IP pamoja na bidhaa hiyo, tu kwa kuacha kura duplicate. Si amefungwa kwa utambulisho wako au kutumika kufuatilia wewe katika tovuti."
+      },
+      "assistant": {
+        "name": "AI msaidizi",
+        "body": " kujengwa katika msaidizi ni walemavu kwa chaguo-msingi; ni tu activates kama operator configures mfano-mtoa muhimu. Wakati hai, inatuma swali lako na ukurasa wewe ni juu ya kwamba mtoa huduma ya tatu kwa kuzalisha jibu, na interface hufanya kuwa wazi kabla ya kutumia."
+      }
+    },
+    "openSource": {
+      "title": "Chanzo wazi",
+      "bodyBefore": "Kila kitu hapa ni umma. Unaweza kusoma na kukagua msimbo wa tovuti na madai ya ukurasa huu katika hazina zetu kwenye",
+      "bodyAfter": "Taarifa hii inaelezea tabia ya sasa ya tovuti na inasasishwa wakati tabia hiyo inabadilika."
+    }
   }
 }
