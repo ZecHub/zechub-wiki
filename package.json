@@ -20,6 +20,7 @@
   "proxy": "https://explorer.zec.rocks",
   "dependencies": {
     "@bufbuild/protobuf": "^1.10.0",
+    "@cipherscan/zcash-decoder": "1.0.7",
     "@connectrpc/connect": "^1.6.1",
     "@dismad/zaddr-wasm-parser": "git+https://github.com/dismad/zaddr-wasm-parser.git#main",
     "@headlessui/react": "^2.0.0",
