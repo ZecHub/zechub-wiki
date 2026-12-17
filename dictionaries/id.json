@@ -844,6 +844,7 @@
           "difficulty": "Kesulitan",
           "issuance": "Emisi",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Aliran",
           "txSummary": "Ringkasan TX",
           "privacySet": "Set Privasi",

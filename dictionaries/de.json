@@ -844,6 +844,7 @@
           "difficulty": "Schwierigkeit",
           "issuance": "Emission",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Flüsse",
           "txSummary": "TX-Zusammenfassung",
           "privacySet": "Privacy Set",

@@ -844,6 +844,7 @@
           "difficulty": "Сложность",
           "issuance": "Эмиссия",
           "lockbox": "Локбокс",
+          "nsm": "NSM",
           "flows": "Потоки",
           "txSummary": "Сводка TX",
           "privacySet": "Набор приватности",
