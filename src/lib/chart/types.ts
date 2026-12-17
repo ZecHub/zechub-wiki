@@ -172,6 +172,7 @@ export type LockBox = {
   Date: string;
   lockbox: number;
   coinholders_fund: number;
+  fdldf?: number;
 };
 
 export type BlockchainNetwork = "Zcash" | "Namada" | "Penumbra";
