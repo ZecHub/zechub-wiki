@@ -844,6 +844,7 @@
           "difficulty": "الصعوبة",
           "issuance": "الإصدار",
           "lockbox": "صندوق القفل",
+          "nsm": "NSM",
           "flows": "التدفقات",
           "txSummary": "ملخص المعاملات",
           "privacySet": "مجموعة الخصوصية",

@@ -913,6 +913,7 @@
           "difficulty": "Difficulty",
           "issuance": "Issuance",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Flows",
           "txSummary": "TX Summary",
           "privacySet": "Privacy Set",

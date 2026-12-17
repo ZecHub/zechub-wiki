@@ -844,6 +844,7 @@
           "difficulty": "難易度",
           "issuance": "発行量",
           "lockbox": "ロックボックス",
+          "nsm": "NSM",
           "flows": "フロー",
           "txSummary": "TXサマリー",
           "privacySet": "プライバシーセット",

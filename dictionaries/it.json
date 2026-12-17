@@ -1313,6 +1313,7 @@
           "difficulty": "Difficoltà",
           "issuance": "Emissione",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Flussi",
           "txSummary": "Riepilogo TX",
           "privacySet": "Privacy set",

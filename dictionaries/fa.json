@@ -844,6 +844,7 @@
           "difficulty": "سختی",
           "issuance": "انتشار",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "جریان‌ها",
           "txSummary": "خلاصه تراکنش‌ها",
           "privacySet": "مجموعه حریم خصوصی",
