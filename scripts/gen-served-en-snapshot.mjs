@@ -161,6 +161,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const generated = new Set();
 let changed = 0;
 let missing = 0;
+let mapMissing = 0;
 let identityCount = 0;
 
 for (const [slug, stages] of Object.entries(OVERRIDES)) {
@@ -215,7 +216,45 @@ for (const [slug, stages] of Object.entries(OVERRIDES)) {
   console.log(`${prev === null ? "NEW" : prev === served ? "same" : "CHANGED"} ${slug} (${usedPath})`);
 }
 
-if (missing) {
+
+  // Override-slug-map completeness: every override slug must exist in the
+  // content repo's translation/override-slug-map.json, or detect-staleness
+  // silently compares that page's translations against RAW English while the
+  // wiki serves a rewrite (found 2026-12-17: 11 pages, incl. NU8 + Wallets).
+  // Runs in both modes; CI failures point the PR author at the map file.
+  if (process.env.SKIP_MAP_CHECK !== "1") {
+    try {
+      const mapUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${pinnedSha ?? (await contentSha())}/translation/override-slug-map.json`;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const res = await fetch(mapUrl, { headers: { "User-Agent": "served-en-snapshot" } });
+        if (res.ok) {
+          const map = JSON.parse(await res.text());
+          const mapped = new Set(
+            Object.values(map).map((v) => (typeof v === "string" ? v : v?.slug)).filter(Boolean),
+          );
+          const unmapped = Object.keys(OVERRIDES).filter((s) => !mapped.has(s));
+          if (unmapped.length) {
+            console.error(
+              `override-slug-map incomplete: ${unmapped.length} manifest slug(s) absent from ZecHub/zechub translation/override-slug-map.json:\n  ${unmapped.join("\n  ")}`,
+            );
+            console.error(`Fix: add "${unmapped[0].split("/").pop()}" style entries (path from site/, slug as served) in a content-repo PR, or mark { identity: true } if the rewrite is a no-op.`);
+            mapMissing = unmapped.length;
+          } else {
+            console.log(`override-slug-map check OK — all ${Object.keys(OVERRIDES).length} manifest slugs mapped`);
+          }
+          break;
+        }
+        if (attempt === 2) {
+          console.error(`WARN override-slug-map check skipped: HTTP ${res.status} after 3 attempts`);
+        }
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      }
+    } catch (e) {
+      console.error(`WARN override-slug-map check skipped: ${e.message}`);
+    }
+  }
+
+if (missing || mapMissing) {
   console.error(`${missing} override page(s) had no EN source — refusing to write/check a partial snapshot`);
   process.exit(1);
 }
