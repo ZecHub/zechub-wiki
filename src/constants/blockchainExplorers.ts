@@ -51,7 +51,7 @@ export const blockchainExplorers = [
       "ZecBlock API powers ZecHub's dashboard metrics, Halving Meter and Block Time tool.",
     badge: "Zcash only",
     description:
-      "Zcash block explorer and privacy analytics, formerly cipherscan.app. Blocks, transactions, addresses and mempool, plus shielded pool and Ironwood data, privacy analytics, developer tools and an API. Searching a TEX address (tex1, ZIP 320) shows the history of its matching t1 address. Ask ZecBlock (beta) answers questions from indexed public chain data.",
+      "Zcash block explorer and privacy analytics (formerly CipherScan). Blocks, transactions, addresses and mempool, plus shielded pool and Ironwood data, privacy analytics, developer tools and an API. Searching a TEX address (tex1, ZIP 320) shows the history of its matching t1 address. Ask ZecBlock (beta) answers questions from indexed public chain data.",
     features: [
       "Mainnet",
       "Testnet",

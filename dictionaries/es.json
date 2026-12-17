@@ -844,6 +844,7 @@
           "difficulty": "Dificultad",
           "issuance": "Emisión",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Flujos",
           "txSummary": "Resumen de TX",
           "privacySet": "Conjunto de privacidad",
@@ -1577,6 +1578,10 @@
       "title": "Empieza aquí",
       "subtitle": "¿Nuevo en Zcash? Empieza con estos cuatro."
     },
+    "latest": {
+      "title": "Artículos recientes",
+      "subtitle": "Recién salidos de la comunidad."
+    },
     "videos": {
       "title": "Mira",
       "pinnedDescription": "Un recorrido breve para principiantes, en orden.",
@@ -2028,5 +2033,57 @@
     "consentSave": "Guardar en este navegador",
     "consentNoSave": "Continuar sin guardar",
     "consentCancel": "Cancelar"
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "meta": {
+      "title": "Política de privacidad y declaración de seguimiento | ZecHub",
+      "description": "Sin analítica, sin redes publicitarias, sin cookies de seguimiento, sin fingerprinting."
+    },
+    "intro": "ZecHub es un centro educativo de código abierto dedicado a una moneda que preserva la privacidad, por lo que exigimos al propio sitio el mismo estándar. Esta página describe claramente quién puede saber que lo visitaste, ni más ni menos.",
+    "noTrack": {
+      "title": "No te rastreamos",
+      "body": "No hay analítica, publicidad, cookies de seguimiento, fingerprinting ni rastreadores de terceros en este sitio. Leer la wiki no requiere una cuenta y no creamos ningún perfil sobre ti. No te incluimos en las API de temas publicitarios del navegador (están desactivadas en todo el sitio)."
+    },
+    "connection": {
+      "title": "Tu conexión con el sitio",
+      "body": "El sitio se sirve a través de nuestro proveedor de alojamiento (Vercel), que —como cualquier proveedor de alojamiento web— procesa las solicitudes de red necesarias para entregar cada página y conserva registros operativos de corta duración. Las conexiones son exclusivamente HTTPS (aplicado mediante HSTS). Cuando haces clic en un enlace que sale del sitio, tu navegador envía únicamente el sitio de origen, nunca la página específica en la que estabas."
+    },
+    "assets": {
+      "title": "Imágenes, fuentes y recursos",
+      "body": "Las fuentes y las imágenes de nuestras páginas están alojadas por nosotros y se cargan desde este dominio, por lo que mostrar una página no comunica tu visita a una red de contenido. Las únicas excepciones deliberadas son un pequeño número de logotipos servidos por Wikimedia e insignias de estado en tiempo real de shields.io, ambas fuentes elegidas por respetar la privacidad."
+    },
+    "embeds": {
+      "title": "Los contenidos incrustados se cargan solo cuando lo solicitas",
+      "body": "Los vídeos incrustados (YouTube) y los mapas interactivos se cargan tras un marcador de posición que requiere clic. Hasta que hagas clic explícitamente para cargar uno, no se envía nada sobre tu visita a esos servicios. Una vez que cargas un contenido incrustado, se convierte en una conexión directa con ese tercero, que opera conforme a su propia política de privacidad."
+    },
+    "features": {
+      "title": "Funciones opcionales que eliges usar",
+      "myPath": {
+        "name": "Mi ruta",
+        "body": "solicita permiso antes de guardar tu ruta de aprendizaje elegida, los pasos completados y las páginas guardadas en el almacenamiento local de este navegador. Si rechazas la solicitud, el progreso se conserva en memoria hasta que la página se actualice o se cierre. Mi ruta no envía estos datos a ZecHub para rastrearte. Cualquier persona con acceso a este perfil del navegador podría ver los datos guardados. Usa Borrar todo en Mi ruta o borra los datos de este sitio en el navegador para eliminarlos y retirar tu elección."
+      },
+      "desktop": {
+        "name": "Interfaz de escritorio",
+        "body": "carga una aplicación alojada por separado cuando la seleccionas. Su host recibe solicitudes de red normales, incluida tu dirección IP y las páginas que abres en esa interfaz."
+      },
+      "newsletter": {
+        "name": "Boletín",
+        "body": "— si te suscribes, almacenamos la dirección de correo electrónico que proporcionas, únicamente para el boletín."
+      },
+      "likes": {
+        "name": "«Me gusta» de la billetera",
+        "body": "— si indicas que te gusta un elemento, el servidor registra que se produjo un voto, asociado a un hash de tu dirección IP más ese elemento, únicamente para evitar votos duplicados. No está vinculado a tu identidad ni se utiliza para rastrearte por el sitio."
+      },
+      "assistant": {
+        "name": "Asistente de IA",
+        "body": "— el asistente integrado está desactivado de forma predeterminada; solo se activa si el operador configura una clave de proveedor de modelos. Cuando está activo, envía tu pregunta y la página en la que te encuentras a ese proveedor externo para generar una respuesta, y la interfaz lo deja claro antes de que lo uses."
+      }
+    },
+    "openSource": {
+      "title": "Código abierto",
+      "bodyBefore": "Todo aquí es público. Puedes leer y auditar el código del sitio y las afirmaciones de esta página en nuestros repositorios en",
+      "bodyAfter": ". Esta declaración describe el comportamiento actual del sitio y se actualiza cuando ese comportamiento cambia."
+    }
   }
 }

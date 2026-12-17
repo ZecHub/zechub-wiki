@@ -36,7 +36,6 @@ import { rewriteCanopyGuide } from "@/lib/pageOverrides/canopyGuide";
 import { rewriteCrosslinkGuide } from "@/lib/pageOverrides/crosslinkGuide";
 import { rewriteFrostGuide } from "@/lib/pageOverrides/frostGuide";
 import { rewriteFrostCustodyGuide } from "@/lib/pageOverrides/frostCustodyGuide";
-import { rewriteFullNodesGuide } from "@/lib/pageOverrides/fullNodesGuide";
 import { rewriteZebraNode, rewriteZakuraNode } from "@/lib/pageOverrides/nodeReleaseNotes";
 import { rewriteHaloGuide } from "@/lib/pageOverrides/haloGuide";
 import { rewriteWalletsGuide } from "@/lib/pageOverrides/walletsGuide";
@@ -51,6 +50,7 @@ import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
 import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
+import { unicodeSlugify } from "@/lib/unicodeSlug";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -105,6 +105,7 @@ import { rewriteShieldedAssetsGuide } from "@/lib/pageOverrides/shieldedAssetsGu
 import { rewritePepperSyncGuide } from "@/lib/pageOverrides/pepperSyncGuide";
 import { rewriteNu62Guide } from "@/lib/pageOverrides/nu62Guide";
 import { rewriteNu7Guide } from "@/lib/pageOverrides/nu7Guide";
+import { rewriteNu8Guide } from "@/lib/pageOverrides/nu8Guide";
 import { rewriteOverwinterGuide } from "@/lib/pageOverrides/overwinterGuide";
 import { rewriteNu61Guide } from "@/lib/pageOverrides/nu61Guide";
 import { rewriteNu6Guide } from "@/lib/pageOverrides/nu6Guide";
@@ -1015,7 +1016,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const nm = (x: any): string => (x ? (x.type === "element" ? x.tagName : x.type === "mdxJsxFlowElement" || x.type === "mdxJsxTextElement" ? x.name : "") : "") || "";
       const isH = (x: any, tag: string) => nm(x) === tag;
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
-      const slugOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts): the old ASCII
+      // regex deleted non-Latin section words, so translated jump lists broke.
+      const slugOf = unicodeSlugify;
       const stripImgs = (x: any) => {
         if (!Array.isArray(x.children)) return;
         x.children = x.children.filter((c: any) => nm(c) !== "img");
@@ -2546,7 +2549,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
         return "";
       };
-      const slugify = (t: string) => t.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/[\s-]+/g, "-");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts). The old
+      // [\w\s-] ASCII regex deleted every Cyrillic/Greek/Arabic/... word from
+      // heading text, so translated headings collapsed ("Что такое Zcash" →
+      // "-zcash", Persian headings → "" and collided with each other).
+      const slugify = unicodeSlugify;
       rows = rows.filter((x) => !(isEl(x, "hr") || blank(x)) && !(x && (x.type === "mdxJsxFlowElement") && JSON.stringify(x).toLowerCase().includes("shields.io/badge/edit")));
       // Lead paragraph + link buttons for download / outline / repo.
       const intro = rows.findIndex((x) => isEl(x, "h2") && /^introduction/i.test(textOf(x).trim()));
@@ -4322,7 +4329,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           const iron = el("p", {}, [
             el("strong", {}, [txt("Ironwood. ")]),
             txt("The Ironwood network upgrade (NU6.3) added a new shielded pool, active on mainnet since block 3,428,143. Funds move into it with ZIP 318 migration transactions: fully shielded, with no transparent inputs or outputs, but the amount crossing from Orchard into Ironwood shows up as a change in each pool's value balance. Explorers such as "),
-            el("a", { href: "https://cipherscan.app/ironwood", target: "_blank", rel: "noreferrer" }, [txt("CipherScan")]),
+            el("a", { href: "https://zecblock.com/ironwood", target: "_blank", rel: "noreferrer" }, [txt("ZecBlock")]),
             txt(" track Ironwood activation, migration and supply."),
           ]);
           rows.splice(sp + 1, 0, iron);
@@ -4344,7 +4351,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               cards.push(el("communitycard", { name: nm, desc, href }, []));
             }
           }
-          cards.push(el("communitycard", { name: "CipherScan", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://cipherscan.app" }, []));
+          cards.push(el("communitycard", { name: "ZecBlock", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://zecblock.com" }, []));
           if (cards.length) rows.splice(li + 1, 1, el("communitygrid", {}, cards));
         }
       }
@@ -6547,6 +6554,9 @@ export default async function Page(props: {
   if (slug.join("/") === "zcash-tech/nu7" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteNu7Guide(processedMarkdown);
   }
+  if (slug.join("/") === "zcash-tech/nu8" && locale === routing.defaultLocale && processedMarkdown) {
+    processedMarkdown = rewriteNu8Guide(processedMarkdown);
+  }
   if (slug.join("/") === "zcash-tech/overwinter" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteOverwinterGuide(processedMarkdown);
   }
@@ -6744,9 +6754,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/frost-threshold-custody" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteFrostCustodyGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "zcash-tech/full-nodes" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteFullNodesGuide(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/zebra-full-node" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteZebraNode(processedMarkdown);

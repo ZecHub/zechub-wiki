@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import React, { HTMLProps, JSX } from "react";
 import { transformGithubFilePathToWikiLink } from "@/lib/helpers";
+import { unicodeSlugify } from "@/lib/unicodeSlug";
 import LiteYouTube from "@/components/LiteYouTube";
 import type { MDXComponents } from "mdx/types";
 import { ArrowUpRight } from "lucide-react";
@@ -49,16 +50,8 @@ const youTubeId = (src: string): string | null => {
 };
 
 // Strong slugify for TOC links (handles parentheses, +, etc.)
-const slugify = (text: string): string => {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/[\(\)]/g, '')
-    .replace(/\+/g, '-and-')
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-};
+// Delegates to the shared Unicode-safe slug — see src/lib/unicodeSlug.ts.
+const slugify = unicodeSlugify;
 
 const getHeadingText = (children: React.ReactNode): string => {
   return React.Children.toArray(children)

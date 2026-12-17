@@ -352,10 +352,9 @@
   resolved "https://registry.yarnpkg.com/@csstools/css-tokenizer/-/css-tokenizer-3.0.4.tgz#333fedabc3fd1a8e5d0100013731cf19e6a8c5d3"
   integrity sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==
 
-"@elemental-zcash/zaddr_wasm_parser@^0.2.0":
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/@elemental-zcash/zaddr_wasm_parser/-/zaddr_wasm_parser-0.2.0.tgz#d2482cacb21abf83b68a87022d4e0096d074a5da"
-  integrity sha512-SBKx72zdX9kxkqImBZLhm3N5dG7zXQZFUFOpwL/n3PSUhwQgpckovxOeqWR4FqHBtEBjqWA/c9MUUzP3nsYxrQ==
+"@dismad/zaddr-wasm-parser@git+https://github.com/dismad/zaddr-wasm-parser.git#main":
+  version "0.3.0"
+  resolved "git+https://github.com/dismad/zaddr-wasm-parser.git#69c22aec3303bbf3f8591e5e9baaccd6201b39e0"
 
 "@eloqnt/config@^0.1.2", "@eloqnt/config@~0.1.2":
   version "0.1.2"
@@ -1526,6 +1525,11 @@
   version "16.5.1"
   resolved "https://registry.yarnpkg.com/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.5.1.tgz#4d9b6e08c3499f9b253f9693efa7ebfde7cd1cbb"
   integrity sha512-xWyqkDtS21d3PyKdQSHb6EqLAeCePWSADum3rbkEuYsY/ZYoJtS0dJ+qLum4Z8CAMrGRUvDKru+/+5LOH8BC+A==
+
+"@noble/hashes@1.8.0":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.8.0.tgz#cee43d801fcef9644b11b8194857695acd5f815a"
+  integrity sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"

@@ -844,6 +844,7 @@
           "difficulty": "Ihe isi ike",
           "issuance": "Mgbapụta",
           "lockbox": "Igbe mkpọchi",
+          "nsm": "NSM",
           "flows": "Ọsọ ọsọ",
           "txSummary": "TX Nchịkọta",
           "privacySet": "Ntọala Nzuzo",
@@ -1577,6 +1578,10 @@
       "title": "Malite Ebe a",
       "subtitle": "Ị dị ọhụrụ na Zcash? Malite na ihe anọ ndị a."
     },
+    "latest": {
+      "title": "Isikokwu ọhụrụ",
+      "subtitle": "Ọhụrụ site na obodo."
+    },
     "videos": {
       "title": "Lelee",
       "pinnedDescription": "Ụzọ dị mkpirikpi ndị ọhụrụ ga-eso n'usoro.",
@@ -2028,5 +2033,57 @@
     "consentSave": "Chekwa na ihe nchọgharị a",
     "consentNoSave": "Gaa n'ihu na-echekwaghị",
     "consentCancel": "Kagbuo"
+  },
+  "privacy": {
+    "title": "Nzuzo nzuzo",
+    "meta": {
+      "title": "Iwu Nzuzo & Nkwupụta Nlekota  ZecHub",
+      "description": "Enweghị nyocha, enweghị netwọk mgbasa ozi, enweghị kuki nsuso, enweghị akara mkpịsị aka."
+    },
+    "intro": "ZecHub bụ ebe mmụta na-emeghe maka ego na-echekwa nzuzo, yabụ anyị na-ejide saịtị ahụ n'onwe ya n'otu ọkọlọtọ. Peeji a na-akọwa, n'ụzọ doro anya, onye nwere ike ịhụ na ị gara  ọ dịghị ihe ọzọ, ọ dịghị obere.",
+    "noTrack": {
+      "title": "Anyị anaghị achọpụta gị",
+      "body": "Enweghị nyocha, enweghị mgbasa ozi, enweghị kuki nsuso, enweghị akara mkpịsị aka, na enweghị ndị na-eso ụzọ nke atọ na saịtị a. Ịgụ wiki anaghị achọ akaụntụ, anyị anaghị emepụta profaịlụ gị. Anyị anaghị ahọrọ gị n'ime ihe nchọgharị ad-isiokwu API (ha nwere nkwarụ na saịtị niile)."
+    },
+    "connection": {
+      "title": "Njikọ gị na saịtị ahụ",
+      "body": "Ebe nrụọrụ weebụ na-eje ozi site na onye na-eweta ọrụ nnabata anyị (Vercel), nke  dị ka onye ọ bụla na-elekọta weebụ  na-arụ ọrụ netwọk chọrọ iji nyefee ibe ọ bụla ma na-edebe ndekọ arụmọrụ dị mkpirikpi. Njikọ bụ HTTPS-naanị (amanye site na HSTS). Mgbe ịpịrị njikọ nke na-ahapụ saịtị ahụ, ihe nchọgharị gị na-eziga naanị saịtị mmalite, ọ bụghị peeji nke ị nọ na ya."
+    },
+    "assets": {
+      "title": "Ihe oyiyi, mkpụrụ edemede, na akụ",
+      "body": "Akara edemede na ihe oyiyi dị na ibe anyị bụ nke anyị kwadoro ma bulite site na ngalaba a, yabụ ịnye ibe anaghị ekwupụta nleta gị na netwọkụ ọdịnaya. Naanị ihe ndị ọzọ a ma ama bụ obere akara ngosi nke Wikimedia na-eje ozi na baajị ọnọdụ ndụ sitere na shields.io  ha abụọ ahọpụtara dị ka isi mmalite na-asọpụrụ nzuzo."
+    },
+    "embeds": {
+      "title": "Na-ebu ibu naanị mgbe ị rịọrọ",
+      "body": "Vidio agbakwunyere (YouTube) na eserese mmekọrịta na-ebu ibu n'azụ onye na-etinye ebe ịpị iji bulite. Ọ gwụla ma ị pịrị aka ka ị bulite otu, ọ nweghị ihe banyere nleta gị na-ezigara ndị ọrụ ahụ. Ozugbo ị buuru ihe ntinye, ọ na-aghọ njikọ kpọmkwem na nke atọ ahụ, nke na-arụ ọrụ n'okpuru iwu nzuzo ya."
+    },
+    "features": {
+      "title": "Njirimara nhọrọ ị na-ahọrọ iji",
+      "myPath": {
+        "name": "Otú M Si Mee Ihe",
+        "body": "na-ajụ tupu ịchekwa ụzọ mmụta ị họọrọ, usoro emechara, na ibe echekwara na nchekwa nchekwa nke ihe nchọgharị a. Ọ bụrụ na ị jụ, a na-echekwa ọganihu na ebe nchekwa ruo mgbe emelitere peeji ahụ ma ọ bụ mechie ya. Ụzọ m anaghị eziga data a na ZecHub maka nsuso. Onye ọ bụla nwere ohere na profaịlụ ihe nchọnchọ a nwere ike ịhụ data echekwara. Jiri Hichapụ ihe niile na Ụzọ M ma ọ bụkwanụ hichapụ data nchọta nke saịtị a iji wepụ ya ma wepụ nhọrọ gị."
+      },
+      "desktop": {
+        "name": "Njikọ desktọọpụ",
+        "body": "na-ebudata ngwa a kwadoro iche mgbe ị họrọ ya. Onye nnabata ya na-enweta arịrịọ netwọk nkịtị, gụnyere adreesị IP gị na ibe ndị mepere na interface ahụ."
+      },
+      "newsletter": {
+        "name": "Akwụkwọ akụkọ",
+        "body": " Ọ bụrụ na ị denye aha, anyị na-echekwa adreesị ozi-e ị nyere, maka akwụkwọ akụkọ naanị."
+      },
+      "likes": {
+        "name": "Akpa ego  na-amasị",
+        "body": " Ọ bụrụ na ị nwere mmasị na ihe, ihe nkesa ahụ na-edekọ na ntuli aka mere, keyed site na hash nke adreesị IP gị gbakwunyere ihe ahụ, naanị iji kwụsị votu abụọ. Ọ naghị ejikọta na njirimara gị ma ọ bụ jiri ya soro gị gafee saịtị ahụ."
+      },
+      "assistant": {
+        "name": "Onye enyemaka AI",
+        "body": " onye enyemaka a wuru n'ime ya nwere nkwarụ site na ndabara; ọ na-arụ ọrụ naanị ma ọ bụrụ na onye ọrụ ahụ hazie igodo onye na-eweta ihe nlereanya. Mgbe arụ ọrụ, ọ na -eziga ajụjụ gị na ibe ị nọ na onye na - eweta ndị ọzọ nke atọ iji mepụta azịza, na interface na - eme ka nke ahụ doo anya tupu ị jiri ya."
+      }
+    },
+    "openSource": {
+      "title": "Isi mmalite emeghe",
+      "bodyBefore": "Ihe niile dị ebe a bụ ọha. Ị nwere ike ịgụ ma nyochaa koodu saịtị ahụ na nkwupụta nke ibe a na ebe nchekwa anyị na",
+      "bodyAfter": "Nkwupụta a na-akọwa omume saịtị ahụ ugbu a ma na-emelite mgbe omume ahụ gbanwere."
+    }
   }
 }

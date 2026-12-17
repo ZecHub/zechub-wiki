@@ -5,6 +5,7 @@ import ChartFooter from "../../ChartFooter";
 import DifficultyChart from "../DifficultyChart";
 import IssuanceChart from "../IssuanceChart";
 import LockboxChart from "../LockboxChart";
+import NsmChart from "../NsmChart";
 import NetInflowsOutflowsChart from "../NetInflowsOutflowsChart";
 import PrivacySetVisualizationChart from "../PrivacySetVisualizationChart";
 import ShieldedSupplyChart from "../ShieldedSupplyChart";
@@ -37,6 +38,7 @@ const CardContentShielded = (props: ZcashChartProps) => {
         {activeTab === "difficulty" && <DifficultyChart chartRef={props.divChartRef} />}
         {activeTab === "issuance" && <IssuanceChart chartRef={props.divChartRef} />}
         {activeTab === "lockbox" && <LockboxChart chartRef={props.divChartRef} />}
+        {activeTab === "nsm" && <NsmChart chartRef={props.divChartRef} />}
         {activeTab === "flows" && <NetInflowsOutflowsChart color="red" chartRef={props.divChartRef} />}
         {activeTab === "tx summary" && <TransactionsSummaryChart chartRef={props.divChartRef} />}
         {activeTab === "privacy set" && <PrivacySetVisualizationChart chartRef={props.divChartRef} />}

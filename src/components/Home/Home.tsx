@@ -26,6 +26,7 @@ import {
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import ZcashStats from "./ZcashStats";
+import LatestArticles from "./LatestArticles";
 import VideoStrip from "./VideoStrip";
 import { useDarkModeContext } from "@/hooks/useDarkModeContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -529,11 +530,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 1b. Video path for newcomers */}
-      <div className={wrap}>
-        <hr className="border-slate-200 dark:border-slate-800" />
-      </div>
+      {/* 1b. Latest articles — newest pages from git history (issue #1425).
+             Renders nothing when no manifest was generated at build time. */}
+      <section id="latest" className={`${wrap} pb-4`}>
+        <LatestArticles />
+      </section>
 
+      {/* 1c. Video path for newcomers */}
       <section id="videos" className={`${wrap} py-16 md:py-20`}>
         <VideoStrip />
       </section>

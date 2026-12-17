@@ -574,6 +574,10 @@
       "maxSupplyAria": "{percentage}% na mafi girman adadin kuɗin da za a taɓa fitarwa, wato miliyan 21",
       "shieldedShare": "{percentage}% na kuɗin da ke yawo",
       "latestBlock": "Sabon tubalin bayanai a babban hanyar sadarwar Zcash"
+    },
+    "latest": {
+      "title": "Sabuwar labarai",
+      "subtitle": "Sababu daga al'umma."
     }
   },
   "home": {
@@ -1075,6 +1079,7 @@
           "difficulty": "Wahala",
           "issuance": "Fitarwa",
           "lockbox": "Akwatin kulle",
+          "nsm": "NSM",
           "flows": "Gudana",
           "txSummary": "Taƙaitaccen bayani kan TX",
           "privacySet": "Tsarin sirrin kudi",
@@ -2101,5 +2106,57 @@
     "consentSave": "Ajiye akan wannan burauzar",
     "consentNoSave": "Ci gaba ba tare da yin ajiya ba",
     "consentCancel": "Soke"
+  },
+  "privacy": {
+    "title": "Sirri",
+    "meta": {
+      "title": "Bayanin Tsare Sirri & Bayanin Bincike  ZecHub",
+      "description": "Babu nazari, babu hanyoyin sadarwa, babu cookies na bin sawu, babu yatsan yatsa."
+    },
+    "intro": "ZecHub ne bude-source ilimi cibiya ga wani sirri-kare kudin, don haka mu rike da shafin kanta ga wannan misali. Wannan shafi ya bayyana, kawai, daidai wanda zai iya lura da cewa ka ziyarci  ba fiye da, ba kasa.",
+    "noTrack": {
+      "title": "Ba za mu bi ka ba",
+      "body": "Babu nazari, babu talla, babu cookies na sa ido, babu yatsan yatsa, kuma babu masu bin diddigin ɓangare na uku a wannan rukunin yanar gizon. Karanta wiki ba ya buƙatar asusu, kuma ba mu gina bayanan ku ba. Ba mu zaɓar ku a cikin API-batutuwan talla na burauzar ba (an kashe su a duk faɗin shafin)."
+    },
+    "connection": {
+      "title": "Haɗin ku zuwa shafin",
+      "body": "Shafin yana gudana ne ta hanyar mai ba da sabis na gidan yanar gizonmu (Vercel), wanda  kamar kowane mai masaukin yanar gizo  ke aiwatar da buƙatun cibiyar sadarwar da ake buƙata don isar da kowane shafi kuma yana riƙe da rajistar aiki na ɗan gajeren lokaci. Haɗin HTTPS ne kawai (wanda aka tilasta ta hanyar HSTS). Lokacin da ka danna hanyar haɗi da ke barin shafin, burauzarka tana aika shafin asalin ne kawai, ba takamaiman shafin da kake ciki ba."
+    },
+    "assets": {
+      "title": "Hotuna, rubutu, da kadarori",
+      "body": "Fonts da hotuna a kan shafukanmu suna karɓar bakuncinmu kuma suna ɗorawa daga wannan yankin, don haka bayar da shafi ba ya sanar da ziyarar ku zuwa cibiyar sadarwar abun ciki. Abubuwan da aka saba da su kawai sune ƙananan tambura da Wikimedia ke bayarwa da kuma alamun halin rayuwa daga garkuwoyi.io  duka an zaɓi su azaman tushen mutunta sirri."
+    },
+    "embeds": {
+      "title": "Embeds load kawai lokacin da ka tambaye",
+      "body": "Bidiyo da aka saka (YouTube) da taswirar ma'amala suna ɗorawa a bayan mai riƙe wuri don dannawa. Har sai kun danna kai tsaye don ɗora ɗaya, ba a aika da komai game da ziyararku ga waɗannan sabis ɗin. Da zarar kun ɗora wani abu, ya zama haɗin kai tsaye zuwa wancan ɓangare na uku, wanda ke aiki a ƙarƙashin manufofin sirrin kansa."
+    },
+    "features": {
+      "title": "Abubuwan da za a iya amfani da su",
+      "myPath": {
+        "name": "Hanyata",
+        "body": "tambaya kafin ajiye ka zaba koyo hanya, kammala matakai, da kuma adana shafukan a cikin wannan browser ta gida ajiya. Idan ka ƙi, ci gaba da aka kiyaye a ƙwaƙwalwar har sai da page aka refreshed ko rufe. My Path ba ya aika da wannan bayanai zuwa ZecHub ga tracking. Duk wanda da samun damar yin amfani da wannan browser profile iya iya ganin adana bayanai. Yi amfani da share duk a My Path ko share wannan shafin ta browser data cire shi da kuma janye ka zabi."
+      },
+      "desktop": {
+        "name": "Ƙungiyar Desktop",
+        "body": "Mai masaukinsa yana karɓar buƙatun cibiyar sadarwa na yau da kullun, gami da adireshin IP ɗinku da shafukan da aka buɗe a cikin wannan keɓaɓɓen."
+      },
+      "newsletter": {
+        "name": "Jaridar labarai",
+        "body": " Idan ka yi rajista, za mu adana adireshin imel ɗin da ka bayar, don wasiƙar labarai kawai."
+      },
+      "likes": {
+        "name": "Wallet  yana son ",
+        "body": " idan kuna son wani abu, uwar garken yana yin rikodin cewa an yi zabe, wanda aka sanya shi ta hanyar adireshin IP ɗinku da wannan abu, kawai don dakatar da kuri'un da aka maimaita. Ba a ɗaure shi da asalin ku ba ko amfani da ku don bin diddigin ku a cikin shafin."
+      },
+      "assistant": {
+        "name": "Mataimakin AI",
+        "body": " an kashe mataimakin da aka gina a ciki ta tsohuwa; yana aiki ne kawai idan mai aiki ya saita maɓallin mai ba da samfurin. Lokacin da yake aiki, yana aika tambayarka da shafin da kake kan wannan mai ba wa ɓangare na uku don samar da amsa, kuma ƙirar tana bayyana hakan a sarari kafin ka yi amfani da shi."
+      }
+    },
+    "openSource": {
+      "title": "Buɗe tushen",
+      "bodyBefore": "Duk abin da ke nan jama'a ne. Kuna iya karantawa da kuma duba lambar shafin da kuma da'awar wannan shafin a cikin wuraren ajiyarmu akan",
+      "bodyAfter": "Wannan bayani ya bayyana halin halin yanzu na shafin kuma an sabunta shi lokacin da wannan hali ya canza."
+    }
   }
 }
