@@ -844,6 +844,7 @@
           "difficulty": "难度",
           "issuance": "发行量",
           "lockbox": "锁仓",
+          "nsm": "NSM",
           "flows": "流向",
           "txSummary": "交易摘要",
           "privacySet": "隐私集合",

@@ -844,6 +844,7 @@
           "difficulty": "Складність",
           "issuance": "Емісія",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Потоки",
           "txSummary": "Підсумок TX",
           "privacySet": "Набір приватності",

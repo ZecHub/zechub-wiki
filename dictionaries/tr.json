@@ -858,6 +858,7 @@
           "difficulty": "Zorluk",
           "issuance": "İhraç",
           "lockbox": "Kilit kutusu",
+          "nsm": "NSM",
           "flows": "Akışlar",
           "txSummary": "TX Özeti",
           "privacySet": "Gizlilik Kümesi",

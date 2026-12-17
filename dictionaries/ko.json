@@ -844,6 +844,7 @@
           "difficulty": "난이도",
           "issuance": "발행량",
           "lockbox": "락박스",
+          "nsm": "NSM",
           "flows": "흐름",
           "txSummary": "TX 요약",
           "privacySet": "프라이버시 세트",

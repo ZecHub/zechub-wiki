@@ -844,6 +844,7 @@
           "difficulty": "कठिनाई",
           "issuance": "जारीकरण",
           "lockbox": "लॉकबॉक्स",
+          "nsm": "NSM",
           "flows": "प्रवाह",
           "txSummary": "TX सारांश",
           "privacySet": "प्राइवेसी सेट",

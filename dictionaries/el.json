@@ -844,6 +844,7 @@
           "difficulty": "Δυσκολία",
           "issuance": "Έκδοση",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Ροές",
           "txSummary": "Σύνοψη συναλλαγών",
           "privacySet": "Σύνολο ιδιωτικότητας",
