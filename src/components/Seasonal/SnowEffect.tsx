@@ -16,11 +16,15 @@ type Flake = {
 
 // The Zcash brandmark, a yellow disc with the Z. It is 1080px square with the disc taking half of the width.
 const LOGO_SRC = "/org-banner/zcash-brandmark-yellow.svg";
-// Elements that snow can settle on carry this attribute; see the cards on the home page.
+// Elements that snow can settle on carry data-snow-ledge. Two optional attributes tune them: data-snow-inset is how far
+// in from each corner the snow starts (the corner radius, 12px by default) and data-snow-max is the tallest the snow gets
+// (4px by default). Small elements such as the chips take a smaller inset and a lower pile.
 const LEDGE = "[data-snow-ledge]";
 const BUCKET = 6;
-const MAX_PILE = 4;
-const CORNER_INSET = 12;
+const DEFAULT_MAX = 4;
+const DEFAULT_INSET = 12;
+
+type Ledge = { el: HTMLElement; inset: number; max: number };
 
 const newFlake = (width: number, height: number, anywhere: boolean, logo: boolean): Flake => {
   const depth = Math.random();
@@ -95,9 +99,13 @@ export default function SnowEffect() {
     logo.src = LOGO_SRC;
     // Snow that has settled on each element, as heights per 6px of its top edge. Kept per element, so it goes with it.
     const piles = new WeakMap<Element, Float32Array>();
-    let ledges: HTMLElement[] = [];
+    let ledges: Ledge[] = [];
     const refreshLedges = () => {
-      ledges = Array.from(document.querySelectorAll<HTMLElement>(LEDGE));
+      ledges = Array.from(document.querySelectorAll<HTMLElement>(LEDGE)).map((el) => ({
+        el,
+        inset: Number(el.dataset.snowInset ?? DEFAULT_INSET),
+        max: Number(el.dataset.snowMax ?? DEFAULT_MAX),
+      }));
     };
     refreshLedges();
     const ledgeTimer = window.setInterval(refreshLedges, 1000);
@@ -120,17 +128,21 @@ export default function SnowEffect() {
 
     // Adds a flake to the pile on a ledge and smooths it into the neighbouring spots. Returns false when that spot is
     // already full, and the flake then falls on past it.
-    const settle = (el: Element, left: number, x: number, count: number): boolean => {
+    const settle = (ledge: Ledge, left: number, x: number, count: number, width: number): boolean => {
+      const el = ledge.el;
       let pile = piles.get(el);
       if (!pile || pile.length !== count) {
         pile = new Float32Array(count);
         piles.set(el, pile);
       }
       const i = Math.min(count - 1, Math.max(0, Math.floor((x - left) / BUCKET)));
-      if (pile[i] >= MAX_PILE) return false;
-      pile[i] = Math.min(MAX_PILE, pile[i] + 0.6);
-      if (i > 0) pile[i - 1] = Math.min(MAX_PILE, pile[i - 1] + 0.2);
-      if (i < count - 1) pile[i + 1] = Math.min(MAX_PILE, pile[i + 1] + 0.2);
+      if (pile[i] >= ledge.max) return false;
+      // A narrow element is crossed by far fewer flakes, so each one counts for more and it still gets its snow.
+      const gain = Math.min(2.5, Math.max(1, 300 / width));
+      const max = ledge.max;
+      pile[i] = Math.min(max, pile[i] + 0.6 * gain);
+      if (i > 0) pile[i - 1] = Math.min(max, pile[i - 1] + 0.2 * gain);
+      if (i < count - 1) pile[i + 1] = Math.min(max, pile[i + 1] + 0.2 * gain);
       return true;
     };
 
@@ -167,7 +179,7 @@ export default function SnowEffect() {
       const wind = Math.sin(time * 0.15) * 9 + Math.sin(time * 0.41) * 4;
       ctx.clearRect(0, 0, width, height);
 
-      const rects = ledges.map((el) => el.getBoundingClientRect());
+      const rects = ledges.map((l) => l.el.getBoundingClientRect());
       // Snow is not drawn on an edge that is behind the header, where it would show through as a blurred smear.
       const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
 
@@ -188,11 +200,11 @@ export default function SnowEffect() {
             const rc = rects[j];
             const top = rc.top;
             if (prevY <= top && f.y > top && top > headerBottom && top < height) {
-              const left = rc.left + CORNER_INSET;
-              const right = rc.right - CORNER_INSET;
+              const left = rc.left + ledges[j].inset;
+              const right = rc.right - ledges[j].inset;
               if (x > left && x < right) {
                 const count = Math.max(1, Math.floor((right - left) / BUCKET));
-                landed = settle(ledges[j], left, x, count);
+                landed = settle(ledges[j], left, x, count, rc.width);
               }
             }
           }
@@ -229,8 +241,8 @@ export default function SnowEffect() {
       for (let j = 0; j < rects.length; j++) {
         const rc = rects[j];
         if (rc.top <= headerBottom || rc.top >= height) continue;
-        const pile = piles.get(ledges[j]);
-        if (pile) drawPile(pile, rc.left + CORNER_INSET, rc.top, dark);
+        const pile = piles.get(ledges[j].el);
+        if (pile) drawPile(pile, rc.left + ledges[j].inset, rc.top, dark);
       }
       frame = requestAnimationFrame(tick);
     };

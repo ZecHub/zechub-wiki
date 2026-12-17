@@ -45,6 +45,7 @@ export function HomePathCard({ className = "" }: { className?: string }) {
     <div
       aria-label={copy.myPath}
       role="region"
+      data-snow-ledge=""
       className={`flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between ${className}`}
     >
       <div className="min-w-0">

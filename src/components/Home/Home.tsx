@@ -462,6 +462,9 @@ const Home = () => {
                 (chip) => (
                   <li
                     key={chip}
+                    data-snow-ledge=""
+                    data-snow-inset="5"
+                    data-snow-max="2.5"
                     className="rounded-md bg-slate-100 px-3 py-1.5 text-sm text-slate-600 dark:bg-slate-800/70 dark:text-slate-200"
                   >
                     {chip}
