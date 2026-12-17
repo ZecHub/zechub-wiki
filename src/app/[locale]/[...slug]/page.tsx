@@ -50,6 +50,7 @@ import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
 import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
+import { unicodeSlugify } from "@/lib/unicodeSlug";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -1015,7 +1016,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const nm = (x: any): string => (x ? (x.type === "element" ? x.tagName : x.type === "mdxJsxFlowElement" || x.type === "mdxJsxTextElement" ? x.name : "") : "") || "";
       const isH = (x: any, tag: string) => nm(x) === tag;
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
-      const slugOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts): the old ASCII
+      // regex deleted non-Latin section words, so translated jump lists broke.
+      const slugOf = unicodeSlugify;
       const stripImgs = (x: any) => {
         if (!Array.isArray(x.children)) return;
         x.children = x.children.filter((c: any) => nm(c) !== "img");
@@ -2546,7 +2549,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
         return "";
       };
-      const slugify = (t: string) => t.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/[\s-]+/g, "-");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts). The old
+      // [\w\s-] ASCII regex deleted every Cyrillic/Greek/Arabic/... word from
+      // heading text, so translated headings collapsed ("Что такое Zcash" →
+      // "-zcash", Persian headings → "" and collided with each other).
+      const slugify = unicodeSlugify;
       rows = rows.filter((x) => !(isEl(x, "hr") || blank(x)) && !(x && (x.type === "mdxJsxFlowElement") && JSON.stringify(x).toLowerCase().includes("shields.io/badge/edit")));
       // Lead paragraph + link buttons for download / outline / repo.
       const intro = rows.findIndex((x) => isEl(x, "h2") && /^introduction/i.test(textOf(x).trim()));
