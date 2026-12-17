@@ -118,7 +118,6 @@ export default function ZcashStats({ className = "" }: { className?: string }) {
   return (
     <div
       ref={box}
-      data-snow-ledge=""
       className={`grid grid-cols-1 divide-y divide-slate-200 dark:divide-slate-700/60 md:grid-cols-3 md:divide-x md:divide-y-0 ${className}`}
     >
       <div className="p-6">

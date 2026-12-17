@@ -89,7 +89,6 @@ function LatestCard({
     <NextLink
       href={article.href}
       aria-labelledby={`latest-title-${article.path}`}
-      data-snow-ledge=""
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
       <div className="mb-2 flex items-center gap-2 text-xs font-semibold">
