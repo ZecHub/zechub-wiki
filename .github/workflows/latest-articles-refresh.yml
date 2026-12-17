@@ -1,0 +1,34 @@
+name: Refresh latest articles
+
+# The "Latest articles" block on the home page is generated at build time from
+# the content repo's git history, so it only changes when the site is rebuilt.
+# This workflow asks the host for a rebuild every day, which picks up any page
+# added since the last deploy.
+#
+# Setup (maintainers): create a deploy hook in the hosting project and store its
+# URL as the repository secret DEPLOY_HOOK_URL. Without the secret the job does
+# nothing. Scheduled workflows only run from the default branch.
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: latest-articles-refresh
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a rebuild
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "DEPLOY_HOOK_URL is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$DEPLOY_HOOK_URL"

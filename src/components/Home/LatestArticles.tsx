@@ -91,7 +91,7 @@ function LatestCard({
       aria-labelledby={`latest-title-${article.path}`}
       className={`group relative flex flex-col overflow-hidden p-5 ${styles.hover} ${styles.base} ${focusRing}`}
     >
-      <div className="mb-2 flex items-center gap-2 text-xs font-semibold">
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold">
         <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">
           {article.section}
         </span>
@@ -104,12 +104,12 @@ function LatestCard({
       </div>
       <h3
         id={`latest-title-${article.path}`}
-        className="text-base font-semibold leading-snug text-slate-900 dark:text-slate-100"
+        className="text-lg font-semibold leading-snug text-slate-900 dark:text-slate-100"
       >
         {article.title}
       </h3>
       {article.excerpt ? (
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-1.5 line-clamp-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
           {article.excerpt}
         </p>
       ) : null}
@@ -169,15 +169,15 @@ function SectionHeaderLite({
       <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 md:text-3xl">
         {title}
       </h2>
-      <div className="mt-2 flex items-baseline justify-between gap-3">
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
         {subtitle ? (
-          <p className="max-w-xl text-base text-slate-600 dark:text-slate-300">
+          <p className="max-w-xl text-slate-700 dark:text-slate-200">
             {subtitle}
           </p>
         ) : null}
         {caption ? (
-          <span className="shrink-0 rounded-full border border-green-500/40 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-green-600 dark:text-green-400">
-            ● {caption}
+          <span className="shrink-0 rounded-full border border-slate-300 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-600 dark:border-slate-700 dark:text-slate-300">
+            {caption}
           </span>
         ) : null}
       </div>
