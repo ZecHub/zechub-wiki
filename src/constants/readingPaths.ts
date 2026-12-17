@@ -59,7 +59,7 @@ export const READING_GROUPS: Record<string, ReadingGroup[]> = {
     },
     {
       title: "Proofs and cryptography",
-      slugs: ["zk-snarks", "halo", "equihash", "frost", "frost-threshold-custody", "frost-escrow", "is-zcash-post-quantum", "post-quantum-security", "private-information-retrieval", "bonsai"],
+      slugs: ["zk-snarks", "halo", "equihash", "frost", "frost-threshold-custody", "frost-escrow", "is-zcash-post-quantum", "post-quantum-security", "post-quantum-designs", "private-information-retrieval", "bonsai"],
     },
     { title: "Shielded pools and addresses", slugs: ["orchard", "ironwood", "zcash-shielded-assets", "unified-addresses", "the-turnstile"] },
     {
