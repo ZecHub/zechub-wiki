@@ -24,6 +24,13 @@ test("a tool can be linked to directly", async ({ page }) => {
 
   await page.goto(`${BASE}/tools?tool=payment-request`);
   await expect(heading(page)).toHaveText("Payment Request Builder");
+
+  await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`);
+  await expect(heading(page)).toHaveText("Decode Raw Transaction");
+
+  await page.goto(`${BASE}/fr/tools?tool=memo-decryptor`);
+  await expect(heading(page)).toHaveText("Decrypt Shielded Memo");
+  await expect(page.getByLabel("Unified Full Viewing Key (UFVK)")).toBeVisible();
 });
 
 test("picking a tool puts its slug in the url", async ({ page }) => {

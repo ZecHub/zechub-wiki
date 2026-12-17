@@ -301,6 +301,11 @@
   resolved "https://registry.yarnpkg.com/@bufbuild/protobuf/-/protobuf-1.10.1.tgz#1d76d15290c0212076c15ede94d15157ba0c6344"
   integrity sha512-wJ8ReQbHxsAfXhrf9ixl0aYbZorRuOWpBNzm8pL8ftmSxQx/wnJD5Eg861NwJU/czy2VXFIebCeZnZrI9rktIQ==
 
+"@cipherscan/zcash-decoder@1.0.7":
+  version "1.0.7"
+  resolved "https://registry.yarnpkg.com/@cipherscan/zcash-decoder/-/zcash-decoder-1.0.7.tgz#29e66563d484f8d54a0f9a86594ef4d42aa282a6"
+  integrity sha512-iJPKVSuBZOK82HWiAxh+pDqmO46h/YTVNYIaVR/Oi358fusDxmnNHZ4NcHs/yTqOhnFOtiwkNbYfJP6A/QR4/Q==
+
 "@cacheable/memory@^2.2.0":
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/@cacheable/memory/-/memory-2.2.0.tgz#72aeb8b051f6d597d10ac8595b94ad8302bd2239"
