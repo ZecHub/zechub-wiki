@@ -1,16 +1,17 @@
-// Can I Shield (canishield.vercel.app) publishes what exchanges and swaps did
+// Can I Shield (canishield.app) publishes what exchanges and swaps did
 // with shielded ZEC: its own on-chain deposit checks and reviewed reports from
 // people who sent it. These helpers turn its public JSON (CC BY 4.0) into the
 // small, validated shape the Deposit Check tool shows. Anything unexpected is
 // dropped rather than passed through, so the page never renders upstream HTML
 // or links it did not build itself.
 
-export const CANISHIELD_ORIGIN = "https://canishield.vercel.app";
+export const CANISHIELD_ORIGIN = "https://canishield.app";
 
 /** Can I Shield service slugs: lowercase letters, digits and hyphens. */
 export const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 
-const REPORT_URL_RE = /^https:\/\/canishield\.vercel\.app\/report\/outcome\?service=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+// canishield.app since 17 Dec 2026; canishield.vercel.app still serves (redirects) and older replies used it.
+const REPORT_URL_RE = /^https:\/\/canishield\.(?:app|vercel\.app)\/report\/outcome\?service=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** Only exchanges and swaps take deposits, so only they have a deposit record. */
 const DEPOSIT_KINDS = new Set(["exchange", "swap"]);
