@@ -146,7 +146,7 @@ export default function SnowEffect() {
       return true;
     };
 
-    const drawPile = (pile: Float32Array, left: number, top: number, dark: boolean) => {
+    const drawPile = (pile: Float32Array, left: number, top: number, dark: boolean, alpha: number) => {
       let any = false;
       for (let i = 0; i < pile.length; i++) if (pile[i] > 0.3) any = true;
       if (!any) return;
@@ -159,12 +159,27 @@ export default function SnowEffect() {
       }
       ctx.lineTo(left + pile.length * BUCKET, top + 1);
       ctx.closePath();
+      ctx.globalAlpha = alpha;
       ctx.fillStyle = dark ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.98)";
       ctx.fill();
       if (!dark) {
         ctx.strokeStyle = "rgba(110,150,205,0.45)";
         ctx.lineWidth = 1;
         ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    // Scrolling melts the snow on the cards: the faster the page moves, the more of it goes. The cards then collect
+    // new snow from the flakes that land on them, so the snow always follows the snowfall and never lags behind a card.
+    let lastScroll = window.scrollY;
+    const melt = (scrolled: number) => {
+      if (scrolled < 0.5) return;
+      const keep = 1 - Math.min(0.5, scrolled / 160);
+      for (const l of ledges) {
+        const pile = piles.get(l.el);
+        if (!pile) continue;
+        for (let i = 0; i < pile.length; i++) pile[i] = pile[i] * keep < 0.15 ? 0 : pile[i] * keep;
       }
     };
 
@@ -179,6 +194,10 @@ export default function SnowEffect() {
       const wind = Math.sin(time * 0.15) * 9 + Math.sin(time * 0.41) * 4;
       ctx.clearRect(0, 0, width, height);
 
+      const scrolled = Math.abs(window.scrollY - lastScroll);
+      lastScroll = window.scrollY;
+      melt(scrolled);
+      const scrollFade = 1 - Math.min(0.7, scrolled / 50);
       const rects = ledges.map((l) => l.el.getBoundingClientRect());
       // Snow is not drawn on an edge that is behind the header, where it would show through as a blurred smear.
       const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
@@ -242,7 +261,9 @@ export default function SnowEffect() {
         const rc = rects[j];
         if (rc.top <= headerBottom || rc.top >= height) continue;
         const pile = piles.get(ledges[j].el);
-        if (pile) drawPile(pile, rc.left + ledges[j].inset, rc.top, dark);
+        // The snow fades out over the last 40px before the header, instead of being cut off by it.
+        const edge = Math.min(1, (rc.top - headerBottom) / 40);
+        if (pile) drawPile(pile, rc.left + ledges[j].inset, rc.top, dark, edge * scrollFade);
       }
       frame = requestAnimationFrame(tick);
     };
