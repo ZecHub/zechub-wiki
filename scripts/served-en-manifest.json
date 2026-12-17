@@ -461,6 +461,12 @@
       "rewriteNu7Guide"
     ]
   ],
+  "zcash-tech/nu8": [
+    [
+      "nu8Guide.ts",
+      "rewriteNu8Guide"
+    ]
+  ],
   "zcash-tech/overwinter": [
     [
       "overwinterGuide.ts",
