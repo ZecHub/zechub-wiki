@@ -55,7 +55,22 @@ const CONTENT_DIR = resolve(root, process.env.CONTENT_DIR ?? "../zechub");
 // full clone of the public content repo (same source search-index uses via
 // raw.githubusercontent). Cheap: ~1 min, cached across builds on Vercel.
 const CONTENT_REPO = process.env.CONTENT_REPO ?? "ZecHub/zechub";
+// Locales whose titles/excerpts ship in the manifest (routing.locales minus
+// 'en', which is the base entries themselves). Per-locale data is SMALL:
+// only the ~MAX_ENTRIES newest pages carry localized strings, not the corpus.
+const LATEST_LOCALES = (
+  process.env.LATEST_LOCALES ??
+  "it,fr,es,de,pt,ar,zh,hi,ru,ja,ko,tr,uk,sw,yo,ig,ak,ee,id,el,fa,ha"
+)
+  .split(",")
+  .map((l) => l.trim())
+  .filter(Boolean);
 const CONTENT_BRANCH = process.env.CONTENT_BRANCH ?? "main";
+// i18n strings only for the newest N entries — exactly the slice the home
+// block renders. Shipping all 22 locales × 40 entries inside the client
+// bundle grew the home chunk ~24× (129 KB gz) for data one locale × 6
+// cards ever shows.
+const I18N_MAX_ENTRIES = Number(process.env.I18N_MAX_ENTRIES ?? 6);
 // How many pages to keep in the manifest (the home block shows the newest 6;
 // the extra headroom lets a future /latest page render from the same file
 // without a schema change).
@@ -93,8 +108,27 @@ function keyToWikiPath(key) {
   );
 }
 
-/** First ~2 sentences of prose from a page, markdown stripped. Best-effort. */
-function extractExcerpt(md) {
+/**
+ * True when `headingLine` sits within the first ~15 lines of the body and
+ * right after the page's H1 — i.e. it IS the localized summary heading
+ * ("## In breve"), not some deep section heading further down.
+ */
+function isNearTopHeading(body, headingLine) {
+  const lines = body.split("\n").slice(0, 15);
+  const idx = lines.indexOf(headingLine);
+  if (idx < 0) return false;
+  const h1 = lines.findIndex((l) => /^#\s/.test(l.trim()));
+  // h1 === -1 (no H1) must NOT pass: without an anchor heading the
+  // proximity check is meaningless and would hijack ordinary prose pages.
+  if (h1 < 0) return false;
+  return idx > h1 && idx - h1 <= 3;
+}
+
+/** First ~2 sentences of a page's prose or summary, markdown stripped. Best-effort. */
+function extractExcerpt(md, opts = {}) {
+  // In TL;DR-tail mode we ARE reading a summary section: its bullet lines
+  // are the payload, not noise (localized summaries are list-form).
+  const includeLists = opts.includeLists === true;
   const body = md.replace(/^---\n[\s\S]*?\n---/, ""); // frontmatter
   const lines = body.split("\n");
   const prose = [];
@@ -104,13 +138,19 @@ function extractExcerpt(md) {
     if (/^#{1,6}\s/.test(t)) continue; // headings
     if (/^(---|___|\*\*\*)$/.test(t)) continue; // rules
     // "Edit on GitHub" badge blocks (raw <a>/<img> HTML), quotes, images,
-    // embeds, list items, table rows, JSX/MDX component lines, and the
-    // recursion marker used for TL;DR extraction.
+    // embeds, list items (unless reading a summary tail), table rows,
+    // JSX/MDX component lines, and the recursion marker.
     if (/^<[^>]+>/.test(t)) continue;
-    if (/^[>|![*\-+]/.test(t)) continue;
+    if (!includeLists && /^[>|![*\-+]/.test(t)) continue;
+    else if (includeLists && /^[>|!]/.test(t)) continue;
+    // In summary-tail mode a bullet marker is formatting, not content
+    // (task boxes and numbered lists included).
+    const clean = includeLists
+      ? t.replace(/^[-*+]\s+(\[[ xX]\]\s+)?/, "").replace(/^\d+[.)]\s+/, "")
+      : t;
     if (/^\{/.test(t) || /<\/?[A-Z]/.test(t)) continue;
-    if (/^__skip__$/.test(t)) continue;
-    if (prose.push(t) >= 3) break;
+    if (/^__skip__$/.test(clean)) continue;
+    if (prose.push(clean) >= 3) break;
   }
   const text = prose
     .join(" ")
@@ -119,7 +159,9 @@ function extractExcerpt(md) {
     .replace(/[*_`~]/g, "") // inline emphasis/code
     .replace(/\s+/g, " ")
     .trim();
-  if (!text) return "";
+  // NOTE: no early empty return — a bullet-only summary page (heading +
+  // list, no prose paragraphs) still reaches the TL;DR/summary extraction
+  // below; returning "" here would discard its readable summary.
   const firstSentences = (src) => {
     const s = src.split(/(?<=[.!?])\s+/);
     const out = s.slice(0, 2).join(" ");
@@ -127,15 +169,28 @@ function extractExcerpt(md) {
   };
   // Prefer an actual TL;DR/summary bullet when the page opens with one —
   // those read far better in a card than whichever prose line comes first.
-  const tldrLine = body
-    .split("\n")
+  const headLines = body.split("\n");
+  // Priority 1: explicit English TL;DR/Summary heading, wherever it sits.
+  let tldrLine = headLines
     .find((l) => /^#{1,3}\s*(TL;DR|Summary)/i.test(l.trim()));
+  // Priority 2: a LOCALIZED summary heading — same role, translated
+  // (it: "In breve", fr: "En bref", de: "Kurzfassung"…) — only when no
+  // explicit one exists anywhere in the page. Note this fallback can also
+  // fire on English pages without TL;DR/Summary; that is intended (their
+  // localized equivalents get the same treatment) and explicit headings
+  // always win.
+  if (!tldrLine) {
+    tldrLine = headLines
+      .find((l) => /^#{1,3}\s*.{0,40}$/.test(l.trim()) && isNearTopHeading(body, l));
+  }
   if (tldrLine) {
     const after = body.slice(body.indexOf(tldrLine) + tldrLine.length);
-    const fromTldr = extractExcerpt("__skip__\n\n" + after);
+    const fromTldr = extractExcerpt("__skip__\n\n" + after, {
+      includeLists: true,
+    });
     if (fromTldr) return firstSentences(fromTldr);
   }
-  return firstSentences(text);
+  return text ? firstSentences(text) : "";
 }
 
 // ---- git history: first-commit date per content page -------------------------
@@ -166,7 +221,7 @@ function collectFirstSeenDates() {
     // --no-checkout leaves no working tree; materialize the files we read
     // (menu-titles JSON + page markdown) by piping git archive into tar.
     execFileSync("sh", ["-c",
-      `git -C '${tmp}' archive HEAD translation/menu-titles site | tar -x -C '${tmp}'`,
+      `git -C '${tmp}' archive HEAD translation/menu-titles translations site | tar -x -C '${tmp}'`,
     ], { stdio: "ignore" });
   }
   const dir = contentDirOverride ?? CONTENT_DIR;
@@ -296,6 +351,23 @@ function buildPayload(firstSeen) {
     warn(`menu-titles manifest not found at ${titlesPath} — filenames only.`);
   }
 
+  // Per-locale titles, same manifests the site menu/sitemap read. A locale
+  // whose manifest is absent or corrupt simply falls back to English per
+  // field at render time — a locale map missing keys is never an error.
+  const localeTitles = {};
+  for (const locale of LATEST_LOCALES) {
+    const p = join(dir, "translation", "menu-titles", `${locale}.json`);
+    if (!existsSync(p)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(p, "utf8"));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        localeTitles[locale] = parsed;
+      }
+    } catch {
+      warn(`${p} is not valid JSON — locale falls back to English.`);
+    }
+  }
+
   // Section display names, matching sitemapSections' humanizeCategory.
   const humanize = (c) =>
     c
@@ -343,6 +415,44 @@ function buildPayload(firstSeen) {
   }
 
   entries.sort((a, b) => b.firstCommit.localeCompare(a.firstCommit));
+
+  // Per-locale title/excerpt, computed AFTER the date sort so the localized
+  // slice is exactly the newest I18N_MAX_ENTRIES — the cards the home block
+  // actually renders. Git-log order is commit/author-date order and can
+  // disagree with firstCommit; deciding inside the collection loop would
+  // localize the wrong pages (round-2 reviewer finding, Orchard case).
+  for (const entry of entries.slice(0, I18N_MAX_ENTRIES)) {
+    const key = entry.key;
+    const parts = splitKey(key);
+    if (!parts) continue;
+    const manifestKey = parts.category + "/" + parts.file;
+    const i18n = {};
+    for (const locale of LATEST_LOCALES) {
+      const lt = localeTitles[locale]?.[manifestKey];
+      let lexcerpt;
+      try {
+        const md = readFileSync(
+          join(dir, "translations", locale, key),
+          "utf8",
+        );
+        lexcerpt = extractExcerpt(md);
+      } catch {
+        /* no translated body for this locale — title-only localization */
+      }
+      // An empty extraction (heading matched but nothing readable after)
+      // must NOT be stored: the renderer would honor "" over the English
+      // excerpt and show a blank card line.
+      if (lexcerpt === "") lexcerpt = undefined;
+      if (lt || lexcerpt !== undefined) {
+        i18n[locale] = {};
+        if (lt) i18n[locale].title = lt;
+        if (lexcerpt !== undefined) i18n[locale].excerpt = lexcerpt;
+      }
+    }
+    if (Object.keys(i18n).length > 0) entry.i18n = i18n;
+  }
+
+
   const cutoff = Date.now() - NEW_DAYS * 86400_000;
   return {
     generatedAt: new Date().toISOString().slice(0, 10),
@@ -356,8 +466,8 @@ function buildPayload(firstSeen) {
 
 function writeOut(payload) {
   mkdirSync(dirname(OUT_PATH), { recursive: true });
-  // Atomic write (reviewer MAJOR): a plain writeFileSync can leave a half
-  // written file on crash. Write temp, rm old, rename — on POSIX rename is
+  // Atomic write: a plain writeFileSync can leave a half-written file on
+  // crash. Write temp, rm old, rename — on POSIX rename is
   // atomic; rmSync first keeps Windows (no rename-over-existing) happy.
   const tmpPath = OUT_PATH + ".tmp";
   writeFileSync(tmpPath, JSON.stringify(payload, null, 2) + "\n");
