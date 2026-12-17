@@ -76,8 +76,15 @@
       "activationHeight": 3543405,
       "status": "active",
       "activationDate": "Thu Nov 5 18:34:02 2026"
+    },
+    {
+      "id": "42e13092",
+      "name": "NU8",
+      "activationHeight": 3685000,
+      "status": "pending",
+      "activationDate": "n/a"
     }
   ],
-  "lastUpdated": "2026-11-06",
+  "lastUpdated": "2026-12-15",
   "source": "getblockchaininfo"
 }

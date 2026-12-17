@@ -44,7 +44,7 @@ export const COMMUNITY_PROJECT_IMAGES: Record<string, string> = {
   "Gem Wallet":                              "/content-images/gem-wallet.webp",
   "TIPZ":                                    "/content-images/tipz.webp",
   "CYZE":                                    "/content-images/cyze.webp",
-  "Pendrake Watch":                          "/content-images/pendrake-watch.webp",
+  "Pendrake Watch":                          "/content-images/pendrake.webp",
 
   // ── Explorers, Data, and Network Dashboards ───────────────────────
   "CipherScan":                              "/content-images/cipherscan.webp",

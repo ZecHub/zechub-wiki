@@ -4,15 +4,6 @@
 
 # Zcash Development Fund
 
-## TL;DR
-
-- Zcash funds its own development from the block reward. Teams do not have to take outside investors.
-- 20% of every block's new ZEC goes to two funding streams: **8%** to Zcash Community Grants and **12%** to the Coinholder-Controlled Fund. Miners keep 80%.
-- Both streams run until the third halving.
-- The model has changed twice: at NU6 (November 2024) and at NU6.1 (November 2025).
-
----
-
 ## Core Explanation
 
 Zcash is a unique blockchain protocol because it is self-funded. This means that teams working on Zcash do not need to take money from outside investors, and can remain focused on driving adoption while also staying aligned with Zcash's broader ethos and mission.

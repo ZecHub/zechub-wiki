@@ -7,12 +7,12 @@
  * answers HTTP 200 with an empty placeholder instead of a 404.
  *
  * The menu-titles manifest lists every content file, so a URL is known if it
- * matches a file or any folder above one. That keeps two cases on their
- * current path: real folders such as /guides/frostdemo, and articles that the
- * route already fails to render for unrelated reasons (several nested ones
- * land on the browse view today). Only URLs the manifest has never heard of
- * are treated as missing.
+ * matches a file or any folder above one. Being known is not enough to render:
+ * the route still needs an article or a folder listing to show. If a section's
+ * listing fails, sectionPagesFromManifest below can stand in for it.
  */
+
+import { keyToWikiPath } from "@/lib/wikiPaths";
 
 /** Manifest keys are Title_Case_With_Underscores, URLs are kebab-case. */
 const norm = (segment: string): string =>
@@ -24,10 +24,6 @@ export function isKnownContentPath(
 ): boolean {
   if (slug.length === 0) return false;
 
-  // A section root is browsable on the strength of its folder listing, which
-  // the caller has already checked.
-  if (slug.length === 1) return true;
-
   // An empty manifest means the fetch failed, not that the content vanished.
   // Falling back to the old behaviour keeps an outage from turning the wiki
   // into 404s.
@@ -37,6 +33,7 @@ export function isKnownContentPath(
 
   return manifestKeys.some((key) => {
     const parts = key
+      .replace(/^site\//i, "")
       .replace(/\.mdx?$/i, "")
       .split("/")
       .filter(Boolean);
@@ -46,4 +43,65 @@ export function isKnownContentPath(
     }
     return false;
   });
+}
+
+/**
+ * Could this URL be served without guessing? Like isKnownContentPath, but a
+ * page whose parent folder is known also passes.
+ *
+ * The manifest omits a few live files. Glossary_and_FAQs/Gallery/
+ * Infographics.md is one: it sits in a folder beside the manifest's
+ * Gallery.md, so its exact path is unknown while its parent is. Requiring the
+ * parent rather than the page keeps those pages rendering and still rejects
+ * made-up folders, which are what cost GitHub listings.
+ */
+export function isServableContentPath(
+  slug: readonly string[],
+  manifestKeys: readonly string[],
+): boolean {
+  if (isKnownContentPath(slug, manifestKeys)) return true;
+  return slug.length > 1 && isKnownContentPath(slug.slice(0, -1), manifestKeys);
+}
+
+/**
+ * Exact content file for a slug, looked up by the same key→URL mapping the
+ * sitemap uses. Returns null when the manifest does not name the page or is
+ * empty. Callers fall back to getDynamicRoute.
+ */
+export function manifestFileForSlug(
+  slug: readonly string[],
+  manifestKeys: readonly string[],
+): string | null {
+  if (slug.length === 0 || manifestKeys.length === 0) return null;
+
+  const want = ("/" + slug.join("/")).toLowerCase();
+
+  const key = manifestKeys.find(
+    (k) => /\.md$/i.test(k) && keyToWikiPath(k).toLowerCase() === want,
+  );
+
+  return key ? `/site/${key.replace(/^site\//i, "")}` : null;
+}
+
+/**
+ * The pages directly inside a section, as a GitHub listing of its folder would
+ * return them. Stands in for that listing when it fails, e.g. on a rate limit.
+ *
+ * Nested pages are left out because the listing leaves them out too. A section
+ * whose pages are all nested (e.g. tutorials) therefore has none.
+ */
+export function sectionPagesFromManifest(
+  section: string,
+  manifestKeys: readonly string[],
+): string[] {
+  const target = norm(section);
+  return manifestKeys
+    .map((key) => key.replace(/^site\//i, ""))
+    .filter((key) => {
+      const parts = key.split("/");
+      return (
+        parts.length === 2 && norm(parts[0]) === target && /\.md$/i.test(parts[1])
+      );
+    })
+    .map((key) => `site/${key}`);
 }

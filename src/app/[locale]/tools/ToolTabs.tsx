@@ -3,9 +3,11 @@
 import ZecToZatsConverter from "@/components/Converter/ZecToZatsConverter";
 import { useSearchParams } from "next/navigation";
 import AddressDecoder from "./AddressDecoder";
+import ViewingKeyInspector from "./ViewingKeyInspector";
 import LinkabilityCheck from "./LinkabilityCheck";
 import PaymentRequestBuilder from "./PaymentRequestBuilder";
 import PaymentRequestWidget from "./zcash-payment-widget/PaymentRequestWidget";
+import PaymentUriInspector from "./PaymentUriInspector";
 import Faucet from "./Faucet";
 import BlockTime from "./BlockTime";
 import CrosslinkTools from "./CrosslinkTools";
@@ -18,7 +20,9 @@ type TabId =
   | "converter"
   | "payment-request"
   | "payment-request-widget"
+  | "uri-inspector"
   | "address-decoder"
+  | "viewing-key"
   | "fee-calculator"
   | "linkability"
   | "faucet"
@@ -61,12 +65,28 @@ const TABS: Tab[] = [
     subtitle: "Generate zcash: URIs with QR codes for easy payment requests",
   },
   {
+    id: "uri-inspector",
+    label: "URI Inspector",
+    shortLabel: "Inspect",
+    badge: "ZIP-321",
+    title: "Payment URI Inspector",
+    subtitle: "See exactly what a zcash: payment link or QR asks you to send",
+  },
+  {
     id: "address-decoder",
     label: "Address Decoder",
     shortLabel: "Decoder",
     badge: "Unified Address",
     title: "Address Decoder",
     subtitle: "Extract transparent, sapling & orchard receivers from a UA",
+  },
+  {
+    id: "viewing-key",
+    label: "Viewing Key",
+    shortLabel: "View key",
+    badge: "ZIP-316",
+    title: "Viewing Key Inspector",
+    subtitle: "See which pools a viewing key covers and what it reveals before you share it",
   },
   {
     id: "fee-calculator",
@@ -96,7 +116,7 @@ const TABS: Tab[] = [
     id: "block-time",
     label: "Block Time",
     shortLabel: "Time",
-    badge: "CipherScan",
+    badge: "ZecBlock",
     title: "Block Time",
     subtitle: "Convert a Zcash block height or hash into your local timezone",
   },
@@ -106,7 +126,7 @@ const TABS: Tab[] = [
     shortLabel: "Deposit",
     badge: "Can I Shield",
     title: "Deposit Check",
-    subtitle: "What exchanges and swaps did with shielded ZEC deposits",
+    subtitle: "Can you deposit and withdraw shielded ZEC? Checked on-chain",
   },
   {
     id: "crosslink",
@@ -207,7 +227,9 @@ export default function ToolTabs() {
           {active === "converter" && <ZecToZatsConverter />}
           {active === "payment-request" && <PaymentRequestBuilder />}
           {active === "payment-request-widget" && <PaymentRequestWidget />}
+          {active === "uri-inspector" && <PaymentUriInspector />}
           {active === "address-decoder" && <AddressDecoder />}
+          {active === "viewing-key" && <ViewingKeyInspector />}
           {active === "fee-calculator" && <FeeCalculator />}
           {active === "linkability" && <LinkabilityCheck />}
           {active === "faucet" && <Faucet />}

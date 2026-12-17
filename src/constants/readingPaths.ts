@@ -51,6 +51,28 @@ export const READING_GROUPS: Record<string, ReadingGroup[]> = {
     { title: "Mining", sequence: true, nextStep: { group: "Tools", slug: "zallet-quick-reference-guide" }, slugs: ["zcash-mining-guide", "zcash-mining-pools"] },
     { title: "Tools", sequence: true, slugs: ["zallet-quick-reference-guide", "zecmap", "testnet", "shielded-newsletter"] },
   ],
+  "zcash-tech": [
+    {
+      title: "Network Upgrades",
+      sequence: true,
+      slugs: ["sprout", "overwinter", "sapling", "blossom", "heartwood", "canopy", "nu5", "nu6", "nu6-1", "nu6-2", "nu7"],
+    },
+    {
+      title: "Proofs and cryptography",
+      slugs: ["zk-snarks", "halo", "equihash", "frost", "frost-threshold-custody", "frost-escrow", "is-zcash-post-quantum", "post-quantum-security", "private-information-retrieval", "bonsai"],
+    },
+    { title: "Shielded pools and addresses", slugs: ["orchard", "ironwood", "zcash-shielded-assets", "unified-addresses", "the-turnstile"] },
+    {
+      title: "Keys and privacy",
+      slugs: ["viewing-keys", "outgoing-view-keys", "payment-disclosures", "detecting-shielded-payments", "what-a-block-explorer-can-see", "shielded-cold-signing", "shielded-coinholder-voting"],
+    },
+    { title: "Protocol and roadmap", slugs: ["crosslink-protocol", "project-tachyon", "network-sustainability-mechanism", "zap1-attestation-protocol"] },
+    {
+      title: "Nodes and indexers",
+      slugs: ["full-nodes", "zebra-full-node", "zakura-node", "lightwallet-nodes", "z3-stack", "zaino", "zinder", "indexer-benchmark-zaino-vs-ztreamer", "oblivious-http"],
+    },
+    { title: "Wallet software", slugs: ["zallet", "zecd", "zcash-wallet-syncing", "pepper-sync"] },
+  ],
   "zcash-community": [
     { title: "Community", sequence: true, nextStep: { group: "Governance and security", slug: "zcash-governance" }, slugs: ["community-links", "community-projects", "community-blogs", "zcash-global-ambassadors", "cypherpunk-zero-nft"] },
     { title: "Governance and security", sequence: true, nextStep: { group: "Calls and events", slug: "arborist-calls" }, slugs: ["zcash-governance", "zcap", "zcash-ecosystem-security"] },

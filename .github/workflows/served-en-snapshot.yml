@@ -11,14 +11,14 @@ on:
     branches: [main]
     paths:
       - "src/lib/pageOverrides/**"
-      - "src/app/[locale]/[...slug]/page.tsx"
+      - 'src/app/\[locale\]/\[...slug\]/page.tsx'
       - "scripts/gen-served-en-snapshot.mjs"
       - "scripts/served-en-manifest.json"
       - "served-en-snapshot/**"
   pull_request:
     paths:
       - "src/lib/pageOverrides/**"
-      - "src/app/[locale]/[...slug]/page.tsx"
+      - 'src/app/\[locale\]/\[...slug\]/page.tsx'
       - "scripts/gen-served-en-snapshot.mjs"
       - "scripts/served-en-manifest.json"
       - "served-en-snapshot/**"
@@ -40,8 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Install pinned tsx (devDependency, no full install)

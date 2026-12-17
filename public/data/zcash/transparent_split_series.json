@@ -1,0 +1,35 @@
+[
+  {
+    "height": 3681197,
+    "close": "12/16/2026",
+    "transparent_total_zec": 12098009.11000225,
+    "classic_zec": 12098009.11000225,
+    "pq_zec": 0.0,
+    "pq_created_zec": 0.0,
+    "pq_spent_zec": 0.0,
+    "pq_outputs_seen": 0,
+    "pq_inputs_seen": 0
+  },
+  {
+    "height": 3681213,
+    "close": "12/16/2026",
+    "transparent_total_zec": 12098016.64581118,
+    "classic_zec": 12098016.64581118,
+    "pq_zec": 0.0,
+    "pq_created_zec": 0.0,
+    "pq_spent_zec": 0.0,
+    "pq_outputs_seen": 0,
+    "pq_inputs_seen": 0
+  },
+  {
+    "height": 3681231,
+    "close": "12/16/2026",
+    "transparent_total_zec": 12098020.81136846,
+    "classic_zec": 12098020.81136846,
+    "pq_zec": 0.0,
+    "pq_created_zec": 0.0,
+    "pq_spent_zec": 0.0,
+    "pq_outputs_seen": 0,
+    "pq_inputs_seen": 0
+  }
+]

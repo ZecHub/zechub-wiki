@@ -1,5 +1,6 @@
 import { BookOpen, ShieldCheck } from "lucide-react";
 import MdxContainer from "@/components/MdxContainer";
+import { mirroredContentImage } from "@/lib/mirroredContentImage";
 import { rewriteMetamaskSnap } from "@/lib/pageOverrides/metamaskSnap";
 import { rewriteMerchantGuide } from "@/lib/pageOverrides/merchantGuide";
 import { rewriteNonprofitGuide } from "@/lib/pageOverrides/nonprofitGuide";
@@ -35,7 +36,6 @@ import { rewriteCanopyGuide } from "@/lib/pageOverrides/canopyGuide";
 import { rewriteCrosslinkGuide } from "@/lib/pageOverrides/crosslinkGuide";
 import { rewriteFrostGuide } from "@/lib/pageOverrides/frostGuide";
 import { rewriteFrostCustodyGuide } from "@/lib/pageOverrides/frostCustodyGuide";
-import { rewriteFullNodesGuide } from "@/lib/pageOverrides/fullNodesGuide";
 import { rewriteZebraNode, rewriteZakuraNode } from "@/lib/pageOverrides/nodeReleaseNotes";
 import { rewriteHaloGuide } from "@/lib/pageOverrides/haloGuide";
 import { rewriteWalletsGuide } from "@/lib/pageOverrides/walletsGuide";
@@ -49,6 +49,7 @@ import { rewriteBuyingZecGuide } from "@/lib/pageOverrides/buyingZecGuide";
 import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
+import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -123,8 +124,15 @@ import { rewriteWhatIsZecHub, ZECHUB_MARKERS } from "@/lib/pageOverrides/whatIsZ
 import { rewritePaymentProcessorsGuide, PROCESSORS_MARKER, type ProcessorCardData } from "@/lib/pageOverrides/paymentProcessorsGuide";
 import ResearchIndexGrid from "@/components/Research/ResearchIndexGrid";
 import SideMenu from "@/components/SideMenu/SideMenu";
+import SectionIndex from "@/components/SectionIndex/SectionIndex";
 import { Link } from "@/i18n/navigation";
-import { isKnownContentPath } from "@/lib/contentPaths";
+import {
+  isKnownContentPath,
+  isServableContentPath,
+  manifestFileForSlug,
+  sectionPagesFromManifest,
+} from "@/lib/contentPaths";
+import { isHiddenContentPath } from "@/lib/wikiPaths";
 import {
   getFileContentCached,
   getLocalizedFileContentCached,
@@ -164,51 +172,18 @@ import { headers } from "next/headers";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";
 import MdxReady from "@/components/MdxReady";
-import { visit, SKIP } from "unist-util-visit";
+import { rehypeStripDangerous } from "@/lib/rehypeStripDangerous";
 import { stripFrontmatter } from "@/lib/stripFrontmatter";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { rehypeJsxYouTubeFacade } from "@/lib/rehypeJsxYouTubeFacade";
 
-// Defense-in-depth: content markdown is rendered via rehypeRaw (raw HTML
-// passthrough) with no allow-list sanitizer, so a malicious content-repo change
-// could otherwise inject executable markup. Strip the direct XSS vectors —
-// <script>/<style> elements, on* event-handler attributes, and javascript: URLs.
-// (A full allow-list sanitizer or nonce-based CSP is the complete fix; this
-// closes the obvious holes without risking removal of legitimate content HTML.)
-function rehypeStripDangerous() {
-  return (tree: any) => {
-    (visit as any)(tree, "element", (node: any, index: number | undefined, parent: any) => {
-      if (
-        (node.tagName === "script" || node.tagName === "style") &&
-        parent &&
-        typeof index === "number"
-      ) {
-        parent.children.splice(index, 1);
-        return [SKIP, index];
-      }
-      const props = node.properties || {};
-      for (const key of Object.keys(props)) {
-        const k = key.toLowerCase();
-        // Event handlers, and attributes that can carry an executable document
-        // (srcdoc) or override a form's action to a script URL (formaction).
-        if (k.startsWith("on") || k === "srcdoc" || k === "formaction") {
-          delete props[key];
-          continue;
-        }
-        // Script-executing URL schemes on any URL-bearing attribute.
-        const v = props[key];
-        if (
-          ["href", "src", "xlinkhref", "action", "poster"].includes(k) &&
-          typeof v === "string" &&
-          /^\s*(javascript|vbscript):/i.test(v)
-        ) {
-          delete props[key];
-        }
-      }
-    });
-  };
-}
+// Defense-in-depth sanitizer for content markdown rendered via rehypeRaw.
+// The implementation lives in @/lib/rehypeStripDangerous so the page uses one
+// hardened version — it also visits MDX nodes (mdxJsxFlowElement /
+// mdxJsxTextElement) and filters their `attributes`, which literal HTML in MDX
+// parses to. The previous inline copy only visited `element` nodes, so those
+// MDX-parsed nodes (and their on*/srcdoc attributes) slipped through.
 
 // Content HTML such as <p><a><p>…</p></a></p> nests a paragraph inside a
 // paragraph, which is invalid HTML and makes React throw a hydration error
@@ -328,9 +303,27 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
   };
   const textOf = (n: any): string =>
     n.type === "text" ? n.value : (n.children || []).map(textOf).join("");
+  // TL;DR headings across the 22 wiki locales (verified against translations/* first-h2, 2026-12).
+  const TLDR_HEADINGS = new Set([
+    "tl;dr", "tl dr", "tldr", "summary", "key takeaways",
+    "кратко", "коротко",                                    // ru, uk
+    "en bref", "kurz gesagt", "kurzfassung", "resumen", "en resumen", "resumo", "em resumo", "in breve", // fr, de, es/pt, it
+    "kısaca", "özet", "özetle", "ringkasan",                // tr, id
+    "a taƙaice", "nya vevi kpuie", "nya veviwo", "na nkenke", "nchịkọta ngwa ngwa", "kpuie ko", "nchịkọta dị mkpirikpi", "nchịkọta nkenke", // ha, ee, ig (3)
+    "ní ṣókí", "ní kúkúrú", "kwa ufupi", "kwa kifupi", "muhtasari", "ringkasan singkat", "àkótán ojú-ẹsẹ̀", // yo, sw, id
+    "요약", "핵심 요약", "要約", "要点", "摘要", "简而言之", "太长不看", "要点速览", // ko/ja/zh variants
+    "le kpui me",                                           // ee (Overwinter)
+    "με λίγα λόγια", "باختصار", "خلاصه", "الخلاصة",          // el, ar (2), fa
+    "संक्षेप में", "सारांश",                                   // hi (2)
+  ]);
   const variantFor = (heading: string): string | null => {
-    const h = heading.trim().toLowerCase();
-    if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h)) return "tldr";
+    let h = heading.trim().toLowerCase();
+    // some locales append a qualifier, e.g. hi "सारांश (TL;DR)" or inline markers like
+    // es "Resumen [TL;DR]", ja "要約（tl;dr）", zh "简而言之 [tl;dr]" — drop bracketed/parenthesised
+    // TL;DR markers anywhere in the heading, then any trailing parenthetical:
+    h = h.replace(/[\[（(][^\]）)]*tl\s*;?\s?dr[^\]）)]*[\]）)]/g, " ").trim();
+    h = h.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    if (/^tl;?\s?dr\b|^summary$|^key takeaways$/.test(h) || TLDR_HEADINGS.has(h)) return "tldr";
     if (/mistake|pitfall|warning|things to avoid/.test(h)) return "warn";
     if (/^related|^see also|^next steps|^resources$/.test(h)) return "related";
     return null;
@@ -2385,7 +2378,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         title: "Jump to",
         items: JSON.stringify([
           { label: "Prerequisites", hint: "Wallet and funds", href: "#prerequisites" },
-          { label: "Deploy", hint: "Seven steps", href: "#connect-your-wallet" },
+          { label: "Deploy", hint: "Seven steps", href: "#connect" },
           { label: "Configuration", hint: "Testnet, RPC, metrics", href: "#configuration-options" },
           { label: "Troubleshooting", hint: "Common problems", href: "#troubleshooting" },
           { label: "Costs", hint: "Keep spending in check", href: "#cost-management" },
@@ -4328,7 +4321,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           const iron = el("p", {}, [
             el("strong", {}, [txt("Ironwood. ")]),
             txt("The Ironwood network upgrade (NU6.3) added a new shielded pool, active on mainnet since block 3,428,143. Funds move into it with ZIP 318 migration transactions: fully shielded, with no transparent inputs or outputs, but the amount crossing from Orchard into Ironwood shows up as a change in each pool's value balance. Explorers such as "),
-            el("a", { href: "https://cipherscan.app/ironwood", target: "_blank", rel: "noreferrer" }, [txt("CipherScan")]),
+            el("a", { href: "https://zecblock.com/ironwood", target: "_blank", rel: "noreferrer" }, [txt("ZecBlock")]),
             txt(" track Ironwood activation, migration and supply."),
           ]);
           rows.splice(sp + 1, 0, iron);
@@ -4350,7 +4343,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               cards.push(el("communitycard", { name: nm, desc, href }, []));
             }
           }
-          cards.push(el("communitycard", { name: "CipherScan", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://cipherscan.app" }, []));
+          cards.push(el("communitycard", { name: "ZecBlock", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://zecblock.com" }, []));
           if (cards.length) rows.splice(li + 1, 1, el("communitygrid", {}, cards));
         }
       }
@@ -6046,8 +6039,26 @@ export async function generateMetadata({
     });
   }
 
-  let contentUrl = getDynamicRoute(slug);
-  if (isResearchArticle && !isResearchSeries) {
+  // Same check as Page below. Next runs generateMetadata separately, so without
+  // it here each made-up folder still costs a GitHub listing when the read
+  // misses. If the manifest can't be loaded, every path is allowed as before.
+  const enMenuTitles = await getMenuTitlesCached("en").catch(() => ({}));
+  const enKeys = Object.keys(enMenuTitles ?? {});
+  const mayExist = isServableContentPath(slug, enKeys);
+
+  // Archive and tutorials are not public.
+  if (isHiddenContentPath(slug.join("/"))) {
+    return genMetadata({
+      title: "Not Found | ZecHub",
+      url: canonicalUrl,
+      locale,
+      alternates,
+    });
+  }
+
+  // Exact file from the manifest when it lists this URL (same as Page below).
+  let contentUrl = manifestFileForSlug(slug, enKeys) ?? getDynamicRoute(slug);
+  if (mayExist && isResearchArticle && !isResearchSeries) {
     const rootsRaw = await getRootCached(`/site/${slug[0]}`).catch(() => []);
     const roots = Array.isArray(rootsRaw) ? rootsRaw : [];
     contentUrl = resolveResearchArticleContentUrl(slug, roots);
@@ -6062,9 +6073,9 @@ export async function generateMetadata({
   const lastSegment = slug[slug.length - 1];
   const fallbackHeadline = slugToTitle(lastSegment);
 
-  const md = await getLocalizedFileContentCached(contentUrl, locale).catch(
-    () => null,
-  );
+  const md = mayExist
+    ? await getLocalizedFileContentCached(contentUrl, locale).catch(() => null)
+    : null;
 
   if (md) {
     const articleMeta = extractArticleMeta(
@@ -6135,7 +6146,25 @@ export default async function Page(props: {
   // covers what has been translated, so it would under-report folders.
   const manifestPaths = Object.keys(enMenuTitles ?? {});
 
-  const url = getDynamicRoute(slug);
+  // If the English manifest is loaded and this path is not known content,
+  // short-circuit to notFound() before any directory or file fetches.
+  // This protects the shared GITHUB_TOKEN from scanner-induced rate-limit
+  // exhaustion: made-up folders 404 without a directory listing (see also
+  // generateMetadata). A page in a known folder still proceeds, since the
+  // manifest omits a few live files.
+  if (manifestPaths.length > 0 && !isServableContentPath(slug, manifestPaths)) {
+    return notFound();
+  }
+
+  // Archive and tutorials are not public. Do not serve them even if the
+  // manifest lists them. The sitemap and search skip the same folders.
+  if (isHiddenContentPath(slug.join("/"))) {
+    return notFound();
+  }
+
+  // The manifest key this URL was generated from names the exact file; the
+  // title-casing guess in getDynamicRoute misses lowercase/camelCase folders.
+  const url = manifestFileForSlug(slug, manifestPaths) ?? getDynamicRoute(slug);
   const urlRoot = `/site/${slug[0]}`;
 
   const isResearchIndex = slug.length === 1 && slug[0] === "research";
@@ -6162,7 +6191,11 @@ export default async function Page(props: {
 
   try {
     if (isResearchIndex) {
-      const topLevel = await getRootCached(urlRoot);
+      const topLevelRaw = await getRootCached(urlRoot).catch(() => []);
+      let topLevel = Array.isArray(topLevelRaw) ? topLevelRaw : [];
+      if (topLevel.length === 0) {
+        topLevel = sectionPagesFromManifest(slug[0], manifestPaths);
+      }
       // Series cards come from RESEARCH_SERIES. Their article trees are only
       // needed on the individual series pages, not on this index.
       const nonSeriesRoots = topLevel.filter(
@@ -6182,7 +6215,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               indexDynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
@@ -6305,7 +6338,7 @@ export default async function Page(props: {
                 filePath.replace(/\.md$/i, ""),
               );
               dynamicCovers[wikiSlug] = {
-                src: imgSrc,
+                src: mirroredContentImage(imgSrc) || imgSrc,
                 alt: "Article thumbnail",
               };
             }
@@ -6380,12 +6413,25 @@ export default async function Page(props: {
       markdown = md;
     }
   } catch (e) {
-    // Listing failures belong to Next's default error boundary; optional
-    // thumbnail failures are handled separately above.
+    // getRootCached returns [] when a listing fails, so those failures never
+    // reach here (the manifest fallback is below). The research index and series
+    // views still rethrow: falling through would render the generic browse
+    // view of every Research file, or — with the manifest also down — 404 a
+    // real series during an outage. The route error boundary is the honest
+    // answer for those. Optional thumbnail failures are handled above.
     if (isResearchIndex || isResearchSeries) throw e;
     console.error("Failed to fetch and parse .md file: ", e);
     markdown = null;
     roots = [];
+  }
+
+  // A failed listing looks the same as an empty one. For a section landing,
+  // rebuild it from the manifest before the side menu is decided below, so the
+  // page has something to browse. A section with no pages directly in it, such
+  // as /tutorials, stays empty and is still a 404. Articles are left alone: if
+  // one can't be read, a section page at its URL would be the wrong answer.
+  if (!markdown && roots.length === 0 && slug.length === 1) {
+    roots = sectionPagesFromManifest(slug[0], manifestPaths);
   }
 
   // Preprocessing
@@ -6698,9 +6744,6 @@ export default async function Page(props: {
   if (slug.join("/") === "zcash-tech/frost-threshold-custody" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteFrostCustodyGuide(processedMarkdown);
   }
-  if (slug.join("/") === "zcash-tech/full-nodes" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteFullNodesGuide(processedMarkdown);
-  }
   if (slug.join("/") === "zcash-tech/zebra-full-node" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteZebraNode(processedMarkdown);
   }
@@ -6812,11 +6855,10 @@ export default async function Page(props: {
   if (!markdown) {
     // A null `markdown` has two very different causes. Section landing pages
     // (e.g. /guides, /start-here) have no single article file but DO have a
-    // populated `roots` folder listing, and correctly render the browse view
-    // below. A genuinely missing URL (e.g. /qwerty-nonsense) has neither an
-    // article NOR a folder to browse — `getRootCached` caught its 404 and
-    // returned []. Only that second case is a real 404; return notFound() so
-    // the app stops serving HTTP 200 empty placeholder pages for dead URLs.
+    // populated `roots` folder listing (or the manifest copy built above), and
+    // correctly render the browse view below. A genuinely missing URL has
+    // neither an article NOR a folder to browse, so it is a real 404; return
+    // notFound() so the app stops serving HTTP 200 empty placeholder pages.
     //
     // A dead article URL under a real section (e.g. /zcash-tech/light-wallet-
     // node) passes the `roots` check, because `roots` lists the section rather
@@ -6839,6 +6881,31 @@ export default async function Page(props: {
           breadcrumbs={breadcrumbTrail}
         >
           <GlossaryHub />
+        </MdxContainer>
+      );
+    }
+    // Zcash Tech has no index article: show its groups as a list of links instead of an empty page.
+    if (slug.length === 1 && slug[0] === "zcash-tech") {
+      return (
+        <MdxContainer
+          hasSideMenu={showSideMenu}
+          sideMenu={
+            showSideMenu ? <SideMenu folder={slug[0]} roots={roots} titles={menuTitles} enTitles={enMenuTitles} /> : null
+          }
+          roots={roots}
+          hideBanner
+          breadcrumbs={breadcrumbTrail}
+        >
+          <div className="px-3 pt-8">
+            <h1 className="text-4xl font-bold tracking-tight">Zcash Tech</h1>
+          </div>
+          <SectionIndex
+            folder="zcash-tech"
+            roots={roots}
+            intro="Inside the technology powering Zcash: network upgrades, proofs and cryptography, shielded pools, keys, nodes and wallet software."
+            titles={menuTitles}
+            enTitles={enMenuTitles}
+          />
         </MdxContainer>
       );
     }
@@ -6961,6 +7028,7 @@ export default async function Page(props: {
             zcon: slug[0] === "zcash-community" && (slug[1] === "zcon-archive" ? "archive" : slug[1] === "zcon-vozes" ? "vozes" : false),
           },
         ],
+        rehypeLinkCardGrids,
         rehypePruneShortJumpNav,
       ],
   };

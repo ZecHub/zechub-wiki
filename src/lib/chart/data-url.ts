@@ -6,6 +6,7 @@ export const DATA_URL = {
   orchardUrl: "/data/zcash/orchard_supply.json",
   txsummaryUrl: "/data/zcash/transaction_summary.json",
   transparentSupplyUrl: "/data/zcash/transparent_supply.json",
+  transparentSplitUrl: "/data/zcash/transparent_split_series.json",
   netInflowsOutflowsUrl: "/data/zcash/netinflowoutflow.json",
   difficultyUrl: "/data/zcash/difficulty.json",
   lockboxUrl: "/data/zcash/lockbox.json",
@@ -47,6 +48,8 @@ export const DATE_URL = {
     "/api/data-updated?path=public/data/zcash/transaction_summary.json",
   transparentSupplyUrl:
     "/api/data-updated?path=public/data/zcash/transparent_supply.json",
+  transparentSplitUrl:
+    "/api/data-updated?path=public/data/zcash/transparent_split_series.json",
   netInflowsOutflowsUrl:
     "/api/data-updated?path=public/data/zcash/netinflowoutflow.json",
   difficultyUrl:

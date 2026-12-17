@@ -198,6 +198,9 @@ for (const [slug, stages] of Object.entries(OVERRIDES)) {
     identityCount++;
     continue;
   }
+  // .gitattributes commits snapshots with LF (eol=lf), so compare and write LF.
+  // Some EN sources have CRLF lines; without this, --check never matches them.
+  served = served.replace(/\r\n/g, "\n");
   const outName = `${slug
     .split("/")
     .map((s) => encodeURIComponent(s))
