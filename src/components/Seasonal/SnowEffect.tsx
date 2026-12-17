@@ -3,23 +3,28 @@ import { useEffect, useRef, useState } from "react";
 import { isSnowSeason } from "@/lib/snowSeason";
 import { SNOW_EVENT, readSnowEnabled } from "@/lib/snowPreference";
 
-type Flake = { x: number; y: number; r: number; speed: number; phase: number; sway: number };
+type Flake = { x: number; y: number; r: number; speed: number; phase: number; sway: number; logo: boolean };
 
-const newFlake = (width: number, height: number, anywhere: boolean): Flake => {
-  const r = 0.8 + Math.random() * 1.9;
+// The Zcash brandmark, a yellow disc with the Z. It is 1080px square with the disc taking half of the width.
+const LOGO_SRC = "/org-banner/zcash-brandmark-yellow.svg";
+
+const newFlake = (width: number, height: number, anywhere: boolean, logo: boolean): Flake => {
+  // Logos are a little larger than the dots, and fall a little slower, so they read as the odd one out.
+  const r = logo ? 6 + Math.random() * 3 : 0.8 + Math.random() * 1.5;
   return {
     x: Math.random() * width,
     y: anywhere ? Math.random() * height : -r * 2,
     r,
-    // Bigger flakes are closer, so they fall a little faster.
-    speed: 22 + r * 14 + Math.random() * 10,
+    speed: logo ? 16 + Math.random() * 8 : 20 + r * 12 + Math.random() * 8,
     phase: Math.random() * Math.PI * 2,
-    sway: 8 + Math.random() * 14,
+    sway: 8 + Math.random() * 12,
+    logo,
   };
 };
 
-// Light snow over the page from 1 December to 6 January. It never takes clicks, stays out of the way of the header
-// and dialogs, does not run for visitors who ask for reduced motion, and can be turned off from the footer.
+// A few quiet snowflakes over the page from 1 December to 6 January, with some Zcash logos among them. It never takes
+// clicks, stays out of the way of the header and dialogs, does not run for visitors who ask for reduced motion, and
+// can be turned off from the footer.
 export default function SnowEffect() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
@@ -46,6 +51,9 @@ export default function SnowEffect() {
     let width = 0;
     let height = 0;
     let flakes: Flake[] = [];
+    // The logos are skipped until the image has loaded (or for good if it fails), so the dots never wait for it.
+    const logo = new Image();
+    logo.src = LOGO_SRC;
     let frame = 0;
     let last = performance.now();
     const root = document.documentElement;
@@ -57,9 +65,13 @@ export default function SnowEffect() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(110, Math.max(28, (width * height) / 20000)));
-      if (flakes.length > count) flakes = flakes.slice(0, count);
-      while (flakes.length < count) flakes.push(newFlake(width, height, true));
+      const area = width * height;
+      const dots = Math.round(Math.min(60, Math.max(16, area / 32000)));
+      const logos = Math.round(Math.min(8, Math.max(3, area / 170000)));
+      const have = (logoFlag: boolean) => flakes.filter((f) => f.logo === logoFlag);
+      flakes = [...have(false).slice(0, dots), ...have(true).slice(0, logos)];
+      while (have(false).length < dots) flakes.push(newFlake(width, height, true, false));
+      while (have(true).length < logos) flakes.push(newFlake(width, height, true, true));
     };
 
     const tick = (now: number) => {
@@ -74,10 +86,19 @@ export default function SnowEffect() {
         f.phase += dt * 0.9;
         const x = f.x + Math.sin(f.phase) * f.sway;
         if (f.y - f.r > height) {
-          flakes[i] = newFlake(width, height, false);
+          flakes[i] = newFlake(width, height, false, f.logo);
           continue;
         }
-        const alpha = 0.35 + (f.r / 2.7) * 0.5;
+        if (f.logo) {
+          if (logo.complete && logo.naturalWidth > 0) {
+            // The disc is half of the image, so the image is drawn at twice the disc size.
+            ctx.globalAlpha = dark ? 0.7 : 0.6;
+            ctx.drawImage(logo, x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+            ctx.globalAlpha = 1;
+          }
+          continue;
+        }
+        const alpha = 0.3 + (f.r / 2.3) * 0.4;
         ctx.fillStyle = dark ? `rgba(255,255,255,${alpha})` : `rgba(96,140,190,${alpha * 0.8})`;
         ctx.beginPath();
         ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
