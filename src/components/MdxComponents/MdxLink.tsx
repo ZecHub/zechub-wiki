@@ -2,17 +2,8 @@
 
 import { Link } from "@/i18n/navigation";
 import { transformGithubFilePathToWikiLink } from "@/lib/helpers";
+import { unicodeSlugify as slugify } from "@/lib/unicodeSlug";
 import type { HTMLProps, JSX, MouseEvent } from "react";
-
-const slugify = (text: string): string =>
-  text
-    .trim()
-    .toLowerCase()
-    .replace(/[\(\)]/g, "")
-    .replace(/\+/g, "-and-")
-    .replace(/[^\w\s-]/g, "")
-    .replace(/[\s_-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 
 /** MDX <a>. Client component so hash-link onClick is legal under RSC. */
 export default function MdxLink(props: HTMLProps<HTMLAnchorElement>): JSX.Element {
