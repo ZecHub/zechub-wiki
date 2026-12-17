@@ -104,6 +104,7 @@ import { rewriteShieldedAssetsGuide } from "@/lib/pageOverrides/shieldedAssetsGu
 import { rewritePepperSyncGuide } from "@/lib/pageOverrides/pepperSyncGuide";
 import { rewriteNu62Guide } from "@/lib/pageOverrides/nu62Guide";
 import { rewriteNu7Guide } from "@/lib/pageOverrides/nu7Guide";
+import { rewriteNu8Guide } from "@/lib/pageOverrides/nu8Guide";
 import { rewriteOverwinterGuide } from "@/lib/pageOverrides/overwinterGuide";
 import { rewriteNu61Guide } from "@/lib/pageOverrides/nu61Guide";
 import { rewriteNu6Guide } from "@/lib/pageOverrides/nu6Guide";
@@ -6545,6 +6546,9 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/nu7" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteNu7Guide(processedMarkdown);
+  }
+  if (slug.join("/") === "zcash-tech/nu8" && locale === routing.defaultLocale && processedMarkdown) {
+    processedMarkdown = rewriteNu8Guide(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/overwinter" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteOverwinterGuide(processedMarkdown);
