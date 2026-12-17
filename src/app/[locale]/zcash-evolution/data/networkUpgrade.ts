@@ -360,7 +360,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     ],
     privacyLevel: 98,
     privacyLabel: "Sustainable Privacy",
-    status: "current",
+    status: "past",
     eraColor: "265 70% 52%",
   },
   {
@@ -371,7 +371,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     date: "December 17, 2026",
     networkRollout: [
       { network: "Testnet", state: "activated", date: "December 11, 2026", activationHeight: 4726000 },
-      { network: "Mainnet", state: "tentative", date: "December 17, 2026" },
+      { network: "Mainnet", state: "activated", date: "December 17, 2026", activationHeight: 3685000 },
     ],
     blockHeight: 3685000,
     description:
@@ -404,7 +404,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     ],
     privacyLevel: 99,
     privacyLabel: "Post-Quantum Foundations",
-    status: "future",
+    status: "current",
     eraColor: "280 70% 50%",
   },
 ];
