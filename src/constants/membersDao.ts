@@ -16,6 +16,34 @@ export const daoMembers = [
     role: "Member",
   },
   {
+    imgUrl: "/content-images/ankita.webp",
+    name: "Ankita",
+    description: "zk • cryptography • data • research",
+    social: [
+      {
+        name: "Twitter",
+        url: "https://x.com/annkkitaaa",
+        icon: socialIcons.x,
+      },
+    ],
+    zcashAddress: "u",
+    role: "Member",
+  },
+  {
+    imgUrl: "/content-images/tokidoki.webp",
+    name: "tokidoki",
+    description: "priv/acc",
+    social: [
+      {
+        name: "Twitter",
+        url: "https://x.com/luckytokidoki",
+        icon: socialIcons.x,
+      },
+    ],
+    zcashAddress: "u",
+    role: "Member",
+  },
+  {
     imgUrl: "/speedfox.png",
     name: "Speedfox",
     description: "Zcash Contributor, Developer and Graphic Design professional",
