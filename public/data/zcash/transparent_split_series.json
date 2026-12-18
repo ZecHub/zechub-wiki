@@ -460,5 +460,16 @@
     "pq_spent_zec": 0.0,
     "pq_outputs_seen": 0,
     "pq_inputs_seen": 0
+  },
+  {
+    "height": 3691093,
+    "close": "12/18/2026",
+    "transparent_total_zec": 12103250.76787178,
+    "classic_zec": 12103250.76787178,
+    "pq_zec": 0.0,
+    "pq_created_zec": 0.0,
+    "pq_spent_zec": 0.0,
+    "pq_outputs_seen": 0,
+    "pq_inputs_seen": 0
   }
 ]
