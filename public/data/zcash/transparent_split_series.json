@@ -257,7 +257,7 @@
     "close": "12/17/2026",
     "transparent_total_zec": 12102309.66793879,
     "classic_zec": 12102297.65019564,
-    "pq_zec": 12.017743150000001,
+    "pq_zec": 12.01774315,
     "pq_created_zec": 15.62078273,
     "pq_spent_zec": 3.60303958,
     "pq_outputs_seen": 91,
@@ -388,8 +388,8 @@
     "height": 3688401,
     "close": "12/18/2026",
     "transparent_total_zec": 12102855.96145709,
-    "classic_zec": 12102840.658024961,
-    "pq_zec": 15.303432130000001,
+    "classic_zec": 12102840.65802496,
+    "pq_zec": 15.30343213,
     "pq_created_zec": 19.4918264,
     "pq_spent_zec": 4.18839427,
     "pq_outputs_seen": 112,
@@ -399,7 +399,7 @@
     "height": 3688501,
     "close": "12/18/2026",
     "transparent_total_zec": 12102827.5847325,
-    "classic_zec": 12102790.403532261,
+    "classic_zec": 12102790.40353226,
     "pq_zec": 37.18120024,
     "pq_created_zec": 41.37358262,
     "pq_spent_zec": 4.19238238,
@@ -438,5 +438,16 @@
     "pq_spent_zec": 4.26728865,
     "pq_outputs_seen": 130,
     "pq_inputs_seen": 88
+  },
+  {
+    "height": 3691061,
+    "close": "12/18/2026",
+    "transparent_total_zec": 12103246.49266333,
+    "classic_zec": 12103246.49266333,
+    "pq_zec": 0.0,
+    "pq_created_zec": 0.0,
+    "pq_spent_zec": 0.0,
+    "pq_outputs_seen": 0,
+    "pq_inputs_seen": 0
   }
 ]
