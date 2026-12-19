@@ -194,13 +194,31 @@ describe("zcash-payment-request-widget.embed.v2.js DOM construction", () => {
     expect(overlay().querySelector(".zwg-memo")).toBeNull();
   });
 
-  it("shows sub-milliZEC amounts exactly as the wallet URI requests them", async () => {
-    const address = "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC";
-    const inst = await render({ address, amount: "0.0001" });
-    inst.open();
-    expect(overlay().querySelector(".zwg-amt-val b")!.textContent).toBe("0.0001");
-    expect(overlay().querySelector<HTMLInputElement>(".zwg-fld-inp")!.value).toBe(
-      `zcash:${address}?amount=0.0001`,
-    );
-  });
+  it.each([
+    ["0.0001", "0.0001"],
+    [0.0001, "0.0001"],
+    ["0.00005432", "0.00005432"],
+    [1.23456, "1.23456"],
+    [1000, "1000"],
+  ])(
+    "shows amount %s exactly as the wallet URI requests it",
+    async (amount, canonical) => {
+      const address = "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC";
+      const inst = await render({ address, amount });
+      inst.open();
+      const uri = `zcash:${address}?amount=${canonical}`;
+      // Visible amount, URI field and wallet link must all agree: the bug
+      // was exactly these three disagreeing.
+      expect(overlay().querySelector(".zwg-amt-val b")!.textContent).toBe(
+        canonical,
+      );
+      expect(
+        overlay().querySelector<HTMLInputElement>(".zwg-fld-inp")!.value,
+      ).toBe(uri);
+      expect(overlay().querySelector(".zwg-link")!.getAttribute("href")).toBe(
+        uri,
+      );
+      inst.destroy();
+    },
+  );
 });
