@@ -3,9 +3,10 @@ export type ZcashNetwork = "mainnet" | "testnet" | "unknown";
 export function detectZcashNetwork(addr: string): ZcashNetwork {
   if (!addr) return "unknown";
 
-  // Testnet
+  // Testnet. "tm" is P2PKH and "t2" is P2SH.
   if (
     addr.startsWith("tm") ||
+    addr.startsWith("t2") ||
     addr.startsWith("utest1") ||
     addr.startsWith("ztestsapling") ||
     addr.startsWith("textest1")
