@@ -23,6 +23,10 @@ const CJK =
 const CJK_RUN =
   /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯]+/gu;
 
+export function isCjkPair(token: string): boolean {
+  return token.length === 2 && CJK.test(token[0]) && CJK.test(token[1]);
+}
+
 /** Letters and numbers in any script, plus the joiners that sit inside words. */
 const WORD = /[\p{L}\p{N}]+(?:[’'·][\p{L}\p{N}]+)*/gu;
 
