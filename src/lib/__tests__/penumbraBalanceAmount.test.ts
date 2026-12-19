@@ -16,6 +16,16 @@ describe("Penumbra balance amount", () => {
     ).toBe("20");
   });
 
+  it("stays exact above 2^53", () => {
+    // 1 DAI + 1 base unit.
+    expect(formatBalanceAmount({ lo: BigInt("1000000000000000001"), hi: BigInt(0) }, 18)).toBe(
+      "1.000000000000000001"
+    );
+    // 2^64 + 1 base units at exponent 18 = 18.446744073709551617.
+    expect(formatBalanceAmount({ lo: BigInt(1), hi: BigInt(1) }, 18)).toBe("18.446744073709551617");
+    expect(formatBalanceAmount({ lo: BigInt(1), hi: BigInt(0) }, 6)).toBe("0.000001");
+  });
+
   it("falls back to 6 decimals when the exponent is unknown", () => {
     expect(formatBalanceAmount({ lo: BigInt(1000000) }, undefined)).toBe("1");
     expect(formatBalanceAmount(undefined)).toBe("0");
