@@ -19,6 +19,8 @@ const FIELD_CLASS = [
   "text-zinc-900 dark:text-white disabled:opacity-60",
 ].join(" ");
 
+const SELECT_CLASS = FIELD_CLASS.replace("text-[15px]", "text-[13px]");
+
 const LABEL_CLASS = "block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e] mb-1.5 ml-1";
 
 const DAY = 86_400;
@@ -196,7 +198,7 @@ export default function WalletBirthday() {
             value={zone}
             onChange={(event) => setZone(event.target.value as Zone)}
             disabled={busy}
-            className={`${FIELD_CLASS} text-[13px]`}
+            className={SELECT_CLASS}
           >
             <option value="local">{zoneName ? `Local time (${zoneName})` : "Local time"}</option>
             <option value="utc">UTC</option>
@@ -210,7 +212,7 @@ export default function WalletBirthday() {
             id="birthday-margin"
             value={marginId}
             onChange={(event) => setMarginId(event.target.value as Margin["id"])}
-            className={FIELD_CLASS}
+            className={SELECT_CLASS}
           >
             {MARGINS.map((m) => (
               <option key={m.id} value={m.id}>
