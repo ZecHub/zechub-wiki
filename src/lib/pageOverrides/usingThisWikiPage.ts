@@ -89,6 +89,18 @@ ${pathCards}
 
 </div>
 
+## Pick up where you left off
+
+Open [My Path](/my-path), choose a topic and select **Start this path**. Select **Mark complete** as you finish each step. To bookmark an article, select **Save page**. Find it again under **Saved pages** in My Path.
+
+The first time you start a path or save a page, My Path asks what to keep.
+
+- **Save on this browser** keeps your progress and saved pages in this browser profile. Others who use the same profile can see them.
+- **Continue without saving** removes earlier My Path data from this profile. You lose your new progress when you refresh or close the page.
+- **Cancel** leaves existing data alone.
+
+To start over and keep your saved pages, select **Reset this path**. To remove all saved pages and progress across all paths in this browser, select **Clear all My Path data** and confirm.
+
 ## How the wiki is organized
 
 <div className="hidden md:block">
