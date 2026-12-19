@@ -17,10 +17,7 @@ const BULB_COUNT = 44;
 
 /** True during the Christmas season. Resolved after mount to avoid hydration mismatches. */
 export function useChristmasSeason(): boolean {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    setOn(ENABLE_NAVBAR_CHRISTMAS && isChristmasSeason());
-  }, []);
+  const [on] = useState(() => ENABLE_NAVBAR_CHRISTMAS && isChristmasSeason());
   return on;
 }
 
