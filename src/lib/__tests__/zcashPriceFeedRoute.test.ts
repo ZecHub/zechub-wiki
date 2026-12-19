@@ -22,6 +22,9 @@ function mockFetchOnce(impl: () => Promise<Response> | Response) {
   (global as unknown as { fetch: jest.Mock }).fetch = jest.fn(impl);
 }
 
+// A valid transparent address, so ZIP 321 validation exercises only the amount.
+const TEST_T_ADDRESS = "t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs";
+
 describe("/api/payment-request-uri/zcash-price-feed", () => {
   beforeEach(() => {
     jest.resetModules();
@@ -215,15 +218,55 @@ describe("/api/payment-request-uri/zcash-price-feed", () => {
     expect(formatZecAmount(data.data.amount)).toBe("0.01113508");
     expect(
       validateZip321Payment({
-        address: "t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs",
+        address: TEST_T_ADDRESS,
         amount: data.data.amount,
       }).valid,
     ).toBe(true);
   });
 
+  it("POST converts $1 at $30/ZEC to the canonical ZIP 321 amount 0.03333333 (#1247)", async () => {
+    // The repeating division from issue #1247: 1 / 30 = 0.03333333333333333
+    // unrounded (17 decimals), which ZIP 321 rejects. Rounded to the nearest
+    // zatoshi it must be exactly 8 decimals and flow into a payment URI as-is.
+    mockFetchOnce(
+      () =>
+        new Response(JSON.stringify({ Price: 30, Source: "test" }), {
+          status: 200,
+        }),
+    );
+    const { POST } = await import(
+      "@/app/api/payment-request-uri/zcash-price-feed/route"
+    );
+    const {
+      buildZip321Uri,
+      formatZecAmount,
+      parseZip321Uri,
+      validateZip321Payment,
+    } = await import("@/lib/zip321");
+    const res = await POST(
+      postRequest(JSON.stringify({ amount: 1, from: "usd", to: "zec" })),
+    );
+    expect(res.status).toBe(200);
+    const { data } = await res.json();
+    expect(data.amount).toBe(0.03333333);
+    expect(data.rate).toBe(30);
+
+    const payment = { address: TEST_T_ADDRESS, amount: data.amount };
+    expect(formatZecAmount(data.amount)).toBe("0.03333333");
+    expect(validateZip321Payment(payment).valid).toBe(true);
+    // The raw URI must carry the canonical string itself (parsing would
+    // normalize e.g. "0.033333330"), and it must round-trip unchanged.
+    const uri = buildZip321Uri([payment]);
+    expect(uri).toMatch(/[?&]amount=0\.03333333(?:&|$)/);
+    const [parsed] = parseZip321Uri(uri);
+    expect(parsed.amount).toBe("0.03333333");
+  });
+
   it("POST usd->zec output is always accepted by formatZecAmount (price/amount sweep)", async () => {
     const { formatZecAmount } = await import("@/lib/zip321");
-    const prices = [0.37, 3.3, 25, 37.12, 41.07, 898.0630032340022, 1398.43];
+    const prices = [
+      0.37, 3.3, 25, 30, 37.12, 41.07, 898.0630032340022, 1398.43,
+    ];
     const amounts = [0.01, 0.99, 1, 7, 9.99, 10, 33.33, 100, 12345.67];
     for (const price of prices) {
       for (const amount of amounts) {
