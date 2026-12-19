@@ -503,12 +503,6 @@
       "rewriteShieldedVotingGuide"
     ]
   ],
-  "zcash-tech/shielded-cold-signing": [
-    [
-      "shieldedColdSigningGuide.ts",
-      "rewriteShieldedColdSigning"
-    ]
-  ],
   "zcash-tech/sprout": [
     [
       "sproutGuide.ts",
