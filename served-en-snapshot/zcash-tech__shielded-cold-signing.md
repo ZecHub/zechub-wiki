@@ -14,7 +14,7 @@
 | Device | Companion | Link to the companion | Ironwood |
 |---|---|---|---|
 | Ledger | Ledger Wallet Desktop; the older Zondax app is being withdrawn | USB or Bluetooth | Ironwood only |
-| Keystone 3 Pro | Zodl, Vizor, Noir | QR codes (air-gapped) | Firmware 3.0.2 or newer |
+| Keystone 3 Pro | Zodl, Vizor, Noir | QR codes (air-gapped) | Firmware 3.2.2 or newer (NU7) |
 | Hito | Hito's own Android wallet | QR codes and Bluetooth | In development |
 
 ## Why the work is split
@@ -77,7 +77,7 @@ Ledger devices have a Secure Element that keeps key material isolated from the h
 
 **Legacy app: Zondax "Zcash Shielded".** Built by Zondax, a third-party developer, and used with companion wallets such as Zkool. Ledger announced that it would stop offering it on November 5, 2026, and told users to move funds before then. Check Ledger's support pages for its current status.
 
-**Native support: Ledger Wallet Desktop.** Since September 2026, Ledger Wallet Desktop supports shielded Zcash directly, with every transfer approved on the Ledger device. It covers ZEC held in Ironwood only. It does not show or manage Orchard or Sapling funds. According to the original page, it needs Ledger Wallet Desktop 4.21 or newer and Zcash device app 3.9.4 or newer, and supports private-to-private transfers, shielding, unshielding and memos. Shielded ZEC is not yet on Ledger's mobile app.
+**Native support: Ledger Wallet Desktop.** Since September 2026, Ledger Wallet Desktop supports shielded Zcash directly, with every transfer approved on the Ledger device. It covers ZEC held in Ironwood only. It does not show or manage Orchard or Sapling funds. Since NU7 (block 3,543,405, November 6, 2026) it needs Ledger Wallet Desktop 4.25.0 or newer and Zcash device app 3.10.0 or newer, the first versions that sign with NU7's consensus branch ID ([app changelog](https://github.com/LedgerHQ/app-zcash/blob/main/CHANGELOG.md), [ledger-live#23671](https://github.com/LedgerHQ/ledger-live/pull/23671)). It supports private-to-private transfers, shielding, unshielding and memos. Shielded ZEC is not yet on Ledger's mobile app.
 
 **What leaves the device.** The Ledger Zcash app can export a viewing key, either a UFVK or an Orchard FVK. It has no function that returns the spending key. The computer stores the UFVK to sync and track the balance. The device produces the spend authorization signature, and the host receives only that signature. The host handles proving, the binding signature and final assembly.
 
@@ -99,7 +99,7 @@ To spend, the companion builds the transaction and shows an unsigned QR code. Ke
 
 <div className="my-5 mx-auto max-w-[560px]"><img src="/content-images/keystone-spend-flow.webp" alt="Keystone spending flow: unsigned QR to the device, signed QR back to the app" className="h-auto w-full rounded-lg border border-slate-200 dark:border-slate-700" /></div>
 
-For Ironwood, Keystone's migration guide requires firmware 3.0.2 or newer on the Keystone 3 Pro, which is the Cypherpunk firmware. You cannot go back to the Multi-Coin or Bitcoin-Only firmware once you move to it. Firmware 3.0.2 adds batch PCZT signing for Zcash. The guide names Zodl 3.9.0 or later, Vizor 0.0.39 or later, and Noir as companions, and says Orchard funds do not expire and there is no migration deadline. See Keystone's [Ironwood migration guide](https://keyst.one/zcash/updates/keystone-ironwood-migration-guide-2026-07).
+For Ironwood, Keystone's migration guide requires firmware 3.0.2 or newer on the Keystone 3 Pro, which is the Cypherpunk firmware. You cannot go back to the Multi-Coin or Bitcoin-Only firmware once you move to it. Firmware 3.0.2 adds batch PCZT signing for Zcash. The guide names Zodl 3.9.0 or later, Vizor 0.0.39 or later, and Noir as companions, and says Orchard funds do not expire and there is no migration deadline. See Keystone's [Ironwood migration guide](https://keyst.one/zcash/updates/keystone-ironwood-migration-guide-2026-07). Since NU7 (November 6, 2026), Keystone needs firmware 3.2.2 or newer, the release that added NU7 support to the Cypherpunk firmware ([release notes](https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/3.2.2)).
 
 ## Hito
 
