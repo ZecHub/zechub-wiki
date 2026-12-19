@@ -17,6 +17,12 @@ const customJestConfig = {
   moduleDirectories: ["node_modules", "<rootDir>/"],
   testPathIgnorePatterns: ["<rootDir>/e2e"],
   testEnvironment: "jest-environment-jsdom",
+  // @noble/hashes 2.x is pure ESM ("type": "module"). Allow it through so
+  // next/jest's transformer handles the blake2b import in zip316/f4jumble.ts.
+  transformIgnorePatterns: [
+    "/node_modules/(?!(@noble/hashes)/)",
+    "^.+\\.module\\.(css|sass|scss)$",
+  ],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
     ...(hasManifest
