@@ -733,7 +733,8 @@
           "Sapling": "**Sapling** is an older Zcash shielded pool introduced in 2018, where funds are private. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
           "Sprout": "**Sprout** was Zcash's first shielded pool, introduced at launch. It is no longer recommended for new transactions. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
           "Penumbra Shielded": "**Penumbra Shielded** means the wallet supports Penumbra's shielded assets, a separate privacy-focused network with its own shielded pool. Learn more at [Penumbra](https://penumbra.fi/learn).",
-          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org)."
+          "RAILGUN (0zkUSDC)": "**RAILGUN (0zkUSDC)** means the wallet supports RAILGUN's private 0zkUSDC asset, a shielded (privacy-preserving) version of USDC. Learn more at [RAILGUN](https://railgun.org).",
+          "Shielded (Pool Specification Not Disclosed)": "**Shielded (Pool Specification Not Disclosed)** means the wallet supports a shielded pool but does not publish which pool specification it uses, so its privacy guarantees cannot be independently verified. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
         },
         "Wallet Support": {
           "Unified Address": "**Unified Address** is a Zcash address format that can contain shielded and transparent receivers in one address. Wallets that support it can use the receiver that fits the payment while remaining compatible with different address types. See [Unified Addresses](https://zechub.wiki/using-zcash/unified-addresses).",
@@ -755,19 +756,16 @@
           "Viewing Keys": "**Viewing Keys** – keys that let you or a third party view an account's transactions without being able to spend. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
           "Wallet Import": "**Wallet Import** – the wallet can import keys or a recovery phrase from another wallet.",
           "Leek": "**Leek** – a hardware wallet for Zcash that keeps your keys offline.",
-          "Self-Custody": "**Self-Custody** – you hold and control your own keys and funds, with no third party in control.",
           "SafePal": "**SafePal** – the wallet works with SafePal hardware wallets to keep your keys offline.",
           "Trezor": "**Trezor** – the wallet works with Trezor hardware wallets to keep your keys offline. See [Trezor Zcash](https://trezor.io/coins/wallet/zcash) for Zcash support.",
-          "Unified Full Viewing Key (UFVK)": "**Unified Full Viewing Key (UFVK)** – lets you watch an account's transactions without spending. Share one to show an accountant or monitor activity. See [Viewing Keys](https://zechub.wiki/zcash-tech/viewing-keys).",
-          "Watch-only Monitoring": "**Watch-only Monitoring** – the wallet can monitor an account's balances and transactions without holding the spending keys.",
-          "Watch-only Wallet": "**Watch-only Wallet** – the wallet can watch another wallet's activity without holding its spending keys."
+          "QR Code Transaction Signing": "**QR Code Transaction Signing** – the wallet can sign a transaction by scanning a QR code, usually to approve the transaction on another device.",
+          "Secure Key Storage": "**Secure Key Storage** – the wallet stores keys in the device's protected keystore or secure hardware instead of exposing them to the app."
         },
         "Features": {
           "Automatic Shielding": "**Automatic Shielding** túmọ̀ sí pé wàléètì náà ń gbé ZEC tó ṣe kedere lọ sínú àdúrà omi ààbò fúnra rẹ̀. Èyí máa ń dín àkókò tí owó ń hàn lórí blockchain gbogbo ènìyàn kù, ṣùgbọ́n kò rọ́pò àwọn ọ̀nà ìpamọ́ tìrẹ.",
           "Background Sync": "**Background Sync** – the wallet synchronises its address pool in the background, keeping balances up-to-date without user interaction.",
           "NEAR Intents": "**NEAR Intents** – the wallet supports intent-based exchanges on NEAR for fast, low-friction swaps.",
           "Pool Transfer": "**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
-          "Pool Transfers": "**Pool Transfers** – moving ZEC between the transparent and shielded pools. Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools).",
           "TEX Address": "**TEX Address** – a transparent-address-exchange format that lets you send ZEC to or from an exchange address. See [Using Zcash / Transparent Exchange Addresses](https://zechub.wiki/using-zcash/transparent-exchange-addresses).",
           "Voting": "**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals.",
           "AI Agent (MCP)": "**AI Agent (MCP)** – the wallet can be controlled by AI agents through the Model Context Protocol.",
@@ -813,9 +811,6 @@
           "Wallet Recovery": "**Wallet Recovery** – the wallet can recover your funds from a recovery phrase.",
           "X Tipping": "**X Tipping** – the wallet supports tipping on X (Twitter).",
           "ZNS Names": "**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).",
-          "Hardware": "**Hardware** – the wallet works with a dedicated hardware wallet device for offline key storage.",
-          "Payment Links": "**Payment Links** – the wallet can generate shareable payment links that let someone pay a fixed amount.",
-          "Self-Custodial": "**Self-Custodial** – you hold and control your own keys and funds, with no third party in control.",
           "Balance Chart": "**Balance Chart** – the wallet shows a chart of your balance over time.",
           "Batch Payments": "**Batch Payments** – the wallet can send payments to multiple recipients in one transaction.",
           "Local Node Support": "**Local Node Support** – the wallet can connect to and use your own local node.",
@@ -824,7 +819,13 @@
           "Secure Enclave": "**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.",
           "Security Key Support": "**Security Key Support** – the wallet supports hardware security keys for signing.",
           "Transaction History": "**Transaction History** – the wallet shows a full history of your transactions.",
-          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds."
+          "Transaction Notifications": "**Transaction Notifications** – the wallet notifies you when you send or receive funds.",
+          "Biometric Authentication": "**Biometric Authentication** – the wallet can unlock or approve actions with a fingerprint, face, or other biometric check.",
+          "Multi-Chain": "**Multi-Chain** – the wallet supports assets or transactions on more than one blockchain, not only Zcash.",
+          "Offline Private Key Storage": "**Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions.",
+          "On-Demand Shielding": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically.",
+          "QR Code Communication": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes.",
+          "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it."
         },
         "Source": {
           "Open Source": "**Open Source** túmọ̀ sí pé kóòdù orísun wàléètì náà wà ní gbangba fún àyẹ̀wò àti ìlò padà. Káàdì wàléètì náà máa ń so mọ́ ibi ìpamọ́ kóòdù tí wọ́n bá tọ́ka sí.",

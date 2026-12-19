@@ -9,14 +9,22 @@ import {
   NETWORK_UPGRADE_CATEGORY,
   getNetworkUpgradeFilterValues,
   walletSupportsNetworkUpgrade,
+  type WalletFilterCategory,
   type WalletNetworkUpgrade,
 } from "@/lib/walletFilterInfo";
+import {
+  canonicalizeWalletFilterValue,
+  compareWalletFilterValues,
+  getWalletFilterCategoryOrder,
+  getWalletFilterRegistryEntry,
+} from "@/lib/walletFilterRegistry";
 import {
   buildWalletFilterSearch,
   parseWalletFilters,
   toWalletFilterToken,
   type WalletFilterValueResolver,
 } from "@/lib/walletFilterUrl";
+import type { WalletFilterGroups } from "@/components/FilterToggle";
 
 interface Wallet {
   title: string;
@@ -77,44 +85,103 @@ const splitFilterKey = (filter: string): [string, string] => {
     : [filter.slice(0, separator), filter.slice(separator + 1)];
 };
 
-const buildWalletFilterOptions = (allWallets: Wallet[]) => {
+const addCanonicalFilterValue = (
+  values: Set<string>,
+  category: WalletFilterCategory,
+  value: string | undefined,
+) => {
+  const trimmed = value?.trim();
+  if (!trimmed) return;
+  const entry = getWalletFilterRegistryEntry(category, trimmed);
+  if (!entry) return;
+  values.add(entry.label);
+};
+
+const sortFilterValues = (
+  values: Set<string>,
+  category: WalletFilterCategory,
+) =>
+  new Set(
+    Array.from(values).sort((left, right) =>
+      compareWalletFilterValues(category, left, right),
+    ),
+  );
+
+const canonicalFilterValues = (
+  category: WalletFilterCategory,
+  values: string[] | undefined,
+) => [
+  ...new Set(
+    (values ?? [])
+      .map((value) => {
+        const trimmed = value.trim();
+        return getWalletFilterRegistryEntry(category, trimmed)?.label ?? trimmed;
+      })
+      .filter(Boolean),
+  ),
+];
+
+const buildWalletFilterOptions = (allWallets: Wallet[]): WalletFilterGroups => {
   const activeWallets = allWallets.filter((wallet) => !isDeprecated(wallet));
-  const devicesSet = new Set<string>();
-  const operatingSystemSet = new Set<string>();
-  const poolsSet = new Set<string>();
-  const walletSupportSet = new Set<string>();
-  const featuresSet = new Set<string>();
-  const stageSet = new Set<string>();
-  const nymMixnetSet = new Set<string>();
+  const valuesByCategory = Object.fromEntries(
+    getWalletFilterCategoryOrder().map((category) => [
+      category,
+      new Set<string>(),
+    ]),
+  ) as Record<WalletFilterCategory, Set<string>>;
 
   activeWallets.forEach((wallet) => {
-    wallet.devices.forEach((device) => devicesSet.add(device.trim()));
-    wallet.operatingSystem?.forEach((os) => operatingSystemSet.add(os.trim()));
-    wallet.pools.forEach((pool) => poolsSet.add(pool.trim()));
-    wallet.walletSupport?.forEach((support) =>
-      walletSupportSet.add(support.trim()),
+    wallet.devices.forEach((device) =>
+      addCanonicalFilterValue(valuesByCategory.Devices, "Devices", device),
     );
-    wallet.features.forEach((feature) => featuresSet.add(feature.trim()));
-    if (wallet.stage) stageSet.add(wallet.stage.trim());
-    if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
+    wallet.operatingSystem?.forEach((os) =>
+      addCanonicalFilterValue(
+        valuesByCategory["Operating System"],
+        "Operating System",
+        os,
+      ),
+    );
+    wallet.pools.forEach((pool) =>
+      addCanonicalFilterValue(valuesByCategory.Pools, "Pools", pool),
+    );
+    wallet.walletSupport?.forEach((support) =>
+      addCanonicalFilterValue(
+        valuesByCategory["Wallet Support"],
+        "Wallet Support",
+        support,
+      ),
+    );
+    wallet.features.forEach((feature) =>
+      addCanonicalFilterValue(
+        valuesByCategory.Features,
+        "Features",
+        baseFeatureName(feature),
+      ),
+    );
+    addCanonicalFilterValue(valuesByCategory.Stage, "Stage", wallet.stage);
+    addCanonicalFilterValue(
+      valuesByCategory["Nym Mixnet"],
+      "Nym Mixnet",
+      wallet.nymMixnet,
+    );
   });
 
-  const sorted = (values: Set<string>) =>
-    new Set(Array.from(values).sort((a, b) => a.localeCompare(b)));
-
-  return {
-    Devices: sorted(devicesSet),
-    "Operating System": sorted(operatingSystemSet),
-    Pools: sorted(poolsSet),
-    "Wallet Support": sorted(walletSupportSet),
-    Features: sorted(featuresSet),
-    Stage: sorted(stageSet),
-    "Nym Mixnet": sorted(nymMixnetSet),
-    Source: new Set(["Open Source", "Closed Source"]),
-    [NETWORK_UPGRADE_CATEGORY]: new Set(
-      getNetworkUpgradeFilterValues(activeWallets),
+  ["Open Source", "Closed Source"].forEach((source) =>
+    addCanonicalFilterValue(valuesByCategory.Source, "Source", source),
+  );
+  getNetworkUpgradeFilterValues(activeWallets).forEach((version) =>
+    addCanonicalFilterValue(
+      valuesByCategory[NETWORK_UPGRADE_CATEGORY],
+      NETWORK_UPGRADE_CATEGORY,
+      version,
     ),
-  };
+  );
+
+  const filters: WalletFilterGroups = {};
+  for (const category of getWalletFilterCategoryOrder()) {
+    filters[category] = sortFilterValues(valuesByCategory[category], category);
+  }
+  return filters;
 };
 
 interface Props {
@@ -136,13 +203,18 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       const options = filters[category];
       if (!options) return undefined;
 
+      const canonical = canonicalizeWalletFilterValue(category, value);
+      if (options.has(canonical)) return canonical;
+
       const needle = value.toLowerCase();
       const token = toWalletFilterToken(value).toLowerCase();
+      const canonicalToken = toWalletFilterToken(canonical).toLowerCase();
 
       return [...options].find(
         (option) =>
           option.toLowerCase() === needle ||
-          toWalletFilterToken(option).toLowerCase() === token,
+          toWalletFilterToken(option).toLowerCase() === token ||
+          toWalletFilterToken(option).toLowerCase() === canonicalToken,
       );
     },
     [filters],
@@ -331,18 +403,52 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     }
   };
 
+  const matchesFilterValue = (
+    category: WalletFilterCategory,
+    walletValue: string | undefined,
+    filterValue: string,
+  ) => {
+    if (walletValue === undefined) return false;
+
+    const registryValue =
+      category === "Features" ? baseFeatureName(walletValue) : walletValue;
+    return (
+      getWalletFilterRegistryEntry(category, registryValue)?.label === filterValue
+    );
+  };
+
+  const matchesFilterList = (
+    category: WalletFilterCategory,
+    walletValues: string[] | undefined,
+    filterValue: string,
+  ) =>
+    walletValues?.some((walletValue) =>
+      matchesFilterValue(category, walletValue, filterValue),
+    ) ?? false;
+
   const matchesFilters = (wallet: Wallet) =>
     activeFilters.every((filter) => {
       const [category, value] = splitFilterKey(filter);
-      if (category === "Devices") return wallet.devices.includes(value);
-      if (category === "Operating System") return wallet.operatingSystem?.includes(value) ?? false;
-      if (category === "Pools") return wallet.pools.includes(value);
-      if (category === "Wallet Support") return wallet.walletSupport?.includes(value) ?? false;
+      if (category === "Devices")
+        return matchesFilterList("Devices", wallet.devices, value);
+      if (category === "Operating System")
+        return matchesFilterList(
+          "Operating System",
+          wallet.operatingSystem,
+          value,
+        );
+      if (category === "Pools")
+        return matchesFilterList("Pools", wallet.pools, value);
+      if (category === "Wallet Support")
+        return matchesFilterList("Wallet Support", wallet.walletSupport, value);
       if (category === "Features")
-        return wallet.features.some((f) => baseFeatureName(f) === value);
-      if (category === "Stage") return wallet.stage === value;
-      if (category === "Nym Mixnet") return wallet.nymMixnet === value;
-      if (category === "Source") return sourceStatus(wallet) === value;
+        return matchesFilterList("Features", wallet.features, value);
+      if (category === "Stage")
+        return matchesFilterValue("Stage", wallet.stage, value);
+      if (category === "Nym Mixnet")
+        return matchesFilterValue("Nym Mixnet", wallet.nymMixnet, value);
+      if (category === "Source")
+        return matchesFilterValue("Source", sourceStatus(wallet), value);
       if (category === NETWORK_UPGRADE_CATEGORY)
         return walletSupportsNetworkUpgrade(wallet, value);
       return true;
@@ -370,9 +476,18 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       link={wallet.url}
       logo={wallet.imageUrl}
       tags={[
-        { category: "Devices", values: wallet.devices },
-        { category: "Pools", values: wallet.pools },
-        { category: "Features", values: wallet.features },
+        {
+          category: "Devices",
+          values: canonicalFilterValues("Devices", wallet.devices),
+        },
+        {
+          category: "Pools",
+          values: canonicalFilterValues("Pools", wallet.pools),
+        },
+        {
+          category: "Features",
+          values: canonicalFilterValues("Features", wallet.features),
+        },
       ]}
       likes={likes[wallet.title] || 0}
       syncSpeed={wallet.syncSpeed}

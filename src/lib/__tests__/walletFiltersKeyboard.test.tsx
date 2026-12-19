@@ -37,8 +37,8 @@ const wallets = [
   url: "https://example.com",
   imageUrl: "/wallet.png",
   pools: ["Orchard"],
-  features: ["Shielded"],
-  walletSupport: ["Unified"],
+  features: ["Shielded Transactions"],
+  walletSupport: ["Unified Address"],
   syncSpeed: "",
   nu7: "Compatible",
 }));
@@ -191,17 +191,17 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.tab();
 
-      const desktop = within(dialog).getByRole(
+      const mobile = within(dialog).getByRole(
         "checkbox",
-        { name: "Desktop" }
+        { name: "Mobile" }
       );
 
-      expect(desktop).toHaveFocus();
+      expect(mobile).toHaveFocus();
 
       await user.keyboard(" ");
 
-      expect(desktop).toBeChecked();
-      expect(desktop).toHaveFocus();
+      expect(mobile).toBeChecked();
+      expect(mobile).toHaveFocus();
 
       await user.keyboard("{Escape}");
 
@@ -217,13 +217,13 @@ describe("Wallet filtering keyboard access", () => {
 
       expect(
         screen.getByRole("heading", {
-          name: "Desk wallet",
+          name: "Pocket wallet",
         })
       ).toBeInTheDocument();
 
       expect(
         screen.queryByRole("heading", {
-          name: "Pocket wallet",
+          name: "Desk wallet",
         })
       ).not.toBeInTheDocument();
     }
@@ -255,7 +255,7 @@ describe("Wallet filtering keyboard access", () => {
       });
 
       expect(
-        within(infoDialog).getByText(/narrow the wallet list/)
+        within(infoDialog).getByText(/kind of device/)
       ).toBeInTheDocument();
 
       await user.keyboard("{Escape}");
@@ -354,7 +354,7 @@ describe("Wallet filtering keyboard access", () => {
       for (const name of [
         "Mobile",
         "Orchard",
-        "Shielded",
+        "Shielded Transactions",
       ]) {
         await user.click(
           within(drawer).getByRole("checkbox", {
@@ -389,7 +389,7 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.click(
         screen.getByRole("button", {
-          name: "Shielded Close",
+          name: "Shielded Transactions Close",
         })
       );
 

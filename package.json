@@ -5,6 +5,9 @@
   "scripts": {
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
+    "check:wallet-filter-registry": "node scripts/check-wallet-filter-registry.mjs",
+    "check:wallet-filters": "node scripts/check-wallet-filter-registry.mjs && node scripts/check-wallet-filter-info.mjs --strict",
+    "generate:wallet-filter-registry": "node scripts/check-wallet-filter-registry.mjs --write",
     "mirror:images": "node scripts/mirror-content-images.mjs",
     "predev": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs",
     "dev": "node --max-old-space-size=4096 --experimental-require-module node_modules/next/dist/bin/next dev --turbo",

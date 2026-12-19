@@ -406,6 +406,93 @@ describe("WalletList", () => {
     await waitFor(() => expect(window.location.search).toBe(""));
   });
 
+  it("canonicalizes alias values in the filter list and wallet tags", async () => {
+    const user = userEvent.setup();
+    const list = parseMarkdown(`
+## [Alias wallet](https://alias.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Pool Transfers
+- Wallet Support: Self-Custody | Watch-only Monitoring
+- NU7: Compatible
+`);
+    render(<WalletList allWallets={list} />);
+
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    const poolTransfer = await within(sidebar).findByRole("checkbox", {
+      name: "Pool Transfer",
+    });
+
+    expect(
+      within(sidebar).getByRole("checkbox", { name: "Self-Custodial" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sidebar).getByRole("checkbox", { name: "Watch-only" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sidebar).queryByRole("checkbox", { name: "Pool Transfers" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getAllByText("Pool Transfer").length).toBeGreaterThan(0);
+
+    await user.click(poolTransfer);
+
+    expect(
+      screen.getByRole("heading", { name: "Alias wallet" }),
+    ).toBeInTheDocument();
+  });
+
+  it("drops values that belong to a different category", async () => {
+    const list = parseMarkdown(`
+## [Misfiled wallet](https://misfiled.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Self-Custodial | Biometric Authentication
+- NU7: Compatible
+`);
+    render(<WalletList allWallets={list} />);
+
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    expect(
+      await within(sidebar).findByRole("checkbox", {
+        name: "Biometric Authentication",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(sidebar).queryByRole("checkbox", { name: "Self-Custodial" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("resolves alias filter URLs to the canonical filter", async () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/wallets?filter=features:poolTransfers",
+    );
+    const list = parseMarkdown(`
+## [Alias wallet](https://alias.example)
+- Devices: Mobile
+- Pools: Ironwood
+- Features: Pool Transfers
+- NU7: Compatible
+`);
+    render(<WalletList allWallets={list} />);
+
+    const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    const poolTransfer = await within(sidebar).findByRole("checkbox", {
+      name: "Pool Transfer",
+    });
+
+    await waitFor(() => expect(poolTransfer).toBeChecked());
+    expect(
+      screen.getByRole("heading", { name: "Alias wallet" }),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(window.location.search).toContain(
+        "filter=features:poolTransfer",
+      ),
+    );
+  });
+
   it("copies the canonical filter URL from the sidebar header", async () => {
     window.history.replaceState({}, "", "/wallets?feature=Voting");
     const user = userEvent.setup();
