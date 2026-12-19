@@ -136,6 +136,15 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
 });
 
+test("the Get Paid tool can be linked to and switches between its two modes", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=get-paid`);
+  await expect(heading(page)).toHaveText("Get Paid");
+  await expect(page.locator("#get-paid-tab-request")).toHaveAttribute("aria-selected", "true");
+  await page.locator("#get-paid-tab-invoice").click();
+  await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#get-paid-title")).toBeVisible();
+});
+
 test("the URI inspector reads a payment link from the url", async ({ page }) => {
   const uri =
     "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789";
