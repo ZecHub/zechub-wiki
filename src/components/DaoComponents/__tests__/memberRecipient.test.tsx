@@ -89,6 +89,32 @@ describe.each(["card", "modal"])("DAO member %s recipient", (variant) => {
     expect(openPaymentUri).not.toHaveBeenCalled();
   });
 
+  it.each([
+    [
+      "a Sapling-only address (closed by NU8)",
+      "zs1znewaqucqpc372x6ajmfnmkmxsafnc3fuxmg6g5kq3mkvkv8ufx9hgx9vgcrqncqm3umz56a7pd",
+      /Sapling-only address, which most wallets can't pay since NU8/,
+    ],
+    [
+      "a Sprout address (closed since Canopy)",
+      "zcU1Cd6zYyZCd2VJF8yKgmzjxdiiU1rgTTjEwoN1CGUWCziPkUTXUjXmX7TMqdMNsTfuiGN1jQoVN4kGxUR4sAPN4XZ7pxb",
+      /Sprout address, which wallets can't pay since Canopy/,
+    ],
+  ])("does not offer messaging to %s", (_label, address, reason) => {
+    renderMember(address);
+    const messageButton = screen.getByRole("button", { name: "Message" });
+    expect(messageButton).toBeDisabled();
+    expect(messageButton).toHaveAccessibleDescription(reason);
+
+    fireEvent.change(screen.getByPlaceholderText("Type your message..."), {
+      target: { value: "Hello" },
+    });
+    const send = screen.getByText("Send", { selector: "button" });
+    expect(send).toBeDisabled();
+    fireEvent.click(send);
+    expect(openPaymentUri).not.toHaveBeenCalled();
+  });
+
   it("keeps messaging for a supplied shielded address", () => {
     renderMember("u1testrecipient");
     const messageButton = screen.getByRole("button", { name: "Message" });
