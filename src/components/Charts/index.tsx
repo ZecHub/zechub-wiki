@@ -23,6 +23,7 @@ import "./index.css";
 import useExportDashboardAsPNG from "@/hooks/useExportDashboardAsPNG";
 import { useLanguage } from "@/context/LanguageContext";
 import LiteYouTube from "@/components/LiteYouTube";
+import ChannelAvatar from "./ChannelAvatar";
 import NamadaChart from "./Namada/NamadaChart";
 import PenumbraChart from "./Penumbra/PenumbraChart";
 import ZcashChart from "./Zcash/ZcashChart";
@@ -281,15 +282,13 @@ const Dashboard = ({
           "Zcash Media": zmSorted,
           "Zcash Brasil": zbSorted,
         };
-    const data = map[channel] || { videos: [], channelIcon: "" };
+    const data = map[channel] || { videos: [] };
     return {
       videos: data.videos || [],
-      icon: data.channelIcon || "",
     };
   };
 
-  const { videos: currentSorted, icon: currentChannelIcon } =
-    getChannelData(currentChannel);
+  const { videos: currentSorted } = getChannelData(currentChannel);
   const { videos: currentDate } = getChannelData(currentChannel, true);
 
   const filteredSorted = currentSorted.filter(
@@ -476,21 +475,15 @@ const Dashboard = ({
             {/* Persistent Selector Bar with real YouTube icons */}
             <div className="flex items-center bg-card border border-border rounded-2xl px-5 py-3 mb-6 shadow-sm">
               <div className="flex-1 flex items-center justify-center gap-3">
-                {currentChannelIcon ? (
-                  <img
-                    src={currentChannelIcon}
-                    alt={currentChannel}
-                    className="w-8 h-8 rounded-2xl object-cover shadow-inner"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-xl font-medium shadow-inner">
-                    {channelConfigs.find((c) => c.value === currentChannel)
-                      ?.name[0] || "Y"}
-                  </div>
-                )}
+                <ChannelAvatar
+                  channel={currentChannel}
+                  name={
+                    channelConfigs.find((c) => c.value === currentChannel)
+                      ?.name || currentChannel
+                  }
+                  className="w-8 h-8 rounded-2xl object-cover shadow-inner"
+                  fallbackClassName="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-xl font-medium shadow-inner"
+                />
                 <div className="text-center">
                   <p className="text-[10px] uppercase tracking-[0.5px] font-medium text-muted-foreground">
                     CURRENT CHANNEL
@@ -551,7 +544,6 @@ const Dashboard = ({
                           .includes(channelSearchTerm.toLowerCase()),
                       )
                       .map((ch) => {
-                        const chData = getChannelData(ch.value);
                         return (
                           <Button
                             key={ch.value}
@@ -568,17 +560,12 @@ const Dashboard = ({
                             }}
                           >
                             <div className="flex items-center gap-4 w-full">
-                              {chData.icon ? (
-                                <img
-                                  src={chData.icon}
-                                  alt={ch.name}
-                                  className="w-8 h-8 rounded-2xl object-cover"
-                                />
-                              ) : (
-                                <div className="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-lg font-medium">
-                                  {ch.name[0]}
-                                </div>
-                              )}
+                              <ChannelAvatar
+                                channel={ch.value}
+                                name={ch.name}
+                                className="w-8 h-8 rounded-2xl object-cover"
+                                fallbackClassName="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-lg font-medium"
+                              />
                               <span className="text-base font-medium">
                                 {ch.name}
                               </span>
