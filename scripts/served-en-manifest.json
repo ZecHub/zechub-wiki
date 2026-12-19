@@ -71,12 +71,6 @@
       "rewriteHardwareKeysGuide"
     ]
   ],
-  "privacy-tools/arti-tor": [
-    [
-      "artiGuide.ts",
-      "rewriteArtiGuide"
-    ]
-  ],
   "privacy-tools/grapheneos": [
     [
       "grapheneOsGuide.ts",
