@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, Suspense } from "react";
+import { useMemo,  useEffect, useState, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Card,
@@ -38,12 +38,12 @@ function ZcashEmbedContent() {
   const hideControls = searchParams?.get("hideControls") === "true";
   const isEmbed = searchParams?.get("embed") === "true";
   const defaultTab = searchParams?.get("tab") || "supply";
-  const darkClasses = [
+  const darkClasses = useMemo(() => [
     "bg-slate-900",
     "text-white",
     "transition",
     "duration-500",
-  ];
+  ], []);
 
   console.log(theme);
   if (typeof document !== "undefined") {
@@ -104,7 +104,7 @@ function ZcashEmbedContent() {
       document.documentElement.classList.add("dark");
       document.body.classList.add(...darkClasses);
     }
-  }, [theme]);
+  }, [theme, darkClasses]);
 
   // Send height to parent iframe for auto-resize
   useEffect(() => {

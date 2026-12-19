@@ -101,7 +101,7 @@ export default function PaymentUriInspector() {
       }
     }
     queueMicrotask(() => setAddressChecks(checks));
-  }, [inspection, wasmReady]);
+  }, [inspection, wasmReady, wasmMmoduleRef]);
 
   const issues: Zip321Issue[] = useMemo(() => {
     if (!inspection) return [];

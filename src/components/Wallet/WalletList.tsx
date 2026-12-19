@@ -269,7 +269,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     };
 
     fetchLikes();
-  }, [allWallets]);
+  }, [allWallets, errorGettingLikesMsgPrefix]);
 
   function toggleFilter(filterCategory: string, filterValue: string) {
     const filterKey = `${filterCategory}:${filterValue}`;

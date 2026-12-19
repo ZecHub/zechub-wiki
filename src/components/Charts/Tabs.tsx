@@ -1,5 +1,5 @@
 import { cn } from "@/lib/util";
-import React, { useState, useMemo, ReactNode } from "react";
+import React, { useState, useMemo, useCallback, ReactNode } from "react";
 
 // Improved performant Tabs - only mounts the active tab
 export const Tabs = ({
@@ -15,14 +15,14 @@ export const Tabs = ({
 }) => {
   const [activeTab, setActiveTab] = useState(defaultValue || value || "");
 
-  const handleTabChange = (newValue: string) => {
+  const handleTabChange = useCallback((newValue: string) => {
     setActiveTab(newValue);
     onValueChange?.(newValue);
-  };
+  }, [onValueChange]);
 
   const tabContent = useMemo(() => {
     return children({ activeTab, setActiveTab: handleTabChange });
-  }, [children, activeTab]);
+  }, [children, activeTab, handleTabChange]);
 
   return <div className="tabs-container">{tabContent}</div>;
 };

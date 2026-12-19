@@ -670,7 +670,7 @@ const Hackathon = ({
     phase === "pre" ? startDate : phase === "active" ? endDate : votingEndDate;
   const countdown = useMemo(
     () => getCountdown(countdownTarget),
-    [countdownTarget, nowTs],
+    [countdownTarget],
   );
 
   return (
