@@ -26,7 +26,6 @@ import { rewritePgpGuide } from "@/lib/pageOverrides/pgpGuide";
 import { rewriteNymZcashGuide } from "@/lib/pageOverrides/nymZcashGuide";
 import { rewriteNamadaGuide } from "@/lib/pageOverrides/namadaGuide";
 import { rewriteGrapheneOsGuide } from "@/lib/pageOverrides/grapheneOsGuide";
-import { rewriteArtiGuide } from "@/lib/pageOverrides/artiGuide";
 import { rewriteHardwareKeysGuide } from "@/lib/pageOverrides/hardwareKeysGuide";
 import { rewriteFaqPage } from "@/lib/pageOverrides/faqPage";
 import { stripUnavailableImages } from "@/lib/stripUnavailableImages";
@@ -6802,9 +6801,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "privacy-tools/grapheneos" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteGrapheneOsGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "privacy-tools/arti-tor" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteArtiGuide(processedMarkdown);
   }
   if (slug.join("/") === "privacy-tools/2fa-hardware-devices" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteHardwareKeysGuide(processedMarkdown);
