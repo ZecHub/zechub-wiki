@@ -61,7 +61,9 @@ export default function NetworkUpgradesChart() {
   };
 
   useEffect(() => {
+    // Mount-only: network changes are handled by handleNetworkChange.
     queueMicrotask(() => fetchUpgrades(network, true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleNetworkChange = (newNetwork: Network) => {

@@ -216,19 +216,19 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
 
   const display = getCurrentDisplay();
 
-  const toggle = (key: string) => {
+  const toggle = useCallback((key: string) => {
     if (key === "sprout") { const v = !sproutVisible; setSproutVisible(v); if (v) setTotalVisible(false); }
     if (key === "sapling") { const v = !saplingVisible; setSaplingVisible(v); if (v) setTotalVisible(false); }
     if (key === "orchard") { const v = !orchardVisible; setOrchardVisible(v); if (v) setTotalVisible(false); }
     if (key === "ironwood") { const v = !ironwoodVisible; setIronwoodVisible(v); if (v) setTotalVisible(false); }
-  };
+  }, [sproutVisible, saplingVisible, orchardVisible, ironwoodVisible]);
 
-  const toggleTotal = () => {
+  const toggleTotal = useCallback(() => {
     const v = !totalVisible; setTotalVisible(v);
     if (v) {
       setSproutVisible(false); setSaplingVisible(false); setOrchardVisible(false); setIronwoodVisible(false);
     }
-  };
+  }, [totalVisible]);
 
   const legendContent = useMemo(() => (
     <div className="flex justify-center gap-8 text-sm mt-4 flex-wrap">
@@ -264,7 +264,7 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
         </button>
       )}
     </div>
-  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible]);
+  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible, toggle, toggleTotal]);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null;

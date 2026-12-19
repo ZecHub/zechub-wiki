@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useMemo,  useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, Link } from "@/i18n/navigation";
 import { DarkModeContext } from "@/context/DarkModeContext";
@@ -23,7 +23,7 @@ export default function FloatingExplore() {
   const [isMobile, setIsMobile] = useState(false);
   const folder = dark ? "dark" : "light";
 
-  const iconMap: Record<string, string> = {
+  const iconMap: Record<string, string> = useMemo(() => ({
     "Full Explore": `/explore/${folder}/what-is-zcash.png`,
     "Start Here": `/explore/${folder}/start-here.png`,
     Tutorials: `/explore/${folder}/tutorials.png`,
@@ -37,7 +37,7 @@ export default function FloatingExplore() {
     Research: `/explore/${folder}/research.png`,
     "Glossary & FAQs": `/explore/${folder}/glossary-faq.png`,
     Contribute: `/explore/${folder}/contribute.png`,
-  };
+  }), [folder]);
 
 
   //Preload Icons for performance
@@ -50,7 +50,7 @@ export default function FloatingExplore() {
       link.href = src;
       document.head.appendChild(link);
     });
-  }, [folder]); // re-preload if theme changes
+  }, [folder, iconMap]); // re-preload if theme changes
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
