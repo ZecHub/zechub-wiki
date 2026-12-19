@@ -83,7 +83,6 @@ import { rewritePirGuide } from "@/lib/pageOverrides/pirGuide";
 import { rewriteTachyonGuide } from "@/lib/pageOverrides/tachyonGuide";
 import { rewriteSaplingGuide } from "@/lib/pageOverrides/saplingGuide";
 import { rewriteShieldedVotingGuide } from "@/lib/pageOverrides/shieldedVotingGuide";
-import { rewriteShieldedColdSigning } from "@/lib/pageOverrides/shieldedColdSigningGuide";
 import { rewriteSproutGuide } from "@/lib/pageOverrides/sproutGuide";
 import { rewriteViewingKeysGuide } from "@/lib/pageOverrides/viewingKeysGuide";
 import { rewriteWalletSyncing } from "@/lib/pageOverrides/walletSyncingGuide";
@@ -6579,9 +6578,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/shielded-coinholder-voting" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteShieldedVotingGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "zcash-tech/shielded-cold-signing" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteShieldedColdSigning(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/sprout" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteSproutGuide(processedMarkdown);
