@@ -3,29 +3,34 @@
     "channelIcon": "https://yt3.ggpht.com/_i4r8T56T8HOHZk8w42FavaEagcFsK9DHohQvvMc-WbjblsFEG_yyzYeDXUEEGMgZ3B4LCdLtA=s800-c-k-c0x00ffffff-no-rj",
     "videos": [
         {
+            "title": "Consulta privada: o banco de dados responde sem saber a pergunta",
+            "video_id": "RytqJhjdWHU",
+            "views": 1
+        },
+        {
             "title": "Voc\u00ea n\u00e3o est\u00e1 construindo um produto, est\u00e1 construindo liberdade",
             "video_id": "8DD4CvdvLIw",
-            "views": 7
+            "views": 17
         },
         {
             "title": "Retrospectiva 2026 da Zcash Brasil: eventos, upgrades e desafios",
             "video_id": "0UGwag6RUA8",
-            "views": 36
+            "views": 39
         },
         {
             "title": "Quem tem ZEC vota 55 propostas at\u00e9 29/12",
             "video_id": "eziF_SM8MG8",
-            "views": 11
+            "views": 13
         },
         {
             "title": "J\u00e1 existe uma guerra contra a privacidade",
             "video_id": "vwwRjm_xkbo",
-            "views": 53
+            "views": 59
         },
         {
             "title": "Os desafios superados e as perspectivas para 2027",
             "video_id": "JYH2ymLANWk",
-            "views": 150
+            "views": 152
         },
         {
             "title": "Sem privacidade, as empresas n\u00e3o v\u00e3o ter como competir",
@@ -55,7 +60,7 @@
         {
             "title": "O lugar do Bitcoin num mundo com Zcash",
             "video_id": "TXpXbmND5KU",
-            "views": 61
+            "views": 62
         },
         {
             "title": "NFTs em 2026: o que realmente sobrou?",
@@ -90,7 +95,7 @@
         {
             "title": "E se voc\u00ea tuitasse cada compra? Eli Ben-Sasson explica",
             "video_id": "M2P-EOFceOY",
-            "views": 21
+            "views": 22
         },
         {
             "title": "Criptografia: de proibida a obrigat\u00f3ria em uns 13 anos",
@@ -115,7 +120,7 @@
         {
             "title": "Como trocar ZEC por Pix sem corretora 0xramp.",
             "video_id": "yg2afPxq9mM",
-            "views": 75
+            "views": 76
         },
         {
             "title": "N\u00e3o tenho nada a esconder? A resposta de Cameron e Tyler Winklevoss",
@@ -610,7 +615,7 @@
         {
             "title": "Zcash Brasil no Blockchain Rio 2026 | Privacidade de Pessoa para Pessoa",
             "video_id": "M1kUCAzc-FQ",
-            "views": 43
+            "views": 44
         },
         {
             "title": "Atualiza\u00e7\u00f5es do Ironwood | Zec Insider",
@@ -1515,7 +1520,7 @@
         {
             "title": "DeFi e Privacidade, o futuro com Meteora e Zcash",
             "video_id": "9gECd18I82Y",
-            "views": 107
+            "views": 108
         },
         {
             "title": "Confianca e transparencia, blockchain como solu\u00e7\u00e3o.",
@@ -1525,7 +1530,7 @@
         {
             "title": "Zcash na Cake Wallet - Tutorial Completo",
             "video_id": "ngzYYqcRa84",
-            "views": 598
+            "views": 602
         },
         {
             "title": "Chat criptografado precisa de dinheiro criptografado.",
@@ -1750,7 +1755,7 @@
         {
             "title": "Balaji fala sobre privacidade com Eli Ben Sasson.",
             "video_id": "DnotWPMe9r0",
-            "views": 45
+            "views": 46
         },
         {
             "title": "Rodando Seu Pr\u00f3prio N\u00f3 Zcash no Linux \u2014 Zebrad + Firewall + RPC + Systemd (Guia Completo)",
@@ -4255,7 +4260,7 @@
         {
             "title": "AMA Zooko Wilcox LEGENDADO Pt1",
             "video_id": "AcxuGfdkkv4",
-            "views": 70
+            "views": 68
         },
         {
             "title": "Seja livre - Zcash",
