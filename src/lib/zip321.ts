@@ -56,6 +56,49 @@ export function isShieldedAddress(address: string): boolean {
   );
 }
 
+/** A shielded pool that no longer accepts new value. */
+export type ClosedPool = "sprout" | "sapling";
+
+/**
+ * Names the closed pool of a single-pool shielded address, or null.
+ *
+ * Sprout stopped accepting new value at Canopy (ZIP 211). Sapling stopped at
+ * NU8 (ZIP 219, included by ZIP 280): consensus only lets Sapling spends fund
+ * Sapling outputs, and wallets MUST NOT mix other funds into such a payment, so
+ * a sender holding Orchard, Ironwood or transparent ZEC cannot pay a zs1
+ * address. Unified Addresses are not flagged: wallets pick another receiver.
+ */
+export function closedPoolOf(address: string): ClosedPool | null {
+  if (!address) return null;
+  const trimmed = address.trim().toLowerCase();
+  if (
+    trimmed.startsWith("zs1") ||
+    trimmed.startsWith("ztestsapling1") ||
+    trimmed.startsWith("zregtestsapling1")
+  ) {
+    return "sapling";
+  }
+  // Sprout addresses are 95-character Base58Check: "zc" on Mainnet, "zt" on Testnet.
+  // "ztestsapling" is matched above, so the "zt" test cannot catch Sapling.
+  if (/^z[ct][1-9A-HJ-NP-Za-km-z]{93}$/.test(address.trim())) {
+    return "sprout";
+  }
+  return null;
+}
+
+export const SAPLING_CLOSED_NOTE =
+  "Sapling-only address: since NU8, wallets can pay it only from Sapling funds, so most senders can't. Use a Unified Address (u1...) instead.";
+export const SPROUT_CLOSED_NOTE =
+  "Sprout address: Sprout has not accepted new funds since Canopy, so wallets can't pay it. Use a Unified Address (u1...) instead.";
+
+/** One line on why a closed-pool address should not be asked to receive. */
+export function closedPoolNote(address: string): string | null {
+  const pool = closedPoolOf(address);
+  if (pool === "sapling") return SAPLING_CLOSED_NOTE;
+  if (pool === "sprout") return SPROUT_CLOSED_NOTE;
+  return null;
+}
+
 /**
  * Formats a ZEC amount into a valid ZIP-321 decimal string.
  * Ensures no scientific notation (1e-8 -> 0.00000001), validates positive value,

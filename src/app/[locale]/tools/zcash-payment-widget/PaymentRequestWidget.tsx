@@ -12,7 +12,7 @@ import { GeneratedConfig } from "../ToolTabs";
 import WasmInitStatus from "../WasmInitStatus";
 import WidgetButtonTrigger from "./WidgetButtonTrigger";
 import { config } from "./config";
-import { formatZecAmount, isShieldedAddress } from "@/lib/zip321";
+import { closedPoolNote, formatZecAmount, isShieldedAddress } from "@/lib/zip321";
 
 const INPUT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
@@ -251,7 +251,7 @@ export default function PaymentRequestWidget() {
                     address: e.target.value,
                   }));
                 }}
-                placeholder="t1..., zs1..., u1..., utest..., or tm... address"
+                placeholder="u1..., utest..., t1..., or tm... address"
                 className={INPUT_CLASS}
               />
               {payment.validation.status === "valid" && payment.address && (
@@ -261,6 +261,15 @@ export default function PaymentRequestWidget() {
                     : payment.address.startsWith("t")
                       ? "◇ Transparent tx"
                       : ""}
+                </p>
+              )}
+
+              {payment.validation.status === "valid" && closedPoolNote(payment.address) && (
+                <p
+                  role="note"
+                  className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-[13px] text-amber-700 dark:text-amber-300"
+                >
+                  {closedPoolNote(payment.address)}
                 </p>
               )}
 
