@@ -31,8 +31,7 @@ const IRONWOOD_FILTER_COLOR = "#fdba74";
 interface TransactionsSummaryChartProps {
   chartRef: RefObject<HTMLDivElement | null>;
 }
-export default function TransactionsSummaryChart(
-  props: TransactionsSummaryChartProps,
+export default function TransactionsSummaryChart( { chartRef, ...props }: TransactionsSummaryChartProps,
 ) {
   const [chartData, setChartData] = useState<ShieldedTransactionDatum[]>([]);
   const [loading, setLoading] = useState(true);

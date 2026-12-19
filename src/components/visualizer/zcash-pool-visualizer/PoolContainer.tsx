@@ -1,4 +1,5 @@
-import { useState,  cn } from "@/lib/util";
+import { useState } from "react";
+import { cn } from "@/lib/util";
 import { motion } from "framer-motion";
 import { Eye, Lock, Shield } from "lucide-react";
 import { PoolData } from "./types";
@@ -32,6 +33,13 @@ export const PoolContainer = ({
   amount,
   className,
 }: PoolContainerProps) => {
+
+  const [bubbles] = useState(() =>
+    Array.from({ length: 5 }, () => ({
+      x: `${20 + Math.random() * 60}%`,
+      y: `${Math.random() * 80}%`,
+    }))
+  );
   const Icon = privacyIcons[pool.privacyLevel];
 
   const getPoolStyles = () => {

@@ -107,7 +107,7 @@ const Dashboard = ({
 
   const [selectedCrypto, setSelectedCrypto] = useState("zcash");
   const [open, setOpen] = useState(false);
-  const [currentViewState, setCurrentView] = useState<ViewType>("dashboard");
+  const [currentView, setCurrentView] = useState<ViewType>("dashboard");
   const [subView, setSubView] = useState<SubViewType>("top");
   const [latestSortByViews, setLatestSortByViews] = useState(false);
   const [currentChannel, setCurrentChannel] = useState<ChannelType>("ZecHub");
@@ -216,9 +216,7 @@ const Dashboard = ({
     }
   };
 
-  // currentView derived from the URL tab param
-  const tab = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("tab") : null;
-  const currentView = !tab ? "dashboard" : (allowedTabs.includes(tab as ViewType) ? tab as ViewType : currentViewState);
+  // currentView is the useState above
   if (loadingDashboard) {
     return null;
     }

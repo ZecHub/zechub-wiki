@@ -1,5 +1,6 @@
 import React from 'react';
-import { useState,  motion, AnimatePresence } from 'framer-motion';
+import { useState } from "react";
+import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Component } from './types';
 
@@ -11,6 +12,14 @@ interface ComponentBoxProps {
 }
 
 export const ComponentBox: React.FC<ComponentBoxProps> = ({ id, component, highlighted, compact = false }) => {
+  const [particles] = useState(() =>
+    Array.from({ length: 3 }, () => ({
+      ix: Math.random() * 80 - 40,
+      iy: Math.random() * 80 - 40,
+      ax: Math.random() * 160 - 80,
+      ay: Math.random() * 160 - 80,
+    }))
+  );
   const Icon = component.icon;
   
   if (!highlighted) return null;

@@ -174,6 +174,8 @@ const EquihashAnimation = () => {
 
 // Mining Process Animation
 const MiningProcessAnimation = () => {
+  const [txCount] = useState(() => Math.floor(Math.random() * 50) + 10);
+  const [diff] = useState(() => (Math.random() * 10).toFixed(2));
   const [step, setStep] = useState(0);
   
   useEffect(() => {
@@ -581,6 +583,8 @@ interface StageContentProps {
 }
 
 export const StageContent = ({ stage, isAnimating }: StageContentProps) => {
+
+
   const renderContent = () => {
     switch (stage.type) {
       case "equihash":

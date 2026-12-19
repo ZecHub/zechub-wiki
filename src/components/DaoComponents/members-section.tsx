@@ -11,8 +11,6 @@ const STORAGE_KEY = "zechub-dao-members-view";
 export default function MembersSection() {
   const { t } = useLanguage();
   const title = t?.dao?.membersTitle ?? "DAO Members";
-  const [view, setView] = useState<"grid" | "carousel">("grid");
-
   // view restored from localStorage in the initializer
   const [view, setView] = useState(() => {
     try {

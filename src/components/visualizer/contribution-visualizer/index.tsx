@@ -49,7 +49,6 @@ export const ContributionVisualizer = ({
   }, []);
 
   // Auto-start when autoStart prop is true
-  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Completion logic - triggers when on last slide and playing stops
   useEffect(() => {

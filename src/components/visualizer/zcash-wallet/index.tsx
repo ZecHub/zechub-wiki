@@ -46,7 +46,6 @@ export const WalletVisualizer = ({
 
   const stage = STAGES[currentStage];
 
-  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Completion logic
   useEffect(() => {

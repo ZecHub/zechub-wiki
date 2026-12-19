@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 // The desktop menu bar needs more room in some languages ("Fa Zcash di dwuma",
 // "Использовать Zcash"). Instead of dropping the whole bar as soon as it does

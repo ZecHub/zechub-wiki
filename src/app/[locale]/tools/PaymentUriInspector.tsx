@@ -100,7 +100,7 @@ export default function PaymentUriInspector() {
         if (p.address) checks.set(p.index, checkAddress(wasmMmoduleRef.current, p.address));
       }
     }
-    setAddressChecks(checks);
+    queueMicrotask(() => setAddressChecks(checks));
   }, [inspection, wasmReady]);
 
   const issues: Zip321Issue[] = useMemo(() => {

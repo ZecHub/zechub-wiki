@@ -50,7 +50,6 @@ export const ZcashKeyVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Completion logic
   useEffect(() => {

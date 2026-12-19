@@ -31,7 +31,7 @@ type HalvingMeterProps = {
   chartRef?: RefObject<HTMLDivElement | null>;
 };
 
-export const HalvingMeter = (props: HalvingMeterProps) => {
+export const HalvingMeter = ({ chartRef, ...props }: HalvingMeterProps) => {
   const [halvingDate, setHalvingDate] = useState(0);
   const [currentBlock, setCurrentBlock] = useState(0);
   const [blocksToHalving, setBlocksToHalving] = useState(0);

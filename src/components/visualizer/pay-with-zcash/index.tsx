@@ -35,7 +35,6 @@ export const PayWithZcashVisualizer = ({
     setCurrentStage(index);
   }, []);
 
-  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Completion logic
   useEffect(() => {

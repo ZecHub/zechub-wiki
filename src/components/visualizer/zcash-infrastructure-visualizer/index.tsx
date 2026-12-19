@@ -23,12 +23,11 @@ export const ZcashInfrastructureVisualizer = ({
 }: ZcashInfrastructureVisualizerProps) => {
   const [currentStage, setCurrentStage] = useState(0);
   const [isPlaying, setIsPlaying] = useState(autoStart);
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    setMounted(true);
     audioContextRef.current = new (
       window.AudioContext || (window as any).webkitAudioContext
     )();
@@ -105,7 +104,6 @@ export const ZcashInfrastructureVisualizer = ({
   }, [playTransitionSound]);
 
   // Auto-start when autoStart prop changes
-  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Auto-play through stages
   useEffect(() => {

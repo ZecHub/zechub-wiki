@@ -1,10 +1,18 @@
 "use client";
 
 import React from "react";
-import { useState,  motion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
 export const Header: React.FC = () => {
+  const [sparks] = useState(() =>
+    Array.from({ length: 10 }, () => ({
+      x: Math.random() * 100 + "%",
+      duration: Math.random() * 3 + 2,
+      delay: Math.random() * 5,
+    }))
+  );
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}

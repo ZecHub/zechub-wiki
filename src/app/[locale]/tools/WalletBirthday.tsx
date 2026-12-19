@@ -84,8 +84,6 @@ export default function WalletBirthday() {
   const [time, setTime] = useState("");
   const [zone, setZone] = useState<Zone>("local");
   const [marginId, setMarginId] = useState<Margin["id"]>("day");
-  const [zoneName, setZoneName] = useState<string | null>(null);
-  const [today, setToday] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
