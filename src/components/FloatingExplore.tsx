@@ -95,7 +95,7 @@ export default function FloatingExplore() {
 
   // All hooks must stay above these early returns.
   if (pathname === "/explore") return null;
-  const mounted = true; // portal check removed during lint burn-down
+  if (typeof document === "undefined") return null;
 
   return createPortal(
     <>
