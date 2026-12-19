@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, Link } from "@/i18n/navigation";
 import { DarkModeContext } from "@/context/DarkModeContext";
 import { useContext } from "react";
@@ -21,6 +22,12 @@ export default function FloatingExplore() {
 
   const [isMobile, setIsMobile] = useState(false);
   const [folder, setFolder] = useState<"light" | "dark">("dark");
+
+  // The portal needs `document`, which doesn't exist during SSR.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setFolder(dark ? "dark" : "light");
@@ -95,19 +102,21 @@ export default function FloatingExplore() {
     setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 80);
   };
 
+  // All hooks must stay above these early returns.
   if (pathname === "/explore") return null;
+  if (!mounted) return null;
 
-  return (
+  return createPortal(
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 cursor-pointer"
+          className="fixed inset-0 z-[60] cursor-pointer"
           onClick={() => setOpen(false)}
         />
       )}
 
       <div
-        className="fixed bottom-4 right-4 z-50 imd:bottom-24 imd:right-8"
+        className="fixed bottom-4 right-4 z-[61] imd:bottom-15 imd:right-8"
         onMouseLeave={() => {
           if (!isMobile) {
             timeoutRef.current = setTimeout(() => setOpen(false), 150);
@@ -157,7 +166,7 @@ export default function FloatingExplore() {
 
         {open && (
           <div
-            className="fixed md:absolute bottom-20 left-4 right-4 md:left-auto md:right-0 md:bottom-full md:mb-4 w-full max-w-[280px] md:w-72 max-h-[65vh] md:max-h-[75vh] overflow-hidden bg-slate-50 dark:bg-card border border-border shadow-2xl rounded-3xl p-4 text-sm backdrop-blur-2xl z-50 transition-all duration-200 flex flex-col"
+            className="fixed md:absolute bottom-20 left-4 right-4 md:left-auto md:right-0 md:bottom-full md:mb-4 w-full max-w-[280px] md:w-72 max-h-[65vh] md:max-h-[75vh] overflow-hidden bg-slate-50 dark:bg-card border border-border shadow-2xl rounded-3xl p-4 text-sm backdrop-blur-2xl z-[62] transition-all duration-200 flex flex-col"
             onMouseEnter={() => {
               if (!isMobile && timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
@@ -241,6 +250,7 @@ export default function FloatingExplore() {
           </div>
         )}
       </div>
-    </>
+    </>,
+    document.body,
   );
 }

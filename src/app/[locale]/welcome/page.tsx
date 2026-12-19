@@ -2,6 +2,10 @@
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import localFont from "next/font/local";
+import {
+  FooterChristmasTop,
+  FooterChristmasBottom,
+} from "@/components/Christmas/FooterChristmas";
 
 const myFont = localFont({
   src: "../../../../public/fonts/Gebuk_tf_ZEC.ttf",
@@ -521,6 +525,7 @@ export default function WelcomePage() {
             FOOTER
         ════════════════════════════════════════════ */}
       <footer
+        data-snow-footer
         className="flex items-center justify-center imd:justify-between"
         style={{
           marginTop: "auto",
@@ -531,8 +536,11 @@ export default function WelcomePage() {
           padding: "1.75rem 3rem",
           display: "flex",
           alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.75rem",
         }}
       >
+        <FooterChristmasTop />
         <span
           style={{
             fontFamily: "var(--wlc-&&)",
@@ -543,6 +551,7 @@ export default function WelcomePage() {
         >
           © {new Date().getFullYear()} Built by the Zcash community
         </span>
+        <FooterChristmasBottom />
       </footer>
 
       <style>{`
