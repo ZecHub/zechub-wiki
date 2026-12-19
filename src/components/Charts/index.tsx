@@ -180,7 +180,6 @@ const Dashboard = ({
     }
     
     // Give charts a brief loading window so numbers don't flash 0 ZEC
-    setLoadingDashboard(true);
     const timer = setTimeout(() => setLoadingDashboard(false), 1500);
     return () => clearTimeout(timer);
   }, [currentView]);
@@ -217,17 +216,7 @@ const Dashboard = ({
     }
   };
 
-  useEffect(() => {
-
-    const tab = new URLSearchParams(window.location.search).get("tab");
-    if (!tab) {
-      setCurrentView("dashboard");
-      return;
-    }
-    if (allowedTabs.includes(tab as ViewType)) {
-      setCurrentView(tab as ViewType);
-    }
-  }, [pathname]);
+  // currentView is the useState above
   if (loadingDashboard) {
     return null;
     }

@@ -61,7 +61,7 @@ export default function NetworkUpgradesChart() {
   };
 
   useEffect(() => {
-    fetchUpgrades(network, true);
+    queueMicrotask(() => fetchUpgrades(network, true));
   }, []);
 
   const handleNetworkChange = (newNetwork: Network) => {

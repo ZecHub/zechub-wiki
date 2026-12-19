@@ -31,8 +31,7 @@ const IRONWOOD_FILTER_COLOR = "#fdba74";
 interface TransactionsSummaryChartProps {
   chartRef: RefObject<HTMLDivElement | null>;
 }
-export default function TransactionsSummaryChart(
-  props: TransactionsSummaryChartProps,
+export default function TransactionsSummaryChart( { chartRef, ...props }: TransactionsSummaryChartProps,
 ) {
   const [chartData, setChartData] = useState<ShieldedTransactionDatum[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,7 +52,6 @@ export default function TransactionsSummaryChart(
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
 
     fetchTransactionData(DATA_URL.txsummaryUrl)
       .then((data) => {
@@ -267,7 +265,7 @@ export default function TransactionsSummaryChart(
         </div>
       </ChartHeader>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         {cumulative ? (
           <AreaChart data={chartDataset}>
             <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.1} />

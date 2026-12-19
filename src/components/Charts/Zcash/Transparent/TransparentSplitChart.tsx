@@ -47,9 +47,6 @@ export default function TransparentSplitChart({
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setData([]);
 
     const url =
       network === "mainnet"

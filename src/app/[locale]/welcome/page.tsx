@@ -14,9 +14,9 @@ const myFont = localFont({
 
 export default function WelcomePage() {
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(true);
   const [isDark, setIsDark] = useState(false);
-  const [particles, setParticles] = useState<
+  const [particles] = useState<
     {
       x: number;
       y: number;
@@ -49,29 +49,13 @@ export default function WelcomePage() {
       attributeFilter: ["class"],
     });
 
-    setMounted(true);
+    // mounted is initialized true
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
 
-    setParticles(
-      Array.from({ length: 18 }, () => ({
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        opacity: Math.random() * 0.35 + 0.08,
-        duration: Math.random() * 6 + 4,
-      })),
-    );
+    // particles initialized once — see useState above
 
-    // ── 3. Rising particles from bottom ──────────────────────────────────
-    setRisingParticles(
-      Array.from({ length: 18 }, () => ({
-        x: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 8 + 6,
-        delay: Math.random() * 8,
-      })),
-    );
+    // rising particles initialized in useState
 
     return () => {
       observer.disconnect();

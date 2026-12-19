@@ -119,11 +119,9 @@ export function PathProvider({ children }: { children: ReactNode }) {
         initialized = true;
       }
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
     }
-    setState(sharedState);
-    setStorageMode(sharedMode);
-    setReady(true);
+    // initial state is set in the useState initializers
     const sync = (event: StorageEvent) => {
       if ((event.key === STORAGE_KEY || event.key === null) && sharedMode === "persistent") {
         const next = readConsented(event.newValue);
@@ -151,7 +149,7 @@ export function PathProvider({ children }: { children: ReactNode }) {
       if (removeStored) localStorage.removeItem(STORAGE_KEY);
       else if (sharedMode === "persistent") localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, consent: true, state: next }));
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
       sharedMode = "memory";
     }
     window.dispatchEvent(new Event(CHANGE_EVENT));

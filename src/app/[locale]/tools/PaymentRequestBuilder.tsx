@@ -266,8 +266,7 @@ export default function PaymentRequestBuilder() {
     <div className="w-full space-y-4">
       <div className="space-y-6">
         {payments.map((p, i) => {
-          // ensure refs array length
-          if (!itemRefs.current[i]) itemRefs.current[i] = null as any;
+          // refs array is sized in an effect
           const isActive = i === activeIndex;
           const v = p.validation;
 

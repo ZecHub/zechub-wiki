@@ -66,7 +66,7 @@ export default function RecommendedWallets() {
         >
           <span className="block">
             <span className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={w.logo}
                 alt={`${w.name} logo`}

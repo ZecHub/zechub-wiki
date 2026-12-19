@@ -44,7 +44,7 @@ const SearchBar = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const ignoreNextDialogCloseRef = useRef(false);
   const lastAutoAskedQueryRef = useRef("");
-  selectedIndexRef.current = selectedIndex;
+  useEffect(() => { selectedIndexRef.current = selectedIndex; }, [selectedIndex]);
 
   const trimmedQuery = searchInput.trim();
   const hasQuery = trimmedQuery.length > 0;
@@ -88,9 +88,7 @@ const SearchBar = ({
   const modalTitle = t.common?.searchModalTitle || "Search ZecHub Wiki";
   const aiModeTitle = t.common?.searchAiTitle || "Answer with AI";
 
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [trimmedQuery]);
+  // selectedIndex resets when the query changes — do it in the input handler
 
   useEffect(() => {
     if (!openSearch) return;
@@ -101,21 +99,9 @@ const SearchBar = ({
     return () => cancelAnimationFrame(id);
   }, [openSearch]);
 
-  useEffect(() => {
-    if (!openSearch) {
-      setMode("search");
-      setAiAutoSendQuery("");
-      setAiAutoSendNonce(0);
-    }
-  }, [openSearch]);
+  // mode/query reset happens in the close handler
 
-  useEffect(() => {
-    if (listToShow.length === 0) {
-      setSelectedIndex(0);
-      return;
-    }
-    setSelectedIndex((i) => Math.min(i, listToShow.length - 1));
-  }, [listToShow.length]);
+  // selectedIndex clamped in the key handler
 
   const onClose = useCallback(() => {
     setSearchInput("");

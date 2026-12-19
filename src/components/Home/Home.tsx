@@ -415,12 +415,11 @@ const Home = () => {
   const { t } = useLanguage();
   const { dark } = useDarkModeContext();
   const h = t?.homeLanding;
-  const [variant, setVariant] = useState<"filled" | "outline">("filled");
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("cards") === "outline") {
-      setVariant("outline");
-    }
-  }, []);
+  const [variant] = useState<"filled" | "outline">(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("cards") === "outline"
+      ? "outline"
+      : "filled"
+  );
   const styles = cardStyles[variant];
 
   return (

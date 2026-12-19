@@ -24,10 +24,9 @@ export function EvolutinCard(props: EvolutinCardProps) {
     const hash = window.location.hash.replace("#", "");
 
     if (hash && hash === props.id) {
-      setExpanded(true);
-
-      // Wait for the card to expand before scrolling
+      // expand on next tick so it is not a sync setState in the effect
       setTimeout(() => {
+        setExpanded(true);
         const element = document.getElementById(props.id!);
         if (element) {
           element.scrollIntoView({

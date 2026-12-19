@@ -85,7 +85,7 @@ export default function RecommendedExchanges() {
             <span className="block">
               <span className="flex items-center gap-3">
                 <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.04]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  { }
                   <img
                     src={x.logo}
                     alt=""
@@ -93,7 +93,7 @@ export default function RecommendedExchanges() {
                     className={`!my-0 h-full w-full object-contain p-2 ${x.logoDark ? "dark:hidden" : ""}`}
                   />
                   {x.logoDark ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+                     
                     <img
                       src={x.logoDark}
                       alt=""

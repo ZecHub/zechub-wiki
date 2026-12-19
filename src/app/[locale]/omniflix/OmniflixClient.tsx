@@ -34,7 +34,7 @@ export default function OmniflixClient() {
             description={itm.description}
             title={itm.title}
             url={itm.url}
-            key={itm.title + "_" + Math.random() / i}
+            key={itm.title + "_" + i}
             ctaLabel={cta}
           />
         ))}

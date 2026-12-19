@@ -341,7 +341,7 @@ export default function AIAssistantPanel({
     processedAutoSendNonceRef.current = autoSendNonce;
     const query = autoSendQuery?.trim();
     if (!query) return;
-    void sendMessage(query);
+    queueMicrotask(() => sendMessage(query));
   }, [autoSendNonce, autoSendQuery, sendMessage]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
