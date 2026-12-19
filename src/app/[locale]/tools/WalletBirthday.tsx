@@ -57,7 +57,7 @@ function formatTime(ts: number, zone: Zone) {
   }).format(new Date(ts * 1000));
 }
 
-// Same CipherScan proxy as the Block Time tool. A 404 means the height is
+// Same proxy as the Block Time tool (ZecBlock v1 under the hood). A 404 means the height is
 // above the chain tip.
 async function fetchBlock(height: number, signal: AbortSignal): Promise<FoundBlock | null> {
   const response = await fetch(`/api/cipherscan/block/${height}`, { signal });
@@ -152,7 +152,7 @@ export default function WalletBirthday() {
         <CalendarClock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#F4B728]" />
         <p>
           Restoring a wallet from its recovery phrase? Enter the day you created it, or the day it first received ZEC, to get the block
-          height to use as its birthday. Block times come from <span className="font-mono text-[#F4B728]">CipherScan</span>.
+          height to use as its birthday. Block times come from <span className="font-mono text-[#F4B728]">ZecBlock</span>.
         </p>
       </div>
 
@@ -338,12 +338,12 @@ function Result({ found, margin }: { found: Found; margin: Margin }) {
 
       {block.hash && (
         <a
-          href={`https://cipherscan.app/block/${block.hash}`}
+          href={`https://zecblock.com/block/${block.hash}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-sm font-semibold text-[#F4B728] hover:underline"
         >
-          View block {fmt(block.height)} on CipherScan <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+          View block {fmt(block.height)} on ZecBlock <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
         </a>
       )}
     </>
