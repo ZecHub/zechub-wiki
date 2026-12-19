@@ -105,11 +105,7 @@ export const ZcashInfrastructureVisualizer = ({
   }, [playTransitionSound]);
 
   // Auto-start when autoStart prop changes
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
+  const [isPlaying, setIsPlaying] = useState(!!autoStart);
 
   // Auto-play through stages
   useEffect(() => {

@@ -64,22 +64,21 @@ export function jumpToHeading(direction: 1 | -1): void {
 export default function TextInterfaceKeys({ locale }: { locale: string }) {
   const router = useRouter();
   const [active, setActive] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [openState, setOpen] = useState(false);
   const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
     const root = document.documentElement;
     const sync = () => setActive(root.getAttribute(DATA_ATTRIBUTE) === "text");
     sync();
-    setEnabled(!keysOff());
+    // enabled initialized from keysOff()
     const observer = new MutationObserver(sync);
     observer.observe(root, { attributes: true, attributeFilter: [DATA_ATTRIBUTE] });
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!active) setOpen(false);
-  }, [active]);
+  // open is forced false when !active — derive it
+  const open = active && openState;
 
   const toggleEnabled = useCallback(() => {
     setEnabled((was) => {

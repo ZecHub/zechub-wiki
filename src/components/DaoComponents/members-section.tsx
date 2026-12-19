@@ -13,15 +13,13 @@ export default function MembersSection() {
   const title = t?.dao?.membersTitle ?? "DAO Members";
   const [view, setView] = useState<"grid" | "carousel">("grid");
 
-  // Restore preference
-  useEffect(() => {
+  // view restored from localStorage in the initializer
+  const [view, setView] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "carousel" || saved === "grid") setView(saved);
-    } catch {
-      // ignore
-    }
-  }, []);
+      return (saved === "carousel" || saved === "grid") ? saved : "grid";
+    } catch { return "grid"; }
+  });
 
   const toggle = () => {
     const next = view === "grid" ? "carousel" : "grid";

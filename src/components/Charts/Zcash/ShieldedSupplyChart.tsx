@@ -22,7 +22,7 @@ function calendarYear(date: string) {
   return date.includes("/") ? date.split("/")[2] : date.slice(0, 4);
 }
 
-export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
+export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedPool, setSelectedPool] = useState<PoolKey>("all");
@@ -86,9 +86,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
     return () => controller.abort();
   }, [getPoolUrl]);
 
-  useEffect(() => {
-    setSelectedYear("all");
-  }, [network]);
+  // selectedYear reset happens in the network change handler
 
   const normalizePools = useCallback(() => {
     const normalizeDate = (dateStr: string) => {
@@ -327,7 +325,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={poolData}>
           <defs>
             <linearGradient id="sproutGradient" x1="0" y1="0" x2="0" y2="1">

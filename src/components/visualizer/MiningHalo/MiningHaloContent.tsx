@@ -243,11 +243,11 @@ const MiningProcessAnimation = () => {
         <div className="space-y-2 text-xs md:text-sm font-mono">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Transactions:</span>
-            <span className="text-foreground">{Math.floor(Math.random() * 50) + 10}</span>
+            <span className="text-foreground">{txCount}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Difficulty:</span>
-            <span className="text-foreground">{(Math.random() * 10).toFixed(2)}M</span>
+            <span className="text-foreground">{diff}M</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Reward:</span>

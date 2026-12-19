@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState,  motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Component } from './types';
 
@@ -141,17 +141,17 @@ export const ComponentBox: React.FC<ComponentBoxProps> = ({ id, component, highl
               </motion.div>
               
               {/* Energy particles - fewer in compact mode */}
-              {[...Array(compact ? 2 : 3)].map((_, i) => (
+              {particles.map((pt, i) => (
                 <motion.div
                   key={i}
                   initial={{ 
-                    x: Math.random() * (compact ? 40 : 80) - (compact ? 20 : 40),
-                    y: Math.random() * (compact ? 40 : 80) - (compact ? 20 : 40),
+                    x: pt.ix,
+                    y: pt.iy,
                     opacity: 0 
                   }}
                   animate={{ 
-                    x: [null, Math.random() * (compact ? 80 : 160) - (compact ? 40 : 80)],
-                    y: [null, Math.random() * (compact ? 80 : 160) - (compact ? 40 : 80)],
+                    x: [null, pt.ax],
+                    y: [null, pt.ay],
                     opacity: [0, 1, 0]
                   }}
                   transition={{ 

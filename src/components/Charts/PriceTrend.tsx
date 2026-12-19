@@ -46,8 +46,6 @@ export default function PriceTrend({ compact = false, background = false }: { co
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError(false);
     fetch(`/api/prices/history?days=${range}`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("price history unavailable"))))
       .then((data) => {

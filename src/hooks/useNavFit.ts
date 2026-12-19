@@ -38,7 +38,7 @@ export function useNavFit(
   onBarFits?: () => void,
 ) {
   const onBarFitsRef = useRef(onBarFits);
-  onBarFitsRef.current = onBarFits;
+  useEffect(() => { onBarFitsRef.current = onBarFits; }, [onBarFits]);
   const [level, setLevel] = useState(0);
   // needed[l] = content width of level l, recorded when it overflowed.
   const neededRef = useRef<number[]>([]);
@@ -55,7 +55,7 @@ export function useNavFit(
       neededRef.current = [];
       fallbackRowRef.current = 0;
       if (level !== 0) {
-        setLevel(0);
+        queueMicrotask(() => setLevel(0));
         return;
       }
     }

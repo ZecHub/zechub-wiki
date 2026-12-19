@@ -93,17 +93,15 @@ export default function WalletBirthday() {
   const controllerRef = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // Browser-only values, read after hydration so the server render matches.
-  useEffect(() => {
-    try {
-      setZoneName(Intl.DateTimeFormat().resolvedOptions().timeZone || null);
-    } catch {
-      // "Local time" without a name is fine.
-    }
+  // Browser-only values — initialized once.
+  const [zoneName] = useState<string | null>(() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; }
+  });
+  const [today] = useState(() => {
     const now = new Date();
-    setToday([now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-"));
-    return () => controllerRef.current?.abort();
-  }, []);
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  });
+
 
   const margin = MARGINS.find((m) => m.id === marginId) ?? MARGINS[0];
 

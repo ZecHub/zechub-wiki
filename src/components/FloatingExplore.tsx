@@ -20,11 +20,24 @@ export default function FloatingExplore() {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [isMobile, setIsMobile] = useState(false);
-  const [folder, setFolder] = useState<"light" | "dark">("dark");
+  const folder = dark ? "dark" : "light";
 
-  useEffect(() => {
-    setFolder(dark ? "dark" : "light");
-  }, [dark]);
+  const iconMap: Record<string, string> = {
+    "Full Explore": `/explore/${folder}/what-is-zcash.png`,
+    "Start Here": `/explore/${folder}/start-here.png`,
+    Tutorials: `/explore/${folder}/tutorials.png`,
+    "Using Zcash": `/explore/${folder}/using-zcash.png`,
+    Guides: `/explore/${folder}/guides.png`,
+    "Zcash Tech": `/explore/${folder}/zcash-tech.png`,
+    "Zcash Organizations": `/explore/${folder}/zcash-organizations.png`,
+    "Zcash Community": `/explore/${folder}/zcash-community.png`,
+    "ZKAV Club": `/explore/${folder}/zkav-club.png`,
+    "Privacy Tools": `/explore/${folder}/privacy-tools.png`,
+    Research: `/explore/${folder}/research.png`,
+    "Glossary & FAQs": `/explore/${folder}/glossary-faq.png`,
+    Contribute: `/explore/${folder}/contribute.png`,
+  };
+
 
   //Preload Icons for performance
   useEffect(() => {
@@ -58,22 +71,6 @@ export default function FloatingExplore() {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
-
-  const iconMap: Record<string, string> = {
-    "Full Explore": `/explore/${folder}/what-is-zcash.png`,
-    "Start Here": `/explore/${folder}/start-here.png`,
-    Tutorials: `/explore/${folder}/tutorials.png`,
-    "Using Zcash": `/explore/${folder}/using-zcash.png`,
-    Guides: `/explore/${folder}/guides.png`,
-    "Zcash Tech": `/explore/${folder}/zcash-tech.png`,
-    "Zcash Organizations": `/explore/${folder}/zcash-organizations.png`,
-    "Zcash Community": `/explore/${folder}/zcash-community.png`,
-    "ZKAV Club": `/explore/${folder}/zkav-club.png`,
-    "Privacy Tools": `/explore/${folder}/privacy-tools.png`,
-    Research: `/explore/${folder}/research.png`,
-    "Glossary & FAQs": `/explore/${folder}/glossary-faq.png`,
-    Contribute: `/explore/${folder}/contribute.png`,
-  };
 
   const deepLinkMap: Record<string, string> = {
     "Start Here": "/start-here/new-user-guide#content",

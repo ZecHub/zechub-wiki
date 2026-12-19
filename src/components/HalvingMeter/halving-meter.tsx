@@ -147,7 +147,7 @@ export const HalvingMeter = (props: HalvingMeterProps) => {
 
   return (
     <div
-      ref={props.chartRef}
+      ref={chartRef}
       className='flex flex-col my-8 space-y-4 p-4'
       id='halving-meter'
     >

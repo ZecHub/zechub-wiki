@@ -20,13 +20,13 @@ const eslintConfig = defineConfig([
     // behaviour, so they are warnings until cleaned up incrementally.
     // Every other rule, including the rest of react-hooks, stays an error.
     rules: {
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/static-components": "warn",
-      "react-hooks/immutability": "warn",
-      "react-hooks/use-memo": "warn",
-      "react-hooks/globals": "warn",
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/refs": "error",
+      "react-hooks/purity": "error",
+      "react-hooks/static-components": "error",
+      "react-hooks/immutability": "error",
+      "react-hooks/use-memo": "error",
+      "react-hooks/globals": "error",
     },
   },
   globalIgnores([

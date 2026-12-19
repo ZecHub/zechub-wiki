@@ -304,14 +304,14 @@ export const ProblemStage = () => {
   const [attackOn, setAttackOn] = useState(false);
   const [forkVisible, setForkVisible] = useState(false);
 
-  useEffect(() => {
-    if (!attackOn) {
-      setForkVisible(false);
-      return;
-    }
-    const t = setTimeout(() => setForkVisible(true), 600);
-    return () => clearTimeout(t);
-  }, [attackOn]);
+  const toggleAttack = () => {
+    toggleAttack((on) => {
+      const next = !on;
+      if (!next) setForkVisible(false);
+      else setTimeout(() => setForkVisible(true), 600);
+      return next;
+    });
+  };
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
@@ -327,7 +327,7 @@ export const ProblemStage = () => {
         <div className="flex items-center justify-between">
           <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">PoW chain (no finality)</p>
           <motion.button
-            onClick={() => setAttackOn(!attackOn)}
+            onClick={() => toggleAttack(!attackOn)}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all flex items-center gap-1.5 ${

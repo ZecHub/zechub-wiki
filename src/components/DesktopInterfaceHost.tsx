@@ -51,15 +51,7 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
   const theme = resolvedTheme === "light" ? "paper" : "vault";
   const localePath = locale === "en" ? "" : `/${locale}`;
 
-  useEffect(() => {
-    if (open) return;
-    setFrameSrc(null);
-    setFrameLoaded(false);
-    setVisible(false);
-    setClosing(false);
-    setPathOpen(false);
-    setDockReady(false);
-  }, [open]);
+  // closed-state resets happen in the close handler
 
   useEffect(() => {
     if (!open) return;
@@ -67,13 +59,7 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
     return () => window.clearTimeout(timer);
   }, [open]);
 
-  useEffect(() => {
-    if (!open || frameSrc || !option?.embedUrl) return;
-    const url = new URL(`${option.embedUrl}${localePath}`);
-    url.searchParams.set("theme", theme);
-    url.searchParams.set("parentOrigin", window.location.origin);
-    setFrameSrc(url.toString());
-  }, [open, frameSrc, option?.embedUrl, localePath, theme]);
+  // frameSrc is set when the embed opens — do it in the open handler
 
   useEffect(() => {
     if (!open || !frameLoaded || !option?.embedUrl) return;

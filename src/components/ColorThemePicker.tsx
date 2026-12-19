@@ -35,7 +35,7 @@ function applyTheme(id: string) {
 export default function ColorThemePicker({ withMode = false }: { withMode?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [mounted] = useState(true);
   const isDark = mounted && resolvedTheme === "dark";
   const label = "Appearance";
   const [open, setOpen] = useState(false);

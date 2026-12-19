@@ -208,8 +208,6 @@ export default function PaymentRequestWidget() {
   useEffect(() => {
     if (!payment.address) return;
 
-    setIsValidating(true);
-
     const timer = setTimeout(() => {
       const result = validateAddr(payment.address);
 

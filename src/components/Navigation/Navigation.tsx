@@ -414,7 +414,7 @@ function useCloseOnOutsidePointer(
   close: () => void,
 ) {
   const closeRef = useRef(close);
-  closeRef.current = close;
+  useEffect(() => { closeRef.current = close; }, [close]);
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
@@ -1603,16 +1603,13 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const [openSearch, setOpenSearch] = useState(false);
-  const [isMac, setIsMac] = useState(false);
+  const [isMac] = useState(() => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform));
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [showShop, setShowShop] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [mounted] = useState(true);
   const headerRef = useRef<HTMLElement>(null);
   const isDark = theme === "dark";
-  useEffect(() => {
-    setMounted(true);
-  }, []);
   useEffect(() => {
     if (!moreOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -1640,7 +1637,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
         setOpenSearch(true);
       }
     };
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+    // isMac initialized from navigator
     window.addEventListener("zechub:open-search", open);
     window.addEventListener("keydown", onKey);
     return () => {

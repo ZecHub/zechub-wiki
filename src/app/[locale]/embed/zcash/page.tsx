@@ -30,7 +30,7 @@ import "@/components/Charts/index.css";
 function ZcashEmbedContent() {
   const searchParams = useSearchParams();
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [activeTab, setActiveTab] = useState("supply");
+  const [activeTabState, setActiveTab] = useState("supply");
   const { divChartRef, handleSaveToPng } = useExportDashboardAsPNG();
 
   // Get embed parameters
@@ -67,11 +67,8 @@ function ZcashEmbedContent() {
     "Privacy Set",
   ];
 
-  useEffect(() => {
-    if (defaultTab) {
-      setActiveTab(defaultTab.toLowerCase());
-    }
-  }, [defaultTab]);
+  // activeTab is derived from defaultTab when present
+  const activeTab = defaultTab ? defaultTab.toLowerCase() : activeTabState;
 
   useEffect(() => {
     const controller = new AbortController();

@@ -21,7 +21,7 @@ type NetworkSolpsChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function NetworkSolpsChart(props: NetworkSolpsChartProps) {
+export default function NetworkSolpsChart({ chartRef, ...props }: NetworkSolpsChartProps) {
   const [networkSolps, setNetworkSolps] = useState<NetworkSolps[]>([]);
   const [loading, setLoading] = useState(false);
   const fontSize = useResponsiveFontSize(); // optional: pass min/max
@@ -67,7 +67,7 @@ export default function NetworkSolpsChart(props: NetworkSolpsChartProps) {
   return (
     <ErrorBoundary fallback={"Failed to load Network Solps Chart"}>
       <ChartHeader title="Network Solps" />
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={parsedData}>
           <defs>
             <linearGradient id="netSolpsGradient" x1="0" y1="0" x2="0" y2="1">

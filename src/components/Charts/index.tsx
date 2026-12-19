@@ -107,7 +107,7 @@ const Dashboard = ({
 
   const [selectedCrypto, setSelectedCrypto] = useState("zcash");
   const [open, setOpen] = useState(false);
-  const [currentView, setCurrentView] = useState<ViewType>("dashboard");
+  const [currentViewState, setCurrentView] = useState<ViewType>("dashboard");
   const [subView, setSubView] = useState<SubViewType>("top");
   const [latestSortByViews, setLatestSortByViews] = useState(false);
   const [currentChannel, setCurrentChannel] = useState<ChannelType>("ZecHub");
@@ -180,7 +180,6 @@ const Dashboard = ({
     }
     
     // Give charts a brief loading window so numbers don't flash 0 ZEC
-    setLoadingDashboard(true);
     const timer = setTimeout(() => setLoadingDashboard(false), 1500);
     return () => clearTimeout(timer);
   }, [currentView]);
@@ -217,17 +216,9 @@ const Dashboard = ({
     }
   };
 
-  useEffect(() => {
-
-    const tab = new URLSearchParams(window.location.search).get("tab");
-    if (!tab) {
-      setCurrentView("dashboard");
-      return;
-    }
-    if (allowedTabs.includes(tab as ViewType)) {
-      setCurrentView(tab as ViewType);
-    }
-  }, [pathname]);
+  // currentView derived from the URL tab param
+  const tab = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("tab") : null;
+  const currentView = !tab ? "dashboard" : (allowedTabs.includes(tab as ViewType) ? tab as ViewType : currentViewState);
   if (loadingDashboard) {
     return null;
     }

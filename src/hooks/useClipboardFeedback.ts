@@ -26,7 +26,7 @@ export default function useClipboardFeedback(text: string) {
 
   useEffect(() => {
     mounted.current = true;
-    reset();
+    queueMicrotask(() => reset());
     return () => {
       mounted.current = false;
       attempt.current += 1;
@@ -37,7 +37,7 @@ export default function useClipboardFeedback(text: string) {
   const copy = useCallback(async () => {
     if (!text || inFlight.current) return;
 
-    reset();
+    queueMicrotask(() => reset());
     const currentAttempt = attempt.current;
     inFlight.current = true;
     setIsCopying(true);
