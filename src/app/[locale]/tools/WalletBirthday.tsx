@@ -196,7 +196,7 @@ export default function WalletBirthday() {
             value={zone}
             onChange={(event) => setZone(event.target.value as Zone)}
             disabled={busy}
-            className={FIELD_CLASS}
+            className={`${FIELD_CLASS} text-[13px]`}
           >
             <option value="local">{zoneName ? `Local time (${zoneName})` : "Local time"}</option>
             <option value="utc">UTC</option>
