@@ -144,6 +144,10 @@ git diff --exit-code yarn.lock                    # should be empty
 
 ## Local CI (required before merge)
 
+![img](https://github.com/user-attachments/assets/a1470c81-1afc-4844-b3c9-78c4150ff01ce)
+
+
+
 Every pull request must pass the local CI script before it is merged. This catches lint, snapshot, and other checks that GitHub Actions will also run, so you fix problems on your machine instead of in CI.
 
 From the repo root, after `yarn install`:
