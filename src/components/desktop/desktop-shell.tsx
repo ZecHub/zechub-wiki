@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   usePathname,
@@ -33,7 +33,19 @@ export function DesktopShell({
   const [windowMode, setWindowMode] = useState<WindowMode>("open");
   const [launchpadOpen, setLaunchpadOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
-  const [title, setTitle] = useState(labels.wiki);
+  const title = useSyncExternalStore(
+    (notify) => {
+      const observer = new MutationObserver(notify);
+      observer.observe(document.head, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+      return () => observer.disconnect();
+    },
+    () => document.title || labels.wiki,
+    () => labels.wiki,
+  );
   const section = getActiveSection(pathname);
   const isMyPath = pathname === "/my-path" || pathname.startsWith("/my-path/");
   const sectionLabel = isMyPath
@@ -43,10 +55,6 @@ export function DesktopShell({
       : labels.wiki;
   const hidden = windowMode === "minimized";
   const maximized = windowMode === "maximized";
-
-  useEffect(() => {
-    setTitle(document.title || labels.wiki);
-  }, [pathname, labels.wiki]);
 
   const openWindow = useCallback(() => setWindowMode("open"), []);
   const closeLaunchpad = useCallback(() => setLaunchpadOpen(false), []);
@@ -140,13 +148,15 @@ export function DesktopShell({
         onNavigate={navigate}
         onSearch={openSearch}
       />
-      <Spotlight
-        open={spotlightOpen}
-        items={searchItems}
-        labels={labels}
-        onClose={closeSpotlight}
-        onNavigate={navigate}
-      />
+      {spotlightOpen ? (
+        <Spotlight
+          open
+          items={searchItems}
+          labels={labels}
+          onClose={closeSpotlight}
+          onNavigate={navigate}
+        />
+      ) : null}
     </div>
   );
 }

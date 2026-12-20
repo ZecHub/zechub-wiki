@@ -58,11 +58,6 @@ export function Spotlight({
 
   useEffect(() => {
     if (!open) return;
-    setMode("search");
-    setQuery("");
-    setAiQuery("");
-    setAiNonce(0);
-    setSelectedIndex(0);
     const id = window.requestAnimationFrame(() => inputRef.current?.focus());
     return () => window.cancelAnimationFrame(id);
   }, [open]);
@@ -83,12 +78,6 @@ export function Spotlight({
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open, onClose]);
-
-  useEffect(() => {
-    setSelectedIndex((current) =>
-      results.length === 0 ? 0 : Math.min(current, results.length - 1),
-    );
-  }, [results.length]);
 
   const openResult = useCallback(
     (href: string) => {
@@ -132,6 +121,9 @@ export function Spotlight({
 
   if (!open) return null;
 
+  const activeIndex =
+    results.length === 0 ? 0 : Math.min(selectedIndex, results.length - 1);
+
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -145,9 +137,9 @@ export function Spotlight({
           ? 0
           : (current - 1 + results.length) % results.length,
       );
-    } else if (event.key === "Enter" && results[selectedIndex]) {
+    } else if (event.key === "Enter" && results[activeIndex]) {
       event.preventDefault();
-      openResult(results[selectedIndex].url);
+      openResult(results[activeIndex].url);
     }
   };
 
@@ -290,7 +282,7 @@ export function Spotlight({
                         onClick={() => openResult(item.url)}
                         onMouseEnter={() => setSelectedIndex(index)}
                         className={
-                          index === selectedIndex
+                          index === activeIndex
                             ? "flex w-full items-start gap-3 rounded-lg bg-desktop-paper-2 px-3 py-2.5 text-left"
                             : "flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-desktop-paper-2"
                         }

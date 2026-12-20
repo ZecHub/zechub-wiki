@@ -39,7 +39,6 @@
     "/payment-processors",
     "/privacy",
     "/proposals",
-    "/protocol-parameters",
     "/research/zec-pool-migration/view",
     "/sitemap",
     "/tools",
@@ -504,6 +503,16 @@
     },
     {
       "type": "redirect",
+      "path": "/protocol-parameters",
+      "url": "/protocol-parameters",
+      "target": "https://namada.zechub.wiki",
+      "locale": "en",
+      "source": "redirect",
+      "shell": "skip",
+      "features": []
+    },
+    {
+      "type": "redirect",
       "path": "/using-zcash/centralizedswaps",
       "url": "/using-zcash/centralizedswaps",
       "target": "/using-zcash/centralized-swaps",
@@ -570,8 +579,8 @@
     }
   ],
   "counts": {
-    "explicitPages": 62,
-    "contentPages": 251,
+    "explicitPages": 61,
+    "contentPages": 252,
     "locales": 23
   }
 }
