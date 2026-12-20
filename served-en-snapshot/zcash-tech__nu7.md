@@ -169,6 +169,7 @@ To spare wallets and parsers a second migration right after Ironwood's v6 format
 - [ZIP 2003: Disallow version 4 transactions](https://zips.z.cash/zip-2003)
 - [Zebra 7.0.0 release notes](https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0)
 - [Zcash Community Forum: NU7 Timeline](https://forum.zcashcommunity.com/t/nu7-timeline/57655)
+- [NU7 readiness board](https://cryppit.github.io/nu7-readiness/): which wallets, libraries, bridges and swaps can send after NU7, from public evidence (Cryppit; free, keyless, read-only)
 
 ## Related Pages
 
