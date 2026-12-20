@@ -3,10 +3,12 @@
 // ZIP 1018 ends the ZCG 8% stream at NU8 activation and redirects that 8% into the
 // Future Dev and Legal Defense Fund Lockbox until the third halving (block 6,132,390).
 // The 12% Coinholder-Controlled Fund (ZIP 1016) is unchanged.
-// If an anchor is missing, the original markdown is returned untouched.
+// Anchors match the current source headings. If any are missing, the original is returned.
 
 const MODEL = [
-  "- **Since NU8 (17 December 2026, block 3,685,000):** each block's new ZEC is split as follows.",
+  "### Current model (since NU8, 17 December 2026, block 3,685,000)",
+  "",
+  "Each block's new ZEC is split as follows:",
   "",
   "| Recipient | Share | What it funds |",
   "|--|--|--|",
@@ -14,11 +16,11 @@ const MODEL = [
   "| Future Dev and Legal Defense Fund Lockbox | 8% | Accrues for future development and legal defense. No disbursement mechanism is defined yet ([ZIP 1018](https://zips.z.cash/zip-1018)). |",
   "| Coinholder-Controlled Fund | 12% | Ecosystem grants under the rules of ZIP 1016. Continues until the third halving. |",
   "",
-  "- **Before NU6 (2020 to November 2024):** 20% of every block subsidy went to development organizations.",
+  "**Before NU6 (2020 to November 2024):** 20% of every block subsidy went to development organizations.",
   "",
-  "  - 7% → Electric Coin Company (ECC) / Bootstrap Project",
-  "  - 5% → Zcash Foundation (ZF)",
-  "  - 8% → Major Grants (now Zcash Community Grants)",
+  "- 7% → Electric Coin Company (ECC) / Bootstrap Project",
+  "- 5% → Zcash Foundation (ZF)",
+  "- 8% → Major Grants (now Zcash Community Grants)",
   "",
   "### How the funding model evolved",
   "",
@@ -32,15 +34,16 @@ const MODEL = [
 ].join("\n");
 
 const FUTURE = [
-  "5. **The Coinholder-Controlled Fund and the new lockbox**  ",
-  "   - 12% of each block's new ZEC continues to go to the Coinholder-Controlled Fund under [ZIP 1016](https://zips.z.cash/zip-1016). It was seeded with the former deferred lockbox and runs until the third halving (block 6,132,390).  ",
-  "   - From NU8 (block 3,685,000) the former 8% ZCG stream accrues to the Future Dev and Legal Defense Fund Lockbox ([ZIP 1018](https://zips.z.cash/zip-1018)). No disbursement mechanism is defined for this lockbox yet.  ",
-  "   - The ZIP text on zips.z.cash is the authority on current rules.",
+  "### The Coinholder-Controlled Fund and the new lockbox",
+  "",
+  "- 12% of each block's new ZEC continues to go to the Coinholder-Controlled Fund under [ZIP 1016](https://zips.z.cash/zip-1016). It was seeded with the former deferred lockbox and runs until the third halving (block 6,132,390).",
+  "- From NU8 (block 3,685,000) the former 8% ZCG stream accrues to the Future Dev and Legal Defense Fund Lockbox ([ZIP 1018](https://zips.z.cash/zip-1018)). No disbursement mechanism is defined for this lockbox yet.",
+  "- The ZIP text on zips.z.cash is the authority on current rules.",
   "",
 ].join("\n");
 
 const TABLE = [
-  "## 4. Quick Reference Table - Funding Evolution",
+  "### Quick Reference Table - Funding Evolution",
   "",
   "| Period | Miners | ECC/Bootstrap | ZF | ZCG / Lockbox | Coinholder fund | Notes |",
   "|--|--|--|--|--|--|--|",
@@ -60,15 +63,36 @@ function swap(text: string, from: string, to: string, end: string): string | nul
 
 export function rewriteGovernanceGuide(original: string): string {
   if (!original.includes("# Zcash Funding & Governance Overview")) return original;
-  let text = swap(original, "- **Current model (post-NU6 / November 2024 onward)**", MODEL, "## 2. The Core Organizations");
+
+  // Current source headings (as of late 2026)
+  let text = swap(
+    original,
+    "### Current Model (ZIP 1016 - Activated November 24, 2025)",
+    MODEL,
+    "### Future Direction",
+  );
   if (!text) return original;
-  const t2 = swap(text, "5. **Future Direction - The Lockbox & ZIP 1016**", FUTURE, "## 4. Quick Reference Table");
+
+  const t2 = swap(
+    text,
+    "### Future Direction",
+    FUTURE,
+    "### Funding Evolution Table",
+  );
   if (!t2) return original;
-  const t3 = swap(t2, "## 4. Quick Reference Table - Funding Evolution", TABLE, "## 5. Related Resources");
+
+  const t3 = swap(
+    t2,
+    "### Funding Evolution Table",
+    TABLE,
+    "### Related Resources",
+  );
   if (!t3) return original;
+
   text = t3
     .replace(/ZIP Editors \(currently[^)]*\)/, "ZIP Editors (the current list is published on [zips.z.cash](https://zips.z.cash))")
     .split("under proposed ZIP 1016").join("under ZIP 1016")
     .replace("ZIP 1016 (proposed coinholder model)", "ZIP 1016 (Coinholder-Controlled Fund)");
+
   return text;
 }
