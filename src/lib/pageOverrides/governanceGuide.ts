@@ -64,28 +64,28 @@ function swap(text: string, from: string, to: string, end: string): string | nul
 export function rewriteGovernanceGuide(original: string): string {
   if (!original.includes("# Zcash Funding & Governance Overview")) return original;
 
-  // Current source headings (as of late 2026)
+  // Anchors match current source headings in Zcash_Governance.md
   let text = swap(
     original,
-    "### Current Model (ZIP 1016 - Activated November 24, 2025)",
+    "- **Current model (NU6.1 / November 24, 2025 onward)**",
     MODEL,
-    "### Future Direction",
+    "## 2. The Core Organizations & Their Funding Sources",
   );
   if (!text) return original;
 
   const t2 = swap(
     text,
-    "### Future Direction",
+    "5. **The Lockbox & ZIP 1016**",
     FUTURE,
-    "### Funding Evolution Table",
+    "## 4. Quick Reference Table - Funding Evolution",
   );
   if (!t2) return original;
 
   const t3 = swap(
     t2,
-    "### Funding Evolution Table",
+    "## 4. Quick Reference Table - Funding Evolution",
     TABLE,
-    "### Related Resources",
+    "## 5. Related Resources",
   );
   if (!t3) return original;
 
