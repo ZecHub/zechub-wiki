@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Moon, Palette, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 import {
   DATA_ATTRIBUTE,
   DEFAULT_INTERFACE,
   INTERFACES,
   applyInterface,
-  saveInterface,
 } from "@/lib/interfaces";
+import { saveInterfacePreference } from "@/lib/interfacePreference";
 
 export const COLOR_THEME_KEY = "zechub-color-theme";
 
@@ -34,6 +35,7 @@ function applyTheme(id: string) {
  */
 export default function ColorThemePicker({ withMode = false }: { withMode?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const isDark = mounted && resolvedTheme === "dark";
   const label = "Appearance";
@@ -88,7 +90,8 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const chooseInterface = (id: string) => {
     setCurrentInterface(id);
     applyInterface(id);
-    saveInterface(id);
+    saveInterfacePreference(id);
+    router.refresh();
   };
 
   return (

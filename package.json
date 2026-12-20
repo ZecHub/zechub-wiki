@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
+    "generate:interface-routes": "tsx scripts/generate-interface-routes.mjs",
+    "check:interface-routes": "tsx scripts/check-interface-routes.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
     "mirror:images": "node scripts/mirror-content-images.mjs",
     "predev": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs",

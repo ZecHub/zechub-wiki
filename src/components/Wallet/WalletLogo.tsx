@@ -93,7 +93,7 @@ function process(img: HTMLImageElement, keepColors: boolean): Variants {
   const out = document.createElement("canvas");
   out.width = bw;
   out.height = bh;
-  const octx = out.getContext("2d");
+  const octx = out.getContext("2d", { willReadFrequently: true });
   if (!octx) return null;
   ctx.putImageData(data, 0, 0);
   octx.drawImage(c, box.x0, box.y0, bw, bh, 0, 0, bw, bh);
@@ -210,10 +210,8 @@ export default function WalletLogo({ src, alt, keepColors = false }: { src: stri
   if (v) {
     return (
       <>
-        { }
-        <img src={v.light} alt={alt} className={`${FRAME} dark:hidden`} />
-        { }
-        <img src={v.dark} alt={alt} className={`${FRAME} hidden dark:block`} />
+        <img src={v.light} alt={alt} width={260} height={180} className={`${FRAME} dark:hidden`} />
+        <img src={v.dark} alt={alt} width={260} height={180} className={`${FRAME} hidden dark:block`} />
       </>
     );
   }
