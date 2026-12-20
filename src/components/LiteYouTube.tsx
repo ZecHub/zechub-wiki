@@ -83,7 +83,7 @@ export default function LiteYouTube({
       }}
     >
       {hasThumb && (
-        // eslint-disable-next-line @next/next/no-img-element
+         
         <img
           ref={thumbRef}
           src={`/video-thumbs/${videoId}.webp`}

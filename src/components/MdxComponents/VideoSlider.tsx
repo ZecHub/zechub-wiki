@@ -64,7 +64,7 @@ export default function VideoSlider(props: Record<string, unknown>) {
               />
             ) : (
               <button type="button" onClick={() => setPlaying(v.id)} aria-label={`Play video: ${v.title}`} className="group absolute inset-0 block h-full w-full">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+                { }
                 <img
                   src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
                   alt=""

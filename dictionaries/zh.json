@@ -844,6 +844,7 @@
           "difficulty": "难度",
           "issuance": "发行量",
           "lockbox": "锁仓",
+          "nsm": "NSM",
           "flows": "流向",
           "txSummary": "交易摘要",
           "privacySet": "隐私集合",
@@ -1577,6 +1578,10 @@
       "title": "从这里开始",
       "subtitle": "初次接触 Zcash？从这 4 项开始。"
     },
+    "latest": {
+      "title": "最新文章",
+      "subtitle": "来自社区的新内容"
+    },
     "videos": {
       "title": "观看",
       "pinnedDescription": "按顺序为新用户提供的简短路径。",
@@ -1684,6 +1689,58 @@
       "maxSupplyAria": "2100 万最大供应量的 {percentage}%",
       "shieldedShare": "流通供应量的 {percentage}%",
       "latestBlock": "Zcash 主网上的最新区块"
+    }
+  },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
     }
   },
   "myPath": {
@@ -2028,5 +2085,57 @@
     "consentSave": "在此浏览器上保存",
     "consentNoSave": "不保存继续",
     "consentCancel": "取消"
+  },
+  "privacy": {
+    "title": "隐私",
+    "meta": {
+      "title": "隐私政策与追踪说明 | ZecHub",
+      "description": "没有分析工具、广告网络、追踪 Cookie 或指纹识别。"
+    },
+    "intro": "ZecHub 是一个面向注重隐私的货币的开源教育中心，因此我们也以同样的标准要求网站本身。本页面将明确说明，究竟谁能观察到您访问过本站——不多也不少。",
+    "noTrack": {
+      "title": "我们不会追踪您",
+      "body": "本站没有分析工具、广告、追踪 Cookie、指纹识别或第三方追踪器。阅读 wiki 无需账户，我们也不会建立您的个人资料。我们不会将您加入浏览器广告主题 API（该功能已在全站禁用）。"
+    },
+    "connection": {
+      "title": "您与本站的连接",
+      "body": "本站由我们的托管服务提供商 Vercel 提供服务。与任何网站托管方一样，它会处理传送每个页面所需的网络请求，并保留短期运营日志。连接仅限 HTTPS（通过 HSTS 强制执行）。当您点击离开本站的链接时，您的浏览器只会发送来源网站，而不会发送您所在的具体页面。"
+    },
+    "assets": {
+      "title": "图片、字体与资源",
+      "body": "我们自行托管页面上的字体和图片，并从此域名加载，因此渲染页面不会将您的访问告知内容网络。唯一有意设置的例外是少量由 Wikimedia 提供的徽标，以及来自 shields.io 的实时状态徽章——两者均被选为尊重隐私的来源。"
+    },
+    "embeds": {
+      "title": "嵌入内容仅在您请求时加载",
+      "body": "嵌入的视频（YouTube）和交互式地图会显示为点击加载的占位符。在您明确点击加载之前，不会有任何关于您访问的信息发送给这些服务。加载嵌入内容后，您将直接连接至该第三方，其服务遵循其自身的隐私政策。"
+    },
+    "features": {
+      "title": "您选择使用的可选功能",
+      "myPath": {
+        "name": "我的路径",
+        "body": "在将您选择的学习路径、已完成步骤和已保存页面存入此浏览器的本地存储之前，会先征求您的同意。如果您拒绝，进度只会保留在内存中，直到页面刷新或关闭。我的路径不会将这些数据发送给 ZecHub 用于追踪。任何有权访问此浏览器配置文件的人都可能看到已保存的数据。使用我的路径中的“全部清除”，或清除本站的浏览器数据，即可删除这些数据并撤回您的选择。"
+      },
+      "desktop": {
+        "name": "桌面界面",
+        "body": "当您选择它时，会加载一个单独托管的应用。其主机会收到常规网络请求，包括您的 IP 地址以及您在该界面中打开的页面。"
+      },
+      "newsletter": {
+        "name": "新闻简报",
+        "body": "— 如果您订阅，我们仅为新闻简报存储您提供的电子邮件地址。"
+      },
+      "likes": {
+        "name": "钱包“赞”",
+        "body": "— 如果您为某个项目点赞，服务器会记录一次投票，并以您的 IP 地址哈希值加上该项目作为键，仅用于防止重复投票。它不会与您的身份关联，也不会用于跨网站追踪您。"
+      },
+      "assistant": {
+        "name": "AI 助手",
+        "body": "— 内置助手默认处于禁用状态；只有在运营方配置模型提供商密钥时才会启用。启用后，它会将您的问题以及您所在的页面发送给该第三方提供商以生成回答，且界面会在您使用前明确说明这一点。"
+      }
+    },
+    "openSource": {
+      "title": "开源",
+      "bodyBefore": "这里的所有内容均公开。您可以在我们的仓库中阅读并审计网站代码以及本页面声明，仓库位于",
+      "bodyAfter": "。本声明描述网站当前的行为，并会在该行为发生变化时更新。"
+    }
   }
 }

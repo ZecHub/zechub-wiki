@@ -394,6 +394,10 @@
       "title": "Bẹ̀rẹ̀ Níbí",
       "subtitle": "Ṣé o ṣẹ̀ṣẹ̀ mọ Zcash? Bẹ̀rẹ̀ pẹ̀lú àwọn mẹ́rin wọ̀nyí."
     },
+    "latest": {
+      "title": "Àwọn nkan tuntun",
+      "subtitle": "Tuntun láti àwùjọ."
+    },
     "videos": {
       "title": "Wo fídíò",
       "pinnedDescription": "Ọ̀nà kúkúrú fún àwọn olùbẹ̀rẹ̀, ní ìtẹ̀léra.",
@@ -1002,6 +1006,7 @@
           "difficulty": "Ìṣòro",
           "issuance": "Ìfilọ́lẹ̀",
           "lockbox": "Àpótí ìdáná",
+          "nsm": "NSM",
           "flows": "Àwọn Ìṣàn",
           "txSummary": "Àkópọ̀ TX",
           "privacySet": "Àkójọ Ìpamọ́",
@@ -1686,6 +1691,58 @@
       "sub": "Wo ó, kí o sì tẹ̀lé e"
     }
   },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
+    }
+  },
   "myPath": {
     "myPath": "Ona mi",
     "closeMyPath": "Pa Ona Mi",
@@ -2028,5 +2085,57 @@
     "consentNoSave": "Continue without saving",
     "consentSave": "Save on this browser",
     "consentTitle": "How My Path works"
+  },
+  "privacy": {
+    "title": "Ìpamọ́",
+    "meta": {
+      "title": "Ìlànà Ìpamọ́ àti Àkọsílẹ̀ Ìtọ́jú. ZecHub",
+      "description": "Kò sí àyẹ̀wò, kò sí ìpolówó ọjà, kò sẹ́ni tó ń tọ́jú nǹkan, kò sì sẹ́nì kankan tó ń gba àmì ìka."
+    },
+    "intro": "ZecHub jẹ́ ibùdó ìkọ́nilẹ́kọ̀ọ́ fún owó tí ó ń dáàbò bo ìpamọ́, ìdí nìyí tí a fi mú kí ìkànnì náà bá ìlànà kan náà mu. ojúewé yìí ṣàpèjúwe, ní kedere, ẹni tí ó lè rí i pé o ṣèbẹ̀wò  kò sí èyí tí ó pọ̀ jù, kò sì kéré jù.",
+    "noTrack": {
+      "title": "A ò lè tọ̀ yín lẹ́yìn",
+      "body": "Kò sí àyẹ̀wò, kò sí ìpolówó ọjà, kò sì sí cookies tí ó ń tọpinpin, kò si àmì ìka, àti kò sí àwọn olùtọpinpin ẹni-kẹta lórí ìkànnì yìí. Kíkà wiki kò nílò àkọọ́lẹ̀ kankan, a kò sì kọ profaili kankan fún ọ. A kò yàn ọ́ sínú àwọn API ìkápá-ìkànnì (àwọn wọ̀nyí ti di aláìṣeéṣe ní gbogbo ojú-ewé)."
+    },
+    "connection": {
+      "title": "Ìjápọ̀ rẹ sí ìkànnì náà",
+      "body": "Ojú-ìwé wa ni a nṣe iranṣẹ nipasẹ olupese alejo gbigba wa (Vercel), eyiti o  bi eyikeyi oju-iwe wẹẹbu  ṣe ilana awọn ibeere nẹtiwọọki ti o nilo lati fi oju-ewe kọọkan ranṣẹ ati tọju awọn akọọlẹ iṣiṣẹ igba diẹ. Awọn asopọ jẹ HTTPS-nikan (ti a fi agbara mu nipasẹ HSTS). Nigbati o ba tẹ ọna asopọ kan ti o fi aaye naa silẹ, aṣawakiri rẹ firanṣẹ aaye ipilẹṣẹ nikan, kii ṣe oju-aye kan pato ti o wa lori."
+    },
+    "assets": {
+      "title": "Àwọn àwòrán, àwọn àdàkọ, àti àwọn ohun ìní",
+      "body": "Awọn lẹta ati awọn aworan lori awọn oju-iwe wa ni a gbalejo nipasẹ wa ati fifuye lati agbegbe yii, nitorinaa sisọ oju-ewe kan ko kede ibewo rẹ si nẹtiwọọki akoonu kan. Awọn iyatọ ti o mọ nikan ni nọmba kekere ti awọn aami ti o ṣiṣẹ nipasẹ Wikimedia ati awọn ami ipo laaye lati awọn apata.io  mejeeji ti a yan bi awọn orisun ti o bọwọ fun aṣiri."
+    },
+    "embeds": {
+      "title": "Àwọn àdàkọ tí o bá béèrè nìkan ni a máa ń fi sori ẹrọ",
+      "body": "Àwọn fídíò tí wọ́n fi sínú (YouTube) àti àwọn àwòrán ìṣiṣẹ́ tí wọ̀n fi ń ṣiṣẹ́ máa ń wà ní ẹ̀yìn ààyè tí a fi ń tẹ̀ láti fi sínú. Àyàfi tí o bá tẹ̀ kí o sì fi kan sílẹ̀, kò sí nǹkankan nípa ìbẹ̀wò rẹ tí a ó fi ránṣẹ́ sí àwọn iṣẹ́ wọ̀nyìí."
+    },
+    "features": {
+      "title": "Àwọn ohun tó o lè yàn láti lò",
+      "myPath": {
+        "name": "Bí Mo Ṣe Ń Ṣe É",
+        "body": "béèrè kí o tó fi ojú ọ̀nà ìdánilẹ́kọ̀ọ́ tí o yàn, àwọn ìgbésẹ̀ tí o parí, àti àwọn ojúewé tí o ti pa mọ́ sínú ibi ìpamọ́ àdúgbò nínú aṣàwákiri yìí. Bí o bá kọ̀, ìtẹ̀síwájú ni a tọ́jú sí inú ìrántí títí tí ojú-ewé náà fi máa tubọ́ tàbí tí a ó fi pa á. Ọ̀nà mi kì í fi àwọn ìwífún yìí ránṣẹ́ sí ZecHub fún ìtọ́jú. Ẹnikẹ́ni tí ó ní ààyè sí àwòkọ́ṣe aṣàwo yìí lè rí àwọn ìsọfún tí a ti pa mọ́. Lo Àtúnṣe gbogbo nínú Ọ̀rọ̀ọ̀nà Mi tàbí àtúnṣe ìwìfún aṣàwèé ìkànnì yìí láti mú un kúrò kí o sì yí ìpinnu rẹ padà."
+      },
+      "desktop": {
+        "name": "Àwòrán orí kọ̀ǹpútà",
+        "body": "ó máa ń gba ohun èlò tí a gbalejo lọ́tọ̀ nígbà tí o bá yàn án. Olùgbéejáde rẹ̀ máa ń rí àwọn ìbéèrè àkànṣe, títí kan àdírésì IP rẹ àti àwọn ojúewé tí o ṣí nínú àlàfo yẹn."
+      },
+      "newsletter": {
+        "name": "Ìwé ìròyìn",
+        "body": " bí o bá ṣe ìforúkọsílẹ̀, a máa ń fi àdírẹ́sì e-mail tí o fún wa pamọ, fún ìwé ìròyìn nìkan."
+      },
+      "likes": {
+        "name": "Àpótí  fẹ",
+        "body": " bí o bá fẹ́ràn ohun kan, sàrẹ̀bù náà yóò ṣàkọsílẹ̀ pé ìdìbò wáyé, tí a fi kókó sínú rẹ̀ pẹ̀lú àdírẹ́sì IP rẹ àti ohun náà, kìkì láti dẹ́kun dídábòòpò àwọn ìdíbò. Kò so mọ́ ìdánimọ̀ rẹ tàbí kí a lo láti tọ́jú rẹ káàkiri ojúlé."
+      },
+      "assistant": {
+        "name": "Olùrànlọ́wọ́ AI",
+        "body": " olùrànlọ́wọ́ tí a ṣe sínú rẹ̀ ti di aláìṣeéṣe; ó máa ń ṣiṣẹ́ bí oníṣẹ́ bá ṣe àtòjọ kókó olùpèsè-àpẹẹrẹ. Nígbà tí ó bá ṣiṣẹ́, yóò rán ìbéèrè rẹ àti ojúewé tí o wà sí olùpèrò ẹni-kẹta náà láti mú ìdáhùn jáde, àti àpapọ̀ á sì sọ èyí di mímọ̀ kí o tó lò ó."
+      }
+    },
+    "openSource": {
+      "title": "Àkọlé tí ó wà ní gbangba",
+      "bodyBefore": "Gbogbo nkan ti o wa nibi jẹ gbangba. O le ka ati ṣayẹwo koodu aaye naa ati awọn ibeere oju-iwe yii ni awọn ibi ipamọ wa lori",
+      "bodyAfter": "Àlàyé yìí ṣàpèjúwe ìwà tí ojúlé náà ń hù nísinsìnyí, a sì máa ń mú un bá a ṣe ń ṣe nígbà tí ìwà náà bá yí padà."
+    }
   }
 }

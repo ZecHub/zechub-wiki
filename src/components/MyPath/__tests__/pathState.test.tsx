@@ -168,3 +168,34 @@ it("restores legacy data only when the visitor opts in", async () => {
   expect(screen.getByTestId("state")).toHaveTextContent("/wallets");
   expect(JSON.parse(localStorage.getItem("zechub-my-path-v1")!).consent).toBe(true);
 });
+
+it.each(["/developers", "/wallets"])(
+  "keeps progress and a page saved in another tab (%s) during the consent prompt",
+  async (href) => {
+    render(<PathProvider><Controls /></PathProvider>);
+    fireEvent.click(screen.getByText("Save"));
+    const key = "zechub-my-path-v1";
+    const other = {
+      activePath: "learn",
+      completed: { learn: ["/start-here/what-is-zec-and-zcash"] },
+      saved: [{ href, title: "From another tab" }],
+    };
+    const raw = JSON.stringify({ version: 2, consent: true, state: other });
+    localStorage.setItem(key, raw);
+    fireEvent(window, new StorageEvent("storage", { key, newValue: raw }));
+    expect(screen.getByTestId("state")).not.toHaveTextContent("learn");
+
+    fireEvent.click(screen.getByRole("button", { name: "Save on this browser" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    const saved = href === "/wallets"
+      ? other.saved
+      : [{ href: "/wallets", title: "Wallets" }, ...other.saved];
+    const expected = { ...other, saved };
+    expect(JSON.parse(localStorage.getItem(key)!).state).toEqual(expected);
+    expect(JSON.parse(screen.getByTestId("state").textContent!)).toEqual(expected);
+
+    // A subsequent, explicit toggle can still remove the page.
+    fireEvent.click(screen.getByText("Save"));
+    expect(screen.getByTestId("state")).not.toHaveTextContent("/wallets");
+  },
+);

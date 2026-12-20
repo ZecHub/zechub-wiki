@@ -844,6 +844,7 @@
           "difficulty": "سختی",
           "issuance": "انتشار",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "جریان‌ها",
           "txSummary": "خلاصه تراکنش‌ها",
           "privacySet": "مجموعه حریم خصوصی",
@@ -1577,6 +1578,10 @@
       "title": "از اینجا شروع کنید",
       "subtitle": "تازه با Zcash آشنا شده‌اید؟ با این چهار مورد شروع کنید."
     },
+    "latest": {
+      "title": "مقاله‌های تازه",
+      "subtitle": "تازه از جامعه."
+    },
     "videos": {
       "title": "تماشا",
       "pinnedDescription": "مسیر کوتاهی برای تازه‌واردان، به‌ترتیب.",
@@ -1684,6 +1689,58 @@
       "maxSupplyAria": "{percentage}% از حداکثر عرضه 21 میلیون",
       "shieldedShare": "{percentage}% از عرضه در گردش",
       "latestBlock": "آخرین بلوک در شبکه اصلی Zcash"
+    }
+  },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
     }
   },
   "myPath": {
@@ -2028,5 +2085,57 @@
     "consentSave": "در این مرورگر ذخیره کنید",
     "consentNoSave": "بدون ذخیره کردن ادامه دهید",
     "consentCancel": "لغو کنید"
+  },
+  "privacy": {
+    "title": "حریم خصوصی",
+    "meta": {
+      "title": "سیاست حریم خصوصی و بیانیهٔ ردیابی | ZecHub",
+      "description": "بدون تحلیل‌گر، شبکه‌های تبلیغاتی، کوکی‌های ردیابی یا اثرانگشت‌نگاری."
+    },
+    "intro": "ZecHub یک مرکز آموزشی متن‌باز برای یک ارز حافظ حریم خصوصی است، بنابراین خود سایت را نیز به همان استاندارد پایبند می‌دانیم. این صفحه به‌روشنی توضیح می‌دهد که دقیقاً چه کسانی می‌توانند مشاهده کنند که شما از سایت بازدید کرده‌اید — نه بیشتر و نه کمتر.",
+    "noTrack": {
+      "title": "ما شما را ردیابی نمی‌کنیم",
+      "body": "در این سایت هیچ تحلیل‌گر، تبلیغات، کوکی ردیابی، اثرانگشت‌نگاری یا ردیاب شخص ثالثی وجود ندارد. خواندن ویکی به حساب کاربری نیاز ندارد و ما هیچ نمایه‌ای از شما ایجاد نمی‌کنیم. ما شما را در APIهای موضوعات تبلیغاتی مرورگر ثبت نمی‌کنیم (این موارد در سراسر سایت غیرفعال هستند)."
+    },
+    "connection": {
+      "title": "اتصال شما به سایت",
+      "body": "این سایت توسط ارائه‌دهندهٔ میزبانی ما (Vercel)‏، مانند هر میزبان وب دیگری، ارائه می‌شود که درخواست‌های شبکهٔ لازم برای نمایش هر صفحه را پردازش می‌کند و گزارش‌های عملیاتی کوتاه‌مدت را نگه می‌دارد. اتصال‌ها فقط از طریق HTTPS انجام می‌شوند (از طریق HSTS اعمال می‌شود). هنگامی که روی پیوندی کلیک می‌کنید که شما را از سایت خارج می‌کند، مرورگر شما فقط سایت مبدأ را ارسال می‌کند، نه صفحهٔ مشخصی را که در آن بودید."
+    },
+    "assets": {
+      "title": "تصاویر، فونت‌ها و دارایی‌ها",
+      "body": "فونت‌ها و تصاویر موجود در صفحه‌های ما توسط خودمان میزبانی می‌شوند و از این دامنه بارگیری می‌شوند، بنابراین نمایش یک صفحه بازدید شما را به یک شبکهٔ محتوا اعلام نمی‌کند. تنها استثناهای عمدی، تعداد کمی لوگو از Wikimedia و نشان‌های وضعیت زنده از shields.io هستند — هر دو به‌عنوان منابعی با احترام به حریم خصوصی انتخاب شده‌اند."
+    },
+    "embeds": {
+      "title": "محتوای جاسازی‌شده فقط با درخواست شما بارگیری می‌شود",
+      "body": "ویدیوهای جاسازی‌شده (YouTube) و نقشه‌های تعاملی پشت یک جای‌نگهدار کلیک‌برای‌بارگیری بارگیری می‌شوند. تا زمانی که صراحتاً برای بارگیری یکی از آن‌ها کلیک نکنید، هیچ اطلاعاتی دربارهٔ بازدید شما به آن سرویس‌ها ارسال نمی‌شود. پس از بارگیری یک محتوای جاسازی‌شده، اتصال مستقیمی با آن شخص ثالث برقرار می‌شود که تحت سیاست حریم خصوصی خود فعالیت می‌کند."
+    },
+    "features": {
+      "title": "قابلیت‌های اختیاری که انتخاب می‌کنید استفاده کنید",
+      "myPath": {
+        "name": "مسیر من",
+        "body": "پیش از ذخیره‌سازی مسیر یادگیری انتخابی شما، گام‌های تکمیل‌شده و صفحه‌های ذخیره‌شده در حافظهٔ محلی این مرورگر، از شما درخواست می‌کند. اگر نپذیرید، پیشرفت تا زمانی که صفحه تازه‌سازی یا بسته شود در حافظه نگه داشته می‌شود. «مسیر من» این داده‌ها را برای ردیابی به ZecHub ارسال نمی‌کند. هر کسی که به این نمایهٔ مرورگر دسترسی دارد ممکن است بتواند داده‌های ذخیره‌شده را ببیند. برای حذف آن و پس‌گرفتن انتخاب خود، از «پاک کردن همه» در «مسیر من» استفاده کنید یا داده‌های مرورگر این سایت را پاک کنید."
+      },
+      "desktop": {
+        "name": "رابط دسکتاپ",
+        "body": "هنگام انتخاب آن، یک برنامه میزبانی‌شده جداگانه بارگذاری می‌شود. میزبان آن درخواست‌های عادی شبکه، از جمله آدرس IP شما و صفحاتی که در آن رابط باز می‌کنید، را دریافت می‌کند."
+      },
+      "newsletter": {
+        "name": "خبرنامه",
+        "body": "— اگر مشترک شوید، آدرس ایمیلی را که ارائه می‌دهید فقط برای خبرنامه ذخیره می‌کنیم."
+      },
+      "likes": {
+        "name": "«پسندیدن‌های» کیف‌پول",
+        "body": "— اگر موردی را بپسندید، سرور صرفاً برای جلوگیری از رأی‌های تکراری ثبت می‌کند که رأیی داده شده است؛ این ثبت با هش آدرس IP شما به‌علاوه آن مورد شناسه‌گذاری می‌شود. این مورد به هویت شما مرتبط نیست و برای ردیابی شما در سراسر سایت استفاده نمی‌شود."
+      },
+      "assistant": {
+        "name": "دستیار AI",
+        "body": "— دستیار داخلی به‌طور پیش‌فرض غیرفعال است؛ فقط در صورتی فعال می‌شود که گرداننده یک کلید ارائه‌دهنده مدل پیکربندی کند. هنگام فعال بودن، پرسش شما و صفحه‌ای را که در آن هستید برای تولید پاسخ به آن ارائه‌دهنده شخص ثالث ارسال می‌کند و رابط پیش از استفاده شما، این موضوع را به‌روشنی اعلام می‌کند."
+      }
+    },
+    "openSource": {
+      "title": "متن‌باز",
+      "bodyBefore": "همه‌چیز در اینجا عمومی است. شما می‌توانید کد سایت و ادعاهای این صفحه را در مخازن ما در",
+      "bodyAfter": "بخوانید و بررسی کنید. این بیانیه رفتار فعلی سایت را توصیف می‌کند و هر زمان که آن رفتار تغییر کند، به‌روزرسانی می‌شود."
+    }
   }
 }

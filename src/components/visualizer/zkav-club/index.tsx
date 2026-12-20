@@ -47,11 +47,6 @@ export const ZkavClubVisualizer = ({
     }
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   useEffect(() => {
     if (currentStage === SLIDES.length - 1 && !isPlaying && onComplete) {

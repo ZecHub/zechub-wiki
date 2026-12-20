@@ -26,6 +26,7 @@ import { buildSearchIndex } from "@/lib/searchIndex";
 import { readInterfacePreference } from "@/lib/interfacePreference.server";
 import { matchRouteType } from "@/lib/interfaceRoutes";
 import { DEFAULT_INTERFACE, type RouteType } from "@/lib/interfaces";
+import { ChristmasBackground } from "@/components/Christmas/ChristmasBackground";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 // Headings use JetBrains Mono (same choice as the Nym docs); body stays Inter.
@@ -137,13 +138,13 @@ export default async function RootLayout({
 
   // Preload the locale dictionary on the server so the UI chrome renders in the
   // correct language during SSR (no English flash before client hydration).
-  const [initialDictionary, englishTitles, localizedTitles] = await Promise.all([
-    getDictionary(locale),
-    getMenuTitlesCached("en"),
-    locale === "en"
-      ? Promise.resolve({})
-      : getMenuTitlesCached(locale),
-  ]);
+  const [initialDictionary, englishTitles, localizedTitles] = await Promise.all(
+    [
+      getDictionary(locale),
+      getMenuTitlesCached("en"),
+      locale === "en" ? Promise.resolve({}) : getMenuTitlesCached(locale),
+    ],
+  );
 
   const searchItems = buildSearchIndex({
     englishTitles,
@@ -225,7 +226,9 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd) }}
         />
       </head>
-      <body className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} ${desktopSans.variable} ${desktopMono.variable} ${desktopDisplay.variable} bg-page dark:bg-surface dark:text-white`}>
+      <body
+        className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} ${desktopSans.variable} ${desktopMono.variable} ${desktopDisplay.variable} bg-page dark:bg-surface dark:text-white`}
+      >
         <ColorThemeInit />
         <InterfaceInit initialInterface={initialInterface} />
         {/* First focusable element on the page, so keyboard and screen-reader
@@ -233,7 +236,9 @@ export default async function RootLayout({
             here rather than inside the providers so nothing precedes it in the
             tab order. */}
         <SkipToContent
-          label={(initialDictionary as Record<string, any>)?.common?.skipToContent}
+          label={
+            (initialDictionary as Record<string, any>)?.common?.skipToContent
+          }
         />
         <NextIntlClientProvider>
           <ThemeProvider
@@ -248,6 +253,7 @@ export default async function RootLayout({
             enableColorScheme={true}
           >
             <AuroraBackground />
+            <ChristmasBackground intensity="medium" footerMode="stop" />
             <LanguageProvider
               initialLocale={locale}
               initialDictionary={initialDictionary}

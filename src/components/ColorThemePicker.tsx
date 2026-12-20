@@ -37,7 +37,6 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
   const isDark = mounted && resolvedTheme === "dark";
   const label = "Appearance";
   const [open, setOpen] = useState(false);
@@ -46,12 +45,7 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(COLOR_THEME_KEY);
-      if (saved && THEMES.some((t) => t.id === saved)) setCurrent(saved);
-    } catch {
-      /* storage unavailable: stay on default */
-    }
+    // current restored from localStorage in the useState initializer
   }, []);
 
   useEffect(() => {

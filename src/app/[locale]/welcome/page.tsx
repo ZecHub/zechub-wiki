@@ -2,6 +2,10 @@
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import localFont from "next/font/local";
+import {
+  FooterChristmasTop,
+  FooterChristmasBottom,
+} from "@/components/Christmas/FooterChristmas";
 
 const myFont = localFont({
   src: "../../../../public/fonts/Gebuk_tf_ZEC.ttf",
@@ -10,9 +14,9 @@ const myFont = localFont({
 
 export default function WelcomePage() {
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(true);
   const [isDark, setIsDark] = useState(false);
-  const [particles, setParticles] = useState<
+  const [particles] = useState<
     {
       x: number;
       y: number;
@@ -45,29 +49,13 @@ export default function WelcomePage() {
       attributeFilter: ["class"],
     });
 
-    setMounted(true);
+    // mounted is initialized true
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
 
-    setParticles(
-      Array.from({ length: 18 }, () => ({
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        opacity: Math.random() * 0.35 + 0.08,
-        duration: Math.random() * 6 + 4,
-      })),
-    );
+    // particles initialized once — see useState above
 
-    // ── 3. Rising particles from bottom ──────────────────────────────────
-    setRisingParticles(
-      Array.from({ length: 18 }, () => ({
-        x: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 8 + 6,
-        delay: Math.random() * 8,
-      })),
-    );
+    // rising particles initialized in useState
 
     return () => {
       observer.disconnect();
@@ -521,6 +509,7 @@ export default function WelcomePage() {
             FOOTER
         ════════════════════════════════════════════ */}
       <footer
+        data-snow-footer
         className="flex items-center justify-center imd:justify-between"
         style={{
           marginTop: "auto",
@@ -531,8 +520,11 @@ export default function WelcomePage() {
           padding: "1.75rem 3rem",
           display: "flex",
           alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.75rem",
         }}
       >
+        <FooterChristmasTop />
         <span
           style={{
             fontFamily: "var(--wlc-&&)",
@@ -543,6 +535,7 @@ export default function WelcomePage() {
         >
           © {new Date().getFullYear()} Built by the Zcash community
         </span>
+        <FooterChristmasBottom />
       </footer>
 
       <style>{`

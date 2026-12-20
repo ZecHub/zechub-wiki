@@ -10,6 +10,7 @@ export const DATA_URL = {
   netInflowsOutflowsUrl: "/data/zcash/netinflowoutflow.json",
   difficultyUrl: "/data/zcash/difficulty.json",
   lockboxUrl: "/data/zcash/lockbox.json",
+  nsmUrl: "/data/zcash/nsm.json",
   ironwoodUrl: "/data/zcash/ironwood_supply.json",
   shieldedTxCountUrl: "/data/zcash/shieldedtxcount.json",
   issuanceUrl: "/data/zcash/issuance.json",

@@ -17,7 +17,12 @@ type ShieldedSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
+function calendarYear(date: string) {
+  // Pool data uses MM/DD/YYYY; combined rows use YYYY-MM-DD.
+  return date.includes("/") ? date.split("/")[2] : date.slice(0, 4);
+}
+
+export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedPool, setSelectedPool] = useState<PoolKey>("all");
@@ -81,11 +86,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
     return () => controller.abort();
   }, [getPoolUrl]);
 
-  useEffect(() => {
-    setSelectedYear("all");
-  }, [network]);
-
-  const extractYear = useCallback((dateStr: string) => new Date(dateStr).getFullYear().toString(), []);
+  // selectedYear reset happens in the network change handler
 
   const normalizePools = useCallback(() => {
     const normalizeDate = (dateStr: string) => {
@@ -121,9 +122,9 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
     }
 
     return Object.values(dataMap).filter((d: any) =>
-      selectedYear === "all" || extractYear(d.close) === selectedYear
+      selectedYear === "all" || calendarYear(d.close) === selectedYear
     );
-  }, [sproutSupplyData, saplingSupplyData, orchardSupplyData, ironwoodSupplyData, selectedYear, extractYear]);
+  }, [sproutSupplyData, saplingSupplyData, orchardSupplyData, ironwoodSupplyData, selectedYear]);
 
   const combinedPoolData = useMemo(() => normalizePools(), [normalizePools]);
 
@@ -136,9 +137,9 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
       ironwood: ironwoodSupplyData,
     };
     return (map[selectedPool] || []).filter((d: any) =>
-      selectedYear === "all" || extractYear(d.close) === selectedYear
+      selectedYear === "all" || calendarYear(d.close) === selectedYear
     );
-  }, [selectedPool, combinedPoolData, sproutSupplyData, saplingSupplyData, orchardSupplyData, ironwoodSupplyData, selectedYear, extractYear]);
+  }, [selectedPool, combinedPoolData, sproutSupplyData, saplingSupplyData, orchardSupplyData, ironwoodSupplyData, selectedYear]);
 
   const getAvailableYears = useCallback((poolKey: PoolKey): string[] => {
 	  const allData = [
@@ -160,9 +161,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
 		  } as Record<PoolKey, SupplyData[]>
 		)[poolKey] || [];
 
-	  const years = [
-	    ...new Set(data.map((d) => extractYear(d.close))),
-	  ].sort();
+	  const years = [...new Set(data.map((d) => calendarYear(d.close)))].sort();
 
 	  return ["all", ...years];
 	}, [
@@ -170,8 +169,12 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
 	  saplingSupplyData,
 	  orchardSupplyData,
 	  ironwoodSupplyData,
-	  extractYear,
 	]);
+
+  function selectPool(pool: PoolKey) {
+    setSelectedPool(pool);
+    if (!getAvailableYears(pool).includes(selectedYear)) setSelectedYear("all");
+  }
 
   const latest = combinedPoolData[combinedPoolData.length - 1] || {};
   const latestTotals = {
@@ -213,19 +216,19 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
 
   const display = getCurrentDisplay();
 
-  const toggle = (key: string) => {
+  const toggle = useCallback((key: string) => {
     if (key === "sprout") { const v = !sproutVisible; setSproutVisible(v); if (v) setTotalVisible(false); }
     if (key === "sapling") { const v = !saplingVisible; setSaplingVisible(v); if (v) setTotalVisible(false); }
     if (key === "orchard") { const v = !orchardVisible; setOrchardVisible(v); if (v) setTotalVisible(false); }
     if (key === "ironwood") { const v = !ironwoodVisible; setIronwoodVisible(v); if (v) setTotalVisible(false); }
-  };
+  }, [sproutVisible, saplingVisible, orchardVisible, ironwoodVisible]);
 
-  const toggleTotal = () => {
+  const toggleTotal = useCallback(() => {
     const v = !totalVisible; setTotalVisible(v);
     if (v) {
       setSproutVisible(false); setSaplingVisible(false); setOrchardVisible(false); setIronwoodVisible(false);
     }
-  };
+  }, [totalVisible]);
 
   const legendContent = useMemo(() => (
     <div className="flex justify-center gap-8 text-sm mt-4 flex-wrap">
@@ -261,7 +264,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
         </button>
       )}
     </div>
-  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible]);
+  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible, toggle, toggleTotal]);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null;
@@ -298,7 +301,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
             <label className="text-sm font-medium whitespace-nowrap">Pool:</label>
             <DefaultSelect
               value={selectedPool}
-              onChange={setSelectedPool}
+              onChange={selectPool}
               options={["all", "sprout", "sapling", "orchard", "ironwood"]}
               className="w-44"
               renderOption={(val) => val === "all" ? "All Pools" : val.charAt(0).toUpperCase() + val.slice(1)}
@@ -322,7 +325,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={poolData}>
           <defs>
             <linearGradient id="sproutGradient" x1="0" y1="0" x2="0" y2="1">

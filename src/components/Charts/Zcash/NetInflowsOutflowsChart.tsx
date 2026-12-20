@@ -24,9 +24,10 @@ interface NetInflowsOutflowsChartProps {
   chartRef: RefObject<HTMLDivElement | null>;
 }
 
-export default function NetInflowsOutflowsChart(
-  props: NetInflowsOutflowsChartProps
-) {
+export default function NetInflowsOutflowsChart({
+  chartRef,
+  ...props
+}: NetInflowsOutflowsChartProps) {
   const [loading, setLoading] = useState(false);
   const [dataFlow, setDataFlow] = useState<NetInOutflow[]>([]);
   const [error, setError] = useState(false);
@@ -67,7 +68,7 @@ export default function NetInflowsOutflowsChart(
   return (
     <ErrorBoundary fallback={"Failed to load Net Inflows"}>
       <ChartHeader title="Net Sapling, Orchard & Ironwood Flow" />
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <BarChart
           data={parsedData}
           margin={{ top: 20, right: 20, left: 0, bottom: 40 }}

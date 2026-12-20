@@ -15,6 +15,7 @@ import WasmInitStatus from "./WasmInitStatus";
 import {
   buildZip321Uri,
   formatZecAmount,
+  closedPoolNote,
   isShieldedAddress,
   isTransparentAddress,
   validateZip321Payment,
@@ -266,8 +267,7 @@ export default function PaymentRequestBuilder() {
     <div className="w-full space-y-4">
       <div className="space-y-6">
         {payments.map((p, i) => {
-          // ensure refs array length
-          if (!itemRefs.current[i]) itemRefs.current[i] = null as any;
+          // refs array is sized in an effect
           const isActive = i === activeIndex;
           const v = p.validation;
 
@@ -326,7 +326,7 @@ export default function PaymentRequestBuilder() {
                       onChange={(e) =>
                         updatePayment(i, "address", e.target.value)
                       }
-                      placeholder="t1..., zs1..., u1..., utest..., or tm... address"
+                      placeholder="u1..., utest..., t1..., or tm... address"
                       className={INPUT_CLASS}
                     />
                     {p.validation.status === "valid" && p.address && (
@@ -336,6 +336,15 @@ export default function PaymentRequestBuilder() {
                           : p.address.startsWith("t")
                             ? "◇ Transparent address"
                             : ""}
+                      </p>
+                    )}
+
+                    {p.validation.status === "valid" && closedPoolNote(p.address) && (
+                      <p
+                        role="note"
+                        className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-[13px] text-amber-700 dark:text-amber-300"
+                      >
+                        {closedPoolNote(p.address)}
                       </p>
                     )}
 

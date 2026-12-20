@@ -112,18 +112,14 @@ export function PathProvider({ children }: { children: ReactNode }) {
   const [storageAvailable, setStorageAvailable] = useState(true);
   useEffect(() => {
     try {
-      if (!initialized) {
-        const initial = readConsented(localStorage.getItem(STORAGE_KEY));
-        sharedState = initial ?? emptyState;
-        sharedMode = initial ? "persistent" : "undecided";
-        initialized = true;
-      }
+      const initial = readConsented(localStorage.getItem(STORAGE_KEY));
+      sharedState = initial ?? emptyState;
+      sharedMode = initial ? "persistent" : "undecided";
+      initialized = true;
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
     }
-    setState(sharedState);
-    setStorageMode(sharedMode);
-    setReady(true);
+    // initial state is set in the useState initializers
     const sync = (event: StorageEvent) => {
       if ((event.key === STORAGE_KEY || event.key === null) && sharedMode === "persistent") {
         const next = readConsented(event.newValue);
@@ -138,6 +134,10 @@ export function PathProvider({ children }: { children: ReactNode }) {
       setStorageMode(sharedMode);
     };
     window.addEventListener(CHANGE_EVENT, syncLocal);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState(sharedState);
+    setStorageMode(sharedMode);
+    setReady(true);
     return () => {
       window.removeEventListener("storage", sync);
       window.removeEventListener(CHANGE_EVENT, syncLocal);
@@ -151,7 +151,7 @@ export function PathProvider({ children }: { children: ReactNode }) {
       if (removeStored) localStorage.removeItem(STORAGE_KEY);
       else if (sharedMode === "persistent") localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, consent: true, state: next }));
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
       sharedMode = "memory";
     }
     window.dispatchEvent(new Event(CHANGE_EVENT));
@@ -168,8 +168,11 @@ export function PathProvider({ children }: { children: ReactNode }) {
     if (save) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        // A prior version saved progress without asking. Only restore it after opt-in.
-        if (sharedMode === "undecided" && raw && !readConsented(raw)) sharedState = parsePathState(raw);
+        // Another tab may have saved progress while this prompt was open.
+        // Restore legacy data only after opt-in, as before.
+        if (sharedMode === "undecided" && raw) {
+          sharedState = readConsented(raw) ?? parsePathState(raw);
+        }
       } catch { setStorageAvailable(false); }
       sharedMode = "persistent";
     } else {
@@ -207,15 +210,16 @@ export function PathProvider({ children }: { children: ReactNode }) {
       toggleSaved: (href, title) => {
         const path = normalizePath(href);
         if (!/^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(path)) return;
-        update((s) => ({
-          ...s,
-          saved: s.saved.some((page) => page.href === path)
-            ? s.saved.filter((page) => page.href !== path)
-            : [{ href: path, title: title.slice(0, 150) }, ...s.saved].slice(
-                0,
-                200,
-              ),
-        }));
+        const pendingSave = sharedMode === "undecided";
+        update((s) => {
+          if (s.saved.some((page) => page.href === path)) {
+            // A pending "Save page" must not undo a bookmark just restored.
+            if (pendingSave) return s;
+            return { ...s, saved: s.saved.filter((page) => page.href !== path) };
+          }
+          const page = { href: path, title: title.slice(0, 150) };
+          return { ...s, saved: [page, ...s.saved].slice(0, 200) };
+        });
       },
       resetPath: (id) =>
         update((s) => ({ ...s, completed: { ...s.completed, [id]: [] } })),

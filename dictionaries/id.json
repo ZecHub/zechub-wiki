@@ -844,6 +844,7 @@
           "difficulty": "Kesulitan",
           "issuance": "Emisi",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Aliran",
           "txSummary": "Ringkasan TX",
           "privacySet": "Set Privasi",
@@ -1577,6 +1578,10 @@
       "title": "Mulai di Sini",
       "subtitle": "Baru mengenal Zcash? Mulailah dengan empat hal ini."
     },
+    "latest": {
+      "title": "Artikel terbaru",
+      "subtitle": "Terbaru dari komunitas."
+    },
     "videos": {
       "title": "Tonton",
       "pinnedDescription": "Jalur singkat bagi pendatang baru, secara berurutan.",
@@ -1684,6 +1689,58 @@
       "maxSupplyAria": "{percentage}% dari pasokan maksimum 21 juta",
       "shieldedShare": "{percentage}% dari pasokan beredar",
       "latestBlock": "Blok terbaru di mainnet Zcash"
+    }
+  },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
     }
   },
   "myPath": {
@@ -2028,5 +2085,57 @@
     "consentSave": "Simpan di browser ini",
     "consentNoSave": "Lanjutkan tanpa menyimpan",
     "consentCancel": "Batalkan"
+  },
+  "privacy": {
+    "title": "Privasi",
+    "meta": {
+      "title": "Kebijakan Privasi & Pernyataan Pelacakan | ZecHub",
+      "description": "Tanpa analitik, tanpa jaringan iklan, tanpa cookie pelacakan, tanpa fingerprinting."
+    },
+    "intro": "ZecHub adalah pusat edukasi open-source untuk mata uang yang menjaga privasi, jadi kami menerapkan standar yang sama pada situs ini. Halaman ini menjelaskan dengan jelas siapa saja yang dapat mengetahui bahwa Anda berkunjung — tidak lebih, tidak kurang.",
+    "noTrack": {
+      "title": "Kami tidak melacak Anda",
+      "body": "Tidak ada analitik, iklan, cookie pelacakan, fingerprinting, maupun pelacak pihak ketiga di situs ini. Membaca wiki tidak memerlukan akun, dan kami tidak membangun profil tentang Anda. Kami tidak mendaftarkan Anda ke API topik iklan browser (API tersebut dinonaktifkan di seluruh situs)."
+    },
+    "connection": {
+      "title": "Koneksi Anda ke situs",
+      "body": "Situs ini disajikan oleh penyedia hosting kami (Vercel), yang — seperti host web lainnya — memproses permintaan jaringan yang diperlukan untuk menampilkan setiap halaman dan menyimpan log operasional berjangka pendek. Koneksi hanya melalui HTTPS (diberlakukan melalui HSTS). Saat Anda mengeklik tautan yang meninggalkan situs, browser Anda hanya mengirimkan situs asal, bukan halaman spesifik yang sedang Anda buka."
+    },
+    "assets": {
+      "title": "Gambar, font, dan aset",
+      "body": "Font serta gambar di halaman kami di-host oleh kami dan dimuat dari domain ini, sehingga merender halaman tidak memberitahukan kunjungan Anda kepada jaringan konten. Satu-satunya pengecualian yang disengaja adalah sejumlah kecil logo yang disajikan oleh Wikimedia dan lencana status langsung dari shields.io — keduanya dipilih sebagai sumber yang menghormati privasi."
+    },
+    "embeds": {
+      "title": "Sematan hanya dimuat saat Anda memintanya",
+      "body": "Video tersemat (YouTube) dan peta interaktif dimuat di balik placeholder klik-untuk-muat. Hingga Anda secara eksplisit mengeklik untuk memuatnya, tidak ada informasi tentang kunjungan Anda yang dikirimkan ke layanan tersebut. Setelah Anda memuat sematan, sematan tersebut menjadi koneksi langsung ke pihak ketiga yang beroperasi berdasarkan kebijakan privasinya sendiri."
+    },
+    "features": {
+      "title": "Fitur opsional yang Anda pilih untuk digunakan",
+      "myPath": {
+        "name": "Jalur Saya",
+        "body": "meminta persetujuan sebelum menyimpan jalur pembelajaran pilihan Anda, langkah yang telah diselesaikan, dan halaman tersimpan di penyimpanan lokal browser ini. Jika Anda menolak, progres disimpan dalam memori hingga halaman dimuat ulang atau ditutup. Jalur Saya tidak mengirimkan data ini ke ZecHub untuk pelacakan. Siapa pun yang memiliki akses ke profil browser ini mungkin dapat melihat data yang tersimpan. Gunakan Hapus semua di Jalur Saya atau hapus data browser situs ini untuk menghapusnya dan menarik pilihan Anda."
+      },
+      "desktop": {
+        "name": "Antarmuka desktop",
+        "body": "Memuat aplikasi yang dihosting secara terpisah saat Anda memilihnya. Host aplikasi tersebut menerima permintaan jaringan normal, termasuk alamat IP Anda dan halaman yang dibuka dalam antarmuka tersebut."
+      },
+      "newsletter": {
+        "name": "Newsletter",
+        "body": "— jika Anda berlangganan, kami menyimpan alamat email yang Anda berikan, hanya untuk newsletter."
+      },
+      "likes": {
+        "name": "“Suka” dompet",
+        "body": "— jika Anda menyukai suatu item, server mencatat bahwa sebuah suara telah diberikan, menggunakan hash alamat IP Anda ditambah item tersebut sebagai kunci, semata-mata untuk mencegah suara ganda. Catatan ini tidak terkait dengan identitas Anda atau digunakan untuk melacak Anda di seluruh situs."
+      },
+      "assistant": {
+        "name": "Asisten AI",
+        "body": "— asisten bawaan dinonaktifkan secara default; asisten ini hanya aktif jika operator mengonfigurasi kunci penyedia model. Saat aktif, asisten ini mengirimkan pertanyaan Anda dan halaman yang sedang Anda buka kepada penyedia pihak ketiga tersebut untuk menghasilkan jawaban, dan antarmuka menjelaskannya dengan jelas sebelum Anda menggunakannya."
+      }
+    },
+    "openSource": {
+      "title": "Open source",
+      "bodyBefore": "Semua yang ada di sini bersifat publik. Anda dapat membaca dan mengaudit kode situs serta klaim pada halaman ini di repositori kami di",
+      "bodyAfter": ". Pernyataan ini menjelaskan perilaku situs saat ini dan diperbarui ketika perilaku tersebut berubah."
+    }
   }
 }

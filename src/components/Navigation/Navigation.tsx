@@ -54,6 +54,11 @@ import {
   Circle,
 } from "lucide-react";
 import { useTheme } from "next-themes";
+import {
+  NavbarChristmasDecor,
+  SantaHat,
+  useChristmasSeason,
+} from "@/components/Christmas/NavbarChristmas";
 import type { Searcher } from "@/types";
 import { DATA_ATTRIBUTE } from "@/lib/interfaces";
 const liStyle = `hover:bg-yellow-300 dark:hover:bg-yellow-500 rounded-sm dark:text-slate-300 hover:text-slate-900 dark:hover:text-white`;
@@ -103,7 +108,9 @@ const Link = ({ href, prefetch, children, ...rest }: LinkProps) => {
         {...(anchorRest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         href={href}
         className={className as string | undefined}
-        onClick={onClick as React.MouseEventHandler<HTMLAnchorElement> | undefined}
+        onClick={
+          onClick as React.MouseEventHandler<HTMLAnchorElement> | undefined
+        }
         style={style as React.CSSProperties | undefined}
         aria-label={ariaLabel as string | undefined}
         target={(target as string | undefined) ?? "_blank"}
@@ -162,8 +169,7 @@ const getTranslatedLabel = (
       t.navigation?.usingZcash?.recoveringFunds || "Recovering Funds",
     Testnet: t.navigation?.usingZcash?.testnet || "Testnet",
     Tools: t.navigation?.usingZcash?.tools || "Tools",
-    "Spend Zcash":
-      t.navigation?.usingZcash?.spendZcash || "Spend Zcash",
+    "Spend Zcash": t.navigation?.usingZcash?.spendZcash || "Spend Zcash",
     "Places to Spend ZEC":
       t.navigation?.usingZcash?.placesToSpendZec || "Places to Spend ZEC",
   };
@@ -213,16 +219,13 @@ const getTranslatedLabel = (
       "Financial Privacy Foundation",
     "Shielded Labs":
       t.navigation?.organizations?.shieldedLabs || "Shielded Labs",
-    "Valar Group":
-      t.navigation?.organizations?.valarGroup || "Valar Group",
-    "Zcash Labs":
-      t.navigation?.organizations?.zcashLabs || "Zcash Labs",
+    "Valar Group": t.navigation?.organizations?.valarGroup || "Valar Group",
+    "Zcash Labs": t.navigation?.organizations?.zcashLabs || "Zcash Labs",
     "CoinHolder Directed Retroactive Grants":
       t.navigation?.organizations?.coinholderDirectedRetroactiveGrants ||
       "CoinHolder Directed Retroactive Grants",
     Sovright: t.navigation?.organizations?.sovright || "Sovright",
-    "Obscura Labs":
-      t.navigation?.organizations?.obscuraLabs || "Obscura Labs",
+    "Obscura Labs": t.navigation?.organizations?.obscuraLabs || "Obscura Labs",
     "Zingo Labs": t.navigation?.organizations?.zingoLabs || "Zingo Labs",
     Brand: t.navigation?.organizations?.brand || "Brand",
     "ZKAV Club": t.navigation?.organizations?.zkavClub || "ZKAV Club",
@@ -293,17 +296,14 @@ const getTranslatedLabel = (
       t.navigation?.guidesSubmenu?.zeroKnowledgeVsDecoys ||
       "Zero-Knowledge vs Decoys",
     "Akash Network Zcashd":
-      t.navigation?.guidesSubmenu?.akashNetworkZcashd ||
-      "Akash Network Zcashd",
+      t.navigation?.guidesSubmenu?.akashNetworkZcashd || "Akash Network Zcashd",
     "Akash Network Zebra":
-      t.navigation?.guidesSubmenu?.akashNetworkZebra ||
-      "Akash Network Zebra",
+      t.navigation?.guidesSubmenu?.akashNetworkZebra || "Akash Network Zebra",
     "Free2Z Livestreaming":
       t.navigation?.guidesSubmenu?.free2zLivestreaming ||
       "Free2Z Livestreaming",
     "Hardened Zebrad":
-      t.navigation?.guidesSubmenu?.hardenedZebrad ||
-      "Hardened Zebrad",
+      t.navigation?.guidesSubmenu?.hardenedZebrad || "Hardened Zebrad",
     "Migration Guide Zcashd To Zebrad Zallet":
       t.navigation?.guidesSubmenu?.migrationGuideZcashdToZebradZallet ||
       "Migration Guide Zcashd To Zebrad Zallet",
@@ -311,8 +311,7 @@ const getTranslatedLabel = (
       t.navigation?.guidesSubmenu?.myFirstZcashWorkbook ||
       "My First Zcash Workbook",
     "ShapeShift Zcash":
-      t.navigation?.guidesSubmenu?.shapeShiftZcash ||
-      "ShapeShift Zcash",
+      t.navigation?.guidesSubmenu?.shapeShiftZcash || "ShapeShift Zcash",
     "Verifying Zcash Releases":
       t.navigation?.guidesSubmenu?.verifyingZcashReleases ||
       "Verifying Zcash Releases",
@@ -380,17 +379,30 @@ const ROW =
 // starts at its trigger can run past the screen edge. Shifts it back in, and
 // flips a nested flyout to the other side when there is no room on its side.
 const VIEWPORT_MARGIN = 8;
-function useKeepInViewport(ref: React.RefObject<HTMLElement | null>, open: boolean, flip = false) {
+function useKeepInViewport(
+  ref: React.RefObject<HTMLElement | null>,
+  open: boolean,
+  flip = false,
+) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!open || !el) return;
     const place = () => {
-      Object.assign(el.style, { translate: "", insetInlineStart: "", insetInlineEnd: "", top: "" });
+      Object.assign(el.style, {
+        translate: "",
+        insetInlineStart: "",
+        insetInlineEnd: "",
+        top: "",
+      });
       const vw = document.documentElement.clientWidth;
-      const outside = (r: DOMRect) => r.left < VIEWPORT_MARGIN || r.right > vw - VIEWPORT_MARGIN;
+      const outside = (r: DOMRect) =>
+        r.left < VIEWPORT_MARGIN || r.right > vw - VIEWPORT_MARGIN;
       if (flip && outside(el.getBoundingClientRect())) {
         // Open on the other side of the parent item instead...
-        Object.assign(el.style, { insetInlineEnd: "auto", insetInlineStart: "100%" });
+        Object.assign(el.style, {
+          insetInlineEnd: "auto",
+          insetInlineStart: "100%",
+        });
         if (outside(el.getBoundingClientRect())) {
           // ...or, when neither side has room (narrow windows), below it.
           Object.assign(el.style, { insetInlineStart: "0", top: "100%" });
@@ -415,11 +427,12 @@ function useCloseOnOutsidePointer(
   close: () => void,
 ) {
   const closeRef = useRef(close);
-  closeRef.current = close;
+  useEffect(() => { closeRef.current = close; }, [close]);
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) closeRef.current();
+      if (ref.current && !ref.current.contains(e.target as Node))
+        closeRef.current();
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
@@ -450,9 +463,12 @@ const FlyoutLinkItem = ({
   const itemRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const focusFirstRef = useRef(false);
-  useEffect(() => () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    },
+    [],
+  );
   useKeepInViewport(flyoutRef, flyoutOpen, true);
   useCloseOnOutsidePointer(itemRef, flyoutOpen, () => setFlyoutOpen(false));
   useEffect(() => {
@@ -497,7 +513,8 @@ const FlyoutLinkItem = ({
       onPointerEnter={(e) => isMouse(e) && openFlyout()}
       onPointerLeave={(e) => isMouse(e) && closeFlyout()}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFlyoutOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          setFlyoutOpen(false);
       }}
       onKeyDown={(e) => {
         // Escape closes this flyout only, not the menu around it.
@@ -534,7 +551,10 @@ const FlyoutLinkItem = ({
           )}
           {label}
         </span>
-        <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rotate-180 opacity-75 rtl:rotate-0" />
+        <ChevronRight
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 rotate-180 opacity-75 rtl:rotate-0"
+        />
       </button>
       {flyoutOpen && (
         <div
@@ -555,9 +575,15 @@ const FlyoutLinkItem = ({
                 rel: "noopener noreferrer",
               })}
             >
-              {(child.icon || matchIcons(link.name, child.name) || matchIcons(parentItem.name, child.name)) && (
+              {(child.icon ||
+                matchIcons(link.name, child.name) ||
+                matchIcons(parentItem.name, child.name)) && (
                 <Icon
-                  icon={child.icon ?? matchIcons(link.name, child.name) ?? matchIcons(parentItem.name, child.name)}
+                  icon={
+                    child.icon ??
+                    matchIcons(link.name, child.name) ??
+                    matchIcons(parentItem.name, child.name)
+                  }
                   size={16}
                   className="shrink-0 opacity-80"
                 />
@@ -717,7 +743,8 @@ const Dropdown = ({
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          setIsOpen(false);
       }}
     >
       <button
@@ -824,8 +851,10 @@ const MoreRow = ({
     .sort((a, b) => {
       const ai = MORE_ROW_ORDER.indexOf(a.name);
       const bi = MORE_ROW_ORDER.indexOf(b.name);
-      return (ai === -1 ? MORE_ROW_ORDER.length : ai) -
-        (bi === -1 ? MORE_ROW_ORDER.length : bi);
+      return (
+        (ai === -1 ? MORE_ROW_ORDER.length : ai) -
+        (bi === -1 ? MORE_ROW_ORDER.length : bi)
+      );
     });
   return (
     <div
@@ -1238,7 +1267,10 @@ const MobileNav = ({ closeMenu }: { closeMenu: () => void }) => (
 // ─── Mobile drawer ────────────────────────────────────────────────────────────
 // Two levels: the first screen lists the sections, quick shortcuts and preferences; tapping a section
 // opens its pages on a second screen with a Back button.
-const DRAWER_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const DRAWER_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   "Learn Zcash": Lightbulb,
   "Using Zcash": Wallet,
   "Zcash Community": Users,
@@ -1272,11 +1304,39 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   const { theme, setTheme } = useTheme();
   const isDark = theme === "dark";
   const [activeName, setActiveName] = useState<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const sectionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const returnFocusNameRef = useRef<string | null>(null);
+  const pendingFocusTargetRef = useRef<"heading" | "section" | null>(null);
   const active = navigations.find((n) => n.name === activeName);
   const rowCls =
     "flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2.5 text-left text-[15px] font-medium text-slate-800 transition-colors hover:border-brand/30 hover:bg-brand/10 dark:text-slate-100";
   const shortcutCls =
     "flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-100 dark:hover:border-brand/50 dark:hover:bg-brand/10";
+
+  useEffect(() => {
+    const target = pendingFocusTargetRef.current;
+    if (!target) return;
+    pendingFocusTargetRef.current = null;
+    if (target === "heading" && activeName) {
+      headingRef.current?.focus();
+    } else if (target === "section" && returnFocusNameRef.current) {
+      const btn = sectionRefs.current[returnFocusNameRef.current];
+      returnFocusNameRef.current = null;
+      btn?.focus();
+    }
+  }, [activeName]);
+
+  const openSection = (name: string) => {
+    returnFocusNameRef.current = name;
+    pendingFocusTargetRef.current = "heading";
+    setActiveName(name);
+  };
+
+  const closeSection = () => {
+    pendingFocusTargetRef.current = "section";
+    setActiveName(null);
+  };
 
   if (active) {
     return (
@@ -1284,7 +1344,7 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
         <div className="flex items-center justify-between">
           <button
             type="button"
-            onClick={() => setActiveName(null)}
+            onClick={closeSection}
             className="flex w-fit items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium text-brand dark:text-brand-soft"
           >
             <ChevronLeft aria-hidden="true" className="h-4 w-4" />
@@ -1297,9 +1357,13 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             <X className="h-5 w-5" aria-hidden="true" />
           </SheetClose>
         </div>
-        <p className="px-2 font-[family-name:var(--font-heading)] text-xl font-semibold text-slate-900 dark:text-slate-50">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="px-2 font-[family-name:var(--font-heading)] text-xl font-semibold text-slate-900 focus:outline-none dark:text-slate-50"
+        >
           {getTranslatedLabel(active.name, active.label, t, active.label)}
-        </p>
+        </h2>
         <div className="flex flex-col gap-4 pb-8">
           <GroupedLinks item={active} t={t} onLinkClick={closeMenu} />
         </div>
@@ -1330,8 +1394,11 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
     return item.links ? (
       <button
         key={`${item.name}-${i}`}
+        ref={(el) => {
+          sectionRefs.current[item.name] = el;
+        }}
         type="button"
-        onClick={() => setActiveName(item.name)}
+        onClick={() => openSection(item.name)}
         className={rowCls}
       >
         {inner}
@@ -1354,10 +1421,19 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <Link href="/" onClick={closeMenu} aria-label="ZecHub home" className="flex items-center gap-3">
+        <Link
+          href="/"
+          onClick={closeMenu}
+          aria-label="ZecHub home"
+          className="flex items-center gap-3"
+        >
           {/* The blue logo disappears on the navy drawer, so dark mode gets the white one. */}
-          <span className="dark:hidden"><Logo /></span>
-          <span className="hidden dark:block"><Logo theme /></span>
+          <span className="dark:hidden">
+            <Logo />
+          </span>
+          <span className="hidden dark:block">
+            <Logo theme />
+          </span>
           <span className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             ZecHub
           </span>
@@ -1385,7 +1461,13 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
               {s.label}
             </Link>
           ) : (
-            <Link key={s.href} prefetch href={s.href} onClick={closeMenu} className={shortcutCls}>
+            <Link
+              key={s.href}
+              prefetch
+              href={s.href}
+              onClick={closeMenu}
+              className={shortcutCls}
+            >
               <ShortcutGlyph svg={s.svg} />
               {s.label}
             </Link>
@@ -1414,7 +1496,11 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
               onClick={() => setTheme(!isDark ? "dark" : "light")}
               className="cursor-pointer p-2"
             >
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {isDark ? (
+                <Sun className="h-5 w-5" />
+              ) : (
+                <Moon className="h-5 w-5" />
+              )}
             </Button>
             <ColorThemePicker />
           </div>
@@ -1431,7 +1517,10 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
             onClick={closeMenu}
             className={`${shortcutCls} justify-center py-3`}
           >
-            <ShoppingBag aria-hidden="true" className="h-4 w-4 text-brand dark:text-brand-soft" />
+            <ShoppingBag
+              aria-hidden="true"
+              className="h-4 w-4 text-brand dark:text-brand-soft"
+            />
             {t.navigation?.shop || "Shop"}
           </Link>
         </div>
@@ -1457,7 +1546,13 @@ const MobileDrawer = ({ closeMenu }: { closeMenu: () => void }) => {
 // ─── Top tabs ─────────────────────────────────────────────────────────────────
 // A short row of menus for the long tail of pages. The home page already
 // highlights the main sections, so only the menus with many pages live here.
-const TAB_MENUS = ["Learn Zcash", "Using Zcash", "Zcash Community", "Guides", "Data"];
+const TAB_MENUS = [
+  "Learn Zcash",
+  "Using Zcash",
+  "Zcash Community",
+  "Guides",
+  "Data",
+];
 
 // Icon-only shortcut in the top bar: label tooltip, current-page state and an
 // "opens in a new tab" hint for external links.
@@ -1518,7 +1613,9 @@ const NavShortcuts = () => (
   <div className="flex items-center gap-1">
     {NAV_SHORTCUTS.map((s) => (
       <IconTab key={s.href} href={s.href} label={s.label} external={s.external}>
-        <span className="block h-5 w-5 [&_svg]:h-full [&_svg]:w-full">{s.svg}</span>
+        <span className="block h-5 w-5 [&_svg]:h-full [&_svg]:w-full">
+          {s.svg}
+        </span>
       </IconTab>
     ))}
   </div>
@@ -1558,7 +1655,10 @@ const TopTabs = () => {
           is the tightest gate where even the longest translated tab rows (ru/uk)
           still leave room for the 169px shortcuts block. */}
       <div className="hidden min-[1240px]:flex items-center gap-3">
-        <span aria-hidden="true" className="h-5 w-px bg-slate-300 dark:bg-slate-600" />
+        <span
+          aria-hidden="true"
+          className="h-5 w-px bg-slate-300 dark:bg-slate-600"
+        />
         <NavShortcuts />
       </div>
     </nav>
@@ -1569,16 +1669,16 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const [openSearch, setOpenSearch] = useState(false);
-  const [isMac, setIsMac] = useState(false);
+  const [isMac] = useState(() => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform));
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [showShop, setShowShop] = useState(false);
   const [mounted, setMounted] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const isDark = theme === "dark";
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const christmas = useChristmasSeason();
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!moreOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -1612,7 +1712,7 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
         setOpenSearch(true);
       }
     };
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+    // isMac initialized from navigator
     window.addEventListener("zechub:open-search", open);
     window.addEventListener("keydown", onKey);
     return () => {
@@ -1625,9 +1725,17 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
       ref={headerRef}
       className="sticky top-0 w-full border-b border-slate-300 dark:border-slate-600 backdrop-blur supports-[backdrop-filter]:bg-nav-background/95 z-200"
     >
+      {christmas && <NavbarChristmasDecor />}
       <div className="w-full px-4 md:px-6 lg:px-8">
         <div className="relative flex items-center justify-between py-3 md:py-4">
-          <Link prefetch href="/" className="shrink-0 hover:cursor-pointer">
+          <Link
+            prefetch
+            href="/"
+            className="relative shrink-0 hover:cursor-pointer"
+          >
+            {christmas && (
+              <SantaHat className="-top-[8px] left-[25px] rotate-18" />
+            )}
             <Logo theme={mounted && isDark} />
           </Link>
           <TopTabs />
@@ -1640,7 +1748,10 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             {/* Information, then pages, then tools, then the one action. */}
             <div className="hidden min-[1600px]:flex items-center">
               <ZecPrice />
-              <span aria-hidden="true" className="mx-2 h-5 w-px bg-slate-300 dark:bg-slate-600" />
+              <span
+                aria-hidden="true"
+                className="mx-2 h-5 w-px bg-slate-300 dark:bg-slate-600"
+              />
             </div>
             <PathEntry />
             <a
@@ -1652,7 +1763,10 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             >
               Store
             </a>
-            <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-slate-300 dark:bg-slate-600 min-[1180px]:block" />
+            <span
+              aria-hidden="true"
+              className="mx-1 hidden h-5 w-px bg-slate-300 dark:bg-slate-600 min-[1180px]:block"
+            />
             <button
               type="button"
               onClick={() => setOpenSearch(true)}
@@ -1668,10 +1782,18 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
             <button
               type="button"
               onClick={() => setTheme(!isDark ? "dark" : "light")}
-              aria-label={mounted && isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={
+                mounted && isDark
+                  ? "Switch to light theme"
+                  : "Switch to dark theme"
+              }
               className="flex h-9 w-9 items-center justify-center rounded-lg text-nav-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-[1180px]:hidden"
             >
-              {mounted && isDark ? <Sun aria-hidden="true" className="h-[18px] w-[18px]" /> : <Moon aria-hidden="true" className="h-[18px] w-[18px]" />}
+              {mounted && isDark ? (
+                <Sun aria-hidden="true" className="h-[18px] w-[18px]" />
+              ) : (
+                <Moon aria-hidden="true" className="h-[18px] w-[18px]" />
+              )}
             </button>
             {/* One "Appearance" control (mode + colour theme) on wide screens. */}
             <div className="hidden min-[1180px]:flex items-center">

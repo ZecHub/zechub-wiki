@@ -22,7 +22,7 @@ type DifficultyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function DifficultyChart(props: DifficultyChartProps) {
+export default function DifficultyChart({ chartRef, ...props }: DifficultyChartProps) {
   const { t } = useLanguage();
   const difficultyT = t?.pages?.dashboard?.charts?.difficultyChart;
   const [difficulty, setDifficulty] = useState<Difficulty[]>([]);
@@ -81,7 +81,7 @@ export default function DifficultyChart(props: DifficultyChartProps) {
       <ChartHeader
         title={difficultyT?.title || "Mining Difficulty Over Time"}
       />
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={parsedData}>
           <defs>
             <linearGradient id="diffGradient" x1="0" y1="0" x2="0" y2="1">

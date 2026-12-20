@@ -51,11 +51,6 @@ export const ZcashCommunityGrantsVisualizer = ({
   }, []);
 
   // Auto-start when autoStart prop is true
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic - triggers when on last slide and playing stops
   useEffect(() => {

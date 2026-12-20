@@ -301,6 +301,10 @@
       "title": "Start Here",
       "subtitle": "New to Zcash? Begin with these four."
     },
+    "latest": {
+      "title": "Latest articles",
+      "subtitle": "Fresh from the community."
+    },
     "videos": {
       "title": "Watch",
       "pinnedDescription": "A short path for newcomers, in order.",
@@ -909,6 +913,7 @@
           "difficulty": "Difficulty",
           "issuance": "Issuance",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Flows",
           "txSummary": "TX Summary",
           "privacySet": "Privacy Set",
@@ -1593,6 +1598,58 @@
       "sub": "Watch and follow along"
     }
   },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
+    }
+  },
   "myPath": {
     "myPath": "My Path",
     "closeMyPath": "Close My Path",
@@ -1935,5 +1992,57 @@
     "consentSave": "Save on this browser",
     "consentNoSave": "Continue without saving",
     "consentCancel": "Cancel"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "meta": {
+      "title": "Privacy Policy & Tracking Statement | ZecHub",
+      "description": "No analytics, no ad networks, no tracking cookies, no fingerprinting."
+    },
+    "intro": "ZecHub is an open-source education hub for a privacy-preserving currency, so we hold the site itself to the same standard. This page describes, plainly, exactly who can observe that you visited — no more, no less.",
+    "noTrack": {
+      "title": "We do not track you",
+      "body": "There are no analytics, no advertising, no tracking cookies, no fingerprinting, and no third-party trackers on this site. Reading the wiki requires no account, and we build no profile of you. We do not opt you into browser ad-topics APIs (they are disabled site-wide)."
+    },
+    "connection": {
+      "title": "Your connection to the site",
+      "body": "The site is served by our hosting provider (Vercel), which — like any web host — processes the network requests needed to deliver each page and keeps short-lived operational logs. Connections are HTTPS-only (enforced via HSTS). When you click a link that leaves the site, your browser sends only the originating site, never the specific page you were on."
+    },
+    "assets": {
+      "title": "Images, fonts, and assets",
+      "body": "Fonts and the images on our pages are hosted by us and load from this domain, so rendering a page does not announce your visit to a content network. The only deliberate exceptions are a small number of logos served by Wikimedia and live status badges from shields.io — both chosen as privacy-respecting sources."
+    },
+    "embeds": {
+      "title": "Embeds load only when you ask",
+      "body": "Embedded videos (YouTube) and interactive maps load behind a click-to-load placeholder. Until you explicitly click to load one, nothing about your visit is sent to those services. Once you load an embed, it becomes a direct connection to that third party, which operates under its own privacy policy."
+    },
+    "features": {
+      "title": "Optional features you choose to use",
+      "myPath": {
+        "name": "My Path",
+        "body": "asks before saving your chosen learning path, completed steps, and saved pages in this browser's local storage. If you decline, progress is kept in memory until the page is refreshed or closed. My Path does not send this data to ZecHub for tracking. Anyone with access to this browser profile may be able to see saved data. Use Clear all in My Path or clear this site's browser data to remove it and withdraw your choice."
+      },
+      "desktop": {
+        "name": "Desktop interface",
+        "body": "loads a separately hosted app when you select it. Its host receives normal network requests, including your IP address and the pages opened in that interface."
+      },
+      "newsletter": {
+        "name": "Newsletter",
+        "body": "— if you subscribe, we store the email address you provide, for the newsletter only."
+      },
+      "likes": {
+        "name": "Wallet “likes”",
+        "body": "— if you like an item, the server records that a vote happened, keyed by a hash of your IP address plus that item, purely to stop duplicate votes. It is not tied to your identity or used to track you across the site."
+      },
+      "assistant": {
+        "name": "AI assistant",
+        "body": "— the built-in assistant is disabled by default; it only activates if the operator configures a model-provider key. When active, it sends your question and the page you are on to that third-party provider to generate an answer, and the interface makes that clear before you use it."
+      }
+    },
+    "openSource": {
+      "title": "Open source",
+      "bodyBefore": "Everything here is public. You can read and audit the site's code and this page's claims in our repositories on",
+      "bodyAfter": ". This statement describes the site's current behaviour and is updated when that behaviour changes."
+    }
   }
 }

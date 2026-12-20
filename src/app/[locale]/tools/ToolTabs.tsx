@@ -3,14 +3,20 @@
 import ZecToZatsConverter from "@/components/Converter/ZecToZatsConverter";
 import { useSearchParams } from "next/navigation";
 import AddressDecoder from "./AddressDecoder";
+import ViewingKeyInspector from "./ViewingKeyInspector";
 import LinkabilityCheck from "./LinkabilityCheck";
 import PaymentRequestBuilder from "./PaymentRequestBuilder";
 import PaymentRequestWidget from "./zcash-payment-widget/PaymentRequestWidget";
+import PaymentUriInspector from "./PaymentUriInspector";
 import Faucet from "./Faucet";
 import BlockTime from "./BlockTime";
+import WalletBirthday from "./WalletBirthday";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
+import RawTransactionDecoder from "./RawTransactionDecoder";
+import MemoDecryptor from "./MemoDecryptor";
+import type { ToolsPageMessages } from "./tool-messages";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
 // Renaming one changes a shareable link, so treat them as part of the API.
@@ -18,12 +24,17 @@ type TabId =
   | "converter"
   | "payment-request"
   | "payment-request-widget"
+  | "uri-inspector"
   | "address-decoder"
+  | "viewing-key"
   | "fee-calculator"
   | "linkability"
   | "faucet"
   | "block-time"
+  | "wallet-birthday"
   | "deposit-check"
+  | "raw-tx-decoder"
+  | "memo-decryptor"
   | "crosslink";
 
 interface Tab {
@@ -61,12 +72,28 @@ const TABS: Tab[] = [
     subtitle: "Generate zcash: URIs with QR codes for easy payment requests",
   },
   {
+    id: "uri-inspector",
+    label: "URI Inspector",
+    shortLabel: "Inspect",
+    badge: "ZIP-321",
+    title: "Payment URI Inspector",
+    subtitle: "See exactly what a zcash: payment link or QR asks you to send",
+  },
+  {
     id: "address-decoder",
     label: "Address Decoder",
     shortLabel: "Decoder",
     badge: "Unified Address",
     title: "Address Decoder",
     subtitle: "Extract transparent, sapling & orchard receivers from a UA",
+  },
+  {
+    id: "viewing-key",
+    label: "Viewing Key",
+    shortLabel: "View key",
+    badge: "ZIP-316",
+    title: "Viewing Key Inspector",
+    subtitle: "See which pools a viewing key covers and what it reveals before you share it",
   },
   {
     id: "fee-calculator",
@@ -96,9 +123,17 @@ const TABS: Tab[] = [
     id: "block-time",
     label: "Block Time",
     shortLabel: "Time",
-    badge: "CipherScan",
+    badge: "ZecBlock",
     title: "Block Time",
     subtitle: "Convert a Zcash block height or hash into your local timezone",
+  },
+  {
+    id: "wallet-birthday",
+    label: "Wallet Birthday",
+    shortLabel: "Birthday",
+    badge: "Restore",
+    title: "Wallet Birthday",
+    subtitle: "Find the block height to restore a wallet from, given the date you created it",
   },
   {
     id: "deposit-check",
@@ -107,6 +142,22 @@ const TABS: Tab[] = [
     badge: "Can I Shield",
     title: "Deposit Check",
     subtitle: "Can you deposit and withdraw shielded ZEC? Checked on-chain",
+  },
+  {
+    id: "raw-tx-decoder",
+    label: "Raw TX Decoder",
+    shortLabel: "Raw TX",
+    badge: "ZecBlock",
+    title: "Decode Raw Transaction",
+    subtitle: "Decode a raw Zcash transaction locally in your browser",
+  },
+  {
+    id: "memo-decryptor",
+    label: "Decrypt Memo",
+    shortLabel: "Memo",
+    badge: "ZecBlock",
+    title: "Decrypt Shielded Memo",
+    subtitle: "Decrypt Orchard and Ironwood memos with your viewing key",
   },
   {
     id: "crosslink",
@@ -140,7 +191,13 @@ export interface GeneratedConfig {
   [index: string]: any;
 }
 
-export default function ToolTabs() {
+export default function ToolTabs({
+  messages,
+  locale,
+}: {
+  messages: ToolsPageMessages;
+  locale: string;
+}) {
   // `?tool=` is the only source of truth for which tool is open: it makes each
   // one linkable, survives a refresh, and moves with Back/Forward for free.
   const searchParams = useSearchParams();
@@ -207,12 +264,21 @@ export default function ToolTabs() {
           {active === "converter" && <ZecToZatsConverter />}
           {active === "payment-request" && <PaymentRequestBuilder />}
           {active === "payment-request-widget" && <PaymentRequestWidget />}
+          {active === "uri-inspector" && <PaymentUriInspector />}
           {active === "address-decoder" && <AddressDecoder />}
+          {active === "viewing-key" && <ViewingKeyInspector />}
           {active === "fee-calculator" && <FeeCalculator />}
           {active === "linkability" && <LinkabilityCheck />}
           {active === "faucet" && <Faucet />}
           {active === "block-time" && <BlockTime />}
+          {active === "wallet-birthday" && <WalletBirthday />}
           {active === "deposit-check" && <DepositCheck />}
+          {active === "raw-tx-decoder" && (
+            <RawTransactionDecoder messages={messages.rawTransactionDecoder} locale={locale} />
+          )}
+          {active === "memo-decryptor" && (
+            <MemoDecryptor messages={messages.memoDecryptor} locale={locale} />
+          )}
           {active === "crosslink" && <CrosslinkTools />}
         </div>
       </div>
