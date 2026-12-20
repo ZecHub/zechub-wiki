@@ -47,14 +47,22 @@ free_port() {
     # shellcheck disable=SC2086
     kill $pids 2>/dev/null || true
     sleep 1
-    # Force if still alive
     pids="$(lsof -ti :3000 2>/dev/null || true)"
     if [[ -n "$pids" ]]; then
       # shellcheck disable=SC2086
       kill -9 $pids 2>/dev/null || true
-      sleep 1
     fi
   fi
+
+  # Wait until the port is actually free (handles TIME_WAIT)
+  local i
+  for i in $(seq 1 10); do
+    if ! lsof -ti :3000 >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 0.5
+  done
+  echo "Warning: port 3000 still busy after cleanup" >&2
 }
 
 # Kill next-server processes that belong to this repo (or anything on :3000)
@@ -131,8 +139,7 @@ do_build() {
 do_playwright() {
   cleanup_nodes
   run "Playwright (yarn playwright test)" yarn playwright test
-  # Playwright's webServer leaves a process on :3000. Clear it so egress can bind.
-  cleanup_nodes
+  # egress (or the EXIT trap) will clean up afterwards
 }
 
 do_egress() {
