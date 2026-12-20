@@ -81,13 +81,13 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
   useEffect(() => {
     if (!open || !option?.embedUrl || frameSrc) return;
     const id = window.setTimeout(() => {
-      const url = new URL(option.embedUrl!);
+      const url = new URL(`${option.embedUrl}${localePath}`);
       url.searchParams.set("theme", theme);
       url.searchParams.set("parentOrigin", window.location.origin);
       setFrameSrc(url.toString());
     }, 0);
     return () => window.clearTimeout(id);
-  }, [open, option?.embedUrl, theme, frameSrc]);
+  }, [open, option?.embedUrl, localePath, theme, frameSrc]);
 
   const closeDesktop = useCallback(
     (next: string) => {
