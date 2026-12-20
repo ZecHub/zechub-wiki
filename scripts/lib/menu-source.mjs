@@ -7,6 +7,7 @@
 // only the LABEL text is per-locale (dictionaries menuLabels / exploreMenu).
 
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { routing } from "../../src/i18n/routing.ts";
 
 // Canonical locales = the app's routed set minus English (the source language).
@@ -100,8 +101,8 @@ export const MENU_BRANDS = new Set([
 // Extract the English label sets by IMPORTING the modules (never regex).
 // `root` is the frontend repo root. Returns { navLabels, coinLabels } as Sets.
 export async function extractMenuLabels(root) {
-  const nav = await import(join(root, "src/constants/navigation.ts"));
-  const exp = await import(join(root, "src/constants/explore-menu.ts"));
+  const nav = await import(pathToFileURL(join(root, "src/constants/navigation.ts")).href);
+  const exp = await import(pathToFileURL(join(root, "src/constants/explore-menu.ts")).href);
   const navLabels = new Set();
   (function walk(arr) {
     for (const i of arr) {
