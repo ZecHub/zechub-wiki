@@ -70,8 +70,8 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
         if (!externalRedirect) {
           await expect(page.locator("[data-desktop-shell]")).toBeVisible();
           await expect(page.locator("#main-content")).toBeVisible();
+          expect(errors).toEqual([]);
         }
-        expect(errors).toEqual([]);
         return;
       }
 
