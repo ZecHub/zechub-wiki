@@ -1691,6 +1691,58 @@
       "latestBlock": "Dernier bloc sur le réseau principal Zcash"
     }
   },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Le décodage s’effectue dans ce navigateur. L’hexadécimal de la transaction n’est pas envoyé à un serveur.",
+      "inputLabel": "Hexadécimal de la transaction brute",
+      "inputPlaceholder": "Collez l’hexadécimal de la transaction brute",
+      "networkLabel": "Réseau",
+      "decodeButton": "Décoder la transaction",
+      "clearButton": "Effacer",
+      "resultLabel": "Transaction décodée",
+      "versionLabel": "Version",
+      "sizeLabel": "Taille",
+      "sizeValue": "{size} octets",
+      "transparentInputs": "Entrées transparentes",
+      "transparentOutputs": "Sorties transparentes",
+      "orchardActions": "Actions Orchard",
+      "ironwoodActions": "Actions Ironwood",
+      "showDecodedFields": "Afficher les champs décodés",
+      "errors": {
+        "invalidHex": "Saisissez une transaction hexadécimale valide.",
+        "tooShort": "La transaction est trop courte pour être décodée.",
+        "tooLarge": "La transaction dépasse la limite de 2 Mo.",
+        "unsupportedVersion": "La version {version} de la transaction n’est pas prise en charge.",
+        "trailingData": "La transaction contient des données inattendues à la fin.",
+        "malformed": "La transaction est incomplète ou mal formée.",
+        "decodeFailed": "Impossible de décoder cette transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Votre UFVK est utilisée uniquement dans ce navigateur et n’est jamais transmise. En mode identifiant, seul l’ID public est envoyé à ZecHub puis transmis au service externe ZecBlock. La recherche par ID est limitée au mainnet ; pour le testnet, collez l’hexadécimal brut de la transaction.",
+      "transactionSource": "Source de la transaction",
+      "transactionIdSource": "Identifiant de transaction",
+      "rawHexSource": "Hexadécimal brut",
+      "txidLabel": "Identifiant de transaction (mainnet)",
+      "rawHexLabel": "Hexadécimal de la transaction brute",
+      "viewingKeyLabel": "Clé complète de visualisation unifiée (UFVK)",
+      "submitButton": "Déchiffrer le mémo",
+      "submitting": "Déchiffrement…",
+      "amountReceived": "Montant reçu",
+      "decryptedMemoLabel": "Mémo déchiffré",
+      "emptyMemo": "(mémo vide)",
+      "errors": {
+        "missingKey": "Saisissez une clé de visualisation.",
+        "rawHexTooLarge": "La transaction dépasse la limite de 2 Mo.",
+        "invalidTxid": "Saisissez un identifiant de transaction de 64 caractères hexadécimaux.",
+        "transactionNotFound": "Transaction introuvable sur le mainnet.",
+        "transactionFetchFailed": "Impossible de récupérer la transaction depuis ZecBlock.",
+        "invalidApiResponse": "ZecBlock a renvoyé une transaction brute invalide.",
+        "invalidKey": "La clé complète de visualisation unifiée (UFVK) est invalide ou non prise en charge.",
+        "decryptFailed": "Impossible de déchiffrer un mémo de cette transaction."
+      }
+    }
+  },
   "myPath": {
     "myPath": "Mon chemin",
     "closeMyPath": "Fermer mon chemin",

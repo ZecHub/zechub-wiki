@@ -14,6 +14,9 @@ import WalletBirthday from "./WalletBirthday";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
+import RawTransactionDecoder from "./RawTransactionDecoder";
+import MemoDecryptor from "./MemoDecryptor";
+import type { ToolsPageMessages } from "./tool-messages";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
 // Renaming one changes a shareable link, so treat them as part of the API.
@@ -30,6 +33,8 @@ type TabId =
   | "block-time"
   | "wallet-birthday"
   | "deposit-check"
+  | "raw-tx-decoder"
+  | "memo-decryptor"
   | "crosslink";
 
 interface Tab {
@@ -139,6 +144,22 @@ const TABS: Tab[] = [
     subtitle: "Can you deposit and withdraw shielded ZEC? Checked on-chain",
   },
   {
+    id: "raw-tx-decoder",
+    label: "Raw TX Decoder",
+    shortLabel: "Raw TX",
+    badge: "ZecBlock",
+    title: "Decode Raw Transaction",
+    subtitle: "Decode a raw Zcash transaction locally in your browser",
+  },
+  {
+    id: "memo-decryptor",
+    label: "Decrypt Memo",
+    shortLabel: "Memo",
+    badge: "ZecBlock",
+    title: "Decrypt Shielded Memo",
+    subtitle: "Decrypt Orchard and Ironwood memos with your viewing key",
+  },
+  {
     id: "crosslink",
     label: "Crosslink",
     shortLabel: "Xlink",
@@ -170,7 +191,13 @@ export interface GeneratedConfig {
   [index: string]: any;
 }
 
-export default function ToolTabs() {
+export default function ToolTabs({
+  messages,
+  locale,
+}: {
+  messages: ToolsPageMessages;
+  locale: string;
+}) {
   // `?tool=` is the only source of truth for which tool is open: it makes each
   // one linkable, survives a refresh, and moves with Back/Forward for free.
   const searchParams = useSearchParams();
@@ -246,6 +273,12 @@ export default function ToolTabs() {
           {active === "block-time" && <BlockTime />}
           {active === "wallet-birthday" && <WalletBirthday />}
           {active === "deposit-check" && <DepositCheck />}
+          {active === "raw-tx-decoder" && (
+            <RawTransactionDecoder messages={messages.rawTransactionDecoder} locale={locale} />
+          )}
+          {active === "memo-decryptor" && (
+            <MemoDecryptor messages={messages.memoDecryptor} locale={locale} />
+          )}
           {active === "crosslink" && <CrosslinkTools />}
         </div>
       </div>
