@@ -753,4 +753,18 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
 </div>
 
----
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
+
+## <img src="/content-images/wallets/onekey-icon-icon.webp" alt="OneKey Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [OneKey Wallet](https://onekey.so/)
+
+- Source Code: https://github.com/OneKeyHQ/hardware-js-sdk
+- Devices: Mobile | Desktop | Hardware
+- Operating System: Android | iOS | macOS | Windows | Linux
+- Wallet Support: Self-Custodial | Hardware
+- Pools: Transparent | Shielded | Ironwood
+- Features: Self-Custodial | Multi-Chain | Swap | Hardware Wallet Signing | Air-Gap (QR) Signing | ZEC Support | Shielded Transactions | Unified Address
+- NU7: Not Verified
+- NU8: Not Verified
+- Source: Open Source
+
+</div>
