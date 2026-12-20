@@ -142,6 +142,33 @@ yarn install --frozen-lockfile
 git diff --exit-code yarn.lock                    # should be empty
 ```
 
+## Local CI (required before merge)
+
+Every pull request must pass the local CI script before it is merged. This catches lint, snapshot, and other checks that GitHub Actions will also run, so you fix problems on your machine instead of in CI.
+
+From the repo root, after `yarn install`:
+
+```bash
+# run the full suite
+./scripts/local-ci.sh
+
+# or a single check (examples)
+./scripts/local-ci.sh snapshot
+./scripts/local-ci.sh lint
+```
+
+The script exits non-zero on failure. Do not open or merge a PR until it reports clean.
+
+If the served-EN snapshot check fails:
+
+```bash
+npx tsx scripts/gen-served-en-snapshot.mjs
+# review the diff, then
+git add served-en-snapshot
+git commit -m "served-en-snapshot: regenerate after content changes"
+./scripts/local-ci.sh snapshot
+```
+
 ## Learn More
 
 Check out [nextjs.org](http://nextjs.org) to learn more about Next.js.
