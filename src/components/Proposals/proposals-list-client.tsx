@@ -208,7 +208,7 @@ function SubDaoGroup({
       {/* Sub-DAO header */}
       <div className="flex items-start gap-3 px-1 pt-2">
         {imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img
             src={imageUrl}
             alt={dao.name}
@@ -280,7 +280,7 @@ export function ProposalsListClient({ proposals }: ProposalsListClientProps) {
       {/* Header */}
       <div className="mt-12 flex items-start gap-4">
         {dao_data.config.image_url && (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img
             src={ipfsToHttp(dao_data.config.image_url)}
             alt={dao_data.name}

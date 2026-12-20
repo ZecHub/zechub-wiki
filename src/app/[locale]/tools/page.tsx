@@ -1,5 +1,7 @@
 import { Wrench } from 'lucide-react'
 import ToolTabs from './ToolTabs'
+import { getDictionary } from '@/lib/getDictionary'
+import type { ToolsPageMessages } from './tool-messages'
 
 // Which tool is open comes from `?tool=`, so this page can't be prerendered as
 // one static document — rendering per request is what lets a shared link land
@@ -9,15 +11,33 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Zcash Developer Tools | ZecHub',
   description:
-    'ZEC/Zats converter, ZIP-321 payment request builder, unified address decoder, and ZIP-317 fee calculator.',
+    'ZEC/Zats converter, ZIP-321 payment request builder, address and raw transaction decoders, shielded memo decryptor, viewing key inspector, and ZIP-317 fee calculator.',
   openGraph: {
     title: 'Zcash Developer Tools',
     description:
-      'Convert ZEC ↔ Zats, build ZIP-321 payment URIs, and decode unified addresses.',
+      'Convert ZEC ↔ Zats, build ZIP-321 payment URIs, and decode Zcash addresses and transactions.',
   },
 }
 
-export default function ToolsPage() {
+export default async function ToolsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const [localizedDictionary, englishDictionary] = await Promise.all([
+    getDictionary(locale),
+    getDictionary('en'),
+  ])
+  const englishMessages = (englishDictionary as { toolsPage?: ToolsPageMessages }).toolsPage
+  const messages =
+    (localizedDictionary as { toolsPage?: ToolsPageMessages }).toolsPage ??
+    englishMessages
+
+  if (!messages) {
+    throw new Error('The tools page messages are missing from the English dictionary.')
+  }
+
   return (
     <div className="relative mx-auto w-full max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
       <header className="mb-8 max-w-2xl">
@@ -28,10 +48,10 @@ export default function ToolsPage() {
           Zcash Tools
         </h1>
         <p className="m-0 text-base leading-7 text-slate-600 dark:text-slate-300">
-          Convert, build payment requests, decode addresses, estimate fees, look up block times, check shielded deposits, claim testnet ZEC, and follow Crosslink.
+          Convert, build payment requests, decode addresses and transactions, decrypt shielded memos, inspect viewing keys, estimate fees, look up block times, check shielded deposits, claim testnet ZEC, and follow Crosslink.
         </p>
       </header>
-      <ToolTabs />
+      <ToolTabs messages={messages} locale={locale} />
     </div>
   )
 }

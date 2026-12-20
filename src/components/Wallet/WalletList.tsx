@@ -224,16 +224,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     if (urlFiltersAppliedRef.current) return;
     urlFiltersAppliedRef.current = true;
 
-    const initialFilters = parseWalletFilters(
-      window.location.search,
-      resolveFilterValue,
-    );
-    if (initialFilters.length > 0) {
-      setActiveFilters((prev) =>
-        Array.from(new Set([...prev, ...initialFilters])),
-      );
-    }
-    setUrlFiltersApplied(true);
+    // initial filters applied in the useState initializer
   }, [resolveFilterValue]);
 
   useEffect(() => {
@@ -350,7 +341,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     };
 
     fetchLikes();
-  }, [allWallets]);
+  }, [allWallets, errorGettingLikesMsgPrefix]);
 
   function toggleFilter(filterCategory: string, filterValue: string) {
     const filterKey = `${filterCategory}:${filterValue}`;

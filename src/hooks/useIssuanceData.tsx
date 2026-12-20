@@ -6,7 +6,6 @@ export const useIssuanceData = (url: string) => {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    setLoading(true);
 
     fetch(url)
       .then((res) => res.json())

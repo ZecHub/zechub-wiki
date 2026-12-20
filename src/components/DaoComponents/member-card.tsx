@@ -5,11 +5,13 @@ import MemberModal from "./member-modal";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import {
+  closedPoolOf,
   encodeZip321Memo,
   isShieldedAddress,
   MAX_MEMO_BYTES,
 } from "@/lib/zip321";
 import { openPaymentUri } from "@/lib/openPaymentUri";
+import { unavailableText } from "./messaging";
 
 // next/image throws on a relative src, so make sure local paths start with "/".
 function normalizeImg(src?: string): string {
@@ -35,7 +37,10 @@ export default function MemberCard({ member }: MemberCardProps) {
   const [message, setMessage] = useState("");
   const messageBytes = new TextEncoder().encode(message).length;
   const isMessageTooLong = messageBytes > MAX_MEMO_BYTES;
-  const canMessage = isShieldedAddress(member.zcashAddress);
+  // Sapling (since NU8) and Sprout (since Canopy) accept no new funds, so most
+  // wallets can't send the 0.01 ZEC message payment to such an address.
+  const closedPool = closedPoolOf(member.zcashAddress);
+  const canMessage = isShieldedAddress(member.zcashAddress) && !closedPool;
   const unavailableId = useId();
 
   const handleFlip = () => {
@@ -119,7 +124,7 @@ export default function MemberCard({ member }: MemberCardProps) {
                   id={unavailableId}
                   className="mb-3 text-center text-xs leading-snug text-slate-600 dark:text-slate-400"
                 >
-                  Messaging unavailable: no shielded address listed.
+                  {unavailableText(closedPool)}
                 </p>
               )}
               <div className="flex gap-3 pt-1">

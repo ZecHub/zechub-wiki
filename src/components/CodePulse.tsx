@@ -26,7 +26,7 @@ import {
 
 type View = "radicle" | "github" | "links";
 type HistoryFeed = Exclude<View, "links">;
-type Metric = "seeding" | "open_issues" | "merged_prs" | "stars" | "forks";
+type Metric = "seeding" | "open_issues" | "open_prs" | "merged_prs" | "stars" | "forks";
 
 interface Project {
   name: string;
@@ -37,6 +37,7 @@ interface Project {
   stars?: number | null;
   forks?: number | null;
   open_issues?: number | null;
+  open_pull_requests?: number | null;
   merged_pull_requests?: number | null;
   explorer_url?: string | null;
 }
@@ -52,6 +53,7 @@ interface HistoryEntry {
     total_patches?: number | null;
     total_stars?: number | null;
     total_open_issues?: number | null;
+    total_open_prs?: number | null;
     total_merged_prs?: number | null;
     total_forks?: number | null;
   } | null;
@@ -65,6 +67,7 @@ const projectNumberFields = [
   "stars",
   "forks",
   "open_issues",
+  "open_pull_requests",
   "merged_pull_requests",
 ] as const;
 const summaryNumberFields = [
@@ -74,6 +77,7 @@ const summaryNumberFields = [
   "total_patches",
   "total_stars",
   "total_open_issues",
+  "total_open_prs",
   "total_merged_prs",
   "total_forks",
 ] as const;
@@ -165,6 +169,7 @@ function getTotals(entry: HistoryEntry | undefined, view: View) {
       prs:
         summary.total_patches ??
         projects.reduce((n, p) => n + (p.patches_merged || 0), 0),
+      openPrs: 0,
       secondary: projects.reduce((n, p) => n + (p.delegates || 0), 0),
     };
   }
@@ -178,6 +183,9 @@ function getTotals(entry: HistoryEntry | undefined, view: View) {
     prs:
       summary.total_merged_prs ??
       projects.reduce((n, p) => n + (p.merged_pull_requests || 0), 0),
+    openPrs:
+      summary.total_open_prs ??
+      projects.reduce((n, p) => n + (p.open_pull_requests || 0), 0),
     secondary:
       summary.total_forks ?? projects.reduce((n, p) => n + (p.forks || 0), 0),
   };
@@ -189,6 +197,7 @@ function projectActivity(project: Project, view: View) {
         (project.patches_merged || 0) +
         (project.issues_open || 0)
     : (project.merged_pull_requests || 0) +
+        (project.open_pull_requests || 0) +
         (project.open_issues || 0) +
         (project.stars || 0);
 }
@@ -305,6 +314,7 @@ export default function CodePulse() {
           { value: "stars" as const, label: "Stars" },
           { value: "forks" as const, label: "Forks" },
           { value: "open_issues" as const, label: "Open issues" },
+          { value: "open_prs" as const, label: "Open PRs" },
           { value: "merged_prs" as const, label: "Merged PRs" },
         ];
 
@@ -318,6 +328,7 @@ export default function CodePulse() {
         stars: project?.stars ?? null,
         forks: project?.forks ?? null,
         open_issues: project?.open_issues ?? null,
+        open_prs: project?.open_pull_requests ?? null,
         merged_prs: project?.merged_pull_requests ?? null,
       };
     }
@@ -327,6 +338,7 @@ export default function CodePulse() {
       stars: view === "github" ? totals.primary : 0,
       forks: view === "github" ? totals.secondary : 0,
       open_issues: totals.issues,
+      open_prs: totals.openPrs,
       merged_prs: totals.prs,
     };
   });
@@ -638,9 +650,16 @@ export default function CodePulse() {
             />
             <SummaryCard
               icon={<CircleDot />}
-              label="Open issues"
-              value={currentTotals.issues}
-              delta={percentChange(currentTotals.issues, previousTotals.issues)}
+              label={view === "radicle" ? "Open issues" : "Open PRs"}
+              value={
+                view === "radicle" ? currentTotals.issues : currentTotals.openPrs
+              }
+              delta={percentChange(
+                view === "radicle" ? currentTotals.issues : currentTotals.openPrs,
+                view === "radicle"
+                  ? previousTotals.issues
+                  : previousTotals.openPrs,
+              )}
               tone="orange"
             />
             <SummaryCard
@@ -1063,6 +1082,7 @@ function ProjectCard({ project, view }: { project: Project; view: View }) {
   const quiet =
     view === "github" &&
     (project.open_issues || 0) === 0 &&
+    (project.open_pull_requests || 0) === 0 &&
     (project.merged_pull_requests || 0) === 0;
   const metrics =
     view === "radicle"
@@ -1072,8 +1092,8 @@ function ProjectCard({ project, view }: { project: Project; view: View }) {
           { label: "patches", value: project.patches_merged },
         ]
       : [
-          { label: "stars", value: project.stars },
-          { label: "forks", value: project.forks },
+          { label: "open PRs", value: project.open_pull_requests },
+          { label: "merged PRs", value: project.merged_pull_requests },
           { label: "open issues", value: project.open_issues },
         ];
   const href =

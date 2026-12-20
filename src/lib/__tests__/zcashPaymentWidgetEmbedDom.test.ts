@@ -72,7 +72,7 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
 
 beforeAll(() => {
   const source = fs.readFileSync(EMBED_SCRIPT_PATH, "utf8");
-  // eslint-disable-next-line no-new-func
+   
   new Function(source)();
 });
 
@@ -163,7 +163,7 @@ describe("zcash-payment-request-widget.embed.v2.js DOM construction", () => {
     const modal = overlay().querySelector(".zwg-modal")!;
     expect(modal.classList.contains("zwg-dark")).toBe(true);
     expect(modal.querySelector(".zwg-x")!.getAttribute("aria-label")).toBe("Close");
-    expect(modal.querySelector(".zwg-amt-val b")!.textContent).toBe("1.500");
+    expect(modal.querySelector(".zwg-amt-val b")!.textContent).toBe("1.5");
     expect(modal.querySelector(".zwg-amt-val small")!.textContent).toBe("ZEC");
     expect(modal.querySelector(".zwg-amt")!.textContent).toContain("≈ $3.00 USD");
     expect(modal.querySelector(".zwg-fld-txt")!.textContent).toBe(address);
@@ -193,4 +193,32 @@ describe("zcash-payment-request-widget.embed.v2.js DOM construction", () => {
     inst.open();
     expect(overlay().querySelector(".zwg-memo")).toBeNull();
   });
+
+  it.each([
+    ["0.0001", "0.0001"],
+    [0.0001, "0.0001"],
+    ["0.00005432", "0.00005432"],
+    [1.23456, "1.23456"],
+    [1000, "1000"],
+  ])(
+    "shows amount %s exactly as the wallet URI requests it",
+    async (amount, canonical) => {
+      const address = "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC";
+      const inst = await render({ address, amount });
+      inst.open();
+      const uri = `zcash:${address}?amount=${canonical}`;
+      // Visible amount, URI field and wallet link must all agree: the bug
+      // was exactly these three disagreeing.
+      expect(overlay().querySelector(".zwg-amt-val b")!.textContent).toBe(
+        canonical,
+      );
+      expect(
+        overlay().querySelector<HTMLInputElement>(".zwg-fld-inp")!.value,
+      ).toBe(uri);
+      expect(overlay().querySelector(".zwg-link")!.getAttribute("href")).toBe(
+        uri,
+      );
+      inst.destroy();
+    },
+  );
 });

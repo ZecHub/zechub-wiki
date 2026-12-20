@@ -78,3 +78,5 @@ __pycache__/
 
 # Generated at build time by scripts/generate-search-index.mjs
 public/search-index/
+latest-manifest.json
+.content-clone-tmp/

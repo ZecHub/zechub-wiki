@@ -32,6 +32,7 @@ function ZcashChart(props: ZcashChartProps) {
     { value: "difficulty", label: chartT?.difficulty || "Difficulty" },
     { value: "issuance", label: chartT?.issuance || "Issuance" },
     { value: "lockbox", label: chartT?.lockbox || "Lockbox" },
+    { value: "nsm", label: chartT?.nsm || "NSM" },
     { value: "flows", label: chartT?.flows || "Flows" },
     { value: "tx summary", label: chartT?.txSummary || "TX Summary" },
     { value: "privacy set", label: chartT?.privacySet || "Privacy Set" },

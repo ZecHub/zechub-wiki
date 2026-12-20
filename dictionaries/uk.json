@@ -845,6 +845,7 @@
           "difficulty": "Складність",
           "issuance": "Емісія",
           "lockbox": "Lockbox",
+          "nsm": "NSM",
           "flows": "Потоки",
           "txSummary": "Підсумок TX",
           "privacySet": "Набір приватності",
@@ -1578,6 +1579,10 @@
       "title": "Почніть тут",
       "subtitle": "Новачок у Zcash? Почніть із цих чотирьох."
     },
+    "latest": {
+      "title": "Свіжі статті",
+      "subtitle": "Нове від спільноти."
+    },
     "videos": {
       "title": "Дивіться",
       "pinnedDescription": "Короткий шлях для новачків — по порядку.",
@@ -1685,6 +1690,58 @@
       "maxSupplyAria": "{percentage}% від максимальної пропозиції у 21 мільйон",
       "shieldedShare": "{percentage}% від пропозиції в обігу",
       "latestBlock": "Останній блок в основній мережі Zcash"
+    }
+  },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
     }
   },
   "myPath": {
@@ -2029,5 +2086,57 @@
     "consentSave": "Економте в цьому браузері",
     "consentNoSave": "Продовжити без збереження",
     "consentCancel": "Скасувати"
+  },
+  "privacy": {
+    "title": "Приватність",
+    "meta": {
+      "title": "Політика приватності [Privacy] та заява про відстеження | ZecHub",
+      "description": "Без аналітики, рекламних мереж, файлів cookie для відстеження та відбитків браузера."
+    },
+    "intro": "ZecHub — це освітній центр з відкритим кодом для валюти, що зберігає приватність [privacy], тому ми дотримуємося такого самого стандарту й для самого сайту. На цій сторінці просто й точно описано, хто може бачити, що ви відвідали сайт — не більше й не менше.",
+    "noTrack": {
+      "title": "Ми не відстежуємо вас",
+      "body": "На цьому сайті немає аналітики, реклами, файлів cookie для відстеження, цифрового відбитка браузера чи сторонніх трекерів. Для читання wiki не потрібен обліковий запис, і ми не створюємо ваш профіль. Ми не підключаємо вас до API рекламних тем браузера (вони вимкнені для всього сайту)."
+    },
+    "connection": {
+      "title": "Ваше підключення до сайту",
+      "body": "Сайт обслуговується нашим хостинг-провайдером [hosting provider] (Vercel), який, як і будь-який вебхостинг, обробляє мережеві запити [network requests], необхідні для відображення кожної сторінки, і зберігає короткострокові операційні журнали [operational logs]. З'єднання здійснюються лише через HTTPS (це забезпечується HSTS). Коли ви натискаєте посилання, що веде за межі сайту, ваш браузер надсилає лише сайт-джерело, але ніколи не конкретну сторінку, яку ви переглядали."
+    },
+    "assets": {
+      "title": "Зображення, шрифти та ресурси",
+      "body": "Шрифти та зображення на наших сторінках розміщені нами й завантажуються з цього домену, тому відображення сторінки не повідомляє про ваш візит мережі контенту. Єдиними навмисними винятками є невелика кількість логотипів, що надаються Wikimedia, і динамічні значки статусу від shields.io — обидва джерела вибрано з повагою до приватності [privacy]."
+    },
+    "embeds": {
+      "title": "Вбудовані елементи завантажуються лише за вашим запитом",
+      "body": "Вбудовані відео (YouTube) та інтерактивні мапи завантажуються після натискання на заповнювач для завантаження. Доки ви явно не натиснете, щоб завантажити один із них, жодна інформація про ваш візит не надсилається цим сервісам. Щойно ви завантажите вбудований елемент, він стане прямим з'єднанням із третьою стороною, яка діє відповідно до власної політики приватності [privacy]."
+    },
+    "features": {
+      "title": "Необов'язкові функції, якими ви вирішуєте скористатися",
+      "myPath": {
+        "name": "Мій шлях",
+        "body": "Запитує перед збереженням обраної вами траєкторії навчання [learning path], виконаних кроків і збережених сторінок у локальному сховищі [local storage] цього браузера. Якщо ви відмовитеся, прогрес зберігатиметься в пам'яті, доки сторінку не буде оновлено або закрито. Мій шлях не надсилає ці дані до ZecHub для відстеження. Будь-хто, хто має доступ до цього профілю браузера, може побачити збережені дані. Скористайтеся пунктом Очистити все в розділі Мій шлях або очистьте дані цього сайту в браузері, щоб видалити їх і відкликати свій вибір."
+      },
+      "desktop": {
+        "name": "Інтерфейс для настільного комп'ютера",
+        "body": "Завантажує окремо розміщений застосунок, коли ви його вибираєте. Його хост отримує звичайні мережеві запити, зокрема вашу IP-адресу та сторінки, відкриті в цьому інтерфейсі."
+      },
+      "newsletter": {
+        "name": "Розсилка",
+        "body": "— якщо ви підпишетеся, ми зберігатимемо надану вами адресу електронної пошти лише для розсилки."
+      },
+      "likes": {
+        "name": "Вподобання гаманців [wallet]",
+        "body": "— якщо вам подобається елемент, сервер фіксує факт голосування за допомогою хешу вашої IP-адреси разом із цим елементом, виключно для запобігання повторним голосуванням. Це не пов'язано з вашою особою та не використовується для відстеження вас на сайті."
+      },
+      "assistant": {
+        "name": "AI-помічник",
+        "body": "— вбудований помічник вимкнено за замовчуванням; він активується лише тоді, коли оператор налаштовує ключ постачальника моделі. Коли він активний, він надсилає ваше запитання та сторінку, на якій ви перебуваєте, цьому сторонньому постачальнику для створення відповіді, а інтерфейс чітко повідомляє про це перед його використанням."
+      }
+    },
+    "openSource": {
+      "title": "Відкритий вихідний код",
+      "bodyBefore": "Усе тут є публічним. Ви можете прочитати й перевірити код сайту та твердження на цій сторінці в наших репозиторіях на",
+      "bodyAfter": ". Ця заява описує поточну поведінку сайту та оновлюється, коли ця поведінка змінюється."
+    }
   }
 }

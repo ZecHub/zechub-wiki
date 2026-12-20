@@ -24,7 +24,7 @@ const DonationComp = () => {
   const [selectedSymbol, setSelectedSymbol] = useState<Symbol>("zec");
   const [imgLogo, setImgLogo] = useState(images.zcash);
   const [imgFade, setImgFade] = useState(false);
-  const [isPenumbraVisible, setIsPenumbraVisible] = useState(false);
+  const [isPenumbraVisibleState, setIsPenumbraVisible] = useState(false);
 
   const zcashAddress =
     "u1rl2zw85dmjc8m4dmqvtstcyvdjn23n0ad53u5533c97affg9jq208du0vf787vfx4vkd6cd0ma4pxkkuc6xe6ue4dlgjvn9dhzacgk9peejwxdn0ksw3v3yf0dy47znruqftfqgf6xpuelle29g2qxquudxsnnen3dvdx8az6w3tggalc4pla3n4jcs8vf4h29ach3zd8enxulush89";
@@ -36,9 +36,7 @@ const DonationComp = () => {
     "penumbra1jy08usn0vmp05amty8d74c3xt5kv4dg36snzql9ndp2xefmvk3fwmrzytrfdpvxduaak8t76gsdggtgtscd26tknjnkwkxh8us3pprjv0nknmkqmx9h4xermdsw3dl7ev36sx7";
   const dashAddress = "dash1zqe06svxpmrnegzd20htgqa0gxkcurhdg8u4r3vxpxyhuyzjx7lq4nap9vzm7wcf5ndv6pqcegyh5"; 
 
-  useEffect(() => {
-    setIsPenumbraVisible(selectedCurrency === "penumbra");
-  }, [selectedCurrency]);
+  const isPenumbraVisible = selectedCurrency === "penumbra";
 
   const getDonationAddress = () => {
     switch (selectedCurrency) {
