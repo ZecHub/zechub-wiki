@@ -4214,5 +4214,171 @@
         "watchers": 14
       }
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "generated_at": "2026-12-18T05:01:56.076629321+00:00",
+    "projects": [
+      {
+        "closed_issues": 0,
+        "forks": 0,
+        "last_updated": "2023-05-15T13:53:38Z",
+        "merged_pull_requests": 2,
+        "name": "dao",
+        "open_issues": 3,
+        "open_pull_requests": 3,
+        "stars": 0,
+        "watchers": 0
+      },
+      {
+        "closed_issues": 0,
+        "forks": 3,
+        "last_updated": "2026-08-05T15:04:41Z",
+        "merged_pull_requests": 11,
+        "name": "EduZEC",
+        "open_issues": 0,
+        "open_pull_requests": 0,
+        "stars": 2,
+        "watchers": 2
+      },
+      {
+        "closed_issues": 0,
+        "forks": 10,
+        "last_updated": "2026-11-02T15:35:22Z",
+        "merged_pull_requests": 39,
+        "name": "Namada",
+        "open_issues": 30,
+        "open_pull_requests": 30,
+        "stars": 2,
+        "watchers": 2
+      },
+      {
+        "closed_issues": 0,
+        "forks": 2,
+        "last_updated": "2025-02-17T18:07:14Z",
+        "merged_pull_requests": 0,
+        "name": "paywithzcash",
+        "open_issues": 1,
+        "open_pull_requests": 1,
+        "stars": 0,
+        "watchers": 0
+      },
+      {
+        "closed_issues": 28,
+        "forks": 92,
+        "last_updated": "2026-11-10T22:21:58Z",
+        "merged_pull_requests": 531,
+        "name": "zec-bounties",
+        "open_issues": 35,
+        "open_pull_requests": 21,
+        "stars": 7,
+        "watchers": 7
+      },
+      {
+        "closed_issues": 525,
+        "forks": 367,
+        "last_updated": "2026-12-15T08:14:50Z",
+        "merged_pull_requests": 1820,
+        "name": "zechub",
+        "open_issues": 87,
+        "open_pull_requests": 79,
+        "stars": 69,
+        "watchers": 69
+      },
+      {
+        "closed_issues": 15,
+        "forks": 167,
+        "last_updated": "2026-12-11T14:03:55Z",
+        "merged_pull_requests": 1057,
+        "name": "zechub-wiki",
+        "open_issues": 42,
+        "open_pull_requests": 30,
+        "stars": 15,
+        "watchers": 15
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "generated_at": "2026-12-19T22:40:24.423966609+00:00",
+    "projects": [
+      {
+        "closed_issues": 0,
+        "forks": 0,
+        "last_updated": "2023-05-15T13:53:38Z",
+        "merged_pull_requests": 2,
+        "name": "dao",
+        "open_issues": 3,
+        "open_pull_requests": 3,
+        "stars": 0,
+        "watchers": 0
+      },
+      {
+        "closed_issues": 0,
+        "forks": 3,
+        "last_updated": "2026-08-05T15:04:41Z",
+        "merged_pull_requests": 11,
+        "name": "EduZEC",
+        "open_issues": 0,
+        "open_pull_requests": 0,
+        "stars": 2,
+        "watchers": 2
+      },
+      {
+        "closed_issues": 0,
+        "forks": 10,
+        "last_updated": "2026-11-02T15:35:22Z",
+        "merged_pull_requests": 39,
+        "name": "Namada",
+        "open_issues": 30,
+        "open_pull_requests": 30,
+        "stars": 2,
+        "watchers": 2
+      },
+      {
+        "closed_issues": 0,
+        "forks": 2,
+        "last_updated": "2025-02-17T18:07:14Z",
+        "merged_pull_requests": 0,
+        "name": "paywithzcash",
+        "open_issues": 1,
+        "open_pull_requests": 1,
+        "stars": 0,
+        "watchers": 0
+      },
+      {
+        "closed_issues": 28,
+        "forks": 93,
+        "last_updated": "2026-11-10T22:21:58Z",
+        "merged_pull_requests": 531,
+        "name": "zec-bounties",
+        "open_issues": 39,
+        "open_pull_requests": 24,
+        "stars": 7,
+        "watchers": 7
+      },
+      {
+        "closed_issues": 525,
+        "forks": 370,
+        "last_updated": "2026-12-18T10:22:29Z",
+        "merged_pull_requests": 1842,
+        "name": "zechub",
+        "open_issues": 82,
+        "open_pull_requests": 73,
+        "stars": 70,
+        "watchers": 70
+      },
+      {
+        "closed_issues": 19,
+        "forks": 169,
+        "last_updated": "2026-12-11T14:03:55Z",
+        "merged_pull_requests": 1082,
+        "name": "zechub-wiki",
+        "open_issues": 32,
+        "open_pull_requests": 22,
+        "stars": 15,
+        "watchers": 15
+      }
+    ]
   }
 ]

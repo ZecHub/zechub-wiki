@@ -1,13 +1,15 @@
 // Network Upgrades (start-here/network-upgrades). The source still lists NU7 as "upcoming, targeted 5 Nov 2026". NU7
-// activated on Mainnet at block 3,543,405 on 6 November 2026. The NU7 scope below follows ZIP 259 (ZIPs 207 rev 2, 214 rev 3,
+// activated on Mainnet at block 3,543,405 on 6 November 2026. NU8 (ZIP 280) activated on Mainnet at block
+// 3,685,000 on 17 December 2026 (Testnet: 4,726,000 on 11 December); facts follow the NU8 page and ZIP 280. The NU7 scope below follows ZIP 259 (ZIPs 207 rev 2, 214 rev 3,
 // 218, 235, 237, 2003, 2008; ZIP 233, 234, 226 and 227 are not part of it). The unverified source claims "remaining Sprout
 // funds become unspendable" and "reissued ... starting ~February 2031" were replaced by the rules the ZIPs state (ZIP 218:
 // no Sprout JoinSplits in blocks; ZIP 2003: version 4 transactions disallowed; ZIP 237: reissuance starts at block 8,939,664).
 // If the page does not have the expected anchors, the original markdown is returned untouched.
-const ROW_OLD =
-  "| **NU7** (upcoming) | Testnet: 4 Oct 2026; Mainnet: targeted 5 Nov 2026 | Testnet: 4,465,026; Mainnet: 3,543,405 | 77190ad9 | 25-second blocks (ZIP 218), NSM fee recycling (ZIP 235+237), Sprout retirement (ZIP 2003) |";
+const ROW_ANCHOR =
+  "| [NU7](../zcash-tech/nu7) | November 6, 2026 | 3,543,405 | 77190ad9 | 25-second blocks (ZIP 218), NSM fee recycling (ZIP 235+237), Sprout retirement (ZIP 2003) |";
 const ROW_NEW =
-  "| [**NU7**](https://zips.z.cash/zip-0259) | November 6, 2026 | 3,543,405 | 77190ad9 | 25-second blocks (ZIP 218), fee removal and the Network Sustainability Mechanism (ZIP 235, ZIP 237), and no more version 4 transactions (ZIP 2003) |";
+  ROW_ANCHOR + "\n" +
+  "| [**NU8**](https://zips.z.cash/zip-0280) | December 17, 2026 | 3,685,000 | 42e13092 | Bonsai post-quantum signatures for transparent addresses (ZIP 274), v7 transaction format (ZIP 248), no new deposits into Sapling (ZIP 219) |";
 
 const HOW = [
   "## How a network upgrade works",
@@ -33,6 +35,22 @@ const NU7 = [
   "- Shielded action limits per block and a wider difficulty averaging window (17 to 102 blocks).",
   "",
   "NU7 does not include [Zcash Shielded Assets](/zcash-tech/zcash-shielded-assets): ZIP 259 does not list ZIP 226 or ZIP 227. For the numbers behind the new block schedule, see [Zcash Monetary Policy](/start-here/zcash-monetary-policy).",
+  "",
+].join("\n");
+
+const NU8 = [
+  "## NU8",
+  "",
+  "NU8 activated on Mainnet at block **3,685,000** on 17 December 2026 ([ZIP 280](https://zips.z.cash/zip-0280)). Its consensus branch ID is `0x42E13092`. It went live on public Testnet earlier, at height **4,726,000** (11 December 2026).",
+  "",
+  "What NU8 deploys (ZIP 280):",
+  "",
+  "- **Bonsai transparent addresses** ([ZIP 273](https://zips.z.cash/zip-0273), [ZIP 274](https://zips.z.cash/zip-0274)): transparent coins sent to the new address kind are spent with hash-based signatures, which known quantum attacks do not break. Old transparent addresses keep working as they are today.",
+  "- **No new value into Sapling** ([ZIP 219](https://zips.z.cash/zip-0219)): the pool becomes exit-only. Existing Sapling coins stay spendable.",
+  "- **Extensible transaction format v7** ([ZIP 248](https://zips.z.cash/zip-0248)) with explicit fees ([ZIP 2002](https://zips.z.cash/zip-2002)); formats v5 and v6 stay valid.",
+  "- **Funding** ([ZIP 1018](https://zips.z.cash/zip-1018)): the Zcash Community Grants stream moves into a lockbox for a future development and legal-defense fund.",
+  "",
+  "See [NU8, Explained Simply](/zcash-tech/nu8) for the full walkthrough.",
   "",
 ].join("\n");
 
@@ -67,12 +85,12 @@ export function rewriteNetworkUpgradesGuide(original: string): string {
   if (!/^# Zcash Network Upgrades\s*$/im.test(original)) return original;
   const a = original.indexOf("### NU7 status");
   const b = original.indexOf("See the [Evolution of Privacy]");
-  if (a < 0 || b < a || !original.includes(ROW_OLD)) return original;
-  let text = original.replace(ROW_OLD, ROW_NEW);
+  if (a < 0 || b < a || !original.includes(ROW_ANCHOR)) return original;
+  let text = original.replace(ROW_ANCHOR, ROW_NEW);
   const i = text.indexOf("### NU7 status");
   const j = text.indexOf("See the [Evolution of Privacy]");
-  text = text.slice(0, i) + HOW + NU7 + text.slice(j);
-  text = text.replace("from Sprout to Ironwood.", "from Sprout to NU7.");
+  text = text.slice(0, i) + HOW + NU7 + NU8 + text.slice(j);
+  text = text.replace("from Sprout to Ironwood.", "from Sprout to NU8.");
   text = text.replace("Every upgrade below has its own page", "Most upgrades below have their own page");
   return withMobileTable(text).trimEnd() + "\n\n" + RELATED;
 }

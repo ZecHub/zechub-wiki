@@ -1,11 +1,11 @@
 import { CANISHIELD_ORIGIN, SLUG_RE, parseRecord, parseServiceList, shortDay } from "../canishield";
 
-// Shaped like the live https://canishield.vercel.app/api/services/binance reply (15 Nov 2026).
+// Shaped like the live https://canishield.app/api/services/binance reply (15 Nov 2026).
 const binance = {
   format: "canishield-service/1",
   service: { slug: "binance", name: "Binance" },
-  url: "https://canishield.vercel.app/services/binance",
-  reportUrl: "https://canishield.vercel.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
+  url: "https://canishield.app/services/binance",
+  reportUrl: "https://canishield.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
   deposit: { result: "credited", label: "Credited", addressType: "tex", to: "a TEX", date: "2026-11-07", creditMinutes: 10, credit: "about 10 min", ok: true },
   outcomes: {
     total: 2,
@@ -21,7 +21,7 @@ describe("parseRecord", () => {
       service: "binance",
       name: "Binance",
       url: `${CANISHIELD_ORIGIN}/services/binance`,
-      reportUrl: "https://canishield.vercel.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
+      reportUrl: "https://canishield.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
       deposit: { label: "Credited", ok: true, to: "a TEX", date: "2026-11-07", credit: "about 10 min" },
       outcomes: { total: 2, trouble: 2, latest: { label: "Refused", tone: "bad", week: "week of 14 Sep 2026", weekOf: "2026-09-14" } },
       withdrawal: null,
@@ -37,12 +37,19 @@ describe("parseRecord", () => {
     for (const reportUrl of [
       "javascript:alert(1)",
       "https://evil.example/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
-      "https://canishield.vercel.app/report/outcome?service=x&next=https://evil.example",
+      "https://canishield.app/report/outcome?service=x&next=https://evil.example",
+      "https://canishield.app.evil.example/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
       "https://canishield.vercel.app.evil.example/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
+      "https://evilcanishield.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761",
       null,
     ]) {
       expect(parseRecord({ ...binance, reportUrl }, "binance")?.reportUrl).toBeNull();
     }
+  });
+
+  it("keeps a report link on the old canishield.vercel.app address too", () => {
+    const old = "https://canishield.vercel.app/report/outcome?service=bfa3ff1e-ac83-4271-8452-49f0e05b5761";
+    expect(parseRecord({ ...binance, reportUrl: old }, "binance")?.reportUrl).toBe(old);
   });
 
   it("refuses a payload for another service or another format", () => {

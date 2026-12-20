@@ -26,7 +26,6 @@ import { rewritePgpGuide } from "@/lib/pageOverrides/pgpGuide";
 import { rewriteNymZcashGuide } from "@/lib/pageOverrides/nymZcashGuide";
 import { rewriteNamadaGuide } from "@/lib/pageOverrides/namadaGuide";
 import { rewriteGrapheneOsGuide } from "@/lib/pageOverrides/grapheneOsGuide";
-import { rewriteArtiGuide } from "@/lib/pageOverrides/artiGuide";
 import { rewriteHardwareKeysGuide } from "@/lib/pageOverrides/hardwareKeysGuide";
 import { rewriteFaqPage } from "@/lib/pageOverrides/faqPage";
 import { stripUnavailableImages } from "@/lib/stripUnavailableImages";
@@ -36,7 +35,6 @@ import { rewriteCanopyGuide } from "@/lib/pageOverrides/canopyGuide";
 import { rewriteCrosslinkGuide } from "@/lib/pageOverrides/crosslinkGuide";
 import { rewriteFrostGuide } from "@/lib/pageOverrides/frostGuide";
 import { rewriteFrostCustodyGuide } from "@/lib/pageOverrides/frostCustodyGuide";
-import { rewriteFullNodesGuide } from "@/lib/pageOverrides/fullNodesGuide";
 import { rewriteZebraNode, rewriteZakuraNode } from "@/lib/pageOverrides/nodeReleaseNotes";
 import { rewriteHaloGuide } from "@/lib/pageOverrides/haloGuide";
 import { rewriteWalletsGuide } from "@/lib/pageOverrides/walletsGuide";
@@ -51,6 +49,7 @@ import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
 import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
+import { unicodeSlugify } from "@/lib/unicodeSlug";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
 import ContinueReading from "@/components/ContinueReading";
@@ -84,7 +83,6 @@ import { rewritePirGuide } from "@/lib/pageOverrides/pirGuide";
 import { rewriteTachyonGuide } from "@/lib/pageOverrides/tachyonGuide";
 import { rewriteSaplingGuide } from "@/lib/pageOverrides/saplingGuide";
 import { rewriteShieldedVotingGuide } from "@/lib/pageOverrides/shieldedVotingGuide";
-import { rewriteShieldedColdSigning } from "@/lib/pageOverrides/shieldedColdSigningGuide";
 import { rewriteSproutGuide } from "@/lib/pageOverrides/sproutGuide";
 import { rewriteViewingKeysGuide } from "@/lib/pageOverrides/viewingKeysGuide";
 import { rewriteWalletSyncing } from "@/lib/pageOverrides/walletSyncingGuide";
@@ -105,6 +103,7 @@ import { rewriteShieldedAssetsGuide } from "@/lib/pageOverrides/shieldedAssetsGu
 import { rewritePepperSyncGuide } from "@/lib/pageOverrides/pepperSyncGuide";
 import { rewriteNu62Guide } from "@/lib/pageOverrides/nu62Guide";
 import { rewriteNu7Guide } from "@/lib/pageOverrides/nu7Guide";
+import { rewriteNu8Guide } from "@/lib/pageOverrides/nu8Guide";
 import { rewriteOverwinterGuide } from "@/lib/pageOverrides/overwinterGuide";
 import { rewriteNu61Guide } from "@/lib/pageOverrides/nu61Guide";
 import { rewriteNu6Guide } from "@/lib/pageOverrides/nu6Guide";
@@ -1015,7 +1014,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const nm = (x: any): string => (x ? (x.type === "element" ? x.tagName : x.type === "mdxJsxFlowElement" || x.type === "mdxJsxTextElement" ? x.name : "") : "") || "";
       const isH = (x: any, tag: string) => nm(x) === tag;
       const clean = (x: any) => textOf(x).replace(/#$/, "").trim();
-      const slugOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts): the old ASCII
+      // regex deleted non-Latin section words, so translated jump lists broke.
+      const slugOf = unicodeSlugify;
       const stripImgs = (x: any) => {
         if (!Array.isArray(x.children)) return;
         x.children = x.children.filter((c: any) => nm(c) !== "img");
@@ -2546,7 +2547,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         }
         return "";
       };
-      const slugify = (t: string) => t.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/[\s-]+/g, "-");
+      // Shared Unicode-safe slug (see src/lib/unicodeSlug.ts). The old
+      // [\w\s-] ASCII regex deleted every Cyrillic/Greek/Arabic/... word from
+      // heading text, so translated headings collapsed ("Что такое Zcash" →
+      // "-zcash", Persian headings → "" and collided with each other).
+      const slugify = unicodeSlugify;
       rows = rows.filter((x) => !(isEl(x, "hr") || blank(x)) && !(x && (x.type === "mdxJsxFlowElement") && JSON.stringify(x).toLowerCase().includes("shields.io/badge/edit")));
       // Lead paragraph + link buttons for download / outline / repo.
       const intro = rows.findIndex((x) => isEl(x, "h2") && /^introduction/i.test(textOf(x).trim()));
@@ -2775,7 +2780,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         type: "element",
         tagName: "guidecallout",
         properties: { title: "Before you start" },
-        children: [el("p", { className: ["m-0"] }, [txt("This guide builds Zenith on a Raspberry Pi (aarch64) against a local Zebra node, and it pins Zebra v2.1.0 and Zenith 0.7.2.0-beta. Zebra v2.1.0 is an old release: network upgrades since then, including NU6.2 and NU6.3 (Ironwood), need newer Zebra releases, so build a current Zebra release instead of the pinned tag. This guide has not been updated for Ironwood, so check the Zenith project for NU6.3 support before using it with real funds.")])],
+        children: [el("p", { className: ["m-0"] }, [txt("This guide builds Zenith on a Raspberry Pi (aarch64) against a local Zebra node and pins an old Zebra tag (originally v2.1.0) plus Zenith 0.7.2.0-beta. Zebra releases have short end-of-support windows and halt at a fixed height; use the newest Zebra release from https://github.com/ZcashFoundation/zebra/releases instead of any pinned tag. This guide has not been updated for recent network upgrades, so check the Zenith project before using it with real funds.")])],
       };
       const items = [
         { label: "Zebra", hint: "Build and configure the node", href: "#install-zebra" },
@@ -3078,7 +3083,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (cards.length) {
         const lead = el("p", { dataLead: "true" }, [txt("This guide builds a small Zcash stack from source: a Zebra full node, the Zaino indexer on top of it, and the zingo-cli command-line client that connects to Zaino.")]);
         const notice = el("guidecallout", { title: "Check versions before you start" }, [
-          el("p", { className: ["m-0"] }, [txt("The commands below pin Zebra v2.0.1, which predates the NU6.2 and NU6.3 (Ironwood) network upgrades, so build a current Zebra release instead. Zaino added Ironwood support in 0.6.0, and 0.10.1 is its latest release. zcashd has reached end of life, so Zebra is the node to run. The Z3 project packages Zebra and Zallet with Docker Compose, with Zaino as an optional indexer for light wallets. Whether zingo-cli, the config file name and the ports below match current releases has not been verified, so check each project's documentation.")]),
+          el("p", { className: ["m-0"] }, [txt("The commands below pin an old Zebra tag. Zebra releases have short end-of-support windows and halt at a fixed height; install the newest release from https://github.com/ZcashFoundation/zebra/releases (or crates.io) instead. zcashd has reached end of life, so Zebra is the node to run. The Z3 project packages Zebra and Zallet with Docker Compose, with Zaino as an optional indexer for light wallets. Check each project's documentation for current versions and ports.")]),
         ]);
         const z3 = el("linkbutton", { href: "https://github.com/ZcashFoundation/z3", label: "Open the Z3 repository" }, []);
         rows.splice(first, cards.length, lead, el("addressgrid", {}, cards), notice, z3);
@@ -4322,7 +4327,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           const iron = el("p", {}, [
             el("strong", {}, [txt("Ironwood. ")]),
             txt("The Ironwood network upgrade (NU6.3) added a new shielded pool, active on mainnet since block 3,428,143. Funds move into it with ZIP 318 migration transactions: fully shielded, with no transparent inputs or outputs, but the amount crossing from Orchard into Ironwood shows up as a change in each pool's value balance. Explorers such as "),
-            el("a", { href: "https://cipherscan.app/ironwood", target: "_blank", rel: "noreferrer" }, [txt("CipherScan")]),
+            el("a", { href: "https://zecblock.com/ironwood", target: "_blank", rel: "noreferrer" }, [txt("ZecBlock")]),
             txt(" track Ironwood activation, migration and supply."),
           ]);
           rows.splice(sp + 1, 0, iron);
@@ -4344,7 +4349,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
               cards.push(el("communitycard", { name: nm, desc, href }, []));
             }
           }
-          cards.push(el("communitycard", { name: "CipherScan", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://cipherscan.app" }, []));
+          cards.push(el("communitycard", { name: "ZecBlock", desc: "Shielded analytics, client-side memo decryption and an Ironwood migration tracker", href: "https://zecblock.com" }, []));
           if (cards.length) rows.splice(li + 1, 1, el("communitygrid", {}, cards));
         }
       }
@@ -6547,6 +6552,9 @@ export default async function Page(props: {
   if (slug.join("/") === "zcash-tech/nu7" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteNu7Guide(processedMarkdown);
   }
+  if (slug.join("/") === "zcash-tech/nu8" && locale === routing.defaultLocale && processedMarkdown) {
+    processedMarkdown = rewriteNu8Guide(processedMarkdown);
+  }
   if (slug.join("/") === "zcash-tech/overwinter" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteOverwinterGuide(processedMarkdown);
   }
@@ -6570,9 +6578,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "zcash-tech/shielded-coinholder-voting" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteShieldedVotingGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "zcash-tech/shielded-cold-signing" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteShieldedColdSigning(processedMarkdown);
   }
   if (slug.join("/") === "zcash-tech/sprout" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteSproutGuide(processedMarkdown);
@@ -6745,9 +6750,6 @@ export default async function Page(props: {
   if (slug.join("/") === "zcash-tech/frost-threshold-custody" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteFrostCustodyGuide(processedMarkdown);
   }
-  if (slug.join("/") === "zcash-tech/full-nodes" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteFullNodesGuide(processedMarkdown);
-  }
   if (slug.join("/") === "zcash-tech/zebra-full-node" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteZebraNode(processedMarkdown);
   }
@@ -6795,9 +6797,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "privacy-tools/grapheneos" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteGrapheneOsGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "privacy-tools/arti-tor" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteArtiGuide(processedMarkdown);
   }
   if (slug.join("/") === "privacy-tools/2fa-hardware-devices" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteHardwareKeysGuide(processedMarkdown);

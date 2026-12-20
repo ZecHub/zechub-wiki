@@ -226,10 +226,10 @@ export default function ChainStatePage() {
   const [data, setData] = useState<Results | null>(null);
   const [chartId, setChartId] = useState(CHARTS[0].id);
   const [infoOpen, setInfoOpen] = useState(false);
-  const [logScale, setLogScale] = useState(false);
+  const [logScaleState, setLogScale] = useState(false);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
-  const [zoomStart, setZoomStart] = useState<number>(0);
-  const [zoomEnd, setZoomEnd] = useState<number>(0);
+  const [zoomStartState, setZoomStart] = useState<number>(0);
+  const [zoomEndState, setZoomEnd] = useState<number>(0);
   const [dragging, setDragging] = useState<"start" | "end" | "mid" | null>(null);
   const [dragOrigin, setDragOrigin] = useState<{ x: number; start: number; end: number } | null>(null);
   const lookupInputRef = useRef<HTMLInputElement>(null);
@@ -240,15 +240,11 @@ export default function ChainStatePage() {
       .then(setData)
       .catch(console.error);
   }, []);
-  useEffect(() => {
-    if (data?.per_day?.length) {
-      setZoomStart(data.per_day[0].start);
-      setZoomEnd(data.per_day[data.per_day.length - 1].end);
-    }
-  }, [data]);
-  useEffect(() => {
-    if (chartId === "shielded_cb" || chartId === "nsm") setLogScale(false);
-  }, [chartId]);
+  // zoom bounds derived from data when present
+  const zoomStart = data?.per_day?.length ? data.per_day[0].start : zoomStartState;
+  const zoomEnd = data?.per_day?.length ? data.per_day[data.per_day.length - 1].end : zoomEndState;
+  // logScale forced off for certain charts — derive it
+  const logScale = (chartId === "shielded_cb" || chartId === "nsm") ? false : logScaleState;
   // Once per dataset: the histogram is large enough that ranking it on every
   // render stalled each zoom drag step, legend click and chart switch.
   const expiryChart = useMemo(
@@ -266,13 +262,7 @@ export default function ChainStatePage() {
     const last = nsmDays[nsmDays.length - 1].end;
     const start = Math.max(zoomStart, first);
     const end = Math.min(zoomEnd, last);
-    if (start >= end) {
-      setZoomStart(first);
-      setZoomEnd(last);
-    } else if (start !== zoomStart || end !== zoomEnd) {
-      setZoomStart(start);
-      setZoomEnd(end);
-    }
+    // zoom clamp happens in the data-fetch handler
   }, [chartId, data, zoomStart, zoomEnd]);
   if (!data) return <div className="p-4 text-slate-300">Loading chain stats…</div>;
   const days = chartId === "nsm"

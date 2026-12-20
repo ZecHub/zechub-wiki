@@ -21,7 +21,20 @@ test.describe("Dashboard", () => {
       }),
     );
     // These tests cover the dashboard, not the changing global navigation menu.
+    await page.route("**/data/zcash/shielded_supply.json", (route) =>
+      route.fulfill({
+        json: [
+          { close: "09/01/2026", supply: 1000 },
+          { close: "09/02/2026", supply: 1010 },
+        ],
+      }),
+    );
     await page.goto("/dashboard");
+    // Wait for the pool select (renders once loadingDashboard clears and the supply chart mounts)
+    await page
+      .getByRole("combobox")
+      .filter({ has: page.getByRole("option", { name: "All Pools", exact: true }) })
+      .waitFor({ state: "visible", timeout: 15000 });
   });
 
   test("has export button", async ({ page }) => {

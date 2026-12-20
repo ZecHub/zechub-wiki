@@ -28,7 +28,7 @@ const CryptoMetrics = ({ selectedCoin }: { selectedCoin: string }) => {
     market_cap_usd: 0,
     market_price_usd: 0,
     market_price_btc: 0,
-    blocks: Math.floor(Math.random() * 2000000),
+    blocks: 0,
     transactions_24h: 0,
   });
   const [circulation, setCirculation] = useState<number | null>(null);
@@ -77,7 +77,7 @@ const CryptoMetrics = ({ selectedCoin }: { selectedCoin: string }) => {
           market_cap_usd: coinInfo?.usd_market_cap || 0,
           market_price_usd: coinInfo?.usd || 0,
           market_price_btc: coinInfo?.btc || 0,
-          blocks: Math.floor(Math.random() * 2000000),
+          blocks: 0,
           transactions_24h: coinInfo?.usd_24h_vol || 0,
         });
 

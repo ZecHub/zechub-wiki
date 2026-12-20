@@ -74,7 +74,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS | Windows | Linux | macOS
 - Wallet Support: Seed Phrase | Viewing Keys | Unified Address | 24-Word Seed Phrase | Self-Custodial
 - Pools: Transparent | Sapling | Ironwood
-- Features: Address Book | Financial Insights | Batch Payments | Payment Request | PepperSync | Shielded Memo | Swaps | Testnet Support
+- Features: Address Book | Financial Insights | Batch Payments (desktop only) | Payment Request | PepperSync | Shielded Memo | Swaps | TEX Address | Testnet Support
 - Nym Mixnet: Supported
 - NU7: Compatible
 - Source: Open Source
@@ -90,7 +90,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS
 - Wallet Support: Seed Phrase | Unified Address
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Automatic Shielding | Multi Coin | Shielded Memo | Spend before Sync | Swaps | ZNS Names
+- Features: Automatic Shielding | Multi Coin | Shielded Memo | Spend before Sync | Swaps | TEX Address | ZNS Names
 - NU7: Compatible
 - Source: Open Source
 
@@ -105,7 +105,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS
 - Wallet Support: Seed Phrase | Unified Address
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: CrossPay | Multi Coin | Spend before Sync | Swaps | ZNS Names
+- Features: CrossPay | Multi Coin | Spend before Sync | Swaps | ZNS Names | TEX Address
 - NU7: Compatible
 - Source: Open Source
 
@@ -134,7 +134,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS | Windows | Linux | macOS
 - Wallet Support: Seed Phrase | Viewing Keys | Unified Address | Hardware | Ledger | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Address Rotation | Batch Payments | Encrypted Backup | Multisig - FROST | Multi Account | Offline Signing | Shielded Memo | Testnet Support | Tor Support | Voting
+- Features: Address Rotation | Batch Payments | Encrypted Backup | Multisig - FROST | Multi Account | Offline Signing | Shielded Memo | Testnet Support | Tor Support | Voting | TEX Address
 - Nym Mixnet: Supported
 - NU7: Compatible
 - NU8: Compatible
@@ -181,7 +181,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Windows | Linux | macOS
 - Wallet Support: Seed Phrase | Viewing Keys | Unified Address
 - Pools: Transparent | Sapling | Ironwood
-- Features: Command Line Interface | PepperSync | Shielded Memo | Testnet Support
+- Features: Command Line Interface | PepperSync | Shielded Memo | TEX Address | Testnet Support
 - NU7: Compatible
 - Source: Open Source
 
@@ -197,7 +197,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Linux | macOS
 - Wallet Support: Seed Phrase | Unified Address | Full Node | 24-Word Seed Phrase
 - Pools: Transparent | Sapling | Ironwood
-- Features: RPC Interface | Shielded Memo | Testnet Support
+- Features: RPC Interface | Shielded Memo | TEX Address | Testnet Support
 - NU7: Compatible
 - NU8: Compatible
 - Source: Open Source
@@ -288,7 +288,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS | Browser
 - Wallet Support: Seed Phrase
 - Pools: Transparent
-- Features: Multi Coin | Multisig
+- Features: Multi Coin | Multisig | TEX Address
 - NU7: Compatible
 - Source: Open Source
 
@@ -419,7 +419,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Windows | macOS | Linux | Android | iOS
 - Wallet Support: Seed Phrase | Unified Address | Hardware | Keystone | Ledger | 24-Word Seed Phrase | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Gift Cards | NEAR Intents | Offline Signing | Shielded Memo | Testnet Support | Voting
+- Features: Gift Cards | NEAR Intents | Offline Signing | Shielded Memo | Testnet Support | Voting | TEX Address
 - NU7: Compatible
 - NU8: Compatible
 - Source: Open Source
@@ -435,7 +435,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Browser
 - Wallet Support: Seed Phrase | Unified Address | Hardware | Keystone | Ledger | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: DApp Connections | Lending & Borrowing | Swaps | ZNS Names | Voting
+- Features: DApp Connections | Lending & Borrowing | Swaps | TEX Address | ZNS Names | Voting
 - NU7: Compatible
 - Source: Open Source
 
@@ -466,7 +466,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS
 - Wallet Support: Seed Phrase | Viewing Keys | Unified Address
 - Pools: Transparent | Sapling | Orchard | Ironwood | RAILGUN (0zkUSDC)
-- Features: Fiat Off-ramp | Messenger | NEAR Intents | P2P Payments | P2P Trading | Shielded Memo | Tor Support | Voting
+- Features: Fiat Off-ramp | Messenger | NEAR Intents | P2P Payments | P2P Trading | Shielded Memo | TEX Address | Tor Support | Voting
 - NU7: Compatible
 - Source: Open Source
 
@@ -560,7 +560,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS
 - Wallet Support: Seed Phrase
 - Pools: Transparent
-- Features: Multi Coin
+- Features: Multi Coin | TEX Address
 - NU7: Compatible
 - Source: Open Source
 
@@ -589,7 +589,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Windows | macOS | Linux
 - Wallet Support: Seed Phrase | Wallet Import | Viewing Keys | Cold Signing | Self-Custodial | Unified Address | Hardware | Keystone | 24-Word Seed Phrase | 12-Word Seed Phrase
 - Pools: Transparent | Orchard | Ironwood | Penumbra Shielded
-- Features: Address Book | Automatic Shielding | Cross-Chain Bridge | DApp Connections | Encrypted Backup | Fiat Off-ramp | Multi Account | Multi Coin | Shielded Memo | Shielded Transactions | Shielded USDC | Swaps | Multisig - FROST | Messenger | NEAR Intents | Offline Signing | Payment Request | Pool Transfer | QR Payments | Reproducible Build | TEX Address | Testnet Support | Voting
+- Features: Address Book | Automatic Shielding | Cross-Chain Bridge | DApp Connections | Encrypted Backup | Fiat Off-ramp | Multi Account | Multi Coin | Shielded Memo | Shielded Transactions | Shielded USDC | Swaps | Multisig - FROST | Messenger | NEAR Intents | Offline Signing | Payment Request | Pool Transfer | QR Payments | Reproducible Build | TEX Address | Testnet Support | Voting | TEX Address
 - Nym Mixnet: Supported
 - NU7: Compatible
 - NU8: Compatible
@@ -607,7 +607,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | Windows | Linux
 - Wallet Support: 24-Word Seed Phrase | Wallet Import | Offline Signing | Viewing Keys | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Shielded Transactions | QR Payments | Pool Transfer | Offline Signing | Encrypted Backup
+- Features: Self-Custodial | Shielded Transactions | QR Payments | Pool Transfers | Offline Signing | Encrypted Backup | TEX Address
 - NU7: Not Ready
 - Source: Open Source
 
@@ -753,4 +753,18 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
 </div>
 
----
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
+
+## <img src="/content-images/wallets/onekey-icon-icon.webp" alt="OneKey Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [OneKey Wallet](https://onekey.so/)
+
+- Source Code: https://github.com/OneKeyHQ/hardware-js-sdk
+- Devices: Mobile | Desktop | Hardware
+- Operating System: Android | iOS | macOS | Windows | Linux
+- Wallet Support: Self-Custodial | Hardware
+- Pools: Transparent | Shielded | Ironwood
+- Features: Self-Custodial | Multi-Chain | Swap | Hardware Wallet Signing | Air-Gap (QR) Signing | ZEC Support | Shielded Transactions | Unified Address
+- NU7: Not Verified
+- NU8: Not Verified
+- Source: Open Source
+
+</div>

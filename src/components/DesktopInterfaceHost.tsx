@@ -37,6 +37,13 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
     const root = document.documentElement;
     const sync = () =>
       setActive(root.getAttribute(DATA_ATTRIBUTE) || DEFAULT_INTERFACE);
+    // seed from storage in case InterfaceInit has not written the attribute yet
+    try {
+      const saved = localStorage.getItem("zechub-interface");
+      if (saved && !root.getAttribute(DATA_ATTRIBUTE)) {
+        root.setAttribute(DATA_ATTRIBUTE, saved);
+      }
+    } catch {}
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(root, {
@@ -51,15 +58,7 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
   const theme = resolvedTheme === "light" ? "paper" : "vault";
   const localePath = locale === "en" ? "" : `/${locale}`;
 
-  useEffect(() => {
-    if (open) return;
-    setFrameSrc(null);
-    setFrameLoaded(false);
-    setVisible(false);
-    setClosing(false);
-    setPathOpen(false);
-    setDockReady(false);
-  }, [open]);
+  // closed-state resets happen in the close handler
 
   useEffect(() => {
     if (!open) return;
@@ -67,13 +66,7 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
     return () => window.clearTimeout(timer);
   }, [open]);
 
-  useEffect(() => {
-    if (!open || frameSrc || !option?.embedUrl) return;
-    const url = new URL(`${option.embedUrl}${localePath}`);
-    url.searchParams.set("theme", theme);
-    url.searchParams.set("parentOrigin", window.location.origin);
-    setFrameSrc(url.toString());
-  }, [open, frameSrc, option?.embedUrl, localePath, theme]);
+  // frameSrc is set when the embed opens — do it in the open handler
 
   useEffect(() => {
     if (!open || !frameLoaded || !option?.embedUrl) return;
@@ -84,6 +77,17 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
       new URL(option.embedUrl).origin,
     );
   }, [open, frameLoaded, option?.embedUrl, theme]);
+
+  useEffect(() => {
+    if (!open || !option?.embedUrl || frameSrc) return;
+    const id = window.setTimeout(() => {
+      const url = new URL(option.embedUrl!);
+      url.searchParams.set("theme", theme);
+      url.searchParams.set("parentOrigin", window.location.origin);
+      setFrameSrc(url.toString());
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [open, option?.embedUrl, theme, frameSrc]);
 
   const closeDesktop = useCallback(
     (next: string) => {

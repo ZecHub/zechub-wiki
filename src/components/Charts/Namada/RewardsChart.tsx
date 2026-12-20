@@ -48,7 +48,7 @@ interface RewardChartProps {
   divChartRef: RefObject<HTMLDivElement | null>;
 }
 
-const RewardChart = (props: RewardChartProps) => {
+const RewardChart = ({ divChartRef, ...props }: RewardChartProps) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [namadaRewards, setNamadaRewards] = useState<RewardData[]>([]);
@@ -264,7 +264,7 @@ const RewardChart = (props: RewardChartProps) => {
 
   return (
     <div
-      ref={props.divChartRef}
+      ref={divChartRef}
       className="bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700"
       style={{ width: "100%" }}
     >

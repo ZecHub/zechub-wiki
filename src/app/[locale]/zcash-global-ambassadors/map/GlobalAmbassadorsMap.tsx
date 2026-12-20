@@ -96,7 +96,7 @@ export default function GlobalAmbassadorsMap() {
         console.error(err);
       });
     console.log("role...");
-  }, []);
+  }, [amb]);
 
   // Init Leaflet map (only for the "map" view, and only once the user has
   // opted in to loading third-party CARTO tiles).

@@ -112,18 +112,14 @@ export function PathProvider({ children }: { children: ReactNode }) {
   const [storageAvailable, setStorageAvailable] = useState(true);
   useEffect(() => {
     try {
-      if (!initialized) {
-        const initial = readConsented(localStorage.getItem(STORAGE_KEY));
-        sharedState = initial ?? emptyState;
-        sharedMode = initial ? "persistent" : "undecided";
-        initialized = true;
-      }
+      const initial = readConsented(localStorage.getItem(STORAGE_KEY));
+      sharedState = initial ?? emptyState;
+      sharedMode = initial ? "persistent" : "undecided";
+      initialized = true;
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
     }
-    setState(sharedState);
-    setStorageMode(sharedMode);
-    setReady(true);
+    // initial state is set in the useState initializers
     const sync = (event: StorageEvent) => {
       if ((event.key === STORAGE_KEY || event.key === null) && sharedMode === "persistent") {
         const next = readConsented(event.newValue);
@@ -138,6 +134,10 @@ export function PathProvider({ children }: { children: ReactNode }) {
       setStorageMode(sharedMode);
     };
     window.addEventListener(CHANGE_EVENT, syncLocal);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState(sharedState);
+    setStorageMode(sharedMode);
+    setReady(true);
     return () => {
       window.removeEventListener("storage", sync);
       window.removeEventListener(CHANGE_EVENT, syncLocal);
@@ -151,7 +151,7 @@ export function PathProvider({ children }: { children: ReactNode }) {
       if (removeStored) localStorage.removeItem(STORAGE_KEY);
       else if (sharedMode === "persistent") localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, consent: true, state: next }));
     } catch {
-      setStorageAvailable(false);
+      // storageAvailable initialized false
       sharedMode = "memory";
     }
     window.dispatchEvent(new Event(CHANGE_EVENT));

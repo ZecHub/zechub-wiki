@@ -1,8 +1,11 @@
 import React, { RefObject, useState } from "react";
 import ChartFooter from "../../ChartFooter";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../Tabs";
 import { CardContent } from "@/components/UI/shadcn/card";
 import TransparentSupplyChart from "./TransparentSupplyChart";
+import TransparentSplitChart from "./TransparentSplitChart";
+import PqActivityChart from "./PqActivityChart";
+
+type Network = "mainnet" | "testnet";
 
 type ZcashChartProps = {
   divChartRef: RefObject<HTMLDivElement | null>;
@@ -20,39 +23,107 @@ type ZcashChartProps = {
 };
 
 const CardContentTxn = (props: ZcashChartProps) => {
-  const [activeTab, setActiveTab] = useState("supply");
+  const [network, setNetwork] = useState<Network>("mainnet");
+  const [showSplit, setShowSplit] = useState(false);
+  const [pqView, setPqView] = useState<"value" | "activity">("value");
 
-  const tabLabels = ["Supply"];
   return (
     <CardContent>
-      {/* <Tabs value={activeTab} onValueChange={setActiveTab}>
-        {({ activeTab, setActiveTab }: any) => ( */}
-      <>
-        {/* <TabsList>
-              {tabLabels.map((label) => (
-                <TabsTrigger
-                  key={label}
-                  value={label.toLowerCase()}
-                  activeTab={activeTab}
-                  setActiveTab={setActiveTab}
-                >
-                  {label}
-                </TabsTrigger>
-              ))}
-            </TabsList> */}
+      {/* Controls */}
+      <div className="flex flex-wrap items-center gap-4 mb-4">
+        {/* Mainnet / Testnet switch */}
+        <div className="relative flex rounded-full bg-slate-800/60 p-0.5 text-xs font-medium">
+          <div
+            className={`absolute top-0.5 bottom-0.5 rounded-full transition-all duration-200 shadow-sm ${
+              network === "mainnet"
+                ? "bg-emerald-700 left-0.5 right-[calc(50%+2px)]"
+                : "bg-amber-700 left-[calc(50%+2px)] right-0.5"
+            }`}
+          />
+          <button
+            onClick={() => setNetwork("mainnet")}
+            className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+              network === "mainnet"
+                ? "text-white"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Mainnet
+          </button>
+          <button
+            onClick={() => setNetwork("testnet")}
+            className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+              network === "testnet"
+                ? "text-white"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Testnet
+          </button>
+        </div>
 
-        {/* <TabsContent value="supply" activeTab={activeTab}> */}
-        <TransparentSupplyChart chartRef={props.divChartRef} />
-        {/* </TabsContent> */}
+        {/* Toggle which chart is shown */}
+        <button
+          onClick={() => setShowSplit((v) => !v)}
+          className={`px-3 py-1 text-xs font-medium rounded-full border transition-colors ${
+            showSplit
+              ? "bg-emerald-700/20 border-emerald-600 text-emerald-300"
+              : "bg-slate-800/40 border-slate-600 text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          {showSplit ? "Showing PQ / TU" : "Show PQ / TU"}
+        </button>
 
-        <ChartFooter
-          imgLabel={activeTab}
-          handleSaveToPng={props.handleSaveToPng}
-          lastUpdatedDate={"transparent"}
-        />
-      </>
-      {/* )}
-      </Tabs> */}
+        {/* Value / Activity sub-toggle, only when PQ is shown */}
+        {showSplit && (
+          <div className="relative flex rounded-full bg-slate-800/60 p-0.5 text-xs font-medium">
+            <div
+              className={`absolute top-0.5 bottom-0.5 rounded-full transition-all duration-200 shadow-sm ${
+                pqView === "value"
+                  ? "bg-emerald-700 left-0.5 right-[calc(50%+2px)]"
+                  : "bg-sky-700 left-[calc(50%+2px)] right-0.5"
+              }`}
+            />
+            <button
+              onClick={() => setPqView("value")}
+              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+                pqView === "value"
+                  ? "text-white"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Value
+            </button>
+            <button
+              onClick={() => setPqView("activity")}
+              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
+                pqView === "activity"
+                  ? "text-white"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Activity
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Swap the chart */}
+      {showSplit ? (
+        pqView === "activity" ? (
+          <PqActivityChart network={network} chartRef={props.divChartRef} />
+        ) : (
+          <TransparentSplitChart network={network} chartRef={props.divChartRef} />
+        )
+      ) : (
+        <TransparentSupplyChart chartRef={props.divChartRef} network={network} />
+      )}
+
+      <ChartFooter
+        imgLabel="supply"
+        handleSaveToPng={props.handleSaveToPng}
+        lastUpdatedDate={"transparent"}
+      />
     </CardContent>
   );
 };
