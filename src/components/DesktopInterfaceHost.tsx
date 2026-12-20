@@ -10,6 +10,7 @@ import { usePathCopy } from "@/components/MyPath/usePathCopy";
 import {
   DATA_ATTRIBUTE,
   DEFAULT_INTERFACE,
+  DESKTOP_INTERFACE_LOCALES,
   INTERFACES,
   applyInterface,
   saveInterface,
@@ -56,7 +57,7 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
   const option = INTERFACES.find((item) => item.id === active && item.embedUrl);
   const open = Boolean(option?.embedUrl);
   const theme = resolvedTheme === "light" ? "paper" : "vault";
-  const localePath = locale === "en" ? "" : `/${locale}`;
+  const localePath = DESKTOP_INTERFACE_LOCALES.has(locale) ? `/${locale}` : "";
 
   // closed-state resets happen in the close handler
 

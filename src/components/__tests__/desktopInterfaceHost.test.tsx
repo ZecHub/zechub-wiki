@@ -37,6 +37,16 @@ describe("Desktop interface host", () => {
     expect(src).toContain("parentOrigin=");
   });
 
+  it("opens the English desktop app for a locale the app does not serve", async () => {
+    applyInterface("desktop");
+    render(<DesktopInterfaceHost locale="ha" />);
+
+    const frame = await screen.findByTitle("ZecHub Desktop");
+    const src = frame.getAttribute("src") ?? "";
+    expect(src).toMatch(/^https:\/\/[^/]+\/\?/);
+    expect(src).not.toContain("/ha");
+  });
+
   it("keeps the locale and switches back to Classic when the app asks", async () => {
     applyInterface("desktop");
     render(<DesktopInterfaceHost locale="fr" />);
