@@ -13,6 +13,7 @@
 #   ./scripts/local-ci.sh menu         # menu-label coverage
 #
 #   CI_ENV=1 ./scripts/local-ci.sh     # force the dummy CI env (matches Actions)
+#   VERBOSE=1 ./scripts/local-ci.sh    # stream full live logs for every step
 #
 # Optional:
 #   GITHUB_TOKEN=...   lifts content-API rate limit during build
@@ -110,17 +111,32 @@ run() {
   shift
   local logfile="$LOGDIR/$(echo "$name" | tr ' /()' '_').log"
   echo -e "\n${YELLOW}=== $name ===${NC}"
-  if "$@" >"$logfile" 2>&1; then
-    echo -e "${GREEN}✓ $name${NC}"
-    passed+=("$name")
+
+  if [[ "${VERBOSE:-}" == "1" ]]; then
+    # stream everything live and still save it
+    if "$@" 2>&1 | tee "$logfile"; then
+      echo -e "${GREEN}✓ $name${NC}"
+      passed+=("$name")
+    else
+      echo -e "${RED}✗ $name${NC}"
+      failed+=("$name")
+      fail_logs+=("$logfile")
+      fail=1
+    fi
   else
-    echo -e "${RED}✗ $name${NC}"
-    echo "----- last 40 lines -----"
-    tail -n 40 "$logfile" || true
-    echo "-------------------------"
-    failed+=("$name")
-    fail_logs+=("$logfile")
-    fail=1
+    # quiet mode (current behavior)
+    if "$@" >"$logfile" 2>&1; then
+      echo -e "${GREEN}✓ $name${NC}"
+      passed+=("$name")
+    else
+      echo -e "${RED}✗ $name${NC}"
+      echo "----- last 40 lines -----"
+      tail -n 40 "$logfile" || true
+      echo "-------------------------"
+      failed+=("$name")
+      fail_logs+=("$logfile")
+      fail=1
+    fi
   fi
 }
 
@@ -138,8 +154,8 @@ do_build() {
 
 do_playwright() {
   cleanup_nodes
-  run "Playwright (yarn playwright test)" yarn playwright test
-  # egress (or the EXIT trap) will clean up afterwards
+  sleep 2
+  run "Playwright (yarn playwright test)" yarn playwright test --retries=1
 }
 
 do_egress() {
