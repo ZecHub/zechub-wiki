@@ -24,6 +24,19 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
         if (message.type() === "error") errors.push(message.text());
       });
 
+      const redirectTarget = row.target ?? row.url;
+      const externalRedirect =
+        row.type === "redirect" && /^https?:\/\//.test(redirectTarget);
+      if (externalRedirect) {
+        await page.route(`${new URL(redirectTarget).origin}/**`, (route) =>
+          route.fulfill({
+            status: 200,
+            contentType: "text/html",
+            body: "<!doctype html><title>External redirect</title>",
+          }),
+        );
+      }
+
       const response = await page.goto(row.url, {
         waitUntil: "domcontentloaded",
       });
@@ -52,10 +65,12 @@ test.describe(`interface route matrix ${ROUTE_TYPE ?? "disabled"}`, () => {
       if (row.type === "redirect") {
         expect(response?.ok()).toBeTruthy();
         await expect(page).toHaveURL(
-          new RegExp(`${escapeRegExp(row.target ?? row.url)}$`),
+          new RegExp(`${escapeRegExp(redirectTarget)}/?$`),
         );
-        await expect(page.locator("[data-desktop-shell]")).toBeVisible();
-        await expect(page.locator("#main-content")).toBeVisible();
+        if (!externalRedirect) {
+          await expect(page.locator("[data-desktop-shell]")).toBeVisible();
+          await expect(page.locator("#main-content")).toBeVisible();
+        }
         expect(errors).toEqual([]);
         return;
       }
