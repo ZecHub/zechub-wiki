@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { MemoDecryptorMessages } from "./tool-messages";
 
 type InputMode = "hex" | "txid";
 type Decoder = {
@@ -28,7 +29,13 @@ const LABEL_CLASS =
   "mb-1.5 ml-1 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500 dark:text-[#7a8a9e]";
 const TXID_RE = /^[0-9a-f]{64}$/i;
 
-export default function MemoDecryptor() {
+export default function MemoDecryptor({
+  messages,
+  locale,
+}: {
+  messages: MemoDecryptorMessages;
+  locale: string;
+}) {
   const [mode, setMode] = useState<InputMode>("txid");
   const [txid, setTxid] = useState("");
   const [rawHex, setRawHex] = useState("");
@@ -46,15 +53,15 @@ export default function MemoDecryptor() {
 
     const key = viewingKey.trim();
     if (!key) {
-      setError("Saisissez une clé de visualisation complète.");
+      setError(messages.errors.missingKey);
       return;
     }
     if (mode === "hex" && rawHex.replace(/\s/g, "").length > 4_000_000) {
-      setError("La transaction dépasse la limite de 2 Mo.");
+      setError(messages.errors.rawHexTooLarge);
       return;
     }
     if (mode === "txid" && !TXID_RE.test(txid.trim())) {
-      setError("Saisissez un identifiant de transaction de 64 caractères hexadécimaux.");
+      setError(messages.errors.invalidTxid);
       return;
     }
 
@@ -62,15 +69,17 @@ export default function MemoDecryptor() {
     try {
       let hex = rawHex;
       if (mode === "txid") {
-        const response = await fetch(`/api/cipherscan/transaction/${txid.trim()}/raw`, {
+        const response = await fetch(`/api/zecblock/transaction/${txid.trim()}/raw`, {
           cache: "no-store",
         });
-        const body = await response.json().catch(() => null);
         if (!response.ok) {
-          throw new Error(typeof body?.error === "string" ? body.error : "Impossible de récupérer la transaction.");
+          throw new Error(response.status === 404
+            ? messages.errors.transactionNotFound
+            : messages.errors.transactionFetchFailed);
         }
+        const body = await response.json().catch(() => null);
         if (typeof body?.hex !== "string") {
-          throw new Error("La réponse de l’API ne contient pas l’hexadécimal de la transaction.");
+          throw new Error(messages.errors.invalidApiResponse);
         }
         hex = body.hex;
       }
@@ -78,14 +87,17 @@ export default function MemoDecryptor() {
       const decoder = await getDecoder();
       const keyType = decoder.detectKeyType(key);
       if (keyType === "unknown") {
-        throw new Error("Clé Unified Full Viewing Key (UFVK) invalide ou non prise en charge.");
+        throw new Error(messages.errors.invalidKey);
       }
       const result = await decoder.decryptMemo(hex.replace(/\s/g, ""), key);
       setMemo(result.memo);
       setAmount(result.amount);
       setViewingKey("");
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Le déchiffrement a échoué.");
+      const message = reason instanceof Error ? reason.message : "";
+      setError(Object.values(messages.errors).includes(message)
+        ? message
+        : messages.errors.decryptFailed);
     } finally {
       setBusy(false);
     }
@@ -94,26 +106,26 @@ export default function MemoDecryptor() {
   return (
     <form onSubmit={decrypt} className="space-y-5">
       <div className="rounded-xl border border-[#F4B728]/10 bg-[#F4B728]/5 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:text-[#aab6c4]">
-        La clé UFVK est utilisée uniquement dans ce navigateur et n’est jamais transmise. En mode ID, seul l’identifiant public de transaction est envoyé à ZecHub puis à ZecBlock.
+        {messages.privacyNotice}
       </div>
 
       <fieldset className="space-y-2">
-        <legend className={LABEL_CLASS}>Source de la transaction</legend>
+        <legend className={LABEL_CLASS}>{messages.transactionSource}</legend>
         <div className="flex flex-wrap gap-4 text-sm text-zinc-700 dark:text-[#c5d0dc]">
           <label className="flex items-center gap-2">
             <input type="radio" name="memo-source" checked={mode === "txid"} onChange={() => setMode("txid")} />
-            Identifiant de transaction
+            {messages.transactionIdSource}
           </label>
           <label className="flex items-center gap-2">
             <input type="radio" name="memo-source" checked={mode === "hex"} onChange={() => setMode("hex")} />
-            Hexadécimal brut
+            {messages.rawHexSource}
           </label>
         </div>
       </fieldset>
 
       {mode === "txid" ? (
         <div>
-          <label className={LABEL_CLASS} htmlFor="memo-txid">ID de transaction (mainnet)</label>
+          <label className={LABEL_CLASS} htmlFor="memo-txid">{messages.txidLabel}</label>
           <input
             id="memo-txid"
             value={txid}
@@ -126,7 +138,7 @@ export default function MemoDecryptor() {
         </div>
       ) : (
         <div>
-          <label className={LABEL_CLASS} htmlFor="memo-raw-hex">Hexadécimal de la transaction brute</label>
+          <label className={LABEL_CLASS} htmlFor="memo-raw-hex">{messages.rawHexLabel}</label>
           <textarea
             id="memo-raw-hex"
             value={rawHex}
@@ -140,7 +152,7 @@ export default function MemoDecryptor() {
       )}
 
       <div>
-        <label className={LABEL_CLASS} htmlFor="memo-viewing-key">Unified Full Viewing Key (UFVK)</label>
+        <label className={LABEL_CLASS} htmlFor="memo-viewing-key">{messages.viewingKeyLabel}</label>
         <input
           id="memo-viewing-key"
           type="password"
@@ -158,16 +170,20 @@ export default function MemoDecryptor() {
         disabled={busy || !viewingKey || (mode === "hex" ? !rawHex.trim() : !txid.trim())}
         className="rounded-xl bg-[#F4B728] px-5 py-3 text-sm font-bold text-[#151e29] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        {busy ? "Déchiffrement…" : "Déchiffrer le mémo"}
+        {busy ? messages.submitting : messages.submitButton}
       </button>
 
       {error && <p role="alert" className="text-sm leading-relaxed text-red-600 dark:text-red-400">{error}</p>}
       {memo !== null && (
-        <section aria-label="Mémo déchiffré" className="space-y-2 rounded-xl border border-[#F4B728]/20 bg-[#F4B728]/5 p-4">
+        <section aria-label={messages.decryptedMemoLabel} className="space-y-2 rounded-xl border border-[#F4B728]/20 bg-[#F4B728]/5 p-4">
           {amount !== null && amount > 0 && (
-            <p className="m-0 text-sm text-zinc-700 dark:text-[#c5d0dc]">Montant reçu : <strong>{amount} ZEC</strong></p>
+            <p className="m-0 text-sm text-zinc-700 dark:text-[#c5d0dc]">
+              {messages.amountReceived}: <strong>{amount.toLocaleString(locale)} ZEC</strong>
+            </p>
           )}
-          <p className="m-0 whitespace-pre-wrap break-words font-mono text-sm leading-relaxed text-zinc-900 dark:text-white">{memo || "(mémo vide)"}</p>
+          <p className="m-0 whitespace-pre-wrap break-words font-mono text-sm leading-relaxed text-zinc-900 dark:text-white">
+            {memo || messages.emptyMemo}
+          </p>
         </section>
       )}
     </form>

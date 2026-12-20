@@ -16,6 +16,7 @@ import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
 import RawTransactionDecoder from "./RawTransactionDecoder";
 import MemoDecryptor from "./MemoDecryptor";
+import type { ToolsPageMessages } from "./tool-messages";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
 // Renaming one changes a shareable link, so treat them as part of the API.
@@ -190,7 +191,13 @@ export interface GeneratedConfig {
   [index: string]: any;
 }
 
-export default function ToolTabs() {
+export default function ToolTabs({
+  messages,
+  locale,
+}: {
+  messages: ToolsPageMessages;
+  locale: string;
+}) {
   // `?tool=` is the only source of truth for which tool is open: it makes each
   // one linkable, survives a refresh, and moves with Back/Forward for free.
   const searchParams = useSearchParams();
@@ -266,8 +273,12 @@ export default function ToolTabs() {
           {active === "block-time" && <BlockTime />}
           {active === "wallet-birthday" && <WalletBirthday />}
           {active === "deposit-check" && <DepositCheck />}
-          {active === "raw-tx-decoder" && <RawTransactionDecoder />}
-          {active === "memo-decryptor" && <MemoDecryptor />}
+          {active === "raw-tx-decoder" && (
+            <RawTransactionDecoder messages={messages.rawTransactionDecoder} locale={locale} />
+          )}
+          {active === "memo-decryptor" && (
+            <MemoDecryptor messages={messages.memoDecryptor} locale={locale} />
+          )}
           {active === "crosslink" && <CrosslinkTools />}
         </div>
       </div>

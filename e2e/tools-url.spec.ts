@@ -28,9 +28,22 @@ test("a tool can be linked to directly", async ({ page }) => {
   await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`);
   await expect(heading(page)).toHaveText("Decode Raw Transaction");
 
-  await page.goto(`${BASE}/fr/tools?tool=memo-decryptor`);
+  await page.goto(`${BASE}/fr/tools?tool=memo-decryptor`, { waitUntil: "domcontentloaded" });
   await expect(heading(page)).toHaveText("Decrypt Shielded Memo");
+  await expect(page.getByLabel("Clé complète de visualisation unifiée (UFVK)")).toBeVisible();
+  await expect(page.getByText(/service externe ZecBlock/)).toBeVisible();
+  await expect(page.getByText(/recherche par ID est limitée au mainnet/)).toBeVisible();
+
+  await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`);
+  await expect(page.getByLabel("Hexadécimal de la transaction brute")).toBeVisible();
+  await expect(page.getByText(/L’hexadécimal de la transaction n’est pas envoyé à un serveur/)).toBeVisible();
+  await page.getByLabel("Hexadécimal de la transaction brute").fill("not-hex");
+  await page.getByRole("button", { name: "Décoder la transaction" }).click();
+  await expect(page.locator("p[role='alert']")).toHaveText("Saisissez une transaction hexadécimale valide.");
+
+  await page.goto(`${BASE}/de/tools?tool=memo-decryptor`, { waitUntil: "domcontentloaded" });
   await expect(page.getByLabel("Unified Full Viewing Key (UFVK)")).toBeVisible();
+  await expect(page.getByText(/external ZecBlock service/)).toBeVisible();
 });
 
 test("picking a tool puts its slug in the url", async ({ page }) => {

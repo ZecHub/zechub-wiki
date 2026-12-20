@@ -5,6 +5,7 @@ import {
   parseZcashTransaction,
   type ParsedTransaction,
 } from "@/lib/zcash-tx-parser";
+import type { RawTransactionDecoderMessages } from "./tool-messages";
 
 const INPUT_CLASS =
   "w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-3 font-mono text-sm text-zinc-900 outline-none focus:border-[#F4B728] focus:ring-2 focus:ring-[#F4B728]/15 dark:border-[#243040] dark:bg-[#0f1720] dark:text-white";
@@ -20,7 +21,13 @@ const versionLabel = (tx: ParsedTransaction) => {
   return `v${tx.version}`;
 };
 
-export default function RawTransactionDecoder() {
+export default function RawTransactionDecoder({
+  messages,
+  locale,
+}: {
+  messages: RawTransactionDecoderMessages;
+  locale: string;
+}) {
   const [hex, setHex] = useState("");
   const [network, setNetwork] = useState<"mainnet" | "testnet">("mainnet");
   const [result, setResult] = useState<ParsedTransaction | null>(null);
@@ -33,7 +40,25 @@ export default function RawTransactionDecoder() {
       const parsed = parseZcashTransaction(hex, network);
       setResult(parsed);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Could not decode this transaction.");
+      const errorMessage = reason instanceof Error ? reason.message : "";
+      const versionMatch = errorMessage.match(/^Unsupported transaction version: (\d+)$/);
+      if (errorMessage === "Invalid hex string") setError(messages.errors.invalidHex);
+      else if (errorMessage === "Transaction hex is too short") setError(messages.errors.tooShort);
+      else if (errorMessage.includes("2 MB limit")) setError(messages.errors.tooLarge);
+      else if (versionMatch) {
+        setError(messages.errors.unsupportedVersion.replace("{version}", versionMatch[1]));
+      } else if (errorMessage === "Unexpected trailing transaction data") {
+        setError(messages.errors.trailingData);
+      } else if (
+        errorMessage.startsWith("Unexpected end") ||
+        errorMessage.startsWith("Cannot skip") ||
+        errorMessage.includes("trailing bytes") ||
+        errorMessage.startsWith("v7 ")
+      ) {
+        setError(messages.errors.malformed);
+      } else {
+        setError(messages.errors.decodeFailed);
+      }
     }
   }
 
@@ -46,18 +71,18 @@ export default function RawTransactionDecoder() {
   return (
     <div className="space-y-5">
       <div className="rounded-xl border border-[#F4B728]/10 bg-[#F4B728]/5 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:text-[#aab6c4]">
-        Décodage effectué dans ce navigateur. L’hexadécimal n’est pas envoyé à un serveur.
+        {messages.privacyNotice}
       </div>
 
       <div>
         <label className={LABEL_CLASS} htmlFor="raw-zcash-transaction">
-          Hexadécimal de la transaction brute
+          {messages.inputLabel}
         </label>
         <textarea
           id="raw-zcash-transaction"
           value={hex}
           onChange={(event) => setHex(event.target.value)}
-          placeholder="Collez l’hexadécimal de la transaction"
+          placeholder={messages.inputPlaceholder}
           className={`${INPUT_CLASS} min-h-36 resize-y`}
           autoComplete="off"
           spellCheck={false}
@@ -67,7 +92,7 @@ export default function RawTransactionDecoder() {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="sm:w-44">
-          <label className={LABEL_CLASS} htmlFor="transaction-network">Réseau</label>
+          <label className={LABEL_CLASS} htmlFor="transaction-network">{messages.networkLabel}</label>
           <select
             id="transaction-network"
             value={network}
@@ -84,7 +109,7 @@ export default function RawTransactionDecoder() {
           disabled={!hex.trim()}
           className="rounded-xl bg-[#F4B728] px-5 py-3 text-sm font-bold text-[#151e29] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Décoder la transaction
+          {messages.decodeButton}
         </button>
         {(hex || result || error) && (
           <button
@@ -92,7 +117,7 @@ export default function RawTransactionDecoder() {
             onClick={clear}
             className="rounded-xl border border-zinc-200 px-4 py-3 text-sm font-semibold text-zinc-700 dark:border-[#243040] dark:text-[#c5d0dc]"
           >
-            Effacer
+            {messages.clearButton}
           </button>
         )}
       </div>
@@ -100,18 +125,24 @@ export default function RawTransactionDecoder() {
       {error && <p role="alert" className="text-sm leading-relaxed text-red-600 dark:text-red-400">{error}</p>}
 
       {result && (
-        <section aria-label="Résultat du décodage" className="space-y-4">
+        <section aria-label={messages.resultLabel} className="space-y-4">
           <dl className="grid grid-cols-2 gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-[#243040] dark:bg-[#0f1720] sm:grid-cols-3">
-            <Summary label="Version" value={versionLabel(result)} />
-            <Summary label="Taille" value={`${result.size.toLocaleString()} octets`} />
-            <Summary label="Entrées transparentes" value={String(result.vin.length)} />
-            <Summary label="Sorties transparentes" value={String(result.vout.length)} />
-            <Summary label="Actions Orchard" value={String(result.orchardActions)} />
-            <Summary label="Actions Ironwood" value={String(result.ironwoodActions)} />
+            <Summary label={messages.versionLabel} value={versionLabel(result)} />
+            <Summary
+              label={messages.sizeLabel}
+              value={messages.sizeValue.replace(
+                "{size}",
+                new Intl.NumberFormat(locale).format(result.size),
+              )}
+            />
+            <Summary label={messages.transparentInputs} value={String(result.vin.length)} />
+            <Summary label={messages.transparentOutputs} value={String(result.vout.length)} />
+            <Summary label={messages.orchardActions} value={String(result.orchardActions)} />
+            <Summary label={messages.ironwoodActions} value={String(result.ironwoodActions)} />
           </dl>
           <details className="rounded-xl border border-zinc-200 dark:border-[#243040]">
             <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-zinc-700 dark:text-[#c5d0dc]">
-              Afficher les champs décodés
+              {messages.showDecodedFields}
             </summary>
             <pre className="max-h-[32rem] overflow-auto border-t border-zinc-200 p-4 text-xs leading-relaxed text-zinc-700 dark:border-[#243040] dark:text-[#c5d0dc]">
               {JSON.stringify(result, null, 2)}

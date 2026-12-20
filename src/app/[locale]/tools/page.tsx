@@ -1,5 +1,7 @@
 import { Wrench } from 'lucide-react'
 import ToolTabs from './ToolTabs'
+import { getDictionary } from '@/lib/getDictionary'
+import type { ToolsPageMessages } from './tool-messages'
 
 // Which tool is open comes from `?tool=`, so this page can't be prerendered as
 // one static document — rendering per request is what lets a shared link land
@@ -17,7 +19,25 @@ export const metadata = {
   },
 }
 
-export default function ToolsPage() {
+export default async function ToolsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const [localizedDictionary, englishDictionary] = await Promise.all([
+    getDictionary(locale),
+    getDictionary('en'),
+  ])
+  const englishMessages = (englishDictionary as { toolsPage?: ToolsPageMessages }).toolsPage
+  const messages =
+    (localizedDictionary as { toolsPage?: ToolsPageMessages }).toolsPage ??
+    englishMessages
+
+  if (!messages) {
+    throw new Error('The tools page messages are missing from the English dictionary.')
+  }
+
   return (
     <div className="relative mx-auto w-full max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
       <header className="mb-8 max-w-2xl">
@@ -31,7 +51,7 @@ export default function ToolsPage() {
           Convert, build payment requests, decode addresses and transactions, decrypt shielded memos, inspect viewing keys, estimate fees, look up block times, check shielded deposits, claim testnet ZEC, and follow Crosslink.
         </p>
       </header>
-      <ToolTabs />
+      <ToolTabs messages={messages} locale={locale} />
     </div>
   )
 }

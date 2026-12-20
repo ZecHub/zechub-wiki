@@ -11,7 +11,7 @@ beforeEach(() => {
   global.fetch = fetchMock as unknown as typeof fetch;
 });
 
-describe("GET /api/cipherscan/transaction/[txid]/raw", () => {
+describe("GET /api/zecblock/transaction/[txid]/raw", () => {
   it("rejects malformed transaction IDs without making an upstream request", async () => {
     for (const txid of ["", "a".repeat(63), "g".repeat(64), "a".repeat(64) + "0"]) {
       const response = await GET({} as Request, params(txid));
