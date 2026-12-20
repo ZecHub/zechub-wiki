@@ -1672,10 +1672,12 @@ const Navigation = ({ searchItems }: { searchItems: readonly Searcher[] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [showShop, setShowShop] = useState(false);
-  const [mounted] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const isDark = theme === "dark";
   const christmas = useChristmasSeason();
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!moreOpen) return;
     const onKey = (e: KeyboardEvent) => {

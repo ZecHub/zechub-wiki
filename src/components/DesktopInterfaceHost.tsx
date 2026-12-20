@@ -37,6 +37,13 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
     const root = document.documentElement;
     const sync = () =>
       setActive(root.getAttribute(DATA_ATTRIBUTE) || DEFAULT_INTERFACE);
+    // seed from storage in case InterfaceInit has not written the attribute yet
+    try {
+      const saved = localStorage.getItem("zechub-interface");
+      if (saved && !root.getAttribute(DATA_ATTRIBUTE)) {
+        root.setAttribute(DATA_ATTRIBUTE, saved);
+      }
+    } catch {}
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(root, {
@@ -70,6 +77,17 @@ export default function DesktopInterfaceHost({ locale }: { locale: string }) {
       new URL(option.embedUrl).origin,
     );
   }, [open, frameLoaded, option?.embedUrl, theme]);
+
+  useEffect(() => {
+    if (!open || !option?.embedUrl || frameSrc) return;
+    const id = window.setTimeout(() => {
+      const url = new URL(option.embedUrl!);
+      url.searchParams.set("theme", theme);
+      url.searchParams.set("parentOrigin", window.location.origin);
+      setFrameSrc(url.toString());
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [open, option?.embedUrl, theme, frameSrc]);
 
   const closeDesktop = useCallback(
     (next: string) => {
