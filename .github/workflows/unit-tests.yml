@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: 24 # matches seo-discovery/menu-labels/egress
           cache: yarn
+      - name: Test the hidden code check
+        run: node --test scripts/check-pr-hidden-code.selftest.mjs # no dependencies needed
       - name: Install dependencies
         # --ignore-scripts so a malicious PR dependency cannot run lifecycle code.
         run: yarn install --frozen-lockfile --ignore-scripts
