@@ -36,26 +36,6 @@ failed=()
 fail_logs=()
 
 LOGDIR="$(mktemp -d)"
-trap 'rm -rf "$LOGDIR"' EXIT
-
-run() {
-  local name="$1"
-  shift
-  local logfile="$LOGDIR/$(echo "$name" | tr ' /()' '_').log"
-  echo -e "\n${YELLOW}=== $name ===${NC}"
-  if "$@" >"$logfile" 2>&1; then
-    echo -e "${GREEN}✓ $name${NC}"
-    passed+=("$name")
-  else
-    echo -e "${RED}✗ $name${NC}"
-    echo "----- last 40 lines -----"
-    tail -n 40 "$logfile" || true
-    echo "-------------------------"
-    failed+=("$name")
-    fail_logs+=("$logfile")
-    fail=1
-  fi
-}
 
 # Free port 3000 so the next step can bind it.
 # Playwright's webServer and the egress yarn start both need :3000.
@@ -77,6 +57,31 @@ free_port() {
   fi
 }
 
+# Kill next-server processes that belong to this repo (or anything on :3000)
+cleanup_nodes() {
+  free_port
+
+  local pids pid cwd
+  pids=$(pgrep -f "next-server" 2>/dev/null || true)
+  for pid in $pids; do
+    if [[ -d "/proc/$pid" ]]; then
+      cwd=$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)
+      if [[ "$cwd" == "$(pwd)"* ]]; then
+        echo "Killing next-server pid $pid (cwd $cwd)"
+        kill "$pid" 2>/dev/null || true
+      fi
+    fi
+  done
+
+  sleep 0.5
+  free_port
+}
+
+trap 'cleanup_nodes; rm -rf "$LOGDIR"' EXIT
+
+# Clear anything already running before we start
+cleanup_nodes
+
 # Only force the CI dummy env when explicitly requested.
 # By default we leave the shell alone so Next.js uses .env.local
 # (same as running yarn playwright test by hand).
@@ -92,6 +97,25 @@ if [[ "${CI_ENV:-}" == "1" ]]; then
 fi
 export NEXT_TELEMETRY_DISABLED=1
 
+run() {
+  local name="$1"
+  shift
+  local logfile="$LOGDIR/$(echo "$name" | tr ' /()' '_').log"
+  echo -e "\n${YELLOW}=== $name ===${NC}"
+  if "$@" >"$logfile" 2>&1; then
+    echo -e "${GREEN}✓ $name${NC}"
+    passed+=("$name")
+  else
+    echo -e "${RED}✗ $name${NC}"
+    echo "----- last 40 lines -----"
+    tail -n 40 "$logfile" || true
+    echo "-------------------------"
+    failed+=("$name")
+    fail_logs+=("$logfile")
+    fail=1
+  fi
+}
+
 do_lint() {
   run "Lint (yarn lint)" yarn lint
 }
@@ -105,20 +129,20 @@ do_build() {
 }
 
 do_playwright() {
-  free_port
+  cleanup_nodes
   run "Playwright (yarn playwright test)" yarn playwright test
   # Playwright's webServer leaves a process on :3000. Clear it so egress can bind.
-  free_port
+  cleanup_nodes
 }
 
 do_egress() {
-  free_port
+  cleanup_nodes
   local pid
   echo "Starting server for egress check..."
   yarn start >"$LOGDIR/egress-server.log" 2>&1 &
   pid=$!
   # shellcheck disable=SC2064
-  trap "kill $pid 2>/dev/null || true; free_port; rm -rf \"$LOGDIR\"" EXIT
+  trap "kill $pid 2>/dev/null || true; cleanup_nodes; rm -rf \"$LOGDIR\"" EXIT
 
   local up=""
   for i in $(seq 1 60); do
@@ -148,8 +172,8 @@ do_egress() {
 
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
-  free_port
-  trap 'rm -rf "$LOGDIR"' EXIT
+  cleanup_nodes
+  trap 'cleanup_nodes; rm -rf "$LOGDIR"' EXIT
 }
 
 do_snapshot() {
