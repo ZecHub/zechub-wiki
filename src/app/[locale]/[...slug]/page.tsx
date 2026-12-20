@@ -1386,6 +1386,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (/community grants/.test(n)) return { logo: "/org-logos/zcg.png", logoDark: "/org-logos/zcg-dark.png" };
         if (/financial privacy/.test(n)) return { logo: "/org-logos/fpf-light.png", logoDark: "/org-logos/fpf-dark.png" };
         if (/shielded labs/.test(n)) return { logo: "/org-logos/sl.png" };
+        if (/valar/.test(n)) return { logo: "/org-logos/valar-group.webp" };
+        if (/tachyon/.test(n)) return { logo: "/org-logos/project-tachyon.webp" };
         return { logo: "" };
       };
       const h2At = (re: RegExp) => rows.findIndex((x) => isEl(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
