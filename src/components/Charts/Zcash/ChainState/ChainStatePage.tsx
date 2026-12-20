@@ -240,9 +240,21 @@ export default function ChainStatePage() {
       .then(setData)
       .catch(console.error);
   }, []);
-  // zoom bounds derived from data when present
-  const zoomStart = data?.per_day?.length ? data.per_day[0].start : zoomStartState;
-  const zoomEnd = data?.per_day?.length ? data.per_day[data.per_day.length - 1].end : zoomEndState;
+  // The zoom is derived during render, so it needs no effect: start from the
+  // full data range, follow the user's zoom once they pick one, and keep it
+  // inside the chart's range. NSM only covers the windows since NU7; a zoom
+  // chosen on another chart can lie before NU7, which would leave the NSM
+  // chart empty and its range handles off the track.
+  const perDay = data?.per_day;
+  const firstNsmDay = chartId === "nsm" ? perDay?.find((d) => d.end >= NU7_HEIGHT) : undefined;
+  const boundStart = perDay?.length ? (firstNsmDay ?? perDay[0]).start : 0;
+  const boundEnd = perDay?.length ? perDay[perDay.length - 1].end : 0;
+  const zoomPicked = zoomStartState !== 0 || zoomEndState !== 0;
+  const clampedStart = Math.max(zoomStartState, boundStart);
+  const clampedEnd = Math.min(zoomEndState, boundEnd);
+  const zoomFits = zoomPicked && clampedStart < clampedEnd;
+  const zoomStart = zoomFits ? clampedStart : boundStart;
+  const zoomEnd = zoomFits ? clampedEnd : boundEnd;
   // logScale forced off for certain charts — derive it
   const logScale = (chartId === "shielded_cb" || chartId === "nsm") ? false : logScaleState;
   // Once per dataset: the histogram is large enough that ranking it on every
@@ -251,19 +263,6 @@ export default function ChainStatePage() {
     () => topExpiryDeltas(data?.expiry?.delta_histogram),
     [data],
   );
-  // NSM only covers the windows since NU7. A zoom chosen on another chart can
-  // lie before NU7, which would leave the NSM chart empty and its range
-  // handles off the track, so keep the zoom inside the NSM range.
-  useEffect(() => {
-    if (chartId !== "nsm" || !data?.per_day?.length) return;
-    const nsmDays = data.per_day.filter((d) => d.end >= NU7_HEIGHT);
-    if (!nsmDays.length) return;
-    const first = nsmDays[0].start;
-    const last = nsmDays[nsmDays.length - 1].end;
-    const start = Math.max(zoomStart, first);
-    const end = Math.min(zoomEnd, last);
-    // zoom clamp happens in the data-fetch handler
-  }, [chartId, data, zoomStart, zoomEnd]);
   if (!data) return <div className="p-4 text-slate-300">Loading chain stats…</div>;
   const days = chartId === "nsm"
     ? (data.per_day || []).filter((d) => d.end >= NU7_HEIGHT)
