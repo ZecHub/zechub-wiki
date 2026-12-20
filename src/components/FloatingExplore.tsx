@@ -1,5 +1,5 @@
 "use client";
-import { useMemo,  useState, useEffect, useRef } from "react";
+import { useSyncExternalStore,  useMemo,  useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, Link } from "@/i18n/navigation";
 import { DarkModeContext } from "@/context/DarkModeContext";
@@ -21,6 +21,11 @@ export default function FloatingExplore() {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [isMobile, setIsMobile] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const folder = dark ? "dark" : "light";
 
   const iconMap: Record<string, string> = useMemo(() => ({
@@ -95,7 +100,7 @@ export default function FloatingExplore() {
 
   // All hooks must stay above these early returns.
   if (pathname === "/explore") return null;
-  if (typeof document === "undefined") return null;
+  if (!mounted) return null;
 
   return createPortal(
     <>

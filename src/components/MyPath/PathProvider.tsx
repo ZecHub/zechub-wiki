@@ -112,12 +112,10 @@ export function PathProvider({ children }: { children: ReactNode }) {
   const [storageAvailable, setStorageAvailable] = useState(true);
   useEffect(() => {
     try {
-      if (!initialized) {
-        const initial = readConsented(localStorage.getItem(STORAGE_KEY));
-        sharedState = initial ?? emptyState;
-        sharedMode = initial ? "persistent" : "undecided";
-        initialized = true;
-      }
+      const initial = readConsented(localStorage.getItem(STORAGE_KEY));
+      sharedState = initial ?? emptyState;
+      sharedMode = initial ? "persistent" : "undecided";
+      initialized = true;
     } catch {
       // storageAvailable initialized false
     }
@@ -136,6 +134,10 @@ export function PathProvider({ children }: { children: ReactNode }) {
       setStorageMode(sharedMode);
     };
     window.addEventListener(CHANGE_EVENT, syncLocal);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState(sharedState);
+    setStorageMode(sharedMode);
+    setReady(true);
     return () => {
       window.removeEventListener("storage", sync);
       window.removeEventListener(CHANGE_EVENT, syncLocal);
