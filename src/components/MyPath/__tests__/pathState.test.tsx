@@ -199,3 +199,40 @@ it.each(["/developers", "/wallets"])(
     expect(screen.getByTestId("state")).not.toHaveTextContent("/wallets");
   },
 );
+
+function StorageStatus() {
+  const { ready, storageAvailable, choosePath } = useMyPath();
+  return (
+    <div>
+      <span data-testid="storage">{ready ? String(storageAvailable) : "loading"}</span>
+      <button onClick={() => choosePath("learn")}>Choose</button>
+    </div>
+  );
+}
+
+it("reports storage as unavailable when localStorage cannot be read", async () => {
+  const getItem = jest.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+    throw new Error("blocked");
+  });
+  try {
+    render(<PathProvider><StorageStatus /></PathProvider>);
+    await waitFor(() => expect(screen.getByTestId("storage")).toHaveTextContent("false"));
+  } finally {
+    getItem.mockRestore();
+  }
+});
+
+it("reports storage as unavailable when saving fails after opting in", async () => {
+  render(<PathProvider><StorageStatus /></PathProvider>);
+  await waitFor(() => expect(screen.getByTestId("storage")).toHaveTextContent("true"));
+  fireEvent.click(screen.getByRole("button", { name: "Choose" }));
+  const setItem = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new Error("quota");
+  });
+  try {
+    fireEvent.click(await screen.findByRole("button", { name: /save/i }));
+    await waitFor(() => expect(screen.getByTestId("storage")).toHaveTextContent("false"));
+  } finally {
+    setItem.mockRestore();
+  }
+});
