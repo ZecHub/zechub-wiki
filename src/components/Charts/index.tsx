@@ -29,9 +29,9 @@ import PenumbraChart from "./Penumbra/PenumbraChart";
 import ZcashChart from "./Zcash/ZcashChart";
 import { ProposalsList } from "@/components/Proposals";
 import type { ZipsData } from "@/app/[locale]/zips-grants/ZipAndGrantsGovernance";
-import CodePulse from "@/components/CodePulse";
 import PriceTrend from "./PriceTrend";
 
+const CodePulse = dynamic(() => import("@/components/CodePulse"), { ssr: false });
 const ZCGDashboard = dynamic(
   () =>
     import("@/app/[locale]/zips-grants/ZipAndGrantsGovernance").then(
