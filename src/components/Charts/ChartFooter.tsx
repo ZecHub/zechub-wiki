@@ -30,7 +30,11 @@ const ChartFooter = (props: ChartFooterProps) => {
         if (dataDate) {
           const d = new Date(dataDate);
           if (!isNaN(d.getTime())) {
-            setLastUpdated(d);
+            // Data dates are calendar days held as UTC midnight. Keep that day
+            // for readers west of UTC, where local time is still the day before.
+            setLastUpdated(
+              new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()),
+            );
             return;
           }
         }
