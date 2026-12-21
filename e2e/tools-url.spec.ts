@@ -136,13 +136,24 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
 });
 
-test("the Get Paid tool can be linked to and switches between its two modes", async ({ page }) => {
+test("the legacy Get Paid URL opens Get Paid mode inside Payment Request", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=get-paid`);
-  await expect(heading(page)).toHaveText("Get Paid");
+  await expect(heading(page)).toHaveText("Payment Request Builder");
+  await expect(
+    page.getByRole("group", { name: "Payment request mode" }).getByRole("button", { name: "Get Paid" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#get-paid-tab-request")).toHaveAttribute("aria-selected", "true");
   await page.locator("#get-paid-tab-invoice").click();
   await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#get-paid-title")).toBeVisible();
+});
+
+test("Payment Request defaults to Advanced and can switch to Get Paid", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=payment-request`);
+  const modes = page.getByRole("group", { name: "Payment request mode" });
+  await expect(modes.getByRole("button", { name: "Advanced" })).toHaveAttribute("aria-pressed", "true");
+  await modes.getByRole("button", { name: "Get Paid" }).click();
+  await expect(page.locator("#get-paid-tab-request")).toBeVisible();
 });
 
 test("the URI inspector reads a payment link from the url", async ({ page }) => {

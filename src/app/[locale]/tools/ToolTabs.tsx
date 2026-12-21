@@ -8,7 +8,6 @@ import LinkabilityCheck from "./LinkabilityCheck";
 import PaymentRequestBuilder from "./PaymentRequestBuilder";
 import PaymentRequestWidget from "./zcash-payment-widget/PaymentRequestWidget";
 import PaymentUriInspector from "./PaymentUriInspector";
-import GetPaid from "./GetPaid";
 import Faucet from "./Faucet";
 import BlockTime from "./BlockTime";
 import CrosslinkTools from "./CrosslinkTools";
@@ -21,7 +20,6 @@ type TabId =
   | "converter"
   | "payment-request"
   | "payment-request-widget"
-  | "get-paid"
   | "uri-inspector"
   | "address-decoder"
   | "viewing-key"
@@ -65,14 +63,6 @@ const TABS: Tab[] = [
     badge: "ZIP-321",
     title: "Payment Request Widget",
     subtitle: "Generate zcash: URIs with QR codes for easy payment requests",
-  },
-  {
-    id: "get-paid",
-    label: "Get Paid",
-    shortLabel: "Get Paid",
-    badge: "ZIP-321",
-    title: "Get Paid",
-    subtitle: "Create a payment request or an invoice link, with a QR code. Everything stays in your browser.",
   },
   {
     id: "uri-inspector",
@@ -152,6 +142,7 @@ const TOOL_PARAM = "tool";
 const DEFAULT_TAB: TabId = TABS[0].id;
 
 function tabIdFromParam(requested: string | null): TabId {
+  if (requested === "get-paid") return "payment-request";
   return TABS.some((t) => t.id === requested)
     ? (requested as TabId)
     : DEFAULT_TAB;
@@ -237,7 +228,6 @@ export default function ToolTabs() {
           {active === "converter" && <ZecToZatsConverter />}
           {active === "payment-request" && <PaymentRequestBuilder />}
           {active === "payment-request-widget" && <PaymentRequestWidget />}
-          {active === "get-paid" && <GetPaid />}
           {active === "uri-inspector" && <PaymentUriInspector />}
           {active === "address-decoder" && <AddressDecoder />}
           {active === "viewing-key" && <ViewingKeyInspector />}

@@ -2,16 +2,6 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import GetPaid from "../GetPaid";
 
-jest.mock("../hooks/useWasm", () => ({
-  useWasm: () => ({
-    wasmReady: true,
-    wasmError: null,
-    wasmMmoduleRef: {
-      current: { isZcashAddressValid: (a: string) => a.startsWith("u1") || a.startsWith("t1") },
-    },
-  }),
-}));
-jest.mock("../helper", () => ({ detectZcashNetwork: () => "mainnet" }));
 jest.mock("@/lib/zip321", () => ({
   MAX_MEMO_BYTES: 512,
   buildZip321Uri: (p: { address: string; amount?: string; message?: string; memo?: string }[]) =>
@@ -22,6 +12,16 @@ jest.mock("@/lib/zip321", () => ({
 }));
 
 const ADDRESS = "u1" + "q".repeat(40);
+const wasmProps = {
+  wasmReady: true,
+  wasmError: null,
+  wasmMmoduleRef: {
+    current: {
+      isZcashAddressValid: (address: string) =>
+        address.startsWith("u1") || address.startsWith("t1"),
+    },
+  },
+};
 
 async function flush() {
   await act(async () => {
@@ -33,13 +33,17 @@ function fill(label: RegExp | string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 }
 
+function renderGetPaid() {
+  return render(<GetPaid {...wasmProps} />);
+}
+
 beforeEach(() => {
   window.localStorage.clear();
 });
 
 describe("GetPaid", () => {
   it("creates a payment request link and a QR code", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     expect(screen.getByRole("tab", { name: "Payment Request" })).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("button", { name: "0.1 ZEC" }));
     fill(/your payout address/i, ADDRESS);
@@ -55,7 +59,7 @@ describe("GetPaid", () => {
   });
 
   it("keeps the button disabled below the minimum amount", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fill(/requested amount/i, "0.0001");
     fill(/your payout address/i, ADDRESS);
     await flush();
@@ -64,7 +68,7 @@ describe("GetPaid", () => {
   });
 
   it("needs a title for an invoice", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fireEvent.click(screen.getByRole("tab", { name: "PayLink Invoice" }));
     fill(/requested amount/i, "0.5");
     fill(/your payout address/i, ADDRESS);
@@ -79,14 +83,14 @@ describe("GetPaid", () => {
   });
 
   it("warns about transparent addresses", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fill(/your payout address/i, "t1" + "a".repeat(30));
     await flush();
     expect(screen.getByText(/transparent address: the amount and your address will be visible/i)).toBeInTheDocument();
   });
 
   it("rejects an invalid X handle and remembers a valid one", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fill(/who should pay/i, "bad handle");
     expect(screen.getByText(/letters, numbers and underscores/i)).toBeInTheDocument();
     fill(/who should pay/i, "@zooko");
@@ -103,7 +107,7 @@ describe("GetPaid", () => {
   });
 
   it("shares a short post without the link when the full message is too long", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fill(/who should pay/i, "@zooko");
     fill(/requested amount/i, "0.1");
     fill(/your payout address/i, "u1" + "z".repeat(260));
@@ -119,7 +123,7 @@ describe("GetPaid", () => {
   });
 
   it("shares the full message with the link when it fits", async () => {
-    render(<GetPaid />);
+    renderGetPaid();
     fill(/requested amount/i, "0.1");
     fill(/your payout address/i, ADDRESS);
     await flush();

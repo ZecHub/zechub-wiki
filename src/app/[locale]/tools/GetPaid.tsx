@@ -1,9 +1,21 @@
 "use client";
 
-import { QRCodeSVG } from "qrcode.react";
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import { ExternalLink } from "lucide-react";
-import { detectZcashNetwork, type ZcashNetwork } from "./helper";
+import {
+  detectZcashNetwork,
+  type ZcashNetwork,
+  validateZcashAddress,
+} from "./helper";
+import PaymentQRCode from "./PaymentQRCode";
 import {
   AMOUNT_PRESETS,
   MIN_AMOUNT_ZEC,
@@ -21,7 +33,7 @@ import {
   postLength,
   utf8Length,
 } from "./helper/getPaid";
-import { useWasm } from "./hooks/useWasm";
+import type { ZaddrModuleAny } from "./hooks/useWasm";
 import WasmInitStatus from "./WasmInitStatus";
 import {
   MAX_MEMO_BYTES,
@@ -38,6 +50,12 @@ import {
 // this browser so you can pick them again.
 
 type Mode = "request" | "invoice";
+
+interface GetPaidProps {
+  wasmError: string | null;
+  wasmMmoduleRef: MutableRefObject<ZaddrModuleAny | null>;
+  wasmReady: boolean;
+}
 
 type AddressState =
   | { status: "idle" }
@@ -102,9 +120,11 @@ async function downloadQrPng(svg: SVGSVGElement, filename: string): Promise<void
   }
 }
 
-export default function GetPaid() {
-  const { wasmError, wasmMmoduleRef, wasmReady } = useWasm();
-
+export default function GetPaid({
+  wasmError,
+  wasmMmoduleRef,
+  wasmReady,
+}: GetPaidProps) {
   const [mode, setMode] = useState<Mode>("request");
   const [amount, setAmount] = useState("");
   const [address, setAddress] = useState("");
@@ -141,14 +161,14 @@ export default function GetPaid() {
     const value = deferredAddress.trim();
     const mod = wasmMmoduleRef.current;
     if (!value || !wasmReady || !mod) return { status: "idle" };
-    try {
-      const isValid = mod.isZcashAddressValid ?? mod.is_valid_zcash_address;
-      if (!isValid) return { status: "invalid", error: "The address validator is not available." };
-      if (!isValid(value)) return { status: "invalid", error: "This is not a valid Zcash address." };
-      return { status: "valid", network: detectZcashNetwork(value) };
-    } catch (err) {
-      return { status: "invalid", error: err instanceof Error ? err.message : "The address could not be checked." };
+    const result = validateZcashAddress(value, mod);
+    if (!result.valid) {
+      return {
+        status: "invalid",
+        error: result.error ?? "The address could not be checked.",
+      };
     }
+    return { status: "valid", network: detectZcashNetwork(value) };
   }, [deferredAddress, wasmReady, wasmMmoduleRef]);
 
   const text = (mode === "request" ? requestNote : invoiceTitle).trim();
@@ -595,7 +615,11 @@ function CreatedView({ created, copied, shareText, onCopy, onEdit, onDone }: Cre
 
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
         <div ref={qrBoxRef} className="shrink-0 rounded-xl bg-white p-3">
-          <QRCodeSVG value={created.uri} size={176} level="M" aria-label="QR code of the payment link" />
+          <PaymentQRCode
+            value={created.uri}
+            size={176}
+            ariaLabel="QR code of the payment link"
+          />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500 dark:text-[#7a8a9e]">Payment link</div>
