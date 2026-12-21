@@ -36,4 +36,11 @@ describe("DAO treasury units", () => {
     expect(tokenName("AEVMOS")).toBe("EVMOS");
     expect(tokenName("JUNO")).toBe("JUNO");
   });
+
+  it("reads the dataset's UATOM as ATOM with 6 decimals", () => {
+    expect(decimalsFor("UATOM")).toBe(6);
+    // Live balance: 3,650,000 uatom.
+    expect(toUnits("UATOM", "3650000")).toBe(3.65);
+    expect(tokenName("UATOM")).toBe("ATOM");
+  });
 });
