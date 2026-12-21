@@ -59,7 +59,7 @@ In Bitcoin-style chains, each block header contains the hash of the previous blo
 
 ### Proof of work: Equihash
 
-Zcash mining uses Equihash, a memory-hard proof-of-work algorithm built on the generalized birthday problem. See [Equihash: Asymmetric Proof-of-Work Based on the Generalized Birthday Problem](https://eprint.iacr.org/2015/946).
+Zcash mining uses Equihash, a memory-hard proof-of-work algorithm built on the generalized birthday problem. See [Equihash](/zcash-tech/equihash) for how the puzzle works and how Zcash uses it. See [Equihash: Asymmetric Proof-of-Work Based on the Generalized Birthday Problem](https://eprint.iacr.org/2015/946).
 
 ## Further reading
 
