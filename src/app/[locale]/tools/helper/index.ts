@@ -1,4 +1,37 @@
+import type { ZaddrModuleAny } from "../hooks/useWasm";
+
 export type ZcashNetwork = "mainnet" | "testnet" | "unknown";
+
+export interface ZcashAddressValidation {
+  valid: boolean;
+  error?: string;
+  addressType?: string;
+}
+
+export function validateZcashAddress(
+  address: string,
+  module: ZaddrModuleAny,
+): ZcashAddressValidation {
+  const validate =
+    module.isZcashAddressValid ?? module.is_valid_zcash_address;
+  if (!validate) {
+    return { valid: false, error: "WASM validation functions missing" };
+  }
+
+  try {
+    if (!validate(address)) {
+      return { valid: false, error: "Not a valid Zcash address" };
+    }
+
+    const getType = module.getZcashAddressType ?? module.get_zcash_address_type;
+    return { valid: true, addressType: getType?.(address) };
+  } catch (error) {
+    return {
+      valid: false,
+      error: error instanceof Error ? error.message : "Validation failed",
+    };
+  }
+}
 
 export function detectZcashNetwork(addr: string): ZcashNetwork {
   if (!addr) return "unknown";
