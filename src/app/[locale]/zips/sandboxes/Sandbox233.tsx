@@ -53,7 +53,7 @@ const SCENARIOS: Scenario[] = [
 const ISSUED_NOW = ISSUED_NOW_ZEC;
 const MAX_MONEY = MAX_MONEY_ZEC;
 const REMAINING = MAX_MONEY - ISSUED_NOW;
-// Approximate annual issuance at post-NU6 subsidy: 1.5625 ZEC × 420,480 blocks ≈ 657k ZEC/yr
+// Approximate annual issuance at post-NU7 subsidy: 0.52083333 ZEC × 1,261,440 blocks ≈ 657k ZEC/yr
 const ANNUAL_ISSUANCE_NOW = 657_000;
 
 export default function Sandbox233() {
