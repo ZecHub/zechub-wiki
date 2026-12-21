@@ -221,6 +221,7 @@ export default function GetPaid({
   const transparent = addressValid && isTransparentAddress(trimmedAddress);
   const memoFits = text !== "" && utf8Length(text) <= MAX_MEMO_BYTES;
   const memo = includeMemo && shielded && memoFits ? text : undefined;
+  const message = memo ? undefined : text || undefined;
 
   const zipCheck =
     addressValid && normalizedAmount !== null
@@ -228,7 +229,7 @@ export default function GetPaid({
           address: trimmedAddress,
           amount: normalizedAmount,
           memo,
-          message: text || undefined,
+          message,
         })
       : null;
 
@@ -265,7 +266,7 @@ export default function GetPaid({
         {
           address: trimmedAddress,
           amount: normalizedAmount,
-          message: text || undefined,
+          message,
           memo,
         },
       ]);
@@ -290,6 +291,7 @@ export default function GetPaid({
     addressState,
     canCreate,
     memo,
+    message,
     mode,
     normalizedAmount,
     normalizedHandle,
@@ -551,10 +553,17 @@ export default function GetPaid({
                   className="mt-0.5 h-4 w-4 accent-[#F4B728]"
                 />
                 <span>
-                  Also add the {mode === "request" ? "note" : "title"} as an encrypted memo, so you can match the payment when it arrives.
+                  {includeMemo && memoFits
+                    ? "Note will be sent privately in the memo."
+                    : "Note will be public in the payment link."}
                   {!memoFits && <span className="block text-xs text-red-600 dark:text-red-400">Too long for a memo.</span>}
                 </span>
               </label>
+            )}
+            {!shielded && text !== "" && addressValid && (
+              <p className={HINT_CLASS}>
+                Note will be public in the payment link.
+              </p>
             )}
 
             {createError && <p className={ERROR_CLASS}>{createError}</p>}

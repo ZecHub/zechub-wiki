@@ -51,9 +51,27 @@ describe("GetPaid", () => {
     expect(create).toBeEnabled();
     fireEvent.click(create);
     expect(screen.getByText("Request link ready")).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(`zcash:${ADDRESS}\\?amount=0.1`))).toBeInTheDocument();
+    const paymentLink = screen.getByText(new RegExp(`zcash:${ADDRESS}\\?amount=0.1`));
+    expect(paymentLink).toHaveTextContent("&memo=X");
+    expect(paymentLink).not.toHaveTextContent("&message=");
     expect(screen.getByRole("link", { name: "Open in wallet" })).toHaveAttribute("href", expect.stringContaining("zcash:u1"));
     expect(document.querySelector("svg[aria-label='QR code of the payment link']")).not.toBeNull();
+  });
+
+  it("uses a public message when a shielded recipient opts out of the memo", async () => {
+    renderGetPaid();
+    fireEvent.click(screen.getByRole("button", { name: "0.1 ZEC" }));
+    fill(/your payout address/i, ADDRESS);
+    await flush();
+    fill(/reason \/ note/i, "design work");
+    fireEvent.click(screen.getByRole("checkbox"));
+
+    expect(screen.getByText("Note will be public in the payment link.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Create request link" }));
+
+    const paymentLink = screen.getByText(new RegExp(`zcash:${ADDRESS}\\?amount=0.1`));
+    expect(paymentLink).toHaveTextContent("&message=design%20work");
+    expect(paymentLink).not.toHaveTextContent("&memo=X");
   });
 
   it("keeps the button disabled below the minimum amount", async () => {
@@ -82,9 +100,18 @@ describe("GetPaid", () => {
 
   it("warns about transparent addresses", async () => {
     renderGetPaid();
-    fill(/your payout address/i, "t1" + "a".repeat(30));
+    const transparentAddress = "t1" + "a".repeat(30);
+    fill(/requested amount/i, "0.1");
+    fill(/your payout address/i, transparentAddress);
     await flush();
+    fill(/reason \/ note/i, "design work");
+    expect(screen.getByText("Note will be public in the payment link.")).toBeInTheDocument();
     expect(screen.getByText(/transparent address: the amount and your address will be visible/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Create request link" }));
+
+    const paymentLink = screen.getByText(new RegExp(`zcash:${transparentAddress}\\?amount=0.1`));
+    expect(paymentLink).toHaveTextContent("&message=design%20work");
+    expect(paymentLink).not.toHaveTextContent("&memo=X");
   });
 
   it("rejects an invalid X handle and remembers a valid one", async () => {
