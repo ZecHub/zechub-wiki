@@ -37,6 +37,10 @@ Zcash Labs pays up front from its own capital, so a team does not have to wait f
 - **ZcashToCash** ([zcashto.cash](https://zcashto.cash)) is a service for converting ZEC to fiat through peer-to-peer trades. Zcash Labs invested USD 5,000 in it as a proof of concept. When asked about its low volume, Zcash Labs said the money was meant for early traction and that more funding would depend on usage.
 - **Ledger.** In September 2026 AMBCrypto reported that Zcash Labs committed USD 80,000 to help Ledger integrate Ironwood, so that users can keep their own ZEC with Ledger's hardware wallets. See [Ledger shielded ZEC](/guides/ledger-shielded-zec) for the state of that support.
 
+## Developer tools
+
+Zcash Labs also publishes open-source developer tooling on **[GitHub](https://github.com/zcashlabs)**. This includes **zcash.js**, a TypeScript/JavaScript SDK (see the [Zcash JS Developer Guide](/guides/zcash-js)); **Thus Spoke Zakura**, a disposable Regtest environment with a node, light wallet server, dashboard and faucet (see [Thus Spoke Zakura on Akash](/guides/thus-spoke-zakura-akash)); and **zcash-skills**, a set of agent skills that give AI coding agents current knowledge of Zcash's protocol, libraries and tools (see [Zcash Agent Skills](/guides/zcash-agent-skills)).
+
 ## Questions raised by the community
 
 The forum thread under the announcement raised questions that readers should know about:
