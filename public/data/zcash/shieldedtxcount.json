@@ -6039,5 +6039,26 @@
     "orchard": 29,
     "ironwood": 2152,
     "timestamp": "12/19/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 22,
+    "orchard": 43,
+    "ironwood": 2032,
+    "timestamp": "12/20/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 16,
+    "orchard": 39,
+    "ironwood": 1998,
+    "timestamp": "12/20/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 13,
+    "orchard": 29,
+    "ironwood": 2839,
+    "timestamp": "12/21/2026"
   }
 ]

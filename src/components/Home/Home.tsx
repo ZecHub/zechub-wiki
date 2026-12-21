@@ -435,17 +435,22 @@ const Home = () => {
         />
         <div className={`${wrap} relative py-10 text-center md:py-16`}>
           <Image
-            src={
-              dark
-                ? "/hero-dark-transparent.png"
-                : "/hero-white-transparent.png"
-            }
+            src="/hero-white-transparent.png"
             alt="ZecHub"
             width={1504}
             height={424}
             priority
             unoptimized
-            className="mx-auto mb-8 h-auto w-full max-w-2xl"
+            className="mx-auto mb-8 h-auto w-full max-w-2xl block dark:hidden"
+          />
+          <Image
+            src="/hero-dark-transparent.png"
+            alt="ZecHub"
+            width={1504}
+            height={424}
+            priority
+            unoptimized
+            className="mx-auto mb-8 h-auto w-full max-w-2xl hidden dark:block"
           />
           <h1 className="sr-only">ZecHub</h1>
           <p className="mx-auto max-w-xl text-lg text-slate-700 dark:text-slate-200 md:text-xl">

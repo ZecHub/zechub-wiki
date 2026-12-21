@@ -29,7 +29,7 @@ Use private, shielded ZEC from inside MetaMask. The Zcash Snap, built by ChainSa
 
 ## 1. Install the Zcash Snap
 
-1. Open the [MetaMask Snaps Directory](https://snaps.metamask.io/snap/npm/chainsafe/webzjs-zcash-snap/).
+1. Open the [MetaMask Snaps Directory](https://snaps.metamask.io/snap/npm/zcashcommunitygrants/webzjs-zcash-snap/).
 2. Find **Zcash Shielded Wallet** (also listed as **WebZjs Zcash Snap**) published by ChainSafe.
 3. Click **Add to MetaMask**.
 4. Review and approve the permissions: **Manage Zcash accounts** and **Store data on your device**.

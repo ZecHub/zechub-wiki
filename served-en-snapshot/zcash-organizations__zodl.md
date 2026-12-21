@@ -44,6 +44,7 @@ Zodl is a self-custodial mobile wallet for private Zcash payments, available for
 
 - It supports the Keystone hardware wallet. See [Keystone with Zodl](/guides/keystone-zashi).
 - It has a Tor setting under Advanced Settings. See [Tor and I2P](/privacy-tools/tor-and-i2p).
+- Since Android 3.20.0, wallet server requests go through an [Oblivious HTTP](/zcash-tech/oblivious-http) relay by default, so ZODL's servers don't see your IP address.
 - For how it compares with other wallets, see the [wallets list](/wallets).
 
 Check the wallet's own site and release notes for its current feature list, because features change often.

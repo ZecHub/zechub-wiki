@@ -172,6 +172,31 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
 });
 
+test("the legacy Get Paid URL opens Get Paid mode inside Payment Request", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=get-paid`, { waitUntil: "domcontentloaded" });
+  await expect(heading(page)).toHaveText("Payment Request Builder");
+  await expect(
+    page.getByRole("group", { name: "Payment request mode" }).getByRole("button", { name: "Get Paid" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#get-paid-tab-request")).toHaveAttribute("aria-selected", "true");
+  await expect(async () => {
+    await page.locator("#get-paid-tab-invoice").click();
+    await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
+  }).toPass({ timeout: 30_000 });
+  await expect(page.locator("#get-paid-title")).toBeVisible();
+});
+
+test("Payment Request defaults to Advanced and can switch to Get Paid", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=payment-request`, { waitUntil: "domcontentloaded" });
+  const modes = page.getByRole("group", { name: "Payment request mode" });
+  await expect(modes.getByRole("button", { name: "Advanced" })).toHaveAttribute("aria-pressed", "true");
+  await expect(async () => {
+    await modes.getByRole("button", { name: "Get Paid" }).click();
+    await expect(modes.getByRole("button", { name: "Get Paid" })).toHaveAttribute("aria-pressed", "true");
+  }).toPass({ timeout: 30_000 });
+  await expect(page.locator("#get-paid-tab-request")).toBeVisible();
+});
+
 test("the URI inspector reads a payment link from the url", async ({ page }) => {
   const uri =
     "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789";

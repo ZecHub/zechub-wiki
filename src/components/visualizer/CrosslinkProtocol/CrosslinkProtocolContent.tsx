@@ -38,7 +38,7 @@ export const STAGES: StageConfig[] = [
     id: "pow-layer",
     title: "The PoW Layer",
     subtitle: "Step 3 · Best-effort chain",
-    description: "Equihash miners continue producing blocks every ~75 seconds. This is the 'best-effort' chain: fast, censorship-resistant, but reversible.",
+    description: "Equihash miners continue producing blocks every ~25 seconds. This is the 'best-effort' chain: fast, censorship-resistant, but reversible.",
     icon: Pickaxe,
   },
   {
@@ -463,7 +463,7 @@ export const PowLayerStage = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-sm text-zinc-400 leading-relaxed"
       >
-        The PoW layer is unchanged from today's Zcash. Equihash miners burn energy hunting for a hash below the network target, averaging one block every <span className="text-amber-300 font-mono">~75 sec</span>.
+        The PoW layer is unchanged from today's Zcash. Equihash miners burn energy hunting for a hash below the network target, averaging one block every <span className="text-amber-300 font-mono">~25 sec</span>.
       </motion.p>
 
       {/* Miner card */}
@@ -541,7 +541,7 @@ export const PowLayerStage = () => {
       {/* Properties */}
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "Fast", value: "~75s", color: "text-amber-400", icon: Zap },
+          { label: "Fast", value: "~25s", color: "text-amber-400", icon: Zap },
           { label: "Open", value: "anyone mines", color: "text-amber-400", icon: Cpu },
           { label: "Reversible", value: "until BFT", color: "text-red-400", icon: Unlock },
         ].map((p) => (

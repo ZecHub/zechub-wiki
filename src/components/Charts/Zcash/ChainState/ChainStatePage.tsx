@@ -22,8 +22,8 @@ type Day = {
   expiry: { total: number; zero: number; nonzero: number; pre_overwinter: number; zero_fraction: number };
   counts: { blocks: number; txs: number };
   shielded: { sapling_spends: number; sapling_outputs: number; orchard_actions: number; ironwood_actions: number; sprout_joinsplits: number; sprout_vpub_old?: number; sprout_vpub_new?: number; sapling_value_balance?: number; orchard_value_balance?: number; ironwood_value_balance?: number; nsm_value_balance?: number };
-  types: { v1: number; v2: number; v3: number; v4: number; v5: number; v6: number; other: number; coinbase: number; user: number; fully_shielded: number; mixed: number; transparent_only: number; shielded_coinbase?: number; transparent_coinbase?: number };
-  addresses: { unique_receivers: number; total_receiving_outputs: number };
+  types: { v1: number; v2: number; v3: number; v4: number; v5: number; v6: number; v7?: number; other: number; coinbase: number; user: number; fully_shielded: number; mixed: number; transparent_only: number; shielded_coinbase?: number; transparent_coinbase?: number };
+  addresses: { unique_receivers: number; total_receiving_outputs: number; pq_inputs?: number; pq_outputs?: number };
   anchors?: { sapling: number; orchard: number; ironwood: number };
   trees?: { sapling: number; orchard: number; ironwood: number; sprout: number };
   blocks: { blocks: number; total_txs: number; avg_txs_per_block: number; max_txs_per_block: number; total_tx_bytes?: number };
@@ -47,6 +47,7 @@ type TipPools = {
   ironwood: number;
   deferred: number;
   nsm: number;
+  fdldf?: number;
 };
 type Results = {
   expiry: Day["expiry"] & { delta_histogram: Record<string, number> };
@@ -76,8 +77,8 @@ const CHARTS = [
   { id: "types", label: "Tx type mix", keys: ["fully_shielded", "mixed", "transparent_only"], group: "types" },
   { id: "coinbase", label: "Coinbase vs user", keys: ["coinbase", "user"], group: "types" },
   { id: "shielded_cb", label: "Shielded coinbases", keys: ["shielded_coinbase", "transparent_coinbase"], group: "types" },
-  { id: "versions", label: "Version mix", keys: ["v1", "v2", "v3", "v4", "v5", "v6", "other"], group: "types" },
-  { id: "addresses", label: "Addresses", keys: ["unique_receivers", "receiving_outputs"], group: "addresses" },
+  { id: "versions", label: "Version mix", keys: ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "other"], group: "types" },
+  { id: "addresses", label: "Addresses", keys: ["unique_receivers", "receiving_outputs", "pq_inputs", "pq_outputs"], group: "addresses" },
   { id: "blocks", label: "Block fullness", keys: ["avg_txs", "max_txs"], group: "counts" },
   { id: "expiry", label: "Expiry", keys: ["zero_expiry", "nonzero_expiry", "pre_overwinter"], group: "expiry" },
   { id: "expiry_delta", label: "Expiry delta (top 30 + other)", keys: [], group: "expiry" },
@@ -107,11 +108,11 @@ const INFO: Record<string, { title: string; body: string }> = {
   },
   versions: {
     title: "Version mix",
-    body: "Transaction format versions. v4 is Sapling-era, v5 is Orchard, v6 is Ironwood (NU6.3+). v1–v3 are legacy. “Other” is anything outside 1–6 (should be near zero after the v6 fix).",
+    body: "Transaction format versions. v4 is Sapling-era, v5 is Orchard, v6 is Ironwood (NU6.3+), v7 is the NU8 format (explicit fees and post-quantum transparent). v1–v3 are legacy. “Other” is anything outside 1–7.",
   },
   addresses: {
     title: "Addresses",
-    body: "Unique transparent receivers and total receiving outputs per window. This only sees transparent activity. Shielded recipients are not visible.",
+    body: "Unique transparent receivers and total receiving outputs per window, plus post-quantum transparent inputs and outputs (NU8, Bonsai). Shielded recipients are not visible.",
   },
   blocks: {
     title: "Block fullness",
@@ -180,12 +181,15 @@ const COLORS: Record<string, string> = {
   v4: "#3b82f6",
   v5: "#10b981",
   v6: "#f97316",
+  v7: "#a855f7",
   coinbase: "#fbbf24",
   user: "#60a5fa",
   shielded_coinbase: "#06b6d4",
   transparent_coinbase: "#94a3b8",
   unique_receivers: "#06b6d4",
   receiving_outputs: "#8b5cf6",
+  pq_inputs: "#c084fc",
+  pq_outputs: "#e879f9",
   avg_txs: "#10b981",
   max_txs: "#ef4444",
   zero_expiry: "#64748b",
@@ -240,9 +244,21 @@ export default function ChainStatePage() {
       .then(setData)
       .catch(console.error);
   }, []);
-  // zoom bounds derived from data when present
-  const zoomStart = data?.per_day?.length ? data.per_day[0].start : zoomStartState;
-  const zoomEnd = data?.per_day?.length ? data.per_day[data.per_day.length - 1].end : zoomEndState;
+  // The zoom is derived during render, so it needs no effect: start from the
+  // full data range, follow the user's zoom once they pick one, and keep it
+  // inside the chart's range. NSM only covers the windows since NU7; a zoom
+  // chosen on another chart can lie before NU7, which would leave the NSM
+  // chart empty and its range handles off the track.
+  const perDay = data?.per_day;
+  const firstNsmDay = chartId === "nsm" ? perDay?.find((d) => d.end >= NU7_HEIGHT) : undefined;
+  const boundStart = perDay?.length ? (firstNsmDay ?? perDay[0]).start : 0;
+  const boundEnd = perDay?.length ? perDay[perDay.length - 1].end : 0;
+  const zoomPicked = zoomStartState !== 0 || zoomEndState !== 0;
+  const clampedStart = Math.max(zoomStartState, boundStart);
+  const clampedEnd = Math.min(zoomEndState, boundEnd);
+  const zoomFits = zoomPicked && clampedStart < clampedEnd;
+  const zoomStart = zoomFits ? clampedStart : boundStart;
+  const zoomEnd = zoomFits ? clampedEnd : boundEnd;
   // logScale forced off for certain charts — derive it
   const logScale = (chartId === "shielded_cb" || chartId === "nsm") ? false : logScaleState;
   // Once per dataset: the histogram is large enough that ranking it on every
@@ -251,19 +267,6 @@ export default function ChainStatePage() {
     () => topExpiryDeltas(data?.expiry?.delta_histogram),
     [data],
   );
-  // NSM only covers the windows since NU7. A zoom chosen on another chart can
-  // lie before NU7, which would leave the NSM chart empty and its range
-  // handles off the track, so keep the zoom inside the NSM range.
-  useEffect(() => {
-    if (chartId !== "nsm" || !data?.per_day?.length) return;
-    const nsmDays = data.per_day.filter((d) => d.end >= NU7_HEIGHT);
-    if (!nsmDays.length) return;
-    const first = nsmDays[0].start;
-    const last = nsmDays[nsmDays.length - 1].end;
-    const start = Math.max(zoomStart, first);
-    const end = Math.min(zoomEnd, last);
-    // zoom clamp happens in the data-fetch handler
-  }, [chartId, data, zoomStart, zoomEnd]);
   if (!data) return <div className="p-4 text-slate-300">Loading chain stats…</div>;
   const days = chartId === "nsm"
     ? (data.per_day || []).filter((d) => d.end >= NU7_HEIGHT)
@@ -334,6 +337,7 @@ export default function ChainStatePage() {
     v4: n(d.types?.v4),
     v5: n(d.types?.v5),
     v6: n(d.types?.v6),
+    v7: n(d.types?.v7),
     other: n(d.types?.other),
     coinbase: n(d.types?.coinbase),
     user: n(d.types?.user),
@@ -341,6 +345,8 @@ export default function ChainStatePage() {
     transparent_coinbase: n(d.types?.transparent_coinbase),
     unique_receivers: n(d.addresses?.unique_receivers),
     receiving_outputs: n(d.addresses?.total_receiving_outputs),
+    pq_inputs: n(d.addresses?.pq_inputs),
+    pq_outputs: n(d.addresses?.pq_outputs),
     avg_txs: n(d.blocks?.avg_txs_per_block),
     max_txs: n(d.blocks?.max_txs_per_block),
     nonzero_lock: n(d.locktime?.nonzero),
@@ -714,7 +720,12 @@ export default function ChainStatePage() {
           <>
             <Stat label="NSM value balance (series sum)" value={(n(data.shielded.nsm_value_balance) / 1e8).toLocaleString(undefined, { maximumFractionDigits: 2 })} accent="#fbbf24" />
             {data.tip_pools && (
-              <Stat label="NSM tip (current)" value={(n(data.tip_pools.nsm) / 1e8).toLocaleString(undefined, { maximumFractionDigits: 2 })} accent="#fbbf24" />
+              <>
+                <Stat label="NSM tip (current)" value={(n(data.tip_pools.nsm) / 1e8).toLocaleString(undefined, { maximumFractionDigits: 2 })} accent="#fbbf24" />
+                {data.tip_pools.fdldf != null && (
+                  <Stat label="FDLDF lockbox" value={(n(data.tip_pools.fdldf) / 1e8).toLocaleString(undefined, { maximumFractionDigits: 2 })} accent="#a78bfa" />
+                )}
+              </>
             )}
           </>
         )}
@@ -726,6 +737,7 @@ export default function ChainStatePage() {
             <Stat label="v4" value={data.types.v4.toLocaleString()} accent="#60a5fa" />
             <Stat label="v5" value={data.types.v5.toLocaleString()} accent="#34d399" />
             <Stat label="v6" value={data.types.v6.toLocaleString()} accent="#fb923c" />
+            <Stat label="v7" value={n(data.types.v7).toLocaleString()} accent="#a855f7" />
             <Stat label="Other versions" value={data.types.other.toLocaleString()} accent="#fb923c" />
             <Stat label="Coinbase" value={data.types.coinbase.toLocaleString()} accent="#fbbf24" />
             <Stat label="User txs" value={data.types.user.toLocaleString()} accent="#60a5fa" />
@@ -750,6 +762,8 @@ export default function ChainStatePage() {
           <>
             <Stat label="Unique receivers" value={data.addresses.unique_receivers.toLocaleString()} accent="#22d3ee" />
             <Stat label="Receiving outputs" value={data.addresses.total_receiving_outputs.toLocaleString()} accent="#a78bfa" />
+            <Stat label="PQ inputs" value={n(data.addresses.pq_inputs).toLocaleString()} accent="#c084fc" />
+            <Stat label="PQ outputs" value={n(data.addresses.pq_outputs).toLocaleString()} accent="#e879f9" />
           </>
         )}
         {active.group === "locktime" && (

@@ -173,6 +173,7 @@ const TOOL_PARAM = "tool";
 const DEFAULT_TAB: TabId = TABS[0].id;
 
 function tabIdFromParam(requested: string | null): TabId {
+  if (requested === "get-paid") return "payment-request";
   return TABS.some((t) => t.id === requested)
     ? (requested as TabId)
     : DEFAULT_TAB;

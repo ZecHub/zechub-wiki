@@ -47,4 +47,6 @@ jobs:
       - name: Install pinned tsx (devDependency, no full install)
         run: npm install --no-save tsx@4.23.15
       - name: Regenerate snapshot and verify it is current
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx tsx scripts/gen-served-en-snapshot.mjs --check

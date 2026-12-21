@@ -14,6 +14,7 @@ import { ChevronDown, Landmark, Coins } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import SheetTreasuryTab from "@/components/Charts/SheetTreasuryTab";
 import { formatUnits, toUnits, tokenName } from "@/lib/daoTreasuryUnits";
+import { DAO_COINGECKO_IDS, DAO_PRICE_IDS } from "@/lib/chart/coingeckoDaoIds";
 
 // ─── DAO Treasury (existing) ──────────────────────────────────────────────────
 
@@ -37,7 +38,7 @@ interface TreasuryData {
 
 const DEFAULT_COINS = [
   { ticker: "JUNO", display: "JUNO", icon: "/Logo/juno.png" },
-  { ticker: "ATOM", display: "ATOM", icon: "/Logo/atom.png" },
+  { ticker: "UATOM", display: "ATOM", icon: "/Logo/atom.png" },
   { ticker: "OSMO", display: "OSMO", icon: "/Logo/osmo.png" },
   { ticker: "PENUMBRA", display: "UM", icon: "/Logo/um.png" },
   {
@@ -49,6 +50,38 @@ const DEFAULT_COINS = [
 
 const PIE_COLORS = ["#3b82f6", "#22c55e", "#eab308", "#ef4444", "#a855f7"];
 
+// USD prices through the site's own proxy, never from the browser to CoinGecko.
+const PRICES_URL = `/api/prices/simple?ids=${DAO_PRICE_IDS}&vs_currencies=usd&include_last_updated_at=true`;
+// CoinGecko refreshes listed coins every few minutes but keeps serving the
+// last price of a coin it stopped tracking (in December 2026, Penumbra's and
+// Namada's prices were last updated in September). A price more than this
+// behind the newest one in the same reply is old: the coin keeps its share at
+// that price, and the legend dates it.
+const MAX_PRICE_LAG_S = 24 * 60 * 60;
+
+type CoinGeckoQuote = { usd?: unknown; last_updated_at?: unknown };
+// `oldSince` (ms) is set only for a price CoinGecko stopped updating.
+type Price = { usd: number; oldSince?: number };
+
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+// "26 Sep 2026", in UTC so every visitor sees the same date.
+const formatDay = (ms: number) => {
+  const d = new Date(ms);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+
+// "NAM", "NAM and UM", "AKT, NAM and UM".
+const listNames = (names: string[]) =>
+  names.length > 1
+    ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`
+    : names.join("");
+
+const formatUsd = (value: number) =>
+  `$${value.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
 function DaoTreasuryTab() {
   const [data, setData] = useState<TreasuryData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -56,6 +89,8 @@ function DaoTreasuryTab() {
   const [legendOpen, setLegendOpen] = useState(false);
   const [junoOpen, setJunoOpen] = useState(false);
   const [osmoOpen, setOsmoOpen] = useState(false);
+  // USD price per dataset ticker; undefined while loading, null on failure.
+  const [prices, setPrices] = useState<Record<string, Price> | null>();
 
   useEffect(() => {
     fetch("/data/juno/ZecHub_Treasury.json")
@@ -66,6 +101,50 @@ function DaoTreasuryTab() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    fetch(PRICES_URL)
+      .then((r) => {
+        if (!r.ok) throw new Error(`prices ${r.status}`);
+        return r.json();
+      })
+      .then((json: Record<string, CoinGeckoQuote | null | undefined>) => {
+        if (typeof json !== "object" || json === null || Array.isArray(json))
+          throw new Error("prices: not an object");
+        const quotes: [string, number, number | undefined][] = [];
+        for (const [ticker, id] of Object.entries(DAO_COINGECKO_IDS)) {
+          const price = json[id]?.usd;
+          // A coin without a usable price is left unpriced; the rest still
+          // get shares.
+          if (typeof price !== "number" || !Number.isFinite(price) || price < 0)
+            continue;
+          const updated = json[id]?.last_updated_at;
+          quotes.push([
+            ticker,
+            price,
+            typeof updated === "number" && Number.isFinite(updated)
+              ? updated
+              : undefined,
+          ]);
+        }
+        if (!quotes.length) throw new Error("prices: none usable");
+        // Judged against the newest price in this reply, not the visitor's
+        // clock, which may be off. If every coin is frozen, the newest frozen
+        // price is the reference, so it (and any within a day of it) is not
+        // marked; acceptable, as there is nothing current to compare with.
+        const newest = Math.max(
+          ...quotes.map(([, , t]) => t ?? Number.NEGATIVE_INFINITY),
+        );
+        const usd: Record<string, Price> = {};
+        for (const [ticker, price, updated] of quotes)
+          usd[ticker] =
+            updated !== undefined && newest - updated > MAX_PRICE_LAG_S
+              ? { usd: price, oldSince: updated * 1000 }
+              : { usd: price };
+        setPrices(usd);
+      })
+      .catch(() => setPrices(null));
   }, []);
 
   const displayName = (ticker: string) => {
@@ -83,23 +162,47 @@ function DaoTreasuryTab() {
     return Array.from(tickers).sort();
   }, [data]);
 
-  const pieData = useMemo(() => {
-    if (!data || selectedAssets.size === 0) return [];
-    const totals: Record<string, number> = {};
-    [
-      ...data.treasury.juno_native_balances,
-      ...data.treasury.osmosis_native_balances,
-    ]
-      .filter((b) => selectedAssets.has(b.ticker))
-      .forEach((b) => {
-        const name = displayName(b.ticker);
-        // Whole tokens, not base units: assets differ in decimals.
-        totals[name] = (totals[name] || 0) + toUnits(b.ticker, b.amount);
-      });
-    return Object.entries(totals)
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value);
-  }, [data, selectedAssets]);
+  // Shares are by USD value: token counts of different coins have no common
+  // unit, so adding them up (as before) gave meaningless percentages.
+  const allocation = useMemo(() => {
+    const held: Record<
+      string,
+      { name: string; amount: number; usd: number; oldSince?: number }
+    > = {};
+    const unpriced = new Set<string>();
+    if (data) {
+      [
+        ...data.treasury.juno_native_balances,
+        ...data.treasury.osmosis_native_balances,
+      ]
+        .filter((b) => selectedAssets.has(b.ticker))
+        .forEach((b) => {
+          const name = displayName(b.ticker);
+          const price = prices?.[b.ticker];
+          if (prices && price === undefined) {
+            unpriced.add(name);
+            return;
+          }
+          // Whole tokens, not base units: assets differ in decimals.
+          const amount = toUnits(b.ticker, b.amount);
+          const h = (held[name] ??= { name, amount: 0, usd: 0 });
+          h.amount += amount;
+          h.usd += amount * (price?.usd ?? 0);
+          if (price?.oldSince !== undefined) h.oldSince = price.oldSince;
+        });
+    }
+    const holdings = Object.values(held);
+    const total = holdings.reduce((s, h) => s + h.usd, 0);
+    const slices =
+      prices && total > 0 ? holdings.sort((a, b) => b.usd - a.usd) : [];
+    return {
+      slices,
+      old: slices.filter((h) => h.oldSince !== undefined).map((h) => h.name),
+      amounts: [...holdings].sort((a, b) => a.name.localeCompare(b.name)),
+      unpriced: [...unpriced].sort(),
+      total,
+    };
+  }, [data, selectedAssets, prices]);
 
   const sortedJuno = useMemo(
     () =>
@@ -296,49 +399,98 @@ function DaoTreasuryTab() {
           <CardTitle>Selected Asset Allocation</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={pieData}
-                cx="50%"
-                cy="50%"
-                innerRadius={70}
-                outerRadius={130}
-                dataKey="value"
-                nameKey="name"
-              >
-                {pieData.map((_, i) => (
-                  <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip
-                formatter={(v) => (v ? formatUnits(Number(v)) : "0")}
-              />
-            </PieChart>
-          </ResponsiveContainer>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {pieData.map((item, i) => {
-              const total = pieData.reduce((s, d) => s + d.value, 0);
-              const pct = ((item.value / total) * 100).toFixed(1);
-              return (
-                <div
-                  key={i}
-                  className="flex items-center gap-3 bg-muted/40 px-4 py-3 rounded-xl"
-                >
+          {prices === undefined ? (
+            <p
+              role="status"
+              className="py-12 text-center text-sm text-muted-foreground"
+            >
+              Loading prices…
+            </p>
+          ) : prices === null ? (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {allocation.amounts.map((item) => (
                   <div
-                    className="w-3 h-3 rounded-full flex-shrink-0"
-                    style={{
-                      backgroundColor: PIE_COLORS[i % PIE_COLORS.length],
-                    }}
-                  />
-                  <div className="flex-1 text-sm font-medium">{item.name}</div>
-                  <div className="font-mono text-xs text-muted-foreground">
-                    {pct}% · {formatUnits(item.value)}
+                    key={item.name}
+                    className="flex items-center gap-3 bg-muted/40 px-4 py-3 rounded-xl"
+                  >
+                    <div className="flex-1 text-sm font-medium">
+                      {item.name}
+                    </div>
+                    <div className="font-mono text-xs text-muted-foreground">
+                      {formatUnits(item.amount)}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                ))}
+              </div>
+              <p role="status" className="mt-4 text-xs text-muted-foreground">
+                Shares need prices, which could not be loaded.
+              </p>
+            </>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie
+                    data={allocation.slices}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={70}
+                    outerRadius={130}
+                    dataKey="usd"
+                    nameKey="name"
+                  >
+                    {allocation.slices.map((_, i) => (
+                      <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip formatter={(v) => formatUsd(Number(v) || 0)} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {allocation.slices.map((item, i) => {
+                  const pct = ((item.usd / allocation.total) * 100).toFixed(1);
+                  return (
+                    <div
+                      key={i}
+                      className="flex items-center gap-3 bg-muted/40 px-4 py-3 rounded-xl"
+                    >
+                      <div
+                        className="w-3 h-3 rounded-full flex-shrink-0"
+                        style={{
+                          backgroundColor: PIE_COLORS[i % PIE_COLORS.length],
+                        }}
+                      />
+                      <div className="flex-1 text-sm font-medium">
+                        {item.name}
+                      </div>
+                      <div className="font-mono text-xs text-muted-foreground">
+                        {`${pct}% · ${formatUsd(item.usd)} · ${formatUnits(item.amount)} ${item.name}`}
+                        {item.oldSince !== undefined &&
+                          ` · price from ${formatDay(item.oldSince)}`}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {allocation.old.length > 0 && (
+                <p className="mt-4 text-xs text-muted-foreground">
+                  {allocation.old.length === 1
+                    ? `CoinGecko no longer updates the ${allocation.old[0]} price, so its share uses the last one.`
+                    : `CoinGecko no longer updates the ${listNames(allocation.old)} prices, so their shares use the last ones.`}
+                </p>
+              )}
+              {allocation.unpriced.length > 0 && (
+                <p className="mt-4 text-xs text-muted-foreground">
+                  {allocation.unpriced.length > 5
+                    ? `${allocation.unpriced.length} selected assets are not priced here and are left out of the shares.`
+                    : allocation.unpriced.length === 1
+                      ? `${allocation.unpriced[0]} is not priced here and is left out of the shares.`
+                      : `${listNames(allocation.unpriced)} are not priced here and are left out of the shares.`}
+                </p>
+              )}
+            </>
+          )}
         </CardContent>
       </Card>
     </div>

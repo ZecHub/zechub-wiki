@@ -8339,10 +8339,10 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "rejected",
           "votes": {
             "yes": "1",
-            "no": "7",
+            "no": "8",
             "abstain": "0"
           },
           "allow_revoting": true

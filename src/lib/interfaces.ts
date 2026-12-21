@@ -26,6 +26,14 @@ export const DESKTOP_INTERFACE_URL =
   process.env.NEXT_PUBLIC_DESKTOP_INTERFACE_URL ||
   "https://zechub-wiki-workspace.vercel.app";
 
+// Locales the desktop app serves under /<locale>. Any other locale opens the
+// English app instead of a 404 (Hausa is not there yet). Add a locale here once
+// the desktop app ships it.
+export const DESKTOP_INTERFACE_LOCALES: ReadonlySet<string> = new Set([
+  "it", "fr", "es", "de", "pt", "ar", "zh", "hi", "ru", "ja", "ko",
+  "tr", "uk", "sw", "yo", "ig", "ak", "ee", "id", "el", "fa",
+]);
+
 export const INTERFACES: readonly InterfaceOption[] = [
   {
     id: "classic",

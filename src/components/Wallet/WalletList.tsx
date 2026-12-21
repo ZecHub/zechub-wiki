@@ -1,5 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
@@ -224,7 +226,19 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     if (urlFiltersAppliedRef.current) return;
     urlFiltersAppliedRef.current = true;
 
-    // initial filters applied in the useState initializer
+    // Read the URL after mount, not in a useState initializer: the server has no
+    // location.search, so reading it during render would break hydration.
+    const initialFilters = parseWalletFilters(
+      window.location.search,
+      resolveFilterValue,
+    );
+    if (initialFilters.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveFilters((prev) =>
+        Array.from(new Set([...prev, ...initialFilters])),
+      );
+    }
+    setUrlFiltersApplied(true);
   }, [resolveFilterValue]);
 
   useEffect(() => {
@@ -259,6 +273,9 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     (t?.wallets?.activeCount ?? "{count} active").replace("{count}", String(count));
   const closeLabel = t?.wallets?.close ?? "Close";
   const clearAllLabel = t?.wallets?.clearAll ?? "Clear all";
+  const readViewLabel = t?.wallets?.readView ?? "Read view";
+  const noResultsLabel = t?.wallets?.noResults ?? "No wallets match these filters.";
+  const noResultsHint = t?.wallets?.noResultsHint ?? "Try removing a filter or clearing all to see more wallets.";
   const savedReviewMsg = t?.wallets?.savedReview ?? "We saved your review!";
   const errorGettingLikesMsgPrefix =
     t?.wallets?.errorGettingLikes ?? "Error getting likes:";
@@ -615,11 +632,31 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
 
           {/* Results - 3-column grid + correct tags format */}
           <section className="wl-results">
-            <div className="wl-results-meta">
-              <span className="wl-results-count">
+            <div className="wl-results-meta wl-results-toolbar">
+              <span className="wl-results-count" aria-live="polite">
                 {walletCountLabel(sortedWallets.length)}
               </span>
+              <Link href="/using-zcash/wallets" className="wl-btn-read">
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                {readViewLabel}
+              </Link>
             </div>
+
+            {sortedWallets.length === 0 && filteredDeprecated.length === 0 && (
+              <div className="wl-empty">
+                <p className="text-base font-medium text-slate-700 dark:text-slate-200">{noResultsLabel}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{noResultsHint}</p>
+                {activeFilters.length > 0 && (
+                  <button
+                    type="button"
+                    className="wl-btn mt-4"
+                    onClick={() => setActiveFilters([])}
+                  >
+                    {clearAllLabel}
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="wl-wallet-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {productionWallets.map((wallet) => renderWalletCard(wallet))}

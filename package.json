@@ -9,7 +9,7 @@
     "check:wallet-filters": "node scripts/check-wallet-filter-registry.mjs && node scripts/check-wallet-filter-info.mjs --strict",
     "generate:wallet-filter-registry": "node scripts/check-wallet-filter-registry.mjs --write",
     "mirror:images": "node scripts/mirror-content-images.mjs",
-    "predev": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs",
+    "predev": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs && node scripts/generate-latest-manifest.mjs",
     "dev": "node --max-old-space-size=4096 --experimental-require-module node_modules/next/dist/bin/next dev --turbo",
     "prebuild": "node scripts/copy-pdf-worker.mjs && node scripts/copy-zaddr-wasm.mjs && tsx scripts/generate-llms-txt.mjs && tsx scripts/generate-search-index.mjs && node scripts/generate-latest-manifest.mjs",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
@@ -128,7 +128,12 @@
     "postcss": "^8.5.10",
     "undici": ">=7.30.1",
     "image-size": ">=2.0.3",
-    "zod": ">=4.6.6"
+    "zod": ">=4.6.6",
+    "cross-spawn": ">=7.1.1",
+    "ws": ">=8.23.0",
+    "minimatch": ">=11.0.10",
+    "glob": ">=13.0.7",
+    "css-what": ">=8.1.0"
   },
   "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
   "license": "MIT"

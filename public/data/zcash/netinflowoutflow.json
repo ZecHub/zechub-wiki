@@ -652,5 +652,11 @@
     "Net Sapling Flow": "144.49600949",
     "Net Orchard Flow": "47430.31342863",
     "Net Ironwood Flow": "-48100.21270631"
+  },
+  {
+    "Date": "2026-12-20",
+    "Net Sapling Flow": "8773.51363498",
+    "Net Orchard Flow": "19414.60237319",
+    "Net Ironwood Flow": "-11144.93959055"
   }
 ]

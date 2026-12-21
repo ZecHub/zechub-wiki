@@ -41,6 +41,16 @@ const ZCGDashboard = dynamic(
 );
 
 type ViewType = "dashboard" | "price" | "proposals" | "zcg" | "youtube" | "codepulse";
+
+const ALLOWED_TABS: ViewType[] = [
+  "dashboard",
+  "price",
+  "proposals",
+  "zcg",
+  "youtube",
+  "codepulse",
+];
+
 type SubViewType = "top" | "latest";
 type ChannelType =
   | "ZecHub"
@@ -115,15 +125,6 @@ const Dashboard = ({
   const [channelSearchTerm, setChannelSearchTerm] = useState("");
   const [mobileTabOpen, setMobileTabOpen] = useState(false);
   const [loadingDashboard, setLoadingDashboard] = useState(true);
-
-  const allowedTabs: ViewType[] = [
-    "dashboard",
-    "price",
-    "proposals",
-    "zcg",
-    "youtube",
-    "codepulse",
-  ];
 
   // YouTube state variables
   const [zecSorted, setZecSorted] = useState<any>({ videos: [] });
@@ -216,7 +217,20 @@ const Dashboard = ({
     }
   };
 
-  // currentView is the useState above
+  // Read ?tab= after mount, not in a useState initializer: the server has no
+  // location.search, so reading it during render would break hydration.
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (!tab) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCurrentView("dashboard");
+      return;
+    }
+    if (ALLOWED_TABS.includes(tab as ViewType)) {
+      setCurrentView(tab as ViewType);
+    }
+  }, [pathname]);
+
   if (loadingDashboard) {
     return null;
     }

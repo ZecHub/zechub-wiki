@@ -38,6 +38,17 @@ const outDir = path.join(root, "served-en-snapshot");
 const OWNER = (process.env.OWNER ?? "ZecHub").trim();
 const REPO = (process.env.REPO ?? "zechub").trim();
 const BRANCH = (process.env.BRANCH ?? "main").trim();
+const TOKEN = process.env.GITHUB_TOKEN;
+
+function apiHeaders(extra = {}) {
+  const headers = {
+    "User-Agent": "served-en-snapshot",
+    Accept: "application/vnd.github+json",
+    ...extra,
+  };
+  if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
+  return headers;
+}
 
 // Ordered slug → [[file, fnName], …] extracted from src/app/[locale]/[...slug]/page.tsx.
 // Production applies EVERY matching rewrite in source order (some slugs compose
@@ -58,12 +69,7 @@ async function contentSha() {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, {
-        headers: {
-          "User-Agent": "served-en-snapshot",
-          Accept: "application/vnd.github+json",
-        },
-      });
+      const res = await fetch(url, { headers: apiHeaders() });
       if (res.status === 403 || res.status === 429) {
         const retryAfter = Number(res.headers.get("retry-after") ?? 0);
         if (retryAfter > 60) {
@@ -93,7 +99,7 @@ async function listAllSiteFiles() {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${sha}?recursive=1`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { "User-Agent": "served-en-snapshot" } });
+      const res = await fetch(url, { headers: apiHeaders() });
       if (res.ok) {
         const d = await res.json();
         if (d.truncated) {
@@ -217,70 +223,70 @@ for (const [slug, stages] of Object.entries(OVERRIDES)) {
 }
 
 // Override-slug-map completeness: every override slug must exist in the
-  // content repo's translation/override-slug-map.json, or detect-staleness
-  // silently compares that page's translations against RAW English while the
-  // wiki serves a rewrite (found 2026-12-17: 11 pages, incl. NU8 + Wallets).
-  // Runs in both modes; CI failures point the PR author at the map file.
-  // Failure semantics (per Codex/Astra dual review): deterministic errors are
-  // hard failures — 404 means the map moved/renamed and skipping would leave
-  // every future override drift-blind; parse/shape errors mean a broken map.
-  // Only transient transport trouble (5xx/429/network after retries) degrades
-  // to a warning. Throws inside the retry loop are retried, not fatal.
-  let hardReason = null;
-  if (process.env.SKIP_MAP_CHECK !== "1") {
-    const mapUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${pinnedSha ?? (await contentSha())}/translation/override-slug-map.json`;
-    let res = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        res = await fetch(mapUrl, { headers: { "User-Agent": "served-en-snapshot" } });
-      } catch (e) {
-        console.error(`  ${e.message} for translation/override-slug-map.json (attempt ${attempt + 1})`);
-      }
-      if (res?.ok) break;
-      if (res?.status === 404) {
-        hardReason = `translation/override-slug-map.json not found at ${OWNER}/${REPO}@${String(pinnedSha).slice(0, 12)} — the map moved or was renamed; overrides are drift-blind until restored`;
-        break;
-      }
-      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+// content repo's translation/override-slug-map.json, or detect-staleness
+// silently compares that page's translations against RAW English while the
+// wiki serves a rewrite (found 2026-12-17: 11 pages, incl. NU8 + Wallets).
+// Runs in both modes; CI failures point the PR author at the map file.
+// Failure semantics (per Codex/Astra dual review): deterministic errors are
+// hard failures — 404 means the map moved/renamed and skipping would leave
+// every future override drift-blind; parse/shape errors mean a broken map.
+// Only transient transport trouble (5xx/429/network after retries) degrades
+// to a warning. Throws inside the retry loop are retried, not fatal.
+let hardReason = null;
+if (process.env.SKIP_MAP_CHECK !== "1") {
+  const mapUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${pinnedSha ?? (await contentSha())}/translation/override-slug-map.json`;
+  let res = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      res = await fetch(mapUrl, { headers: { "User-Agent": "served-en-snapshot" } });
+    } catch (e) {
+      console.error(`  ${e.message} for translation/override-slug-map.json (attempt ${attempt + 1})`);
     }
-    if (!hardReason && res?.ok) {
-      try {
-        const parsed = JSON.parse(await res.text());
-        if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-          hardReason = `translation/override-slug-map.json at ${String(pinnedSha).slice(0, 12)} is ${parsed === null ? "null" : Array.isArray(parsed) ? "an array" : typeof parsed}, not a path→entry object`;
-        } else {
-          const mapped = new Set();
-          for (const [k, v] of Object.entries(parsed)) {
-            if (typeof v === "string") mapped.add(v);
-            else if (v && typeof v === "object" && !Array.isArray(v) && typeof v.slug === "string") mapped.add(v.slug);
-            else hardReason ??= `translation/override-slug-map.json: unexpected entry for "${k}" (${JSON.stringify(v)})`;
-          }
-          if (!hardReason) {
-            const unmapped = Object.keys(OVERRIDES).filter((s) => !mapped.has(s));
-            if (unmapped.length) {
-              console.error(
-                `override-slug-map incomplete: ${unmapped.length} manifest slug(s) absent from ZecHub/zechub translation/override-slug-map.json:\n  ${unmapped.join("\n  ")}`,
-              );
-              console.error(`Fix: add entries mapping each site/ path (e.g. "${unmapped[0]}" → its served slug) in a content-repo PR, or mark { identity: true } if the rewrite is a no-op.`);
-              mapMissing = unmapped.length;
-            } else {
-              console.log(`override-slug-map check OK — all ${Object.keys(OVERRIDES).length} manifest slugs mapped`);
-            }
+    if (res?.ok) break;
+    if (res?.status === 404) {
+      hardReason = `translation/override-slug-map.json not found at ${OWNER}/${REPO}@${String(pinnedSha).slice(0, 12)} — the map moved or was renamed; overrides are drift-blind until restored`;
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+  }
+  if (!hardReason && res?.ok) {
+    try {
+      const parsed = JSON.parse(await res.text());
+      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+        hardReason = `translation/override-slug-map.json at ${String(pinnedSha).slice(0, 12)} is ${parsed === null ? "null" : Array.isArray(parsed) ? "an array" : typeof parsed}, not a path→entry object`;
+      } else {
+        const mapped = new Set();
+        for (const [k, v] of Object.entries(parsed)) {
+          if (typeof v === "string") mapped.add(v);
+          else if (v && typeof v === "object" && !Array.isArray(v) && typeof v.slug === "string") mapped.add(v.slug);
+          else hardReason ??= `translation/override-slug-map.json: unexpected entry for "${k}" (${JSON.stringify(v)})`;
+        }
+        if (!hardReason) {
+          const unmapped = Object.keys(OVERRIDES).filter((s) => !mapped.has(s));
+          if (unmapped.length) {
+            console.error(
+              `override-slug-map incomplete: ${unmapped.length} manifest slug(s) absent from ZecHub/zechub translation/override-slug-map.json:\n  ${unmapped.join("\n  ")}`,
+            );
+            console.error(`Fix: add entries mapping each site/ path (e.g. "${unmapped[0]}" → its served slug) in a content-repo PR, or mark { identity: true } if the rewrite is a no-op.`);
+            mapMissing = unmapped.length;
+          } else {
+            console.log(`override-slug-map check OK — all ${Object.keys(OVERRIDES).length} manifest slugs mapped`);
           }
         }
-      } catch (e) {
-        hardReason = `translation/override-slug-map.json at ${String(pinnedSha).slice(0, 12)} is not valid JSON: ${e.message}`;
       }
-    } else if (!hardReason && res && !res.ok) {
-      console.error(`WARN override-slug-map check skipped: HTTP ${res.status} after 3 attempts`);
-    } else if (!res) {
-      console.error(`WARN override-slug-map check skipped: network unreachable after 3 attempts`);
+    } catch (e) {
+      hardReason = `translation/override-slug-map.json at ${String(pinnedSha).slice(0, 12)} is not valid JSON: ${e.message}`;
     }
+  } else if (!hardReason && res && !res.ok) {
+    console.error(`WARN override-slug-map check skipped: HTTP ${res.status} after 3 attempts`);
+  } else if (!res) {
+    console.error(`WARN override-slug-map check skipped: network unreachable after 3 attempts`);
   }
-  if (hardReason) {
-    console.error(`override-slug-map check FAILED: ${hardReason}`);
-    mapMissing += 1;
-  }
+}
+if (hardReason) {
+  console.error(`override-slug-map check FAILED: ${hardReason}`);
+  mapMissing += 1;
+}
 
 if (missing || mapMissing) {
   if (missing) {

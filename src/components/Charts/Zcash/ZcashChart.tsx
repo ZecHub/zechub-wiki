@@ -71,13 +71,15 @@ function ZcashChart(props: ZcashChartProps) {
         />
 
         {/* Supply sub-tabs */}
-        {supplyTab === "shielded" && activeTab !== "price" && (
-          <CardContentShielded
-            {...props}
-            activeTab={activeTab}
-            onTabChange={handleTabChange}
-          />
-        )}
+        {supplyTab === "shielded" &&
+          activeTab !== "price" &&
+          activeTab !== "network upgrades" && (
+            <CardContentShielded
+              {...props}
+              activeTab={activeTab}
+              onTabChange={handleTabChange}
+            />
+          )}
         {supplyTab === "transparent" && <CardContentTxn {...props} />}
         {supplyTab === "totalSupply" && <CardContentSupply {...props} />}
 

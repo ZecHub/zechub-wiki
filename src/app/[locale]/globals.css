@@ -494,12 +494,19 @@ code::-webkit-scrollbar-track {
   letter-spacing: -0.02em;
 }
 
-/* ── Active filter chips (mobile) ── */
+/* ── Active filter chips ── */
 .wl-active-chips {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
+  align-items: center;
+}
+
+.wl-active-chips-desktop {
+  display: flex;
+  margin-top: -8px;
+  margin-bottom: 20px;
 }
 
 .wl-chip {
@@ -532,6 +539,8 @@ code::-webkit-scrollbar-track {
 .wl-sidebar {
   flex-shrink: 0;
   padding-right: 28px;
+  width: 300px;
+  max-width: 100%;
 }
 
 .wl-sidebar-title {
@@ -588,8 +597,11 @@ code::-webkit-scrollbar-track {
   box-shadow: var(--wl-shadow-card);
   max-height: calc(100vh - 48px);
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--clr-border) transparent;
+  width: 280px;
+  max-width: 100%;
 }
 
 .wl-sidebar-panel::-webkit-scrollbar {
@@ -621,7 +633,11 @@ code::-webkit-scrollbar-track {
   justify-content: space-between;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--clr-border);
+  border-bottom: none;
+}
+
+.wl-results-toolbar {
+  background: transparent;
 }
 
 .wl-results-count {
@@ -679,6 +695,54 @@ code::-webkit-scrollbar-track {
 
 .wl-btn:active {
   transform: translateY(0);
+}
+
+.wl-btn-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--clr-accent);
+  border: 1px solid transparent;
+  border-radius: var(--wl-radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--wl-transition), border-color var(--wl-transition);
+  cursor: pointer;
+}
+
+.wl-btn-read:hover {
+  background: var(--clr-accent-light);
+  border-color: var(--clr-accent);
+}
+
+.wl-btn-read:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+.wl-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--clr-border);
+  border-radius: var(--wl-radius-lg);
+  margin-bottom: 1.5rem;
+  background: var(--clr-surface);
+}
+
+.wl-category-header {
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wl-category-header h4 {
+  margin: 0;
 }
 
 .wl-btn-icon {
@@ -794,11 +858,10 @@ code::-webkit-scrollbar-track {
   .wl-mobile-header {
     display: flex;
   }
-  .wl-active-chips {
+  .wl-results-toolbar {
     display: flex;
   }
-  /* On phones the header already shows the count. */
-  .wl-results-meta {
+  .wl-active-chips-desktop {
     display: none;
   }
   .wl-drawer-overlay.open {
