@@ -83,7 +83,7 @@ export default function Sandbox233() {
           { value: "Opt-in", caption: "voluntary mechanism" },
           { value: "~657k", caption: "ZEC issued per year (current)" },
           { value: fmtMillions(REMAINING), caption: "ZEC remaining of 21M cap" },
-          { value: "0", caption: "automatic protocol burn" },
+          { value: "0", caption: "automatic ZIP 233 burn" },
         ]}
       />
 
@@ -97,7 +97,7 @@ export default function Sandbox233() {
                 to voluntarily burn ZEC — a "tip jar to the protocol." Nothing happens automatically; the user has to choose.
               </BodyText>
               <BodyText className="mt-2.5">
-                Combined with ZIP 234, burned ZEC re-enters the future issuance schedule. The two together turn the burn into a kind of long-term endowment for the protocol.
+                Through ZIP 237, deployed in NU7, burned ZEC re-enters the future issuance schedule from block 8,939,664. The two together turn the burn into a kind of long-term endowment for the protocol.
               </BodyText>
             </SbCard>
 
@@ -191,7 +191,7 @@ export default function Sandbox233() {
                   <strong>Scenario calibration:</strong> percentages are fractions of <em>current</em> annual issuance (~657k ZEC/yr). The "Conservative" scenario assumes ~0.5% of issuance is burned; "ETH-comparable" assumes 25%.
                 </>,
                 <>
-                  <strong>Annual issuance held constant:</strong> we use the current post-NU6 rate. In reality issuance declines over time (under either ZIP 234 or today's halvings), which we don't model here.
+                  <strong>Annual issuance held constant:</strong> we use the current post-NU7 rate. In reality issuance declines over time (under either ZIP 234 or today's halvings), which we don't model here.
                 </>,
                 <>
                   <strong>No price effect:</strong> ZEC denominated. Whether the burn meaningfully affects price depends on demand-side factors not modelled.

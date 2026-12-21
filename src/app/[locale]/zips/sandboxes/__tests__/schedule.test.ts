@@ -1,4 +1,4 @@
-import { blockSubsidyZats, halving, issuedZec } from "../schedule";
+import { blockSubsidyZats, halving, issuedZec, scheduledIssuanceZats } from "../schedule";
 import { BLOCK_SUBSIDY_ZEC, ISSUED_NOW_ZEC, NEXT_HALVING_HEIGHT, SNAPSHOT_HEIGHT } from "../shared";
 
 // Expected values follow ZIP 218 ("Halving interval and block subsidy"):
@@ -37,9 +37,35 @@ describe("issued supply model", () => {
     expect(issuedZec(3_699_000)).toBe(17_107_609.37448135);
   });
 
-  it("refuses heights the simple model does not cover", () => {
+  it("refuses heights before the second halving", () => {
     expect(() => issuedZec(2_726_399)).toThrow(RangeError);
-    expect(() => issuedZec(6_132_391)).toThrow(RangeError);
+  });
+
+  it("continues past the third halving at the halved subsidy", () => {
+    const zats = (h: number) => Math.round(issuedZec(h) * 1e8);
+    expect(zats(6_132_391) - zats(6_132_390)).toBe(26_041_666);
+    // 17 years of 25-second blocks after the snapshot
+    expect(issuedZec(3_699_000 + 17 * 1_261_440)).toBe(20_798_537.98033725);
+  });
+});
+
+describe("scheduled issuance between two heights", () => {
+  const blockByBlock = (from: number, to: number) => {
+    let sum = 0;
+    for (let h = from; h < to; h++) sum += blockSubsidyZats(h);
+    return sum;
+  };
+
+  it.each([
+    ["across NU7", 3_540_000, 3_550_000],
+    ["across the third halving", 6_100_000, 6_200_000],
+    ["over 17 years from the snapshot", 3_699_000, 3_699_000 + 17 * 1_261_440],
+  ])("%s equals the block-by-block sum", (_name, from, to) => {
+    expect(scheduledIssuanceZats(from, to)).toBe(blockByBlock(from, to));
+  });
+
+  it("is zero for an empty range", () => {
+    expect(scheduledIssuanceZats(6_132_390, 6_132_390)).toBe(0);
   });
 });
 

@@ -22,7 +22,7 @@ import {
   SNAPSHOT_HEIGHT,
   SNAPSHOT_LABEL,
 } from "./shared";
-import { blockSubsidyZats } from "./schedule";
+import { blockSubsidyZats, issuedZec } from "./schedule";
 
 const BLOCKS_PER_YEAR = 1_261_440; // 25s blocks since NU7
 const SUBSIDY_NOW = BLOCK_SUBSIDY_ZEC; // ZEC/block at the snapshot (post-NU7)
@@ -85,7 +85,9 @@ export default function Sandbox234() {
     return out;
   }
 
-  const cumToday = cumulative(todaySubsidies);
+  // Scheduled supply is summed exactly, block by block, so it does not average
+  // across halving steps the way the sampled curve would.
+  const cumToday = xsBlocks.map((b) => issuedZec(SNAPSHOT_HEIGHT + b));
   const cumSmoothed = cumulative(smoothedSubsidies);
 
   const finalSmoothed = cumSmoothed[cumSmoothed.length - 1];
@@ -95,7 +97,7 @@ export default function Sandbox234() {
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-9 pt-7 pb-16">
       <SandboxDisclaim>
-        ZIP 234 replaces Bitcoin-style halving cliffs with a smooth exponential decay reaching the same 21M cap. With ZIP 233 burns, recycled ZEC re-enters the future issuance schedule.
+        ZIP 234 replaces Bitcoin-style halving cliffs with a smooth exponential decay reaching the same 21M cap. ZIP 234 is hypothetical now: NU7 deployed ZIP 237 instead, which keeps the halvings and reissues burned ZEC on top of them.
       </SandboxDisclaim>
 
       <PeerReviewNotice>
@@ -158,7 +160,7 @@ export default function Sandbox234() {
           <>
             <ChartCard
               caption="Block subsidy over time"
-              title="Halvings (today) vs smooth decay (ZIP 234)"
+              title="Scheduled halvings vs smooth decay (ZIP 234)"
               now={`${smoothedSubsidies[N - 1].toFixed(4)} ZEC/block`}
               delta={{ text: "no cliffs", kind: "good" }}
             >
@@ -179,7 +181,7 @@ export default function Sandbox234() {
               />
               <Legend
                 items={[
-                  { label: "Today (halvings)", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
+                  { label: "Scheduled (halvings)", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
                   { label: "ZIP 234 (smoothed)", color: "stroke-brand dark:stroke-[#3fa3e0]" },
                 ]}
               />
@@ -193,8 +195,8 @@ export default function Sandbox234() {
                 Math.abs(diff) < 1000
                   ? { text: "≈ same long-term", kind: "good" }
                   : diff > 0
-                    ? { text: `+${fmtZec(diff, 1)} vs today`, kind: "neutral" }
-                    : { text: `${fmtZec(diff, 1)} vs today`, kind: "neutral" }
+                    ? { text: `+${fmtZec(diff, 1)} vs scheduled`, kind: "neutral" }
+                    : { text: `${fmtZec(diff, 1)} vs scheduled`, kind: "neutral" }
               }
             >
               <LineChart
@@ -216,7 +218,7 @@ export default function Sandbox234() {
               />
               <Legend
                 items={[
-                  { label: "Today", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
+                  { label: "Scheduled issuance", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
                   { label: "ZIP 234 + recycled", color: "stroke-brand dark:stroke-[#3fa3e0]" },
                 ]}
               />
@@ -225,7 +227,7 @@ export default function Sandbox234() {
             <Assumptions
               items={[
                 <>
-                  <strong>Today's curve:</strong> the post-NU7 subsidy of 0.52083333 ZEC/block halves at block 6,132,390 (about 2 years after the snapshot) and every 5,040,000 blocks (~4 years) after that.
+                  <strong>Scheduled curve:</strong> the post-NU7 subsidy of 0.52083333 ZEC/block halves at block 6,132,390 (about 2 years after the snapshot) and every 5,040,000 blocks (~4 years) after that. It leaves out ZIP 237 reissuance from the NSM, which starts at block 8,939,664.
                 </>,
                 <>
                   <strong>ZIP 234 curve:</strong> S(h) = S₀·exp(-λ·h) with λ = S₀ / (reserve + cumulative burn). This integrates to roughly the same total issuance as today's schedule — the spec's stated goal.
