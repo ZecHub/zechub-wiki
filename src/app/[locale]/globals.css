@@ -697,10 +697,6 @@ code::-webkit-scrollbar-track {
   transform: translateY(0);
 }
 
-.wl-read-view-mobile {
-  display: none;
-}
-
 .wl-btn-read {
   display: inline-flex;
   align-items: center;
@@ -863,10 +859,7 @@ code::-webkit-scrollbar-track {
     display: flex;
   }
   .wl-results-toolbar {
-    display: none;
-  }
-  .wl-read-view-mobile {
-    display: inline-flex;
+    display: flex;
   }
   .wl-active-chips-desktop {
     display: none;
