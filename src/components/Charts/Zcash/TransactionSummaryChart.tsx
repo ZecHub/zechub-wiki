@@ -4,7 +4,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary/ErrorBoundary";
 import RangeSlider from "@/components/RangeSlider";
 import { useResponsiveFontSize } from "@/hooks/useResponsiveFontSize";
 import { DATA_URL } from "@/lib/chart/data-url";
-import { fetchTransactionData } from "@/lib/chart/helpers";
+import { blockHeightToWeek, fetchTransactionData } from "@/lib/chart/helpers";
 import { ShieldedTransactionDatum } from "@/lib/chart/types";
 import { RefObject, useEffect, useState } from "react";
 import {
@@ -21,7 +21,6 @@ import {
 import ChartHeader from "../ChartHeader";
 import ChartContainer from "./ChartContainer";
 
-const BLOCKS_PERIOD = 8064;
 const ORCHARD_ACTIVATION = 1687104;
 const IRONWOOD_ACTIVATION = 3428143;
 const MIN_GAP_BTW_SLIDER = 100;
@@ -98,14 +97,21 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
     const last = cumData[cumData.length - 1];
     const inRange = (height: number) =>
       height >= startHeight && height <= endHeight;
-    const isPlotted = (height: number) =>
-      inRange(height) &&
-      (height % BLOCKS_PERIOD === 0 || height === last.height);
+    // Each bar ends at the first sample of a new week (see blockHeightToWeek).
+    const isPlotted = (i: number) => {
+      const height = chartData[i].height;
+      const prevHeight = i > 0 ? chartData[i - 1].height : height - 1;
+      return (
+        inRange(height) &&
+        (blockHeightToWeek(height) > blockHeightToWeek(prevHeight) ||
+          height === last.height)
+      );
+    };
 
     let filteredData: any[] = [];
 
     if (cumulative) {
-      filteredData = cumData.filter((d) => isPlotted(d.height));
+      filteredData = cumData.filter((_, i) => isPlotted(i));
     } else {
       saplingSum = 0;
       saplingFilterSum = 0;
@@ -114,7 +120,7 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
       ironwoodSum = 0;
       ironwoodFilterSum = 0;
 
-      chartData.forEach((d) => {
+      chartData.forEach((d, i) => {
         // Blocks outside the selected range must not end up in any bar.
         if (!inRange(d.height)) return;
 
@@ -125,7 +131,7 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
         ironwoodSum += d.ironwood ?? 0;
         ironwoodFilterSum += d.ironwood_filter ?? 0;
 
-        if (isPlotted(d.height)) {
+        if (isPlotted(i)) {
           filteredData.push({
             height: d.height,
             sapling: saplingSum,
