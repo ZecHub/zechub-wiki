@@ -667,7 +667,8 @@
           "Offline Private Key Storage": "**Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions.",
           "On-Demand Shielding": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically.",
           "QR Code Communication": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes.",
-          "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it."
+          "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it.",
+          "Hardware Wallet Signing": "**Hardware Wallet Signing** – the wallet can sign transactions using a dedicated hardware wallet, keeping your keys offline."
         },
         "Source": {
           "Open Source": "**Open Source** یعنی کد منبع کیف‌پول به‌صورت عمومی برای بررسی و استفاده مجدد در دسترس است. کارت کیف‌پول در صورت وجود، به مخزن کد پیوند می‌دهد.",
