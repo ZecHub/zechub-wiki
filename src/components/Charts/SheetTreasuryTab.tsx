@@ -100,6 +100,40 @@ function formatTreasuryFieldDisplay(
   return value;
 }
 
+// Keep the sheet's ZEC split intact even when the header shows a newer quote.
+function reserveNote(
+  blocks: Record<string, number>[],
+  updated: string | undefined,
+  sheetPrice: number,
+  livePrice: number | null,
+) {
+  if (livePrice == null || livePrice === sheetPrice) return null;
+  const fpf: Record<string, number> = Object.assign({}, ...blocks);
+  const reserved = fpf["Current ZEC Value"];
+  const unreserved = fpf["Unreserved ZEC (Spendable)"];
+  if (reserved == null && unreserved == null) return null;
+
+  const price = (n: number) => formatTreasuryFieldDisplay("Zcash Price", n) + " per ZEC";
+  const asOf = updated ? ` as of ${updated}` : "";
+  const at = sheetPrice > 0 ? ` at ${price(sheetPrice)}` : "";
+  const snapshot = `Sheet amounts in ZEC${asOf}${at}.`;
+  const usd = fpf["USD Reserved"];
+  const balance = fpf["Total ZEC Remaining (FPF)"];
+  if (usd == null || usd < 0 || balance == null || balance < 0) return snapshot;
+
+  // Compare at the sheet's two-decimal precision and keep the split additive.
+  const needed = Math.round((usd / livePrice) * 100);
+  const left = Math.round(balance * 100) - needed;
+  if (needed === Math.round(reserved * 100) && left === Math.round(unreserved * 100)) {
+    return null;
+  }
+  const zec = (n: number) => formatTreasuryNumber(Math.abs(n) / 100) + " ZEC";
+  const result = left < 0
+    ? `${zec(left)} above the listed balance`
+    : `leaving ${zec(left)} of the listed balance`;
+  return `${snapshot} At ${price(livePrice)}, the USD reserve would require ${zec(needed)}, ${result}.`;
+}
+
 // Only current ZEC valuations move with its price; USD obligations stay fixed.
 function applyLiveZecPrice(
   fieldKey: string,
@@ -324,6 +358,12 @@ export default function SheetTreasuryTab() {
       return adjustedBlock;
     });
   }, [fpfNumericBlocks, priceMultiplier]);
+
+  const reserve = reserveNote(fpfNumericBlocks, header?.["Last Updated"], sheetZecPrice, liveZecPrice);
+  const reserveLabels: Record<string, string> = {
+    "Current ZEC Value": "Reserved ZEC (sheet)",
+    "Unreserved ZEC (Spendable)": "Unreserved ZEC (sheet)",
+  };
 
   // UM and NAM balances retain their own sheet valuations.
   const adjustedPairSections = useMemo(() => {
@@ -576,6 +616,7 @@ export default function SheetTreasuryTab() {
           <h3 className="text-lg font-semibold mb-4">
             FPF balances &amp; reserves
           </h3>
+          {reserve && <p className="mb-4 text-sm text-muted-foreground">{reserve}</p>}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {adjustedFpfNumericBlocks.map((block, i) => (
               <Card key={i} className={TREASURY_CARD}>
@@ -585,7 +626,9 @@ export default function SheetTreasuryTab() {
                       key={k}
                       className="flex justify-between gap-4 text-sm py-2.5 first:pt-0"
                     >
-                      <span className="text-muted-foreground">{k}</span>
+                      <span className="text-muted-foreground">
+                        {reserve ? reserveLabels[k] ?? k : k}
+                      </span>
                       <span className="font-mono font-medium tabular-nums">
                         {formatTreasuryFieldDisplay(k, v)}
                       </span>

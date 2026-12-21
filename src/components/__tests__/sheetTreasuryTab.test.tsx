@@ -70,6 +70,130 @@ describe("Treasury chart units", () => {
   });
 });
 
+describe("Treasury reserve at the live quote", () => {
+  const originalFetch = global.fetch;
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  type ReserveSheet = {
+    balance: number | string | null;
+    usd: number | string | null;
+    unreserved: number;
+    updated: boolean;
+    sheetPrice: boolean;
+  };
+
+  async function showReserve(price: number | null, sheet: Partial<ReserveSheet> = {}) {
+    const { balance = 61.3, usd = 24_230, unreserved = 35.16, updated = true, sheetPrice = true } = sheet;
+    const rows = parseTreasuryDashboard({
+      table: {
+        cols: [],
+        rows: [
+          ...(updated ? [{ c: [{ v: "Last Updated" }, { v: 46_343, f: "11/17/2026" }] }] : []),
+          ...(sheetPrice ? [{ c: [{ v: "Zcash Price" }, { v: 927 }] }] : []),
+          { c: [{ v: "FPF" }, null] },
+          { c: [{ v: "Category" }, null] },
+          { c: [{ v: "Total ZEC Remaining (FPF)" }, { v: balance }] },
+          { c: [{ v: "Unreserved ZEC (Spendable)" }, { v: unreserved }] },
+          { c: [{ v: "USD Reserved" }, { v: usd }] },
+          { c: [{ v: "Current ZEC Value" }, { v: 26.14 }] },
+        ],
+      },
+    });
+    global.fetch = jest.fn(async (url) => ({
+      ok: true,
+      json: async () => url === "/api/treasury/zec" ? { rows } : { zcash: { usd: price } },
+    })) as jest.Mock;
+    render(<SheetTreasuryTab />);
+    await screen.findByText("FPF balances & reserves");
+  }
+
+  // Compare the whole note so a stray sign or extra clause cannot hide inside a match.
+  function note() {
+    return screen.getByText(/^Sheet amounts in ZEC/).textContent;
+  }
+
+  const SNAPSHOT = "Sheet amounts in ZEC as of 2026-11-17 at $927 per ZEC.";
+
+  it("keeps the dated ZEC amounts and shows a separate estimate for the same dollars", async () => {
+    await showReserve(646.71);
+    expect(screen.getByText("Reserved ZEC (sheet)").parentElement).toHaveTextContent("26.14");
+    expect(screen.getByText("Unreserved ZEC (sheet)").parentElement).toHaveTextContent("35.16");
+    expect(screen.getByText("USD Reserved").parentElement).toHaveTextContent("$24,230");
+    expect(note()).toBe(
+      `${SNAPSHOT} At $646.71 per ZEC, the USD reserve would require 37.47 ZEC, leaving 23.83 ZEC of the listed balance.`,
+    );
+  });
+
+  it.each([927, 926.99, null])("keeps the original view for matching amounts or no quote (%s)", async (price) => {
+    await showReserve(price);
+    expect(screen.getByText("Current ZEC Value").parentElement).toHaveTextContent("26.14");
+    expect(screen.getByText("Unreserved ZEC (Spendable)").parentElement).toHaveTextContent("35.16");
+    expect(screen.queryByText(/per ZEC/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the original view when the quote equals the sheet price, even if the sheet split differs", async () => {
+    await showReserve(927, { usd: 25_000 });
+    expect(screen.getByText("Current ZEC Value").parentElement).toHaveTextContent("26.14");
+    expect(screen.queryByText("Reserved ZEC (sheet)")).not.toBeInTheDocument();
+    expect(screen.queryByText(/per ZEC/)).not.toBeInTheDocument();
+  });
+
+  it("shows the estimate when only the unreserved amount differs at the new quote", async () => {
+    await showReserve(926.99, { unreserved: 30 });
+    expect(note()).toBe(
+      `${SNAPSHOT} At $926.99 per ZEC, the USD reserve would require 26.14 ZEC, leaving 35.16 ZEC of the listed balance.`,
+    );
+  });
+
+  it("distinguishes a reported zero balance from a blank cell", async () => {
+    await showReserve(300, { balance: 0 });
+    expect(note()).toBe(
+      `${SNAPSHOT} At $300 per ZEC, the USD reserve would require 80.77 ZEC, 80.77 ZEC above the listed balance.`,
+    );
+  });
+
+  it("describes a shortfall relative to the sheet balance", async () => {
+    await showReserve(300);
+    expect(note()).toBe(
+      `${SNAPSHOT} At $300 per ZEC, the USD reserve would require 80.77 ZEC, 19.47 ZEC above the listed balance.`,
+    );
+  });
+
+  it("describes a reserve that uses exactly the listed balance as leaving nothing", async () => {
+    await showReserve(395.27);
+    expect(note()).toBe(
+      `${SNAPSHOT} At $395.27 per ZEC, the USD reserve would require 61.3 ZEC, leaving 0 ZEC of the listed balance.`,
+    );
+  });
+
+  it.each([
+    [null, 24_230],
+    [" ", 24_230],
+    [61.3, ""],
+    [61.3, null],
+    [-5, 24_230],
+    [61.3, -100],
+  ] as const)("skips the estimate with missing or negative inputs (%s, %s)", async (balance, usd) => {
+    await showReserve(300, { balance, usd });
+    expect(screen.getByText("Reserved ZEC (sheet)")).toBeInTheDocument();
+    expect(note()).toBe(SNAPSHOT);
+  });
+
+  it.each([
+    [false, true, "Sheet amounts in ZEC at $927 per ZEC."],
+    [true, false, "Sheet amounts in ZEC as of 2026-11-17."],
+    [false, false, "Sheet amounts in ZEC."],
+  ])("words the note without a date or sheet price (date %s, price %s)", async (updated, sheetPrice, snapshot) => {
+    await showReserve(300, { updated, sheetPrice });
+    expect(note()).toBe(
+      `${snapshot} At $300 per ZEC, the USD reserve would require 80.77 ZEC, 19.47 ZEC above the listed balance.`,
+    );
+  });
+});
+
 // Representative balances and obligations from the public 2026 treasury sheet.
 const pricingSheet = {
   table: {
