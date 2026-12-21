@@ -125,7 +125,12 @@
     "postcss": "^8.5.10",
     "undici": ">=7.30.1",
     "image-size": ">=2.0.3",
-    "zod": ">=4.6.6"
+    "zod": ">=4.6.6",
+    "cross-spawn": ">=7.1.1",
+    "ws": ">=8.23.0",
+    "minimatch": ">=11.0.10",
+    "glob": ">=13.0.7",
+    "css-what": ">=8.1.0"
   },
   "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
   "license": "MIT"
