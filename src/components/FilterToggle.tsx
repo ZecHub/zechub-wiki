@@ -52,6 +52,7 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
   const itemFallback = filterInfo.itemFallback ?? fallbackItemDescription;
 
   const [openInfo, setOpenInfo] = useState<OpenFilterInfo | null>(null);
+  const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const infoButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lastOpenKey = useRef<string | null>(null);
 
@@ -72,6 +73,28 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
     WalletFilterCategory,
     Set<string> | undefined,
   ][];
+
+  // Auto-expand categories that have active filters.
+  useEffect(() => {
+    const activeCats = new Set(
+      activeFilters.map((f) => f.split(":")[0]),
+    );
+    if (activeCats.size === 0) return;
+    setOpenCategories((prev) => {
+      const next = new Set(prev);
+      activeCats.forEach((c) => next.add(c));
+      return next;
+    });
+  }, [activeFilters]);
+
+  const toggleCategory = (category: string) => {
+    setOpenCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) next.delete(category);
+      else next.add(category);
+      return next;
+    });
+  };
 
   const renderInfoButton = (key: string, title: string, markdown: string) => (
     <button
@@ -97,7 +120,7 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
 
   return (
     <>
-      <div className="pb-6 imd:block flex flex-wrap justify-between">
+      <div className="pb-6">
         {categories.map(([category, values]) => {
           if (!values || values.size === 0) return null;
 
@@ -106,51 +129,75 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
             interpolate(categoryFallback, { category });
 
           return (
-            <div key={category} className="mt-7 first:mt-0">
-              <div className="mb-3 flex items-center gap-1.5">
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  {category}
-                </h4>
-                {renderInfoButton(
-                  `category:${category}`,
-                  interpolate(categoryTitleTemplate, { category }),
-                  categoryInfo,
-                )}
-              </div>
+            <div key={category} className="mt-5 first:mt-0">
+              <button
+                type="button"
+                className="wl-category-header flex w-full items-center justify-between gap-2 rounded-md py-1.5 text-left hover:bg-slate-100 dark:hover:bg-white/5"
+                aria-expanded={openCategories.has(category)}
+                onClick={() => toggleCategory(category)}
+              >
+                <span className="flex items-center gap-1.5">
+                  <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    {category}
+                  </h4>
+                  {renderInfoButton(
+                    `category:${category}`,
+                    interpolate(categoryTitleTemplate, { category }),
+                    categoryInfo,
+                  )}
+                  {activeFilters.some((f) => f.startsWith(`${category}:`)) && (
+                    <span className="wl-active-count" aria-hidden="true">
+                      {activeFilters.filter((f) => f.startsWith(`${category}:`)).length}
+                    </span>
+                  )}
+                </span>
+                <svg
+                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${openCategories.has(category) ? "rotate-180" : ""}`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
 
-              <div className="imd:block flex flex-wrap gap-2">
-                {[...values].map((value) => (
-                  <div key={value} className="mb-1.5 flex items-center gap-0.5">
-                    <label className="flex cursor-pointer items-center">
-                      <div className="relative">
-                        <input
-                          type="checkbox"
-                          className="sr-only peer"
-                          checked={activeFilters.includes(
-                            `${category}:${value}`,
-                          )}
-                          onChange={() => {
-                            toggleFilter(category, value);
-                          }}
-                        />
+              {openCategories.has(category) && (
+                <div className="mt-2 flex flex-wrap gap-2 min-w-0">
+                  {[...values].map((value) => (
+                    <div key={value} className="mb-1.5 flex min-w-0 items-center gap-0.5">
+                      <label className="flex cursor-pointer items-center">
+                        <div className="relative">
+                          <input
+                            type="checkbox"
+                            className="sr-only peer"
+                            checked={activeFilters.includes(
+                              `${category}:${value}`,
+                            )}
+                            onChange={() => {
+                              toggleFilter(category, value);
+                            }}
+                          />
 
-                        <div className="w-8 h-4 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 dark:bg-white/20 dark:peer-focus-visible:ring-offset-slate-900"></div>
+                          <div className="w-8 h-4 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 dark:bg-white/20 dark:peer-focus-visible:ring-offset-slate-900"></div>
 
-                        <div className="dot absolute left-[2px] top-[2px] w-3 h-3 bg-white rounded-full transition-transform peer-checked:translate-x-4"></div>
-                      </div>
-                      <span className="ml-2.5 text-sm text-slate-700 dark:text-slate-200">
-                        {value}
-                      </span>
-                    </label>
-                    {renderInfoButton(
-                      `item:${category}:${value}`,
-                      interpolate(itemTitleTemplate, { value }),
-                      filterInfo.items?.[category]?.[value] ??
-                        interpolate(itemFallback, { category, value }),
-                    )}
-                  </div>
-                ))}
-              </div>
+                          <div className="dot absolute left-[2px] top-[2px] w-3 h-3 bg-white rounded-full transition-transform peer-checked:translate-x-4"></div>
+                        </div>
+                        <span className="ml-2.5 text-sm text-slate-700 dark:text-slate-200">
+                          {value}
+                        </span>
+                      </label>
+                      {renderInfoButton(
+                        `item:${category}:${value}`,
+                        interpolate(itemTitleTemplate, { value }),
+                        filterInfo.items?.[category]?.[value] ??
+                          interpolate(itemFallback, { category, value }),
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           );
         })}

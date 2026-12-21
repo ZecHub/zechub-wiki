@@ -1,4 +1,6 @@
 "use client";
+import { Link } from "@/i18n/navigation";
+import { BookOpen } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
@@ -199,6 +201,13 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     (t?.wallets?.activeCount ?? "{count} active").replace("{count}", String(count));
   const closeLabel = t?.wallets?.close ?? "Close";
   const clearAllLabel = t?.wallets?.clearAll ?? "Clear all";
+  const readViewLabel = t?.wallets?.readView ?? "Read view";
+  const hideFiltersLabel = t?.wallets?.hideFilters ?? "Hide filters";
+  const noResultsLabel =
+    t?.wallets?.noResults ?? "No wallets match these filters.";
+  const noResultsHint =
+    t?.wallets?.noResultsHint ??
+    "Try removing a filter or clearing all to see more wallets.";
   const savedReviewMsg = t?.wallets?.savedReview ?? "We saved your review!";
   const errorGettingLikesMsgPrefix =
     t?.wallets?.errorGettingLikes ?? "Error getting likes:";
@@ -439,32 +448,40 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       <div className="wl-root">
         {/* Mobile header */}
         <div className="wl-mobile-header">
-          {/* The heading is the result count; the button says what it opens. */}
           <span className="wl-mobile-title" aria-live="polite">
             {walletCountLabel(sortedWallets.length)}
           </span>
-          <button
-            type="button"
-            ref={filterTriggerRef}
-            aria-haspopup="dialog"
-            aria-expanded={isFilterVisible}
-            className="wl-btn focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            onClick={handleToggleFilter}
-          >
-            <svg className="wl-btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
-              <circle cx="16" cy="6" r="2" />
-              <circle cx="10" cy="12" r="2" />
-              <circle cx="18" cy="18" r="2" />
-            </svg>
-            {filtersLabel}
-            {activeFilters.length > 0 && (
-              <>
-                <span className="wl-active-count" aria-hidden="true">{activeFilters.length}</span>
-                <span className="sr-only">, {activeCountLabel(activeFilters.length)}</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/using-zcash/wallets"
+              className="wl-btn-read text-sm"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              {readViewLabel}
+            </Link>
+            <button
+              type="button"
+              ref={filterTriggerRef}
+              aria-haspopup="dialog"
+              aria-expanded={isFilterVisible}
+              className="wl-btn focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              onClick={handleToggleFilter}
+            >
+              <svg className="wl-btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+                <circle cx="16" cy="6" r="2" />
+                <circle cx="10" cy="12" r="2" />
+                <circle cx="18" cy="18" r="2" />
+              </svg>
+              {filtersLabel}
+              {activeFilters.length > 0 && (
+                <>
+                  <span className="wl-active-count" aria-hidden="true">{activeFilters.length}</span>
+                  <span className="sr-only">, {activeCountLabel(activeFilters.length)}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Active filter chips */}
@@ -494,7 +511,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
         )}
 
         <div className="wl-layout">
-          {/* Desktop sidebar */}
+          {/* Desktop sidebar — always visible */}
           <aside className="wl-sidebar">
             <div className="wl-sidebar-header">
               <p className="wl-sidebar-title">{filtersLabel}</p>
@@ -510,13 +527,63 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
             </div>
           </aside>
 
-          {/* Results - 3-column grid + correct tags format */}
+          {/* Results */}
           <section className="wl-results">
-            <div className="wl-results-meta">
-              <span className="wl-results-count">
+            <div className="wl-results-meta wl-results-toolbar">
+              <span className="wl-results-count" aria-live="polite">
                 {walletCountLabel(sortedWallets.length)}
               </span>
+              <Link href="/using-zcash/wallets" className="wl-btn-read">
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                {readViewLabel}
+              </Link>
             </div>
+
+            {activeFilters.length > 0 && (
+              <div className="wl-active-chips wl-active-chips-desktop">
+                {activeFilters.map((item) => {
+                  const [, value] = splitFilterKey(item);
+                  return (
+                    <button
+                      type="button"
+                      key={item}
+                      className="wl-chip focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                      onClick={(event) => {
+                        const neighbor = event.currentTarget.nextElementSibling ?? event.currentTarget.previousElementSibling;
+                        setActiveFilters((prev) => prev.filter((filter) => filter !== item));
+                        if (neighbor instanceof HTMLButtonElement) neighbor.focus();
+                      }}
+                    >
+                      {value}
+                      <span className="wl-chip-x">{closeLabel}</span>
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  className="text-sm font-medium text-brand dark:text-brand-soft underline-offset-2 hover:underline ml-1"
+                  onClick={() => setActiveFilters([])}
+                >
+                  {clearAllLabel}
+                </button>
+              </div>
+            )}
+
+            {sortedWallets.length === 0 && filteredDeprecated.length === 0 && (
+              <div className="wl-empty">
+                <p className="text-base font-medium text-slate-700 dark:text-slate-200">{noResultsLabel}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{noResultsHint}</p>
+                {activeFilters.length > 0 && (
+                  <button
+                    type="button"
+                    className="wl-btn mt-4"
+                    onClick={() => setActiveFilters([])}
+                  >
+                    {clearAllLabel}
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="wl-wallet-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {productionWallets.map((wallet) => renderWalletCard(wallet))}
