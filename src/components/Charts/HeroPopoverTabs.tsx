@@ -26,6 +26,13 @@ export default function HeroPopoverTabs({
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  function closeAndRestoreFocus() {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  }
+
   const activeTabData = tabs.find((t) => t.value === activeTab) || tabs[0];
   const otherTabs = tabs.filter((t) => t.value !== activeTab);
 
@@ -49,7 +56,16 @@ export default function HeroPopoverTabs({
   }, []);
 
   return (
-    <div ref={dropdownRef} className="relative mx-4 sm:mx-0 space-y-3">
+    <div
+      ref={dropdownRef}
+      className="relative mx-4 sm:mx-0 space-y-3"
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          event.stopPropagation();
+          closeAndRestoreFocus();
+        }
+      }}
+    >
       {/* Top row: active tab pill + "All Tabs" toggle */}
       <div className="flex items-center justify-center gap-2 flex-wrap">
         {/* Active tab — matches Dashboard's active button style exactly */}
@@ -59,6 +75,7 @@ export default function HeroPopoverTabs({
 
         {/* All Tabs toggle — matches inactive button style, flips to active when open */}
         <button
+          ref={toggleRef}
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           className={`flex items-center gap-1.5 px-5 py-2.5 md:px-7 md:py-3.5 rounded-3xl font-semibold text-sm md:text-base transition-all ${
@@ -105,7 +122,7 @@ export default function HeroPopoverTabs({
                 key={tab.value}
                 onClick={() => {
                   onTabChange(tab.value);
-                  setIsOpen(false);
+                  closeAndRestoreFocus();
                 }}
                 className="px-4 py-2.5 rounded-xl text-sm font-semibold text-left transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-brand-hover dark:hover:bg-brand-hover hover:text-white whitespace-nowrap"
               >

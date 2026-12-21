@@ -37,6 +37,25 @@ test.describe("Dashboard", () => {
       .waitFor({ state: "visible", timeout: 15000 });
   });
 
+  test("All Tabs returns focus on Escape and on selection", async ({ page }) => {
+    const toggle = page.getByRole("button", { name: "All Tabs", exact: true });
+    const difficulty = page.getByRole("button", { name: "Difficulty", exact: true });
+
+    await toggle.press("Enter");
+    await expect(difficulty).toBeVisible();
+    await difficulty.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await difficulty.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toBeFocused();
+    await toggle.press("Enter");
+    await expect(page.getByRole("button", { name: "Supply", exact: true })).toBeVisible();
+    await expect(difficulty).toHaveCount(0);
+  });
+
   test("has export button", async ({ page }) => {
     await expect(
       page.getByRole("button", { name: "Export PNG", exact: true }),
