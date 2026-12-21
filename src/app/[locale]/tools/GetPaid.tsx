@@ -7,7 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type MutableRefObject,
+  useSyncExternalStore,
 } from "react";
 import { ExternalLink } from "lucide-react";
 import {
@@ -53,7 +53,7 @@ type Mode = "request" | "invoice";
 
 interface GetPaidProps {
   wasmError: string | null;
-  wasmMmoduleRef: MutableRefObject<ZaddrModuleAny | null>;
+  wasmModule: ZaddrModuleAny | null;
   wasmReady: boolean;
 }
 
@@ -75,6 +75,55 @@ interface CreatedLink {
 }
 
 const RECENT_KEY = "zechub:get-paid:recent-handles";
+const RECENT_HANDLES_EVENT = "zechub:get-paid:recent-handles-changed";
+const EMPTY_RECENTS: string[] = [];
+let cachedRecentHandlesRaw: string | null | undefined;
+let cachedRecentHandles = EMPTY_RECENTS;
+let recentStorageUnavailable = false;
+
+function getRecentHandlesSnapshot(): string[] {
+  if (typeof window === "undefined" || recentStorageUnavailable) {
+    return cachedRecentHandles;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(RECENT_KEY);
+    if (raw !== cachedRecentHandlesRaw) {
+      cachedRecentHandlesRaw = raw;
+      cachedRecentHandles = parseStoredHandles(raw);
+    }
+  } catch {
+    recentStorageUnavailable = true;
+  }
+
+  return cachedRecentHandles;
+}
+
+function subscribeToRecentHandles(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(RECENT_HANDLES_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(RECENT_HANDLES_EVENT, onStoreChange);
+  };
+}
+
+function saveRecentHandles(handles: string[]) {
+  cachedRecentHandles = handles;
+  cachedRecentHandlesRaw = JSON.stringify(handles);
+  try {
+    window.localStorage.setItem(RECENT_KEY, cachedRecentHandlesRaw);
+    recentStorageUnavailable = false;
+  } catch {
+    recentStorageUnavailable = true;
+  }
+  window.dispatchEvent(new Event(RECENT_HANDLES_EVENT));
+}
+
+function getServerRecentHandlesSnapshot() {
+  return EMPTY_RECENTS;
+}
 
 const INPUT_CLASS =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[#F4B728] focus:outline-none focus:ring-1 focus:ring-[#F4B728] dark:border-[#243040] dark:bg-[#0f1720] dark:text-[#e8edf3] dark:placeholder:text-[#5a6a7e]";
@@ -122,7 +171,7 @@ async function downloadQrPng(svg: SVGSVGElement, filename: string): Promise<void
 
 export default function GetPaid({
   wasmError,
-  wasmMmoduleRef,
+  wasmModule,
   wasmReady,
 }: GetPaidProps) {
   const [mode, setMode] = useState<Mode>("request");
@@ -132,36 +181,25 @@ export default function GetPaid({
   const [invoiceTitle, setInvoiceTitle] = useState("");
   const [handleInput, setHandleInput] = useState("");
   const [includeMemo, setIncludeMemo] = useState(true);
-  const [recents, setRecents] = useState<string[]>([]);
+  const recents = useSyncExternalStore(
+    subscribeToRecentHandles,
+    getRecentHandlesSnapshot,
+    getServerRecentHandlesSnapshot,
+  );
   const [created, setCreated] = useState<CreatedLink | null>(null);
   const [copied, setCopied] = useState<"link" | "message" | null>(null);
   const [createError, setCreateError] = useState<string | null>(null);
 
   const deferredAddress = useDeferredValue(address);
 
-  /* Recent X handles live in this browser only. */
-  useEffect(() => {
-    try {
-      setRecents(parseStoredHandles(window.localStorage.getItem(RECENT_KEY)));
-    } catch {
-      // Storage can be blocked (private mode, policies). The list just stays empty.
-    }
-  }, []);
-
   const saveRecents = useCallback((next: string[]) => {
-    setRecents(next);
-    try {
-      window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-    } catch {
-      // Not saved: the list still works for this visit.
-    }
+    saveRecentHandles(next);
   }, []);
 
   const addressState = useMemo<AddressState>(() => {
     const value = deferredAddress.trim();
-    const mod = wasmMmoduleRef.current;
-    if (!value || !wasmReady || !mod) return { status: "idle" };
-    const result = validateZcashAddress(value, mod);
+    if (!value || !wasmReady || !wasmModule) return { status: "idle" };
+    const result = validateZcashAddress(value, wasmModule);
     if (!result.valid) {
       return {
         status: "invalid",
@@ -169,7 +207,7 @@ export default function GetPaid({
       };
     }
     return { status: "valid", network: detectZcashNetwork(value) };
-  }, [deferredAddress, wasmReady, wasmMmoduleRef]);
+  }, [deferredAddress, wasmModule, wasmReady]);
 
   const text = (mode === "request" ? requestNote : invoiceTitle).trim();
   const normalizedAmount = normalizeAmount(amount);

@@ -85,7 +85,7 @@ export default function PaymentRequestBuilder() {
     },
   ]);
 
-  const { wasmError, wasmMmoduleRef, wasmReady } = useWasm();
+  const { wasmError, wasmModule, wasmMmoduleRef, wasmReady } = useWasm();
 
   const [loading, setLoading] = useState(false);
   const [validation, setValidation] = useState<ValidationState>({
@@ -276,7 +276,7 @@ export default function PaymentRequestBuilder() {
       {mode === "get-paid" ? (
         <GetPaid
           wasmError={wasmError}
-          wasmMmoduleRef={wasmMmoduleRef}
+          wasmModule={wasmModule}
           wasmReady={wasmReady}
         />
       ) : (

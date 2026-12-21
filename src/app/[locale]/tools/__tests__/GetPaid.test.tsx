@@ -15,11 +15,9 @@ const ADDRESS = "u1" + "q".repeat(40);
 const wasmProps = {
   wasmReady: true,
   wasmError: null,
-  wasmMmoduleRef: {
-    current: {
-      isZcashAddressValid: (address: string) =>
-        address.startsWith("u1") || address.startsWith("t1"),
-    },
+  wasmModule: {
+    isZcashAddressValid: (address: string) =>
+      address.startsWith("u1") || address.startsWith("t1"),
   },
 };
 
