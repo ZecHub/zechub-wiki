@@ -39,6 +39,9 @@ type FPFData = {
   Allocation: (number | null)[];
 };
 
+type PaidOut = Record<string, string | null>;
+const PAID_TOTAL = "Total Paid Out | ZEC";
+
 type PairSection = { title: string; body: Record<string, string> };
 
 function isNumericSummaryObject(o: Record<string, unknown>): boolean {
@@ -46,7 +49,7 @@ function isNumericSummaryObject(o: Record<string, unknown>): boolean {
     "FPF" in o ||
     "Last Updated" in o ||
     "Zcash Price" in o ||
-    "Total Paid Out | ZEC" in o ||
+    PAID_TOTAL in o ||
     "To Be Paid Out USD | ZEC" in o
   ) {
     return false;
@@ -61,6 +64,13 @@ function formatTreasuryNumber(n: number): string {
   return n.toLocaleString(undefined, { maximumFractionDigits: 4 });
 }
 
+function formatUsd(n: number): string {
+  return `$${n.toLocaleString(undefined, {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 function formatTreasuryFieldDisplay(
   fieldKey: string,
   value: string | number,
@@ -70,12 +80,7 @@ function formatTreasuryFieldDisplay(
       typeof value === "number"
         ? value
         : Number(String(value).replace(/,/g, ""));
-    if (Number.isFinite(n)) {
-      const opts: Intl.NumberFormatOptions = Number.isInteger(n)
-        ? {}
-        : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-      return `$${n.toLocaleString(undefined, opts)}`;
-    }
+    if (Number.isFinite(n)) return formatUsd(n);
     return value === "" ? "" : `$${value}`;
   }
   if (fieldKey.endsWith(" Price")) {
@@ -120,7 +125,7 @@ function extractSections(data: unknown[]) {
   let fpf: FPFData | null = null;
   const fpfNumericBlocks: Array<Record<string, number>> = [];
   const pairSections: PairSection[] = [];
-  let paidOut: Record<string, string> | null = null;
+  let paidOut: PaidOut | null = null;
   let toBePaid: Record<string, string> | null = null;
   for (const item of data) {
     if (!item || typeof item !== "object" || Array.isArray(item)) continue;
@@ -138,8 +143,8 @@ function extractSections(data: unknown[]) {
       header = o as Record<string, string>;
       continue;
     }
-    if ("Total Paid Out | ZEC" in o) {
-      paidOut = o as Record<string, string>;
+    if (PAID_TOTAL in o) {
+      paidOut = o as PaidOut;
       continue;
     }
     if ("To Be Paid Out USD | ZEC" in o) {
@@ -173,10 +178,9 @@ function fpfPieRows(fpf: FPFData) {
   })).filter((r) => r.value > 0);
 }
 
-function paidOutPieRows(paid: Record<string, string>) {
-  const totalKey = "Total Paid Out | ZEC";
+function paidOutPieRows(paid: PaidOut) {
   return Object.entries(paid)
-    .filter(([k]) => k !== totalKey)
+    .filter(([k]) => k !== PAID_TOTAL)
     .map(([name, v]) => ({ name, value: Number(v) || 0 }))
     .filter((r) => r.value > 0);
 }
@@ -340,6 +344,15 @@ export default function SheetTreasuryTab() {
     [paidOut],
   );
 
+  const reported = paidOut?.[PAID_TOTAL];
+  // Sum every line item the table lists, in whole cents, including refunds and zeros.
+  const itemsCents = Object.entries(paidOut ?? {}).reduce(
+    (sum, [k, v]) => (k === PAID_TOTAL || v == null ? sum : sum + Math.round(Number(v) * 100)),
+    0,
+  );
+  const showItemsSum = paidPie.length > 0 &&
+    (reported == null || itemsCents !== Math.round(Number(reported) * 100));
+
   if (loading) {
     return (
       <div className="p-8 text-center text-muted-foreground">
@@ -447,10 +460,22 @@ export default function SheetTreasuryTab() {
           <Card className={TREASURY_CARD}>
             <CardHeader className="imd:flex-row imd:items-center justify-between">
               <CardTitle>USD Paid out to date</CardTitle>
-              {paidOut?.["Total Paid Out | ZEC"] != null && (
+              {showItemsSum ? (
+                <dl className="text-sm text-muted-foreground font-normal tabular-nums">
+                  {reported != null && (
+                    <div className="flex justify-between gap-4">
+                      <dt>Reported in sheet</dt>
+                      <dd>{formatUsd(Number(reported))}</dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-4">
+                    <dt>Sum of listed items</dt>
+                    <dd>{formatUsd(itemsCents / 100)}</dd>
+                  </div>
+                </dl>
+              ) : (
                 <p className="text-sm text-muted-foreground font-normal">
-                  Total: $
-                  {Number(paidOut["Total Paid Out | ZEC"]).toLocaleString()}
+                  Total: {formatUsd(Number(reported))}
                 </p>
               )}
             </CardHeader>
@@ -490,7 +515,7 @@ export default function SheetTreasuryTab() {
                               {item.name}
                             </p>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                              ${item?.value != null ? item.value.toLocaleString() : "0"} ZEC
+                              {formatUsd(Number(item.value))}
                             </p>
                           </div>
                         );
@@ -503,7 +528,7 @@ export default function SheetTreasuryTab() {
               <PieLegend
                 data={paidPie.map((d, i) => ({
                   name: d.name,
-                  value: `$${d.value.toLocaleString()}`,
+                  value: formatUsd(d.value),
                   color: PIE_COLORS[i % PIE_COLORS.length],
                 }))}
               />
@@ -604,17 +629,17 @@ export default function SheetTreasuryTab() {
           <CardContent>
             <Table>
               <TableBody>
-                {Object.entries(paidOut).map(([k, v]) => (
+                {Object.entries(paidOut).map(([k, v]) => v == null ? null : (
                   <TableRow key={k} className={TREASURY_TABLE_ROW}>
                     <TableCell
                       className={
-                        k === "Total Paid Out | ZEC" ? "font-semibold" : ""
+                        k === PAID_TOTAL ? "font-semibold" : ""
                       }
                     >
-                      {k}
+                      {k === PAID_TOTAL && showItemsSum ? "Sheet total" : k}
                     </TableCell>
                     <TableCell className="text-right font-mono">
-                      ${Number(v).toLocaleString()}
+                      {formatUsd(Number(v))}
                     </TableCell>
                   </TableRow>
                 ))}

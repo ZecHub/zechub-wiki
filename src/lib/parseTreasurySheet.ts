@@ -387,18 +387,25 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
         (r) => r.a === "Total Paid Out USD | ZEC",
     );
     if (paidIdx !== -1) {
-        const paid: Record<string, string> = {};
-        const total = numVal(normalizedRows[paidIdx].raw, 1);
-        if (total != null)
-            paid["Total Paid Out | ZEC"] = String(Math.round(total));
+        const paidAmount = (row: GvizRow) => {
+            const amount = strVal(row, 1) ? numVal(row, 1) : null;
+            return amount == null ? null : String(roundMantissa(amount, 2));
+        };
+        // Keep the section identifiable even when the reported total is blank.
+        const paid: Record<string, string | null> = Object.create(null);
+        paid["Total Paid Out | ZEC"] = paidAmount(normalizedRows[paidIdx].raw);
         for (let j = paidIdx + 1; j < normalizedRows.length; j++) {
             const { raw, a } = normalizedRows[j];
             if (!a) continue;
             if (a === "To Be Paid Out USD | ZEC") break;
-            const n = numVal(raw, 1);
-            if (n != null) paid[a] = String(Math.round(n));
+            const amount = paidAmount(raw);
+            if (amount == null) continue;
+            // Keep the API's label-to-amount map without overwriting repeated grants.
+            let label = a;
+            for (let n = 2; label in paid; n++) label = `${a} (${n})`;
+            paid[label] = amount;
         }
-        out.push(paid);
+        if (Object.values(paid).some((amount) => amount != null)) out.push(paid);
     }
 
     const todoIdx = normalizedRows.findIndex(

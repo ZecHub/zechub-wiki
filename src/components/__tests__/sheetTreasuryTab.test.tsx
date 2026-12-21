@@ -177,3 +177,111 @@ describe("Treasury live ZEC pricing", () => {
     expect(screen.getByText("$160.41")).toBeInTheDocument();
   });
 });
+
+describe("Treasury paid-out amounts", () => {
+  const originalFetch = global.fetch;
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  async function showPayments(
+    total: number | null,
+    items: [string, number | string | null][],
+  ) {
+    const rows = parseTreasuryDashboard({
+      table: {
+        cols: [],
+        rows: [
+          ["Total Paid Out USD | ZEC", total],
+          ...items,
+          ["To Be Paid Out USD | ZEC", 24_230],
+          ["Pending", 24_230],
+        ].map((cells) => ({ c: cells.map((v) => ({ v })) })),
+      },
+    });
+    global.fetch = jest.fn(async (url) => ({
+      ok: true,
+      json: async () => url === "/api/treasury/zec" ? { rows } : { zcash: { usd: 650 } },
+    })) as jest.Mock;
+    render(<SheetTreasuryTab />);
+    await screen.findByText("To Be Paid Out USD | ZEC", { selector: "td" });
+  }
+
+  function cardHeader() {
+    return screen.getByText("USD Paid out to date").parentElement!;
+  }
+
+  it("distinguishes the sheet total from the listed items and leaves pending payouts alone", async () => {
+    await showPayments(18_050, [["Earlier", 18_050], ["Later", 40_075]]);
+    expect(screen.getByText("Reported in sheet").parentElement).toHaveTextContent(/^Reported in sheet\$18,050$/);
+    expect(screen.getByText("Sum of listed items").parentElement).toHaveTextContent(/^Sum of listed items\$58,125$/);
+    expect(screen.getByRole("row", { name: "Sheet total $18,050" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Pending $24,230" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "To Be Paid Out USD | ZEC $24,230" })).toBeInTheDocument();
+  });
+
+  it("keeps one total when every listed item, including negative and zero ones, adds up to it", async () => {
+    await showPayments(250, [["A", 300], ["Refund", -50], ["Unused", 0]]);
+    expect(cardHeader()).toHaveTextContent(/^USD Paid out to date\s*Total: \$250$/);
+    expect(screen.queryByText("Reported in sheet")).not.toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Total Paid Out | ZEC $250" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Refund $-50" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Unused $0" })).toBeInTheDocument();
+  });
+
+  it("counts negative items when the reported total differs from the listed items", async () => {
+    await showPayments(300, [["A", 300], ["Refund", -50]]);
+    expect(screen.getByText("Reported in sheet").parentElement).toHaveTextContent(/^Reported in sheet\$300$/);
+    expect(screen.getByText("Sum of listed items").parentElement).toHaveTextContent(/^Sum of listed items\$250$/);
+    expect(screen.getByRole("row", { name: "Sheet total $300" })).toBeInTheDocument();
+  });
+
+  it("keeps the single total when the cents agree, even with repeated names", async () => {
+    await showPayments(0.30, [["Grant", 0.1], ["Grant", 0.2], ["Blank", null], ["Empty", " "]]);
+    expect(screen.getByText("Total: $0.30")).toBeInTheDocument();
+    expect(screen.queryByText("Sum of listed items")).not.toBeInTheDocument();
+    expect(screen.getByRole("row", { name: /Grant.*\$0\.10/ })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: /Grant.*\$0\.20/ })).toBeInTheDocument();
+    expect(screen.queryByText("Blank")).not.toBeInTheDocument();
+    expect(screen.queryByText("Empty")).not.toBeInTheDocument();
+  });
+
+  it.each([1.15, 4.35, 0.07])("rounds the reported total to whole cents before comparing (%s)", async (amount) => {
+    await showPayments(amount, [["Grant", amount]]);
+    expect(cardHeader()).toHaveTextContent(new RegExp(`^USD Paid out to date\\s*Total: \\$${amount}$`));
+    expect(screen.queryByText("Reported in sheet")).not.toBeInTheDocument();
+  });
+
+  it("compares the reported total to all listed items, down to one cent", async () => {
+    await showPayments(0.01, [["Grant", 0.01], ["Adjustment", -0.01]]);
+    expect(screen.getByText("Reported in sheet").parentElement).toHaveTextContent(/^Reported in sheet\$0\.01$/);
+    expect(screen.getByText("Sum of listed items").parentElement).toHaveTextContent(/^Sum of listed items\$0$/);
+    expect(screen.getByRole("row", { name: "Adjustment $-0.01" })).toBeInTheDocument();
+  });
+
+  it.each([0, -50])("shows no chart when every item is zero or negative (total %s)", async (total) => {
+    await showPayments(total, [["Refund", -50], ["Unused", 0]]);
+    expect(screen.queryByText("USD Paid out to date")).not.toBeInTheDocument();
+    expect(screen.queryByText("Sheet total")).not.toBeInTheDocument();
+    expect(screen.getByRole("row", { name: `Total Paid Out | ZEC $${total}` })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Refund $-50" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Unused $0" })).toBeInTheDocument();
+  });
+
+  it("omits an empty paid-out section while keeping pending items", async () => {
+    await showPayments(null, [["Blank", null]]);
+    expect(screen.queryByText("Total Paid Out USD | ZEC")).not.toBeInTheDocument();
+    expect(screen.queryByText("USD Paid out to date")).not.toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Pending $24,230" })).toBeInTheDocument();
+  });
+
+  it("shows the listed items without inventing a sheet total when the total cell is blank", async () => {
+    await showPayments(null, [["Community", 40.25], ["Refund", -0.25]]);
+    expect(cardHeader()).toHaveTextContent(/^USD Paid out to date\s*Sum of listed items\$40$/);
+    expect(screen.queryByText("Reported in sheet")).not.toBeInTheDocument();
+    expect(screen.queryByRole("row", { name: /Sheet total|Total Paid Out/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Community $40.25" })).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: "Refund $-0.25" })).toBeInTheDocument();
+  });
+});
