@@ -19,11 +19,47 @@ async function clickTab(page: Page, name: string, slug: string) {
 }
 
 test("a tool can be linked to directly", async ({ page }) => {
+  test.setTimeout(60_000);
+
   await page.goto(`${BASE}/tools?tool=address-decoder`);
   await expect(heading(page)).toHaveText("Address Decoder");
 
   await page.goto(`${BASE}/tools?tool=payment-request`);
   await expect(heading(page)).toHaveText("Payment Request Builder");
+
+  await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`, { waitUntil: "domcontentloaded" });
+  await expect(heading(page)).toHaveText("Decode Raw Transaction");
+
+  await page.goto(`${BASE}/fr/tools?tool=memo-decryptor`, { waitUntil: "domcontentloaded" });
+  await expect(heading(page)).toHaveText("Decrypt Shielded Memo");
+  await expect(page.locator("label[for='memo-viewing-key']")).toHaveText(
+    "Clé complète de visualisation unifiée (UFVK)",
+  );
+  await expect(page.locator("#memo-viewing-key")).toBeVisible();
+  const frenchMemoPrivacyNotice = page.locator("form > div").first();
+  await expect(frenchMemoPrivacyNotice).toContainText("service externe ZecBlock");
+  await expect(frenchMemoPrivacyNotice).toContainText("recherche par ID est limitée au mainnet");
+
+  await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`);
+  await expect(page.locator("#raw-zcash-transaction")).toBeVisible();
+  await expect(page.locator("div.space-y-5 > div").first()).toContainText(
+    "L’hexadécimal de la transaction n’est pas envoyé à un serveur",
+  );
+  const rawTransactionInput = page.locator("#raw-zcash-transaction");
+  const decodeButton = page.getByRole("button", { name: "Décoder la transaction" });
+  await expect(async () => {
+    await rawTransactionInput.fill("not-hex");
+    await expect(decodeButton).toBeEnabled();
+  }).toPass({ timeout: 20_000 });
+  await decodeButton.click();
+  await expect(page.locator("p[role='alert']")).toHaveText("Saisissez une transaction hexadécimale valide.");
+
+  await page.goto(`${BASE}/de/tools?tool=memo-decryptor`, { waitUntil: "domcontentloaded" });
+  await expect(page.locator("label[for='memo-viewing-key']")).toHaveText(
+    "Unified Full Viewing Key (UFVK)",
+  );
+  await expect(page.locator("#memo-viewing-key")).toBeVisible();
+  await expect(page.locator("form > div").first()).toContainText("external ZecBlock service");
 });
 
 test("picking a tool puts its slug in the url", async ({ page }) => {
@@ -137,22 +173,27 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
 });
 
 test("the legacy Get Paid URL opens Get Paid mode inside Payment Request", async ({ page }) => {
-  await page.goto(`${BASE}/tools?tool=get-paid`);
+  await page.goto(`${BASE}/tools?tool=get-paid`, { waitUntil: "domcontentloaded" });
   await expect(heading(page)).toHaveText("Payment Request Builder");
   await expect(
     page.getByRole("group", { name: "Payment request mode" }).getByRole("button", { name: "Get Paid" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#get-paid-tab-request")).toHaveAttribute("aria-selected", "true");
-  await page.locator("#get-paid-tab-invoice").click();
-  await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
+  await expect(async () => {
+    await page.locator("#get-paid-tab-invoice").click();
+    await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
+  }).toPass({ timeout: 30_000 });
   await expect(page.locator("#get-paid-title")).toBeVisible();
 });
 
 test("Payment Request defaults to Advanced and can switch to Get Paid", async ({ page }) => {
-  await page.goto(`${BASE}/tools?tool=payment-request`);
+  await page.goto(`${BASE}/tools?tool=payment-request`, { waitUntil: "domcontentloaded" });
   const modes = page.getByRole("group", { name: "Payment request mode" });
   await expect(modes.getByRole("button", { name: "Advanced" })).toHaveAttribute("aria-pressed", "true");
-  await modes.getByRole("button", { name: "Get Paid" }).click();
+  await expect(async () => {
+    await modes.getByRole("button", { name: "Get Paid" }).click();
+    await expect(modes.getByRole("button", { name: "Get Paid" })).toHaveAttribute("aria-pressed", "true");
+  }).toPass({ timeout: 30_000 });
   await expect(page.locator("#get-paid-tab-request")).toBeVisible();
 });
 

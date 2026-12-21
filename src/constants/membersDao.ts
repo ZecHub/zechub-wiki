@@ -32,7 +32,8 @@ export const daoMembers = [
   {
     imgUrl: "/content-images/tokidoki.webp",
     name: "tokidoki",
-    description: "priv/acc",
+    description:
+      "Works on contributor experience and developer relations: reviews PRs and keeps CI running in zec-bounties, zechub and zechub-wiki. Based in Tokyo (UTC+9), covering Asian hours.",
     social: [
       {
         name: "Twitter",
@@ -316,24 +317,6 @@ export const daoMembers = [
       "u1dqfmplyjqma4r66m22xrh6tsm3t3wmvcqpu0f3u4kvp6v7wm0es5rh2g4dm040g89jnm0g4dsvs2hfltxqct39ktg3mj6flxnjfs2h0ludjjljce0ptm0ctntv7a2tjlk2n73tf72s5z5ydesqx2mh5k6xex5nn43f4ugagv24xkmw8jldudm78yqhd5ymlqeyx8gu6jzq7k55m6ypf",
     role: "",
   },
-  // {
-  //   imgUrl: "/content-images/sbJI5vQn_400x400-35a1325f7d.webp",
-  //   name: "Tokidoki",
-  //   description: `Tokidoki is the community manager of ZecHub. He is a software engineer from Indonesia who also teaches
-  //       programming and has mentored hundreds of junior developers at a coding bootcamp.`,
-  //   linkName: "Twitter",
-  //   urlLink: "https://twitter.com/luckytokidoki",
-  //   social: [
-  //     {
-  //       name: "Twitter",
-  //       url: "https://twitter.com/luckytokidoki",
-  //       icon: socialIcons.x,
-  //     },
-  //   ],
-  //   zcashAddress:
-  //     "u19fwcakcfyep82fyp0vhh0j6p6enr4dgtx5kpprls5zxxts5vact8pffeyh53j3ujf49yj670x972hcuq3tssuzpt47aezw7dfnttkpaxte6vdnwq9w20w843ukqrdvd5dn4q9wrnp9gmxfqj8jys7yzpyc542l4my5q3qwseacxymwwsw7dens2fts3ecgtjzvdjhc69u6v9sczq9tz",
-  //   role: "",
-  // },
   {
     imgUrl: "/content-images/image-2023-11-17-170857858-5aec087b1a.webp",
     name: "Tecnopapapi",

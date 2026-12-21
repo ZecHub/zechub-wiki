@@ -22,7 +22,7 @@ type BlockFeesChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function BlockFeesChart(props: BlockFeesChartProps) {
+export default function BlockFeesChart({ chartRef, ...props }: BlockFeesChartProps) {
   const [blockFees, setBlockFees] = useState<BlockFees[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedYear, setSelectedYear] = useState<string>("all");
@@ -133,7 +133,7 @@ export default function BlockFeesChart(props: BlockFeesChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={parsedData}>
           <defs>
             <linearGradient id="blockFeesGradient" x1="0" y1="0" x2="0" y2="1">

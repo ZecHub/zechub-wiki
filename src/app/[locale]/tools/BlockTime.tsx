@@ -49,7 +49,7 @@ export default function BlockTime() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<BlockTime | null>(null);
-  const zone = useMemo(timezoneName, []);
+  const zone = useMemo(() => timezoneName(), []);
 
   async function lookup(event: FormEvent) {
     event.preventDefault();

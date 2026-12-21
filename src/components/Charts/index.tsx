@@ -23,14 +23,15 @@ import "./index.css";
 import useExportDashboardAsPNG from "@/hooks/useExportDashboardAsPNG";
 import { useLanguage } from "@/context/LanguageContext";
 import LiteYouTube from "@/components/LiteYouTube";
+import ChannelAvatar from "./ChannelAvatar";
 import NamadaChart from "./Namada/NamadaChart";
 import PenumbraChart from "./Penumbra/PenumbraChart";
 import ZcashChart from "./Zcash/ZcashChart";
 import { ProposalsList } from "@/components/Proposals";
 import type { ZipsData } from "@/app/[locale]/zips-grants/ZipAndGrantsGovernance";
-import CodePulse from "@/components/CodePulse";
 import PriceTrend from "./PriceTrend";
 
+const CodePulse = dynamic(() => import("@/components/CodePulse"), { ssr: false });
 const ZCGDashboard = dynamic(
   () =>
     import("@/app/[locale]/zips-grants/ZipAndGrantsGovernance").then(
@@ -40,6 +41,16 @@ const ZCGDashboard = dynamic(
 );
 
 type ViewType = "dashboard" | "price" | "proposals" | "zcg" | "youtube" | "codepulse";
+
+const ALLOWED_TABS: ViewType[] = [
+  "dashboard",
+  "price",
+  "proposals",
+  "zcg",
+  "youtube",
+  "codepulse",
+];
+
 type SubViewType = "top" | "latest";
 type ChannelType =
   | "ZecHub"
@@ -115,15 +126,6 @@ const Dashboard = ({
   const [mobileTabOpen, setMobileTabOpen] = useState(false);
   const [loadingDashboard, setLoadingDashboard] = useState(true);
 
-  const allowedTabs: ViewType[] = [
-    "dashboard",
-    "price",
-    "proposals",
-    "zcg",
-    "youtube",
-    "codepulse",
-  ];
-
   // YouTube state variables
   const [zecSorted, setZecSorted] = useState<any>({ videos: [] });
   const [zecDate, setZecDate] = useState<any>({ videos: [] });
@@ -179,7 +181,6 @@ const Dashboard = ({
     }
     
     // Give charts a brief loading window so numbers don't flash 0 ZEC
-    setLoadingDashboard(true);
     const timer = setTimeout(() => setLoadingDashboard(false), 1500);
     return () => clearTimeout(timer);
   }, [currentView]);
@@ -216,17 +217,20 @@ const Dashboard = ({
     }
   };
 
+  // Read ?tab= after mount, not in a useState initializer: the server has no
+  // location.search, so reading it during render would break hydration.
   useEffect(() => {
-
     const tab = new URLSearchParams(window.location.search).get("tab");
     if (!tab) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentView("dashboard");
       return;
     }
-    if (allowedTabs.includes(tab as ViewType)) {
+    if (ALLOWED_TABS.includes(tab as ViewType)) {
       setCurrentView(tab as ViewType);
     }
   }, [pathname]);
+
   if (loadingDashboard) {
     return null;
     }
@@ -281,15 +285,13 @@ const Dashboard = ({
           "Zcash Media": zmSorted,
           "Zcash Brasil": zbSorted,
         };
-    const data = map[channel] || { videos: [], channelIcon: "" };
+    const data = map[channel] || { videos: [] };
     return {
       videos: data.videos || [],
-      icon: data.channelIcon || "",
     };
   };
 
-  const { videos: currentSorted, icon: currentChannelIcon } =
-    getChannelData(currentChannel);
+  const { videos: currentSorted } = getChannelData(currentChannel);
   const { videos: currentDate } = getChannelData(currentChannel, true);
 
   const filteredSorted = currentSorted.filter(
@@ -476,21 +478,15 @@ const Dashboard = ({
             {/* Persistent Selector Bar with real YouTube icons */}
             <div className="flex items-center bg-card border border-border rounded-2xl px-5 py-3 mb-6 shadow-sm">
               <div className="flex-1 flex items-center justify-center gap-3">
-                {currentChannelIcon ? (
-                  <img
-                    src={currentChannelIcon}
-                    alt={currentChannel}
-                    className="w-8 h-8 rounded-2xl object-cover shadow-inner"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-xl font-medium shadow-inner">
-                    {channelConfigs.find((c) => c.value === currentChannel)
-                      ?.name[0] || "Y"}
-                  </div>
-                )}
+                <ChannelAvatar
+                  channel={currentChannel}
+                  name={
+                    channelConfigs.find((c) => c.value === currentChannel)
+                      ?.name || currentChannel
+                  }
+                  className="w-8 h-8 rounded-2xl object-cover shadow-inner"
+                  fallbackClassName="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-xl font-medium shadow-inner"
+                />
                 <div className="text-center">
                   <p className="text-[10px] uppercase tracking-[0.5px] font-medium text-muted-foreground">
                     CURRENT CHANNEL
@@ -551,7 +547,6 @@ const Dashboard = ({
                           .includes(channelSearchTerm.toLowerCase()),
                       )
                       .map((ch) => {
-                        const chData = getChannelData(ch.value);
                         return (
                           <Button
                             key={ch.value}
@@ -568,17 +563,12 @@ const Dashboard = ({
                             }}
                           >
                             <div className="flex items-center gap-4 w-full">
-                              {chData.icon ? (
-                                <img
-                                  src={chData.icon}
-                                  alt={ch.name}
-                                  className="w-8 h-8 rounded-2xl object-cover"
-                                />
-                              ) : (
-                                <div className="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-lg font-medium">
-                                  {ch.name[0]}
-                                </div>
-                              )}
+                              <ChannelAvatar
+                                channel={ch.value}
+                                name={ch.name}
+                                className="w-8 h-8 rounded-2xl object-cover"
+                                fallbackClassName="w-8 h-8 bg-brand rounded-2xl flex items-center justify-center text-white text-lg font-medium"
+                              />
                               <span className="text-base font-medium">
                                 {ch.name}
                               </span>

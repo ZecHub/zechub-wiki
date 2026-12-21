@@ -514,7 +514,14 @@ export function StackedCompare({
   const baselineH = (baseline / max) * ch;
 
   // stack segments top-down
-  let acc = 0;
+  const rects = segments.map((s, i) => {
+    const acc = segments.slice(0, i).reduce((a, x) => a + x.value, 0);
+    const h = (s.value / max) * ch;
+    const y = pad.t + ch - (acc + s.value) / max * ch;
+    return (
+      <rect key={i} x={x2} y={y} width={barW} height={h} className={s.color} />
+    );
+  });
   return (
     <svg viewBox="0 0 600 160" preserveAspectRatio="none" className="w-full h-40 block">
       <line
@@ -533,22 +540,7 @@ export function StackedCompare({
         rx={3}
         className="fill-zinc-400/50 dark:fill-zinc-500/40"
       />
-      {segments.map((s, i) => {
-        const h = (s.value / max) * ch;
-        const y = pad.t + ch - (acc + s.value) / max * ch;
-        const rect = (
-          <rect
-            key={i}
-            x={x2}
-            y={y}
-            width={barW}
-            height={h}
-            className={s.color}
-          />
-        );
-        acc += s.value;
-        return rect;
-      })}
+      {rects}
       <text
         x={x1 + barW / 2}
         y={pad.t + ch + 18}

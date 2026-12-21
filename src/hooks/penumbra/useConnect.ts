@@ -67,7 +67,7 @@ export default function useConnect() {
   };
 
   useEffect(() => {
-    reconnect();
+    queueMicrotask(() => reconnect());
     client.onConnectionStateChange((e) => {
       if (e.state === PenumbraState.Connected) {
         setConnected(e.origin);

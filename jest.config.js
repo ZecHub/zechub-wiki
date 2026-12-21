@@ -36,4 +36,13 @@ const customJestConfig = {
   ],
 };
 
-module.exports = createJestConfig(customJestConfig);
+// next/jest appends its own /node_modules/ ignore after any custom
+// transformIgnorePatterns, so override after the merge.
+module.exports = async () => {
+  const config = await createJestConfig(customJestConfig)();
+  config.transformIgnorePatterns = [
+    "/node_modules/(?!(@noble/hashes)/)",
+    "^.+\\.module\\.(css|sass|scss)$",
+  ];
+  return config;
+};

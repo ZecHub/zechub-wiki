@@ -8,7 +8,7 @@
  * - Rejection of negative amounts, zero amounts, and amounts exceeding max supply (21,000,000 ZEC).
  * - Base64url memo encoding without '=' padding.
  * - Strict 512-byte UTF-8 memo length limit.
- * - Rejection of memos attached to transparent addresses (t1, t3, tm).
+ * - Rejection of memos attached to transparent addresses (t1, t3, t2, tm).
  * - Single-recipient and multi-recipient (indexed) payment request generation and parsing.
  * - RFC 3986 percent-encoding of values (a space is "%20"; "+" is a literal plus sign).
  * - Parsing rejects repeated parameters, malformed indexes and unsupported `req-` parameters.
@@ -27,7 +27,7 @@ export interface Zip321PaymentItem {
 }
 
 /**
- * Checks if a Zcash address is transparent (t1, t3, tm) or TEX (ZIP-320).
+ * Checks if a Zcash address is transparent (t1, t3, t2, tm) or TEX (ZIP-320).
  */
 export function isTransparentAddress(address: string): boolean {
   if (!address) return false;
@@ -35,6 +35,7 @@ export function isTransparentAddress(address: string): boolean {
   return (
     trimmed.startsWith("t1") ||
     trimmed.startsWith("t3") ||
+    trimmed.startsWith("t2") ||
     trimmed.startsWith("tm") ||
     trimmed.startsWith("tex1") ||
     trimmed.startsWith("textest1")
@@ -54,6 +55,49 @@ export function isShieldedAddress(address: string): boolean {
     trimmed.startsWith("ztestsapling") ||
     trimmed.startsWith("zc")
   );
+}
+
+/** A shielded pool that no longer accepts new value. */
+export type ClosedPool = "sprout" | "sapling";
+
+/**
+ * Names the closed pool of a single-pool shielded address, or null.
+ *
+ * Sprout stopped accepting new value at Canopy (ZIP 211). Sapling stopped at
+ * NU8 (ZIP 219, included by ZIP 280): consensus only lets Sapling spends fund
+ * Sapling outputs, and wallets MUST NOT mix other funds into such a payment, so
+ * a sender holding Orchard, Ironwood or transparent ZEC cannot pay a zs1
+ * address. Unified Addresses are not flagged: wallets pick another receiver.
+ */
+export function closedPoolOf(address: string): ClosedPool | null {
+  if (!address) return null;
+  const trimmed = address.trim().toLowerCase();
+  if (
+    trimmed.startsWith("zs1") ||
+    trimmed.startsWith("ztestsapling1") ||
+    trimmed.startsWith("zregtestsapling1")
+  ) {
+    return "sapling";
+  }
+  // Sprout addresses are 95-character Base58Check: "zc" on Mainnet, "zt" on Testnet.
+  // "ztestsapling" is matched above, so the "zt" test cannot catch Sapling.
+  if (/^z[ct][1-9A-HJ-NP-Za-km-z]{93}$/.test(address.trim())) {
+    return "sprout";
+  }
+  return null;
+}
+
+export const SAPLING_CLOSED_NOTE =
+  "Sapling-only address: since NU8, wallets can pay it only from Sapling funds, so most senders can't. Use a Unified Address (u1...) instead.";
+export const SPROUT_CLOSED_NOTE =
+  "Sprout address: Sprout has not accepted new funds since Canopy, so wallets can't pay it. Use a Unified Address (u1...) instead.";
+
+/** One line on why a closed-pool address should not be asked to receive. */
+export function closedPoolNote(address: string): string | null {
+  const pool = closedPoolOf(address);
+  if (pool === "sapling") return SAPLING_CLOSED_NOTE;
+  if (pool === "sprout") return SPROUT_CLOSED_NOTE;
+  return null;
 }
 
 /**

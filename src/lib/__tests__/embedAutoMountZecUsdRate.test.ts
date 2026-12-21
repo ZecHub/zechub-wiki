@@ -122,7 +122,9 @@ describe("embed auto-mount: zecUsdRate reference", () => {
     expect(w.document.querySelector(".zwg-amt")!.textContent).toContain(
       "$100.00 USD",
     );
-    expect(amtVal).toContain("2.000");
+    expect(amtVal).toContain("ZEC");
+    // Amount Due shows the same canonical value as the payment URI.
+    expect(w.document.querySelector(".zwg-amt-val b")!.textContent).toBe("2");
   });
 
   it("5. falls back to the price-feed endpoint when data-zec-usd-rate is not supplied", async () => {

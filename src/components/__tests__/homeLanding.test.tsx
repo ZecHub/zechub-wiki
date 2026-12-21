@@ -13,7 +13,7 @@ jest.mock("@/hooks/useDarkModeContext", () => ({ useDarkModeContext: () => ({ da
 jest.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...props }: React.ComponentProps<"a">) => <a href={href} {...props}>{children}</a>,
 }));
-jest.mock("next/image", () => ({ __esModule: true, default: ({ unoptimized, priority, ...props }: React.ComponentProps<"img"> & { unoptimized?: boolean; priority?: boolean }) => <img {...props} /> }));
+jest.mock("next/image", () => ({ __esModule: true, default: ({ unoptimized, priority, ...props }: React.ComponentProps<"img"> & { unoptimized?: boolean; priority?: boolean }) => <img alt="" {...props} /> }));
 
 beforeEach(() => {
   language = { locale: "en", t: { homeLanding: en.homeLanding } };

@@ -40,11 +40,9 @@ const SearchBar = ({
   const [aiAutoSendNonce, setAiAutoSendNonce] = useState(0);
   const [aiIsLoading, setAiIsLoading] = useState(false);
   const [aiHasUnreadReply, setAiHasUnreadReply] = useState(false);
-  const selectedIndexRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const ignoreNextDialogCloseRef = useRef(false);
   const lastAutoAskedQueryRef = useRef("");
-  selectedIndexRef.current = selectedIndex;
 
   const trimmedQuery = searchInput.trim();
   const hasQuery = trimmedQuery.length > 0;
@@ -70,6 +68,8 @@ const SearchBar = ({
   );
 
   const listToShow = hasQuery ? searchResults : suggested;
+  // Results can shrink without a keystroke. Use the same visible row for Enter.
+  const visibleIndex = Math.min(selectedIndex, Math.max(0, listToShow.length - 1));
   const showEmpty = hasQuery && searchResults.length === 0;
 
   const searchHint =
@@ -89,10 +89,6 @@ const SearchBar = ({
   const aiModeTitle = t.common?.searchAiTitle || "Answer with AI";
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [trimmedQuery]);
-
-  useEffect(() => {
     if (!openSearch) return;
     const id = requestAnimationFrame(() => {
       inputRef.current?.focus();
@@ -101,24 +97,9 @@ const SearchBar = ({
     return () => cancelAnimationFrame(id);
   }, [openSearch]);
 
-  useEffect(() => {
-    if (!openSearch) {
-      setMode("search");
-      setAiAutoSendQuery("");
-      setAiAutoSendNonce(0);
-    }
-  }, [openSearch]);
-
-  useEffect(() => {
-    if (listToShow.length === 0) {
-      setSelectedIndex(0);
-      return;
-    }
-    setSelectedIndex((i) => Math.min(i, listToShow.length - 1));
-  }, [listToShow.length]);
-
   const onClose = useCallback(() => {
     setSearchInput("");
+    setSelectedIndex(0);
     setMode("search");
     setOpenSearch(false);
   }, [setOpenSearch]);
@@ -157,6 +138,7 @@ const SearchBar = ({
   }, [onClose]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.value.trim() !== trimmedQuery) setSelectedIndex(0);
     setSearchInput(e.target.value);
   };
 
@@ -185,12 +167,12 @@ const SearchBar = ({
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((i) => Math.min(i + 1, listToShow.length - 1));
+      setSelectedIndex(Math.min(visibleIndex + 1, listToShow.length - 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((i) => Math.max(i - 1, 0));
+      setSelectedIndex(Math.max(visibleIndex - 1, 0));
     } else if (e.key === "Enter") {
-      const item = listToShow[selectedIndexRef.current];
+      const item = listToShow[visibleIndex];
       if (item) {
         e.preventDefault();
         goToResult(item.url);
@@ -338,7 +320,7 @@ const SearchBar = ({
                         <ul className="flex flex-col gap-1.5 pb-2">
                           {listToShow.map((result, i) => {
                             const section = pathSectionLabel(result.url);
-                            const selected = i === selectedIndex;
+                            const selected = i === visibleIndex;
                             return (
                               <li key={result.url}>
                                 <Link
