@@ -164,7 +164,7 @@ const EquihashAnimation = () => {
           <div className="text-xs md:text-sm text-muted-foreground">Complexity</div>
         </div>
         <div className="p-3 md:p-4 rounded-lg bg-slate-500/10 border border-slate-500/30">
-          <div className="text-xl md:text-2xl font-bold text-blue-400">~75s</div>
+          <div className="text-xl md:text-2xl font-bold text-blue-400">~25s</div>
           <div className="text-xs md:text-sm text-muted-foreground">Block Time</div>
         </div>
       </div>
@@ -472,7 +472,7 @@ const NetworkStatsAnimation = () => {
           whileHover={{ scale: 1.05 }}
         >
           <Zap className="w-6 h-6 md:w-8 md:h-8 text-green-400 mb-2" />
-          <div className="text-2xl md:text-3xl font-bold text-green-400">~75s</div>
+          <div className="text-2xl md:text-3xl font-bold text-green-400">~25s</div>
           <div className="text-xs md:text-sm text-muted-foreground">Block Time</div>
         </motion.div>
       </div>
