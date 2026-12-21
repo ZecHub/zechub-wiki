@@ -38,5 +38,6 @@ export function formatUnits(value: number): string {
 /** Token name without the base-unit suffix the dataset appends. */
 export function tokenName(ticker: string): string {
   if (ticker === "AEVMOS") return "EVMOS";
+  if (ticker === "UATOM") return "ATOM"; // micro-ATOM, 6 decimals
   return ticker.replace(/-(WEI|PLANCK|SATOSHI)$/, "");
 }
