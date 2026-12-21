@@ -43,6 +43,21 @@ test.describe("Dashboard", () => {
     ).toBeVisible();
   });
 
+  test("Network Upgrades does not offer a chart export", async ({ page }) => {
+    const exportButton = page.getByRole("button", { name: "Export PNG", exact: true });
+    const allTabs = page.getByRole("button", { name: "All Tabs", exact: true });
+    await expect(exportButton).toBeVisible();
+
+    await allTabs.click();
+    await page.getByRole("button", { name: "Network Upgrades", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Network Upgrades", exact: true })).toBeVisible();
+    await expect(exportButton).toHaveCount(0);
+
+    await allTabs.click();
+    await page.getByRole("button", { name: "Supply", exact: true }).click();
+    await expect(exportButton).toBeVisible();
+  });
+
   for (const pool of ["sprout", "sapling", "orchard"] as const) {
     const label = pool.charAt(0).toUpperCase() + pool.slice(1);
     test(`has name of ${label} pool plus amount of zec`, async ({ page }) => {
