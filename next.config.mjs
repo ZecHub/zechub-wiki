@@ -225,9 +225,21 @@ const nextConfig = {
     ];
   },
 
+  // Import CSV data as raw text in both bundlers.
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.csv$/,
+      type: "asset/source",
+    });
+    return config;
+  },
+
   // Force correct project root (avoids picking parent package-lock.json)
   turbopack: {
     root: __dirname,
+    rules: {
+      "*.csv": { type: "text" },
+    },
   },
 };
 

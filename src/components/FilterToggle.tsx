@@ -4,6 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { Info } from "lucide-react";
 import FilterInfoDialog from "@/components/FilterInfoDialog";
 import type { WalletFilterCategory } from "@/lib/walletFilterInfo";
+import {
+  getWalletFilterCategoryDefinition,
+  getWalletFilterDefinition,
+} from "@/lib/walletFilterRegistry";
 import { useLanguage } from "@/context/LanguageContext";
 
 export type WalletFilterGroups = Partial<
@@ -120,6 +124,7 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
 
           const categoryInfo =
             filterInfo.categories?.[category] ??
+            getWalletFilterCategoryDefinition(category) ??
             interpolate(categoryFallback, { category });
 
           return (
@@ -188,6 +193,7 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
                         `item:${category}:${value}`,
                         interpolate(itemTitleTemplate, { value }),
                         filterInfo.items?.[category]?.[value] ??
+                          getWalletFilterDefinition(category, value) ??
                           interpolate(itemFallback, { category, value }),
                       )}
                     </div>
