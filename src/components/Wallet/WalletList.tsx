@@ -498,14 +498,6 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
           </div>
         )}
 
-        <Link
-          href="/using-zcash/wallets"
-          className="wl-btn-read text-sm wl-read-view-mobile"
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          {readViewLabel}
-        </Link>
-
         <div className="wl-layout">
           {/* Desktop sidebar */}
           <aside className="wl-sidebar">
