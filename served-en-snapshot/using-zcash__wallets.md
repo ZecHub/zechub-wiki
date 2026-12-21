@@ -20,6 +20,8 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
 ---
 
+**[Browse with filters →](/wallets)**
+
 
 <div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
 

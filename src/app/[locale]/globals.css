@@ -496,7 +496,7 @@ code::-webkit-scrollbar-track {
 
 /* ── Active filter chips ── */
 .wl-active-chips {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
@@ -697,6 +697,10 @@ code::-webkit-scrollbar-track {
   transform: translateY(0);
 }
 
+.wl-read-view-mobile {
+  display: none;
+}
+
 .wl-btn-read {
   display: inline-flex;
   align-items: center;
@@ -860,6 +864,9 @@ code::-webkit-scrollbar-track {
   }
   .wl-results-toolbar {
     display: none;
+  }
+  .wl-read-view-mobile {
+    display: inline-flex;
   }
   .wl-active-chips-desktop {
     display: none;

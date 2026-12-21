@@ -74,18 +74,12 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
     Set<string> | undefined,
   ][];
 
-  // Auto-expand categories that have active filters.
-  useEffect(() => {
-    const activeCats = new Set(
-      activeFilters.map((f) => f.split(":")[0]),
-    );
-    if (activeCats.size === 0) return;
-    setOpenCategories((prev) => {
-      const next = new Set(prev);
-      activeCats.forEach((c) => next.add(c));
-      return next;
-    });
-  }, [activeFilters]);
+  const activeCategories = new Set(
+    activeFilters.map((f) => f.split(":")[0]),
+  );
+
+  const isCategoryOpen = (category: string) =>
+    openCategories.has(category) || activeCategories.has(category);
 
   const toggleCategory = (category: string) => {
     setOpenCategories((prev) => {
@@ -130,40 +124,42 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
 
           return (
             <div key={category} className="mt-5 first:mt-0">
-              <button
-                type="button"
-                className="wl-category-header flex w-full items-center justify-between gap-2 rounded-md py-1.5 text-left hover:bg-slate-100 dark:hover:bg-white/5"
-                aria-expanded={openCategories.has(category)}
-                onClick={() => toggleCategory(category)}
-              >
-                <span className="flex items-center gap-1.5">
-                  <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                    {category}
-                  </h4>
-                  {renderInfoButton(
-                    `category:${category}`,
-                    interpolate(categoryTitleTemplate, { category }),
-                    categoryInfo,
-                  )}
-                  {activeFilters.some((f) => f.startsWith(`${category}:`)) && (
-                    <span className="wl-active-count" aria-hidden="true">
-                      {activeFilters.filter((f) => f.startsWith(`${category}:`)).length}
-                    </span>
-                  )}
-                </span>
-                <svg
-                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${openCategories.has(category) ? "rotate-180" : ""}`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  className="wl-category-header flex flex-1 items-center justify-between gap-2 rounded-md py-1.5 text-left hover:bg-slate-100 dark:hover:bg-white/5"
+                  aria-expanded={isCategoryOpen(category)}
+                  onClick={() => toggleCategory(category)}
                 >
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
+                  <span className="flex items-center gap-1.5">
+                    <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      {category}
+                    </h4>
+                    {activeFilters.some((f) => f.startsWith(`${category}:`)) && (
+                      <span className="wl-active-count" aria-hidden="true">
+                        {activeFilters.filter((f) => f.startsWith(`${category}:`)).length}
+                      </span>
+                    )}
+                  </span>
+                  <svg
+                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isCategoryOpen(category) ? "rotate-180" : ""}`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                {renderInfoButton(
+                  `category:${category}`,
+                  interpolate(categoryTitleTemplate, { category }),
+                  categoryInfo,
+                )}
+              </div>
 
-              {openCategories.has(category) && (
+              {isCategoryOpen(category) && (
                 <div className="mt-2 flex flex-wrap gap-2 min-w-0">
                   {[...values].map((value) => (
                     <div key={value} className="mb-1.5 flex min-w-0 items-center gap-0.5">
