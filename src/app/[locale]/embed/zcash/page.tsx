@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, Suspense } from "react";
+import { useMemo,  useEffect, useState, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Card,
@@ -30,7 +30,7 @@ import "@/components/Charts/index.css";
 function ZcashEmbedContent() {
   const searchParams = useSearchParams();
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [activeTab, setActiveTab] = useState("supply");
+  const [activeTabState, setActiveTab] = useState("supply");
   const { divChartRef, handleSaveToPng } = useExportDashboardAsPNG();
 
   // Get embed parameters
@@ -38,12 +38,12 @@ function ZcashEmbedContent() {
   const hideControls = searchParams?.get("hideControls") === "true";
   const isEmbed = searchParams?.get("embed") === "true";
   const defaultTab = searchParams?.get("tab") || "supply";
-  const darkClasses = [
+  const darkClasses = useMemo(() => [
     "bg-slate-900",
     "text-white",
     "transition",
     "duration-500",
-  ];
+  ], []);
 
   console.log(theme);
   if (typeof document !== "undefined") {
@@ -67,11 +67,8 @@ function ZcashEmbedContent() {
     "Privacy Set",
   ];
 
-  useEffect(() => {
-    if (defaultTab) {
-      setActiveTab(defaultTab.toLowerCase());
-    }
-  }, [defaultTab]);
+  // activeTab is derived from defaultTab when present
+  const activeTab = defaultTab ? defaultTab.toLowerCase() : activeTabState;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -107,7 +104,7 @@ function ZcashEmbedContent() {
       document.documentElement.classList.add("dark");
       document.body.classList.add(...darkClasses);
     }
-  }, [theme]);
+  }, [theme, darkClasses]);
 
   // Send height to parent iframe for auto-resize
   useEffect(() => {

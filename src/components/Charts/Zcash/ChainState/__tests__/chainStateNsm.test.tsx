@@ -5,11 +5,13 @@ import ChainStatePage from "@/components/Charts/Zcash/ChainState/ChainStatePage"
 // Recharts measures a real layout; jsdom has none. Render each chart's data
 // as JSON instead so the series the page builds can be read back.
 jest.mock("recharts", () => {
-  const chart =
-    (name: string) =>
-    ({ data }: { data?: unknown[] }) => (
+  const chart = (name: string) => {
+    const MockChart = ({ data }: { data?: unknown[] }) => (
       <pre data-testid={name}>{JSON.stringify(data ?? [])}</pre>
     );
+    MockChart.displayName = name;
+    return MockChart;
+  };
   const none = () => null;
   return {
     ResponsiveContainer: ({ children }: { children: React.ReactNode }) => <>{children}</>,
@@ -122,5 +124,29 @@ describe("Chain State NSM chart", () => {
     const series = lineSeries();
     expect(series.length).toBe(21);
     expect(series[series.length - 1].nsm_cumul).toBeCloseTo((SEED_ZATS + 20 * FEE_ZATS) / 1e8, 4);
+  });
+});
+
+describe("Chain State zoom", () => {
+  function shownSeries(): unknown[] {
+    const chart =
+      screen.queryByTestId("line-chart") ??
+      screen.queryByTestId("bar-chart") ??
+      screen.queryByTestId("composed-chart");
+    return JSON.parse(chart?.textContent || "[]");
+  }
+
+  it("follows a preset zoom and returns to the full range", async () => {
+    await openChart("txs");
+    const full = shownSeries().length;
+    expect(full).toBe(buildResults().per_day.length);
+
+    fireEvent.click(screen.getByRole("button", { name: "Week" }));
+    const zoomed = shownSeries().length;
+    expect(zoomed).toBeGreaterThan(0);
+    expect(zoomed).toBeLessThan(full);
+
+    fireEvent.click(screen.getByRole("button", { name: "Full" }));
+    expect(shownSeries().length).toBe(full);
   });
 });

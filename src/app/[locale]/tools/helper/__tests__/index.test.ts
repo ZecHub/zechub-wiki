@@ -13,6 +13,12 @@ describe("detectZcashNetwork", () => {
     ).toBe("testnet");
   });
 
+  it("detects testnet P2SH (t2) addresses as testnet", () => {
+    expect(detectZcashNetwork("t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw")).toBe(
+      "testnet",
+    );
+  });
+
   it("still detects existing testnet address prefixes", () => {
     expect(detectZcashNetwork("tm9iMLAuYMzJ6jtFLcA7rzUmfreCV2z6vys")).toBe(
       "testnet",

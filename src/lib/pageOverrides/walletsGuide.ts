@@ -10,7 +10,7 @@ const INTRO = `# Wallets
 - Pick a wallet that lists **Sapling** or **Ironwood** under Pools. Those are the shielded pools, so your balance and payments stay private.
 - A wallet that lists only **Transparent** works like Bitcoin: everything is public on the blockchain.
 - Each entry shows the devices it runs on, what it supports, which pools it can use, and whether it is ready for Ironwood.
-- Wallets marked **Deprecated** (Ywallet, zcashd) no longer follow the network. Do not use them for new funds.
+- Wallets marked **Deprecated** (YWallet, eZcash, zcashd, Zend) no longer follow the network. Do not use them for new funds.
 
 ## How to choose
 
@@ -46,7 +46,8 @@ function entry(block: string): string {
   let icon = "";
   if (li >= 0) {
     const m = lines[li].match(/^!\[logo\]\((\/content-images\/wallets\/[^\s)]+)\.webp\s+"([^"]*)"\)/);
-    if (m) icon = `<img src="${m[1]}-icon.webp" alt="${m[2]} logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> `;
+    // Some entries already link the "-icon" file (onekey-icon.webp); do not add the suffix twice.
+    if (m) icon = `<img src="${m[1].replace(/-icon$/, "")}-icon.webp" alt="${m[2]} logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> `;
     else return block;
   }
   const bullets = lines.filter((l, k) => k > hi && k !== li && /^- /.test(l));

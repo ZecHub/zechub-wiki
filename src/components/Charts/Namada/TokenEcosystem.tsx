@@ -53,7 +53,7 @@ type TokenEcosystemProps = {
   selectedTokenId: string;
   setSelectedTokenId: Dispatch<SetStateAction<string>>;
 };
-export default function TokenEcosystem(props: TokenEcosystemProps) {
+export default function TokenEcosystem({ divChartRef, ...props }: TokenEcosystemProps) {
   const [rawData, setRawData] = useState<NamadaRawData[]>([]);
   const [tokenIds, setTokenIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -107,7 +107,7 @@ export default function TokenEcosystem(props: TokenEcosystemProps) {
 
   return (
     <Card
-      ref={props.divChartRef}
+      ref={divChartRef}
       className="shadow-sm border border-gray-200 dark:border-slate-700"
     >
       <CardHeader className="flex flex-row items-center mb-12">

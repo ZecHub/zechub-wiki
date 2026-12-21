@@ -142,10 +142,7 @@ export const PayWithZcashContent = ({
 
   // Auto-advance slides when playing
   useEffect(() => {
-    if (!isPlaying) {
-      setProgress(0);
-      return;
-    }
+    if (!isPlaying) return;
 
     const duration = 10000; // 10 seconds per slide
     const interval = 50; // Update every 50ms
@@ -160,7 +157,7 @@ export const PayWithZcashContent = ({
             return 100;
           }
           // Move to next slide
-          onSlideChange(currentSlide + 1);
+          setProgress(0); onSlideChange(currentSlide + 1);
           return 0;
         }
         return newProgress;
@@ -171,9 +168,6 @@ export const PayWithZcashContent = ({
   }, [isPlaying, currentSlide, onSlideChange]);
 
   // Reset progress when slide changes
-  useEffect(() => {
-    setProgress(0);
-  }, [currentSlide]);
 
   return (
     <div className="max-w-5xl mx-auto p-8">
@@ -196,7 +190,7 @@ export const PayWithZcashContent = ({
         {slides.map((_, index) => (
           <button
             key={index}
-            onClick={() => onSlideChange(index)}
+            onClick={() => { setProgress(0); onSlideChange(index); }}
             className="relative"
           >
             <div

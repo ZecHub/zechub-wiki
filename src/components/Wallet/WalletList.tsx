@@ -152,11 +152,14 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     if (urlFiltersAppliedRef.current) return;
     urlFiltersAppliedRef.current = true;
 
+    // Read the URL after mount, not in a useState initializer: the server has no
+    // location.search, so reading it during render would break hydration.
     const initialFilters = parseWalletFilters(
       window.location.search,
       resolveFilterValue,
     );
     if (initialFilters.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveFilters((prev) =>
         Array.from(new Set([...prev, ...initialFilters])),
       );
@@ -278,7 +281,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     };
 
     fetchLikes();
-  }, [allWallets]);
+  }, [allWallets, errorGettingLikesMsgPrefix]);
 
   function toggleFilter(filterCategory: string, filterValue: string) {
     const filterKey = `${filterCategory}:${filterValue}`;

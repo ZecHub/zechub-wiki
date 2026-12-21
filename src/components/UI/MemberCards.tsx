@@ -19,21 +19,17 @@ const MemberCards = ({
   zcashAddress,
 }: DaoProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [shortDescription, setShortDescription] = useState(description);
+  const [shortDescriptionState, setShortDescription] = useState(description);
   const [isFlipped, setIsFlipped] = useState(false);
   const [message, setMessage] = useState("");
   const shouldShowReadMore = description.length >= 37;
 
-  useEffect(() => {
-    if (description.length >= 37) {
-      setShortDescription(description.slice(0, 32) + "...");
-    }
-  }, [description]);
+  const shortDescription = description.length >= 37 ? description.slice(0, 32) + "..." : description;
 
   const handleSend = () => {
     const encodedMemo = base64UrlEncode(message);
     const uri = `zcash:${zcashAddress}?amount=0.01&memo=${encodedMemo}`;
-    window.location.href = uri;
+    window.location.assign(uri);
     handleFlip();
   };
 

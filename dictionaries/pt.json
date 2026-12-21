@@ -1158,14 +1158,14 @@
         "merkleRoot": "Raiz de Merkle"
       },
       "difficulty": {
-        "zcashBlockTime": "75 segundos",
+        "zcashBlockTime": "25 segundos",
         "targetBlockTime": "Tempo-alvo de bloco",
         "bitcoinBlockTime": "10 minutos",
         "forComparison": "Para comparação",
         "adjustmentTitle": "Ajuste de dificuldade",
         "hashrateIncreases": "O hashrate aumenta",
         "difficultyUp": "A dificuldade aumenta",
-        "target": "Alvo: 75 s",
+        "target": "Alvo: 25 s",
         "staysConstant": "Permanece constante",
         "hashrateDecreases": "O hashrate diminui",
         "difficultyDown": "A dificuldade diminui",
@@ -1689,6 +1689,58 @@
       "maxSupplyAria": "{percentage}% da oferta máxima de 21 milhões",
       "shieldedShare": "{percentage}% da oferta em circulação",
       "latestBlock": "Bloco mais recente na mainnet do Zcash"
+    }
+  },
+  "toolsPage": {
+    "rawTransactionDecoder": {
+      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
+      "inputLabel": "Raw transaction hex",
+      "inputPlaceholder": "Paste raw transaction hex",
+      "networkLabel": "Network",
+      "decodeButton": "Decode transaction",
+      "clearButton": "Clear",
+      "resultLabel": "Decoded transaction",
+      "versionLabel": "Version",
+      "sizeLabel": "Size",
+      "sizeValue": "{size} bytes",
+      "transparentInputs": "Transparent inputs",
+      "transparentOutputs": "Transparent outputs",
+      "orchardActions": "Orchard Actions",
+      "ironwoodActions": "Ironwood Actions",
+      "showDecodedFields": "Show decoded fields",
+      "errors": {
+        "invalidHex": "Enter a valid hexadecimal transaction.",
+        "tooShort": "The transaction is too short to decode.",
+        "tooLarge": "The transaction exceeds the 2 MB limit.",
+        "unsupportedVersion": "Transaction version {version} is not supported.",
+        "trailingData": "The transaction contains unexpected trailing data.",
+        "malformed": "The transaction is incomplete or malformed.",
+        "decodeFailed": "Could not decode this transaction."
+      }
+    },
+    "memoDecryptor": {
+      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
+      "transactionSource": "Transaction source",
+      "transactionIdSource": "Transaction ID",
+      "rawHexSource": "Raw hex",
+      "txidLabel": "Transaction ID (mainnet)",
+      "rawHexLabel": "Raw transaction hex",
+      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
+      "submitButton": "Decrypt memo",
+      "submitting": "Decrypting…",
+      "amountReceived": "Amount received",
+      "decryptedMemoLabel": "Decrypted memo",
+      "emptyMemo": "(empty memo)",
+      "errors": {
+        "missingKey": "Enter a viewing key.",
+        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
+        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
+        "transactionNotFound": "Transaction not found on mainnet.",
+        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
+        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
+        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "decryptFailed": "Could not decrypt a memo from this transaction."
+      }
     }
   },
   "myPath": {

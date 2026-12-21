@@ -20,14 +20,6 @@ type IssuanceChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function IssuanceChart(props: IssuanceChartProps) {
-  const { data, loading } = useIssuanceData(DATA_URL.issuanceUrl);
-  const fontSize = useResponsiveFontSize();
-
-  // Toggle visibility for each series
-  const [issuanceVisible, setIssuanceVisible] = useState(true);
-  const [inflationVisible, setInflationVisible] = useState(true);
-
   // Custom tooltip for better data display
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
@@ -62,11 +54,20 @@ export default function IssuanceChart(props: IssuanceChartProps) {
     return null;
   };
 
+export default function IssuanceChart({ chartRef, ...props }: IssuanceChartProps) {
+  const { data, loading } = useIssuanceData(DATA_URL.issuanceUrl);
+  const fontSize = useResponsiveFontSize();
+
+  // Toggle visibility for each series
+  const [issuanceVisible, setIssuanceVisible] = useState(true);
+  const [inflationVisible, setInflationVisible] = useState(true);
+
+
   return (
     <ErrorBoundary fallback={"Failed to load Issuance Chart"}>
       <ChartHeader title="ZEC Issuance vs. Inflation Rate" />
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <ComposedChart data={data}>
           <defs>
             <linearGradient id="inflationGradient" x1="0" y1="0" x2="0" y2="1">

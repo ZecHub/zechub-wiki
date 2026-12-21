@@ -3,7 +3,7 @@
     "dao_address": "juno1nktrulhakwm0n3wlyajpwxyg54n39xx4y8hdaqlty7mymf85vweq7m6t0y",
     "name": "ZecHub",
     "description": "ZecHub provides an open source educational platform where community members can work together on creating, validating, and promoting content that supports the Zcash ecosystem. ZecHub believes:\n\n* Privacy is a human right\n* Education should be open-source and accessible worldwide\n* Community members have a right to earn ZEC privately",
-    "member_count": 25,
+    "member_count": 26,
     "proposal_count": 203,
     "config": {
       "name": "ZecHub",
@@ -8265,7 +8265,7 @@
               }
             }
           ],
-          "status": "open",
+          "status": "executed",
           "votes": {
             "yes": "16",
             "no": "0",
@@ -8302,7 +8302,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "closed",
           "votes": {
             "yes": "8",
             "no": "5",
@@ -8339,10 +8339,10 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "open",
+          "status": "rejected",
           "votes": {
             "yes": "1",
-            "no": "3",
+            "no": "8",
             "abstain": "0"
           },
           "allow_revoting": true

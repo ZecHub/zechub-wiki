@@ -19,14 +19,20 @@ import {
 import ChartHeader from "../ChartHeader";
 import ChartContainer from "./ChartContainer";
 
+// Flow dates are calendar days. Parsing YYYY-MM-DD as UTC shifts the label
+// to the previous day for readers west of UTC.
+const parseFlowDate = (value: string | number | Date) =>
+  typeof value === "string" ? dateFns.parseISO(value) : value;
+
 interface NetInflowsOutflowsChartProps {
   color?: string;
   chartRef: RefObject<HTMLDivElement | null>;
 }
 
-export default function NetInflowsOutflowsChart(
-  props: NetInflowsOutflowsChartProps
-) {
+export default function NetInflowsOutflowsChart({
+  chartRef,
+  ...props
+}: NetInflowsOutflowsChartProps) {
   const [loading, setLoading] = useState(false);
   const [dataFlow, setDataFlow] = useState<NetInOutflow[]>([]);
   const [error, setError] = useState(false);
@@ -67,7 +73,7 @@ export default function NetInflowsOutflowsChart(
   return (
     <ErrorBoundary fallback={"Failed to load Net Inflows"}>
       <ChartHeader title="Net Sapling, Orchard & Ironwood Flow" />
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <BarChart
           data={parsedData}
           margin={{ top: 20, right: 20, left: 0, bottom: 40 }}
@@ -92,7 +98,7 @@ export default function NetInflowsOutflowsChart(
           <XAxis
             dataKey="date"
             tickFormatter={(date) =>
-              dateFns.format(new Date(date), "MMM yyyy")
+              dateFns.format(parseFlowDate(date), "MMM yyyy")
             }
             tick={{ fontSize, fill: "#94a3b8" }}
           />
@@ -118,7 +124,7 @@ export default function NetInflowsOutflowsChart(
             labelFormatter={(label) => {
               if (label == null) return "";
               return dateFns.format(
-                new Date(label as string | number | Date),
+                parseFlowDate(label as string | number | Date),
                 "PPP"
               );
             }}

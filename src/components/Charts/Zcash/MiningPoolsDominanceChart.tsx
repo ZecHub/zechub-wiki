@@ -34,9 +34,10 @@ const COLORS = [
   "hsl(var(--chart-6))",
 ];
 
-export default function MiningPoolsDominanceChart(
-  props: MiningPoolsDominanceChartProps,
-) {
+export default function MiningPoolsDominanceChart({
+  chartRef,
+  ...props
+}: MiningPoolsDominanceChartProps) {
   const { t } = useLanguage();
   const miningT = t?.pages?.dashboard?.charts?.miningPoolsChart;
   const fontSize = useResponsiveFontSize();
@@ -149,7 +150,7 @@ export default function MiningPoolsDominanceChart(
           </div>
         </div>
       </div>
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart
           data={chartData}
           margin={{ top: 12, right: 10, left: 10, bottom: isMobile ? 58 : 34 }}

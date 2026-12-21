@@ -111,6 +111,19 @@ const nextConfig = {
         destination: "/:locale/zero-to-zero-knowledge/:path*",
         permanent: true,
       },
+      {
+        // The Namada governance page read public/data/namada/, which moved to
+        // ZecHub/Namada in Oct 2025, so it only showed HTTP 404 errors. Namada
+        // data lives on the Namada site.
+        source: "/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
+      {
+        source: "/:locale/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
     ];
   },
   async rewrites() {

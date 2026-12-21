@@ -1,6 +1,17 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import NewsLetter from "../NewsLetter/NewsLetter";
 import QRCodeComponent from "../QRComponent/QRCodeComponent";
+import { parseZip321Uri } from "@/lib/zip321";
+import { TextDecoder, TextEncoder } from "util";
+
+// jsdom does not provide these; the QR code builds its URI with the shared
+// ZIP-321 helpers, which encode the memo as UTF-8.
+if (typeof globalThis.TextEncoder === "undefined") {
+  globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
+}
+if (typeof globalThis.TextDecoder === "undefined") {
+  globalThis.TextDecoder = TextDecoder as typeof globalThis.TextDecoder;
+}
 
 jest.mock("@/context/LanguageContext", () => ({
   useLanguage: () => ({ t: {} }),
@@ -71,6 +82,18 @@ describe("newsletter QR downloads", () => {
     expect(downloads[0]?.filename).toBe("unsubscribe_qr.png");
     expect(container.querySelectorAll("canvas")).toHaveLength(1);
     expect(toDataURL.mock.contexts[0]).toBe(container.querySelector("canvas"));
+  });
+
+  it("opens an unsubscribe request for exactly 0.0001 ZEC without an 'undefined' memo (#1246)", () => {
+    const open = jest.spyOn(window, "open").mockImplementation(() => null);
+    const { container } = render(<NewsLetter />);
+    unsubscribe();
+    fireEvent.click(container.querySelector("canvas")!.parentElement!);
+
+    expect(open).toHaveBeenCalledTimes(1);
+    const [request] = parseZip321Uri(open.mock.calls[0][0] as string);
+    expect(request.amount).toBe("0.0001");
+    expect(request.memo).toBe("e0 f0 | UNSUBSCRIBE | Address: u-synthetic-unsubscribe");
   });
 
   it("exports each matching QR when both are visible and another canvas exists", () => {

@@ -211,7 +211,7 @@ export default function MediaArchivePage({
               >
                 {e.videoId && (
                   <span className="relative block aspect-video bg-slate-200 dark:bg-slate-800">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    { }
                     <img
                       src={`https://i.ytimg.com/vi/${e.videoId}/mqdefault.jpg`}
                       alt=""

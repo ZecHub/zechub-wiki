@@ -26,7 +26,6 @@ import { rewritePgpGuide } from "@/lib/pageOverrides/pgpGuide";
 import { rewriteNymZcashGuide } from "@/lib/pageOverrides/nymZcashGuide";
 import { rewriteNamadaGuide } from "@/lib/pageOverrides/namadaGuide";
 import { rewriteGrapheneOsGuide } from "@/lib/pageOverrides/grapheneOsGuide";
-import { rewriteArtiGuide } from "@/lib/pageOverrides/artiGuide";
 import { rewriteHardwareKeysGuide } from "@/lib/pageOverrides/hardwareKeysGuide";
 import { rewriteFaqPage } from "@/lib/pageOverrides/faqPage";
 import { stripUnavailableImages } from "@/lib/stripUnavailableImages";
@@ -84,7 +83,6 @@ import { rewritePirGuide } from "@/lib/pageOverrides/pirGuide";
 import { rewriteTachyonGuide } from "@/lib/pageOverrides/tachyonGuide";
 import { rewriteSaplingGuide } from "@/lib/pageOverrides/saplingGuide";
 import { rewriteShieldedVotingGuide } from "@/lib/pageOverrides/shieldedVotingGuide";
-import { rewriteShieldedColdSigning } from "@/lib/pageOverrides/shieldedColdSigningGuide";
 import { rewriteSproutGuide } from "@/lib/pageOverrides/sproutGuide";
 import { rewriteViewingKeysGuide } from "@/lib/pageOverrides/viewingKeysGuide";
 import { rewriteWalletSyncing } from "@/lib/pageOverrides/walletSyncingGuide";
@@ -1388,6 +1386,8 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         if (/community grants/.test(n)) return { logo: "/org-logos/zcg.png", logoDark: "/org-logos/zcg-dark.png" };
         if (/financial privacy/.test(n)) return { logo: "/org-logos/fpf-light.png", logoDark: "/org-logos/fpf-dark.png" };
         if (/shielded labs/.test(n)) return { logo: "/org-logos/sl.png" };
+        if (/valar/.test(n)) return { logo: "/org-logos/valar-group.webp" };
+        if (/tachyon/.test(n)) return { logo: "/org-logos/project-tachyon.webp" };
         return { logo: "" };
       };
       const h2At = (re: RegExp) => rows.findIndex((x) => isEl(x, "h2") && re.test(textOf(x).replace(/#$/, "").trim()));
@@ -2782,7 +2782,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         type: "element",
         tagName: "guidecallout",
         properties: { title: "Before you start" },
-        children: [el("p", { className: ["m-0"] }, [txt("This guide builds Zenith on a Raspberry Pi (aarch64) against a local Zebra node, and it pins Zebra v2.1.0 and Zenith 0.7.2.0-beta. Zebra v2.1.0 is an old release: network upgrades since then, including NU6.2 and NU6.3 (Ironwood), need newer Zebra releases, so build a current Zebra release instead of the pinned tag. This guide has not been updated for Ironwood, so check the Zenith project for NU6.3 support before using it with real funds.")])],
+        children: [el("p", { className: ["m-0"] }, [txt("This guide builds Zenith on a Raspberry Pi (aarch64) against a local Zebra node and pins an old Zebra tag (originally v2.1.0) plus Zenith 0.7.2.0-beta. Zebra releases have short end-of-support windows and halt at a fixed height; use the newest Zebra release from https://github.com/ZcashFoundation/zebra/releases instead of any pinned tag. This guide has not been updated for recent network upgrades, so check the Zenith project before using it with real funds.")])],
       };
       const items = [
         { label: "Zebra", hint: "Build and configure the node", href: "#install-zebra" },
@@ -3085,7 +3085,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       if (cards.length) {
         const lead = el("p", { dataLead: "true" }, [txt("This guide builds a small Zcash stack from source: a Zebra full node, the Zaino indexer on top of it, and the zingo-cli command-line client that connects to Zaino.")]);
         const notice = el("guidecallout", { title: "Check versions before you start" }, [
-          el("p", { className: ["m-0"] }, [txt("The commands below pin Zebra v2.0.1, which predates the NU6.2 and NU6.3 (Ironwood) network upgrades, so build a current Zebra release instead. Zaino added Ironwood support in 0.6.0, and 0.10.1 is its latest release. zcashd has reached end of life, so Zebra is the node to run. The Z3 project packages Zebra and Zallet with Docker Compose, with Zaino as an optional indexer for light wallets. Whether zingo-cli, the config file name and the ports below match current releases has not been verified, so check each project's documentation.")]),
+          el("p", { className: ["m-0"] }, [txt("The commands below pin an old Zebra tag. Zebra releases have short end-of-support windows and halt at a fixed height; install the newest release from https://github.com/ZcashFoundation/zebra/releases (or crates.io) instead. zcashd has reached end of life, so Zebra is the node to run. The Z3 project packages Zebra and Zallet with Docker Compose, with Zaino as an optional indexer for light wallets. Check each project's documentation for current versions and ports.")]),
         ]);
         const z3 = el("linkbutton", { href: "https://github.com/ZcashFoundation/z3", label: "Open the Z3 repository" }, []);
         rows.splice(first, cards.length, lead, el("addressgrid", {}, cards), notice, z3);
@@ -6581,9 +6581,6 @@ export default async function Page(props: {
   if (slug.join("/") === "zcash-tech/shielded-coinholder-voting" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteShieldedVotingGuide(processedMarkdown);
   }
-  if (slug.join("/") === "zcash-tech/shielded-cold-signing" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteShieldedColdSigning(processedMarkdown);
-  }
   if (slug.join("/") === "zcash-tech/sprout" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteSproutGuide(processedMarkdown);
   }
@@ -6802,9 +6799,6 @@ export default async function Page(props: {
   }
   if (slug.join("/") === "privacy-tools/grapheneos" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteGrapheneOsGuide(processedMarkdown);
-  }
-  if (slug.join("/") === "privacy-tools/arti-tor" && locale === routing.defaultLocale && processedMarkdown) {
-    processedMarkdown = rewriteArtiGuide(processedMarkdown);
   }
   if (slug.join("/") === "privacy-tools/2fa-hardware-devices" && locale === routing.defaultLocale && processedMarkdown) {
     processedMarkdown = rewriteHardwareKeysGuide(processedMarkdown);
