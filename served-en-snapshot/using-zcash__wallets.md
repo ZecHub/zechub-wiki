@@ -5,7 +5,7 @@
 - Pick a wallet that lists **Sapling** or **Ironwood** under Pools. Those are the shielded pools, so your balance and payments stay private.
 - A wallet that lists only **Transparent** works like Bitcoin: everything is public on the blockchain.
 - Each entry shows the devices it runs on, what it supports, which pools it can use, and whether it is ready for Ironwood.
-- Wallets marked **Deprecated** (Ywallet, zcashd) no longer follow the network. Do not use them for new funds.
+- Wallets marked **Deprecated** (YWallet, eZcash, zcashd, Zend) no longer follow the network. Do not use them for new funds.
 
 ## How to choose
 
@@ -755,7 +755,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
 <div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
 
-## <img src="/content-images/wallets/onekey-icon-icon.webp" alt="OneKey Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [OneKey Wallet](https://onekey.so/)
+## <img src="/content-images/wallets/onekey-icon.webp" alt="OneKey Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [OneKey Wallet](https://onekey.so/)
 
 - Source Code: https://github.com/OneKeyHQ/hardware-js-sdk
 - Devices: Mobile | Desktop | Hardware
