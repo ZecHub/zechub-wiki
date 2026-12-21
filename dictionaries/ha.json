@@ -1394,14 +1394,14 @@
         "merkleRoot": "Tushen Merkle"
       },
       "difficulty": {
-        "zcashBlockTime": "Daƙiƙa 75",
+        "zcashBlockTime": "Daƙiƙa 25",
         "targetBlockTime": "Lokacin da aka ƙayyade don tubalin bayanai",
         "bitcoinBlockTime": "Minti 10",
         "forComparison": "Don kwatantawa",
         "adjustmentTitle": "Daidaita wahalar hakar ma'adinai",
         "hashrateIncreases": "Ƙarfin hash yana ƙaruwa",
         "difficultyUp": "Wahala tana ƙaruwa",
-        "target": "Manufa: daƙiƙa 75",
+        "target": "Manufa: daƙiƙa 25",
         "staysConstant": "Yana nan daram",
         "hashrateDecreases": "Raguwar Hashrate",
         "difficultyDown": "Wahala tana raguwa",
