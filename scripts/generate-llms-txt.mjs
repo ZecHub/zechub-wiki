@@ -19,7 +19,8 @@
 //     (or the whole full file) with a warning — it never fails the build. Any
 //     stale llms-full.txt is removed first so a skip never serves old content.
 //   - External links (target:_blank / non-"/" hrefs), protocol-relative "//"
-//     links, and /dao and its subpaths (kept out of robots) are excluded.
+//     links, /dao and its subpaths (kept out of robots), and the archive/ and
+//     tutorials/ folders (the page route 404s them) are excluded.
 //
 // Run (wired into `prebuild`):  tsx scripts/generate-llms-txt.mjs
 // Must run under tsx (not plain node) because it imports app TypeScript source.
@@ -42,7 +43,9 @@ const importTs = (rel) => import(pathToFileURL(join(root, rel)).href);
 // --- helpers -----------------------------------------------------------------
 
 const norm = (href) => "/" + href.replace(/^\/+|\/+$/g, ""); // trim slashes, keep leading "/"
-const isExcluded = (p) => EXCLUDE_PREFIXES.some((x) => p === x || p.startsWith(x + "/"));
+// isHiddenContentPath is imported in main below, before the first call.
+const isExcluded = (p) =>
+  EXCLUDE_PREFIXES.some((x) => p === x || p.startsWith(x + "/")) || isHiddenContentPath(p);
 const isInternal = (l) =>
   typeof l.href === "string" &&
   l.href.startsWith("/") &&
@@ -104,7 +107,7 @@ function loadEnv() {
 // --- main --------------------------------------------------------------------
 
 const { SITE_LINKS, CONTENT_SECTIONS } = await importTs("src/constants/siteLinks.ts");
-const { keyToWikiPath } = await importTs("src/lib/wikiPaths.ts");
+const { keyToWikiPath, isHiddenContentPath } = await importTs("src/lib/wikiPaths.ts");
 const { extractArticleMeta, getName, SITE_DESCRIPTION } = await importTs("src/lib/helpers.ts");
 
 // Section order, most useful first for something answering a Zcash question.
