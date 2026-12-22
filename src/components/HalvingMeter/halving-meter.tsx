@@ -43,8 +43,12 @@ export const HalvingMeter = ({ chartRef, ...props }: HalvingMeterProps) => {
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
 
-  const previousHalvingBlock = 2726400; // Block 2726400 (Nov 28, 2024)
-  const nextHalvingBlock = 4406400;     // Block 4406400 (estimated Nov 28, 2028)
+  // NU7 (block 3,543,405) cut the block spacing from 75 to 25 seconds, so a
+  // halving period is now 5,040,000 blocks (ZIP 218) and the third halving moved
+  // from block 4,406,400 to 3543405 + 3 * (4406400 - 3543405) (ZIP 214).
+  const nextHalvingBlock = 6132390;
+  const halvingInterval = 5040000; // PostNU7HalvingInterval
+  const blockSpacingSecs = 25;     // PostNU7PoWTargetSpacing
 
   // Fetch data once on mount
   useEffect(() => {
@@ -61,7 +65,7 @@ export const HalvingMeter = ({ chartRef, ...props }: HalvingMeterProps) => {
         setCurrentBlock(blocks);
         setBlocksToHalving(remaining);
         
-        const secsToHalving = remaining * 75;
+        const secsToHalving = remaining * blockSpacingSecs;
         const cntDownDate = new Date().getTime() + secsToHalving * 1000;
         
         setCountDownDate(cntDownDate);
@@ -77,9 +81,11 @@ export const HalvingMeter = ({ chartRef, ...props }: HalvingMeterProps) => {
     fetchAllData();
   }, []); // Empty dependency array - only run once
 
-  // Halving progress data - calculated from previous halving block
-  const progressPercent = currentBlock > 0 ? 
-    ((currentBlock - previousHalvingBlock) / (nextHalvingBlock - previousHalvingBlock)) * 100 : 0;
+  // Progress through the current halving period, from the share still to go. This
+  // period has blocks of both spacings, so a plain ratio of block counts since
+  // the last halving would be too low.
+  const progressPercent = currentBlock > 0 ?
+    (1 - blocksToHalving / halvingInterval) * 100 : 0;
 
   // Separate effect for the countdown timer
   useEffect(() => {
