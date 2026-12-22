@@ -30,6 +30,11 @@ import ZcashChart from "./Zcash/ZcashChart";
 import { ProposalsList } from "@/components/Proposals";
 import type { ZipsData } from "@/app/[locale]/zips-grants/ZipAndGrantsGovernance";
 import PriceTrend from "./PriceTrend";
+import {
+  loadYouTubeDashboardData,
+  type YouTubeDashboardData,
+  type YouTubeVideo,
+} from "@/lib/youtubeDashboardData";
 
 const CodePulse = dynamic(() => import("@/components/CodePulse"), { ssr: false });
 const ZCGDashboard = dynamic(
@@ -126,17 +131,11 @@ const Dashboard = ({
   const [mobileTabOpen, setMobileTabOpen] = useState(false);
   const [loadingDashboard, setLoadingDashboard] = useState(true);
 
-  // YouTube state variables
-  const [zecSorted, setZecSorted] = useState<any>({ videos: [] });
-  const [zecDate, setZecDate] = useState<any>({ videos: [] });
-  const [slSorted, setSlSorted] = useState<any>({ videos: [] });
-  const [slDate, setSlDate] = useState<any>({ videos: [] });
-  const [zfSorted, setZfSorted] = useState<any>({ videos: [] });
-  const [zfDate, setZfDate] = useState<any>({ videos: [] });
-  const [zmSorted, setZmSorted] = useState<any>({ videos: [] });
-  const [zmDate, setZmDate] = useState<any>({ videos: [] });
-  const [zbSorted, setZbSorted] = useState<any>({ videos: [] });
-  const [zbDate, setZbDate] = useState<any>({ videos: [] });
+  // YouTube data: null until the first load for this visit finishes.
+  const [youtubeData, setYoutubeData] = useState<YouTubeDashboardData | null>(
+    null,
+  );
+  const [youtubeAttempt, setYoutubeAttempt] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
 
   const t =
@@ -145,45 +144,24 @@ const Dashboard = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { divChartRef, handleSaveToPng } = useExportDashboardAsPNG();
 
-  // Load YouTube data & manage safe dashboard render timing
+  // Load the YouTube lists the first time the tab opens. They are kept for
+  // the rest of the visit, so coming back to the tab does not refetch them.
   useEffect(() => {
-    if (currentView === "youtube") {
-      fetch("/data/youtube/ZecHubSorted.json")
-        .then((r) => r.json())
-        .then(setZecSorted);
-      fetch("/data/youtube/ZecHubByDate.json")
-        .then((r) => r.json())
-        .then(setZecDate);
-      fetch("/data/youtube/SLSorted.json")
-        .then((r) => r.json())
-        .then(setSlSorted);
-      fetch("/data/youtube/SLByDate.json")
-        .then((r) => r.json())
-        .then(setSlDate);
-      fetch("/data/youtube/ZFSorted.json")
-        .then((r) => r.json())
-        .then(setZfSorted);
-      fetch("/data/youtube/ZFByDate.json")
-        .then((r) => r.json())
-        .then(setZfDate);
-      fetch("/data/youtube/ZMSorted.json")
-        .then((r) => r.json())
-        .then(setZmSorted);
-      fetch("/data/youtube/ZMByDate.json")
-        .then((r) => r.json())
-        .then(setZmDate);
-      fetch("/data/youtube/ZBSorted.json")
-        .then((r) => r.json())
-        .then(setZbSorted);
-      fetch("/data/youtube/ZBByDate.json")
-        .then((r) => r.json())
-        .then(setZbDate);
-    }
-    
-    // Give charts a brief loading window so numbers don't flash 0 ZEC
+    if (currentView !== "youtube") return;
+    let active = true;
+    loadYouTubeDashboardData().then((data) => {
+      if (active) setYoutubeData(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentView, youtubeAttempt]);
+
+  // Give charts a brief loading window so numbers don't flash 0 ZEC
+  useEffect(() => {
     const timer = setTimeout(() => setLoadingDashboard(false), 1500);
     return () => clearTimeout(timer);
-  }, [currentView]);
+  }, []);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -268,31 +246,20 @@ const Dashboard = ({
     },
   ];
 
-  // YouTube helper functions
-  const getChannelData = (channel: ChannelType, isDate = false) => {
-    const map = isDate
-      ? {
-          ZecHub: zecDate,
-          "Shielded Labs": slDate,
-          "Zcash Foundation": zfDate,
-          "Zcash Media": zmDate,
-          "Zcash Brasil": zbDate,
-        }
-      : {
-          ZecHub: zecSorted,
-          "Shielded Labs": slSorted,
-          "Zcash Foundation": zfSorted,
-          "Zcash Media": zmSorted,
-          "Zcash Brasil": zbSorted,
-        };
-    const data = map[channel] || { videos: [] };
-    return {
-      videos: data.videos || [],
-    };
-  };
+  // YouTube helpers
+  const channelVideos = youtubeData?.channels[currentChannel];
+  const currentSorted: YouTubeVideo[] = channelVideos?.sorted ?? [];
+  const currentDate: YouTubeVideo[] = channelVideos?.byDate ?? [];
+  const youtubeLoading = youtubeData === null;
+  const youtubeFailed = youtubeData !== null && !channelVideos;
+  const currentChannelName =
+    channelConfigs.find((c) => c.value === currentChannel)?.name ||
+    currentChannel;
 
-  const { videos: currentSorted } = getChannelData(currentChannel);
-  const { videos: currentDate } = getChannelData(currentChannel, true);
+  const retryYoutube = () => {
+    setYoutubeData(null);
+    setYoutubeAttempt((attempt) => attempt + 1);
+  };
 
   const filteredSorted = currentSorted.filter(
     (v: any) =>
@@ -324,7 +291,7 @@ const Dashboard = ({
     (sum: number, v: any) => sum + (v?.views || 0),
     0,
   );
-  const mostViewed = currentSorted[0] || {};
+  const mostViewed: YouTubeVideo = currentSorted[0] ?? {};
   const formatViews = (views: number) => views.toLocaleString();
 
   return (
@@ -584,149 +551,176 @@ const Dashboard = ({
               </div>
             )}
 
-            {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-card border border-border rounded-2xl p-6 text-center relative overflow-hidden flex flex-col items-center justify-center h-64 md:h-72">
-                <Play className="absolute -bottom-12 -right-12 h-36 w-36 md:h-44 md:w-44 text-brand/30 dark:text-brand/10" />
-                <p className="text-sm text-muted-foreground relative z-10">
-                  {t?.totalVideos || "Total Videos"}
-                </p>
-                <p className="text-4xl md:text-5xl font-bold text-brand mt-3 relative z-10">
-                  {totalVideos}
-                </p>
-              </div>
-              <div className="bg-card border border-border rounded-2xl p-6 text-center relative overflow-hidden flex flex-col items-center justify-center h-64 md:h-72">
-                <Eye className="absolute -bottom-12 -right-12 h-36 w-36 md:h-44 md:w-44 text-brand/30 dark:text-brand/10" />
-                <p className="text-sm text-muted-foreground relative z-10">
-                  {t?.totalViews || "Total Views"}
-                </p>
-                <p className="text-4xl md:text-5xl font-bold text-brand mt-3 relative z-10">
-                  {formatViews(totalViews)}
-                </p>
-              </div>
-              <div className="bg-card border border-border rounded-2xl p-6 overflow-hidden flex flex-col h-64 md:h-72">
-                <p className="text-sm text-muted-foreground mb-3">
-                  {t?.mostViewed || "Most Viewed"}
-                </p>
-                {mostViewed.video_id && (
-                  <div className="flex-1 bg-black rounded-2xl overflow-hidden mb-3 relative">
-                    <LiteYouTube
-                      videoId={mostViewed.video_id}
-                      title={mostViewed.title}
-                      className="absolute top-0 left-0 w-full h-full"
-                    />
-                  </div>
-                )}
-                <p className="text-base font-medium truncate">
-                  {mostViewed.title || "—"}
-                </p>
-                <p className="text-brand font-bold">
-                  {formatViews(mostViewed.views || 0)}{" "}
-                  {t?.viewsSuffix || "views"}
-                </p>
-              </div>
-            </div>
+            {youtubeLoading && (
+              <p
+                role="status"
+                className="text-center text-muted-foreground py-16"
+              >
+                Loading videos…
+              </p>
+            )}
 
-            {/* Search */}
-            <div className="max-w-md mx-auto">
-              <input
-                type="text"
-                placeholder={t?.searchPlaceholder || "Search videos..."}
-                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand dark:bg-slate-700"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-
-            {/* SUB-TABS */}
-            <div className="flex justify-center">
-              <div className="inline-flex bg-slate-100 dark:bg-slate-800 rounded-3xl p-1 shadow-inner flex-wrap">
-                <Button
-                  variant="ghost"
-                  className={`cursor-pointer px-6 py-2.5 md:px-8 md:py-3 rounded-3xl font-medium transition-all text-sm md:text-base ${subView === "top" ? "bg-brand-hover text-white shadow-sm" : "hover:bg-brand/10 dark:hover:bg-brand/20"}`}
-                  onClick={() => {
-                    setSubView("top");
-                    setLatestSortByViews(false);
-                  }}
-                >
-                  {t?.top15ByViews || "Top 15 by Views"}
-                </Button>
-                <Button
-                  variant="ghost"
-                  className={`cursor-pointer px-6 py-2.5 md:px-8 md:py-3 rounded-3xl font-medium transition-all text-sm md:text-base ${subView === "latest" ? "bg-brand-hover text-white shadow-sm" : "hover:bg-brand/10 dark:hover:bg-brand/20"}`}
-                  onClick={() => setSubView("latest")}
-                >
-                  {t?.latest15Videos || "Latest 15 Videos"}
-                </Button>
-              </div>
-            </div>
-
-            {/* SORT BUTTON */}
-            {subView === "latest" && (
-              <div className="flex justify-center">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setLatestSortByViews(!latestSortByViews)}
-                  className="cursor-pointer px-6 py-2 text-sm"
-                >
-                  {latestSortByViews
-                    ? t?.sortByNewest || "↩ Sort by Newest"
-                    : t?.sortByViews || "↑ Sort by Views"}
+            {youtubeFailed && (
+              <div
+                role="alert"
+                className="bg-card border border-border rounded-3xl p-8 text-center space-y-4"
+              >
+                <p className="text-foreground">
+                  Couldn&apos;t load the videos for {currentChannelName}.
+                </p>
+                <Button variant="outline" size="sm" onClick={retryYoutube}>
+                  Try again
                 </Button>
               </div>
             )}
 
-            {/* Video List */}
-            <div className="bg-card border border-border rounded-3xl p-6 md:p-8">
-              <h2 className="text-xl md:text-2xl font-semibold mb-8 text-center">
-                {subView === "top"
-                  ? t?.top15VideosByViews || "Top 15 Videos by Views"
-                  : latestSortByViews
-                    ? t?.latest15VideosSortedByViews ||
-                      "Latest 15 Videos (Sorted by Views)"
-                    : t?.latest15Videos || "Latest 15 Videos"}
-              </h2>
-              <div className="space-y-5 md:space-y-6">
-                {displayedVideos.map((video: any) => (
-                  <div
-                    key={video.video_id}
-                    className="flex items-center gap-4 md:gap-6 group"
-                  >
-                    <a
-                      href={`https://youtube.com/watch?v=${video.video_id}`}
-                      target="_blank"
-                      rel="noopener"
-                      className="flex-shrink-0"
-                    >
-                      <img
-                        src={`https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`}
-                        alt={video.title}
-                        className="w-16 h-10 md:w-20 md:h-14 object-cover rounded-xl shadow-sm border border-slate-200 dark:border-slate-700"
-                      />
-                    </a>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex justify-between text-sm mb-1.5">
-                        <span className="font-medium truncate pr-4 text-sm md:text-base">
-                          {video.title}
-                        </span>
-                        <span className="font-mono text-brand font-semibold text-xs md:text-sm">
-                          {formatViews(video.views || 0)}
-                        </span>
-                      </div>
-                      <div className="h-4 md:h-5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-brand to-brand-hover transition-all group-hover:brightness-110"
-                          style={{
-                            width: `${Math.max(((video.views || 0) / maxDisplayedViews) * 100, 8)}%`,
-                          }}
+            {channelVideos && (
+              <div className="space-y-8">
+                {/* Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="bg-card border border-border rounded-2xl p-6 text-center relative overflow-hidden flex flex-col items-center justify-center h-64 md:h-72">
+                    <Play className="absolute -bottom-12 -right-12 h-36 w-36 md:h-44 md:w-44 text-brand/30 dark:text-brand/10" />
+                    <p className="text-sm text-muted-foreground relative z-10">
+                      {t?.totalVideos || "Total Videos"}
+                    </p>
+                    <p className="text-4xl md:text-5xl font-bold text-brand mt-3 relative z-10">
+                      {totalVideos}
+                    </p>
+                  </div>
+                  <div className="bg-card border border-border rounded-2xl p-6 text-center relative overflow-hidden flex flex-col items-center justify-center h-64 md:h-72">
+                    <Eye className="absolute -bottom-12 -right-12 h-36 w-36 md:h-44 md:w-44 text-brand/30 dark:text-brand/10" />
+                    <p className="text-sm text-muted-foreground relative z-10">
+                      {t?.totalViews || "Total Views"}
+                    </p>
+                    <p className="text-4xl md:text-5xl font-bold text-brand mt-3 relative z-10">
+                      {formatViews(totalViews)}
+                    </p>
+                  </div>
+                  <div className="bg-card border border-border rounded-2xl p-6 overflow-hidden flex flex-col h-64 md:h-72">
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {t?.mostViewed || "Most Viewed"}
+                    </p>
+                    {mostViewed.video_id && (
+                      <div className="flex-1 bg-black rounded-2xl overflow-hidden mb-3 relative">
+                        <LiteYouTube
+                          videoId={mostViewed.video_id}
+                          title={mostViewed.title}
+                          className="absolute top-0 left-0 w-full h-full"
                         />
                       </div>
-                    </div>
+                    )}
+                    <p className="text-base font-medium truncate">
+                      {mostViewed.title || "—"}
+                    </p>
+                    <p className="text-brand font-bold">
+                      {formatViews(mostViewed.views || 0)}{" "}
+                      {t?.viewsSuffix || "views"}
+                    </p>
                   </div>
-                ))}
+                </div>
+
+                {/* Search */}
+                <div className="max-w-md mx-auto">
+                  <input
+                    type="text"
+                    placeholder={t?.searchPlaceholder || "Search videos..."}
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand dark:bg-slate-700"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+
+                {/* SUB-TABS */}
+                <div className="flex justify-center">
+                  <div className="inline-flex bg-slate-100 dark:bg-slate-800 rounded-3xl p-1 shadow-inner flex-wrap">
+                    <Button
+                      variant="ghost"
+                      className={`cursor-pointer px-6 py-2.5 md:px-8 md:py-3 rounded-3xl font-medium transition-all text-sm md:text-base ${subView === "top" ? "bg-brand-hover text-white shadow-sm" : "hover:bg-brand/10 dark:hover:bg-brand/20"}`}
+                      onClick={() => {
+                        setSubView("top");
+                        setLatestSortByViews(false);
+                      }}
+                    >
+                      {t?.top15ByViews || "Top 15 by Views"}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className={`cursor-pointer px-6 py-2.5 md:px-8 md:py-3 rounded-3xl font-medium transition-all text-sm md:text-base ${subView === "latest" ? "bg-brand-hover text-white shadow-sm" : "hover:bg-brand/10 dark:hover:bg-brand/20"}`}
+                      onClick={() => setSubView("latest")}
+                    >
+                      {t?.latest15Videos || "Latest 15 Videos"}
+                    </Button>
+                  </div>
+                </div>
+
+                {/* SORT BUTTON */}
+                {subView === "latest" && (
+                  <div className="flex justify-center">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLatestSortByViews(!latestSortByViews)}
+                      className="cursor-pointer px-6 py-2 text-sm"
+                    >
+                      {latestSortByViews
+                        ? t?.sortByNewest || "↩ Sort by Newest"
+                        : t?.sortByViews || "↑ Sort by Views"}
+                    </Button>
+                  </div>
+                )}
+
+                {/* Video List */}
+                <div className="bg-card border border-border rounded-3xl p-6 md:p-8">
+                  <h2 className="text-xl md:text-2xl font-semibold mb-8 text-center">
+                    {subView === "top"
+                      ? t?.top15VideosByViews || "Top 15 Videos by Views"
+                      : latestSortByViews
+                        ? t?.latest15VideosSortedByViews ||
+                          "Latest 15 Videos (Sorted by Views)"
+                        : t?.latest15Videos || "Latest 15 Videos"}
+                  </h2>
+                  <div className="space-y-5 md:space-y-6">
+                    {displayedVideos.map((video: any) => (
+                      <div
+                        key={video.video_id}
+                        className="flex items-center gap-4 md:gap-6 group"
+                      >
+                        <a
+                          href={`https://youtube.com/watch?v=${video.video_id}`}
+                          target="_blank"
+                          rel="noopener"
+                          className="flex-shrink-0"
+                        >
+                          <img
+                            src={`https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`}
+                            alt={video.title}
+                            className="w-16 h-10 md:w-20 md:h-14 object-cover rounded-xl shadow-sm border border-slate-200 dark:border-slate-700"
+                          />
+                        </a>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex justify-between text-sm mb-1.5">
+                            <span className="font-medium truncate pr-4 text-sm md:text-base">
+                              {video.title}
+                            </span>
+                            <span className="font-mono text-brand font-semibold text-xs md:text-sm">
+                              {formatViews(video.views || 0)}
+                            </span>
+                          </div>
+                          <div className="h-4 md:h-5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-gradient-to-r from-brand to-brand-hover transition-all group-hover:brightness-110"
+                              style={{
+                                width: `${Math.max(((video.views || 0) / maxDisplayedViews) * 100, 8)}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 
