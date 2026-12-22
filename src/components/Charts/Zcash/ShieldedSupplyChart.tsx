@@ -23,7 +23,8 @@ function calendarYear(date: string) {
 }
 
 export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupplyChartProps) {
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [retry, setRetry] = useState(0);
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedPool, setSelectedPool] = useState<PoolKey>("all");
   const [network, setNetwork] = useState<Network>("mainnet");
@@ -62,31 +63,37 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
     const controller = new AbortController();
 
     const fetchAllData = async () => {
-      setLoading(true);
-      try {
-        const [sprout, sapling, orchard, ironwood] = await Promise.all([
-          getSupplyData(getPoolUrl("sprout"), controller.signal),
-          getSupplyData(getPoolUrl("sapling"), controller.signal),
-          getSupplyData(getPoolUrl("orchard"), controller.signal),
-          getSupplyData(getPoolUrl("ironwood"), controller.signal),
-        ]);
+      const [sprout, sapling, orchard, ironwood] = await Promise.all([
+        getSupplyData(getPoolUrl("sprout"), controller.signal),
+        getSupplyData(getPoolUrl("sapling"), controller.signal),
+        getSupplyData(getPoolUrl("orchard"), controller.signal),
+        getSupplyData(getPoolUrl("ironwood"), controller.signal),
+      ]);
 
-        if (sprout) setSproutSupplyData(sprout);
-        if (sapling) setSaplingSupplyData(sapling);
-        if (orchard) setOrchardSupplyData(orchard);
-        if (ironwood) setIronwoodSupplyData(ironwood);
-      } catch (err) {
-        console.error("Error fetching dashboard data:", err);
-      } finally {
-        setLoading(false);
+      // A previous network's requests can finish after the new ones.
+      if (controller.signal.aborted) return;
+      if (!sprout || !sapling || !orchard || !ironwood) {
+        setStatus("error");
+        return;
       }
+
+      setSproutSupplyData(sprout);
+      setSaplingSupplyData(sapling);
+      setOrchardSupplyData(orchard);
+      setIronwoodSupplyData(ironwood);
+      setStatus("ready");
     };
 
     fetchAllData();
     return () => controller.abort();
-  }, [getPoolUrl]);
+  }, [getPoolUrl, retry]);
 
-  // selectedYear reset happens in the network change handler
+  function switchNetwork(next: Network) {
+    if (next === network) return;
+    setStatus("loading");
+    setSelectedYear("all");
+    setNetwork(next);
+  }
 
   const normalizePools = useCallback(() => {
     const normalizeDate = (dateStr: string) => {
@@ -292,8 +299,8 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
             <label className="text-xs font-medium text-slate-400 whitespace-nowrap">Network</label>
             <div className="relative inline-flex bg-slate-800/80 rounded-full p-0.5 text-xs font-medium border border-slate-700">
               <div className={`absolute top-0.5 bottom-0.5 rounded-full transition-all duration-200 shadow-sm ${network === "mainnet" ? "bg-emerald-700 left-0.5 right-[calc(50%+2px)]" : "bg-amber-700 left-[calc(50%+2px)] right-0.5"}`} />
-              <button onClick={() => setNetwork("mainnet")} className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${network === "mainnet" ? "text-white" : "text-slate-400 hover:text-slate-200"}`}>Mainnet</button>
-              <button onClick={() => setNetwork("testnet")} className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${network === "testnet" ? "text-white" : "text-slate-400 hover:text-slate-200"}`}>Testnet</button>
+              <button onClick={() => switchNetwork("mainnet")} className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${network === "mainnet" ? "text-white" : "text-slate-400 hover:text-slate-200"}`}>Mainnet</button>
+              <button onClick={() => switchNetwork("testnet")} className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${network === "testnet" ? "text-white" : "text-slate-400 hover:text-slate-200"}`}>Testnet</button>
             </div>
           </div>
 
@@ -313,19 +320,33 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
             <DefaultSelect
               value={selectedYear}
               onChange={setSelectedYear}
-              options={getAvailableYears(selectedPool)}
+              options={status === "ready" ? getAvailableYears(selectedPool) : ["all"]}
               className="w-28"
               renderOption={(y) => y === "all" ? "All" : y}
             />
           </div>
 
           <div className="text-sm font-medium whitespace-nowrap text-center w-full md:w-auto">
-            {display.label}: {display.value.toLocaleString()} ZEC
+            {status === "ready" && `${display.label}: ${display.value.toLocaleString()} ZEC`}
           </div>
         </div>
       </div>
 
-      <ChartContainer ref={chartRef} loading={loading}>
+      {status === "error" ? (
+        <div role="alert" className="flex items-center justify-center gap-3 py-8">
+          Shielded supply unavailable. Could not load all pools.
+          <button
+            className="underline"
+            onClick={() => {
+              setStatus("loading");
+              setRetry((count) => count + 1);
+            }}
+          >
+            Retry
+          </button>
+        </div>
+      ) : (
+      <ChartContainer ref={chartRef} loading={status === "loading"}>
         <AreaChart data={poolData}>
           <defs>
             <linearGradient id="sproutGradient" x1="0" y1="0" x2="0" y2="1">
@@ -382,6 +403,7 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
           )}
         </AreaChart>
       </ChartContainer>
+      )}
     </ErrorBoundary>
   );
 }
