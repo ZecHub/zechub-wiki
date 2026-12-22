@@ -4054,6 +4054,9 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ]),
         el("h3", { dataStep: "2" }, [txt("Update the firmware")]),
         p(txt("Install the latest "), b("Cypherpunk"), txt(" firmware from the "), a("https://keyst.one/firmware", "Keystone firmware page"), txt(". Keep the battery above 20% and choose one method.")),
+        el("guidecallout", { title: "NU8 needs firmware 4.0.6 or later" }, [
+          p(txt("Zcash's NU8 upgrade went live on 17 December 2026. "), a("https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/4.0.6", "Firmware 4.0.6"), txt(" (22 December 2026) is the first Keystone release that supports it, and ZEC payments signed with older firmware fail. If you set up your Keystone earlier, update it before your next send.")),
+        ]),
         el("h4", {}, [txt("Update with a microSD card")]),
         ol([
           [txt("Format the card as FAT32 on your computer.")],
