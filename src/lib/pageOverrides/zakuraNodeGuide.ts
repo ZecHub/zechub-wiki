@@ -6,11 +6,12 @@
 // says the opposite for now), the "~300 GB for a full Zebra node" and Zebra "Partial" zcashd-RPC figures (no source), the
 // "Led by" TL;DR line. Not verified (original text kept): the Valar Group / Project Tachyon collaboration and leads, the
 // benchmark figures (Zakura's own), the Zakura Common numbers. The 1.8.3 release (5 Nov 2026) comes from nodeReleaseNotes.ts, checked on the releases page in an earlier session. Every edit is optional: if its text is not found it is skipped.
+// Updated 22 Dec 2026 for NU8: Zakura v1.10.0 release notes (released Dec 14, 2026) and Zebra v8.0.0 release notes.
 const TLDR = [
   "## TL;DR",
   "",
   "- Zakura is a Zcash full node written in Rust, forked from Zebra and consensus-compatible with it.",
-  "- NU7 activated on November 6, 2026. Mainnet nodes needed Zakura 1.7.0 or later, or Zebra 7.0.0 or later.",
+  "- NU8 activated on December 17, 2026. Mainnet nodes need Zakura 1.11.0 or later (1.10.x stops around December 29), or Zebra 8.0.0 or later.",
   "- Native block pruning and published snapshots cut disk use and sync time, by the project's own figures.",
   "- An optional compatibility mode reproduces the legacy zcashd RPC interface.",
   "- The experimental P2P transport is off by default and not yet production-hardened.",
@@ -18,13 +19,15 @@ const TLDR = [
 ].join("\n");
 
 const NU7 = [
-  "### NU7 and Ironwood",
+  "### NU8, NU7 and Ironwood",
   "",
-  "Zakura is compatible with Ironwood (NU6.3), which activated on mainnet on July 28, 2026. Version 1.7.0, released on October 22, 2026, activates NU7 on mainnet at block 3,543,405. Per the release notes, older releases deliberately halt before NU7, and older zcashd-compat sidecars stop following the chain when NU7 activates. Mainnet end of support for the previous release line is block 3,640,098, estimated for December 4, 2026 (UTC).",
+  "NU8 activated on mainnet at block 3,685,000 on December 17, 2026. Zakura 1.10.0 (December 14, 2026) was the first stable release to follow the chain past it. Every 1.9.x release stopped after block 3,678,627, and every 1.10.x release stops after block 3,728,739, around December 29, 2026, so use 1.11.0 or later. If you run a separate zcashd sidecar, it needs v1.4.0 or later. Each release stops at a set block a few weeks after it ships, so install the newest one from the [releases page](https://github.com/zakura-core/zakura/releases). Sources: release notes of [v1.10.0](https://github.com/zakura-core/zakura/releases/tag/v1.10.0) and [v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0).",
   "",
-  "#### Upgrading to 1.7.0",
+  "Earlier upgrades: Ironwood (NU6.3) activated on July 28, 2026, and NU7 at block 3,543,405 on November 6, 2026.",
   "",
-  "The release notes list changes that can stop a node from starting. Check them before upgrading:",
+  "#### Upgrading from before 1.7.0",
+  "",
+  "The 1.7.0 release notes list changes that can stop a node from starting. Check them if your node ran an older version:",
   "",
   "- `nat_traversal = true` and `qlog_dir` under `[network.zakura]` now fail at startup. Set `nat_traversal` to false or remove it.",
   "- `tracing.endpoint_addr` is removed. Set `tracing.filter` before startup instead.",

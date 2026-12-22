@@ -4,7 +4,7 @@
 
 # Zebra Full Node
 
-> **NU7 support:** Zebra 7.0.0, published 22 Oct 2026, was the first stable release with NU7 support. NU7 activated on mainnet at block height 3,543,405, and older releases cannot follow the chain past it. Zebra publishes releases often and each one is supported for a limited time, so check the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases) for the current one. See [Upgrading to Zebra 7.0.0](#upgrading-to-zebra-700).
+> **NU8 support:** NU8 activated on mainnet at block height 3,685,000 on 17 December 2026. Only Zebra 8.0.0 (15 December 2026) and later follow the chain past it. Zebra publishes releases often and each one stops at a set block height, so install the newest one from the [Zebra releases](https://github.com/ZcashFoundation/zebra/releases). See [Upgrading to Zebra 8](#upgrading-to-zebra-8).
 
 ## TL;DR
 
@@ -24,16 +24,15 @@ The original Zcash node, zcashd, was developed by the Electric Coin Company from
 
 Both implementations follow the same protocol, so they could communicate and interoperate. zcashd reached its End-of-Support halt on 18 July 2026 and no longer starts, which leaves Zebra and Zakura as the node implementations in use. See [Full Nodes](/zcash-tech/full-nodes) for the wider picture.
 
-## Upgrading to Zebra 7.0.0
+## Upgrading to Zebra 8
 
-From the [v7.0.0 release notes](https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0) and the [Zebra book upgrading guide](https://zebra.zfnd.org/next/user/upgrading.html):
+From the [v8.0.0 release notes](https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0):
 
-- **NU7.** Mainnet nodes needed 7.0.0 before block 3,543,405. After activation, Mainnet nodes disconnect peers that advertise a protocol version below 170190.
-- **Database.** The first start renames `state/v28` to `state/v29` and converts it without a resync. Zebra 6.x cannot read v29, so downgrading means a full resync. Back up `state/v28` before upgrading. States in format 27 (Zebra 2.4 to 5.x) are not reused, so restore a snapshot instead of syncing from genesis.
-- **zcashd-compat sidecar.** It must be `zebra-compat-v1.3.0`. Earlier builds stop at NU7. Zebra no longer publishes zcashd-compat Docker images, so use the split-binary, supervised or build-from-source modes instead.
-- **Software that reads Zebra's database.** [Zallet](/zcash-tech/zallet) 0.1.0-beta.3 and earlier read state with their `zebra` backend and cannot read a 7.0.0 state. Zallet 0.1.0-beta.4 requires zebrad 7.0.0 or later and no longer has a `zaino` backend. Upgrade dependent software in the same window, start Zebra first, and wait for `database format is valid`.
-- **Monitoring.** Per-peer labels were removed from network metrics, and some log lines changed, so check dashboards and alerts. `getblocktemplate` now advertises only `time` as mutable.
-- **Security.** According to a [CryptoTicker report](https://cryptoticker.io/de/zcash-zebra-sicherheitsupdate-nu7/), 7.0.0 fixes seven security advisories (five high, two medium) that affect node availability, none of which allow theft of coins.
+- **Release candidates.** 8.0.0-rc.0 and 8.0.0-rc.1 stopped at block 3,680,355, before NU8. Replace them too.
+- **Database.** Coming from 7.x, stop `zebrad` and any software that reads its database, and copy `state/v29` to a place outside `state.cache_dir`. The first start of Zebra 8 converts the state to v30 without a resync if the node is on the correct chain. Zebra 7.x cannot read v30, so going back needs that copy. Upgrading directly from 6.x means a full resync.
+- **Software that reads Zebra's database.** Start Zebra 8 first, then builds that can read v30. [Zallet](/zcash-tech/zallet) 0.1.0-beta.5 needs Zebra 8.0.0 or later, and beta.4 and earlier can't open its wallet database afterwards, so back that up as well ([Zallet changelog](https://github.com/zcash/zallet/blob/v0.1.0-beta.5/CHANGELOG.md)).
+- **zcashd-compat sidecar.** It must be `zebra-compat-v1.4.0`. Earlier builds can't follow NU8.
+- **Mining.** Zebra 8 doesn't start if `mining.miner_address` is a Sapling-only address. Use a transparent address or a Unified Address with an Orchard receiver.
 
 ## Running Zebra
 
