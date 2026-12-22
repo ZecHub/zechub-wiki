@@ -1,0 +1,20 @@
+import { getNetworkUpgrades, primaryUpgrade } from "@/app/[locale]/zips/networkUpgrades";
+
+describe("ZIP to network upgrade table", () => {
+  it.each([
+    [143, ["overwinter"]], // ZIP 201
+    [207, ["canopy", "nu7"]], // ZIP 251, ZIP 259
+    [211, ["canopy"]], // ZIP 251
+    [212, ["canopy"]], // ZIP 251
+    [215, ["canopy"]], // ZIP 251
+    [216, ["nu5"]], // ZIP 252
+    [239, ["nu5", "nu8"]], // ZIP 252, ZIP 280
+  ])("ZIP %i follows its deployment ZIPs", (zip, upgrades) => {
+    expect(getNetworkUpgrades(zip)).toEqual(upgrades);
+  });
+
+  it("the latest upgrade stays the primary one", () => {
+    expect(primaryUpgrade(207)).toBe("nu7");
+    expect(primaryUpgrade(239)).toBe("nu8");
+  });
+});
