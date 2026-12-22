@@ -144,9 +144,7 @@ export default function PqActivityChart({
 
       {!loading && (error || data.length === 0) && (
         <div className="flex items-center justify-center h-96 text-slate-400">
-          {network === "mainnet"
-            ? "Mainnet NU8 not active yet. No PQ activity data available."
-            : error || "No data"}
+          {error || `No data for ${network}.`}
         </div>
       )}
 

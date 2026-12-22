@@ -111,9 +111,17 @@ const CardContentTxn = (props: ZcashChartProps) => {
       {/* Swap the chart */}
       {showSplit ? (
         pqView === "activity" ? (
-          <PqActivityChart network={network} chartRef={props.divChartRef} />
+          <PqActivityChart
+            key={network}
+            network={network}
+            chartRef={props.divChartRef}
+          />
         ) : (
-          <TransparentSplitChart network={network} chartRef={props.divChartRef} />
+          <TransparentSplitChart
+            key={network}
+            network={network}
+            chartRef={props.divChartRef}
+          />
         )
       ) : (
         <TransparentSupplyChart chartRef={props.divChartRef} network={network} />
