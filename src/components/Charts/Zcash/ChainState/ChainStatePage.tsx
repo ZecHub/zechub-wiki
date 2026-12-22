@@ -14,6 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { topExpiryDeltas } from "@/lib/chart/chainState";
+import { shiftHeight } from "@/lib/walletBirthday";
 const DATA_URL = "/data/zcash/chain-state/results.json";
 type Day = {
   day: number;
@@ -564,18 +565,17 @@ export default function ChainStatePage() {
             <div className="flex flex-col items-center gap-1">
               <div className="flex gap-1">
                 {[
-                  { label: "Day", blocks: 1152 },
-                  { label: "Week", blocks: 8064 },
-                  { label: "Month", blocks: 34560 },
-                  { label: "Year", blocks: 420480 },
+                  { label: "Day", days: 1 },
+                  { label: "Week", days: 7 },
+                  { label: "Month", days: 30 },
+                  { label: "Year", days: 365 },
                 ].map((b) => (
                   <button
                     key={b.label}
                     onClick={() => {
-                      const mid = Math.round((rangeStart + rangeEnd) / 2);
-                      const half = Math.floor(b.blocks / 2);
-                      setZoomStart(Math.max(rangeStart, mid - half));
-                      setZoomEnd(Math.min(rangeEnd, mid + half));
+                      // The newest days, at the block spacing of each era (75 s, then 25 s since NU7).
+                      setZoomStart(Math.max(rangeStart, shiftHeight(rangeEnd, -b.days * 86_400)));
+                      setZoomEnd(rangeEnd);
                     }}
                     className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
                   >
