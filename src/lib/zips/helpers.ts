@@ -218,18 +218,31 @@ export function disbursedOverTime(grants: Grant[]) {
     .map(([month, amount]) => ({ month, amount }));
 }
 
-export function topGrantees(grants: Grant[], limit = 15) {
-  const map = new Map<string, number>();
+function fundingByGrantee(grants: Grant[]) {
+  const funding = new Map<string, { name: string; amount: number }>();
 
-  for (const g of grants) {
-    const prev = map.get(g.grantee) || 0;
-    map.set(g.grantee, prev + g.summary.totalAmountUSD);
+  for (const grant of grants) {
+    const name = grant.grantee?.trim();
+    if (!name) continue;
+
+    // The sheet uses both NightHawk and Nighthawk. Keep the first spelling for display.
+    const key = name.toLowerCase();
+    const entry = funding.get(key);
+    if (entry) {
+      entry.amount += grant.summary.totalAmountUSD;
+    } else {
+      funding.set(key, { name, amount: grant.summary.totalAmountUSD });
+    }
   }
 
-  return Array.from(map.entries())
-    .sort(([, a], [, b]) => b - a)
+  return funding;
+}
+
+export function topGrantees(grants: Grant[], limit = 15) {
+  return Array.from(fundingByGrantee(grants).values())
+    .sort((a, b) => b.amount - a.amount)
     .slice(0, limit)
-    .map(([name, amount], i) => ({ name, amount, fill: getColorForIndex(i) }));
+    .map((entry, i) => ({ ...entry, fill: getColorForIndex(i) }));
 }
 
 export function zecUsdRateOverTime(grants: Grant[]) {
@@ -260,9 +273,7 @@ export function zecUsdRateOverTime(grants: Grant[]) {
 }
 
 export function totalGrantees(grants: Grant[]) {
-  return grants
-    .map((g) => g.grantee)
-    .filter((g, i, arr) => arr.indexOf(g) === i).length;
+  return fundingByGrantee(grants).size;
 }
 
 export function activeGrants(grants: Grant[]) {
