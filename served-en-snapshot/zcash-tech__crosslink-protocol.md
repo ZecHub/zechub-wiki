@@ -17,6 +17,7 @@ Crosslink is a proposed design for the next stage of Zcash consensus: a hybrid o
 | **Main guarantee** | Assured finality as long as either PoW or PoS remains secure |
 | **Two ledgers** | A finalized ledger (`LOG_fin`) and a lower-latency ledger (`LOG_ba`) |
 | **Fail-safe** | Safety Mode pauses economic activity if finality falls too far behind |
+| **Reward split (current proposal)** | 40% miners / 40% PoS (36% stakers, 4% finalizers) / 20% Dev Fund |
 | **Who builds it** | Shielded Labs, with partners such as ZODL |
 | **Where it runs** | The Crosslink Feature Net (test network) |
 
@@ -56,17 +57,24 @@ A parcel service issues two documents for one delivery. The **tracking scan** ap
 
 Crosslink is still a proposal. Shielded Labs' [Crosslink FAQ](https://shieldedlabs.net/crosslink-faq/) says it "would need to go through the standard Zcash governance process" before it could activate on mainnet.
 
-What exists today is the **Feature Net**: a test network run by Shielded Labs, with its own test coin, cTAZ, where anyone can mine, stake and run a finalizer. It is built from [crosslink_monolith](https://github.com/ShieldedLabs/crosslink_monolith/releases), and new numbered releases arrive every few weeks. Version 16 was the latest stable release on 2 November 2026, and Version 17 was in pre-release on 5 November with a scheduled Feature Net network upgrade.
+What exists today is the **Feature Net**: a test network run by Shielded Labs, with its own test coin, cTAZ, where anyone can mine, stake and run a finalizer. [Version 14](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v14), released on 1 October 2026, started as plain proof-of-work and switched Crosslink on in stages: staking from block 20,736, the first roster of finalizers taken at block 34,560, and BFT finality from block 36,288. Later releases upgrade the same network: [version 15](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v15) at PoW height 55,296, [version 17](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v17) (5 November 2026) at height 165,000, and [version 18](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v18) (17 November 2026) at block 189,000. Versions [19](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19) (24 November), [20](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20) (2 December), [21](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21) (8 December) and [22](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22) (17 December 2026) followed on the same network with no new upgrade heights, each able to talk to nodes on the version before it. Version 22 upgrades the node's database the first time it starts, so take a backup before updating. It stops at block 342,376, around 7 January 2027. Starting with [version 16](https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v16), each version stops running two weeks after it ships, so always run the [latest release](https://github.com/ShieldedLabs/crosslink_monolith/releases/latest).
 
-Each release starts as plain proof-of-work and switches Crosslink on in stages: staking first, then the first roster of finalizers, then BFT finality. The exact block heights change from release to release, so read the release notes before you join.
+A few things on this page have moved since it was written:
 
-Activating Crosslink on mainnet would also require consensus changes (defining the stake distribution and updating the network rules for hybrid consensus), a reworked reward structure, and a phased rollout. The earlier prototype is in the [zebra-crosslink repository](https://github.com/ShieldedLabs/zebra-crosslink) and [its book](https://shieldedlabs.github.io/zebra-crosslink/). The current design is in the [Crosslink book](https://shieldedlabs.github.io/crosslink_book/).
+- **The role called a notary here is called a finalizer** in Shielded Labs' software and release notes. Stakers delegate coins to a finalizer, and the finalizers with the most stake vote to finalize blocks.
+- **The code has moved.** The zebra-crosslink repository was retired on 12 November 2026. Feature Net releases come from [crosslink_monolith](https://github.com/ShieldedLabs/crosslink_monolith/releases), and the design is written up in the [Crosslink book](https://shieldedlabs.github.io/crosslink_book/).
+- **Staking uses the Ironwood pool.** The [Crosslink FAQ](https://shieldedlabs.net/crosslink-faq/) still says holders stake from Orchard, but Orchard has been spend-only since [Ironwood](/zcash-tech/ironwood) activated, and Shielded Labs has confirmed that staking now happens from Ironwood. Stakers disclose only their stake size, rounded to powers of 10.
+- **The reward split is fixed in the current proposal,** not phased in over time: 40% to miners, 40% to proof-of-stake rewards (split 90/10 between stakers and finalizers, so 36% and 4%), and 20% to the Dev Fund. No new coins are created.
+- **Finality timing isn't decided.** Something like 10 blocks is a reasonable example, but Shielded Labs hasn't committed to a number. Crosslink is built as a safety mechanism first; faster finality is welcome but secondary.
+- **Misbehaving finalizers are handled by users.** The design relies on user-activated slashing: users can coordinate a hard fork that burns all stake delegated to a misbehaving finalizer, so stakers share responsibility for the finalizer they choose. Shielded Labs has drafted a feature in its software to make that coordination easy.
+
+These points were checked with Shielded Labs in December 2026 and are also covered in [a forum explainer reviewed by Shielded Labs](https://forum.zcashcommunity.com/t/no-take-backs-crosslink/60102).
 
 To try it, follow the [Crosslink Feature Net](/guides/crosslink-feature-net) guide. To watch the network without running anything, open the Crosslink tab on [ZecHub Tools](https://zechub.wiki/tools?tool=crosslink).
 
 ## What it means for miners
 
-Over time, a growing share of the block reward would go to stakers, so PoW miners would earn less. The design introduces this gradually, so miners have time to adapt, for example by staking or by other network roles. PoW itself does not go away: even in Safety Mode, mining continues.
+Under the current proposal, miners would receive 40% of each block reward, with another 40% going to proof-of-stake rewards (36% to stakers, 4% to finalizers) and 20% to the Dev Fund. Rewards come from the existing issuance, so the 21 million cap is unchanged. Miners keep producing blocks. Anyone, miners included, can also stake ZEC or run a finalizer. PoW itself does not go away: even in Safety Mode, mining continues.
 
 ## Common mistakes
 
