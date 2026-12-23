@@ -78,8 +78,24 @@ describe("rehypeJsxYouTubeFacade", () => {
     }
   });
 
-  it("leaves non-YouTube JSX iframes as they are", () => {
-    const iframe = jsxIframe({ src: "https://example.org/embed/widget" });
+  // Every translation of Help Build ZecHub embeds the contributor form like
+  // this. The site's CSP blocks the frame, so components.iframe links to it.
+  it("turns a JSX iframe the CSP blocks into a hast element too", () => {
+    const src = "https://noteforms.com/forms/zechub-contributor-form-yomcwt";
+    const title = "ZecHub contributor declaration form";
+    const tree = run(
+      wrapped(jsxIframe({ className: "block w-full", height: "540", title, src })),
+    );
+    expect(tree.children[0].children[0]).toEqual({
+      type: "element",
+      tagName: "iframe",
+      properties: { src, title },
+      children: [],
+    });
+  });
+
+  it("leaves other JSX iframes as they are", () => {
+    const iframe = jsxIframe({ src: "/embed/zcash" });
     const tree = run(wrapped(iframe));
     expect(tree.children[0].children[0]).toBe(iframe);
     expect(iframe.type).toBe("mdxJsxFlowElement");
