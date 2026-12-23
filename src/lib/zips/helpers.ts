@@ -220,16 +220,24 @@ export function disbursedOverTime(grants: Grant[]) {
 
 function fundingByGrantee(grants: Grant[]) {
   const funding = new Map<string, { name: string; amount: number }>();
+  const spellingCounts = new Map<string, number>();
 
   for (const grant of grants) {
     const name = grant.grantee?.trim();
     if (!name) continue;
 
-    // The sheet uses both NightHawk and Nighthawk. Keep the first spelling for display.
+    // Prefer the most common spelling across grants, breaking ties by code
+    // unit order so rearranging the sheet cannot change the displayed name.
+    const count = (spellingCounts.get(name) ?? 0) + 1;
+    spellingCounts.set(name, count);
     const key = name.toLowerCase();
     const entry = funding.get(key);
     if (entry) {
       entry.amount += grant.summary.totalAmountUSD;
+      const best = spellingCounts.get(entry.name) ?? 0;
+      if (count > best || (count === best && name < entry.name)) {
+        entry.name = name;
+      }
     } else {
       funding.set(key, { name, amount: grant.summary.totalAmountUSD });
     }

@@ -32,6 +32,31 @@ describe("ZCG grantee chart and count", () => {
     ]);
   });
 
+  it("uses the most common casing even when the first grant is an outlier", () => {
+    const grants = grantsFromSheet([
+      ["First", "NIGHTHAWK", "$300"],
+      ["Second", "Nighthawk", "$20"],
+      ["Third", "Nighthawk", "$15"],
+    ]);
+
+    for (const order of [grants, [...grants].reverse()]) {
+      expect(topGrantees(order)).toEqual([
+        { name: "Nighthawk", amount: 335, fill: getColorForIndex(0) },
+      ]);
+      expect(totalGrantees(order)).toBe(1);
+    }
+  });
+
+  it("breaks casing ties consistently regardless of sheet order", () => {
+    const grants = grantsFromSheet([
+      ["First", "Nighthawk", "$551,000"],
+      ["Second", "NightHawk", "$591,986"],
+    ]);
+
+    expect(topGrantees(grants)).toEqual(topGrantees([...grants].reverse()));
+    expect(topGrantees(grants)[0].name).toBe("NightHawk");
+  });
+
   it("skips unnamed recipients without removing their grants from totals", () => {
     const grants = grantsFromSheet([
       ["Missing", "", "$300"],
