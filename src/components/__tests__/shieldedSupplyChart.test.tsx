@@ -65,6 +65,44 @@ describe("Shielded supply summary", () => {
     expect(global.fetch).toHaveBeenCalledTimes(8);
   });
 
+  it("keeps the previous mainnet chart hidden during a testnet failure and retry", async () => {
+    const { container } = render(<ShieldedSupplyChart chartRef={createRef<HTMLDivElement>()} />);
+    await screen.findByText("Total Shielded: 4,914,730 ZEC");
+    expect(container.querySelector(".recharts-wrapper")).not.toBeNull();
+
+    // Hold the last testnet feed open so we can inspect both loading states.
+    let finishFeed!: (response: Response) => void;
+    const testnetFeed = () =>
+      ({ ok: true, json: async () => [{ supply: 3, close: "09/21/2026" }] }) as Response;
+    jest.mocked(global.fetch).mockImplementation(async (input) => {
+      const url = String(input);
+      if (!url.includes("/testnet/")) throw new Error(`Unexpected fetch: ${url}`);
+      if (url.endsWith("ironwood_supply.json")) {
+        return new Promise<Response>((resolve) => { finishFeed = resolve; });
+      }
+      return testnetFeed();
+    });
+
+    function expectNoPoolData() {
+      expect(screen.queryByText(/Total Shielded:/)).not.toBeInTheDocument();
+      expect(container.querySelector(".recharts-wrapper")).toBeNull();
+    }
+
+    fireEvent.click(screen.getByRole("button", { name: "Testnet" }));
+    expectNoPoolData();
+    await act(async () => { finishFeed({ ok: false, status: 503 } as Response); });
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expectNoPoolData();
+
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expectNoPoolData();
+    await act(async () => { finishFeed(testnetFeed()); });
+    expect(await screen.findByText("Total Shielded: 12 ZEC")).toBeInTheDocument();
+    expect(container.querySelector(".recharts-wrapper")).not.toBeNull();
+    expect(global.fetch).toHaveBeenCalledTimes(12);
+  });
+
   it("does not turn a JSON error response into a zero balance", async () => {
     jest.mocked(global.fetch).mockImplementationOnce(async () =>
       ({ ok: true, json: async () => ({ error: "no data" }) }) as Response,
