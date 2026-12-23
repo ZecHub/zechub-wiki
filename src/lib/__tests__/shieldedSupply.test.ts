@@ -12,7 +12,7 @@ const pool = (...rows: [close: string, supply: number][]) =>
   rows.map(([close, supply]) => ({ close, supply }));
 
 // Real rows of the four pool files. There are none for 3, 4 and 5 December.
-const pools: PoolFiles = {
+const pools = {
   sprout: pool(["12/02/2026", 12224], ["12/06/2026", 12224], ["12/20/2026", 12224]),
   sapling: pool(["12/02/2026", 258438], ["12/06/2026", 256258], ["12/20/2026", 247279]),
   orchard: pool(["12/02/2026", 312908], ["12/06/2026", 311298], ["12/20/2026", 234432]),
@@ -84,9 +84,11 @@ describe("shielded supply from the daily pool files", () => {
   it.each(["sprout", "sapling", "orchard", "ironwood"] as const)(
     "gives nothing when the %s file did not load, not a total without it",
     (missing) => {
-      const incomplete = { ...pools, [missing]: [] };
-      expect(valueNear(shieldedSupplyByDay(incomplete), "2026/12/20")).toBeNull();
-      expect(latestShieldedSupply(incomplete)).toBeNull();
+      for (const notLoaded of [[], null]) {
+        const incomplete = { ...pools, [missing]: notLoaded };
+        expect(valueNear(shieldedSupplyByDay(incomplete), "2026/12/20")).toBeNull();
+        expect(latestShieldedSupply(incomplete)).toBeNull();
+      }
     },
   );
 

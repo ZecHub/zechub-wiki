@@ -1,8 +1,9 @@
 import type { LockBox, SupplyData } from "./types";
 
+/** A file that did not load is null or has no rows. */
 export type PoolFiles = Record<
   "sprout" | "sapling" | "orchard" | "ironwood",
-  SupplyData[]
+  SupplyData[] | null
 >;
 
 /** ZEC per calendar day, keyed "2026-12-20". */
@@ -42,7 +43,8 @@ function lastRowOfEachDay(rows: [date: string, zec: number][]): ByDay {
  * up readings from different days would count a transfer twice or lose it.
  */
 export function shieldedSupplyByDay(files: PoolFiles): ByDay {
-  const pools = Object.values(files).map((rows) =>
+  const poolRows = Object.values(files).map((rows) => rows ?? []);
+  const pools = poolRows.map((rows) =>
     lastRowOfEachDay(rows.map((row) => [row.close, row.supply])),
   );
   const total: ByDay = new Map();
@@ -51,7 +53,7 @@ export function shieldedSupplyByDay(files: PoolFiles): ByDay {
 
   // The day a pool opened, if its file goes back to when the pool was empty. A
   // file that starts with ZEC in the pool has lost its older rows.
-  const opened = Object.values(files).map((rows, i) =>
+  const opened = poolRows.map((rows, i) =>
     rows[0].supply === 0
       ? [...pools[i]].filter(([, zec]) => zec > 0).map(([day]) => day).sort()[0]
       : "",
