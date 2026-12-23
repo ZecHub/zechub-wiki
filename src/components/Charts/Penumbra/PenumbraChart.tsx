@@ -29,7 +29,16 @@ function PenumbraChart(props: PenumbraChartProps) {
   return (
     <ErrorBoundary fallback={`Failed to load Namada's chart`}>
       <div className="space-y-6">
-        <CryptoMetrics selectedCoin={selectedTokenId || "Penumbra"} />
+        {/* "All Tokens" is the whole chain: show Penumbra's own metrics, as
+            NamadaChart does for its "all" option. Passing "all" through asked
+            the price proxy for a coin named "all", which it rejects (400). */}
+        <CryptoMetrics
+          selectedCoin={
+            selectedTokenId && selectedTokenId !== "all"
+              ? selectedTokenId
+              : "Penumbra"
+          }
+        />
 
         {/* Chart Card */}
         <Card>
