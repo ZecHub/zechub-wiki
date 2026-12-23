@@ -16,6 +16,13 @@ import {
   ComposedChart,
 } from "recharts";
 import { DATA_URL } from "@/lib/chart/data-url";
+import { getLockboxData, getSupplyData } from "@/lib/chart/helpers";
+import {
+  lockboxByDay,
+  shieldedSupplyByDay,
+  valueNear,
+  type ByDay,
+} from "@/lib/chart/shieldedSupply";
 
 type ZcashDashboardProps = {
   chartRef: RefObject<HTMLDivElement | null>;
@@ -49,7 +56,7 @@ type ZcashRawData = {
   Shielded_Transaction_Percentage: string | number;
 };
 
-type ProcessedData = {
+type WeeklyData = {
   date: string;
   transactions: number;
   transparentTxs: number;
@@ -64,15 +71,19 @@ type ProcessedData = {
   netSaplingFlow: number;
   netOrchardFlow: number;
   netIronwoodFlow: number;
-  totalShieldedSupply: number;
-  totalLockboxSupply: number;
   zebraNodes: number;
   zcashdNodes: number;
   zakuraNodes: number;
   totalNodes: number;
   closingPrice: number;
-  shieldedMarketCap: number;
   shieldedPercentage: number;
+};
+
+// null where the daily files have nothing close to that date.
+type ProcessedData = WeeklyData & {
+  totalShieldedSupply: number | null;
+  totalLockboxSupply: number | null;
+  shieldedMarketCap: number | null;
 };
 
 type TabKey = "transactions" | "price" | "nodes" | "shielded";
@@ -194,7 +205,8 @@ const parseInt10 = (value: string | number): number => {
 
 export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
   const isMobile = useInMobile();
-  const [data, setData] = useState<ProcessedData[]>([]);
+  const [weekly, setWeekly] = useState<WeeklyData[]>([]);
+  const [supply, setSupply] = useState<{ shielded: ByDay; lockbox: ByDay } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>("transactions");
@@ -246,18 +258,15 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
           netSaplingFlow: parseNumber(item.Net_Sapling_Flow),
           netOrchardFlow: parseNumber(item.Net_Orchard_Flow),
           netIronwoodFlow: parseNumber(item.Net_Ironwood_Flow),
-          totalShieldedSupply: parseNumber(item.Total_Shielded_Supply),
-          totalLockboxSupply: parseNumber(item.Total_Lockbox_Supply),
           zebraNodes: parseInt10(item.Zebra_Nodes),
           zcashdNodes: parseInt10(item.Zcashd_Nodes),
           zakuraNodes: parseInt10(item.Zakura_Nodes),
           totalNodes: parseInt10(item.Total_Node_Count),
           closingPrice: parseNumber(item.Closing_Price),
-          shieldedMarketCap: parseNumber(item.Shielded_Market_Cap),
           shieldedPercentage: parseNumber(item.Shielded_Transaction_Percentage),
         }));
 
-        setData(processed);
+        setWeekly(processed);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load data");
       } finally {
@@ -267,6 +276,50 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
 
     fetchData();
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    Promise.all([
+      getSupplyData(DATA_URL.sproutUrl, signal),
+      getSupplyData(DATA_URL.saplingUrl, signal),
+      getSupplyData(DATA_URL.orchardUrl, signal),
+      getSupplyData(DATA_URL.ironwoodUrl, signal),
+      getLockboxData(DATA_URL.lockboxUrl, signal),
+    ]).then(([sprout, sapling, orchard, ironwood, lockbox]) => {
+      if (signal.aborted) return;
+      setSupply({
+        shielded: shieldedSupplyByDay({ sprout, sapling, orchard, ironwood }),
+        lockbox: lockboxByDay(lockbox),
+      });
+    });
+
+    return () => controller.abort();
+  }, []);
+
+  // Supply and market cap come from the daily pool files, like the Supply tab.
+  // The weekly file's own Total_Shielded_Supply and Shielded_Market_Cap have the
+  // lockbox in them.
+  const data = useMemo<ProcessedData[]>(
+    () =>
+      weekly.map((week) => {
+        const shielded = supply && valueNear(supply.shielded, week.date);
+        return {
+          ...week,
+          totalShieldedSupply: shielded,
+          totalLockboxSupply: supply && valueNear(supply.lockbox, week.date),
+          shieldedMarketCap: shielded && shielded * week.closingPrice,
+        };
+      }),
+    [weekly, supply],
+  );
+
+  const supplyIncomplete =
+    supply !== null &&
+    ((activeTab === "price" && supply.shielded.size === 0) ||
+      (activeTab === "shielded" &&
+        (supply.shielded.size === 0 || supply.lockbox.size === 0)));
 
   const stats = useMemo(() => {
     if (data.length < 2) return [];
@@ -868,6 +921,16 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
               />
             </ComposedChart>
           </ChartWrapper>
+        )}
+
+        {supplyIncomplete && (
+          <p
+            role="status"
+            className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400"
+          >
+            Some supply data couldn&apos;t be loaded, so this chart is incomplete.
+            Reload the page to try again.
+          </p>
         )}
       </div>
     </div>
