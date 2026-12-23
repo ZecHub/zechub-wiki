@@ -69,6 +69,18 @@ describe("shielded supply from the daily pool files", () => {
     expect(valueNear(shieldedSupplyByDay(beforeIronwood), "2026/03/28")).toBe(5150002);
   });
 
+  it("tells a pool that was not open yet from a file that starts late", () => {
+    const march = {
+      sprout: pool(["03/28/2026", 25424]),
+      sapling: pool(["03/28/2026", 615225]),
+      orchard: pool(["03/28/2026", 4509353]),
+    };
+    const opensLater = { ...march, ironwood: pool(["07/28/2026", 0], ["07/28/2026", 12]) };
+    const startsLate = { ...march, ironwood: pool(["07/28/2026", 12]) };
+    expect(valueNear(shieldedSupplyByDay(opensLater), "2026/03/28")).toBe(5150002);
+    expect(valueNear(shieldedSupplyByDay(startsLate), "2026/03/28")).toBeNull();
+  });
+
   it.each(["sprout", "sapling", "orchard", "ironwood"] as const)(
     "gives nothing when the %s file did not load, not a total without it",
     (missing) => {

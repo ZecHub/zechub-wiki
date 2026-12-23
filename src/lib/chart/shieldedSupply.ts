@@ -49,8 +49,12 @@ export function shieldedSupplyByDay(files: PoolFiles): ByDay {
   // A pool file that did not load must not pass for an empty pool.
   if (pools.some((pool) => pool.size === 0)) return total;
 
-  const opened = pools.map(
-    (pool) => [...pool].filter(([, zec]) => zec > 0).map(([day]) => day).sort()[0],
+  // The day a pool opened, if its file goes back to when the pool was empty. A
+  // file that starts with ZEC in the pool has lost its older rows.
+  const opened = Object.values(files).map((rows, i) =>
+    rows[0].supply === 0
+      ? [...pools[i]].filter(([, zec]) => zec > 0).map(([day]) => day).sort()[0]
+      : "",
   );
   const days = new Set(pools.flatMap((pool) => [...pool.keys()]));
   for (const day of [...days].sort()) {
