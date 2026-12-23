@@ -45,6 +45,11 @@ describe("MDX iframe handler", () => {
     expect(show({ src })).toMatch(/^<iframe [^>]*sandbox="allow-same-origin allow-popups allow-forms"/);
   });
 
+  test("keeps a frame on every host the policy allows", () => {
+    expect(allowed).toContain("https://www.youtube.com");
+    expect(allowed.filter((origin) => !show({ src: `${origin}/embed` }).startsWith("<iframe"))).toEqual([]);
+  });
+
   test.each([undefined, "https://[not-a-host", "data:text/html,hi", "javascript:alert(1)"])(
     "never links to %s",
     (src) => {
