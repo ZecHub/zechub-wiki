@@ -163,7 +163,7 @@ export interface ParsedTransaction {
 /**
  * A simple byte reader over a hex string
  */
-class HexReader {
+export class HexReader {
   private hex: string;
   private pos: number;
 
