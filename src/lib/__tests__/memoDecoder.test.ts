@@ -94,7 +94,7 @@ describe("decryptMemos", () => {
   it.each([
     ["truncated", v6(NU8).slice(0, -2)],
     ["v7 with a broken bundle, from NU8", v7([entry(3, `01${orchardAction}aabbccdd${flags}`)], [])],
-    ["v4, which has no branch ID", `0400008085202f89${"00".repeat(20)}`],
+    ["v4, which has no branch ID", `0400008085202f89${"01".repeat(20)}`],
     ["not a transaction", "zz"],
   ])("does not call a known kind of transaction too new: %s", async (_name, hex) => {
     await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "decryptFailed" });
