@@ -43,7 +43,7 @@ const V7_BUNDLE_NAMES: Record<number, string> = {
 const PQ_SCHEMES: Record<string, string> = { '0:1': 'Bonsai' };
 
 // Known consensus branch IDs
-const CONSENSUS_BRANCH_IDS: Record<number, string> = {
+export const CONSENSUS_BRANCH_IDS: Record<number, string> = {
   0x00000000: 'Sprout',
   0x5ba81b19: 'Overwinter',
   0x76b809bb: 'Sapling',

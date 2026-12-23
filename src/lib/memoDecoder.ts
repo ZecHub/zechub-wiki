@@ -1,4 +1,4 @@
-import { HexReader, parseZcashTransaction, type ParsedTransaction } from "./zcash-tx-parser";
+import { CONSENSUS_BRANCH_IDS, HexReader, parseZcashTransaction, type ParsedTransaction } from "./zcash-tx-parser";
 
 /**
  * Reads the Orchard and Ironwood memos of a raw transaction, in the browser.
@@ -28,8 +28,8 @@ const NU7_BRANCH_ID = "d90a1977"; // 0x77190AD9 (ZIP 259), little-endian
 const V6_NU7_HEADER = `0600008098b684d8${NU7_BRANCH_ID}${"00".repeat(8)}`;
 const ACTION_BYTES = 820;
 const UNKNOWN = "Unknown"; // the parser's name for a branch ID it doesn't list
-/** An overwintered header with a version above 7, the newest one the parser reads. */
-const NEWER_VERSION = /^(?!0[0-7])[0-9a-f]{2}000080/;
+/** The start of a v5 or later transaction: version, version group ID, consensus branch ID. */
+const HEADER = /^([0-9a-f]{2})000080[0-9a-f]{8}([0-9a-f]{8})/;
 
 const compactSize = (n: number): string => {
   const le = (bytes: number) =>
@@ -39,6 +39,17 @@ const compactSize = (n: number): string => {
   if (n < 253) return le(1);
   return n < 0x10000 ? `fd${le(2)}` : `fe${le(4)}`;
 };
+
+/**
+ * True when the header names a version or a branch ID the parser doesn't list. It reads
+ * the header alone, because the next upgrade can also change the layout after it.
+ */
+function isFromNewerUpgrade(hex: string): boolean {
+  const [, version, branch] = HEADER.exec(hex) ?? [];
+  if (!version || parseInt(version, 16) < 5) return false;
+  const branchId = parseInt(branch.match(/../g)!.reverse().join(""), 16);
+  return parseInt(version, 16) > 7 || !(branchId in CONSENSUS_BRANCH_IDS);
+}
 
 /** A v6 bundle holding the given v7 actions, with zeros for the proof and signatures. */
 function v6Bundle(effects: string | undefined): string {
@@ -121,11 +132,10 @@ export async function decryptMemos(rawHex: string, viewingKey: string): Promise<
   }
 
   const hex = rawHex.replace(/\s/g, "").toLowerCase();
-  let reason: MemoDecryptErrorCode = NEWER_VERSION.test(hex) ? "unsupportedVersion" : "decryptFailed";
+  let reason: MemoDecryptErrorCode = isFromNewerUpgrade(hex) ? "unsupportedVersion" : "decryptFailed";
   try {
     const tx = parseZcashTransaction(hex);
-    if (tx.consensusBranchName === UNKNOWN) reason = "unsupportedVersion";
-    else if (tx.nOutputsSapling > 0) reason = "saplingUnsupported";
+    if (reason === "decryptFailed" && tx.nOutputsSapling > 0) reason = "saplingUnsupported";
     const outputs: { memo: string; amount_zatoshis: number; pool: DecryptedMemo["pool"] }[] =
       tx.orchardActions + tx.ironwoodActions > 0
         ? JSON.parse(session.decrypt_memos(toDecoderTransaction(hex, tx)))

@@ -22,11 +22,11 @@ const compactSize = (n: number) =>
   n < 253
     ? n.toString(16).padStart(2, "0")
     : `fd${(n & 255).toString(16).padStart(2, "0")}${(n >> 8).toString(16).padStart(2, "0")}`;
-const entry = (type: number, data: string) =>
-  `${compactSize(type)}00${compactSize(data.length / 2)}${data}`;
+const entry = (type: number, data: string, variant = 0) =>
+  `${compactSize(type)}${compactSize(variant)}${compactSize(data.length / 2)}${data}`;
 /** ZIP 248: header, then the value pool delta, effecting and authorizing maps. */
-const v7 = (effects: string[], auths: string[]) =>
-  `0700008020a38787${NU8}00000000` +
+const v7 = (effects: string[], auths: string[], branch = NU8) =>
+  `0700008020a38787${branch}00000000` +
   `00${compactSize(effects.length)}${effects.join("")}${compactSize(auths.length)}${auths.join("")}`;
 
 /** Anchor, proof, then a spend and a binding signature, each after its sighash info. */
@@ -80,6 +80,9 @@ describe("decryptMemos", () => {
   it.each([
     ["an unknown branch ID and no readable memo", v5(FUTURE).replace(orchardAction, "00".repeat(820))],
     ["a version newer than v7", `08000080${"00".repeat(40)}`],
+    ["a v7 Orchard variant with another layout", v7([entry(3, `01${orchardAction}aabbccdd${flags}`, 1)], [], FUTURE)],
+    ["a v7 bundle type this tool doesn't know", v7([entry(9, "0011223344")], [], FUTURE)],
+    ["a v6 layout the parser can't follow", `${v6(FUTURE)}aabb`],
   ])("says the transaction is too new, not that the key is wrong: %s", async (_name, hex) => {
     await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "unsupportedVersion" });
   });
@@ -88,7 +91,12 @@ describe("decryptMemos", () => {
     await expect(decryptMemos(v6(NU8), "uview1notakey")).rejects.toMatchObject({ code: "invalidKey" });
   });
 
-  it("rejects a truncated transaction", async () => {
-    await expect(decryptMemos(v6(NU8).slice(0, -2), viewingKey)).rejects.toMatchObject({ code: "decryptFailed" });
+  it.each([
+    ["truncated", v6(NU8).slice(0, -2)],
+    ["v7 with a broken bundle, from NU8", v7([entry(3, `01${orchardAction}aabbccdd${flags}`)], [])],
+    ["v4, which has no branch ID", `0400008085202f89${"00".repeat(20)}`],
+    ["not a transaction", "zz"],
+  ])("does not call a known kind of transaction too new: %s", async (_name, hex) => {
+    await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "decryptFailed" });
   });
 });
