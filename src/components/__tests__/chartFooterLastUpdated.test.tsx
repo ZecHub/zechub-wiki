@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import ChartFooter from "../Charts/ChartFooter";
+import { DATA_URL } from "@/lib/chart/data-url";
 
 // The footer reads the newest date from the tab's data file, and falls back to
 // the file's last GitHub commit when the data has none.
@@ -55,4 +56,44 @@ it("skips an unreadable data date and uses the commit date", async () => {
   expect(
     await screen.findByText(`Last updated: ${new Date(commit).toLocaleDateString()}`),
   ).toBeInTheDocument();
+});
+
+const footer = (tab: string) => (
+  <ChartFooter lastUpdatedDate={tab} handleSaveToPng={() => {}} imgLabel={tab} />
+);
+
+const datedResponse = (date: string) => ({ ok: true, json: async () => [{ Date: date }] });
+
+it("hides the previous tab's date until the new tab's date is known", async () => {
+  const next = Promise.withResolvers<ReturnType<typeof datedResponse>>();
+  global.fetch = jest.fn((url: string) =>
+    url === DATA_URL.issuanceUrl ? next.promise : Promise.resolve(datedResponse("2026-03-28")),
+  ) as unknown as typeof fetch;
+
+  const { rerender } = render(footer("flows"));
+  await screen.findByText(day(2026, 3, 28));
+  rerender(footer("issuance"));
+
+  expect(screen.queryByText(day(2026, 3, 28))).not.toBeInTheDocument();
+  await act(async () => { next.resolve(datedResponse("2026-04-10")); });
+  expect(screen.getByText(day(2026, 4, 10))).toBeInTheDocument();
+});
+
+it("ignores a superseded tab response after the new tab has loaded", async () => {
+  const previous = Promise.withResolvers<ReturnType<typeof datedResponse>>();
+  const fetchMock = jest.fn((url: string, _options?: RequestInit) =>
+    url === DATA_URL.netInflowsOutflowsUrl
+      ? previous.promise
+      : Promise.resolve(datedResponse("2026-04-10")),
+  );
+  global.fetch = fetchMock as unknown as typeof fetch;
+
+  const { rerender } = render(footer("flows"));
+  rerender(footer("issuance"));
+  await screen.findByText(day(2026, 4, 10));
+  expect(fetchMock.mock.calls[0][1]?.signal?.aborted).toBe(true);
+  await act(async () => { previous.resolve(datedResponse("2026-03-28")); });
+
+  expect(screen.getByText(day(2026, 4, 10))).toBeInTheDocument();
+  expect(screen.queryByText(day(2026, 3, 28))).not.toBeInTheDocument();
 });
