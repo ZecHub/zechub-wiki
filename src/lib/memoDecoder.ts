@@ -1,4 +1,4 @@
-import { HexReader, parseZcashTransaction } from "./zcash-tx-parser";
+import { HexReader, parseZcashTransaction, type ParsedTransaction } from "./zcash-tx-parser";
 
 /**
  * Reads the Orchard and Ironwood memos of a raw transaction, in the browser.
@@ -15,7 +15,7 @@ export interface DecryptedMemo {
   pool: "orchard" | "ironwood";
 }
 
-export type MemoDecryptErrorCode = "invalidKey" | "saplingUnsupported" | "decryptFailed";
+export type MemoDecryptErrorCode = "invalidKey" | "saplingUnsupported" | "unsupportedVersion" | "decryptFailed";
 
 export class MemoDecryptError extends Error {
   constructor(readonly code: MemoDecryptErrorCode) {
@@ -24,10 +24,12 @@ export class MemoDecryptError extends Error {
   }
 }
 
-const NU8_BRANCH_ID = "9230e142"; // 0x42E13092 (ZIP 280), little-endian
 const NU7_BRANCH_ID = "d90a1977"; // 0x77190AD9 (ZIP 259), little-endian
 const V6_NU7_HEADER = `0600008098b684d8${NU7_BRANCH_ID}${"00".repeat(8)}`;
 const ACTION_BYTES = 820;
+const UNKNOWN = "Unknown"; // the parser's name for a branch ID it doesn't list
+/** An overwintered header with a version above 7, the newest one the parser reads. */
+const NEWER_VERSION = /^(?!0[0-7])[0-9a-f]{2}000080/;
 
 const compactSize = (n: number): string => {
   const le = (bytes: number) =>
@@ -80,12 +82,12 @@ function v7Effects(hex: string): Map<number, string> {
  * or broadcast. It can't produce a false memo: decryption checks each note against its
  * own commitment, and neither the branch ID nor the proof takes part in that.
  */
-function toDecoderTransaction(hex: string, version: number): string {
+function toDecoderTransaction(hex: string, { version, consensusBranchName }: ParsedTransaction): string {
   if (version === 7) {
     const effects = v7Effects(hex);
     return `${V6_NU7_HEADER}00000000${v6Bundle(effects.get(3))}${v6Bundle(effects.get(4))}`;
   }
-  if ((version === 5 || version === 6) && hex.slice(16, 24) === NU8_BRANCH_ID) {
+  if (consensusBranchName === "NU8" || consensusBranchName === UNKNOWN) {
     return hex.slice(0, 16) + NU7_BRANCH_ID + hex.slice(24);
   }
   return hex;
@@ -118,22 +120,23 @@ export async function decryptMemos(rawHex: string, viewingKey: string): Promise<
     throw new MemoDecryptError("invalidKey"); // not a UFVK, or one without an Orchard key
   }
 
-  let hasSapling = false;
+  const hex = rawHex.replace(/\s/g, "").toLowerCase();
+  let reason: MemoDecryptErrorCode = NEWER_VERSION.test(hex) ? "unsupportedVersion" : "decryptFailed";
   try {
-    const hex = rawHex.replace(/\s/g, "").toLowerCase();
     const tx = parseZcashTransaction(hex);
-    hasSapling = tx.nOutputsSapling > 0;
+    if (tx.consensusBranchName === UNKNOWN) reason = "unsupportedVersion";
+    else if (tx.nOutputsSapling > 0) reason = "saplingUnsupported";
     const outputs: { memo: string; amount_zatoshis: number; pool: DecryptedMemo["pool"] }[] =
       tx.orchardActions + tx.ironwoodActions > 0
-        ? JSON.parse(session.decrypt_memos(toDecoderTransaction(hex, tx.version)))
+        ? JSON.parse(session.decrypt_memos(toDecoderTransaction(hex, tx)))
         : [];
     if (outputs.length > 0) {
       return outputs.map(({ memo, amount_zatoshis, pool }) => ({ memo, zatoshis: amount_zatoshis, pool }));
     }
   } catch {
-    throw new MemoDecryptError("decryptFailed");
+    // Malformed, or a format this code can't read: `reason` says which.
   } finally {
     session.free();
   }
-  throw new MemoDecryptError(hasSapling ? "saplingUnsupported" : "decryptFailed");
+  throw new MemoDecryptError(reason);
 }

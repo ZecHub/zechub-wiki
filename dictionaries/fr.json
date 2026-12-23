@@ -1746,6 +1746,7 @@
         "invalidApiResponse": "ZecBlock a renvoyé une transaction brute invalide.",
         "invalidKey": "La clé complète de visualisation unifiée (UFVK) est invalide ou non prise en charge.",
         "saplingUnsupported": "Cette transaction contient des sorties Sapling. Cet outil ne lit que les mémos Orchard et Ironwood.",
+        "unsupportedVersion": "Cette transaction provient d'une mise à niveau du réseau plus récente que celles que cet outil connaît. Il ne peut peut-être pas la lire.",
         "decryptFailed": "Impossible de déchiffrer un mémo de cette transaction."
       }
     }

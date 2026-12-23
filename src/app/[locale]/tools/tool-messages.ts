@@ -47,6 +47,7 @@ export interface MemoDecryptorMessages {
     invalidApiResponse: string;
     invalidKey: string;
     saplingUnsupported: string;
+    unsupportedVersion: string;
     decryptFailed: string;
   };
 }

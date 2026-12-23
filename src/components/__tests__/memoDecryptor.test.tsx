@@ -34,6 +34,15 @@ describe("MemoDecryptor", () => {
     ]);
   });
 
+  it("doesn't round the largest amounts either", async () => {
+    jest.mocked(decryptMemos).mockResolvedValue([
+      { memo: "all of it", zatoshis: 2_099_999_999_999_999, pool: "ironwood" },
+    ]);
+    decrypt();
+
+    expect(await screen.findByRole("region")).toHaveTextContent("20,999,999.99999999 ZEC");
+  });
+
   it("explains that Sapling memos can't be read", async () => {
     jest.mocked(decryptMemos).mockRejectedValue(new MemoDecryptError("saplingUnsupported"));
     decrypt();

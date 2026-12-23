@@ -8,6 +8,7 @@ import { decryptMemos } from "../memoDecoder";
 const { viewingKey, orchardAction, ironwoodAction, flags } = notes;
 const NU7 = "d90a1977";
 const NU8 = "9230e142"; // 0x42E13092, ZIP 280
+const FUTURE = "efbeadde"; // no such upgrade
 const PROOF_BYTES = 4992; // one action
 
 const bundle = (action: string) =>
@@ -28,6 +29,9 @@ const v7 = (effects: string[], auths: string[]) =>
   `0700008020a38787${NU8}00000000` +
   `00${compactSize(effects.length)}${effects.join("")}${compactSize(auths.length)}${auths.join("")}`;
 
+/** Anchor, proof, then a spend and a binding signature, each after its sighash info. */
+const AUTH = `${"00".repeat(32)}fd8013${"00".repeat(PROOF_BYTES)}${`0100${"00".repeat(64)}`.repeat(2)}`;
+
 const ORCHARD = { memo: "hello", zatoshis: 123, pool: "orchard" };
 const IRONWOOD = { memo: "hello", zatoshis: 124, pool: "ironwood" };
 
@@ -44,13 +48,13 @@ describe("decryptMemos", () => {
   it("reads the Orchard and Ironwood memos of a v7 transaction", async () => {
     const hex = v7(
       [entry(3, `01${orchardAction}${flags}`), entry(4, `01${ironwoodAction}${flags}`)],
-      [entry(3, "00"), entry(4, "00")],
+      [entry(3, AUTH), entry(4, AUTH)],
     );
     await expect(decryptMemos(hex, viewingKey)).resolves.toEqual([ORCHARD, IRONWOOD]);
   });
 
   it("keeps the pool right when a v7 transaction only has Ironwood", async () => {
-    const hex = v7([entry(4, `01${ironwoodAction}${flags}`)], [entry(4, "00")]);
+    const hex = v7([entry(4, `01${ironwoodAction}${flags}`)], [entry(4, AUTH)]);
     await expect(decryptMemos(hex, viewingKey)).resolves.toEqual([IRONWOOD]);
   });
 
@@ -60,13 +64,24 @@ describe("decryptMemos", () => {
       orchardAction.slice(0, last) +
       (orchardAction.slice(last, last + 2) === "00" ? "01" : "00") +
       orchardAction.slice(last + 2);
-    const hex = v7([entry(3, `01${altered}${flags}`)], [entry(3, "00")]);
+    const hex = v7([entry(3, `01${altered}${flags}`)], [entry(3, AUTH)]);
     await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "decryptFailed" });
   });
 
   it("says so when the transaction only has Sapling outputs", async () => {
     const hex = v7([entry(2, `0001${"00".repeat(756)}`)], []);
     await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "saplingUnsupported" });
+  });
+
+  it("still reads a v6 memo under a branch ID it doesn't know yet", async () => {
+    await expect(decryptMemos(v6(FUTURE), viewingKey)).resolves.toEqual([ORCHARD, IRONWOOD]);
+  });
+
+  it.each([
+    ["an unknown branch ID and no readable memo", v5(FUTURE).replace(orchardAction, "00".repeat(820))],
+    ["a version newer than v7", `08000080${"00".repeat(40)}`],
+  ])("says the transaction is too new, not that the key is wrong: %s", async (_name, hex) => {
+    await expect(decryptMemos(hex, viewingKey)).rejects.toMatchObject({ code: "unsupportedVersion" });
   });
 
   it("blames the key, not the transaction, when the key is unusable", async () => {
