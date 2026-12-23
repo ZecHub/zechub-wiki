@@ -1,6 +1,7 @@
 import DefaultSelect from "@/components/DefaultSelect";
 import { ErrorBoundary } from "@/components/ErrorBoundary/ErrorBoundary";
 import { useInMobile } from "@/hooks/useInMobile";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 import { useResponsiveFontSize } from "@/hooks/useResponsiveFontSize";
 import { DATA_URL } from "@/lib/chart/data-url";
 import { formatNumberShort, getTotalSupplyData } from "@/lib/chart/helpers";
@@ -17,8 +18,6 @@ import {
 import ChartHeader from "../../ChartHeader";
 import ChartContainer from "../ChartContainer";
 
-type Network = "mainnet" | "testnet";
-
 type TotalSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
@@ -27,7 +26,9 @@ export default function TotalSupplyChart({ chartRef, ...props }: TotalSupplyChar
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [totalSupplyData, setTotalSupplyData] = useState<totalSupply[]>([]);
-  const [network, setNetwork] = useState<Network>("mainnet");
+  // `?network=` is the source of truth, so the chosen network is linkable and
+  // survives a reload; mainnet stays the default. See useNetworkParam.
+  const [network, setNetwork] = useNetworkParam();
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
 
