@@ -17,7 +17,7 @@ import PaymentQRCode from "./PaymentQRCode";
 import {
   buildZip321Uri,
   formatZecAmount,
-  closedPoolNote,
+  addressNote,
   isShieldedAddress,
   isTransparentAddress,
   validateZip321Payment,
@@ -354,12 +354,12 @@ export default function PaymentRequestBuilder() {
                       </p>
                     )}
 
-                    {p.validation.status === "valid" && closedPoolNote(p.address) && (
+                    {p.validation.status === "valid" && addressNote(p.address) && (
                       <p
                         role="note"
                         className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-[13px] text-amber-700 dark:text-amber-300"
                       >
-                        {closedPoolNote(p.address)}
+                        {addressNote(p.address)}
                       </p>
                     )}
 

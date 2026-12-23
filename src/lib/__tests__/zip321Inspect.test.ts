@@ -6,6 +6,7 @@ import {
   zip321AmountToZatoshis,
 } from "../zip321Inspect";
 import { buildZip321Uri, SAPLING_CLOSED_NOTE } from "../zip321";
+import revision2 from "./fixtures/revision2-addresses.json";
 
 if (typeof globalThis.TextEncoder === "undefined") {
   globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
@@ -307,5 +308,47 @@ describe("amount helpers", () => {
     expect(classifyZip321Address("t3abc")).toEqual({ kind: "transparent", network: "mainnet" });
     expect(classifyZip321Address("textest1abc")).toEqual({ kind: "tex", network: "testnet" });
     expect(classifyZip321Address("ztabc")).toEqual({ kind: "sprout", network: "testnet" });
+  });
+});
+
+describe("inspectZip321Uri: Revision 2 Unified Addresses (zu1, tu1)", () => {
+  it.each([
+    ["zu", revision2.shieldedOnly, "mainnet"],
+    ["tu", revision2.transparentAndOrchard, "mainnet"],
+    ["zutest", revision2.testnetShieldedOnly, "testnet"],
+    ["tutest", revision2.testnetTransparent, "testnet"],
+  ])("recognises a %s address and accepts a memo", (_prefix, address, network) => {
+    expect(classifyZip321Address(address)).toEqual({ kind: "unified", network });
+    expect(inspectZip321Uri(`zcash:${address}?amount=1&memo=YQ`)).toMatchObject({ valid: true, network, issues: [] });
+  });
+
+  it("rejects a memo when the address has only transparent receivers", () => {
+    expect(errors(`zcash:${revision2.postQuantum}?memo=YQ`).join()).toMatch(/transparent address/);
+    expect(errors(`zcash:${revision2.transparentOnly}?memo=YQ`).join()).toMatch(/transparent address/);
+  });
+
+  it("warns on a Sapling-only zu address", () => {
+    expect(inspectZip321Uri(`zcash:${revision2.saplingOnly}`).issues.map((i) => i.message)).toEqual([SAPLING_CLOSED_NOTE]);
+  });
+
+  it("rejects an address with an item wallets must understand", () => {
+    expect(errors(`zcash:${revision2.unknownRequired}?amount=1`)).toEqual([
+      "This address has a required item (type 0xe5) that this tool doesn't know, so it can't be used here.",
+    ]);
+  });
+
+  it("reports an address that has expired, or that expires after a block", () => {
+    expect(errors(`zcash:${revision2.expiredTime}?amount=1`)).toEqual([
+      "This address expired on 1 July 2026, so wallets must not pay it. Ask for a new one.",
+    ]);
+    const byHeight = inspectZip321Uri(`zcash:${revision2.expiryHeight}?amount=1`);
+    expect(byHeight.valid).toBe(true);
+    expect(byHeight.issues.map((i) => i.message)).toEqual([
+      "This address expires after block 50,000,000. Wallets must not pay it after that.",
+    ]);
+    expect(inspectZip321Uri(`zcash:${revision2.futureTime}?amount=1`)).toMatchObject({
+      valid: true,
+      issues: [{ level: "warning", message: "This address expires on 1 January 2100. Wallets must not pay it after that." }],
+    });
   });
 });

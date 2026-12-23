@@ -4,6 +4,7 @@ import GetPaid from "../GetPaid";
 
 jest.mock("@/lib/zip321", () => ({
   MAX_MEMO_BYTES: 512,
+  addressNote: () => null,
   buildZip321Uri: (p: { address: string; amount?: string; message?: string; memo?: string }[]) =>
     `zcash:${p[0].address}?amount=${p[0].amount}${p[0].message ? `&message=${encodeURIComponent(p[0].message)}` : ""}${p[0].memo ? "&memo=X" : ""}`,
   isShieldedAddress: (a: string) => a.startsWith("u1"),
