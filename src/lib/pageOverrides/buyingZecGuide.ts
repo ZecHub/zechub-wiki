@@ -98,7 +98,7 @@ You need a receiving address before you can withdraw. These wallets are a good p
 
 ## Before you buy
 
-1. **Check the wallet you chose.** Prefer one that lists Sapling or Ironwood under Pools.
+1. **Check the wallet you chose.** Prefer one that lists Ironwood under Pools.
 2. **Copy a shielded address if the service accepts it.** A shielded or unified address keeps the withdrawal private.
 3. **Otherwise use a transparent address** and shield the funds afterwards. A transparent address is public, so the deposit is visible on-chain until you shield it.
 
