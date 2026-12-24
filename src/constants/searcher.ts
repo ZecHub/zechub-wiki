@@ -625,6 +625,12 @@ export const searcher: Searcher[] = [
     url: "/payment-processors",
   },
   {
+    name: "Practice Wallet",
+    desc: "Try receiving, shielding and paying with pretend ZEC, and see what everyone else can see.",
+    url: "/practice",
+    aliases: ["demo wallet", "test wallet", "simulator", "pretend ZEC", "exercises", "try Zcash"],
+  },
+  {
     name: "Tutorials",
     desc: "Hands-on tutorials and video walkthroughs for wallets, exchanges, shielding ZEC and running a node.",
     url: "/zechub-tutorials",
