@@ -6,20 +6,21 @@
 // - The July 2025 program design post and the Q3 2026 call for proposals on the Zcash Community Forum (retroactive only, anyone
 //   may apply or nominate, GitHub template plus forum thread, USD requests paid in shielded ZEC, FPF administers submissions,
 //   reporting and KYC above USD 50,000, Key-Holder Organizations hold the multisig).
+// - ZIP 1018 (NU8, 17 December 2026): the ZCG stream ended; the same 8% goes to a new lockbox. The 12% stream is unchanged.
 // Dropped as unsourced: the Orchard-only/no-lockup voting detail, a forum title format, and the Key-Holder names (ZIP 1016 does
 // not name them). Round dates are not repeated here because each round announces its own. If the page no longer looks like this
 // one, the original markdown is returned untouched.
 const PAGE = `# Coinholder-Directed Retroactive Grants
 
-The **Coinholder-Directed Retroactive Grants Program** pays for work that has already been done. People who hold ZEC vote on each application, and the money comes from the Coinholder-Controlled Fund, one of the two funding streams created by [ZIP 1016](https://zips.z.cash/zip-1016).
+The **Coinholder-Directed Retroactive Grants Program** pays for work that has already been done. People who hold ZEC vote on each application, and the money comes from the Coinholder-Controlled Fund, one of the two funding streams set out in [ZIP 1016](https://zips.z.cash/zip-1016).
 
 ## How the program is funded
 
-ZIP 1016 took effect with [NU6.1](/zcash-tech/nu6-1) in November 2025. It splits the development funding in the block subsidy between two streams, and both run until Zcash's third halving in 2028.
+ZIP 1016 took effect with [NU6.1](/zcash-tech/nu6-1) in November 2025. It split the development funding in the block subsidy between this fund (12%) and Zcash Community Grants (8%). [NU8](/zcash-tech/nu8) ended the Zcash Community Grants share on 17 December 2026 ([ZIP 1018](https://zips.z.cash/zip-1018)), and that 8% now goes into a separate lockbox. Both current streams run until Zcash's third halving in 2028.
 
 | Stream | Share of the block subsidy | Who decides | What it is for |
 |---|---|---|---|
-| [Zcash Community Grants](/zcash-organizations/zcash-community-grants) | 8% | The ZCG committee | Proposed work, paid against milestones |
+| Future Dev and Legal Defense Fund Lockbox | 8% | Not decided yet; a future ZIP must define it | Future development and legal defense |
 | Coinholder-Controlled Fund | 12% | ZEC holders, by vote | Work that is already complete |
 
 The Coinholder-Controlled Fund started with the coins that had accumulated in the Deferred Dev Fund Lockbox (see [Development Fund](/start-here/development-fund)). Its money is held in a multisig wallet by **Key-Holder Organizations**, which are legally bound to execute what coin holders approve. ZIP 1016 does not name them, so the program announcements for each round are the place to check who currently serves. The [Financial Privacy Foundation](/zcash-organizations/financial-privacy-foundation) runs the application process: it handles submissions and reporting, publishes a summary before each vote and carries out KYC checks.
@@ -30,7 +31,7 @@ The Coinholder-Controlled Fund started with the coins that had accumulated in th
 - **Anyone can apply.** You can apply for your own work or nominate another person, company or project.
 - **No fixed cap.** The program does not set a maximum request.
 - **No scoring rubric.** Each coin holder decides whether the work was worth paying for. Links to code, reports, usage figures or other public evidence make that decision easier.
-- **Looking for funding for future work?** Apply to [Zcash Community Grants](/zcash-organizations/zcash-community-grants) instead. A proposal that coin holders reject can also go through ZCG's milestone-based model.
+- **Looking for funding for future work?** Apply to [Zcash Community Grants](/zcash-organizations/zcash-community-grants) instead, which now pays grants from its existing treasury. A proposal that coin holders reject can also go through ZCG's milestone-based model.
 
 ## How to apply
 

@@ -2,9 +2,8 @@ import { rewriteUpgradePage } from "./upgradePage";
 
 // NU6 page: same template as the other upgrade pages. The content already agrees with this wiki's NU6.1 page and
 // Network Upgrades table, so the only substantive addition is "Where funding stands today": NU6's split was
-// replaced by the NU6.1 model (ZIP 1016, in place until the third halving, as the NU6.1 page says), and an
-// October 2026 draft ZIP proposing to redirect the 8% ZCG stream to the NSM is still under debate (Unchained,
-// October 27, 2026; no decision at that date). Branch id and dates come from the wiki's upgrade table.
+// replaced by the NU6.1 model (ZIP 1016, in place until the third halving, as the NU6.1 page says), and
+// ZIP 1018 ended the 8% ZCG stream at NU8 (Mainnet block 3,685,000, December 17, 2026). Branch id and dates come from the wiki's upgrade table.
 // Every replacement must match exactly, otherwise the original markdown is returned untouched.
 const GLANCE = `| | |
 |---|---|
@@ -18,9 +17,9 @@ const GLANCE = `| | |
 
 const TODAY = `## Where funding stands today
 
-NU6's split was replaced by the [NU6.1](/zcash-tech/nu6-1) model ([ZIP 1016](https://zips.z.cash/zip-1016)): 8% of the block subsidy to Zcash Community Grants and 12% to a coin-holder-controlled fund seeded by the lockbox. Per the NU6.1 page, those rules stay in place until the third Zcash halving.
+NU6's split was replaced by the [NU6.1](/zcash-tech/nu6-1) model ([ZIP 1016](https://zips.z.cash/zip-1016)): 8% of the block subsidy to Zcash Community Grants and 12% to a coin-holder-controlled fund seeded by the lockbox. Those rules were set to stay in place until the third Zcash halving.
 
-The model is still being debated. In October 2026 a draft ZIP proposed redirecting the 8% Zcash Community Grants stream to the Network Sustainability Mechanism (ZIP 237). As of October 27, 2026 it was under discussion and no decision had been made ([Unchained](https://unchainedcrypto.com/zcash-developers-split-over-where-grants-programs-8-block-share-should-go/)).
+[NU8](/zcash-tech/nu8) changed the 8% part on December 17, 2026, at block 3,685,000. The Zcash Community Grants stream ended, and the same 8% now goes to the Future Dev and Legal Defense Fund Lockbox until the third halving ([ZIP 1018](https://zips.z.cash/zip-1018)). No rule for spending from that lockbox exists yet. The 12% stream did not change. This followed a debate that began in October 2026 ([Unchained](https://unchainedcrypto.com/zcash-developers-split-over-where-grants-programs-8-block-share-should-go/)).
 
 ## Glossary
 `;
