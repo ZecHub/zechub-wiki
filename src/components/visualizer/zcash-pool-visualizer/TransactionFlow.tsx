@@ -26,6 +26,7 @@ export const TransactionFlow = ({
       case "sapling":
         return "text-pool-sapling";
       case "orchard":
+      case "ironwood":
         return "text-pool-orchard";
     }
   };
@@ -37,6 +38,7 @@ export const TransactionFlow = ({
       case "sapling":
         return "bg-pool-sapling/20";
       case "orchard":
+      case "ironwood":
         return "bg-pool-orchard/20";
     }
   };

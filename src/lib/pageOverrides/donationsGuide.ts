@@ -24,7 +24,7 @@ Shielded Zcash transactions hide the sender, the receiver and the amount, so you
 
 ### Step 1: Create a shielded address
 
-Open your wallet and create a unified address with a shielded receiver. Unified addresses start with \`u1\`. Older shielded addresses starting with \`zs\` still work, but new wallets use unified addresses.
+Open your wallet and create a unified address with a shielded receiver. Unified addresses start with \`u1\`. Do not publish an older address starting with \`zs\`. Since [NU8](/zcash-tech/nu8) activated on 17 December 2026, it can only be paid from funds already in the Sapling pool ([ZIP 219](https://zips.z.cash/zip-0219)), so most donors cannot send to it.
 
 ### Step 2: Publish only the shielded address
 
