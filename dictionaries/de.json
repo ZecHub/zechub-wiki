@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Orte, an denen man ZEC ausgeben kann",
     "Podcast": "Podcast",
     "Post-Quantum Security": "Postquanten-Sicherheit",
+    "Practice Wallet": "Übungs-Wallet",
     "Privacy & networks": "Privatsphäre & Netzwerke",
     "Privacy Tools": "Datenschutz-Tools",
     "Private Community Treasury": "Privater Community-Treasury",
@@ -1326,6 +1327,7 @@
         "Developers": "Entwickler",
         "Brand": "Marke",
         "Wallets": "Wallets",
+        "Practice Wallet": "Übungs-Wallet",
         "Sitemap": "Sitemap",
         "Tutorials": "Tutorials",
         "Bounties": "Prämien",
@@ -2142,6 +2144,273 @@
       "title": "Open Source",
       "bodyBefore": "Alles hier ist öffentlich. Du kannst den Code der Website und die Aussagen auf dieser Seite in unseren Repositories auf",
       "bodyAfter": ". Diese Erklärung beschreibt das aktuelle Verhalten der Website und wird aktualisiert, wenn sich dieses Verhalten ändert."
+    }
+  },
+  "practice": {
+    "title": "Übungs-Wallet",
+    "intro": "Probiere eine Zcash-Wallet mit Spiel-ZEC aus. Nach jedem Schritt siehst du, was sich für dich geändert hat und was alle anderen sehen können.",
+    "safe": "Hier ist nichts echt. Es gibt keine Schlüssel, und nichts verlässt deinen Browser.",
+    "exerciseOf": "Übung {number} von {total}",
+    "solvedOf": "{done} von {total} gelöst",
+    "hint": "Tipp",
+    "startOver": "Neu beginnen",
+    "you": "Was du siehst",
+    "everyone": "Was alle anderen sehen",
+    "pretend": "Spiel-ZEC",
+    "back": "Zurück",
+    "units": {
+      "decimal": ",",
+      "seconds": "{n} s",
+      "minutes": "{n} min",
+      "hours": "{n} h"
+    },
+    "balance": {
+      "private": "Privat",
+      "public": "Öffentlich",
+      "old": "Alte Coins in Orchard",
+      "waiting": "Unterwegs",
+      "empty": "Deine Wallet ist leer."
+    },
+    "actions": {
+      "receive": "Empfangen",
+      "shield": "Abschirmen",
+      "pay": "Zahlen",
+      "move": "Verschieben",
+      "notNow": "Das brauchst du gerade nicht."
+    },
+    "receive": {
+      "heading": "Welche Adresse gibst du Ana?",
+      "private": "Private Adresse",
+      "public": "Öffentliche Adresse",
+      "send": "Ana geben",
+      "choose": "Wähle zuerst eine Adresse."
+    },
+    "pay": {
+      "heading": "Zahlen",
+      "to": "An",
+      "choosePerson": "Wähle, an wen du zahlst.",
+      "amount": "Betrag in ZEC",
+      "message": "Nachricht",
+      "noMessage": "Keine Nachricht",
+      "noRoom": "Eine öffentliche Adresse hat keinen Platz für eine Nachricht.",
+      "from": "Zahlen aus",
+      "fromPrivate": "Deine privaten ZEC",
+      "fromPublic": "Deine öffentlichen ZEC",
+      "chooseFrom": "Wähle, womit du zahlst.",
+      "review": "Prüfen"
+    },
+    "move": {
+      "heading": "Alte Coins nach Ironwood verschieben",
+      "now": "Alles auf einmal",
+      "nowNote": "Eine Transaktion",
+      "pieces": "In runden Teilen",
+      "piecesNote": "{count} Teile zu verschiedenen Zeiten, insgesamt etwa {time}",
+      "choose": "Wähle, wie du sie verschieben willst."
+    },
+    "review": {
+      "shield": "{amount} ZEC abschirmen",
+      "pay": "Zahlung an {name}: {amount} ZEC",
+      "move": "{amount} ZEC verschieben",
+      "fee": "Gebühr",
+      "arrives": "Kommt bei deinen privaten ZEC an",
+      "leftPrivate": "Bleibt von deinen privaten ZEC",
+      "leftPublic": "Bleibt von deinen öffentlichen ZEC",
+      "piece": "In {time}",
+      "stays": "Bleibt in Orchard, zu klein für einen Teil",
+      "willSee": "Was alle sehen werden",
+      "nothing": "Niemand sonst wird sehen, wer zahlt, wer das Geld bekommt, wie viel es ist oder ob es eine Nachricht gibt.",
+      "asksShield": "Deine Adresse und der Betrag werden sichtbar. Das ist beim Abschirmen normal. Danach sind die ZEC privat.",
+      "asksShop": "Die Adresse des Ladens und der Betrag werden sichtbar. Deine Adresse nicht.",
+      "asksPublic": "Deine Adresse wird sichtbar, ebenso der Betrag und was du dort noch übrig hast. Manche Wallets bieten das gar nicht an.",
+      "asksNow": "Alle werden sehen, dass jemand diesen ganzen Betrag verschiebt.",
+      "asksPieces": "Jeder Teil wird sichtbar, aber nicht, wem er gehört oder dass die Teile zusammengehören.",
+      "confirm": "Senden",
+      "anyway": "Trotzdem senden"
+    },
+    "problems": {
+      "noAmount": "Gib einen Betrag ein.",
+      "notEnough": "So viel hast du dort nicht. Mit der Gebühr kannst du höchstens {most} ZEC zahlen.",
+      "nothingThere": "Du hast dort nicht genug, nicht einmal für die Gebühr.",
+      "stillWaiting": "Diese ZEC sind noch unterwegs. Spring zuerst vor.",
+      "nothingToShield": "Du hast keine öffentlichen ZEC, die du abschirmen könntest.",
+      "nothingToMove": "Du hast keine alten Coins, die du verschieben könntest.",
+      "tooSmallToSplit": "Das ist zu wenig für runde Teile.",
+      "saplingClosed": "Das Netzwerk lehnt das ab. Bens Adresse beginnt mit zs1. Sie gehört zu Sapling, einem alten Ort für private ZEC, der kein neues Geld mehr annimmt. Bitte Ben um eine Adresse, die mit u1 beginnt.",
+      "publicToPublic": "Das bietet diese Wallet nicht an, weil beide Adressen und der Betrag sichtbar wären. Schirme deine ZEC zuerst ab und zahle dann mit deinen privaten ZEC."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Fahrradladen",
+      "ben": "Ben",
+      "exchange": "Börse"
+    },
+    "messages": {
+      "trip": "Für unsere Reise",
+      "birthday": "Alles Gute zum Geburtstag!",
+      "thanks": "Danke!"
+    },
+    "activity": {
+      "received": "Eingang: {name}",
+      "paid": "Zahlung: {name}",
+      "stolen": "Von jemand anderem gezahlt",
+      "shielded": "Abgeschirmt",
+      "moved": "Nach Ironwood verschoben",
+      "atPrivate": "an deiner privaten Adresse",
+      "atPublic": "an deiner öffentlichen Adresse",
+      "fee": "Gebühr {amount}",
+      "pieceDone": "{amount} ZEC angekommen",
+      "pieceLater": "{amount} ZEC in {time}"
+    },
+    "record": {
+      "from": "Von",
+      "to": "An",
+      "message": "Nachricht",
+      "fee": "Gebühr",
+      "hidden": "verborgen",
+      "hiddenMessage": "verborgen, falls es eine gibt",
+      "none": "keine",
+      "yours": "Deine",
+      "waiting": "Wartet auf einen Block",
+      "ago": "vor {time}",
+      "details": "Mehr Details",
+      "block": "Block",
+      "actions": "Aktionen",
+      "version": "Version",
+      "expires": "Gültig bis Block",
+      "anchor": "Anker-Block",
+      "pools": "Pools",
+      "empty": "Noch nichts. Diese Liste zeigt nicht einmal, dass es deine Wallet gibt.",
+      "note": "Diese Liste kann jeder lesen. Hier steht nur, was zu dieser Übung gehört.",
+      "mine": "Zeigen, welche meine sind",
+      "emptyPublic": "Noch keine Zahlungen. Aber die {amount} ZEC an deiner öffentlichen Adresse können alle schon sehen."
+    },
+    "wait": {
+      "heading": "Warten, bis das Netzwerk bestätigt",
+      "pieces": "Deine Teile gehen einer nach dem anderen raus",
+      "text": "Im echten Netzwerk dauert das etwa {time}.",
+      "longer": "Im echten Netzwerk dauert das etwa {time}. Diese Übung springt {skip} vor.",
+      "skip": "Vorspringen"
+    },
+    "outcome": {
+      "solved": "Gelöst",
+      "again": "Noch nicht",
+      "next": "Nächste Übung",
+      "tryAgain": "Noch einmal versuchen",
+      "tryFree": "Freies Spiel ausprobieren",
+      "allSolved": "Du hast alle acht gelöst. Bereit für eine echte Wallet?",
+      "wallets": "Wallets vergleichen"
+    },
+    "list": {
+      "heading": "Alle Übungen",
+      "solved": "gelöst",
+      "keep": "In diesem Browser merken, was ich gelöst habe",
+      "keepNote": "Speichert nur die gelösten Übungen. Wenn du es ausschaltest, werden sie gelöscht.",
+      "cantKeep": "Dieser Browser lässt die Seite nichts speichern."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Hol dir deine ersten ZEC",
+        "task": "Ana will dir 1 ZEC schicken. Gib ihr die Adresse, bei der niemand sonst sehen kann, dass etwas ankommt.",
+        "hint": "Du hast zwei Adressen. Die Namen sagen, was sie tun.",
+        "solved": "Du hast 1 ZEC. Alle anderen sehen nur, dass es eine Zahlung gab, aber nicht, wer sie bekommen hat oder wie hoch sie war.",
+        "more": "Wie Zcash-Adressen funktionieren"
+      },
+      "shield": {
+        "title": "ZEC von einer Börse abschirmen",
+        "task": "Du hast 5 ZEC gekauft, und die Börse hat sie an deine öffentliche Adresse geschickt. Dort können alle sie sehen. Mach sie privat.",
+        "hint": "ZEC von öffentlich nach privat zu verschieben, nennt man Abschirmen.",
+        "solved": "Deine ZEC sind jetzt privat. Alle haben gesehen, dass 5 ZEC hineingingen, aber niemand sonst kann sehen, was du von jetzt an an private Adressen zahlst.",
+        "more": "Abgeschirmtes Zcash, einfach erklärt"
+      },
+      "friend": {
+        "title": "An eine Freundin zahlen",
+        "task": "Zahle Ana 2 ZEC, deinen Anteil an einer Reise, und füge eine Nachricht hinzu. Niemand sonst soll etwas davon merken.",
+        "hint": "Du hast private und öffentliche ZEC. Was sichtbar wird, hängt davon ab, womit du zahlst.",
+        "solved": "Ana hat ihre 2 ZEC und deine Nachricht. Alle anderen sehen nur, dass es eine Zahlung gab und wie hoch die Gebühr war.",
+        "more": "Wer kann deine Zahlung sehen?"
+      },
+      "shop": {
+        "title": "In einem Laden zahlen",
+        "task": "Ein gebrauchtes Fahrrad kostet 0,25 ZEC. Der Fahrradladen hat nur eine öffentliche Adresse, eine, die mit t1 beginnt. Bezahle das Fahrrad.",
+        "hint": "Bevor du sendest, sagt dir die Wallet, was sichtbar wird.",
+        "solved": "Alle können sehen, dass die Adresse des Ladens 0,25 ZEC bekommen hat, aber nicht, dass sie von dir kamen oder wie viel du noch hast.",
+        "more": "Mehr über Transaktionen"
+      },
+      "match": {
+        "title": "Der gleiche Betrag",
+        "task": "Schirme deine 3,7 öffentlichen ZEC ab. Zahle dem Fahrradladen eine Stunde später 3,7 ZEC für ein E-Bike. Sieh dir dann die Liste so an, wie ein Fremder es tun würde.",
+        "hint": "Vergleiche die Beträge. Einer geht hinein, und der gleiche kommt heraus.",
+        "marks": "Welche zwei gehören zusammen? Wähle sie aus.",
+        "wrongPair": "Diese zwei gehören nicht zusammen. Such nach dem gleichen Betrag, der hineingeht und herauskommt.",
+        "solved": "3,7 ZEC gingen hinein und 3,7 ZEC kamen heraus. Jeder kann also erraten, dass deine öffentliche Adresse den Fahrradladen bezahlt hat, sogar eine Stunde später. Nimm nicht den gleichen Betrag heraus, den du gerade hineingelegt hast.",
+        "more": "Beträge mit dem Verknüpfbarkeits-Tool prüfen"
+      },
+      "migrate": {
+        "title": "Alte Coins verschieben",
+        "task": "Du hast 3,701 ZEC in Orchard, dem alten Ort für private ZEC. Verschiebe sie nach Ironwood, dem neuen, und zwar so, dass niemand sehen kann, wie viel du hast. Das nennt man auch Migrieren.",
+        "hint": "Viele Leute verschieben runde Beträge wie 1 oder 0,5 ZEC. Deine können sich dazwischen verstecken.",
+        "solved": "Deine runden Teile gingen zu verschiedenen Zeiten raus, zwischen den Teilen anderer Leute. Die Liste sagt nicht, welche deine sind oder dass sie zusammen 3,7 ZEC ergeben. Je mehr Leute runde Beträge verschieben, desto besser sind deine versteckt.",
+        "more": "Was Ironwood geändert hat"
+      },
+      "restore": {
+        "title": "Ein neues Handy",
+        "task": "Dein altes Handy ist weg, aber du hast deine 24 Wörter aufgeschrieben. Gib die letzten sechs ein, um deine Wallet zurückzubekommen.",
+        "hint": "Die Reihenfolge ist wichtig. Auf dem Papier steht die Nummer jedes Wortes.",
+        "solved": "Deine 4 ZEC sind wieder da. Die Wörter sind deine Wallet. Das Datum sagt nur, ab wann gesucht werden soll. Ohne Datum dauert die Suche länger.",
+        "more": "Den Block zu einem Datum finden"
+      },
+      "scam": {
+        "title": "„Support“ schreibt dir",
+        "task": "Du hast in einer Chatgruppe eine Frage gestellt. Eine Minute später bekommst du diese Nachricht. Was tust du?",
+        "hint": "Überlege, was jemand mit deinen 24 Wörtern tun kann.",
+        "solved": "Richtig. Wer deine 24 Wörter hat, hat deine ZEC. Deshalb wird niemand, der dir helfen will, jemals danach fragen.",
+        "more": "So bewahrst du deine ZEC sicher auf"
+      },
+      "free": {
+        "title": "Freies Spiel",
+        "task": "Keine Aufgabe und keine falschen Schritte. Probiere aus, was du willst.",
+        "hint": "Zahle an den Fahrradladen, zahle an Ben oder verschiebe deine alten Coins und vergleiche, was sichtbar wird."
+      }
+    },
+    "why": {
+      "public": "Dein 1 ZEC kam an deiner öffentlichen Adresse an. Deshalb können alle die Adresse und den Betrag sehen, für immer. Gib Ana deine private Adresse.",
+      "visible": "Alle können deine öffentliche Adresse sehen, was du gezahlt hast und was du dort noch hast. Zahle mit deinen privaten ZEC.",
+      "amount": "Das war ein anderer Betrag. Lies die Aufgabe noch einmal.",
+      "noMessage": "Die Zahlung ist privat, aber Ana weiß nicht, wofür sie ist. Füge eine Nachricht hinzu.",
+      "otherAmount": "Im echten Leben ist das die bessere Wahl, weil die beiden Beträge nicht zusammenpassen. Zahle hier 3,7 ZEC, um zu sehen, was schiefgeht.",
+      "total": "Alle können sehen, dass jemand 3,701 ZEC auf einmal verschoben hat. So ein ungewöhnlicher Betrag ist leicht wiederzuerkennen. Nimm runde Teile.",
+      "late": "Nur 1,5 von deinen 4 ZEC sind hier, weil die Wallet nur den letzten Monat durchsucht hat. Nichts ist verloren. Stelle sie noch einmal wieder her, mit einem früheren Datum.",
+      "sent": "Deine Wallet ist leer. Wer deine Wörter hat, kann mit deinen ZEC zahlen, und für alle anderen sieht es wie jede andere Zahlung aus. Niemand kann das rückgängig machen.",
+      "badge": "Deine Wallet ist leer. Ein Ausweis beweist nichts, denn jeder kann sich einen machen. Niemand, der dir helfen will, wird jemals nach deinen Wörtern fragen."
+    },
+    "restore": {
+      "paper": "Dein Papier",
+      "made": "Wallet erstellt im März 2025",
+      "nextWord": "Wähle Wort {number}",
+      "notNext": "Das ist nicht Wort {number}. Schau auf das Papier.",
+      "since": "Wann hast du diese Wallet erstellt?",
+      "march": "März 2025",
+      "lastMonth": "Letzten Monat",
+      "unknown": "Ich weiß es nicht mehr",
+      "restore": "Wallet wiederherstellen",
+      "choose": "Wähle zuerst ein Datum.",
+      "never": "Das sind Übungswörter. Gib deine echten niemals auf einer Website ein, auch nicht auf dieser.",
+      "nothing": "Nichts. Eine Wallet, die du wiederherstellst, liest nur die Liste. Sie fügt nichts hinzu."
+    },
+    "chat": {
+      "from": "Zcash-Support",
+      "first": "Hallo! Wir haben deine Frage gesehen. Es gibt ein Problem mit deiner Wallet, und deine ZEC sind in Gefahr.",
+      "second": "Schick uns deine 24 Wörter, dann beheben wir es.",
+      "asked": "Wer seid ihr?",
+      "proof": "Ich bin offizieller Zcash-Mitarbeiter, Nummer 48213. Hier ist mein Ausweis. Bitte beeil dich!",
+      "badge": "Offizieller Mitarbeiter",
+      "words": "Meine Wörter sind pebble, teapot, lantern …",
+      "blocked": "Du hast diese Person blockiert.",
+      "reply": "Deine Antwort",
+      "send": "Meine 24 Wörter schicken",
+      "ask": "Fragen, wer das ist",
+      "block": "Blockieren",
+      "nothing": "Nichts. Chatnachrichten tauchen hier nie auf."
     }
   }
 }

@@ -109,6 +109,7 @@
     "Places to Spend ZEC": "ZEC harcayabileceğiniz yerler",
     "Podcast": "Podcast",
     "Post-Quantum Security": "Kuantum sonrası güvenlik",
+    "Practice Wallet": "Alıştırma Cüzdanı",
     "Privacy": "Gizlilik",
     "Privacy & networks": "Gizlilik ve ağlar",
     "Privacy Tools": "Gizlilik Araçları",
@@ -1340,6 +1341,7 @@
         "Developers": "Geliştiriciler",
         "Brand": "Marka",
         "Wallets": "Cüzdanlar",
+        "Practice Wallet": "Alıştırma Cüzdanı",
         "Sitemap": "Site haritası",
         "Tutorials": "Eğitimler",
         "Bounties": "Ödüller",
@@ -2156,6 +2158,273 @@
       "title": "Açık kaynak",
       "bodyBefore": "Buradaki her şey herkese açıktır. Sitenin kodunu ve bu sayfadaki iddiaları,",
       "bodyAfter": "üzerindeki depolarımızda okuyabilir ve denetleyebilirsiniz. Bu açıklama sitenin güncel davranışını tanımlar ve bu davranış değiştiğinde güncellenir."
+    }
+  },
+  "practice": {
+    "title": "Alıştırma Cüzdanı",
+    "intro": "Bir Zcash cüzdanını sahte ZEC ile deneyin. Her adımdan sonra sizin için neyin değiştiğini ve herkesin neyi görebildiğini görürsünüz.",
+    "safe": "Buradaki hiçbir şey gerçek değil. Anahtar yok ve hiçbir şey tarayıcınızdan çıkmaz.",
+    "exerciseOf": "Alıştırma {number} / {total}",
+    "solvedOf": "Çözülen: {done} / {total}",
+    "hint": "İpucu",
+    "startOver": "Baştan başla",
+    "you": "Sizin gördüğünüz",
+    "everyone": "Diğer herkesin gördüğü",
+    "pretend": "Sahte ZEC",
+    "back": "Geri",
+    "units": {
+      "decimal": ",",
+      "seconds": "{n} sn",
+      "minutes": "{n} dk",
+      "hours": "{n} sa"
+    },
+    "balance": {
+      "private": "Gizli",
+      "public": "Herkese açık",
+      "old": "Orchard’daki eski paralar",
+      "waiting": "Yolda",
+      "empty": "Cüzdanınız boş."
+    },
+    "actions": {
+      "receive": "Al",
+      "shield": "Korumaya al",
+      "pay": "Öde",
+      "move": "Taşı",
+      "notNow": "Şu anda buna ihtiyacınız yok."
+    },
+    "receive": {
+      "heading": "Ana’ya hangi adresi veriyorsunuz?",
+      "private": "Gizli adres",
+      "public": "Herkese açık adres",
+      "send": "Ana’ya ver",
+      "choose": "Önce bir adres seçin."
+    },
+    "pay": {
+      "heading": "Öde",
+      "to": "Alıcı",
+      "choosePerson": "Kime ödeyeceğinizi seçin.",
+      "amount": "ZEC olarak tutar",
+      "message": "Mesaj",
+      "noMessage": "Mesaj yok",
+      "noRoom": "Herkese açık bir adreste mesaj için yer yoktur.",
+      "from": "Ödeme kaynağı",
+      "fromPrivate": "Gizli ZEC’iniz",
+      "fromPublic": "Herkese açık ZEC’iniz",
+      "chooseFrom": "Neyle ödeyeceğinizi seçin.",
+      "review": "Gözden geçir"
+    },
+    "move": {
+      "heading": "Eski paraları Ironwood’a taşı",
+      "now": "Hepsi bir kerede",
+      "nowNote": "Tek işlem",
+      "pieces": "Yuvarlak parçalar halinde",
+      "piecesNote": "Farklı zamanlarda {count} parça, toplam yaklaşık {time}",
+      "choose": "Nasıl taşıyacağınızı seçin."
+    },
+    "review": {
+      "shield": "{amount} ZEC korumaya al",
+      "pay": "Ödeme: {name}, {amount} ZEC",
+      "move": "{amount} ZEC taşı",
+      "fee": "Ücret",
+      "arrives": "Gizli ZEC’inize gelecek",
+      "leftPrivate": "Gizli ZEC’inizden kalan",
+      "leftPublic": "Herkese açık ZEC’inizden kalan",
+      "piece": "{time} sonra",
+      "stays": "Orchard’da kalır, bir parça için çok küçük",
+      "willSee": "Herkesin göreceği",
+      "nothing": "Kimin ödediğini, kimin aldığını, tutarı veya mesaj olup olmadığını başka hiç kimse görmeyecek.",
+      "asksShield": "Adresiniz ve tutar görünecek. Korumaya alırken bu normaldir. Sonrasında ZEC gizlidir.",
+      "asksShop": "Mağazanın adresi ve tutar görünecek. Sizin adresiniz görünmeyecek.",
+      "asksPublic": "Adresiniz görünecek; tutar ve orada kalan paranız da görünecek. Bazı cüzdanlar bunu hiç sunmaz.",
+      "asksNow": "Herkes birinin bu tutarın tamamını taşıdığını görecek.",
+      "asksPieces": "Her parça görünecek, ama kime ait olduğu veya parçaların birbirine ait olduğu görünmeyecek.",
+      "confirm": "Gönder",
+      "anyway": "Yine de gönder"
+    },
+    "problems": {
+      "noAmount": "Bir tutar girin.",
+      "notEnough": "Orada o kadar paranız yok. Ücretle birlikte en fazla {most} ZEC ödeyebilirsiniz.",
+      "nothingThere": "Orada yeterli paranız yok, ücrete bile yetmiyor.",
+      "stillWaiting": "O ZEC hâlâ yolda. Önce ileri atlayın.",
+      "nothingToShield": "Korumaya alabileceğiniz herkese açık ZEC’iniz yok.",
+      "nothingToMove": "Taşıyabileceğiniz eski paranız yok.",
+      "tooSmallToSplit": "Bu, yuvarlak parçalar için çok az.",
+      "saplingClosed": "Ağ bunu reddediyor. Ben’in adresi zs1 ile başlıyor. Bu adres, gizli ZEC için eski bir yer olan ve yeni para kabul etmeyen Sapling’e ait. Ben’den u1 ile başlayan bir adres isteyin.",
+      "publicToPublic": "Bu cüzdan bunu sunmuyor, çünkü iki adres de tutar da görünürdü. Önce korumaya alın, sonra gizli ZEC’inizle ödeyin."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Bisikletçi",
+      "ben": "Ben",
+      "exchange": "Borsa"
+    },
+    "messages": {
+      "trip": "Gezimiz için",
+      "birthday": "İyi ki doğdun!",
+      "thanks": "Teşekkürler!"
+    },
+    "activity": {
+      "received": "Gelen: {name}",
+      "paid": "Ödeme: {name}",
+      "stolen": "Başka biri ödedi",
+      "shielded": "Korumaya alındı",
+      "moved": "Ironwood’a taşındı",
+      "atPrivate": "gizli adresinize",
+      "atPublic": "herkese açık adresinize",
+      "fee": "Ücret {amount}",
+      "pieceDone": "{amount} ZEC geldi",
+      "pieceLater": "{amount} ZEC, {time} sonra"
+    },
+    "record": {
+      "from": "Gönderen",
+      "to": "Alıcı",
+      "message": "Mesaj",
+      "fee": "Ücret",
+      "hidden": "gizli",
+      "hiddenMessage": "varsa gizli",
+      "none": "yok",
+      "yours": "Sizin",
+      "waiting": "Blok bekleniyor",
+      "ago": "{time} önce",
+      "details": "Daha fazla ayrıntı",
+      "block": "Blok",
+      "actions": "Eylemler",
+      "version": "Sürüm",
+      "expires": "Geçerli olduğu son blok",
+      "anchor": "Çapa bloğu",
+      "pools": "Havuzlar",
+      "empty": "Henüz bir şey yok. Bu liste cüzdanınızın var olduğunu bile göstermez.",
+      "note": "Bu listeyi herkes okuyabilir. Burada yalnızca bu alıştırmayla ilgili olanlar var.",
+      "mine": "Hangilerinin benim olduğunu göster",
+      "emptyPublic": "Henüz ödeme yok. Ama herkes, herkese açık adresinizdeki {amount} ZEC’i şimdiden görebilir."
+    },
+    "wait": {
+      "heading": "Ağın onaylaması bekleniyor",
+      "pieces": "Parçalarınız tek tek gönderiliyor",
+      "text": "Gerçek ağda bu yaklaşık {time} sürer.",
+      "longer": "Gerçek ağda bu yaklaşık {time} sürer. Bu alıştırma {skip} ileri atlar.",
+      "skip": "İleri atla"
+    },
+    "outcome": {
+      "solved": "Çözüldü",
+      "again": "Henüz değil",
+      "next": "Sonraki alıştırma",
+      "tryAgain": "Tekrar dene",
+      "tryFree": "Serbest oyunu dene",
+      "allSolved": "Sekizini de çözdünüz. Gerçek bir cüzdana hazır mısınız?",
+      "wallets": "Cüzdanları karşılaştır"
+    },
+    "list": {
+      "heading": "Tüm alıştırmalar",
+      "solved": "çözüldü",
+      "keep": "Çözdüklerimi bu tarayıcıda hatırla",
+      "keepNote": "Yalnızca çözülen alıştırmaları kaydeder. Kapatırsanız silinirler.",
+      "cantKeep": "Bu tarayıcı sayfanın bir şey kaydetmesine izin vermiyor."
+    },
+    "exercises": {
+      "receive": {
+        "title": "İlk ZEC’inizi alın",
+        "task": "Ana size 1 ZEC göndermek istiyor. Ona, paranın geldiğini başka kimsenin göremeyeceği adresi verin.",
+        "hint": "İki adresiniz var. Adları ne işe yaradıklarını söylüyor.",
+        "solved": "Artık 1 ZEC’iniz var. Diğer herkes yalnızca bir ödeme yapıldığını görür; kimin aldığını veya ne kadar olduğunu görmez.",
+        "more": "Zcash adresleri nasıl çalışır"
+      },
+      "shield": {
+        "title": "Borsadan gelen ZEC’i korumaya alın",
+        "task": "5 ZEC satın aldınız ve borsa bunları herkese açık adresinize gönderdi. Orada herkes görebilir. Onları gizli hale getirin.",
+        "hint": "ZEC’i herkese açıktan gizliye taşımaya korumaya alma denir.",
+        "solved": "ZEC’iniz artık gizli. Herkes 5 ZEC girdiğini gördü, ama bundan sonra gizli adreslere ne ödediğinizi başka kimse göremez.",
+        "more": "Korumalı Zcash, basit bir anlatımla"
+      },
+      "friend": {
+        "title": "Bir arkadaşınıza ödeyin",
+        "task": "Ana’ya bir gezideki payınız olan 2 ZEC’i ödeyin ve bir mesaj ekleyin. Bunu başka kimse anlayamamalı.",
+        "hint": "Gizli ve herkese açık ZEC’iniz var. Neyin görüneceği, hangisiyle ödediğinize bağlıdır.",
+        "solved": "2 ZEC ve mesajınız Ana’ya ulaştı. Diğer herkes yalnızca bir ödeme yapıldığını ve ücretin ne kadar olduğunu görür.",
+        "more": "Ödemenizi kimler görebilir?"
+      },
+      "shop": {
+        "title": "Bir mağazaya ödeyin",
+        "task": "İkinci el bir bisiklet 0,25 ZEC. Bisikletçinin yalnızca herkese açık bir adresi var; t1 ile başlayan bir adres. Bisikletin parasını ödeyin.",
+        "hint": "Göndermeden önce cüzdan size neyin görüneceğini söyler.",
+        "solved": "Herkes mağazanın adresine 0,25 ZEC geldiğini görebilir, ama sizden geldiğini veya ne kadar paranız kaldığını göremez.",
+        "more": "İşlemler hakkında daha fazlası"
+      },
+      "match": {
+        "title": "Eşleşen tutar",
+        "task": "Herkese açık 3,7 ZEC’inizi korumaya alın. Bir saat sonra bisikletçiye elektrikli bir bisiklet için 3,7 ZEC ödeyin. Sonra listeye bir yabancının gözüyle bakın.",
+        "hint": "Tutarları karşılaştırın. Biri giriyor ve aynısı çıkıyor.",
+        "marks": "Hangi ikisi birbirine ait? Onları seçin.",
+        "wrongPair": "O ikisi birbirine ait değil. Giren ve çıkan aynı tutarı arayın.",
+        "solved": "3,7 ZEC girdi ve 3,7 ZEC çıktı. Yani bir saat sonra bile herkes, bisikletçiye sizin herkese açık adresinizin ödediğini tahmin edebilir. Az önce koyduğunuz tutarın aynısını çıkarmayın.",
+        "more": "Tutarları ilişkilendirilebilirlik aracıyla kontrol edin"
+      },
+      "migrate": {
+        "title": "Eski paraları taşıyın",
+        "task": "Gizli ZEC için eski yer olan Orchard’da 3,701 ZEC’iniz var. Bunları yeni yer olan Ironwood’a, ne kadar paranız olduğunu kimsenin göremeyeceği şekilde taşıyın. Buna geçiş (migrating) de denir.",
+        "hint": "Birçok kişi 1 veya 0,5 ZEC gibi yuvarlak tutarlar taşır. Sizinkiler onların arasına gizlenebilir.",
+        "solved": "Yuvarlak parçalarınız farklı zamanlarda, başka insanların parçaları arasında gönderildi. Liste hangilerinin sizin olduğunu veya toplamlarının 3,7 ZEC ettiğini söylemez. Ne kadar çok kişi yuvarlak tutarlar taşırsa sizinkiler o kadar iyi gizlenir.",
+        "more": "Ironwood neyi değiştirdi"
+      },
+      "restore": {
+        "title": "Yeni bir telefon",
+        "task": "Eski telefonunuz yok artık, ama 24 kelimenizi yazmıştınız. Cüzdanınızı geri almak için son altısını girin.",
+        "hint": "Sıra önemlidir. Kâğıtta her kelimenin numarası yazıyor.",
+        "solved": "4 ZEC’iniz geri geldi. Kelimeler cüzdanınızın ta kendisidir. Tarih yalnızca aramaya nereden başlanacağını söyler; tarih olmadan arama daha uzun sürer.",
+        "more": "Bir tarihin bloğunu bulun"
+      },
+      "scam": {
+        "title": "“Destek” size yazıyor",
+        "task": "Bir sohbet grubunda soru sordunuz. Bir dakika sonra bu mesaj geliyor. Ne yaparsınız?",
+        "hint": "Birinin 24 kelimenizle neler yapabileceğini düşünün.",
+        "solved": "Doğru. 24 kelimeniz kimdeyse ZEC’iniz de ondadır. Bu yüzden yardım etmek isteyen hiç kimse onları asla istemez.",
+        "more": "ZEC’inizi nasıl güvende tutarsınız"
+      },
+      "free": {
+        "title": "Serbest oyun",
+        "task": "Görev yok, yanlış hamle de yok. İstediğinizi deneyin.",
+        "hint": "Bisikletçiye ödeyin, Ben’e ödeyin veya eski paralarınızı taşıyın ve nelerin göründüğünü karşılaştırın."
+      }
+    },
+    "why": {
+      "public": "1 ZEC herkese açık adresinize geldi, bu yüzden herkes adresi ve tutarı sonsuza dek görebilir. Ana’ya gizli adresinizi verin.",
+      "visible": "Herkes, herkese açık adresinizi, ne ödediğinizi ve orada ne kadar kaldığını görebilir. Gizli ZEC’inizle ödeyin.",
+      "amount": "Bu farklı bir tutardı. Göreve tekrar bakın.",
+      "noMessage": "Ödeme gizli, ama Ana bunun ne için olduğunu bilmiyor. Bir mesaj ekleyin.",
+      "otherAmount": "Gerçek hayatta bu daha iyi bir seçimdir, çünkü iki tutar eşleşmez. Burada, neyin ters gittiğini görmek için 3,7 ZEC ödeyin.",
+      "total": "Herkes birinin tek seferde 3,701 ZEC taşıdığını görebilir. Böyle alışılmadık bir tutar kolayca tanınır. Yuvarlak parçalar kullanın.",
+      "late": "4 ZEC’inizin yalnızca 1,5 kadarı burada, çünkü cüzdan yalnızca son aya baktı. Hiçbir şey kaybolmadı. Daha eski bir tarihle yeniden geri yükleyin.",
+      "sent": "Cüzdanınız boş. Kelimeleriniz kimdeyse sizin ZEC’inizle ödeme yapabilir ve bu, diğer herkese sıradan bir ödeme gibi görünür. Bunu kimse geri alamaz.",
+      "badge": "Cüzdanınız boş. Bir kimlik kartı hiçbir şeyi kanıtlamaz, çünkü herkes bir tane yapabilir. Yardım etmek isteyen hiç kimse kelimelerinizi asla istemez."
+    },
+    "restore": {
+      "paper": "Kâğıdınız",
+      "made": "Cüzdanın oluşturulması: Mart 2025",
+      "nextWord": "{number} numaralı kelimeyi seçin",
+      "notNext": "Bu, {number} numaralı kelime değil. Kâğıda bakın.",
+      "since": "Bu cüzdanı ne zaman oluşturdunuz?",
+      "march": "Mart 2025",
+      "lastMonth": "Geçen ay",
+      "unknown": "Hatırlamıyorum",
+      "restore": "Cüzdanı geri yükle",
+      "choose": "Önce bir tarih seçin.",
+      "never": "Bunlar alıştırma kelimeleri. Gerçek kelimelerinizi asla bir web sitesine yazmayın, bu siteye bile.",
+      "nothing": "Hiçbir şey. Geri yüklediğiniz bir cüzdan listeyi yalnızca okur. Ona hiçbir şey eklemez."
+    },
+    "chat": {
+      "from": "Zcash Destek",
+      "first": "Merhaba! Sorunuzu gördük. Cüzdanınızda bir sorun var ve ZEC’iniz risk altında.",
+      "second": "Bize 24 kelimenizi gönderin, sorunu çözelim.",
+      "asked": "Siz kimsiniz?",
+      "proof": "Ben resmî bir Zcash temsilcisiyim, numaram 48213. İşte kimlik kartım. Lütfen acele edin!",
+      "badge": "Resmî temsilci",
+      "words": "Kelimelerim: pebble, teapot, lantern …",
+      "blocked": "Bu kişiyi engellediniz.",
+      "reply": "Yanıtınız",
+      "send": "24 kelimemi gönder",
+      "ask": "Kim olduklarını sor",
+      "block": "Engelle",
+      "nothing": "Hiçbir şey. Sohbet mesajları burada asla görünmez."
     }
   }
 }

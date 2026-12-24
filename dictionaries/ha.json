@@ -93,6 +93,7 @@
     "Places to Spend ZEC": "Wuraren Kashe ZEC",
     "Podcast": "Fayilolin Sauti",
     "Post-Quantum Security": "Tsaron Bayan-Quantum",
+    "Practice Wallet": "Wallet ɗin koyo",
     "Privacy & networks": "Sirri da hanyoyin sadarwa",
     "Privacy Tools": "Kayan aikin kare sirri",
     "Private Community Treasury": "Taskar kuɗin al'umma ta sirri",
@@ -1562,6 +1563,7 @@
         "Developers": "Masu haɓakawa",
         "Brand": "Alamar kasuwanci",
         "Wallets": "Wallets",
+        "Practice Wallet": "Wallet ɗin koyo",
         "Sitemap": "Taswirar shafi",
         "Tutorials": "Koyarwa",
         "Bounties": "Kyaututtuka",
@@ -2216,6 +2218,273 @@
       "title": "Buɗe tushen",
       "bodyBefore": "Duk abin da ke nan jama'a ne. Kuna iya karantawa da kuma duba lambar shafin da kuma da'awar wannan shafin a cikin wuraren ajiyarmu akan",
       "bodyAfter": "Wannan bayani ya bayyana halin halin yanzu na shafin kuma an sabunta shi lokacin da wannan hali ya canza."
+    }
+  },
+  "practice": {
+    "title": "Wallet ɗin koyo",
+    "intro": "Ku gwada wallet ɗin Zcash da ZEC na koyo, ba na gaske ba. Bayan kowane mataki, za ku ga abin da ya canza muku, da abin da sauran mutane za su iya gani.",
+    "safe": "Babu abin da yake na gaske a nan. Babu maɓallai, kuma babu abin da yake fita daga burauzarku.",
+    "exerciseOf": "Atisaye na {number} cikin {total}",
+    "solvedOf": "An kammala {done} cikin {total}",
+    "hint": "Shawara",
+    "startOver": "Sake farawa",
+    "you": "Abin da kuke gani",
+    "everyone": "Abin da sauran mutane suke gani",
+    "pretend": "ZEC na koyo",
+    "back": "Koma baya",
+    "units": {
+      "decimal": ".",
+      "seconds": "sakan {n}",
+      "minutes": "minti {n}",
+      "hours": "awa {n}"
+    },
+    "balance": {
+      "private": "Na sirri",
+      "public": "Na bayyane",
+      "old": "Tsofaffin kuɗi a Orchard",
+      "waiting": "Yana kan hanya",
+      "empty": "Babu komai a wallet ɗinku."
+    },
+    "actions": {
+      "receive": "Karɓa",
+      "shield": "Kare",
+      "pay": "Biya",
+      "move": "Matsar",
+      "notNow": "Ba kwa buƙatar wannan yanzu."
+    },
+    "receive": {
+      "heading": "Wane adireshi za ku ba Ana?",
+      "private": "Adireshin sirri",
+      "public": "Adireshin bayyane",
+      "send": "Ba Ana shi",
+      "choose": "Ku zaɓi adireshi tukuna."
+    },
+    "pay": {
+      "heading": "Biya",
+      "to": "Zuwa ga",
+      "choosePerson": "Ku zaɓi wanda za ku biya.",
+      "amount": "Adadi a ZEC",
+      "message": "Saƙo",
+      "noMessage": "Babu saƙo",
+      "noRoom": "Adireshin bayyane ba shi da wurin saka saƙo.",
+      "from": "Biya daga",
+      "fromPrivate": "ZEC ɗinku na sirri",
+      "fromPublic": "ZEC ɗinku na bayyane",
+      "chooseFrom": "Ku zaɓi daga inda za ku biya.",
+      "review": "Duba"
+    },
+    "move": {
+      "heading": "Matsar da tsofaffin kuɗi zuwa Ironwood",
+      "now": "Gaba ɗaya a lokaci guda",
+      "nowNote": "Mu'amala ɗaya",
+      "pieces": "A adadi na gama-gari",
+      "piecesNote": "Sassa {count} a lokuta daban-daban, kusan {time} gaba ɗaya",
+      "choose": "Ku zaɓi yadda za ku matsar da su."
+    },
+    "review": {
+      "shield": "Kare {amount} ZEC",
+      "pay": "Biya {name} {amount} ZEC",
+      "move": "Matsar da {amount} ZEC",
+      "fee": "Kuɗin mu'amala",
+      "arrives": "Zai shiga ZEC ɗinku na sirri",
+      "leftPrivate": "Abin da ya rage a ZEC ɗinku na sirri",
+      "leftPublic": "Abin da ya rage a ZEC ɗinku na bayyane",
+      "piece": "Bayan {time}",
+      "stays": "Zai tsaya a Orchard, ya yi kaɗan ya zama sashi",
+      "willSee": "Abin da kowa zai gani",
+      "nothing": "Babu wani da zai ga wanda ya biya, wanda ya karɓa, nawa ne, ko akwai saƙo.",
+      "asksShield": "Adireshinku da adadin za su bayyana. Haka yake idan ana kare ZEC. Bayan haka, ZEC ɗin ya zama na sirri.",
+      "asksShop": "Adireshin shagon da adadin za su bayyana. Adireshinku ba zai bayyana ba.",
+      "asksPublic": "Adireshinku zai bayyana, haka ma adadin da abin da ya rage muku a can. Wasu wallets ba sa ba da wannan damar sam.",
+      "asksNow": "Kowa zai ga cewa wani yana matsar da duk wannan adadi.",
+      "asksPieces": "Kowane sashi zai bayyana, amma ba zai nuna na wane ne ba, ko cewa suna da alaƙa da juna.",
+      "confirm": "Aika",
+      "anyway": "Aika duk da haka"
+    },
+    "problems": {
+      "noAmount": "Ku shigar da adadi.",
+      "notEnough": "Ba ku da wannan adadi a can. Tare da kuɗin mu'amala, mafi yawan abin da za ku iya biya shi ne {most} ZEC.",
+      "nothingThere": "Abin da kuke da shi a can bai isa ba, ko kuɗin mu'amala ma.",
+      "stillWaiting": "Wannan ZEC yana kan hanya har yanzu. Ku fara tsallake lokaci.",
+      "nothingToShield": "Ba ku da ZEC na bayyane da za ku iya karewa.",
+      "nothingToMove": "Ba ku da tsofaffin kuɗi da za ku iya matsarwa.",
+      "tooSmallToSplit": "Wannan ya yi kaɗan a raba shi zuwa adadi na gama-gari.",
+      "saplingClosed": "Hanyar sadarwa ta ƙi wannan. Adireshin Ben yana farawa da zs1. Na Sapling ne, tsohon wurin ajiyar ZEC na sirri wanda ba ya karɓar sabon kuɗi. Ku nemi Ben ya ba ku adireshin da yake farawa da u1.",
+      "publicToPublic": "Wannan wallet ba ya ba da wannan damar, domin adiresoshin biyu da adadin duk za su bayyana. Ku fara kare ZEC ɗin, sannan ku biya daga ZEC ɗinku na sirri."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Shagon kekuna",
+      "ben": "Ben",
+      "exchange": "Dandalin musayar kuɗi"
+    },
+    "messages": {
+      "trip": "Don tafiyarmu",
+      "birthday": "Barka da ranar haihuwa!",
+      "thanks": "Na gode!"
+    },
+    "activity": {
+      "received": "An karɓa daga {name}",
+      "paid": "An biya {name}",
+      "stolen": "Wani ne ya biya",
+      "shielded": "An kare",
+      "moved": "An matsar zuwa Ironwood",
+      "atPrivate": "a adireshinku na sirri",
+      "atPublic": "a adireshinku na bayyane",
+      "fee": "Kuɗin mu'amala {amount}",
+      "pieceDone": "{amount} ZEC ya iso",
+      "pieceLater": "{amount} ZEC bayan {time}"
+    },
+    "record": {
+      "from": "Daga",
+      "to": "Zuwa",
+      "message": "Saƙo",
+      "fee": "Kuɗin mu'amala",
+      "hidden": "a ɓoye",
+      "hiddenMessage": "a ɓoye, idan akwai",
+      "none": "babu",
+      "yours": "Naku",
+      "waiting": "Ana jiran tubali",
+      "ago": "{time} da suka wuce",
+      "details": "Ƙarin bayani",
+      "block": "Tubali",
+      "actions": "Ayyuka",
+      "version": "Siga",
+      "expires": "Yana aiki har tubali",
+      "anchor": "Tubalin madogara",
+      "pools": "Pools",
+      "empty": "Babu komai tukuna. Wannan jerin ba ya ma nuna cewa wallet ɗinku yana nan.",
+      "note": "Kowa zai iya karanta wannan jerin. A nan yana ɗauke ne kawai da abin da ya shafi wannan atisaye.",
+      "mine": "Nuna waɗanne ne nawa",
+      "emptyPublic": "Babu biyan kuɗi tukuna. Amma kowa ya riga ya iya ganin {amount} ZEC da ke adireshinku na bayyane."
+    },
+    "wait": {
+      "heading": "Ana jiran tabbatarwar hanyar sadarwa",
+      "pieces": "Sassanku suna fita ɗaya bayan ɗaya",
+      "text": "A hanyar sadarwa ta gaske, wannan yana ɗaukar kusan {time}.",
+      "longer": "A hanyar sadarwa ta gaske, wannan yana ɗaukar kusan {time}. Wannan atisaye yana tsallake {skip}.",
+      "skip": "Tsallake lokaci"
+    },
+    "outcome": {
+      "solved": "Kun yi daidai",
+      "again": "Ba tukuna ba",
+      "next": "Atisaye na gaba",
+      "tryAgain": "Sake gwadawa",
+      "tryFree": "Shiga gwaji cikin 'yanci",
+      "allSolved": "Kun kammala duka takwas. Kun shirya wa wallet na gaske?",
+      "wallets": "Kwatanta wallets"
+    },
+    "list": {
+      "heading": "Duk atisaye",
+      "solved": "an kammala",
+      "keep": "Tuna abin da na kammala a wannan burauzar",
+      "keepNote": "Ana adana atisayen da aka kammala ne kawai. Idan kuka kashe, za a goge su.",
+      "cantKeep": "Wannan burauzar ba ta barin shafin ya adana komai."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Karɓi ZEC ɗinku na farko",
+        "task": "Ana tana son aika muku 1 ZEC. Ku ba ta adireshin da babu wani da zai iya ganin isowarsa.",
+        "hint": "Kuna da adireshi biyu. Sunayensu sun faɗi abin da suke yi.",
+        "solved": "Kuna da 1 ZEC. Sauran mutane suna gani ne kawai cewa an yi biyan kuɗi, ba wanda ya karɓa ko nawa ne ba.",
+        "more": "Yadda adiresoshin Zcash suke aiki"
+      },
+      "shield": {
+        "title": "Kare ZEC da ya fito daga dandalin musayar kuɗi",
+        "task": "Kun sayi 5 ZEC, kuma dandalin musayar kuɗi ya aika su zuwa adireshinku na bayyane. Kowa zai iya ganin su a can. Ku mai da su na sirri.",
+        "hint": "Matsar da ZEC daga na bayyane zuwa na sirri shi ake kira karewa.",
+        "solved": "ZEC ɗinku yanzu na sirri ne. Kowa ya ga 5 ZEC sun shiga, amma daga yanzu babu wani da zai iya ganin abin da kuke biya zuwa adiresoshin sirri.",
+        "more": "Bayanin Zcash mai kariya a sauƙaƙe"
+      },
+      "friend": {
+        "title": "Biya aboki",
+        "task": "Ku biya Ana 2 ZEC, kasonku na kuɗin tafiya, ku kuma ƙara saƙo. Bai kamata wani ya iya gane hakan ba.",
+        "hint": "Kuna da ZEC na sirri da na bayyane. Abin da zai bayyana ya danganta da wanda kuka biya da shi.",
+        "solved": "Ana ta sami 2 ZEC ɗinta da saƙonku. Sauran mutane suna gani ne kawai cewa an yi biyan kuɗi, da nawa ne kuɗin mu'amala.",
+        "more": "Wa zai iya ganin biyan kuɗinku?"
+      },
+      "shop": {
+        "title": "Biya shago",
+        "task": "Farashin keken da aka taɓa amfani da shi 0.25 ZEC ne. Shagon kekuna yana da adireshin bayyane kawai, wanda yake farawa da t1. Ku biya kuɗin keken.",
+        "hint": "Kafin ku aika, wallet ɗin zai gaya muku abin da zai bayyana.",
+        "solved": "Kowa zai iya ganin cewa adireshin shagon ya sami 0.25 ZEC, amma ba cewa daga gare ku ya fito ba, ko nawa ya rage muku.",
+        "more": "Ƙarin bayani game da mu'amaloli"
+      },
+      "match": {
+        "title": "Adadin da ya yi daidai",
+        "task": "Ku kare 3.7 ZEC ɗinku na bayyane. Bayan awa ɗaya, ku biya shagon kekuna 3.7 ZEC don keke mai lantarki. Sannan ku duba jerin kamar yadda baƙo zai duba.",
+        "hint": "Ku kwatanta adadin. Ɗaya yana shiga, kuma irinsa yana fita.",
+        "marks": "Waɗanne mu'amaloli biyu ne suke da alaƙa? Ku zaɓe su.",
+        "wrongPair": "Waɗannan biyun ba su da alaƙa. Ku nemi adadi iri ɗaya da ya shiga ya kuma fita.",
+        "solved": "3.7 ZEC ya shiga kuma 3.7 ZEC ya fita. Don haka kowa zai iya hasashen cewa adireshinku na bayyane ne ya biya shagon kekuna, ko bayan awa ɗaya. Kada ku fitar da daidai adadin da kuka shigar yanzu.",
+        "more": "Duba adadi da kayan aikin gano alaƙa"
+      },
+      "migrate": {
+        "title": "Matsar da tsofaffin kuɗi",
+        "task": "Kuna da 3.701 ZEC a Orchard, tsohon wurin ZEC na sirri. Ku matsar da su zuwa Ironwood, sabon wurin, ta yadda babu wanda zai ga nawa kuke da shi. Ana kuma kiran wannan ƙaura.",
+        "hint": "Mutane da yawa suna matsar da adadi na gama-gari kamar 1 ko 0.5 ZEC. Naku zai iya ɓuya a cikinsu.",
+        "solved": "Sassanku sun fita a lokuta daban-daban, a tsakanin sassan wasu mutane. Jerin ba ya faɗin waɗanne ne naku, ko cewa jimlarsu 3.7 ZEC ne. Yayin da mutane da yawa suke matsar da adadi na gama-gari, haka naku yake ƙara ɓuya.",
+        "more": "Abin da Ironwood ya canza"
+      },
+      "restore": {
+        "title": "Sabuwar waya",
+        "task": "Tsohuwar wayarku ba ta nan, amma kun rubuta kalmominku 24. Ku saka shida na ƙarshe don dawo da wallet ɗinku.",
+        "hint": "Tsarin yana da muhimmanci. Takardar tana nuna lambar kowace kalma.",
+        "solved": "4 ZEC ɗinku sun dawo. Kalmomin su ne wallet ɗinku. Kwanan watan yana faɗin inda za a fara nema ne kawai, don haka idan babu shi, neman yana ɗaukar lokaci mai tsawo.",
+        "more": "Nemo tubalin wata rana"
+      },
+      "scam": {
+        "title": "“Tallafi” ya rubuto muku",
+        "task": "Kun yi tambaya a wata ƙungiyar hira. Bayan minti ɗaya kun sami wannan saƙon. Me za ku yi?",
+        "hint": "Ku yi tunanin abin da wani zai iya yi da kalmominku 24.",
+        "solved": "Daidai. Duk wanda yake da kalmominku 24 yana da ZEC ɗinku, don haka wanda yake son taimako ba zai taɓa tambayar su ba.",
+        "more": "Yadda za ku kiyaye ZEC ɗinku"
+      },
+      "free": {
+        "title": "Gwaji cikin 'yanci",
+        "task": "Babu aiki, kuma babu mataki na kuskure. Ku gwada duk abin da kuke so.",
+        "hint": "Ku biya shagon kekuna, ku biya Ben, ko ku matsar da tsofaffin kuɗinku, sannan ku kwatanta abin da yake bayyana."
+      }
+    },
+    "why": {
+      "public": "1 ZEC ɗin ya isa adireshinku na bayyane, don haka kowa zai iya ganin adireshin da adadin har abada. Ku ba Ana adireshinku na sirri.",
+      "visible": "Kowa zai iya ganin adireshinku na bayyane, abin da kuka biya da abin da ya rage muku a can. Ku biya daga ZEC ɗinku na sirri.",
+      "amount": "Wannan adadi ne daban. Ku sake karanta aikin.",
+      "noMessage": "Biyan kuɗin na sirri ne, amma Ana ba ta san na mene ne ba. Ku ƙara saƙo.",
+      "otherAmount": "A rayuwa ta gaske wannan ne zaɓi mafi kyau, domin adadin biyun ba su yi daidai ba. A nan, ku biya 3.7 ZEC don ku ga inda matsalar take.",
+      "total": "Kowa zai iya ganin cewa wani ya matsar da 3.701 ZEC a lokaci guda. Irin wannan adadi na musamman yana da sauƙin ganewa. Ku yi amfani da adadi na gama-gari.",
+      "late": "1.5 ne kawai daga cikin 4 ZEC ɗinku yake nan, domin wallet ɗin ya duba watan da ya gabata kawai. Babu abin da ya ɓace. Ku sake dawo da shi da kwanan wata na baya.",
+      "sent": "Babu komai a wallet ɗinku. Duk wanda yake da kalmominku zai iya biya da ZEC ɗinku, kuma a idon sauran mutane yana kama da kowane biyan kuɗi. Babu wanda zai iya soke shi.",
+      "badge": "Babu komai a wallet ɗinku. Bajo ba ya tabbatar da komai, domin kowa zai iya yin ɗaya. Wanda yake son taimako ba zai taɓa tambayar kalmominku ba."
+    },
+    "restore": {
+      "paper": "Takardarku",
+      "made": "An ƙirƙiri wallet ɗin a Maris 2025",
+      "nextWord": "Ku zaɓi kalma ta {number}",
+      "notNext": "Wannan ba kalma ta {number} ba ce. Ku duba takardar.",
+      "since": "Yaushe kuka ƙirƙiri wannan wallet?",
+      "march": "Maris 2025",
+      "lastMonth": "Watan da ya gabata",
+      "unknown": "Ban tuna ba",
+      "restore": "Dawo da wallet",
+      "choose": "Ku zaɓi kwanan wata tukuna.",
+      "never": "Waɗannan kalmomin koyo ne. Kada ku taɓa rubuta na gaskenku a wani shafin yanar gizo, ko wannan ma.",
+      "nothing": "Babu komai. Wallet ɗin da kuke dawo da shi yana karanta jerin ne kawai. Ba ya ƙara komai a cikinsa."
+    },
+    "chat": {
+      "from": "Tallafin Zcash",
+      "first": "Sannu! Mun ga tambayarku. Akwai matsala a wallet ɗinku, kuma ZEC ɗinku yana cikin haɗari.",
+      "second": "Ku aiko mana da kalmominku 24, mu kuma za mu gyara.",
+      "asked": "Wane ne kai?",
+      "proof": "Ni wakilin Zcash ne na hukuma, lamba 48213. Ga bajo na. Don Allah ku yi sauri!",
+      "badge": "Wakili na hukuma",
+      "words": "Kalmomina su ne pebble, teapot, lantern …",
+      "blocked": "Kun toshe wannan mutumin.",
+      "reply": "Amsarku",
+      "send": "Aika kalmomina 24",
+      "ask": "Tambayi ko wane ne",
+      "block": "Toshe shi",
+      "nothing": "Babu komai. Saƙonnin hira ba sa taɓa bayyana a nan."
     }
   }
 }

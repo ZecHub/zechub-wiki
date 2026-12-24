@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "可使用 ZEC 的地点",
     "Podcast": "播客",
     "Post-Quantum Security": "后量子安全",
+    "Practice Wallet": "练习钱包",
     "Privacy & networks": "隐私与网络",
     "Privacy Tools": "隐私工具",
     "Private Community Treasury": "私密社区金库",
@@ -1326,6 +1327,7 @@
         "Developers": "开发者",
         "Brand": "品牌",
         "Wallets": "钱包",
+        "Practice Wallet": "练习钱包",
         "Sitemap": "网站地图",
         "Tutorials": "教程",
         "Bounties": "赏金",
@@ -2142,6 +2144,273 @@
       "title": "开源",
       "bodyBefore": "这里的所有内容均公开。您可以在我们的仓库中阅读并审计网站代码以及本页面声明，仓库位于",
       "bodyAfter": "。本声明描述网站当前的行为，并会在该行为发生变化时更新。"
+    }
+  },
+  "practice": {
+    "title": "练习钱包",
+    "intro": "用模拟 ZEC 体验一个 Zcash 钱包。每一步之后，你都能看到自己这边发生了什么变化，以及其他人能看到什么。",
+    "safe": "这里的一切都不是真的。没有密钥，也没有任何内容离开你的浏览器。",
+    "exerciseOf": "第 {number} 个练习，共 {total} 个",
+    "solvedOf": "已完成 {done} 个，共 {total} 个",
+    "hint": "提示",
+    "startOver": "重新开始",
+    "you": "你看到的",
+    "everyone": "其他人看到的",
+    "pretend": "模拟 ZEC",
+    "back": "返回",
+    "units": {
+      "decimal": ".",
+      "seconds": "{n} 秒",
+      "minutes": "{n} 分钟",
+      "hours": "{n} 小时"
+    },
+    "balance": {
+      "private": "私密",
+      "public": "公开",
+      "old": "Orchard 中的旧币",
+      "waiting": "正在路上",
+      "empty": "你的钱包是空的。"
+    },
+    "actions": {
+      "receive": "收款",
+      "shield": "屏蔽",
+      "pay": "付款",
+      "move": "转移",
+      "notNow": "现在不需要这个。"
+    },
+    "receive": {
+      "heading": "你把哪个地址给 Ana？",
+      "private": "私密地址",
+      "public": "公开地址",
+      "send": "给 Ana",
+      "choose": "请先选择一个地址。"
+    },
+    "pay": {
+      "heading": "付款",
+      "to": "收款人",
+      "choosePerson": "请选择付款给谁。",
+      "amount": "金额（ZEC）",
+      "message": "备注",
+      "noMessage": "不加备注",
+      "noRoom": "公开地址没有地方放备注。",
+      "from": "付款来源",
+      "fromPrivate": "你的私密 ZEC",
+      "fromPublic": "你的公开 ZEC",
+      "chooseFrom": "请选择用哪一种 ZEC 付款。",
+      "review": "检查"
+    },
+    "move": {
+      "heading": "将旧币转移到 Ironwood",
+      "now": "一次全部转移",
+      "nowNote": "一笔交易",
+      "pieces": "分成整齐的金额",
+      "piecesNote": "分 {count} 笔在不同时间转出，总共约 {time}",
+      "choose": "请选择转移方式。"
+    },
+    "review": {
+      "shield": "屏蔽 {amount} ZEC",
+      "pay": "付给 {name} {amount} ZEC",
+      "move": "转移 {amount} ZEC",
+      "fee": "手续费",
+      "arrives": "进入你的私密 ZEC",
+      "leftPrivate": "剩余的私密 ZEC",
+      "leftPublic": "剩余的公开 ZEC",
+      "piece": "{time}后",
+      "stays": "留在 Orchard，太少，不够单独一笔",
+      "willSee": "所有人会看到什么",
+      "nothing": "其他人都看不到谁付款、谁收款、金额多少，也看不到有没有备注。",
+      "asksShield": "你的地址和金额会显示出来。屏蔽时这很正常。之后这些 ZEC 就是私密的。",
+      "asksShop": "商店的地址和金额会显示出来，你的地址不会。",
+      "asksPublic": "你的地址会显示出来，金额和你在那里的余额也会。有些钱包根本不提供这种方式。",
+      "asksNow": "所有人都会看到有人转移了这整笔金额。",
+      "asksPieces": "每一笔都会显示出来，但看不出是谁的，也看不出它们是一起的。",
+      "confirm": "发送",
+      "anyway": "仍然发送"
+    },
+    "problems": {
+      "noAmount": "请输入金额。",
+      "notEnough": "你在那里没有这么多。算上手续费，你最多可以付 {most} ZEC。",
+      "nothingThere": "你在那里的 ZEC 不够，连手续费都不够付。",
+      "stillWaiting": "这些 ZEC 还在路上。请先快进。",
+      "nothingToShield": "你没有可以屏蔽的公开 ZEC。",
+      "nothingToMove": "你没有可以转移的旧币。",
+      "tooSmallToSplit": "金额太小，无法分成整齐的金额。",
+      "saplingClosed": "网络拒绝了这笔付款。Ben 的地址以 zs1 开头，属于 Sapling。那是存放私密 ZEC 的旧地方，已不再接收新的资金。请向 Ben 要一个以 u1 开头的地址。",
+      "publicToPublic": "这个钱包不提供这种方式，因为两个地址和金额都会显示出来。请先屏蔽，再用你的私密 ZEC 付款。"
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "自行车店",
+      "ben": "Ben",
+      "exchange": "交易所"
+    },
+    "messages": {
+      "trip": "我们旅行的钱",
+      "birthday": "生日快乐！",
+      "thanks": "谢谢！"
+    },
+    "activity": {
+      "received": "收到 {name} 的付款",
+      "paid": "付给 {name}",
+      "stolen": "由别人付出",
+      "shielded": "已屏蔽",
+      "moved": "已转移到 Ironwood",
+      "atPrivate": "到你的私密地址",
+      "atPublic": "到你的公开地址",
+      "fee": "手续费 {amount}",
+      "pieceDone": "{amount} ZEC 已到账",
+      "pieceLater": "{amount} ZEC，{time}后"
+    },
+    "record": {
+      "from": "付款方",
+      "to": "收款方",
+      "message": "备注",
+      "fee": "手续费",
+      "hidden": "隐藏",
+      "hiddenMessage": "隐藏（如果有）",
+      "none": "无",
+      "yours": "你的",
+      "waiting": "等待区块",
+      "ago": "{time}前",
+      "details": "更多详情",
+      "block": "区块",
+      "actions": "动作",
+      "version": "版本",
+      "expires": "有效至区块",
+      "anchor": "锚定区块",
+      "pools": "池",
+      "empty": "还没有任何记录。这份列表甚至不会显示你的钱包存在。",
+      "note": "任何人都能查看这份列表。这里只包含与本练习有关的内容。",
+      "mine": "显示哪些是我的",
+      "emptyPublic": "还没有付款。但所有人已经能看到你公开地址上的 {amount} ZEC。"
+    },
+    "wait": {
+      "heading": "等待网络确认",
+      "pieces": "你的款项正在一笔一笔转出",
+      "text": "在真实网络上，这大约需要 {time}。",
+      "longer": "在真实网络上，这大约需要 {time}。本练习会快进 {skip}。",
+      "skip": "快进"
+    },
+    "outcome": {
+      "solved": "完成了",
+      "again": "还没成功",
+      "next": "下一个练习",
+      "tryAgain": "再试一次",
+      "tryFree": "试试自由练习",
+      "allSolved": "八个练习你都完成了。准备好使用真正的钱包了吗？",
+      "wallets": "比较钱包"
+    },
+    "list": {
+      "heading": "全部练习",
+      "solved": "已完成",
+      "keep": "在此浏览器中记住我完成的练习",
+      "keepNote": "只保存已完成的练习。关闭后，这些记录会被删除。",
+      "cantKeep": "此浏览器不允许页面保存任何内容。"
+    },
+    "exercises": {
+      "receive": {
+        "title": "收到你的第一笔 ZEC",
+        "task": "Ana 想给你发送 1 ZEC。请给她一个地址，让其他人都看不到这笔钱到账。",
+        "hint": "你有两个地址。名称就说明了它们的作用。",
+        "solved": "你有了 1 ZEC。其他人只能看到发生了一笔付款，看不到谁收了款，也看不到金额。",
+        "more": "Zcash 地址如何运作"
+      },
+      "shield": {
+        "title": "屏蔽来自交易所的 ZEC",
+        "task": "你买了 5 ZEC，交易所把它们发到了你的公开地址。在那里所有人都能看到。把它们变成私密的吧。",
+        "hint": "把 ZEC 从公开变为私密，叫作屏蔽。",
+        "solved": "你的 ZEC 现在是私密的了。所有人都看到有 5 ZEC 进入，但从现在起，你向私密地址付了多少，其他人都看不到。",
+        "more": "屏蔽的 Zcash，简单说明"
+      },
+      "friend": {
+        "title": "付款给朋友",
+        "task": "付给 Ana 2 ZEC，这是旅行费用中你的那一份，并附上备注。不能让其他人看出来。",
+        "hint": "你有私密 ZEC 和公开 ZEC。会显示什么，取决于你用哪一种付款。",
+        "solved": "Ana 收到了 2 ZEC 和你的备注。其他人只能看到发生了一笔付款，以及手续费是多少。",
+        "more": "谁能看到你的付款？"
+      },
+      "shop": {
+        "title": "付款给商店",
+        "task": "一辆二手自行车要 0.25 ZEC。自行车店只有一个公开地址，以 t1 开头。请付款买下这辆车。",
+        "hint": "发送之前，钱包会告诉你哪些信息会显示出来。",
+        "solved": "所有人都能看到商店的地址收到了 0.25 ZEC，但看不到是你付的，也看不到你还剩多少。",
+        "more": "进一步了解交易"
+      },
+      "match": {
+        "title": "相同的金额",
+        "task": "把你公开的 3.7 ZEC 屏蔽起来。一小时后，付给自行车店 3.7 ZEC，买一辆电动自行车。然后像陌生人那样看看这份列表。",
+        "hint": "比较一下金额。一笔进去，同样金额的一笔出来。",
+        "marks": "哪两笔交易是相关的？请选出来。",
+        "wrongPair": "这两笔没有关系。请找出进去和出来金额相同的两笔。",
+        "solved": "3.7 ZEC 进去，3.7 ZEC 出来。所以就算隔了一小时，任何人都能猜到是你的公开地址付款给了自行车店。不要取出和刚刚放进去的一模一样的金额。",
+        "more": "用关联性工具检查金额"
+      },
+      "migrate": {
+        "title": "转移旧币",
+        "task": "你在 Orchard 中有 3.701 ZEC，那是存放私密 ZEC 的旧地方。把它们转移到新的地方 Ironwood，并且不让任何人看出你有多少。这也叫迁移。",
+        "hint": "很多人会转移 1 或 0.5 ZEC 这样整齐的金额。你的金额可以藏在其中。",
+        "solved": "你那些整齐的金额在不同时间转出，夹在其他人的款项之间。列表不会说明哪些是你的，也不会说明它们加起来是 3.7 ZEC。转移整齐金额的人越多，你的就藏得越好。",
+        "more": "Ironwood 带来了哪些变化"
+      },
+      "restore": {
+        "title": "新手机",
+        "task": "旧手机不在了，但你记下了自己的 24 个词。输入最后六个，找回你的钱包。",
+        "hint": "顺序很重要。纸上标明了每个词的编号。",
+        "solved": "你的 4 ZEC 回来了。这些词就是你的钱包。日期只说明从哪里开始查找，所以没有日期，查找就会更久。",
+        "more": "查找某个日期对应的区块"
+      },
+      "scam": {
+        "title": "“客服”给你发来消息",
+        "task": "你在聊天群里问了一个问题。一分钟后你收到了这条消息。你会怎么做？",
+        "hint": "想一想，别人拿到你的 24 个词能做什么。",
+        "solved": "没错。谁有你的 24 个词，谁就有你的 ZEC，所以真心想帮忙的人绝不会向你索要它们。",
+        "more": "如何保管好你的 ZEC"
+      },
+      "free": {
+        "title": "自由练习",
+        "task": "没有任务，也没有错误的操作。想试什么就试什么。",
+        "hint": "付款给自行车店，付款给 Ben，或者转移你的旧币，然后比较会显示什么。"
+      }
+    },
+    "why": {
+      "public": "这 1 ZEC 到了你的公开地址，所以所有人永远都能看到这个地址和金额。请把你的私密地址给 Ana。",
+      "visible": "所有人都能看到你的公开地址、你付了多少，以及那里还剩多少。请用你的私密 ZEC 付款。",
+      "amount": "金额不对。请再看一下任务。",
+      "noMessage": "付款是私密的，但 Ana 不知道这是什么钱。请加上备注。",
+      "otherAmount": "在现实中这是更好的选择，因为两个金额不一样。但在这里，请付 3.7 ZEC，看看会出什么问题。",
+      "total": "所有人都能看到有人一次转移了 3.701 ZEC。这样不寻常的金额很容易认出来。请使用整齐的金额。",
+      "late": "你的 4 ZEC 中只有 1.5 在这里，因为钱包只查找了最近一个月。什么都没有丢。请用更早的日期再恢复一次。",
+      "sent": "你的钱包空了。谁有你的词，谁就能用你的 ZEC 付款，而在其他人看来，这和普通付款没有区别。没有人能撤销它。",
+      "badge": "你的钱包空了。徽章证明不了什么，因为任何人都能做一个。真心想帮忙的人绝不会索要你的词。"
+    },
+    "restore": {
+      "paper": "你的纸条",
+      "made": "钱包创建于 2025 年 3 月",
+      "nextWord": "请选择第 {number} 个词",
+      "notNext": "这不是第 {number} 个词。请看纸条。",
+      "since": "你是什么时候创建这个钱包的？",
+      "march": "2025 年 3 月",
+      "lastMonth": "上个月",
+      "unknown": "我不记得了",
+      "restore": "恢复钱包",
+      "choose": "请先选择一个日期。",
+      "never": "这些是练习用的词。绝不要在任何网站上输入你真正的词，包括这个网站。",
+      "nothing": "什么都没有。恢复钱包时只会读取列表，不会往里面添加任何内容。"
+    },
+    "chat": {
+      "from": "Zcash 客服",
+      "first": "你好！我们看到了你的问题。你的钱包出了问题，你的 ZEC 有风险。",
+      "second": "把你的 24 个词发给我们，我们来修复。",
+      "asked": "你是谁？",
+      "proof": "我是 Zcash 官方客服，编号 48213。这是我的徽章。请快一点！",
+      "badge": "官方客服",
+      "words": "我的词是 pebble、teapot、lantern……",
+      "blocked": "你已拉黑此人。",
+      "reply": "你的回复",
+      "send": "发送我的 24 个词",
+      "ask": "问对方是谁",
+      "block": "拉黑对方",
+      "nothing": "什么都没有。聊天消息绝不会出现在这里。"
     }
   }
 }

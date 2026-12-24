@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Tempat Membelanjakan ZEC",
     "Podcast": "Podcast",
     "Post-Quantum Security": "Keamanan Pascakuantum",
+    "Practice Wallet": "Dompet Latihan",
     "Privacy & networks": "Privasi & jaringan",
     "Privacy Tools": "Tools Privasi",
     "Private Community Treasury": "Treasury Privat Komunitas",
@@ -1326,6 +1327,7 @@
         "Developers": "Developer",
         "Brand": "Brand",
         "Wallets": "Dompet",
+        "Practice Wallet": "Dompet Latihan",
         "Sitemap": "Sitemap",
         "Tutorials": "Tutorial",
         "Bounties": "Bounty",
@@ -2142,6 +2144,273 @@
       "title": "Open source",
       "bodyBefore": "Semua yang ada di sini bersifat publik. Anda dapat membaca dan mengaudit kode situs serta klaim pada halaman ini di repositori kami di",
       "bodyAfter": ". Pernyataan ini menjelaskan perilaku situs saat ini dan diperbarui ketika perilaku tersebut berubah."
+    }
+  },
+  "practice": {
+    "title": "Dompet Latihan",
+    "intro": "Cobalah dompet Zcash dengan ZEC pura-pura. Setelah setiap langkah, Anda melihat apa yang berubah bagi Anda dan apa yang dapat dilihat semua orang lain.",
+    "safe": "Tidak ada yang nyata di sini. Tidak ada kunci, dan tidak ada yang keluar dari browser Anda.",
+    "exerciseOf": "Latihan {number} dari {total}",
+    "solvedOf": "{done} dari {total} selesai",
+    "hint": "Petunjuk",
+    "startOver": "Mulai dari awal",
+    "you": "Yang Anda lihat",
+    "everyone": "Yang dilihat semua orang lain",
+    "pretend": "ZEC pura-pura",
+    "back": "Kembali",
+    "units": {
+      "decimal": ",",
+      "seconds": "{n} dtk",
+      "minutes": "{n} mnt",
+      "hours": "{n} jam"
+    },
+    "balance": {
+      "private": "Privat",
+      "public": "Publik",
+      "old": "Koin lama di Orchard",
+      "waiting": "Dalam perjalanan",
+      "empty": "Dompet Anda kosong."
+    },
+    "actions": {
+      "receive": "Terima",
+      "shield": "Lindungi",
+      "pay": "Bayar",
+      "move": "Pindahkan",
+      "notNow": "Anda tidak memerlukannya sekarang."
+    },
+    "receive": {
+      "heading": "Alamat mana yang Anda berikan kepada Ana?",
+      "private": "Alamat privat",
+      "public": "Alamat publik",
+      "send": "Berikan kepada Ana",
+      "choose": "Pilih alamat terlebih dahulu."
+    },
+    "pay": {
+      "heading": "Bayar",
+      "to": "Kepada",
+      "choosePerson": "Pilih siapa yang akan dibayar.",
+      "amount": "Jumlah dalam ZEC",
+      "message": "Pesan",
+      "noMessage": "Tanpa pesan",
+      "noRoom": "Alamat publik tidak punya tempat untuk pesan.",
+      "from": "Bayar dari",
+      "fromPrivate": "ZEC privat Anda",
+      "fromPublic": "ZEC publik Anda",
+      "chooseFrom": "Pilih sumber pembayaran.",
+      "review": "Tinjau"
+    },
+    "move": {
+      "heading": "Pindahkan koin lama ke Ironwood",
+      "now": "Sekaligus",
+      "nowNote": "Satu transaksi",
+      "pieces": "Dalam potongan bulat",
+      "piecesNote": "{count} potongan pada waktu berbeda, total sekitar {time}",
+      "choose": "Pilih cara memindahkannya."
+    },
+    "review": {
+      "shield": "Lindungi {amount} ZEC",
+      "pay": "Bayar {name}: {amount} ZEC",
+      "move": "Pindahkan {amount} ZEC",
+      "fee": "Biaya",
+      "arrives": "Masuk ke ZEC privat Anda",
+      "leftPrivate": "Sisa ZEC privat Anda",
+      "leftPublic": "Sisa ZEC publik Anda",
+      "piece": "Dalam {time}",
+      "stays": "Tetap di Orchard, terlalu kecil untuk satu potongan",
+      "willSee": "Yang akan dilihat semua orang",
+      "nothing": "Tidak ada orang lain yang akan melihat siapa yang membayar, siapa yang menerima, berapa jumlahnya, atau apakah ada pesan.",
+      "asksShield": "Alamat Anda dan jumlahnya akan terlihat. Itu wajar saat melindungi ZEC. Setelah itu ZEC menjadi privat.",
+      "asksShop": "Alamat toko dan jumlahnya akan terlihat. Alamat Anda tidak.",
+      "asksPublic": "Alamat Anda akan terlihat, begitu juga jumlahnya dan sisa ZEC Anda di sana. Beberapa dompet sama sekali tidak menawarkan ini.",
+      "asksNow": "Semua orang akan melihat bahwa seseorang memindahkan seluruh jumlah ini.",
+      "asksPieces": "Setiap potongan akan terlihat, tetapi tidak terlihat milik siapa atau bahwa potongan-potongan itu saling berkaitan.",
+      "confirm": "Kirim",
+      "anyway": "Tetap kirim"
+    },
+    "problems": {
+      "noAmount": "Masukkan jumlah.",
+      "notEnough": "Anda tidak punya sebanyak itu di sana. Dengan biaya, Anda dapat membayar paling banyak {most} ZEC.",
+      "nothingThere": "ZEC Anda di sana tidak cukup, bahkan untuk biayanya.",
+      "stillWaiting": "ZEC itu masih dalam perjalanan. Majukan waktu terlebih dahulu.",
+      "nothingToShield": "Anda tidak punya ZEC publik yang bisa dilindungi.",
+      "nothingToMove": "Anda tidak punya koin lama yang bisa dipindahkan.",
+      "tooSmallToSplit": "Itu terlalu sedikit untuk potongan bulat.",
+      "saplingClosed": "Jaringan menolak ini. Alamat Ben diawali dengan zs1. Alamat itu milik Sapling, tempat lama untuk ZEC privat yang tidak lagi menerima uang baru. Mintalah kepada Ben alamat yang diawali dengan u1.",
+      "publicToPublic": "Dompet ini tidak menawarkan hal itu, karena kedua alamat dan jumlahnya akan terlihat. Lindungi dahulu, lalu bayar dari ZEC privat Anda."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Toko sepeda",
+      "ben": "Ben",
+      "exchange": "Exchange"
+    },
+    "messages": {
+      "trip": "Untuk perjalanan kita",
+      "birthday": "Selamat ulang tahun!",
+      "thanks": "Terima kasih!"
+    },
+    "activity": {
+      "received": "Diterima dari {name}",
+      "paid": "Dibayar ke {name}",
+      "stolen": "Dibayar oleh orang lain",
+      "shielded": "Dilindungi",
+      "moved": "Dipindahkan ke Ironwood",
+      "atPrivate": "di alamat privat Anda",
+      "atPublic": "di alamat publik Anda",
+      "fee": "Biaya {amount}",
+      "pieceDone": "{amount} ZEC tiba",
+      "pieceLater": "{amount} ZEC dalam {time}"
+    },
+    "record": {
+      "from": "Dari",
+      "to": "Kepada",
+      "message": "Pesan",
+      "fee": "Biaya",
+      "hidden": "tersembunyi",
+      "hiddenMessage": "tersembunyi, jika ada",
+      "none": "tidak ada",
+      "yours": "Milik Anda",
+      "waiting": "Menunggu blok",
+      "ago": "{time} yang lalu",
+      "details": "Detail lainnya",
+      "block": "Blok",
+      "actions": "Tindakan",
+      "version": "Versi",
+      "expires": "Berlaku sampai blok",
+      "anchor": "Blok jangkar",
+      "pools": "Pool",
+      "empty": "Belum ada apa-apa. Daftar ini bahkan tidak menunjukkan bahwa dompet Anda ada.",
+      "note": "Siapa pun dapat membaca daftar ini. Di sini hanya ada yang terkait dengan latihan ini.",
+      "mine": "Tunjukkan mana yang milik saya",
+      "emptyPublic": "Belum ada pembayaran. Tetapi semua orang sudah dapat melihat {amount} ZEC di alamat publik Anda."
+    },
+    "wait": {
+      "heading": "Menunggu konfirmasi jaringan",
+      "pieces": "Potongan Anda dikirim satu per satu",
+      "text": "Di jaringan sebenarnya, ini memakan waktu sekitar {time}.",
+      "longer": "Di jaringan sebenarnya, ini memakan waktu sekitar {time}. Latihan ini melompat maju {skip}.",
+      "skip": "Majukan waktu"
+    },
+    "outcome": {
+      "solved": "Selesai",
+      "again": "Belum tepat",
+      "next": "Latihan berikutnya",
+      "tryAgain": "Coba lagi",
+      "tryFree": "Coba main bebas",
+      "allSolved": "Anda menyelesaikan kedelapan latihan. Siap untuk dompet sungguhan?",
+      "wallets": "Bandingkan dompet"
+    },
+    "list": {
+      "heading": "Semua latihan",
+      "solved": "selesai",
+      "keep": "Ingat yang sudah saya selesaikan di browser ini",
+      "keepNote": "Hanya menyimpan latihan yang selesai. Jika dimatikan, semuanya dihapus.",
+      "cantKeep": "Browser ini tidak mengizinkan halaman menyimpan apa pun."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Dapatkan ZEC pertama Anda",
+        "task": "Ana ingin mengirim 1 ZEC kepada Anda. Berikan alamat yang membuat orang lain tidak bisa melihat ZEC itu tiba.",
+        "hint": "Anda punya dua alamat. Namanya menjelaskan fungsinya.",
+        "solved": "Anda punya 1 ZEC. Semua orang lain hanya melihat bahwa ada pembayaran, bukan siapa penerimanya atau berapa jumlahnya.",
+        "more": "Cara kerja alamat Zcash"
+      },
+      "shield": {
+        "title": "Lindungi ZEC dari exchange",
+        "task": "Anda membeli 5 ZEC, dan exchange mengirimkannya ke alamat publik Anda. Semua orang dapat melihatnya di sana. Jadikan privat.",
+        "hint": "Memindahkan ZEC dari publik ke privat disebut melindungi (shielding).",
+        "solved": "ZEC Anda sekarang privat. Semua orang melihat 5 ZEC masuk, tetapi mulai sekarang orang lain tidak dapat melihat apa yang Anda bayarkan ke alamat privat.",
+        "more": "Zcash terlindungi, dijelaskan dengan sederhana"
+      },
+      "friend": {
+        "title": "Bayar seorang teman",
+        "task": "Bayar Ana 2 ZEC, bagian Anda untuk sebuah perjalanan, dan tambahkan pesan. Orang lain tidak boleh bisa mengetahuinya.",
+        "hint": "Anda punya ZEC privat dan publik. Apa yang terlihat bergantung pada mana yang Anda pakai untuk membayar.",
+        "solved": "Ana sudah menerima 2 ZEC dan pesan Anda. Semua orang lain hanya melihat bahwa ada pembayaran dan berapa biayanya.",
+        "more": "Siapa yang dapat melihat pembayaran Anda?"
+      },
+      "shop": {
+        "title": "Bayar sebuah toko",
+        "task": "Sebuah sepeda bekas berharga 0,25 ZEC. Toko sepeda itu hanya punya alamat publik, yang diawali dengan t1. Bayarlah sepedanya.",
+        "hint": "Sebelum Anda mengirim, dompet memberi tahu apa yang akan terlihat.",
+        "solved": "Semua orang dapat melihat bahwa alamat toko menerima 0,25 ZEC, tetapi tidak bahwa itu berasal dari Anda, atau berapa sisa ZEC Anda.",
+        "more": "Selengkapnya tentang transaksi"
+      },
+      "match": {
+        "title": "Jumlah yang cocok",
+        "task": "Lindungi 3,7 ZEC publik Anda. Satu jam kemudian, bayar toko sepeda 3,7 ZEC untuk sepeda listrik. Lalu lihat daftar itu seperti orang asing melihatnya.",
+        "hint": "Bandingkan jumlahnya. Satu masuk, dan jumlah yang sama keluar.",
+        "marks": "Dua transaksi mana yang saling berkaitan? Pilih keduanya.",
+        "wrongPair": "Keduanya tidak saling berkaitan. Cari jumlah yang sama yang masuk dan keluar.",
+        "solved": "3,7 ZEC masuk dan 3,7 ZEC keluar. Jadi siapa pun dapat menebak bahwa alamat publik Anda membayar toko sepeda, bahkan satu jam kemudian. Jangan keluarkan jumlah yang sama dengan yang baru saja Anda masukkan.",
+        "more": "Periksa jumlah dengan alat keterkaitan"
+      },
+      "migrate": {
+        "title": "Pindahkan koin lama",
+        "task": "Anda punya 3,701 ZEC di Orchard, tempat lama untuk ZEC privat. Pindahkan ke Ironwood, tempat yang baru, sehingga tidak ada yang dapat melihat berapa banyak yang Anda punya. Ini juga disebut migrasi.",
+        "hint": "Banyak orang memindahkan jumlah bulat seperti 1 atau 0,5 ZEC. Milik Anda bisa bersembunyi di antaranya.",
+        "solved": "Potongan bulat Anda dikirim pada waktu yang berbeda, di antara potongan orang lain. Daftar itu tidak menyebutkan mana yang milik Anda, atau bahwa jumlahnya 3,7 ZEC. Makin banyak orang memindahkan jumlah bulat, makin baik milik Anda tersembunyi.",
+        "more": "Apa yang diubah Ironwood"
+      },
+      "restore": {
+        "title": "Ponsel baru",
+        "task": "Ponsel lama Anda hilang, tetapi Anda mencatat 24 kata Anda. Masukkan enam kata terakhir untuk mendapatkan kembali dompet Anda.",
+        "hint": "Urutannya penting. Kertas itu menunjukkan nomor setiap kata.",
+        "solved": "4 ZEC Anda sudah kembali. Kata-kata itu adalah dompet Anda. Tanggal hanya memberi tahu dari mana pencarian dimulai, jadi tanpa tanggal pencarian lebih lama.",
+        "more": "Temukan blok untuk suatu tanggal"
+      },
+      "scam": {
+        "title": "“Dukungan” menulis kepada Anda",
+        "task": "Anda bertanya di sebuah grup chat. Satu menit kemudian Anda menerima pesan ini. Apa yang Anda lakukan?",
+        "hint": "Pikirkan apa yang bisa dilakukan seseorang dengan 24 kata Anda.",
+        "solved": "Benar. Siapa pun yang memiliki 24 kata Anda memiliki ZEC Anda, jadi orang yang ingin membantu tidak akan pernah memintanya.",
+        "more": "Cara menjaga ZEC Anda tetap aman"
+      },
+      "free": {
+        "title": "Main bebas",
+        "task": "Tidak ada tugas dan tidak ada langkah yang salah. Cobalah apa saja.",
+        "hint": "Bayar toko sepeda, bayar Ben, atau pindahkan koin lama Anda, lalu bandingkan apa yang terlihat."
+      }
+    },
+    "why": {
+      "public": "1 ZEC itu tiba di alamat publik Anda, jadi semua orang dapat melihat alamat dan jumlahnya, selamanya. Berikan alamat privat Anda kepada Ana.",
+      "visible": "Semua orang dapat melihat alamat publik Anda, apa yang Anda bayar, dan sisa ZEC Anda di sana. Bayarlah dari ZEC privat Anda.",
+      "amount": "Jumlahnya berbeda. Lihat lagi tugasnya.",
+      "noMessage": "Pembayarannya privat, tetapi Ana tidak tahu untuk apa. Tambahkan pesan.",
+      "otherAmount": "Dalam kehidupan nyata itu pilihan yang lebih baik, karena kedua jumlahnya tidak cocok. Di sini, bayarlah 3,7 ZEC untuk melihat apa yang salah.",
+      "total": "Semua orang dapat melihat bahwa seseorang memindahkan 3,701 ZEC sekaligus. Jumlah yang tidak biasa seperti itu mudah dikenali. Gunakan potongan bulat.",
+      "late": "Hanya 1,5 dari 4 ZEC Anda yang ada di sini, karena dompet hanya mencari di bulan terakhir. Tidak ada yang hilang. Pulihkan lagi dengan tanggal yang lebih awal.",
+      "sent": "Dompet Anda kosong. Siapa pun yang memiliki kata-kata Anda dapat membayar dengan ZEC Anda, dan bagi semua orang lain itu tampak seperti pembayaran biasa. Tidak ada yang bisa membatalkannya.",
+      "badge": "Dompet Anda kosong. Kartu identitas tidak membuktikan apa pun, karena siapa saja bisa membuatnya. Orang yang ingin membantu tidak akan pernah meminta kata-kata Anda."
+    },
+    "restore": {
+      "paper": "Kertas Anda",
+      "made": "Dompet dibuat pada Maret 2025",
+      "nextWord": "Pilih kata ke-{number}",
+      "notNext": "Itu bukan kata ke-{number}. Lihat kertasnya.",
+      "since": "Kapan Anda membuat dompet ini?",
+      "march": "Maret 2025",
+      "lastMonth": "Bulan lalu",
+      "unknown": "Saya tidak ingat",
+      "restore": "Pulihkan dompet",
+      "choose": "Pilih tanggal terlebih dahulu.",
+      "never": "Ini kata-kata latihan. Jangan pernah mengetik kata-kata asli Anda di situs web, termasuk situs ini.",
+      "nothing": "Tidak ada. Dompet yang Anda pulihkan hanya membaca daftar ini. Dompet itu tidak menambahkan apa pun."
+    },
+    "chat": {
+      "from": "Dukungan Zcash",
+      "first": "Halo! Kami melihat pertanyaan Anda. Ada masalah dengan dompet Anda, dan ZEC Anda terancam.",
+      "second": "Kirimkan 24 kata Anda dan kami akan memperbaikinya.",
+      "asked": "Anda siapa?",
+      "proof": "Saya petugas resmi Zcash, nomor 48213. Ini kartu identitas saya. Tolong cepat!",
+      "badge": "Petugas resmi",
+      "words": "Kata-kata saya adalah pebble, teapot, lantern …",
+      "blocked": "Anda memblokir orang ini.",
+      "reply": "Jawaban Anda",
+      "send": "Kirim 24 kata saya",
+      "ask": "Tanyakan siapa mereka",
+      "block": "Blokir",
+      "nothing": "Tidak ada. Pesan chat tidak pernah muncul di sini."
     }
   }
 }

@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Ebe ị ga-emefu ZEC",
     "Podcast": "Pọdkast",
     "Post-Quantum Security": "Nchekwa Mgbe Kwamantọ Gasịrị",
+    "Practice Wallet": "Akpa ego mmụta",
     "Privacy & networks": "Nzuzo na netwọk",
     "Privacy Tools": "Ngwaọrụ Nzuzo",
     "Private Community Treasury": "Ụlọ Akụ nke Onwe Onye",
@@ -1326,6 +1327,7 @@
         "Developers": "Ndị mmepe",
         "Brand": "Akara",
         "Wallets": "Akpa ego",
+        "Practice Wallet": "Akpa ego mmụta",
         "Sitemap": "Site map",
         "Tutorials": "Nkuzi",
         "Bounties": "Ihe nrite",
@@ -2142,6 +2144,273 @@
       "title": "Isi mmalite emeghe",
       "bodyBefore": "Ihe niile dị ebe a bụ ọha. Ị nwere ike ịgụ ma nyochaa koodu saịtị ahụ na nkwupụta nke ibe a na ebe nchekwa anyị na",
       "bodyAfter": "Nkwupụta a na-akọwa omume saịtị ahụ ugbu a ma na-emelite mgbe omume ahụ gbanwere."
+    }
+  },
+  "practice": {
+    "title": "Akpa ego mmụta",
+    "intro": "Jiri ZEC mmụta, nke na-abụghị eziokwu, nwalee akpa ego Zcash. Mgbe nzọụkwụ ọ bụla gasịrị, ị ga-ahụ ihe gbanwere n'akụkụ gị, na ihe ndị ọzọ niile nwere ike ịhụ.",
+    "safe": "Ọ dịghị ihe dị ebe a bụ nke eziokwu. Enweghị igodo, ọ dịghịkwa ihe na-apụ n'ihe nchọgharị gị.",
+    "exerciseOf": "Ihe omume {number} n'ime {total}",
+    "solvedOf": "Emechara {done} n'ime {total}",
+    "hint": "Ndụmọdụ",
+    "startOver": "Malite ọzọ",
+    "you": "Ihe ị na-ahụ",
+    "everyone": "Ihe ndị ọzọ niile na-ahụ",
+    "pretend": "ZEC mmụta",
+    "back": "Laghachi",
+    "units": {
+      "decimal": ".",
+      "seconds": "sekọnd {n}",
+      "minutes": "nkeji {n}",
+      "hours": "awa {n}"
+    },
+    "balance": {
+      "private": "Nzuzo",
+      "public": "Ọha",
+      "old": "Mkpụrụ ego ochie dị na Orchard",
+      "waiting": "Na-abịa",
+      "empty": "Akpa ego gị tọgbọ chakoo."
+    },
+    "actions": {
+      "receive": "Nata",
+      "shield": "Chebe",
+      "pay": "Kwụọ",
+      "move": "Bufee",
+      "notNow": "Ị chọghị nke ahụ ugbu a."
+    },
+    "receive": {
+      "heading": "Kedu adreesị ị ga-enye Ana?",
+      "private": "Adreesị nzuzo",
+      "public": "Adreesị ọha",
+      "send": "Nye Ana ya",
+      "choose": "Buru ụzọ họrọ adreesị."
+    },
+    "pay": {
+      "heading": "Kwụọ ụgwọ",
+      "to": "Onye nnata",
+      "choosePerson": "Họrọ onye ị ga-akwụ.",
+      "amount": "Ego ole na ZEC",
+      "message": "Ozi",
+      "noMessage": "Enweghị ozi",
+      "noRoom": "Adreesị ọha enweghị ebe a ga-etinye ozi.",
+      "from": "Kwụọ site na",
+      "fromPrivate": "ZEC nzuzo gị",
+      "fromPublic": "ZEC ọha gị",
+      "chooseFrom": "Họrọ ebe ị ga-esi kwụọ.",
+      "review": "Lelee ya"
+    },
+    "move": {
+      "heading": "Bufee mkpụrụ ego ochie gaa Ironwood",
+      "now": "Ha niile otu mgbe",
+      "nowNote": "Otu azụmahịa",
+      "pieces": "N'ego a na-ejikarị",
+      "piecesNote": "Akụkụ {count} n'oge dị iche iche, ihe dị ka {time} ha niile",
+      "choose": "Họrọ otú ị ga-esi bufee ha."
+    },
+    "review": {
+      "shield": "Chebe {amount} ZEC",
+      "pay": "Kwụọ {name} {amount} ZEC",
+      "move": "Bufee {amount} ZEC",
+      "fee": "Ụgwọ ọrụ",
+      "arrives": "Ọ na-abata na ZEC nzuzo gị",
+      "leftPrivate": "Ihe fọdụrụ na ZEC nzuzo gị",
+      "leftPublic": "Ihe fọdụrụ na ZEC ọha gị",
+      "piece": "Mgbe {time} gasịrị",
+      "stays": "Ọ ga-anọ na Orchard, ọ pere mpe ibufe",
+      "willSee": "Ihe onye ọ bụla ga-ahụ",
+      "nothing": "Ọ dịghị onye ọzọ ga-ahụ onye na-akwụ, onye na-anata, ego ole ọ bụ, ma ọ bụ ma enwere ozi.",
+      "asksShield": "A ga-ahụ adreesị gị na ego ole ọ bụ. Otú ahụ ka ọ na-adị mgbe a na-echebe ZEC. Mgbe e mesịrị, ZEC ahụ bụ nzuzo.",
+      "asksShop": "A ga-ahụ adreesị ụlọ ahịa ahụ na ego ole ọ bụ. A gaghị ahụ adreesị gị.",
+      "asksPublic": "A ga-ahụ adreesị gị, ego ole ọ bụ na ego fọdụrụ gị ebe ahụ. Ụfọdụ akpa ego anaghị enye ohere a ma ọlị.",
+      "asksNow": "Onye ọ bụla ga-ahụ na mmadụ na-ebufe ego a niile.",
+      "asksPieces": "A ga-ahụ akụkụ ọ bụla, mana a gaghị ahụ onye nwe ya ma ọ bụ na ha so ibe ha.",
+      "confirm": "Zipu",
+      "anyway": "Zipu ya n'agbanyeghị"
+    },
+    "problems": {
+      "noAmount": "Tinye ego ole.",
+      "notEnough": "Ị nweghị ego ruru otu ahụ ebe ahụ. Ma e tinye ụgwọ ọrụ, ihe kacha ị nwere ike ịkwụ bụ {most} ZEC.",
+      "nothingThere": "Ego ị nwere ebe ahụ ezughị, ọ zughịdị ụgwọ ọrụ.",
+      "stillWaiting": "ZEC ahụ ka na-abịa. Buru ụzọ gafee oge.",
+      "nothingToShield": "Ị nweghị ZEC ọha ị ga-echebe.",
+      "nothingToMove": "Ị nweghị mkpụrụ ego ochie ị ga-ebufe.",
+      "tooSmallToSplit": "Nke ahụ pere mpe ikewa n'ego a na-ejikarị.",
+      "saplingClosed": "Netwọk ahụ jụrụ nke a. Adreesị Ben na-amalite na zs1. Ọ bụ nke Sapling, ebe ochie maka ZEC nzuzo nke na-anaghịzi anabata ego ọhụrụ. Gwa Ben ka o nye gị adreesị na-amalite na u1.",
+      "publicToPublic": "Akpa ego a anaghị enye nke ahụ, n'ihi na a ga-ahụ adreesị abụọ ahụ na ego ole ọ bụ. Buru ụzọ chebe ZEC gị, wee jiri ZEC nzuzo gị kwụọ."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Ụlọ ahịa anyịnya igwe",
+      "ben": "Ben",
+      "exchange": "Exchange"
+    },
+    "messages": {
+      "trip": "Maka njem anyị",
+      "birthday": "Ezi ncheta ọmụmụ!",
+      "thanks": "Daalụ!"
+    },
+    "activity": {
+      "received": "E nwetara n'aka {name}",
+      "paid": "A kwụrụ {name}",
+      "stolen": "Onye ọzọ kwụrụ ya",
+      "shielded": "E chebere",
+      "moved": "E bufere gaa Ironwood",
+      "atPrivate": "n'adreesị nzuzo gị",
+      "atPublic": "n'adreesị ọha gị",
+      "fee": "Ụgwọ ọrụ {amount}",
+      "pieceDone": "{amount} ZEC abatala",
+      "pieceLater": "{amount} ZEC mgbe {time} gasịrị"
+    },
+    "record": {
+      "from": "Site na",
+      "to": "Gaa na",
+      "message": "Ozi",
+      "fee": "Ụgwọ ọrụ",
+      "hidden": "zoro ezo",
+      "hiddenMessage": "zoro ezo, ma ọ bụrụ na e nwere",
+      "none": "ọ dịghị",
+      "yours": "Nke gị",
+      "waiting": "Na-eche block",
+      "ago": "{time} gara aga",
+      "details": "Nkọwa ndị ọzọ",
+      "block": "Block",
+      "actions": "Omume",
+      "version": "Ụdị",
+      "expires": "Ọ dị irè ruo block",
+      "anchor": "Block arịlịka",
+      "pools": "Pool",
+      "empty": "Ọ dịghị ihe ugbu a. Ndepụta a anaghị egosidị na akpa ego gị dị.",
+      "note": "Onye ọ bụla nwere ike ịgụ ndepụta a. Ebe a, ọ nwere naanị ihe metụtara ihe omume a.",
+      "mine": "Gosi nke bụ nke m",
+      "emptyPublic": "Enwebeghị ịkwụ ụgwọ ọ bụla. Mana onye ọ bụla nwere ike ịhụla {amount} ZEC dị n'adreesị ọha gị."
+    },
+    "wait": {
+      "heading": "Na-eche ka netwọk kwado ya",
+      "pieces": "Akụkụ gị na-apụ otu otu",
+      "text": "Na netwọk nke eziokwu, nke a na-ewe ihe dị ka {time}.",
+      "longer": "Na netwọk nke eziokwu, nke a na-ewe ihe dị ka {time}. Ihe omume a na-agafe {skip}.",
+      "skip": "Gafee oge"
+    },
+    "outcome": {
+      "solved": "Ị nwetara ya",
+      "again": "Ị nwetabeghị ya",
+      "next": "Ihe omume na-esote",
+      "tryAgain": "Nwaa ọzọ",
+      "tryFree": "Nwalee ihe ọ bụla",
+      "allSolved": "Ị mechara ha asatọ niile. Ị dịla njikere maka akpa ego nke eziokwu?",
+      "wallets": "Tụlee akpa ego dị iche iche"
+    },
+    "list": {
+      "heading": "Ihe omume niile",
+      "solved": "emechara",
+      "keep": "Cheta ihe m mechara n'ihe nchọgharị a",
+      "keepNote": "Ọ na-edebe naanị ihe omume ndị e mechara. Ọ bụrụ na ị gbanyụọ ya, a ga-ehichapụ ha.",
+      "cantKeep": "Ihe nchọgharị a anaghị ekwe ka peeji a debe ihe ọ bụla."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Nata ZEC mbụ gị",
+        "task": "Ana chọrọ izitere gị 1 ZEC. Nye ya adreesị ebe onye ọzọ ọ bụla na-agaghị ahụ ya ka ọ na-abata.",
+        "hint": "Ị nwere adreesị abụọ. Aha ha na-ekwu ihe ha na-eme.",
+        "solved": "Ị nwere 1 ZEC. Ndị ọzọ niile na-ahụ naanị na a kwụrụ ụgwọ, ọ bụghị onye natara ya ma ọ bụ ego ole ọ bụ.",
+        "more": "Otú adreesị Zcash si arụ ọrụ"
+      },
+      "shield": {
+        "title": "Chebe ZEC si na exchange",
+        "task": "Ị zụtara 5 ZEC, exchange ahụ zigara ha n'adreesị ọha gị. Onye ọ bụla nwere ike ịhụ ha ebe ahụ. Mee ka ha bụrụ nzuzo.",
+        "hint": "A na-akpọ ibufe ZEC site n'ọha gaa na nzuzo ichebe.",
+        "solved": "ZEC gị bụzi nzuzo. Onye ọ bụla hụrụ ka 5 ZEC na-abanye, mana site ugbu a gaa n'ihu, ọ dịghị onye ọzọ ga-ahụ ihe ị na-akwụ n'adreesị nzuzo.",
+        "more": "Nkọwa dị mfe nke Zcash echebere"
+      },
+      "friend": {
+        "title": "Kwụọ enyi gị ụgwọ",
+        "task": "Kwụọ Ana 2 ZEC, nke bụ òkè gị n'ụgwọ njem, ma tinye ozi. Onye ọzọ ọ bụla ekwesịghị ịmata.",
+        "hint": "Ị nwere ZEC nzuzo na ZEC ọha. Ihe a ga-ahụ dabere na nke ị ji kwụọ.",
+        "solved": "Ana enwetala 2 ZEC ya na ozi gị. Ndị ọzọ niile na-ahụ naanị na a kwụrụ ụgwọ, na ego ole bụ ụgwọ ọrụ.",
+        "more": "Kedu onye nwere ike ịhụ ụgwọ ị kwụrụ?"
+      },
+      "shop": {
+        "title": "Kwụọ ụlọ ahịa ụgwọ",
+        "task": "Anyịnya igwe e jirila ri 0.25 ZEC. Ụlọ ahịa anyịnya igwe ahụ nwere naanị adreesị ọha, nke na-amalite na t1. Kwụọ ụgwọ anyịnya igwe ahụ.",
+        "hint": "Tupu ị zipu, akpa ego ahụ ga-agwa gị ihe a ga-ahụ.",
+        "solved": "Onye ọ bụla nwere ike ịhụ na adreesị ụlọ ahịa ahụ natara 0.25 ZEC, mana ọ bụghị na o si n'aka gị, ma ọ bụ ego ole fọdụrụ gị.",
+        "more": "Ihe ndị ọzọ gbasara azụmahịa"
+      },
+      "match": {
+        "title": "Ego ndị hà nhata",
+        "task": "Chebe 3.7 ZEC ọha gị. Mgbe otu awa gasịrị, kwụọ ụlọ ahịa anyịnya igwe 3.7 ZEC maka anyịnya igwe eletrik. Mgbe ahụ, lelee ndepụta ahụ otú onye ị na-amaghị ga-esi lelee ya.",
+        "hint": "Tụlee ego ndị ahụ. Otu na-abanye, otu ego ahụ ana-apụta.",
+        "marks": "Kedu azụmahịa abụọ so ibe ha? Họrọ ha.",
+        "wrongPair": "Abụọ ahụ esoghị ibe ha. Chọọ otu ego ahụ na-abanye ma na-apụta.",
+        "solved": "3.7 ZEC banyere, 3.7 ZEC pụtakwara. Ya mere, onye ọ bụla nwere ike ịkọ na ọ bụ adreesị ọha gị kwụrụ ụlọ ahịa anyịnya igwe ahụ, ọbụna mgbe otu awa gasịrị. Ewepụtala otu ego ahụ ị tinyere ugbu a.",
+        "more": "Jiri ngwá ọrụ njikọ lelee ego"
+      },
+      "migrate": {
+        "title": "Bufee mkpụrụ ego ochie",
+        "task": "Ị nwere 3.701 ZEC na Orchard, ebe ochie maka ZEC nzuzo. Bufee ha gaa Ironwood, nke ọhụrụ, ka onye ọ bụla ghara ịhụ ego ole ị nwere. A na-akpọkwa nke a mbugharị.",
+        "hint": "Ọtụtụ mmadụ na-ebufe ego a na-ejikarị dị ka 1 ma ọ bụ 0.5 ZEC. Nke gị nwere ike izo n'etiti ha.",
+        "solved": "Akụkụ gị pụrụ n'oge dị iche iche, n'etiti akụkụ nke ndị ọzọ. Ndepụta ahụ anaghị ekwu nke bụ nke gị, ma ọ bụ na ngụkọta ha bụ 3.7 ZEC. Ka ndị na-ebufe ego a na-ejikarị na-aba ụba, ka nke gị na-ezo nke ọma.",
+        "more": "Ihe Ironwood gbanwere"
+      },
+      "restore": {
+        "title": "Ekwentị ọhụrụ",
+        "task": "Ekwentị ochie gị adịghịzi, mana ị dere okwu 24 gị. Tinye isii ikpeazụ iji nwetaghachi akpa ego gị.",
+        "hint": "Usoro ha dị mkpa. Akwụkwọ ahụ na-egosi nọmba nke okwu ọ bụla.",
+        "solved": "4 ZEC gị alọtala. Okwu ndị ahụ bụ akpa ego gị. Ụbọchị ahụ na-ekwu naanị ebe a ga-amalite ịchọ, ya mere, ọ bụrụ na ọ dịghị, ọchụchọ ahụ na-ewe ogologo oge.",
+        "more": "Chọta block maka otu ụbọchị"
+      },
+      "scam": {
+        "title": "“Nkwado” edetara gị ozi",
+        "task": "Ị jụrụ ajụjụ n'otu nkata. Mgbe otu nkeji gasịrị, ị nwetara ozi a. Gịnị ka ị ga-eme?",
+        "hint": "Chee echiche banyere ihe mmadụ nwere ike iji okwu 24 gị mee.",
+        "solved": "Ọ bụ eziokwu. Onye nwere okwu 24 gị nwere ZEC gị, ya mere, onye chọrọ inyere gị aka agaghị arịọ ha ma ọlị.",
+        "more": "Otú ị ga-esi debe ZEC gị nke ọma"
+      },
+      "free": {
+        "title": "Nwalee ihe ọ bụla",
+        "task": "Enweghị ọrụ e nyere, enweghịkwa ihe ị nwere ike imejọ. Nwalee ihe ọ bụla masịrị gị.",
+        "hint": "Kwụọ ụlọ ahịa anyịnya igwe, kwụọ Ben, ma ọ bụ bufee mkpụrụ ego ochie gị, wee tụnyere ihe a na-ahụ."
+      }
+    },
+    "why": {
+      "public": "1 ZEC ahụ batara n'adreesị ọha gị, ya mere onye ọ bụla nwere ike ịhụ adreesị ahụ na ego ole ọ bụ ruo mgbe ebighị ebi. Nye Ana adreesị nzuzo gị.",
+      "visible": "Onye ọ bụla nwere ike ịhụ adreesị ọha gị, ihe ị kwụrụ na ihe fọdụrụ gị ebe ahụ. Jiri ZEC nzuzo gị kwụọ.",
+      "amount": "Nke ahụ bụ ego ọzọ. Gụọ ihe a gwara gị mee ọzọ.",
+      "noMessage": "Ụgwọ ahụ bụ nzuzo, mana Ana amaghị ihe ọ bụ maka ya. Tinye ozi.",
+      "otherAmount": "N'ezie, nke ahụ ka mma, n'ihi na ego abụọ ahụ ahaghị. Ebe a, kwụọ 3.7 ZEC ka ị hụ ihe na-adị njọ.",
+      "total": "Onye ọ bụla nwere ike ịhụ na mmadụ bufere 3.701 ZEC otu mgbe. Ego pụrụ iche dị otú ahụ dị mfe ịmata. Kewaa ya n'ego a na-ejikarị.",
+      "late": "Naanị 1.5 n'ime 4 ZEC gị dị ebe a, n'ihi na akpa ego ahụ lere naanị ọnwa gara aga. Ọ dịghị ihe furu efu. Weghachi ya ọzọ jiri ụbọchị ka ochie.",
+      "sent": "Akpa ego gị tọgbọ chakoo. Onye nwere okwu gị nwere ike iji ZEC gị kwụọ ụgwọ, n'anya ndị ọzọ niile ọ dị ka ịkwụ ụgwọ ọ bụla ọzọ. Ọ dịghị onye nwere ike ịgbanwe ya.",
+      "badge": "Akpa ego gị tọgbọ chakoo. Baajị anaghị egosi ihe ọ bụla, n'ihi na onye ọ bụla nwere ike ime otu. Onye chọrọ inyere gị aka agaghị arịọ okwu gị ma ọlị."
+    },
+    "restore": {
+      "paper": "Akwụkwọ gị",
+      "made": "E mere akpa ego a na Maachị 2025",
+      "nextWord": "Họrọ okwu nke {number}",
+      "notNext": "Nke ahụ abụghị okwu nke {number}. Lelee akwụkwọ ahụ.",
+      "since": "Kedu mgbe ị mere akpa ego a?",
+      "march": "Maachị 2025",
+      "lastMonth": "Ọnwa gara aga",
+      "unknown": "Anaghị m echeta",
+      "restore": "Weghachi akpa ego",
+      "choose": "Buru ụzọ họrọ ụbọchị.",
+      "never": "Okwu mmụta ka ndị a bụ. Etinyela okwu gị nke eziokwu na webụsaịtị ọ bụla, ọbụna na nke a.",
+      "nothing": "Ọ dịghị. Akpa ego ị na-eweghachi na-agụ naanị ndepụta ahụ. Ọ naghị etinye ihe ọ bụla na ya."
+    },
+    "chat": {
+      "from": "Nkwado Zcash",
+      "first": "Ndewo! Anyị hụrụ ajụjụ gị. Enwere nsogbu na akpa ego gị, ZEC gị nọkwa n'ihe ize ndụ.",
+      "second": "Zitere anyị okwu 24 gị, anyị ga-edozi ya.",
+      "asked": "Onye ka ị bụ?",
+      "proof": "Abụ m onye ọrụ Zcash a nabatara, nọmba 48213. Lee baajị m. Biko mee ngwa ngwa!",
+      "badge": "Onye ọrụ a nabatara",
+      "words": "Okwu m bụ pebble, teapot, lantern …",
+      "blocked": "Ị gbochiri onye a.",
+      "reply": "Azịza gị",
+      "send": "Zipu okwu 24 m",
+      "ask": "Jụọ onye ọ bụ",
+      "block": "Gbochie ya",
+      "nothing": "Ọ dịghị. Ozi nkata anaghị apụta ebe a ma ọlị."
     }
   }
 }
