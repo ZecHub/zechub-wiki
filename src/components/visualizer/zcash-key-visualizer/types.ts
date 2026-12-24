@@ -42,7 +42,7 @@ export const STAGES: Stage[] = [
     title: "Sprout Keys",
     subtitle: "First Generation (Deprecated)",
     description:
-      "The original shielded protocol. Historical importance but now deprecated in favor of modern protocols.",
+      "The original shielded protocol, now of historical interest. Sprout funds can't be spent since NU7.",
     type: "keys",
     keyType: "sprout",
   },
@@ -60,7 +60,7 @@ export const STAGES: Stage[] = [
     title: "Orchard Keys",
     subtitle: "Unified Address Era",
     description:
-      "Latest protocol with Unified Addresses. One address can receive to any pool type.",
+      "The keys behind Unified Addresses. Ironwood, the current shielded pool, uses the same keys and addresses.",
     type: "keys",
     keyType: "orchard",
   },
