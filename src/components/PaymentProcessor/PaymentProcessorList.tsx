@@ -9,6 +9,7 @@ interface PaymentProcessor {
   logoUrl: string;
   supportType: string;
   description: string;
+  notice: string;
 }
 
 interface PaymentProcessorListProps {
@@ -65,37 +66,47 @@ const PaymentProcessorList: React.FC<PaymentProcessorListProps> = ({ allProcesso
                     {host && <p className="m-0 mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{host}</p>}
                   </div>
                 </div>
-                <a
-                  href={processor.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${processor.name} (opens in a new tab)`}
-                  className="inline-flex shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-lg border border-brand/50 px-3.5 py-1.5 text-sm font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft dark:hover:text-white"
-                >
-                  Open
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                </a>
+                {processor.url && (
+                  <a
+                    href={processor.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${processor.name} (opens in a new tab)`}
+                    className="inline-flex shrink-0 items-center gap-1 self-start whitespace-nowrap rounded-lg border border-brand/50 px-3.5 py-1.5 text-sm font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand/10 dark:text-brand-soft dark:hover:text-white"
+                  >
+                    Open
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                )}
               </div>
+
+              {processor.notice && (
+                <p className="mb-0 mt-4 rounded-lg border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm font-medium text-amber-800 dark:text-amber-200">
+                  {processor.notice}
+                </p>
+              )}
 
               <p className="mb-0 mt-4 min-w-0 wrap-break-word text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {processor.description}
               </p>
             </div>
 
-            <div className="border-t border-slate-200 px-4 py-3 dark:border-white/10">
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">
-                Support
-              </p>
-              <span
-                className={`inline-block rounded-full border px-2.5 py-0.5 text-[13px] ${
-                  shielded
-                    ? "border-brand/50 bg-brand/10 text-brand dark:text-brand-soft"
-                    : "border-slate-300 bg-slate-200 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
-                }`}
-              >
-                {processor.supportType}
-              </span>
-            </div>
+            {processor.supportType && (
+              <div className="border-t border-slate-200 px-4 py-3 dark:border-white/10">
+                <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">
+                  Support
+                </p>
+                <span
+                  className={`inline-block rounded-full border px-2.5 py-0.5 text-[13px] ${
+                    shielded
+                      ? "border-brand/50 bg-brand/10 text-brand dark:text-brand-soft"
+                      : "border-slate-300 bg-slate-200 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
+                  }`}
+                >
+                  {processor.supportType}
+                </span>
+              </div>
+            )}
           </article>
         );
       })}
