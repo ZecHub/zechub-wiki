@@ -72,9 +72,13 @@ export default function DepositCheck() {
         setServices(services);
         const preferred = services.find((s) => s.slug === DEFAULT_SERVICE) ?? services.find((s) => s.hasRecord) ?? services[0];
         setSlug(preferred?.slug ?? "");
+        // Without a service there is no record to wait for.
+        if (!preferred) setLoading(false);
       })
       .catch((e) => {
-        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Could not load the list.");
+        if (controller.signal.aborted) return;
+        setError(e instanceof Error ? e.message : "Could not load the list.");
+        setLoading(false);
       });
     return () => controller.abort();
   }, []);
@@ -92,6 +96,15 @@ export default function DepositCheck() {
       });
     return () => controller.abort();
   }, [slug]);
+
+  // The record on screen belongs to the previous service: take it down before the next one loads,
+  // so its verdict never sits under another exchange's name.
+  function selectService(next: string) {
+    setSlug(next);
+    setRecord(null);
+    setError(null);
+    setLoading(true);
+  }
 
   const withRecord = services?.filter((s) => s.hasRecord) ?? [];
   const without = services?.filter((s) => !s.hasRecord) ?? [];
@@ -114,7 +127,7 @@ export default function DepositCheck() {
         >
           Exchange or swap
         </label>
-        <select id="deposit-service" value={slug} onChange={(event) => setSlug(event.target.value)} disabled={!services} className={SELECT_CLASS}>
+        <select id="deposit-service" value={slug} onChange={(event) => selectService(event.target.value)} disabled={!services} className={SELECT_CLASS}>
           {!services && <option value="">Loading…</option>}
           {withRecord.length > 0 && (
             <optgroup label="With a record">
