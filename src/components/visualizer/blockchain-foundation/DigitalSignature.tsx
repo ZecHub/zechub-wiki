@@ -90,7 +90,7 @@ export const DigitalSignature = () => {
               {
                 icon: FileText,
                 label: "Message",
-                value: "Send 1.5 ZEC to zs1...",
+                value: "Send 1.5 ZEC to u1...",
                 color: "text-muted-foreground",
               },
               {

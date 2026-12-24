@@ -97,12 +97,14 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await page.goto(`${BASE}/tools?tool=fee-calculator`);
   await expect(heading(page)).toHaveText("Fee Calculator");
 
-  // Orchard to Orchard: two padded Actions, 2,000 zats at ZIP 2009's rate.
+  // Ironwood to Ironwood: two padded Actions, 2,000 zats at ZIP 2009's rate.
   await expect(page.getByTestId("fee-zats")).toHaveText("2,000");
   await page.getByLabel("5,000 zats").check();
   await expect(page.getByTestId("fee-zats")).toHaveText("10,000");
 
-  await page.getByLabel("Recipient in").selectOption("sapling");
+  // Since NU8 only Sapling can pay Sapling. Leaving it costs Actions in both pools.
+  await expect(page.getByLabel("Recipient in").getByRole("option", { name: "Sapling" })).toBeDisabled();
+  await page.getByLabel("Paying from").selectOption("sapling");
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 

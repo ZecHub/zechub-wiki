@@ -1,7 +1,7 @@
 /**
  * The fee calculator on /tools: turns the notes and UTXOs a person plans to
- * spend and create into the ZIP 317 inputs, then prices them at a chosen
- * marginal fee. The arithmetic itself stays in ./zip317.
+ * spend and create into a transaction, then prices it at a chosen marginal
+ * fee. It asks the same rules as the practice wallet, in ./practice.
  *
  * The marginal fee is a parameter because it changed: ZIP 2009 lowers it from
  * 5,000 to 1,000 zatoshis per logical action from FEE_REDUCTION_HEIGHT on, and
@@ -9,16 +9,10 @@
  * Spec: https://zips.z.cash/zip-2009
  */
 
-import {
-  MIN_ORCHARD_ACTIONS,
-  MIN_SAPLING_OUTPUTS,
-  logicalActions,
-  p2pkhInputsSize,
-  p2pkhOutputsSize,
-  type LogicalActions,
-  type Pool,
-  type Zip317Transaction,
-} from "./zip317";
+import { actionsByPool, countActions } from "./practice/rules";
+import { buildTransaction } from "./practice/transaction";
+import type { ChainTransaction, PrivatePool } from "./practice/types";
+import { GRACE_ACTIONS, type Pool } from "./zip317";
 
 /**
  * Both rates are spelled out here rather than read from MARGINAL_FEE_ZATOSHIS,
@@ -84,35 +78,42 @@ const count = (value: number) =>
   Number.isFinite(value) ? Math.min(MAX_COUNT, Math.max(0, Math.floor(value))) : 0;
 
 /**
- * Builds the ZIP 317 fields the way wallet builders do. A shielded pool that is
- * used at all gets padded (Sapling to two outputs, Orchard and Ironwood to two
- * Actions), and that padding is billed. An Orchard-style Action carries one
- * spend and one output, so a bundle needs as many Actions as its busier side.
+ * Builds the transaction the way wallets do. A shielded pool that is used at
+ * all gets padded (Sapling to two outputs, Orchard and Ironwood to two
+ * Actions), and that padding is billed. An Ironwood Action carries one spend
+ * and one output. Since NU6.3 an Orchard Action carries only one of the two
+ * (ZIP 326).
  */
-export function shapeToTransaction(shape: TxShape): Zip317Transaction {
+export function shapeToTransaction(shape: TxShape): ChainTransaction {
   const s = Object.fromEntries(
     Object.entries(shape).map(([key, value]) => [key, count(value)]),
   ) as unknown as TxShape;
-  const actions = (spends: number, outputs: number) =>
-    spends + outputs > 0 ? Math.max(spends, outputs, MIN_ORCHARD_ACTIONS) : 0;
+  // Only the counts matter for the fee, so the coins have no address or value.
+  const open = (n: number) => Array.from({ length: n }, () => ({ address: "", zat: 0 }));
+  const hidden = (pool: PrivatePool, n: number) => Array.from({ length: n }, () => ({ pool, zat: 0 }));
 
-  return {
-    txInTotalSize: p2pkhInputsSize(s.transparentInputs),
-    txOutTotalSize: p2pkhOutputsSize(s.transparentOutputs),
-    nSpendsSapling: s.saplingSpends,
-    nOutputsSapling:
-      s.saplingSpends + s.saplingOutputs > 0
-        ? Math.max(s.saplingOutputs, MIN_SAPLING_OUTPUTS)
-        : 0,
-    nActionsOrchard: actions(s.orchardSpends, s.orchardOutputs),
-    nActionsIronwood: actions(s.ironwoodSpends, s.ironwoodOutputs),
-  };
+  return buildTransaction({
+    id: "",
+    height: 0,
+    purpose: "payment",
+    publicInputs: open(s.transparentInputs),
+    publicOutputs: open(s.transparentOutputs),
+    privateInputs: [
+      ...hidden("sapling", s.saplingSpends),
+      ...hidden("orchard", s.orchardSpends),
+      ...hidden("ironwood", s.ironwoodSpends),
+    ],
+    privateOutputs: [
+      ...hidden("sapling", s.saplingOutputs),
+      ...hidden("orchard", s.orchardOutputs),
+      ...hidden("ironwood", s.ironwoodOutputs),
+    ],
+  });
 }
 
 /**
  * The shape of a one-note payment: one note or UTXO spent from `from`, the
- * recipient paid in `to`, change back to `from`. Matches simpleTransfer() in
- * ./zip317 once it goes through shapeToTransaction().
+ * recipient paid in `to`, change back to `from`.
  */
 export function transferShape(from: Pool, to: Pool): TxShape {
   const shape = { ...EMPTY_SHAPE };
@@ -134,9 +135,23 @@ export function transferShape(from: Pool, to: Pool): TxShape {
   return shape;
 }
 
+/**
+ * Why nodes would reject a transaction with these counts: outputs in a pool that
+ * takes no new funds, with nothing in that pool to pay for them.
+ */
+export function rejectedBecause(shape: TxShape): string[] {
+  const reasons: string[] = [];
+  if (shape.saplingOutputs > 0 && shape.saplingSpends === 0)
+    reasons.push("Since NU8, only Sapling spends can pay for Sapling outputs (ZIP 219).");
+  if (shape.orchardOutputs > 0 && shape.orchardSpends === 0)
+    reasons.push("Since NU6.3, no new funds can enter Orchard (ZIP 2006).");
+  return reasons;
+}
+
 export interface FeeEstimate {
-  transaction: Zip317Transaction;
-  actions: LogicalActions;
+  transaction: ChainTransaction;
+  /** Per pool, their sum, and what the fee is charged on. */
+  actions: Record<Pool | "total" | "billed", number>;
   marginalFee: number;
   /** marginal_fee × max(grace_actions, logical_actions), in zatoshis. */
   feeZats: number;
@@ -144,7 +159,8 @@ export interface FeeEstimate {
 
 export function estimateFee(shape: TxShape, marginalFee: number): FeeEstimate {
   const transaction = shapeToTransaction(shape);
-  const actions = logicalActions(transaction);
+  const total = countActions(transaction);
+  const actions = { ...actionsByPool(transaction), total, billed: Math.max(GRACE_ACTIONS, total) };
   return { transaction, actions, marginalFee, feeZats: actions.billed * marginalFee };
 }
 
