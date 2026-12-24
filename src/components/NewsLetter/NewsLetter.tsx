@@ -23,18 +23,30 @@ const NewsLetter: React.FC = () => {
   const [isValidUnsubAddress, setIsValidUnsubAddress] = useState(false);
   const [unsubscribeData, setUnsubscribeData] = useState<{ memo: string; amount: number } | null>(null);
 
+  // A generated QR carries the address and topic it was built from. Drop it as
+  // soon as either changes, so it can never pay for the previous choice.
+  const handleCategoryChange = (category: string) => {
+    if (category === selectedCategory) return;
+    setSelectedCategory(category);
+    setSubscriptionData(null);
+  };
+
   // Validate Subscription Address
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const address = e.target.value.trim();
+    if (address === unifiedAddress) return;
     setUnifiedAddress(address);
     setIsValidAddress(/^u|^z/.test(address));
+    setSubscriptionData(null);
   };
 
   // Validate Unsubscription Address
   const handleUnsubscribeAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const address = e.target.value.trim();
+    if (address === unsubscribeAddress) return;
     setUnsubscribeAddress(address);
     setIsValidUnsubAddress(/^u|^z/.test(address));
+    setUnsubscribeData(null);
   };
 
   // Subscribe Function
@@ -88,7 +100,7 @@ const NewsLetter: React.FC = () => {
       {/* Category Selection Buttons */}
       <div className="space-y-4 md:space-x-4 space-x-2">
         <button
-          onClick={() => setSelectedCategory("Ecosystem News")}
+          onClick={() => handleCategoryChange("Ecosystem News")}
           className={`cursor-pointer md:px-6 px-4 py-2 font-semibold rounded-lg ${
             selectedCategory !== "Ecosystem News"
               ? "bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
@@ -98,7 +110,7 @@ const NewsLetter: React.FC = () => {
           📰 {s.categoryEcosystem ?? "Ecosystem News"}
         </button>
         <button
-          onClick={() => setSelectedCategory("Network Stats")}
+          onClick={() => handleCategoryChange("Network Stats")}
           className={`cursor-pointer md:px-6 px-4 py-2 font-semibold rounded-lg ${
             selectedCategory !== "Network Stats"
               ? "bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
