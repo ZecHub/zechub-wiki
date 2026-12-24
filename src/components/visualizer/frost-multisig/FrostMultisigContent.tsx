@@ -350,7 +350,11 @@ const SigningAnimation = ({ n, t, signers, toggleSigner }: InteractiveProps) => 
   const selectedCount = signers.length;
   const isValid = selectedCount >= t;
 
-  // signed is reset in the handlers that change signers/t/n
+  // A result only counts for the group that pressed Sign, so a new selection clears it.
+  const changeSigner = (i: number) => {
+    setSigned(false);
+    toggleSigner(i);
+  };
 
   return (
     <div className="space-y-6 md:space-y-8">
@@ -372,7 +376,7 @@ const SigningAnimation = ({ n, t, signers, toggleSigner }: InteractiveProps) => 
             <motion.button
               key={i}
               type="button"
-              onClick={() => toggleSigner(i)}
+              onClick={() => changeSigner(i)}
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               className={`flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-colors ${
