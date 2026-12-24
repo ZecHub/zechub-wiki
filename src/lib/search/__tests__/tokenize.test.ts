@@ -1,4 +1,4 @@
-import { tokenize, tokenSet, markdownToText } from "../tokenize";
+import { foldText, tokenize, tokenSet, markdownToText } from "../tokenize";
 
 describe("tokenize", () => {
   it("lowercases and splits on punctuation", () => {
@@ -49,6 +49,51 @@ describe("tokenize", () => {
   it("returns nothing for empty input", () => {
     expect(tokenize("")).toEqual([]);
     expect(tokenize("   ")).toEqual([]);
+  });
+});
+
+describe("accents", () => {
+  it.each([
+    ["schlüssel", "schlussel"],
+    ["transação", "transacao"],
+    ["sécurité", "securite"],
+    ["dirección", "direccion"],
+    ["cüzdan", "cuzdan"],
+    ["πορτοφόλι", "πορτοφολι"],
+  ])("gives %s and %s the same token", (accented, plain) => {
+    expect(tokenize(accented)).toEqual([plain]);
+    expect(tokenize(accented)).toEqual(tokenize(plain));
+  });
+
+  it("treats composed and decomposed spellings alike", () => {
+    expect(tokenize("cle\u0301")).toEqual(tokenize("cl\u00e9"));
+  });
+
+  it("keeps Turkish words with a capital İ whole", () => {
+    // "İ".toLowerCase() is "i" plus a combining dot, which used to split the
+    // word and index "İşlem" as "şlem".
+    expect(tokenize("İşlem işlem ISLEM ışık")).toEqual(["islem", "islem", "islem", "isik"]);
+  });
+
+  it("keeps Yoruba words with a tone mark over a dotted vowel whole", () => {
+    // "ẹ̀" has no single-character form, so the tone mark stays separate.
+    expect(tokenize("ẹ̀kọ́")).toEqual(["eko"]);
+  });
+
+  it("keeps Hindi words whole", () => {
+    expect(tokenize("वॉलेट में ज़ेक")).toEqual(["वॉलेट", "में", "ज़ेक".normalize("NFKC")]);
+  });
+
+  it("ignores optional Arabic vowel marks but keeps the hamza", () => {
+    expect(tokenize("مثلاً")).toEqual(tokenize("مثلا"));
+    expect(tokenize("أمان")).toEqual(["أمان"]);
+  });
+
+  it("leaves marks in other scripts alone", () => {
+    expect(foldText("Который")).toBe("который");
+    expect(foldText("їжак")).toBe("їжак");
+    expect(foldText("हिन्दी")).toBe("हिन्दी");
+    expect(foldText("ガイド")).toBe("ガイド");
   });
 });
 

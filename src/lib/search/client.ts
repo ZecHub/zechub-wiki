@@ -17,7 +17,7 @@
  * arrives alongside them.
  */
 
-import { tokenize, tokenSet } from "./tokenize";
+import { foldWithOffsets, tokenSet } from "./tokenize";
 
 export interface SearchIndex {
   v: number;
@@ -120,12 +120,14 @@ function expandPrefix(index: SearchIndex, prefix: string): string[] {
 /** A snippet from the lead, centred on the first matching term if there is one. */
 function snippetFor(lead: string, queryTokens: string[]): string {
   if (!lead) return "";
-  const lower = lead.toLowerCase();
-  let at = -1;
+  // Query tokens are folded, so look for them in a folded copy of the lead.
+  const { folded, offsets } = foldWithOffsets(lead);
+  let first = -1;
   for (const t of queryTokens) {
-    const i = lower.indexOf(t);
-    if (i !== -1 && (at === -1 || i < at)) at = i;
+    const i = folded.indexOf(t);
+    if (i !== -1 && (first === -1 || i < first)) first = i;
   }
+  const at = first === -1 ? -1 : offsets[first];
   if (at === -1) return lead.length > 160 ? lead.slice(0, 157).trimEnd() + "…" : lead;
 
   const start = Math.max(0, at - 60);

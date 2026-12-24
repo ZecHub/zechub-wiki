@@ -23,8 +23,56 @@ const CJK =
 const CJK_RUN =
   /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯]+/gu;
 
-/** Letters and numbers in any script, plus the joiners that sit inside words. */
-const WORD = /[\p{L}\p{N}]+(?:[’'·][\p{L}\p{N}]+)*/gu;
+/**
+ * Letters and numbers in any script, plus the joiners that sit inside words.
+ *
+ * \p{M} keeps combining marks with their letter. Hindi writes most vowels as
+ * marks, so without it "वॉलेट" (wallet) broke into single letters, which are
+ * then dropped, and the word was not in the index at all.
+ */
+const WORD = /[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:[’'·][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu;
+
+/**
+ * Lowercase, and drop the accents on Latin and Greek letters.
+ *
+ * Readers often type "schlussel" for "Schlüssel" or "transacao" for
+ * "transação". Title search already ignores accents (normalizeQuery in
+ * src/lib/wikiSearch.ts), so body search has to as well.
+ *
+ * Arabic short-vowel marks go too: they are optional and readers leave them
+ * out. In other scripts marks are part of the spelling: Cyrillic "й" is not
+ * "и", and Hindi vowel signs carry the vowel.
+ *
+ * Marks go before lowercasing because Turkish "İ" lowercases to "i" plus a
+ * combining dot, which WORD would split on. Turkish dotless "ı" has no mark to
+ * drop, so it is mapped by hand.
+ */
+export function foldText(input: string): string {
+  return input
+    .normalize("NFKD")
+    .replace(/([\p{Script=Latin}\p{Script=Greek}])\p{M}+/gu, "$1")
+    .normalize("NFKC")
+    .replace(/[\u064B-\u0652\u0670]/g, "")
+    .toLowerCase()
+    .replace(/ı/g, "i");
+}
+
+/**
+ * `foldText(text)`, plus the offset in `text` that each folded character came
+ * from. Folding can change the length ("é" may be stored as two characters),
+ * so a position in the folded text cannot be used on the original directly.
+ */
+export function foldWithOffsets(text: string): { folded: string; offsets: number[] } {
+  let folded = "";
+  const offsets: number[] = [];
+  // A letter and the marks after it fold as one unit.
+  for (const m of text.matchAll(/\P{M}\p{M}*|\p{M}+/gu)) {
+    const part = foldText(m[0]);
+    folded += part;
+    for (let i = 0; i < part.length; i++) offsets.push(m.index);
+  }
+  return { folded, offsets };
+}
 
 /** Longer than this is a hash, a base64 blob or an address, not a word. */
 const MAX_TOKEN = 32;
@@ -38,7 +86,7 @@ const MAX_TOKEN = 32;
  */
 export function tokenize(input: string): string[] {
   if (!input) return [];
-  const text = input.normalize("NFKC").toLowerCase();
+  const text = foldText(input);
   const out: string[] = [];
 
   // CJK first: take the runs, emit bigrams, and blank them so the word pass

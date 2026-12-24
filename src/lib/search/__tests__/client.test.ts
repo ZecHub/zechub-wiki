@@ -120,4 +120,28 @@ describe("search", () => {
   it("honours the result limit", () => {
     expect(search(index, "shielded", 2)).toHaveLength(2);
   });
+
+  describe("accented text", () => {
+    // Tokens are stored folded, as the generator writes them.
+    const lead = (word: string) =>
+      `${"Über Zcash und die Kette. ".repeat(6)}Der ${word} bleibt geheim. ${"Mehr dazu im Text. ".repeat(6)}`;
+    const de = (word: string): SearchIndex => ({
+      ...index,
+      locale: "de",
+      docs: [["Adressen", "/de/adressen", lead(word)]],
+      terms: { schlussel: [0] },
+      titles: { adressen: [0] },
+      aliases: {},
+    });
+
+    it.each(["Schlüssel", "schlüssel", "schlussel", "SCHLUSSEL"])("finds the page for %s", (q) => {
+      expect(search(de("Schlüssel"), q).map((h) => h.title)).toEqual(["Adressen"]);
+    });
+
+    it.each(["Schlüssel", "Schlu\u0308ssel"])("centres the snippet on the original word", (word) => {
+      const [hit] = search(de(word), "schlussel", 1);
+      expect(hit.snippet).toContain(`Der ${word} bleibt geheim`);
+      expect(hit.snippet.startsWith("…")).toBe(true);
+    });
+  });
 });
