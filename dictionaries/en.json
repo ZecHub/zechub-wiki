@@ -1614,6 +1614,11 @@
       "transparentOutputs": "Transparent outputs",
       "orchardActions": "Orchard Actions",
       "ironwoodActions": "Ironwood Actions",
+      "saplingSpends": "Sapling spends",
+      "saplingOutputs": "Sapling outputs",
+      "sproutJoinSplits": "Sprout JoinSplits",
+      "postQuantumInputs": "Post-quantum inputs",
+      "postQuantumOutputs": "Post-quantum outputs",
       "showDecodedFields": "Show decoded fields",
       "errors": {
         "invalidHex": "Enter a valid hexadecimal transaction.",

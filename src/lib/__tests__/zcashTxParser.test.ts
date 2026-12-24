@@ -1,4 +1,5 @@
 import { parseZcashTransaction } from "../zcash-tx-parser";
+import transactions from "./fixtures/raw-transactions.json";
 
 describe("parseZcashTransaction", () => {
   it("parses a minimal legacy transaction", () => {
@@ -32,5 +33,20 @@ describe("parseZcashTransaction", () => {
     expect(() => parseZcashTransaction("00".repeat(2_000_001))).toThrow(
       "Transaction exceeds the 2 MB limit",
     );
+  });
+
+  // Values from the node's own decoding of these mainnet transactions.
+  it("reads the public amounts of Sprout JoinSplits", () => {
+    const shielding = parseZcashTransaction(transactions.sproutV2.hex);
+    expect(shielding.version).toBe(2);
+    expect(shielding.joinSplits).toEqual([{ vpubOldZat: "1590833", vpubNewZat: "0" }]);
+
+    const paying = parseZcashTransaction(transactions.sprout.hex);
+    expect(paying.version).toBe(4);
+    expect(paying.joinSplits).toEqual([{ vpubOldZat: "0", vpubNewZat: "10000" }]);
+  });
+
+  it("leaves joinSplits out when a transaction has none", () => {
+    expect(parseZcashTransaction(transactions.sapling.hex)).not.toHaveProperty("joinSplits");
   });
 });

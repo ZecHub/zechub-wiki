@@ -80,6 +80,12 @@ export interface ParsedVout {
   scriptPubKey: ParsedScriptPubKey;
 }
 
+/** One Sprout JoinSplit description: the public value entering and leaving the pool. */
+export interface ParsedJoinSplit {
+  vpubOldZat: string;
+  vpubNewZat: string;
+}
+
 /** A post-quantum transparent input of a v7 transaction (Zakura RPC `pqvin`). */
 export interface ParsedPqVin {
   txid: string;
@@ -145,6 +151,8 @@ export interface ParsedTransaction {
   ironwoodFlags?: number;
   valueBalanceOrchard?: number;
   orchardFlags?: number;
+  /** v2 to v4 only: Sprout JoinSplits, when there are any. */
+  joinSplits?: ParsedJoinSplit[];
   /** v7 only: post-quantum transparent inputs and outputs, kept apart like Zakura RPC. */
   pqVin?: ParsedPqVin[];
   pqVout?: ParsedPqVout[];
@@ -848,8 +856,14 @@ function parseLegacyTransaction(
     if (nJoinSplit > 0) {
       // Each joinsplit: 1802 bytes (v2/v3) or 1698 bytes (v4 with Groth16)
       const jsSize = version >= 4 ? 1698 : 1802;
+      tx.joinSplits = [];
       for (let i = 0; i < nJoinSplit; i++) {
-        reader.skip(jsSize);
+        // vpub_old and vpub_new come first, 8 bytes each.
+        tx.joinSplits.push({
+          vpubOldZat: reader.readBigInt64LE(false).toString(),
+          vpubNewZat: reader.readBigInt64LE(false).toString(),
+        });
+        reader.skip(jsSize - 16);
       }
       // joinSplitPubKey (32) + joinSplitSig (64)
       reader.skip(96);
