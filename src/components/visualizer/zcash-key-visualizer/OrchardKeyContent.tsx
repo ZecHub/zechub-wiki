@@ -41,7 +41,8 @@ export const OrchardKeyContent = () => {
             u1...
           </code>
           <p className="text-sm dark:text-muted-foreground text-slate-600 mt-2">
-            Encodes multiple receiver types in a single address
+            Encodes multiple receiver types in a single address. A u1 address
+            needs at least one shielded receiver, Sapling or Orchard.
           </p>
         </div>
 
@@ -67,7 +68,7 @@ export const OrchardKeyContent = () => {
           <div className="flex items-center gap-3 p-3 rounded-lg   dark:bg-background/50 bg-slate-300/90">
             <div className="w-3 h-3 rounded-full bg-pool-orchard" />
             <span className="text-sm text-foreground">
-              Orchard receiver (required)
+              Orchard receiver (optional)
             </span>
           </div>
         </div>
