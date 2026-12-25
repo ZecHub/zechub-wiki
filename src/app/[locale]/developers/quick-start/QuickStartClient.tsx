@@ -352,7 +352,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
 
       {/* NU8 note */}
       <InfoBox>
-        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on public Testnet at height 4,726,000. Use Zebra 8.0.0-rc.0 (or later) to follow the NU8 Testnet. Mainnet activation is expected shortly after. Zakura 1.9.2+ also supports it.
+        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activated at block 3,685,000 on Mainnet and block 4,726,000 on public Testnet. Use the latest stable release of Zebra or Zakura.
       </InfoBox>
 
       {/* Step 1 — Installing */}
@@ -545,7 +545,7 @@ use_color = true`}
                 qs?.noteInitialSync ?? "Initial sync can take several hours",
                 qs?.noteKeepSecure ??
                   "Keep your zebrad.toml secure and private",
-                "Older releases (including 7.1.0) have reached end of support and will shut down. Upgrade before following NU8.",
+                "Check the last supported block in the Zebra release notes. Upgrade before your node reaches that height.",
               ].map((note, i) => (
                 <li
                   key={i}
@@ -812,7 +812,7 @@ const ZakuraTab = ({ network }: { network: Network }) => {
             Zakura
           </strong>{" "}
           {qs?.zakuraInfo ??
-            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows. Version 1.9.2+ supports NU8 on Testnet."}
+            "is a consensus-compatible Zcash full node written in Rust and built for high-performance syncing, pruning, snapshots, and zcashd-compatible RPC workflows."}
         </InfoBox>
 
         <div className="grid gap-5">
