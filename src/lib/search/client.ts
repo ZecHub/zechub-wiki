@@ -68,7 +68,7 @@ const MAX_PREFIX_EXPANSION = 48;
 const cache = new Map<string, Promise<SearchIndex | null>>();
 
 /**
- * Fetch one locale's index, once per page load.
+ * Share a locale's in-flight request and reuse its index for the page load.
  *
  * Returns null rather than throwing when the index is absent. The build is
  * allowed to skip index generation — see scripts/generate-search-index.mjs —
@@ -81,8 +81,17 @@ export function loadIndex(locale: string, base = ""): Promise<SearchIndex | null
   if (existing) return existing;
 
   const p = fetch(`${base}/search-index/${locale}.json`)
-    .then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : null))
-    .catch(() => null);
+    .then((res) => {
+      if (res.ok) return res.json() as Promise<SearchIndex>;
+      // A build without this index should not fetch it on every search.
+      if (res.status !== 404 && res.status !== 410) cache.delete(key);
+      return null;
+    })
+    .catch(() => {
+      // A connection or JSON failure can clear up before the next search.
+      cache.delete(key);
+      return null;
+    });
 
   cache.set(key, p);
   return p;
