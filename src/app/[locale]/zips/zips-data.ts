@@ -6,6 +6,7 @@
  */
 
 import type { ZipStatus } from "./types";
+import { primaryUpgrade, upgradeLabel } from "./networkUpgrades";
 
 export const STATUS_ORDER: ZipStatus[] = [
   "Reserved",
@@ -22,6 +23,14 @@ export const LIFECYCLE: ZipStatus[] = ["Reserved", "Draft", "Proposed", "Final"]
 export function fmtZipNum(n: number): string {
   if (n < 1000) return String(n).padStart(4, "0");
   return String(n);
+}
+
+/** The line above a sandbox title: number, latest upgrade the ZIP is part of (if any), status. */
+export function sandboxCaption(num: number, status: ZipStatus): string {
+  const upgrade = primaryUpgrade(num);
+  return [`ZIP ${fmtZipNum(num)}`, upgrade && upgradeLabel(upgrade), status]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 export function zipUrl(n: number): string {

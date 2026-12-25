@@ -19,7 +19,7 @@ import {
   ISSUED_NOW_ZEC,
   SNAPSHOT_LABEL,
 } from "./shared";
-import { MARGINAL_FEE_ZATOSHIS } from "@/lib/zip317";
+import { MARGINAL_FEE_ZATOSHIS, feeForActions } from "@/lib/zip317";
 
 const TOTAL_SUPPLY_ZEC = ISSUED_NOW_ZEC;
 const ZATS_PER_ZEC = 1e8;
@@ -30,7 +30,7 @@ export default function Sandbox235() {
   const [actions, setActions] = useState(2); // actions/tx
   const [feePerAction, setFeePerAction] = useState(MARGINAL_FEE_ZATOSHIS); // zats
 
-  const dailyFeesZats = volume * actions * feePerAction;
+  const dailyFeesZats = volume * feeForActions(actions, feePerAction);
   const dailyBurnZats = dailyFeesZats * BURN_FRACTION;
   const dailyMinerZats = dailyFeesZats * (1 - BURN_FRACTION);
   const annualBurnZats = dailyBurnZats * 365;
@@ -62,7 +62,7 @@ export default function Sandbox235() {
           <>
             <SbCard title="What ZIP 235 Changes">
               <BodyText>
-                Today every transaction fee goes to the miner. ZIP 235 redirects{" "}
+                Before NU7, every transaction fee went to the miner. Since NU7, ZIP 235 redirects{" "}
                 <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">60% of fees</strong> to a burn (removed from circulation), like Ethereum's EIP-1559. Miners still receive the remaining 40%.
               </BodyText>
               <BodyText className="mt-2.5">
@@ -148,7 +148,7 @@ export default function Sandbox235() {
                 todayValue={0}
                 newValue={annualBurnZec}
                 fmt={(v) => fmtZec(v, 1)}
-                todayLabel="TODAY (no burn)"
+                todayLabel="BEFORE NU7 (no burn)"
                 newLabel="ZIP 235 (per year)"
               />
             </ChartCard>
@@ -163,7 +163,7 @@ export default function Sandbox235() {
                 todayValue={dailyFeesZats}
                 newValue={dailyMinerZats}
                 fmt={(v) => fmtZec(v / 1e8, 4)}
-                todayLabel="MINERS TODAY"
+                todayLabel="MINERS BEFORE NU7"
                 newLabel="MINERS · ZIP 235"
               />
             </ChartCard>
@@ -171,10 +171,10 @@ export default function Sandbox235() {
             <Assumptions
               items={[
                 <>
-                  <strong>Burn fraction fixed at 60%:</strong> drawn directly from ZIP 235 draft. The remaining 40% goes to miners.
+                  <strong>Burn fraction fixed at 60%:</strong> drawn directly from ZIP 235. The remaining 40% goes to miners.
                 </>,
                 <>
-                  <strong>Fee model:</strong> per-tx fee = actions × fee_per_action. Real fees include any user tip above conventional, which we ignore.
+                  <strong>Fee model:</strong> per-tx fee = max(2, actions) × fee_per_action (ZIP 317 grace window). Real fees include any user tip above conventional, which we ignore.
                 </>,
                 <>
                   <strong>Volume is held constant in time:</strong> we don't model congestion, fee bidding, or feedback effects from the burn itself.
