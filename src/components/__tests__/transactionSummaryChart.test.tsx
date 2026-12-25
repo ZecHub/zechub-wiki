@@ -162,6 +162,42 @@ describe("Transactions Summary bars around NU7", () => {
     global.fetch = originalFetch;
   });
 
+  it.each(["cumulative", "per-period"])(
+    "keeps the last sample when the selection lies within one week (%s)",
+    async (mode) => {
+      const { container } = await renderChart();
+      fireEvent.change(screen.getByLabelText(/^Start Height/), {
+        target: { value: "3541000" },
+      });
+      fireEvent.change(screen.getByLabelText(/^End Height/), {
+        target: { value: "3545000" },
+      });
+      if (mode === "per-period") {
+        fireEvent.click(screen.getByRole("checkbox", { name: /Cumulative/ }));
+      }
+
+      // Four samples, all between the weekly ticks at 3540096 and 3558528.
+      await waitFor(() => {
+        const ticks = container.querySelectorAll(".recharts-xAxis-tick-labels tspan");
+        expect([...ticks].map((el) => el.textContent)).toEqual(["#3544704"]);
+      });
+
+      if (mode === "per-period") {
+        await act(async () => {
+          fireEvent.mouseMove(container.querySelector(".recharts-wrapper")!, {
+            clientX: 400,
+            clientY: 200,
+          });
+        });
+        await waitFor(() =>
+          expect(
+            container.querySelector(".recharts-tooltip-wrapper"),
+          ).toHaveTextContent(/Sapling : 400(?!\d)/),
+        );
+      }
+    },
+  );
+
   it("plots one bar per week of target block time", async () => {
     const { container } = await renderChart();
     fireEvent.click(screen.getByRole("checkbox", { name: /Cumulative/ }));
