@@ -1745,6 +1745,8 @@
         "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
         "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
         "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
+        "saplingUnsupported": "This transaction has Sapling outputs. This tool can only read Orchard and Ironwood memos.",
+        "unsupportedVersion": "This transaction comes from a newer network upgrade than this tool knows, so it may not be able to read it.",
         "decryptFailed": "Could not decrypt a memo from this transaction."
       }
     }
