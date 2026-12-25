@@ -14,6 +14,8 @@
  * - Parsing rejects repeated parameters, malformed indexes and unsupported `req-` parameters.
  */
 
+import { addressNotices, readRevision2Address, type Revision2Address } from "./zip316/unifiedAddress";
+
 export const MAX_ZEC_SUPPLY = 21_000_000;
 export const MAX_MEMO_BYTES = 512;
 export const ZATOSHI_DECIMALS = 8;
@@ -26,12 +28,18 @@ export interface Zip321PaymentItem {
   message?: string;
 }
 
+const hasShieldedReceiver = ({ receivers }: Revision2Address) =>
+  receivers.includes("sapling") || receivers.includes("orchard");
+
 /**
- * Checks if a Zcash address is transparent (t1, t3, t2, tm) or TEX (ZIP-320).
+ * Checks if a Zcash address is transparent (t1, t3, t2, tm), TEX (ZIP-320), or
+ * a Unified Address whose only receiver is transparent (ZIP 316 Revision 2).
  */
 export function isTransparentAddress(address: string): boolean {
   if (!address) return false;
   const trimmed = address.trim();
+  const revision2 = readRevision2Address(trimmed);
+  if (revision2) return revision2.receivers.length > 0 && !hasShieldedReceiver(revision2);
   return (
     trimmed.startsWith("t1") ||
     trimmed.startsWith("t3") ||
@@ -48,6 +56,8 @@ export function isTransparentAddress(address: string): boolean {
 export function isShieldedAddress(address: string): boolean {
   if (!address) return false;
   const trimmed = address.trim();
+  const revision2 = readRevision2Address(trimmed);
+  if (revision2) return hasShieldedReceiver(revision2);
   return (
     trimmed.startsWith("zs") ||
     trimmed.startsWith("u1") ||
@@ -67,7 +77,8 @@ export type ClosedPool = "sprout" | "sapling";
  * NU8 (ZIP 219, included by ZIP 280): consensus only lets Sapling spends fund
  * Sapling outputs, and wallets MUST NOT mix other funds into such a payment, so
  * a sender holding Orchard, Ironwood or transparent ZEC cannot pay a zs1
- * address. Unified Addresses are not flagged: wallets pick another receiver.
+ * address. Unified Addresses are not flagged, because wallets pick another
+ * receiver, unless a Revision 2 one shows that Sapling is all it has.
  */
 export function closedPoolOf(address: string): ClosedPool | null {
   if (!address) return null;
@@ -79,6 +90,8 @@ export function closedPoolOf(address: string): ClosedPool | null {
   ) {
     return "sapling";
   }
+  const receivers = readRevision2Address(trimmed)?.receivers;
+  if (receivers?.length === 1 && receivers[0] === "sapling") return "sapling";
   // Sprout addresses are 95-character Base58Check: "zc" on Mainnet, "zt" on Testnet.
   // "ztestsapling" is matched above, so the "zt" test cannot catch Sapling.
   if (/^z[ct][1-9A-HJ-NP-Za-km-z]{93}$/.test(address.trim())) {
@@ -98,6 +111,11 @@ export function closedPoolNote(address: string): string | null {
   if (pool === "sapling") return SAPLING_CLOSED_NOTE;
   if (pool === "sprout") return SPROUT_CLOSED_NOTE;
   return null;
+}
+
+/** One line to show under a valid address: its pool is closed, or it will expire. */
+export function addressNote(address: string): string | null {
+  return closedPoolNote(address) ?? addressNotices(address)[0]?.message ?? null;
 }
 
 /**
@@ -247,6 +265,9 @@ export function validateZip321Payment(payment: Zip321PaymentItem): {
   if (!payment.address || !payment.address.trim()) {
     return { valid: false, error: "Address is required" };
   }
+
+  const blocked = addressNotices(payment.address).find((notice) => notice.blocked);
+  if (blocked) return { valid: false, error: blocked.message };
 
   if (payment.amount !== undefined && payment.amount !== null && payment.amount !== "") {
     try {

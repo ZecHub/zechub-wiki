@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { addressNotices, readRevision2Address, type AddressNotice } from '@/lib/zip316/unifiedAddress';
 
 /*
  * UNIFIED ADDRESS DECODER
@@ -78,6 +79,7 @@ const RECEIVER_META: Record<string, { label: string; icon: string; accent: strin
   orchard: { label: 'Orchard', icon: '❋', accent: '#a78bfa' },
   tex: { label: 'TEX (P2PKH wrapped)', icon: '⬡', accent: '#fb923c' },
   pq: { label: 'Post-quantum transparent (Bonsai)', icon: "bonsai", accent: '#22c55e' },
+  unknown: { label: 'Not recognised by this tool', icon: '?', accent: '#64748b' },
   full: { label: 'Full Address', icon: '⬡', accent: '#147DF6' },
 };
 
@@ -94,20 +96,26 @@ const LABEL_CLASS =
 const WASM_URL = '/wasm/zaddr_wasm_parser_bg.wasm';
 const WASM_IMPORT_MODULE = './zaddr_wasm_parser_bg.js';
 
-/** Classify HRP for clearer type badges on NU8 addresses. */
-function classifyHrp(addr: string): string | null {
-  const lower = addr.toLowerCase();
-  if (lower.startsWith('tutest1')) return 'Post-quantum (TU testnet)';
-  if (lower.startsWith('tu1')) return 'Post-quantum (TU)';
-  if (lower.startsWith('zutest1')) return 'Post-quantum (ZU testnet)';
-  if (lower.startsWith('zu1')) return 'Post-quantum (ZU)';
-  return null;
+/**
+ * Type badge for a Revision 2 address (zu1, tu1). It comes from the receivers,
+ * not the prefix: zu is always shielded-only, and only some tu are post-quantum.
+ */
+function revision2Label(addr: string): string | null {
+  const info = readRevision2Address(addr);
+  if (!info) return null;
+  const { network, receivers, shieldedOnly } = info;
+  let label = 'Unified';
+  if (shieldedOnly) label += ', shielded only';
+  else if (receivers.includes('pq')) label += ', post-quantum transparent receiver';
+  else if (receivers.includes('p2pkh') || receivers.includes('p2sh')) label += ', can be paid transparently';
+  return network === 'mainnet' ? label : `${label} (${network})`;
 }
 
 export default function AddressDecoder() {
   const [input, setInput] = useState('');
   const [receivers, setReceivers] = useState<Array<{ key: string; address: string }>>([]);
   const [addressType, setAddressType] = useState<string | null>(null);
+  const [notices, setNotices] = useState<AddressNotice[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [wasmReady, setWasmReady] = useState(false);
   const [wasmError, setWasmError] = useState<string | null>(null);
@@ -177,6 +185,7 @@ export default function AddressDecoder() {
     setError(null);
     setReceivers([]);
     setAddressType(null);
+    setNotices([]);
     setSelectedQR(null);
 
     const addr = input.trim();
@@ -196,15 +205,15 @@ export default function AddressDecoder() {
       }
 
       if (!validateFn(addr)) {
-        setError('Not a valid Zcash address');
+        setError(addressNotices(addr).find((notice) => notice.blocked)?.message ?? 'Not a valid Zcash address');
         setLoading(false);
         return;
       }
 
-      // Prefer a specific PQ label when the HRP indicates it
-      const hrpLabel = classifyHrp(addr);
-      if (hrpLabel) {
-        setAddressType(hrpLabel);
+      const label = revision2Label(addr);
+      if (label) {
+        setAddressType(label);
+        setNotices(addressNotices(addr));
       } else if (typeFn) {
         setAddressType(typeFn(addr));
       }
@@ -216,7 +225,14 @@ export default function AddressDecoder() {
       if (result.sapling) list.push({ key: 'sapling', address: result.sapling });
       if (result.orchard) list.push({ key: 'orchard', address: result.orchard });
       if (result.tex) list.push({ key: 'tex', address: result.tex });
-      if (result.pq) list.push({ key: 'pq', address: result.pq });
+      // The parser returns a receiver it doesn't know in the pq field, as "unknown:0x05".
+      const unknown = readRevision2Address(addr)?.unknown.map((typecode) => `unknown:0x${typecode.toString(16).padStart(2, '0')}`) ?? [];
+      if (result.pq?.startsWith('unknown:')) {
+        if (unknown.length === 0) unknown.push(result.pq);
+      } else if (result.pq) {
+        list.push({ key: 'pq', address: result.pq });
+      }
+      if (unknown.length > 0) list.push({ key: 'unknown', address: unknown.join(', ') });
       list.push({ key: 'full', address: addr });
       setReceivers(list);
     } catch (err: unknown) {
@@ -308,6 +324,11 @@ export default function AddressDecoder() {
           >
             {addressType}
           </span>
+          {notices.map(({ blocked, message }) => (
+            <p key={message} className={`mt-2 text-[13px] ${blocked ? 'text-red-400' : 'text-amber-700 dark:text-amber-300'}`}>
+              {message}
+            </p>
+          ))}
         </div>
       )}
 
@@ -331,7 +352,7 @@ export default function AddressDecoder() {
             generate individual QR codes.
           </p>
           <p className="text-xs text-zinc-400 dark:text-[#3d4e60] mt-2 font-mono">
-            Supports: t1 · t3 · zs1 · u1 · tu1 / tutest1 (PQ) · zu1 / zutest1 (PQ) · tex1
+            Supports: t1 · t3 · zs1 · u1 · zu1 (shielded only) · tu1 (may be post-quantum) · tex1
           </p>
         </div>
       )}

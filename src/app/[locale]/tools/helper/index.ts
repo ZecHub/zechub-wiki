@@ -1,3 +1,4 @@
+import { addressNotices } from "@/lib/zip316/unifiedAddress";
 import type { ZaddrModuleAny } from "../hooks/useWasm";
 
 export type ZcashNetwork = "mainnet" | "testnet" | "unknown";
@@ -19,6 +20,9 @@ export function validateZcashAddress(
   }
 
   try {
+    const blocked = addressNotices(address).find((notice) => notice.blocked);
+    if (blocked) return { valid: false, error: blocked.message };
+
     if (!validate(address)) {
       return { valid: false, error: "Not a valid Zcash address" };
     }
@@ -41,6 +45,8 @@ export function detectZcashNetwork(addr: string): ZcashNetwork {
     addr.startsWith("tm") ||
     addr.startsWith("t2") ||
     addr.startsWith("utest1") ||
+    addr.startsWith("zutest1") ||
+    addr.startsWith("tutest1") ||
     addr.startsWith("ztestsapling") ||
     addr.startsWith("textest1")
   ) {
@@ -55,6 +61,8 @@ export function detectZcashNetwork(addr: string): ZcashNetwork {
     addr.startsWith("t3") ||
     addr.startsWith("zs1") ||
     addr.startsWith("u1") ||
+    addr.startsWith("zu1") ||
+    addr.startsWith("tu1") ||
     addr.startsWith("tex1")
   ) {
     return "mainnet";

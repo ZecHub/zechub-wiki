@@ -4,12 +4,14 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, CircleCheck, CircleX, Copy, ImageUp } from "lucide-react";
 import {
+  classifyZip321Address,
   formatZatoshis,
   inspectZip321Uri,
   type Zip321AddressKind,
   type Zip321InspectedPayment,
   type Zip321Issue,
 } from "@/lib/zip321Inspect";
+import { readRevision2Address } from "@/lib/zip316/unifiedAddress";
 import { useWasm, type ZaddrModuleAny } from "./hooks/useWasm";
 import WasmInitStatus from "./WasmInitStatus";
 
@@ -71,7 +73,7 @@ function checkAddress(mod: ZaddrModuleAny | null, address: string): AddressCheck
   if (!isValid) return undefined;
   try {
     if (!isValid(address)) return { valid: false };
-    if (!address.startsWith("u")) return { valid: true };
+    if (classifyZip321Address(address).kind !== "unified") return { valid: true };
     return { valid: true, orchard: receivers ? Boolean(receivers(address)?.orchard) : undefined };
   } catch {
     return { valid: false };
@@ -108,7 +110,9 @@ export default function PaymentUriInspector() {
     const extra: Zip321Issue[] = [];
     for (const p of inspection.payments) {
       const check = addressChecks.get(p.index);
-      if (check && !check.valid && p.addressKind !== "unknown") {
+      // A Revision 2 address that reads correctly has a good checksum; if the parser
+      // still refuses it, the inspection above already says why.
+      if (check && !check.valid && p.addressKind !== "unknown" && !readRevision2Address(p.address ?? "")) {
         extra.push({ level: "error", index: p.index, message: "The address fails its checksum; it is mistyped or corrupted." });
       }
       if (p.asset && check?.valid && check.orchard === false) {
