@@ -58,11 +58,13 @@ export default function MiningPoolsDominanceChart({
           range,
           controller.signal,
         );
-        setDominance(data);
+        // The helper resolves to null on abort. Only the active range may
+        // update the data or dismiss its loading indicator.
+        if (!controller.signal.aborted) setDominance(data);
       } catch (err) {
         console.error("Error fetching mining pools dominance:", err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
