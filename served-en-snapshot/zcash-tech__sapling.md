@@ -67,10 +67,11 @@ Sapling followed Overwinter, the June 2018 upgrade that prepared the network's u
 
 ## What came after
 
-Two later upgrades changed the shielded pools around Sapling:
+Three later upgrades changed Sapling or the shielded pools around it:
 
 - **Canopy (November 18, 2020)** stopped new value from entering the older Sprout pool. See [Canopy](/zcash-tech/canopy).
 - **NU5 (May 31, 2022)** added the Orchard pool, which needs no trusted setup, and Unified Addresses that can hold Sapling and Orchard receivers together. See [NU5](/zcash-tech/nu5).
+- **NU8 (December 17, 2026)** closed Sapling to new value. Funds already there can still be spent ([ZIP 219](https://zips.z.cash/zip-0219)). See [NU8](/zcash-tech/nu8).
 
 The [Halo](/zcash-tech/halo) page explains the proof system behind Orchard.
 

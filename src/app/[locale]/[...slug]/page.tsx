@@ -420,7 +420,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const PILLS: Record<string, [string, string]> = {
         "ironwood pool": ["Current", "brand"],
         "orchard pool": ["Spend-only", "amber"],
-        "sapling pool": ["Active", "green"],
+        "sapling pool": ["Exit-only", "amber"],
         "sprout pool": ["Retired", "slate"],
         "transparent pool": ["Public", "slate"],
       };

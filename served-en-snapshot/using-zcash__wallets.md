@@ -609,7 +609,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | Windows | Linux
 - Wallet Support: 24-Word Seed Phrase | Wallet Import | Offline Signing | Viewing Keys | Self-Custodial
 - Pools: Transparent | Sapling | Orchard | Ironwood
-- Features: Self-Custodial | Shielded Transactions | QR Payments | Pool Transfers | Offline Signing | Encrypted Backup | TEX Address
+- Features: Shielded Transactions | QR Payments | Pool Transfers | Offline Signing | Encrypted Backup | TEX Address
 - NU7: Not Ready
 - Source: Open Source
 
@@ -705,7 +705,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
  - Operating System: Android | iOS
  - Wallet Support: Seed Phrase | Offline Signing | QR Code Transaction Signing | Self-Custodial
  - Pools: Transparent | Sapling | Orchard | Ironwood
- - Features: Self-Custodial | Air-Gapped Signing | Shielded Transactions | On-Demand Shielding | QR Code Communication | Offline Private Key Storage
+ - Features: Air-Gapped Signing | Shielded Transactions | On-Demand Shielding | QR Code Communication | Offline Private Key Storage
  - NU7: Ready
  - Source: Open Source
 
@@ -737,7 +737,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
  - Operating System: Android | iOS | Browser
  - Wallet Support: Self-Custodial | Hardware
  - Pools: Transparent | Shielded (Sapling)
- - Features: Self-Custodial | Multi-Chain | Decentralized Exchange (DEX) | Cross-Chain Swaps | ZEC Support | Shielded Transactions
+ - Features: Multi-Chain | Decentralized Exchange (DEX) | Cross-Chain Swaps | ZEC Support | Shielded Transactions
  - NU7: Not Verified
  - Source: Open Source
 
@@ -762,11 +762,27 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Source Code: https://github.com/OneKeyHQ/hardware-js-sdk
 - Devices: Mobile | Desktop | Hardware
 - Operating System: Android | iOS | macOS | Windows | Linux
-- Wallet Support: Self-Custodial | Hardware
+- Wallet Support: Self-Custodial | Hardware | Unified Address
 - Pools: Transparent | Shielded | Ironwood
-- Features: Self-Custodial | Multi-Chain | Swap | Hardware Wallet Signing | Air-Gap (QR) Signing | ZEC Support | Shielded Transactions | Unified Address
+- Features: Multi-Chain | Swap | Hardware Wallet Signing | Air-Gap (QR) Signing | ZEC Support | Shielded Transactions
 - NU7: Not Verified
 - NU8: Not Verified
+- Source: Open Source
+
+</div>
+
+<div className="my-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm dark:border-slate-700 dark:bg-white/5 sm:p-6 [&_h2]:!mt-0 [&_h2]:!mb-4 [&_h2]:!border-0 [&_h2]:!pt-0 [&_ul]:!my-0 [&_p]:!mb-0 [&_p+ul]:!mt-3">
+
+## <img src="/content-images/wallets/pcash-icon.webp" alt="P.CASH Wallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> [P.CASH Wallet](https://p.cash/)
+
+- Source Code: https://github.com/piratecash/pcash-wallet
+- Devices: Mobile | Desktop
+- Operating System: Android | Windows | Linux | macOS
+- Wallet Support: Seed Phrase | Unified Address | Self-Custodial
+- Pools: Transparent | Sapling | Orchard | Ironwood
+- Features: ZEC Support | Multi Coin | Shielded Memo | Shielded Transactions | Swaps
+- NU7: Compatible
+- NU8: Compatible
 - Source: Open Source
 
 </div>

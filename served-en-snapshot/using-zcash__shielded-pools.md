@@ -9,8 +9,8 @@
 - Zcash has **five value pools**: Transparent, Sprout, Sapling, Orchard and Ironwood.
 - **Ironwood** is the newest shielded pool. It activated with NU6.3 on 28 July 2026 at block 3,428,143, and new shielded value goes there.
 - **Orchard** is **spend-only**: no new value can enter it, and funds already there can be spent and migrated into Ironwood.
-- **Sapling** (addresses starting with `zs`) is still accepted and widely supported.
-- **Sprout** is the original shielded pool from 2016. Newer wallets focus on Sapling and Ironwood.
+- **Sapling** (addresses starting with `zs`) is **exit-only** since NU8 on 17 December 2026: funds already there can be spent, but no new value can enter.
+- **Sprout** is the original shielded pool from 2016. Since NU7, funds left in it can no longer be moved on Mainnet.
 - **Transparent** addresses (`t...`) work like Bitcoin: everything is public.
 - Moving value between pools is public and counted by the turnstile. The most private payments stay inside a shielded pool.
 
@@ -21,8 +21,8 @@ Zcash keeps funds in separate accounting systems called **value pools**. Each po
 | Pool | Privacy | Notes |
 | --- | --- | --- |
 | Transparent | None | Public, like Bitcoin. Addresses start with `t`. |
-| Sprout | Shielded | The original pool, launched 28 October 2016. |
-| Sapling | Shielded | Introduced 28 October 2018. Addresses start with `zs`. |
+| Sprout | Shielded | The original pool, launched 28 October 2016. Funds cannot be moved since NU7. |
+| Sapling | Shielded | Introduced 28 October 2018. Addresses start with `zs`. Exit-only since NU8. |
 | Orchard | Shielded | Activated 31 May 2022 with NU5. Spend-only after Ironwood. |
 | Ironwood | Shielded | Activated 28 July 2026 with NU6.3. Where new shielded value goes. |
 
@@ -70,7 +70,14 @@ What Sapling added:
 - Viewing keys, so you can show incoming and outgoing activity without exposing your spending key.
 - Separate keys that let hardware wallets sign shielded transactions.
 
-Sapling addresses begin with `zs`. Sapling is not affected by Orchard being spend-only: it still accepts funds, and shielded wallets support it.
+Sapling addresses begin with `zs`. Since [NU8](/zcash-tech/nu8) activated on 17 December 2026 at block 3,685,000, **Sapling is exit-only** ([ZIP 219](https://zips.z.cash/zip-0219)):
+
+- Funds already in Sapling can still be spent. They can move to another Sapling address or leave for another pool.
+- Transparent, Orchard or Ironwood funds can no longer pay a `zs` address. Only Sapling funds can.
+- Miners can no longer receive block rewards in Sapling.
+- ZIP 219 asks wallets to offer a migration to Ironwood. As with Orchard, the amount that leaves the pool is public.
+
+No date has been set for switching off Sapling spending.
 
 <h3 id="sprout" class="text-3xl font-bold my-4">Sprout</h3>
 
@@ -81,7 +88,7 @@ Sprout was the first open, permissionless zero-knowledge privacy protocol. It la
 
 Sprout was also the pool used during the [slow-start mining period](https://electriccoin.co/blog/slow-start-and-mining-ecosystem/) that shaped how early ZEC was distributed.
 
-As shielded use grew, Sprout proved slow and limited in privacy and scalability, which led to the Sapling upgrade. If you still hold Sprout funds, move them into a newer pool with a wallet that supports it.
+As shielded use grew, Sprout proved slow and limited in privacy and scalability, which led to the Sapling upgrade. Sprout funds can no longer be moved since NU7 activated on 6 November 2026. If you hold Sprout keys, keep them safe and see [Recovering Funds](/using-zcash/recovering-funds).
 
 <h3 id="transparent" class="text-3xl font-bold my-4">Transparent</h3>
 
@@ -111,7 +118,7 @@ What this means for you:
 
 1. **New shielded activity** goes into Ironwood automatically. There is nothing to do.
 2. **Existing Orchard funds** need to migrate. Wallets that support Ironwood do this for you, usually in stages.
-3. **Sapling is unaffected.** Only Orchard was sealed.
+3. **Existing Sapling funds** can still be spent, but Sapling was closed to new value too, at NU8 ([ZIP 219](https://zips.z.cash/zip-0219)). Move them to Ironwood when your wallet offers it.
 4. **The turnstile counts every crossing**, which is what shows that no coin was invented along the way.
 
 > **One privacy caveat.** The turnstile publishes the *amount* that crosses between pools, along with the block height. Sender and receiver stay hidden, but a distinctive amount can be linked back to you. That is why wallets migrate in stages using standard denominations instead of moving a balance in one recognizable lump. Let your wallet set the pace, and consider Tor or a VPN so your IP address is not tied to the amounts you move.
@@ -122,8 +129,9 @@ See [The Turnstile](/zcash-tech/the-turnstile) for how the accounting works.
 
 - **Sending from a t-address to a t-address.** It is fully public. Shield funds first.
 - **Assuming Orchard still accepts funds.** It is spend-only since 28 July 2026. Value can leave, but nothing new goes in.
+- **Assuming Sapling still accepts funds.** It is exit-only since 17 December 2026. If someone gives you a `zs` address and your ZEC is not in Sapling, ask them for a unified address.
 - **Confusing Sapling and unified addresses.** Sapling addresses start with `zs`. Unified addresses start with `u1` and bundle several receivers, so the pool your payment lands in depends on which receivers the address carries.
-- **Leaving funds in Sprout.** Move them into a newer pool.
+- **Expecting to move funds out of Sprout.** This stopped working when NU7 activated.
 - **Expecting a migration to be invisible.** The amount crossing the turnstile is public, even though sender and receiver are not.
 - **Assuming shielding is fully private.** The act of shielding is visible on-chain. What happens afterwards inside the shielded pool is not.
 

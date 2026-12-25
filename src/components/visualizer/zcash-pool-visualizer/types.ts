@@ -27,7 +27,7 @@ export const POOLS: Record<PoolType, PoolData> = {
     type: "sapling",
     name: "Sapling",
     description:
-      "Shielded transactions with zero-knowledge proofs. Sender, receiver, and amount are encrypted.",
+      "Shielded transactions with zero-knowledge proofs. Sender, receiver, and amount are encrypted. Exit-only since NU8: funds can be spent, but no new value can enter.",
     exampleAddress:
       "zs1z7rejlpsa98s2rrrfkwmaxu53e4ue0ulcrw0h4x5g8jl04tak0d3mm47vdtahatqrlkngh9sly",
     addressPrefix: "zs1",
@@ -109,7 +109,7 @@ export const STAGES: Stage[] = [
     title: "Sapling Addresses",
     subtitle: "z-addresses (zs1...)",
     description:
-      "Shielded transactions using zero-knowledge proofs. Fast and private.",
+      "An older shielded pool, exit-only since NU8. Funds can be spent, but no new value can enter.",
     type: "pool",
     focusPool: "sapling",
   },
@@ -118,7 +118,7 @@ export const STAGES: Stage[] = [
     title: "Orchard Protocol",
     subtitle: "Unified Addresses (u1...)",
     description:
-      "The latest privacy protocol with enhanced anonymity and improved cryptography.",
+      "The previous main shielded pool, spend-only since Ironwood (NU6.3).",
     type: "pool",
     focusPool: "orchard",
   },
@@ -146,7 +146,7 @@ export const STAGES: Stage[] = [
       "Move funds from transparent to shielded pool. Source is visible, but destination is hidden.",
     type: "transaction",
     transactionFrom: "transparent",
-    transactionTo: "sapling",
+    transactionTo: "ironwood",
     amount: "1.5 ZEC",
   },
   {
