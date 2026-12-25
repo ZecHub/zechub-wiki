@@ -1,8 +1,8 @@
 // Help Build ZecHub (contribute/help-build-zechub). The page is the short "ways to help" entry point, so it is
 // organized as a TL;DR, a table of ways to help (cards on phones), how rewards work, and the contributor form that is
 // required before a payout. The workflow details stay on the Contributing Guide. Kept from the original: every link,
-// the ZecBounties video and image, the contributor-form requirement (name and shielded address) and the embedded
-// form (same form URL, laid out with classes because the site strips inline styles). Skipped if the H1 is missing.
+// the ZecBounties video and image, the contributor-form requirement (name and shielded address) and the form (same
+// form URL, now a button because the site's CSP does not allow framing noteforms.com). Skipped if the H1 is missing.
 
 const frame = (id: string, title: string) => `<div className="my-8 w-full aspect-video max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-lg bg-black">
   <iframe
@@ -67,7 +67,7 @@ const BEFORE_FORM = `## TL;DR
 - Open tasks and paid work are on [ZEC Bounties](https://bounties.zechub.wiki/), and you can suggest bounties there too.
 - Reward amounts are not fixed in ZEC. They follow the [bounty amounts policy](https://bounties.zechub.wiki/docs/bounty-amounts).
 - A merged pull request is not the same as an approved or paid reward.
-- To be paid, complete the contributor declaration form at the bottom of this page.
+- To be paid, complete the contributor declaration form linked at the bottom of this page.
 
 If you are a member of the Zcash community and want to help build ZecHub, there are several ways to start.
 
@@ -124,15 +124,6 @@ const AFTER_FORM = `
 export function rewriteHelpBuildGuide(original: string): string {
   const h1 = original.match(/^# Help Build ZecHub\s*$/m);
   if (!h1 || h1.index === undefined) return original;
-  // The source embeds the form with an inline style, which the site strips, so the form is laid out with classes.
-  const formBlock = `<div className="my-6 w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
-  <iframe
-    className="block w-full"
-    height="540"
-    title="ZecHub contributor declaration form"
-    src="https://noteforms.com/forms/zechub-contributor-form-yomcwt"
-    loading="lazy"
-  />
-</div>`;
+  const formBlock = `<LinkButton href="https://noteforms.com/forms/zechub-contributor-form-yomcwt" label="Open the contributor declaration form" emphasis="strong" />`;
   return original.slice(0, h1.index + h1[0].length) + "\n\n" + BEFORE_FORM + formBlock + "\n" + AFTER_FORM;
 }

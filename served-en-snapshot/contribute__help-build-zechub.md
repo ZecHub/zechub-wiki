@@ -11,7 +11,7 @@
 - Open tasks and paid work are on [ZEC Bounties](https://bounties.zechub.wiki/), and you can suggest bounties there too.
 - Reward amounts are not fixed in ZEC. They follow the [bounty amounts policy](https://bounties.zechub.wiki/docs/bounty-amounts).
 - A merged pull request is not the same as an approved or paid reward.
-- To be paid, complete the contributor declaration form at the bottom of this page.
+- To be paid, complete the contributor declaration form linked at the bottom of this page.
 
 If you are a member of the Zcash community and want to help build ZecHub, there are several ways to start.
 
@@ -127,15 +127,7 @@ A merged pull request is not the same as an approved or paid reward.
 
 To make payouts, ZecHub requires every contributor to complete a declaration form with their **name** and a **shielded address**. The form accepts a Zcash, Namada, Penumbra or Ycash address.
 
-<div className="my-6 w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
-  <iframe
-    className="block w-full"
-    height="540"
-    title="ZecHub contributor declaration form"
-    src="https://noteforms.com/forms/zechub-contributor-form-yomcwt"
-    loading="lazy"
-  />
-</div>
+<LinkButton href="https://noteforms.com/forms/zechub-contributor-form-yomcwt" label="Open the contributor declaration form" emphasis="strong" />
 
 
 ## Related pages

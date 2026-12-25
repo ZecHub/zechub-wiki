@@ -1,3 +1,4 @@
+import { blockedFrameUrl } from "@/lib/blockedFrameUrl";
 import { youTubeId } from "@/lib/youtube";
 
 // Content pages often embed YouTube as MDX JSX:
@@ -12,7 +13,8 @@ import { youTubeId } from "@/lib/youtube";
 // YouTube/Google on page load, contrary to the privacy page. This plugin turns
 // every JSX <iframe> whose src is a YouTube embed into a plain hast element,
 // which MDX renders through `components.iframe` like any markdown iframe.
-// Non-YouTube JSX iframes are left untouched.
+// An iframe the CSP blocks takes the same route, so the override can link to it.
+// Other JSX iframes are left untouched.
 
 type JsxAttribute = { type: string; name?: string; value?: unknown };
 type Node = {
@@ -40,7 +42,7 @@ function stringAttribute(node: Node, name: string): string | undefined {
 function rewrite(node: Node): void {
   if (isJsxElement(node) && node.name === "iframe") {
     const src = stringAttribute(node, "src");
-    if (src && youTubeId(src)) {
+    if (src && (youTubeId(src) || blockedFrameUrl(src))) {
       const title = stringAttribute(node, "title");
       node.type = "element";
       node.tagName = "iframe";
