@@ -4,6 +4,7 @@
 //   administers the Zcash Community Grants funds (8% of the block subsidy), keeps them as a Restricted Fund with separate accounting,
 //   administers committee compensation, may veto committee decisions that break Cayman law or its reporting duties, and publishes
 //   the dashboard, minutes and reports. ZCG Committee decisions need no FPF board approval.
+// - ZIP 1018 (NU8, 17 December 2026): the 8% ZCG stream ended; FPF still holds the existing ZCG funds.
 // - FPF Q1 2026 report on the Zcash Community Forum (back-office services, ZCG milestones, retroactive grants cycles, feasibility
 //   supplement on a separate ZCG entity) and the Q3 2026 retroactive grants call (FPF administers submissions and reporting and
 //   performs KYC above USD 50,000).
@@ -19,21 +20,21 @@ The **Financial Privacy Foundation (FPF)** is an independent non-profit based in
 
 | Role | What FPF does | Basis |
 |---|---|---|
-| Zcash Community Grants | Receives and administers the 8% of the block subsidy set aside for ZCG and pays grants and milestones | [ZIP 1015](https://zips.z.cash/zip-1015) and [ZIP 1016](https://zips.z.cash/zip-1016) |
+| Zcash Community Grants | Holds and administers the ZCG funds and pays grants and milestones. The 8% of the block subsidy that fed them ended at NU8 | [ZIP 1015](https://zips.z.cash/zip-1015) and [ZIP 1016](https://zips.z.cash/zip-1016) |
 | Coinholder-directed retroactive grants | Runs the application process: submissions, reporting, a summary before each vote and KYC checks | [Retroactive grants program](/zcash-organizations/coinholder-directed-retroactive-grants) |
 | Back office for Zcash teams | Provides legal, financial and administrative services so that unincorporated teams can focus on building | [FPF Q1 2026 report](https://forum.zcashcommunity.com/t/fpf-q1-report-supplements/55722) |
 
 ## Zcash Community Grants
 
-ZIP 1015 sets out FPF's duties for the ZCG funding stream, and ZIP 1016 continues the 8% stream under the same rules once the original stream expires. It is a company limited by guarantee incorporated in the Cayman Islands. Under the ZIP, FPF:
+ZIP 1015 sets out FPF's duties for the ZCG funding stream, and ZIP 1016 continued the 8% stream under the same rules from NU6.1. FPF is a company limited by guarantee incorporated in the Cayman Islands. Under the ZIP, FPF:
 
-- receives and administers the ZCG funds and may spend them only on grants and on expenses reasonably related to running ZCG, not on its own operations;
+- administers the ZCG funds and may spend them only on grants and on expenses reasonably related to running ZCG, not on its own operations;
 - records the funds as a restricted fund and keeps separate accounts for them;
 - administers the compensation of ZCG Committee members;
 - publishes the ZCG dashboard, meeting minutes, quarterly and annual reports and an annual financial report;
 - must explore turning ZCG into an independent organization if that is economically viable.
 
-The ZCG Committee takes the funding decisions. They are final and do not need approval from FPF's board, but FPF can veto a decision that would violate Cayman law or its reporting obligations. The ZCG stream runs until Zcash's third halving. See [Zcash Community Grants](/zcash-organizations/zcash-community-grants) for how to apply.
+The ZCG Committee takes the funding decisions. They are final and do not need approval from FPF's board, but FPF can veto a decision that would violate Cayman law or its reporting obligations. The ZCG stream ended when [NU8](/zcash-tech/nu8) activated on 17 December 2026 ([ZIP 1018](https://zips.z.cash/zip-1018)), so grants are now paid from the funds FPF already holds. See [Zcash Community Grants](/zcash-organizations/zcash-community-grants) for how to apply.
 
 ## Retroactive grants
 
