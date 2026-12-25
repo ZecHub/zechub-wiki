@@ -15,7 +15,7 @@ Zallet is currently in **beta**. It has not been fully reviewed. Breaking change
 - Zallet is a **full-node RPC wallet**, not a mobile light wallet and not a consensus node.
 - It replaces the wallet half of `zcashd`. The node half is [Zebra](/zcash-tech/zebra-full-node) or [Zakura](/zcash-tech/zakura-node).
 - Written in **Rust**, dual-licensed MIT / Apache-2.0, maintained in [zcash/zallet](https://github.com/zcash/zallet).
-- Latest published release: **v0.1.0-beta.4** (2 November 2026). It follows [NU7](NU7.md) and needs `zebrad` **7.0.0 or later**.
+- Latest published release: **v0.1.0-beta.5** (17 December 2026). It follows [NU8](/zcash-tech/nu8) and needs `zebrad` **8.0.0 or later**.
 - Reads chain data through one backend, **zebra**: `ReadStateService` against the state directory of a `zebrad` on the same host, plus Zebra's JSON-RPC. The Zaino backend was removed in v0.1.0-beta.4.
 - Exposes a **zcashd-compatible JSON-RPC** subset. Some methods changed; some were omitted on purpose.
 - Key material is always encrypted with **age**. Transaction history, addresses, and viewing keys sit in the clear in `wallet.db`.
@@ -151,7 +151,7 @@ Intentionally omitted methods include `createrawtransaction`, `fundrawtransactio
 
 From the [Zebra book page on Zallet](https://zebra.zfnd.org/user/zallet.html):
 
-- **Match the versions.** Zallet 0.1.0-beta.4 follows NU7 and its `zebra` backend requires zebrad 7.0.0 or later ([release notes](https://github.com/zcash/zallet/releases/tag/v0.1.0-beta.4)). Earlier betas (0.1.0-beta.3) read database format 28, which Zebra 6.x writes, and cannot read the format 29 state that Zebra 7.0.0 writes.
+- **Match the versions.** Zallet 0.1.0-beta.5 (17 December 2026) follows NU8 (block 3,685,000), and its `zebra` backend requires zebrad 8.0.0 or later, not an 8.0.0 release candidate ([backend changelog](https://github.com/zcash/zallet/blob/v0.1.0-beta.5/backends/zebra/CHANGELOG.md)). It reads database format 30, which Zebra 8 writes, and cannot read the format 29 state of Zebra 7.x, so upgrade both together.
 - **Same machine.** Zallet reads zebrad's cache directory directly, so it must run on the same machine as zebrad. A remote backend is only a proposal ([zcash/wallet issue 899](https://github.com/zcash/wallet/issues/899)).
 - **Indexer build.** zebrad must be built with the `indexer` feature. Release binaries and the published Docker images do not include it. Without it, Zallet starts but reads an empty spending-transaction index.
 - **Keep the indexer private.** The indexer gRPC service has no authentication. Bind it to loopback (the book uses 127.0.0.1:8230, with JSON-RPC on 127.0.0.1:8232).
