@@ -175,10 +175,7 @@ export function computeStats(grants: Grant[]) {
   }, 0);
 
   const avgGrant = totalGrants ? totalAmountUSD / totalGrants : 0;
-  const completed = grants.filter(
-    (g) => g.summary.completedPercent === 100,
-  ).length;
-
+  const { completed } = computeGrantStatusStats(grants);
   const completionRate = totalGrants ? (completed / totalGrants) * 100 : 0;
 
   return { totalGrants, totalAmountUSD, totalZec, avgGrant, completionRate };

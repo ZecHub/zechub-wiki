@@ -72,7 +72,7 @@ export function ZipAndGrantsChart(props: Props) {
       color: "hsl(262, 80%, 60%)",
     },
     {
-      label: "Completion",
+      label: "Grants Completed",
       value: `${data.stats.completionRate.toFixed(0)}%`,
       icon: CheckCircle,
       color: "hsl(120, 60%, 45%)",
