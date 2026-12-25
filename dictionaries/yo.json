@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Àwọn ibi láti ná ZEC",
     "Podcast": "Àwọn ìsọfúnni",
     "Post-Quantum Security": "Ààbò Lẹ́yìn Kúántọ̀mù",
+    "Practice Wallet": "Àpò owó ìdánrawò",
     "Privacy & networks": "Àṣírí àti àwọn nẹ́tíwọ́ọ̀kì",
     "Privacy Tools": "Àwọn irinṣẹ Ìpamọ́",
     "Private Community Treasury": "Ìkáwọ́ Ìpínlẹ̀ Àdáni",
@@ -1488,6 +1489,7 @@
         "Developers": "Àwọn Olùgbéejáde",
         "Brand": "Àmì ọ̀pá",
         "Wallets": "Àwọn pọ́ọ̀sì",
+        "Practice Wallet": "Àpò owó ìdánrawò",
         "Sitemap": "Àwòrán ojúlé",
         "Tutorials": "Àwọn ẹ̀kọ́",
         "Bounties": "Àwọn ẹ̀bùn",
@@ -2142,6 +2144,273 @@
       "title": "Àkọlé tí ó wà ní gbangba",
       "bodyBefore": "Gbogbo nkan ti o wa nibi jẹ gbangba. O le ka ati ṣayẹwo koodu aaye naa ati awọn ibeere oju-iwe yii ni awọn ibi ipamọ wa lori",
       "bodyAfter": "Àlàyé yìí ṣàpèjúwe ìwà tí ojúlé náà ń hù nísinsìnyí, a sì máa ń mú un bá a ṣe ń ṣe nígbà tí ìwà náà bá yí padà."
+    }
+  },
+  "practice": {
+    "title": "Àpò owó ìdánrawò",
+    "intro": "Dán àpò owó Zcash wò pẹ̀lú ZEC ìdánrawò. Lẹ́yìn ìgbésẹ̀ kọ̀ọ̀kan, wàá rí ohun tó yí padà fún ọ, àti ohun tí gbogbo ẹlòmíràn lè rí.",
+    "safe": "Kò sí ohun gidi kankan níbí. Kò sí kọ́kọ́rọ́ kankan, kò sì sí ohun tó ń jáde kúrò nínú aṣàwákiri rẹ.",
+    "exerciseOf": "Ìdánrawò {number} nínú {total}",
+    "solvedOf": "O ti yanjú {done} nínú {total}",
+    "hint": "Ìtọ́sọ́nà",
+    "startOver": "Bẹ̀rẹ̀ látìbẹ̀rẹ̀",
+    "you": "Ohun tí ìwọ rí",
+    "everyone": "Ohun tí gbogbo ẹlòmíràn rí",
+    "pretend": "ZEC ìdánrawò",
+    "back": "Padà",
+    "units": {
+      "decimal": ".",
+      "seconds": "ìṣẹ́jú-àáyá {n}",
+      "minutes": "ìṣẹ́jú {n}",
+      "hours": "wákàtí {n}"
+    },
+    "balance": {
+      "private": "Ìkọ̀kọ̀",
+      "public": "Gbangba",
+      "old": "Owó àtijọ́ nínú Orchard",
+      "waiting": "Ó wà lójú ọ̀nà",
+      "empty": "Àpò owó rẹ ṣófo."
+    },
+    "actions": {
+      "receive": "Gbà",
+      "shield": "Dáàbò bò",
+      "pay": "Sanwó",
+      "move": "Gbé lọ",
+      "notNow": "O kò nílò ìyẹn báyìí."
+    },
+    "receive": {
+      "heading": "Àdírẹ́sì wo ni o máa fún Ana?",
+      "private": "Àdírẹ́sì ìkọ̀kọ̀",
+      "public": "Àdírẹ́sì gbangba",
+      "send": "Fún Ana",
+      "choose": "Kọ́kọ́ yan àdírẹ́sì kan."
+    },
+    "pay": {
+      "heading": "Sanwó",
+      "to": "Sí",
+      "choosePerson": "Yan ẹni tí o fẹ́ sanwó fún.",
+      "amount": "Iye ní ZEC",
+      "message": "Ìfiránṣẹ́",
+      "noMessage": "Kò sí ìfiránṣẹ́",
+      "noRoom": "Kò sí àyè fún ìfiránṣẹ́ nínú àdírẹ́sì gbangba.",
+      "from": "Sanwó láti",
+      "fromPrivate": "ZEC ìkọ̀kọ̀ rẹ",
+      "fromPublic": "ZEC gbangba rẹ",
+      "chooseFrom": "Yan ibi tí o ti fẹ́ sanwó.",
+      "review": "Yẹ̀ ẹ́ wò"
+    },
+    "move": {
+      "heading": "Gbé owó àtijọ́ lọ sí Ironwood",
+      "now": "Gbogbo rẹ̀ lẹ́ẹ̀kan náà",
+      "nowNote": "Ìṣípò owó kan",
+      "pieces": "Ní ègé tó rọrùn",
+      "piecesNote": "Ègé {count} ní àkókò ọ̀tọ̀ọ̀tọ̀, nǹkan bíi {time} lápapọ̀",
+      "choose": "Yan bí o ṣe fẹ́ gbé wọn lọ."
+    },
+    "review": {
+      "shield": "Dáàbò bo {amount} ZEC",
+      "pay": "Sanwó fún {name}: {amount} ZEC",
+      "move": "Gbé {amount} ZEC lọ",
+      "fee": "Owó nẹ́tíwọ́ọ̀kì",
+      "arrives": "Yóò dé sínú ZEC ìkọ̀kọ̀ rẹ",
+      "leftPrivate": "Yóò ṣẹ́ kù nínú ZEC ìkọ̀kọ̀ rẹ",
+      "leftPublic": "Yóò ṣẹ́ kù nínú ZEC gbangba rẹ",
+      "piece": "Lẹ́yìn {time}",
+      "stays": "Yóò dúró ní Orchard, ó kéré jù fún ègé kan",
+      "willSee": "Ohun tí gbogbo ènìyàn yóò rí",
+      "nothing": "Kò sí ẹlòmíràn tí yóò rí ẹni tó sanwó, ẹni tó gbà á, iye tó jẹ́, tàbí bóyá ìfiránṣẹ́ wà.",
+      "asksShield": "Àdírẹ́sì rẹ àti iye náà yóò hàn. Bẹ́ẹ̀ ló ṣe máa ń rí tí o bá ń dáàbò bo ZEC. Lẹ́yìn náà, ZEC náà di ìkọ̀kọ̀.",
+      "asksShop": "Àdírẹ́sì ilé ìtajà náà àti iye náà yóò hàn. Àdírẹ́sì tìrẹ kò ní hàn.",
+      "asksPublic": "Àdírẹ́sì rẹ yóò hàn, iye náà àti ohun tó ṣẹ́ kù fún ọ níbẹ̀ yóò sì hàn pẹ̀lú. Àwọn àpò owó kan kì í gba èyí láàyè rárá.",
+      "asksNow": "Gbogbo ènìyàn yóò rí i pé ẹnì kan ń gbé gbogbo iye yìí lọ.",
+      "asksPieces": "Ègé kọ̀ọ̀kan yóò hàn, ṣùgbọ́n kì í ṣe ẹni tó ni ín tàbí pé wọ́n jọ jẹ́ ti ẹnì kan.",
+      "confirm": "Fi ránṣẹ́",
+      "anyway": "Fi ránṣẹ́ síbẹ̀síbẹ̀"
+    },
+    "problems": {
+      "noAmount": "Tẹ iye kan sí i.",
+      "notEnough": "O kò ní iye yẹn níbẹ̀. Pẹ̀lú owó nẹ́tíwọ́ọ̀kì, {most} ZEC ni ó pọ̀ jù tí o lè san.",
+      "nothingThere": "Ohun tí o ní níbẹ̀ kò tó, kò tilẹ̀ tó fún owó nẹ́tíwọ́ọ̀kì.",
+      "stillWaiting": "ZEC yẹn ṣì wà lójú ọ̀nà. Kọ́kọ́ fo síwájú.",
+      "nothingToShield": "O kò ní ZEC gbangba tí o lè dáàbò bò.",
+      "nothingToMove": "O kò ní owó àtijọ́ tí o lè gbé lọ.",
+      "tooSmallToSplit": "Ìyẹn kéré jù láti pín sí ègé tó rọrùn.",
+      "saplingClosed": "Nẹ́tíwọ́ọ̀kì kọ èyí. Àdírẹ́sì Ben bẹ̀rẹ̀ pẹ̀lú zs1. Ti Sapling ni, ibi àtijọ́ fún ZEC ìkọ̀kọ̀ tí kì í gba owó tuntun mọ́. Béèrè lọ́wọ́ Ben fún àdírẹ́sì tó bẹ̀rẹ̀ pẹ̀lú u1.",
+      "publicToPublic": "Àpò owó yìí kò gba ìyẹn láàyè, nítorí àdírẹ́sì méjèèjì àti iye náà yóò hàn. Kọ́kọ́ dáàbò bò ó, lẹ́yìn náà sanwó láti inú ZEC ìkọ̀kọ̀ rẹ."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Ilé ìtajà kẹ̀kẹ́",
+      "ben": "Ben",
+      "exchange": "Ilé paṣípààrọ̀"
+    },
+    "messages": {
+      "trip": "Fún ìrìn àjò wa",
+      "birthday": "Ẹ kú ọjọ́ ìbí!",
+      "thanks": "Ẹ ṣeun!"
+    },
+    "activity": {
+      "received": "A gbà á láti ọ̀dọ̀: {name}",
+      "paid": "A sanwó fún: {name}",
+      "stolen": "Ẹlòmíràn ló san án",
+      "shielded": "A ti dáàbò bò ó",
+      "moved": "A ti gbé e lọ sí Ironwood",
+      "atPrivate": "ní àdírẹ́sì ìkọ̀kọ̀ rẹ",
+      "atPublic": "ní àdírẹ́sì gbangba rẹ",
+      "fee": "Owó nẹ́tíwọ́ọ̀kì {amount}",
+      "pieceDone": "{amount} ZEC ti dé",
+      "pieceLater": "{amount} ZEC lẹ́yìn {time}"
+    },
+    "record": {
+      "from": "Láti",
+      "to": "Sí",
+      "message": "Ìfiránṣẹ́",
+      "fee": "Owó nẹ́tíwọ́ọ̀kì",
+      "hidden": "ó pamọ́",
+      "hiddenMessage": "ó pamọ́, tí ọ̀kan bá wà",
+      "none": "kò sí",
+      "yours": "Tìrẹ",
+      "waiting": "Ó ń dúró de búlọ́ọ̀kù",
+      "ago": "{time} sẹ́yìn",
+      "details": "Àlàyé síwájú sí i",
+      "block": "Búlọ́ọ̀kù",
+      "actions": "Ìgbésẹ̀",
+      "version": "Ẹ̀dà",
+      "expires": "Ó wúlò títí dé búlọ́ọ̀kù",
+      "anchor": "Búlọ́ọ̀kù ìdákọ̀ró",
+      "pools": "Púùlù",
+      "empty": "Kò sí nǹkan kan síbẹ̀. Àkójọ yìí kò tilẹ̀ fi hàn pé àpò owó rẹ wà.",
+      "note": "Ẹnikẹ́ni lè ka àkójọ yìí. Níbí, ohun tó jẹ mọ́ ìdánrawò yìí nìkan ló wà nínú rẹ̀.",
+      "mine": "Fi àwọn tó jẹ́ tèmi hàn",
+      "emptyPublic": "Kò sí ìsanwó síbẹ̀. Ṣùgbọ́n gbogbo ènìyàn ti lè rí {amount} ZEC tó wà ní àdírẹ́sì gbangba rẹ."
+    },
+    "wait": {
+      "heading": "À ń dúró kí nẹ́tíwọ́ọ̀kì jẹ́rìí sí i",
+      "pieces": "Àwọn ègé rẹ ń jáde lọ́kọ̀ọ̀kan",
+      "text": "Lórí nẹ́tíwọ́ọ̀kì gidi, èyí máa ń gba nǹkan bíi {time}.",
+      "longer": "Lórí nẹ́tíwọ́ọ̀kì gidi, èyí máa ń gba nǹkan bíi {time}. Ìdánrawò yìí fo síwájú ní {skip}.",
+      "skip": "Fo síwájú"
+    },
+    "outcome": {
+      "solved": "O ti yanjú rẹ̀",
+      "again": "Kò tíì rí bẹ́ẹ̀",
+      "next": "Ìdánrawò tó kàn",
+      "tryAgain": "Gbìyànjú lẹ́ẹ̀kan sí i",
+      "tryFree": "Dán eré ọ̀fẹ́ wò",
+      "allSolved": "O ti yanjú gbogbo mẹ́jọ. Ṣé o ti ṣetán fún àpò owó gidi?",
+      "wallets": "Fi àwọn àpò owó wéra"
+    },
+    "list": {
+      "heading": "Gbogbo ìdánrawò",
+      "solved": "a ti yanjú rẹ̀",
+      "keep": "Rántí ohun tí mo ti yanjú nínú aṣàwákiri yìí",
+      "keepNote": "Àwọn ìdánrawò tí o ti yanjú nìkan ló ń fi pamọ́. Tí o bá pa á, a óò pa wọ́n rẹ́.",
+      "cantKeep": "Aṣàwákiri yìí kò jẹ́ kí ojú-ìwé náà fi ohunkóhun pamọ́."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Gba ZEC rẹ àkọ́kọ́",
+        "task": "Ana fẹ́ fi 1 ZEC ránṣẹ́ sí ọ. Fún un ní àdírẹ́sì tí ẹlòmíràn kò ti ní lè rí i nígbà tó bá dé.",
+        "hint": "O ní àdírẹ́sì méjì. Orúkọ wọn sọ ohun tí wọ́n ń ṣe.",
+        "solved": "O ní 1 ZEC. Gbogbo ẹlòmíràn rí i pé ìsanwó kan wáyé nìkan, wọn kò rí ẹni tó gbà á tàbí iye tó jẹ́.",
+        "more": "Bí àwọn àdírẹ́sì Zcash ṣe ń ṣiṣẹ́"
+      },
+      "shield": {
+        "title": "Dáàbò bo ZEC láti ilé paṣípààrọ̀",
+        "task": "O ra 5 ZEC, ilé paṣípààrọ̀ náà sì fi wọ́n ránṣẹ́ sí àdírẹ́sì gbangba rẹ. Gbogbo ènìyàn lè rí wọn níbẹ̀. Sọ wọ́n di ìkọ̀kọ̀.",
+        "hint": "Gbígbé ZEC láti gbangba lọ sí ìkọ̀kọ̀ ni à ń pè ní dídáàbò bò (shielding).",
+        "solved": "ZEC rẹ ti di ìkọ̀kọ̀ báyìí. Gbogbo ènìyàn rí i pé 5 ZEC wọlé, ṣùgbọ́n láti ìsinsìnyí lọ, kò sí ẹlòmíràn tó lè rí ohun tí o bá san sí àwọn àdírẹ́sì ìkọ̀kọ̀.",
+        "more": "Zcash tí a dáàbò bò, ní àlàyé tó rọrùn"
+      },
+      "friend": {
+        "title": "Sanwó fún ọ̀rẹ́",
+        "task": "San 2 ZEC fún Ana, ìpín tìrẹ nínú owó ìrìn àjò kan, kí o sì fi ìfiránṣẹ́ kún un. Ẹlòmíràn kò gbọ́dọ̀ lè mọ̀.",
+        "hint": "O ní ZEC ìkọ̀kọ̀ àti ti gbangba. Ohun tó máa hàn dá lórí èyí tí o bá fi sanwó.",
+        "solved": "Ana ti gba 2 ZEC rẹ̀ àti ìfiránṣẹ́ rẹ. Gbogbo ẹlòmíràn rí i pé ìsanwó kan wáyé àti iye owó nẹ́tíwọ́ọ̀kì nìkan.",
+        "more": "Ta ló lè rí ìsanwó rẹ?"
+      },
+      "shop": {
+        "title": "Sanwó fún ilé ìtajà",
+        "task": "Kẹ̀kẹ́ àlòkù kan jẹ́ 0.25 ZEC. Àdírẹ́sì gbangba nìkan ni ilé ìtajà kẹ̀kẹ́ náà ní, èyí tó bẹ̀rẹ̀ pẹ̀lú t1. Sanwó kẹ̀kẹ́ náà.",
+        "hint": "Kí o tó fi ránṣẹ́, àpò owó náà máa sọ ohun tó máa hàn fún ọ.",
+        "solved": "Gbogbo ènìyàn lè rí i pé àdírẹ́sì ilé ìtajà náà gba 0.25 ZEC, ṣùgbọ́n wọn kò rí i pé ọ̀dọ̀ rẹ ló ti wá, tàbí iye tó ṣẹ́ kù fún ọ.",
+        "more": "Síwájú sí i nípa ìṣípò owó"
+      },
+      "match": {
+        "title": "Iye tó bára mu",
+        "task": "Dáàbò bo 3.7 ZEC gbangba rẹ. Lẹ́yìn wákàtí kan, san 3.7 ZEC fún ilé ìtajà kẹ̀kẹ́ náà fún kẹ̀kẹ́ oníná. Lẹ́yìn náà, wo àkójọ náà bí àjèjì ṣe máa wò ó.",
+        "hint": "Fi àwọn iye wéra. Ọ̀kan wọlé, iye kan náà sì jáde.",
+        "marks": "Àwọn méjì wo ló jọ lọ? Yan wọ́n.",
+        "wrongPair": "Àwọn méjì yẹn kò jọ lọ. Wá iye kan náà tó wọlé tó sì jáde.",
+        "solved": "3.7 ZEC wọlé, 3.7 ZEC sì jáde. Nítorí náà, ẹnikẹ́ni lè méfò pé àdírẹ́sì gbangba rẹ ló sanwó fún ilé ìtajà kẹ̀kẹ́ náà, kódà lẹ́yìn wákàtí kan. Má ṣe mú iye kan náà tí o ṣẹ̀ṣẹ̀ fi sínú jáde.",
+        "more": "Fi irinṣẹ́ ìsopọ̀ yẹ àwọn iye wò"
+      },
+      "migrate": {
+        "title": "Gbé owó àtijọ́ lọ",
+        "task": "O ní 3.701 ZEC nínú Orchard, ibi àtijọ́ fún ZEC ìkọ̀kọ̀. Gbé wọn lọ sí Ironwood, ibi tuntun, kí ẹnikẹ́ni má bàa rí iye tí o ní. Wọ́n tún ń pe èyí ní migrating.",
+        "hint": "Ọ̀pọ̀ ènìyàn ń gbé iye tó rọrùn bíi 1 tàbí 0.5 ZEC. Tìrẹ lè fara pamọ́ sáàárín wọn.",
+        "solved": "Àwọn ègé rẹ jáde ní àkókò ọ̀tọ̀ọ̀tọ̀, láàárín àwọn ègé ti àwọn ẹlòmíràn. Àkójọ náà kò sọ èyí tó jẹ́ tìrẹ, tàbí pé àpapọ̀ wọn jẹ́ 3.7 ZEC. Bí àwọn tó ń gbé iye tó rọrùn bá ṣe pọ̀ tó, bẹ́ẹ̀ ni tìrẹ yóò ṣe fara pamọ́ dáadáa tó.",
+        "more": "Ohun tí Ironwood yí padà"
+      },
+      "restore": {
+        "title": "Fóònù tuntun",
+        "task": "Fóònù rẹ àtijọ́ ti lọ, ṣùgbọ́n o ti kọ ọ̀rọ̀ 24 rẹ sílẹ̀. Fi mẹ́fà tó gbẹ̀yìn sí i láti gba àpò owó rẹ padà.",
+        "hint": "Bí wọ́n ṣe tò tẹ̀ léra ṣe pàtàkì. Ìwé náà fi nọ́ńbà ọ̀rọ̀ kọ̀ọ̀kan hàn.",
+        "solved": "4 ZEC rẹ ti padà. Àwọn ọ̀rọ̀ náà ni àpò owó rẹ. Ọjọ́ náà kàn sọ ibi tí ìwákiri ti máa bẹ̀rẹ̀, nítorí náà láìsí i, ìwákiri náà máa pẹ́ jù bẹ́ẹ̀ lọ.",
+        "more": "Wá búlọ́ọ̀kù ọjọ́ kan"
+      },
+      "scam": {
+        "title": "“Ìrànlọ́wọ́” kọ̀wé sí ọ",
+        "task": "O béèrè ìbéèrè kan nínú ẹgbẹ́ ìfọ̀rọ̀wérọ̀. Lẹ́yìn ìṣẹ́jú kan, o gba ìfiránṣẹ́ yìí. Kí ni o máa ṣe?",
+        "hint": "Ronú nípa ohun tí ẹnì kan lè fi ọ̀rọ̀ 24 rẹ ṣe.",
+        "solved": "Ó tọ́. Ẹni tó bá ní ọ̀rọ̀ 24 rẹ ló ní ZEC rẹ, nítorí náà ẹni tó fẹ́ ràn ọ́ lọ́wọ́ kò ní béèrè wọn láé.",
+        "more": "Bí o ṣe lè pa ZEC rẹ mọ́ láìléwu"
+      },
+      "free": {
+        "title": "Eré ọ̀fẹ́",
+        "task": "Kò sí iṣẹ́ kankan, kò sì sí ìgbésẹ̀ tó burú. Dán ohunkóhun tó wù ọ́ wò.",
+        "hint": "Sanwó fún ilé ìtajà kẹ̀kẹ́, sanwó fún Ben, tàbí gbé owó àtijọ́ rẹ lọ, kí o sì fi ohun tó hàn wéra."
+      }
+    },
+    "why": {
+      "public": "1 ZEC náà dé sí àdírẹ́sì gbangba rẹ, nítorí náà gbogbo ènìyàn lè rí àdírẹ́sì àti iye náà títí láé. Fún Ana ní àdírẹ́sì ìkọ̀kọ̀ rẹ.",
+      "visible": "Gbogbo ènìyàn lè rí àdírẹ́sì gbangba rẹ, ohun tí o san àti ohun tó ṣẹ́ kù fún ọ níbẹ̀. Sanwó láti inú ZEC ìkọ̀kọ̀ rẹ.",
+      "amount": "Iye mìíràn nìyẹn. Tún iṣẹ́ náà kà.",
+      "noMessage": "Ìsanwó náà wà ní ìkọ̀kọ̀, ṣùgbọ́n Ana kò mọ ohun tó wà fún. Fi ìfiránṣẹ́ kún un.",
+      "otherAmount": "Ní ayé gidi, ìyẹn ni yíyàn tó dára jù, nítorí iye méjèèjì kò bára mu. Níbí, san 3.7 ZEC láti rí ohun tó máa ń ṣẹlẹ̀.",
+      "total": "Gbogbo ènìyàn lè rí i pé ẹnì kan gbé 3.701 ZEC lẹ́ẹ̀kan náà. Ó rọrùn láti dá iye tó ṣàjèjì bẹ́ẹ̀ mọ̀. Lo àwọn ègé tó rọrùn.",
+      "late": "1.5 péré nínú 4 ZEC rẹ ló wà níbí, nítorí oṣù tó kọjá nìkan ni àpò owó náà wò. Kò sí ohun tó sọnù. Tún un gbà padà pẹ̀lú ọjọ́ tó ṣáájú.",
+      "sent": "Àpò owó rẹ ṣófo. Ẹni tó bá ní àwọn ọ̀rọ̀ rẹ lè fi ZEC rẹ sanwó, ó sì dà bí ìsanwó mìíràn lójú gbogbo ẹlòmíràn. Kò sí ẹni tó lè yí i padà.",
+      "badge": "Àpò owó rẹ ṣófo. Káàdì ìdánimọ̀ kò fi ohunkóhun hàn, nítorí ẹnikẹ́ni lè ṣe ọ̀kan. Ẹni tó fẹ́ ràn ọ́ lọ́wọ́ kò ní béèrè àwọn ọ̀rọ̀ rẹ láé."
+    },
+    "restore": {
+      "paper": "Ìwé rẹ",
+      "made": "A ṣe àpò owó yìí ní oṣù Kẹta 2025",
+      "nextWord": "Yan ọ̀rọ̀ {number}",
+      "notNext": "Ìyẹn kì í ṣe ọ̀rọ̀ {number}. Wo ìwé náà.",
+      "since": "Ìgbà wo ni o ṣe àpò owó yìí?",
+      "march": "Oṣù Kẹta 2025",
+      "lastMonth": "Oṣù tó kọjá",
+      "unknown": "Mi ò rántí",
+      "restore": "Gba àpò owó padà",
+      "choose": "Kọ́kọ́ yan ọjọ́ kan.",
+      "never": "Ọ̀rọ̀ ìdánrawò ni ìwọ̀nyí. Má ṣe tẹ àwọn ọ̀rọ̀ rẹ gidi sórí ìkànnì ayélujára kankan láé, kódà sórí èyí.",
+      "nothing": "Kò sí nǹkan kan. Àpò owó tí o bá gbà padà kàn ń ka àkójọ náà ni. Kì í fi ohunkóhun kún un."
+    },
+    "chat": {
+      "from": "Ìrànlọ́wọ́ Zcash",
+      "first": "Ẹ ǹlẹ́! A rí ìbéèrè rẹ. Ìṣòro kan wà pẹ̀lú àpò owó rẹ, ZEC rẹ sì wà nínú ewu.",
+      "second": "Fi ọ̀rọ̀ 24 rẹ ránṣẹ́ sí wa, a ó sì tún un ṣe.",
+      "asked": "Ta ni ẹ̀yin?",
+      "proof": "Aṣojú Zcash tí a fọwọ́ sí ni mí, nọ́ńbà 48213. Káàdì ìdánimọ̀ mi nìyí. Jọ̀wọ́ yára!",
+      "badge": "Aṣojú tí a fọwọ́ sí",
+      "words": "Àwọn ọ̀rọ̀ mi ni pebble, teapot, lantern …",
+      "blocked": "O ti dènà ẹni yìí.",
+      "reply": "Ìdáhùn rẹ",
+      "send": "Fi ọ̀rọ̀ 24 mi ránṣẹ́",
+      "ask": "Béèrè ẹni tí wọ́n jẹ́",
+      "block": "Dènà wọn",
+      "nothing": "Kò sí nǹkan kan. Àwọn ìfiránṣẹ́ ìfọ̀rọ̀wérọ̀ kì í hàn níbí láé."
     }
   }
 }

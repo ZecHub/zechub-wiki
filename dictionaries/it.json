@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Luoghi dove spendere ZEC",
     "Podcast": "Podcast",
     "Post-Quantum Security": "Sicurezza post-quantistica",
+    "Practice Wallet": "Portafoglio per fare pratica",
     "Privacy & networks": "Privacy e reti",
     "Privacy Tools": "Strumenti per la privacy",
     "Private Community Treasury": "Tesoreria privata della community",
@@ -1137,6 +1138,7 @@
         "Developers": "Sviluppatori",
         "Brand": "Brand",
         "Wallets": "Portafogli",
+        "Practice Wallet": "Portafoglio per fare pratica",
         "Sitemap": "Mappa del sito",
         "Tutorials": "Tutorial",
         "Bounties": "Bounty",
@@ -2142,6 +2144,273 @@
       "title": "Open source",
       "bodyBefore": "Tutto qui è pubblico. Puoi leggere e verificare il codice del sito e le affermazioni di questa pagina nei nostri repository su",
       "bodyAfter": ". Questa dichiarazione descrive il comportamento attuale del sito e viene aggiornata quando tale comportamento cambia."
+    }
+  },
+  "practice": {
+    "title": "Portafoglio per fare pratica",
+    "intro": "Prova un portafoglio Zcash con ZEC finti. Dopo ogni passo vedi che cosa è cambiato per te e che cosa possono vedere tutti gli altri.",
+    "safe": "Qui niente è reale. Non ci sono chiavi e niente esce dal tuo browser.",
+    "exerciseOf": "Esercizio {number} di {total}",
+    "solvedOf": "{done} di {total} risolti",
+    "hint": "Suggerimento",
+    "startOver": "Ricomincia",
+    "you": "Che cosa vedi tu",
+    "everyone": "Che cosa vedono tutti gli altri",
+    "pretend": "ZEC finti",
+    "back": "Indietro",
+    "units": {
+      "decimal": ",",
+      "seconds": "{n} s",
+      "minutes": "{n} min",
+      "hours": "{n} h"
+    },
+    "balance": {
+      "private": "Privati",
+      "public": "Pubblici",
+      "old": "Vecchie monete in Orchard",
+      "waiting": "In arrivo",
+      "empty": "Il tuo portafoglio è vuoto."
+    },
+    "actions": {
+      "receive": "Ricevi",
+      "shield": "Scherma",
+      "pay": "Paga",
+      "move": "Sposta",
+      "notNow": "Adesso non ti serve."
+    },
+    "receive": {
+      "heading": "Quale indirizzo dai ad Ana?",
+      "private": "Indirizzo privato",
+      "public": "Indirizzo pubblico",
+      "send": "Dallo ad Ana",
+      "choose": "Prima scegli un indirizzo."
+    },
+    "pay": {
+      "heading": "Paga",
+      "to": "A",
+      "choosePerson": "Scegli chi pagare.",
+      "amount": "Importo in ZEC",
+      "message": "Messaggio",
+      "noMessage": "Nessun messaggio",
+      "noRoom": "In un indirizzo pubblico non c'è posto per un messaggio.",
+      "from": "Paga con",
+      "fromPrivate": "I tuoi ZEC privati",
+      "fromPublic": "I tuoi ZEC pubblici",
+      "chooseFrom": "Scegli con che cosa pagare.",
+      "review": "Controlla"
+    },
+    "move": {
+      "heading": "Sposta le vecchie monete in Ironwood",
+      "now": "Tutto in una volta",
+      "nowNote": "Una sola transazione",
+      "pieces": "In parti tonde",
+      "piecesNote": "{count} parti in momenti diversi, circa {time} in tutto",
+      "choose": "Scegli come spostarle."
+    },
+    "review": {
+      "shield": "Scherma {amount} ZEC",
+      "pay": "Pagamento a {name}: {amount} ZEC",
+      "move": "Sposta {amount} ZEC",
+      "fee": "Commissione",
+      "arrives": "Arrivano nei tuoi ZEC privati",
+      "leftPrivate": "Restano nei tuoi ZEC privati",
+      "leftPublic": "Restano nei tuoi ZEC pubblici",
+      "piece": "Tra {time}",
+      "stays": "Resta in Orchard, troppo poco per una parte",
+      "willSee": "Che cosa vedranno tutti",
+      "nothing": "Nessun altro vedrà chi paga, chi riceve, quanto è o se c'è un messaggio.",
+      "asksShield": "Si vedranno il tuo indirizzo e l'importo. È normale quando schermi. Dopo, gli ZEC sono privati.",
+      "asksShop": "Si vedranno l'indirizzo del negozio e l'importo. Il tuo indirizzo no.",
+      "asksPublic": "Si vedrà il tuo indirizzo, e anche l'importo e quanto ti resta lì. Alcuni portafogli non lo permettono affatto.",
+      "asksNow": "Tutti vedranno che qualcuno sposta l'intero importo.",
+      "asksPieces": "Si vedrà ogni parte, ma non di chi è, né che le parti vanno insieme.",
+      "confirm": "Invia",
+      "anyway": "Invia lo stesso"
+    },
+    "problems": {
+      "noAmount": "Inserisci un importo.",
+      "notEnough": "Lì non hai così tanto. Contando la commissione, puoi pagare al massimo {most} ZEC.",
+      "nothingThere": "Lì non hai abbastanza, nemmeno per la commissione.",
+      "stillWaiting": "Quegli ZEC sono ancora in arrivo. Prima vai avanti nel tempo.",
+      "nothingToShield": "Non hai ZEC pubblici da schermare.",
+      "nothingToMove": "Non hai vecchie monete da spostare.",
+      "tooSmallToSplit": "È troppo poco per delle parti tonde.",
+      "saplingClosed": "La rete lo rifiuta. L'indirizzo di Ben inizia con zs1. Appartiene a Sapling, un vecchio posto per gli ZEC privati che non accetta più denaro nuovo. Chiedi a Ben un indirizzo che inizia con u1.",
+      "publicToPublic": "Questo portafoglio non lo permette, perché si vedrebbero entrambi gli indirizzi e l'importo. Prima scherma, poi paga con i tuoi ZEC privati."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Negozio di bici",
+      "ben": "Ben",
+      "exchange": "Exchange"
+    },
+    "messages": {
+      "trip": "Per il nostro viaggio",
+      "birthday": "Buon compleanno!",
+      "thanks": "Grazie!"
+    },
+    "activity": {
+      "received": "Ricevuti da {name}",
+      "paid": "Pagamento a {name}",
+      "stolen": "Pagati da qualcun altro",
+      "shielded": "Schermati",
+      "moved": "Spostati in Ironwood",
+      "atPrivate": "al tuo indirizzo privato",
+      "atPublic": "al tuo indirizzo pubblico",
+      "fee": "Commissione {amount}",
+      "pieceDone": "{amount} ZEC arrivati",
+      "pieceLater": "{amount} ZEC tra {time}"
+    },
+    "record": {
+      "from": "Da",
+      "to": "A",
+      "message": "Messaggio",
+      "fee": "Commissione",
+      "hidden": "nascosto",
+      "hiddenMessage": "nascosto, se c'è",
+      "none": "nessuno",
+      "yours": "Tuo",
+      "waiting": "In attesa di un blocco",
+      "ago": "{time} fa",
+      "details": "Più dettagli",
+      "block": "Blocco",
+      "actions": "Azioni",
+      "version": "Versione",
+      "expires": "Valida fino al blocco",
+      "anchor": "Blocco di ancoraggio",
+      "pools": "Pool",
+      "empty": "Ancora niente. Questa lista non mostra nemmeno che il tuo portafoglio esiste.",
+      "note": "Chiunque può leggere questa lista. Qui c'è solo ciò che riguarda questo esercizio.",
+      "mine": "Mostra quali sono miei",
+      "emptyPublic": "Ancora nessun pagamento. Ma tutti possono già vedere i {amount} ZEC al tuo indirizzo pubblico."
+    },
+    "wait": {
+      "heading": "In attesa che la rete confermi",
+      "pieces": "Le tue parti partono una alla volta",
+      "text": "Sulla rete reale ci vogliono circa {time}.",
+      "longer": "Sulla rete reale ci vogliono circa {time}. Questo esercizio salta avanti di {skip}.",
+      "skip": "Vai avanti"
+    },
+    "outcome": {
+      "solved": "Risolto",
+      "again": "Non ancora",
+      "next": "Prossimo esercizio",
+      "tryAgain": "Riprova",
+      "tryFree": "Prova il gioco libero",
+      "allSolved": "Li hai risolti tutti e otto. Vuoi passare a un portafoglio vero?",
+      "wallets": "Confronta i portafogli"
+    },
+    "list": {
+      "heading": "Tutti gli esercizi",
+      "solved": "risolto",
+      "keep": "Ricorda in questo browser quelli che ho risolto",
+      "keepNote": "Salva solo gli esercizi risolti. Se lo disattivi, vengono cancellati.",
+      "cantKeep": "Questo browser non permette alla pagina di salvare nulla."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Ricevi i tuoi primi ZEC",
+        "task": "Ana vuole mandarti 1 ZEC. Dalle l'indirizzo dove nessun altro può vederlo arrivare.",
+        "hint": "Hai due indirizzi. I nomi dicono che cosa fanno.",
+        "solved": "Hai 1 ZEC. Tutti gli altri vedono solo che c'è stato un pagamento, non chi l'ha ricevuto né quanto era.",
+        "more": "Come funzionano gli indirizzi Zcash"
+      },
+      "shield": {
+        "title": "Scherma gli ZEC di un exchange",
+        "task": "Hai comprato 5 ZEC e l'exchange li ha mandati al tuo indirizzo pubblico. Lì tutti possono vederli. Rendili privati.",
+        "hint": "Spostare ZEC da pubblici a privati si chiama schermare.",
+        "solved": "Ora i tuoi ZEC sono privati. Tutti hanno visto entrare 5 ZEC, ma da adesso nessun altro può vedere quanto paghi a indirizzi privati.",
+        "more": "Zcash schermato, spiegato in modo semplice"
+      },
+      "friend": {
+        "title": "Paga un'amica",
+        "task": "Paga ad Ana 2 ZEC, la tua parte di un viaggio, e aggiungi un messaggio. Nessun altro deve potersene accorgere.",
+        "hint": "Hai ZEC privati e pubblici. Che cosa si vede dipende da quali usi per pagare.",
+        "solved": "Ana ha i suoi 2 ZEC e il tuo messaggio. Tutti gli altri vedono solo che c'è stato un pagamento e quanto era la commissione.",
+        "more": "Chi può vedere il tuo pagamento?"
+      },
+      "shop": {
+        "title": "Paga un negozio",
+        "task": "Una bici usata costa 0,25 ZEC. Il negozio di bici ha solo un indirizzo pubblico, uno che inizia con t1. Paga la bici.",
+        "hint": "Prima dell'invio, il portafoglio ti dice che cosa si vedrà.",
+        "solved": "Tutti possono vedere che l'indirizzo del negozio ha ricevuto 0,25 ZEC, ma non che venivano da te, né quanto ti resta.",
+        "more": "Altro sulle transazioni"
+      },
+      "match": {
+        "title": "Lo stesso importo",
+        "task": "Scherma i tuoi 3,7 ZEC pubblici. Un'ora dopo, paga al negozio di bici 3,7 ZEC per una bici elettrica. Poi guarda la lista come farebbe un estraneo.",
+        "hint": "Confronta gli importi. Uno entra, e lo stesso esce.",
+        "marks": "Quali due vanno insieme? Sceglili.",
+        "wrongPair": "Quei due non vanno insieme. Cerca lo stesso importo che entra ed esce.",
+        "solved": "Sono entrati 3,7 ZEC e sono usciti 3,7 ZEC. Così chiunque può intuire che il tuo indirizzo pubblico ha pagato il negozio di bici, anche un'ora dopo. Non far uscire lo stesso importo che hai appena fatto entrare.",
+        "more": "Controlla gli importi con lo strumento di collegabilità"
+      },
+      "migrate": {
+        "title": "Sposta le vecchie monete",
+        "task": "Hai 3,701 ZEC in Orchard, il vecchio posto per gli ZEC privati. Spostali in Ironwood, quello nuovo, in modo che nessuno possa vedere quanto hai. Si dice anche migrare.",
+        "hint": "Molte persone spostano importi tondi come 1 o 0,5 ZEC. I tuoi possono nascondersi in mezzo a quelli.",
+        "solved": "Le tue parti tonde sono partite in momenti diversi, in mezzo a quelle di altre persone. La lista non dice quali sono tue, né che insieme fanno 3,7 ZEC. Più persone spostano importi tondi, meglio sono nascosti i tuoi.",
+        "more": "Che cosa ha cambiato Ironwood"
+      },
+      "restore": {
+        "title": "Un telefono nuovo",
+        "task": "Il tuo vecchio telefono non c'è più, ma hai scritto le tue 24 parole. Inserisci le ultime sei per riavere il tuo portafoglio.",
+        "hint": "L'ordine conta. Sul foglio c'è il numero di ogni parola.",
+        "solved": "I tuoi 4 ZEC sono tornati. Le parole sono il tuo portafoglio. La data dice solo da dove iniziare a cercare, quindi senza data la ricerca dura di più.",
+        "more": "Trova il blocco di una data"
+      },
+      "scam": {
+        "title": "Ti scrive l'“assistenza”",
+        "task": "Hai fatto una domanda in un gruppo di chat. Un minuto dopo ricevi questo messaggio. Che cosa fai?",
+        "hint": "Pensa a che cosa può fare qualcuno con le tue 24 parole.",
+        "solved": "Giusto. Chi ha le tue 24 parole ha i tuoi ZEC, quindi chi vuole aiutarti non te le chiederà mai.",
+        "more": "Come tenere al sicuro i tuoi ZEC"
+      },
+      "free": {
+        "title": "Gioco libero",
+        "task": "Nessun compito e nessuna mossa sbagliata. Prova quello che vuoi.",
+        "hint": "Paga il negozio di bici, paga Ben o sposta le tue vecchie monete, e confronta che cosa si vede."
+      }
+    },
+    "why": {
+      "public": "Il pagamento di 1 ZEC è arrivato al tuo indirizzo pubblico, quindi tutti possono vedere l'indirizzo e l'importo, per sempre. Dai ad Ana il tuo indirizzo privato.",
+      "visible": "Tutti possono vedere il tuo indirizzo pubblico, quanto hai pagato e quanto ti resta lì. Paga con i tuoi ZEC privati.",
+      "amount": "Era un importo diverso. Rileggi il compito.",
+      "noMessage": "Il pagamento è privato, ma Ana non sa per che cosa è. Aggiungi un messaggio.",
+      "otherAmount": "Nella vita reale è la scelta migliore, perché i due importi non coincidono. Qui paga 3,7 ZEC per vedere che cosa va storto.",
+      "total": "Tutti possono vedere che qualcuno ha spostato 3,701 ZEC in una volta. Un importo così insolito è facile da riconoscere. Usa parti tonde.",
+      "late": "Qui ci sono solo 1,5 dei tuoi 4 ZEC, perché il portafoglio ha guardato solo l'ultimo mese. Non è andato perso niente. Ripristinalo di nuovo con una data precedente.",
+      "sent": "Il tuo portafoglio è vuoto. Chi ha le tue parole può pagare con i tuoi ZEC, e per tutti gli altri sembra un pagamento qualsiasi. Nessuno può annullarlo.",
+      "badge": "Il tuo portafoglio è vuoto. Un tesserino non prova niente, perché chiunque può farsene uno. Chi vuole aiutarti non ti chiederà mai le tue parole."
+    },
+    "restore": {
+      "paper": "Il tuo foglio",
+      "made": "Portafoglio creato a marzo 2025",
+      "nextWord": "Scegli la parola {number}",
+      "notNext": "Quella non è la parola {number}. Guarda il foglio.",
+      "since": "Quando hai creato questo portafoglio?",
+      "march": "Marzo 2025",
+      "lastMonth": "Il mese scorso",
+      "unknown": "Non mi ricordo",
+      "restore": "Ripristina il portafoglio",
+      "choose": "Prima scegli una data.",
+      "never": "Queste sono parole per fare pratica. Non scrivere mai quelle vere in un sito web, nemmeno in questo.",
+      "nothing": "Niente. Un portafoglio che ripristini legge soltanto la lista. Non aggiunge nulla."
+    },
+    "chat": {
+      "from": "Assistenza Zcash",
+      "first": "Ciao! Abbiamo visto la tua domanda. C'è un problema con il tuo portafoglio e i tuoi ZEC sono a rischio.",
+      "second": "Mandaci le tue 24 parole e lo risolviamo.",
+      "asked": "Chi siete?",
+      "proof": "Sono un agente ufficiale di Zcash, numero 48213. Ecco il mio tesserino. Fai presto, per favore!",
+      "badge": "Agente ufficiale",
+      "words": "Le mie parole sono pebble, teapot, lantern …",
+      "blocked": "Hai bloccato questa persona.",
+      "reply": "La tua risposta",
+      "send": "Manda le mie 24 parole",
+      "ask": "Chiedi chi sono",
+      "block": "Blocca",
+      "nothing": "Niente. I messaggi di chat non compaiono mai qui."
     }
   }
 }

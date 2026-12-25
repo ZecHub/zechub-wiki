@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Teƒe siwo dzi wozãa ZEC",
     "Podcast": "Na",
     "Post-Quantum Security": "Post-Quantum dedienɔnɔ",
+    "Practice Wallet": "Nusɔsrɔ̃ ƒe Gakotoku",
     "Privacy & networks": "Mɔdemakpɔkpɔ kple networkwo",
     "Privacy Tools": "Dɔwɔnu Siwo Wozãna Ðe Ameŋunyatakakawo Ŋu",
     "Private Community Treasury": "Ame ŋutɔ ƒe Nutoa me Gadzɔdzɔ",
@@ -1326,6 +1327,7 @@
         "Developers": "Dɔwɔlawo",
         "Brand": "Nudzadzra ŋkɔ",
         "Wallets": "Gakotokuwo",
+        "Practice Wallet": "Nusɔsrɔ̃ ƒe Gakotoku",
         "Sitemap": "Nyatakakadzraɖoƒe ƒe Nɔnɔmetata",
         "Tutorials": "Nufiamewo",
         "Bounties": "Bounties (Nuwo ƒe agbɔsɔsɔme).",
@@ -2142,6 +2144,273 @@
       "title": "Open source",
       "bodyBefore": "Everything here is public. You can read and audit the site's code and this page's claims in our repositories on",
       "bodyAfter": ". This statement describes the site's current behaviour and is updated when that behaviour changes."
+    }
+  },
+  "practice": {
+    "title": "Nusɔsrɔ̃ ƒe Gakotoku",
+    "intro": "Te Zcash gakotoku aɖe kpɔ kple nusɔsrɔ̃ ZEC. Le afɔɖeɖe ɖe sia ɖe megbe la, àkpɔ nu si trɔ na wò kple nu si ame bubuwo katã ate ŋu akpɔ.",
+    "safe": "Naneke menye nu ŋutɔŋutɔ le afisia o. Safui aɖeke meli o, eye naneke medoa go le wò browser me o.",
+    "exerciseOf": "Dɔdasi {number} le {total} me",
+    "solvedOf": "Èwu {done} nu le {total} me",
+    "hint": "Mɔfiame",
+    "startOver": "Dze egɔme ake",
+    "you": "Nu si nèkpɔna",
+    "everyone": "Nu si ame bubuwo katã kpɔna",
+    "pretend": "Nusɔsrɔ̃ ZEC",
+    "back": "Trɔ yi megbe",
+    "units": {
+      "decimal": ".",
+      "seconds": "sekɛnd {n}",
+      "minutes": "miniti {n}",
+      "hours": "gaƒoƒo {n}"
+    },
+    "balance": {
+      "private": "Ɣaɣla",
+      "public": "Dutoƒo",
+      "old": "Ga xoxo siwo le Orchard",
+      "waiting": "Le mɔa dzi",
+      "empty": "Naneke mele wò gakotokua me o."
+    },
+    "actions": {
+      "receive": "Xɔ",
+      "shield": "Ɣlae",
+      "pay": "Xe fe",
+      "move": "Ʋu yi",
+      "notNow": "Mehiã na wò fifia o."
+    },
+    "receive": {
+      "heading": "Gaɖoƒe ƒe dzesi kae nàtsɔ na Ana?",
+      "private": "Ɣaɣla gaɖoƒe ƒe dzesi",
+      "public": "Dutoƒo gaɖoƒe ƒe dzesi",
+      "send": "Tsɔe na Ana",
+      "choose": "Tia gaɖoƒe ƒe dzesi aɖe gbã."
+    },
+    "pay": {
+      "heading": "Xe fe",
+      "to": "Na",
+      "choosePerson": "Tia ame si nàxe fe na.",
+      "amount": "Ga home le ZEC me",
+      "message": "Gbedasi",
+      "noMessage": "Gbedasi aɖeke meli o",
+      "noRoom": "Teƒe meli na gbedasi le dutoƒo gaɖoƒe ƒe dzesi me o.",
+      "from": "Xe tso",
+      "fromPrivate": "Wò ɣaɣla ZEC",
+      "fromPublic": "Wò dutoƒo ZEC",
+      "chooseFrom": "Tia afi si nàxe fea tsoe.",
+      "review": "Lé ŋku ɖe eŋu"
+    },
+    "move": {
+      "heading": "Ʋu ga xoxowo yi Ironwood",
+      "now": "Wo katã zi ɖeka",
+      "nowNote": "Gaɖoɖo ɖeka",
+      "pieces": "Le akpa bɔbɔewo me",
+      "piecesNote": "Akpa {count} le ɣeyiɣi vovovowo me, wo katã anɔ abe {time} ene",
+      "choose": "Tia ale si nàʋu wo."
+    },
+    "review": {
+      "shield": "Ɣla {amount} ZEC",
+      "pay": "Xe fe na {name}: {amount} ZEC",
+      "move": "Ʋu {amount} ZEC yi",
+      "fee": "Adzɔ",
+      "arrives": "Ava ɖo wò ɣaɣla ZEC me",
+      "leftPrivate": "Asusɔ ɖe wò ɣaɣla ZEC me",
+      "leftPublic": "Asusɔ ɖe wò dutoƒo ZEC me",
+      "piece": "Le {time} megbe",
+      "stays": "Atsi Orchard, ele sue akpa na akpa ɖeka",
+      "willSee": "Nu si amewo katã akpɔ",
+      "nothing": "Ame bubu aɖeke makpɔ ame si le fe xem, ame si xɔe, ga home si wònye, alo ne gbedasi aɖe li o.",
+      "asksShield": "Wò gaɖoƒe ƒe dzesi kple ga homea adze. Aleae wònɔna ne èle ZEC ɣlam. Le ema megbe la, ZEC la le ɣaɣla me.",
+      "asksShop": "Fiasea ƒe gaɖoƒe ƒe dzesi kple ga homea adze. Tɔwò madze o.",
+      "asksPublic": "Wò gaɖoƒe ƒe dzesi adze, eye ga homea kple nu si susɔ na wò le afima hã adze. Gakotoku aɖewo meɖea mɔ ɖe esia ŋu kura o.",
+      "asksNow": "Amewo katã akpɔe be ame aɖe le ga home sia katã ʋum.",
+      "asksPieces": "Akpa ɖe sia ɖe adze, gake mafia ame si tɔ wònye alo be wo katã nye ame ɖeka tɔ o.",
+      "confirm": "Ðoe ɖa",
+      "anyway": "Ðoe ɖa kokoko"
+    },
+    "problems": {
+      "noAmount": "Ŋlɔ ga home aɖe.",
+      "notEnough": "Ga ma mele asiwò le afima o. Ne wotsɔ adzɔa kpee la, {most} ZEC koe nye esi sɔ gbɔ wu si nàte ŋu axe.",
+      "nothingThere": "Esi le asiwò le afima mede o, mede na adzɔa gɔ̃ hã o.",
+      "stillWaiting": "ZEC ma gale mɔa dzi. Ti kpo yi ŋgɔ gbã.",
+      "nothingToShield": "Dutoƒo ZEC aɖeke mele asiwò nàɣla o.",
+      "nothingToMove": "Ga xoxo aɖeke mele asiwò nàʋu o.",
+      "tooSmallToSplit": "Ema le sue akpa be woama ɖe akpa bɔbɔewo me.",
+      "saplingClosed": "Network la gbe esia. Ben ƒe gaɖoƒe ƒe dzesi dzea egɔme kple zs1. Sapling tɔ wònye, si nye teƒe xoxo na ɣaɣla ZEC eye mexɔa ga yeye o. Bia Ben be wòana gaɖoƒe ƒe dzesi si dzea egɔme kple u1 wò.",
+      "publicToPublic": "Gakotoku sia meɖea mɔ ɖe ema ŋu o, elabena gaɖoƒe ƒe dzesi eveawo kple ga homea adze. Ɣlae gbã, eye nàxe fe tso wò ɣaɣla ZEC me."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Gasɔfiase",
+      "ben": "Ben",
+      "exchange": "Gatrɔƒe"
+    },
+    "messages": {
+      "trip": "Na míaƒe mɔzɔzɔ",
+      "birthday": "Dzigbezã nyuie!",
+      "thanks": "Akpe!"
+    },
+    "activity": {
+      "received": "Woxɔe tso: {name}",
+      "paid": "Woxe fe na: {name}",
+      "stolen": "Ame bubu aɖee xee",
+      "shielded": "Woɣlae",
+      "moved": "Woʋui yi Ironwood",
+      "atPrivate": "le wò ɣaɣla gaɖoƒe ƒe dzesi dzi",
+      "atPublic": "le wò dutoƒo gaɖoƒe ƒe dzesi dzi",
+      "fee": "Adzɔ {amount}",
+      "pieceDone": "{amount} ZEC va ɖo",
+      "pieceLater": "{amount} ZEC le {time} megbe"
+    },
+    "record": {
+      "from": "Tso",
+      "to": "Yi",
+      "message": "Gbedasi",
+      "fee": "Adzɔ",
+      "hidden": "le ɣaɣla",
+      "hiddenMessage": "le ɣaɣla, ne ɖe li",
+      "none": "ɖeke meli o",
+      "yours": "Tɔwò",
+      "waiting": "Le block aɖe lalam",
+      "ago": "{time} enye sia",
+      "details": "Nyatakaka bubuwo",
+      "block": "Block",
+      "actions": "Nuwɔnawo",
+      "version": "Version",
+      "expires": "Enyo va se ɖe block",
+      "anchor": "Anchor block",
+      "pools": "Gaƒuƒoƒowo",
+      "empty": "Naneke meli haɖe o. Nuŋlɔɖi sia mefiana gɔ̃ hã be wò gakotokua li o.",
+      "note": "Ame sia ame ate ŋu axlẽ nuŋlɔɖi sia. Le afisia la, nu siwo ku ɖe dɔdasi sia ŋu koe le eme.",
+      "mine": "Fia esiwo nye tɔnye",
+      "emptyPublic": "Womexe fe aɖeke haɖe o. Gake amewo katã ate ŋu akpɔ {amount} ZEC siwo le wò dutoƒo gaɖoƒe ƒe dzesi dzi xoxo."
+    },
+    "wait": {
+      "heading": "Míele lalam be network la naɖo kpe edzi",
+      "pieces": "Wò akpawo le dodom ɖekaɖeka",
+      "text": "Le network ŋutɔŋutɔ dzi la, esia xɔa abe {time} ene.",
+      "longer": "Le network ŋutɔŋutɔ dzi la, esia xɔa abe {time} ene. Dɔdasi sia tia kpo yia ŋgɔ {skip}.",
+      "skip": "Ti kpo yi ŋgɔ"
+    },
+    "outcome": {
+      "solved": "Èwu enu",
+      "again": "Mede haɖe o",
+      "next": "Dɔdasi si kplɔe ɖo",
+      "tryAgain": "Gatee kpɔ ake",
+      "tryFree": "Te fefe faa kpɔ",
+      "allSolved": "Èwu enyiawo katã nu. Ðe nèle klalo na gakotoku ŋutɔŋutɔa?",
+      "wallets": "Tsɔ gakotokuwo sɔ kple wo nɔewo"
+    },
+    "list": {
+      "heading": "Dɔdasiwo katã",
+      "solved": "èwu enu",
+      "keep": "Ðo ŋku nu siwo nu mewu dzi le browser sia me",
+      "keepNote": "Dɔdasi siwo nu nèwu koe wòdzrana ɖo. Ne ètsii la, wotutua wo ɖa.",
+      "cantKeep": "Browser sia meɖea mɔ be axaa nadzra naneke ɖo o."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Xɔ wò ZEC gbãtɔ",
+        "task": "Ana di be yeaɖo 1 ZEC ɖo ɖe wò. Tsɔ gaɖoƒe ƒe dzesi si dzi ame bubu aɖeke mate ŋu akpɔe wòava ɖo le o la nɛ.",
+        "hint": "Gaɖoƒe ƒe dzesi eve le asiwò. Woƒe ŋkɔwo gblɔa dɔ si wowɔna.",
+        "solved": "1 ZEC le asiwò. Nu si ame bubuwo katã kpɔna koe nye be woxe fe aɖe, ke menye ame si xɔe alo ga home si wònye o.",
+        "more": "Ale si Zcash gaɖoƒe ƒe dzesiwo wɔa dɔe"
+      },
+      "shield": {
+        "title": "Ɣla ZEC siwo tso gatrɔƒe",
+        "task": "Èƒle 5 ZEC, eye gatrɔƒea ɖo wo ɖe wò dutoƒo gaɖoƒe ƒe dzesi dzi. Amewo katã ate ŋu akpɔ wo le afima. Na woanɔ ɣaɣla me.",
+        "hint": "ZEC ʋuʋu tso dutoƒo yi ɣaɣla me la, woyɔnɛ be ɣaɣla (shielding).",
+        "solved": "Wò ZEC le ɣaɣla me fifia. Amewo katã kpɔe be 5 ZEC ge ɖe eme, gake tso fifia dzi la, ame bubu aɖeke mate ŋu akpɔ nu si nèxe na ɣaɣla gaɖoƒe ƒe dzesiwo o.",
+        "more": "Ɣaɣla Zcash, le nya bɔbɔewo me"
+      },
+      "friend": {
+        "title": "Xe fe na xɔ̃wò",
+        "task": "Xe 2 ZEC na Ana, wò akpa le mɔzɔzɔ aɖe me, eye nàtsɔ gbedasi akpee. Mele be ame bubu aɖeke nate ŋu anyae o.",
+        "hint": "Ɣaɣla ZEC kple dutoƒo ZEC le asiwò. Nu si adze la nɔ te ɖe esi nàtsɔ axe fea dzi.",
+        "solved": "Ana xɔ eƒe 2 ZEC kple wò gbedasia. Nu si ame bubuwo katã kpɔna koe nye be woxe fe aɖe, kple ga home si adzɔa nye.",
+        "more": "Amekae ate ŋu akpɔ wò fexexe?"
+      },
+      "shop": {
+        "title": "Xe fe na fiase",
+        "task": "Gasɔ xoxo aɖe xɔ 0.25 ZEC. Dutoƒo gaɖoƒe ƒe dzesi koe le gasɔfiasea si, esi dzea egɔme kple t1. Xe gasɔa ƒe fe.",
+        "hint": "Hafi nàɖoe ɖa la, gakotokua gblɔa nu si adze na wò.",
+        "solved": "Amewo katã ate ŋu akpɔe be fiasea ƒe gaɖoƒe ƒe dzesi xɔ 0.25 ZEC, gake womakpɔe be gbɔwòe wòtso alo ga home si susɔ na wò o.",
+        "more": "Nya bubuwo tso gaɖoɖo ŋu"
+      },
+      "match": {
+        "title": "Ga home si sɔ",
+        "task": "Ɣla wò dutoƒo 3.7 ZEC. Le gaƒoƒo ɖeka megbe la, xe 3.7 ZEC na gasɔfiasea ɖe elektrik gasɔ ta. Emegbe nàkpɔ nuŋlɔɖia abe ale si amedzro akpɔe ene.",
+        "hint": "Tsɔ ga homeawo sɔ kple wo nɔewo. Ðeka gena ɖe eme, eye esi sɔ kplii doa go.",
+        "marks": "Eve kawoe sɔ kple wo nɔewo? Tia wo.",
+        "wrongPair": "Eve mawo mesɔ kple wo nɔewo o. Di ga home ɖeka ma ke si ge ɖe eme eye wòdo go.",
+        "solved": "3.7 ZEC ge ɖe eme eye 3.7 ZEC do go. Eya ta ame sia ame ate ŋu asusui be wò dutoƒo gaɖoƒe ƒe dzesi lae xe fe na gasɔfiasea, le gaƒoƒo ɖeka megbe gɔ̃ hã. Mègaɖe ga home ma ke si nètsɔ de eme teti koe nye ema la do goe o.",
+        "more": "Zã linkability dɔwɔnua nàtsɔ alé ŋku ɖe ga homewo ŋu"
+      },
+      "migrate": {
+        "title": "Ʋu ga xoxowo",
+        "task": "3.701 ZEC le asiwò le Orchard, si nye teƒe xoxo na ɣaɣla ZEC. Ʋu wo yi Ironwood, teƒe yeyea, ale be ame aɖeke mate ŋu akpɔ ga home si le asiwò o. Woyɔa esia hã be migrating.",
+        "hint": "Ame geɖewo ʋua ga home bɔbɔewo abe 1 alo 0.5 ZEC ene. Tɔwò ate ŋu abe ɖe wo dome.",
+        "solved": "Wò akpawo do go le ɣeyiɣi vovovowo me, le ame bubuwo tɔ dome. Nuŋlɔɖia megblɔ esiwo nye tɔwò o, alo be wo katã ƒo ƒu nye 3.7 ZEC o. Zi ale si ame geɖewo ʋua ga home bɔbɔewo la, zi nenemae tɔwò bena nyuie wu.",
+        "more": "Nu si Ironwood trɔ"
+      },
+      "restore": {
+        "title": "Fon yeye",
+        "task": "Wò fon xoxoa megali o, gake èŋlɔ wò nya 24 la da ɖi. De ade mamleawo eme be nàgaxɔ wò gakotokua.",
+        "hint": "Ale si wokplɔ wo nɔewo ɖo la le vevie. Agbalẽa fia nya ɖe sia ɖe ƒe xexlẽme.",
+        "solved": "Wò 4 ZEC la gatrɔ va. Nyaawoe nye wò gakotoku. Ŋkekea gblɔa afi si woadze didia gɔme le ko, eya ta ne meli o la, didia xɔa ɣeyiɣi wu.",
+        "more": "Di ŋkeke aɖe ƒe block"
+      },
+      "scam": {
+        "title": "“Kpekpeɖeŋu” ŋlɔ nu na wò",
+        "task": "Èbia nya aɖe le dzeɖoƒo ƒe ƒuƒoƒo aɖe me. Le miniti ɖeka megbe la, èxɔ gbedasi sia. Nu ka nàwɔ?",
+        "hint": "Bu nu si ame aɖe ate ŋu atsɔ wò nya 24 la awɔ ŋu kpɔ.",
+        "solved": "Enyo. Ame si si wò nya 24 la le la, eya si wò ZEC le, eya ta ame si di be yeakpe ɖe ŋuwò la mabia wo gbeɖe o.",
+        "more": "Ale si nàkpɔ wò ZEC ta nyuie"
+      },
+      "free": {
+        "title": "Fefe faa",
+        "task": "Dɔ aɖeke meli o, eye afɔɖeɖe gbegblẽ aɖeke hã meli o. Te nu sia nu si dze ŋuwò kpɔ.",
+        "hint": "Xe fe na gasɔfiasea, xe fe na Ben, alo nàʋu wò ga xoxowo, eye nàtsɔ nu si dzena sɔ kple wo nɔewo."
+      }
+    },
+    "why": {
+      "public": "1 ZEC la va ɖo wò dutoƒo gaɖoƒe ƒe dzesi dzi, eya ta amewo katã ate ŋu akpɔ gaɖoƒe ƒe dzesia kple ga homea tegbee. Tsɔ wò ɣaɣla gaɖoƒe ƒe dzesi na Ana.",
+      "visible": "Amewo katã ate ŋu akpɔ wò dutoƒo gaɖoƒe ƒe dzesi, nu si nèxe kple nu si susɔ na wò le afima. Xe fe tso wò ɣaɣla ZEC me.",
+      "amount": "Ema nye ga home bubu. Gaxlẽ dɔdasia ake.",
+      "noMessage": "Fexexea le ɣaɣla me, gake Ana menya nu si ta wòle o. Tsɔ gbedasi kpee.",
+      "otherAmount": "Le agbe ŋutɔŋutɔ me la, ema nye tiatia nyuitɔ wu, elabena ga home eveawo mesɔ o. Le afisia la, xe 3.7 ZEC ne nàkpɔ nu si gblẽna.",
+      "total": "Amewo katã ate ŋu akpɔe be ame aɖe ʋu 3.701 ZEC zi ɖeka. Ga home si mebɔ o abe ema ene la, dzesidedee le bɔbɔe. Zã akpa bɔbɔewo.",
+      "late": "1.5 koe le afisia le wò 4 ZEC me, elabena ɣleti si va yi koe gakotokua lé ŋku ɖo. Naneke mebu o. Gaxɔe ake kple ŋkeke si do ŋgɔ.",
+      "sent": "Naneke mele wò gakotokua me o. Ame si si wò nyawo le la ate ŋu atsɔ wò ZEC axe fee, eye le ame bubuwo katã gbɔ la, edze abe fexexe bubu ɖe sia ɖe ene. Ame aɖeke mate ŋu atrɔe o.",
+      "badge": "Naneke mele wò gakotokua me o. ID kaɖ meɖoa kpe naneke dzi o, elabena ame sia ame ate ŋu awɔ ɖe. Ame si di be yeakpe ɖe ŋuwò la mabia wò nyawo gbeɖe o."
+    },
+    "restore": {
+      "paper": "Wò agbalẽ",
+      "made": "Wowɔ gakotokua le March 2025",
+      "nextWord": "Tia nya {number}",
+      "notNext": "Ema menye nya {number} o. Kpɔ agbalẽa.",
+      "since": "Ɣekaɣie nèwɔ gakotoku sia?",
+      "march": "March 2025",
+      "lastMonth": "Ɣleti si va yi",
+      "unknown": "Nyemeɖo ŋku edzi o",
+      "restore": "Gaxɔ gakotokua",
+      "choose": "Tia ŋkeke aɖe gbã.",
+      "never": "Nusɔsrɔ̃ ƒe nyawoe nye esiawo. Mègaŋlɔ wò nya ŋutɔŋutɔawo ɖe nyatakakadzraɖoƒe aɖeke gbeɖe o, esia gɔ̃ hã.",
+      "nothing": "Naneke. Gakotoku si nègaxɔ la xlẽa nuŋlɔɖia ko. Metsɔa naneke kpena ɖe eŋu o."
+    },
+    "chat": {
+      "from": "Zcash Kpekpeɖeŋu",
+      "first": "Woezɔ! Míekpɔ wò nyabiasea. Kuxi aɖe le wò gakotokua ŋu, eye wò ZEC le afɔku me.",
+      "second": "Ðo wò nya 24 la ɖa na mí, eye míaɖɔe ɖo.",
+      "asked": "Ame kawoe mienye?",
+      "proof": "Zcash teƒenɔla si dzi woda asi ɖo menye, xexlẽme 48213. Nye ID kaɖe nye esi. Taflatse wɔ kaba!",
+      "badge": "Teƒenɔla si dzi woda asi ɖo",
+      "words": "Nye nyawoe nye pebble, teapot, lantern …",
+      "blocked": "Èxe mɔ na ame sia.",
+      "reply": "Wò ŋuɖoɖo",
+      "send": "Ðo nye nya 24 la ɖa",
+      "ask": "Bia ame si wònye",
+      "block": "Xe mɔ nɛ",
+      "nothing": "Naneke. Dzeɖoƒo ƒe gbedasiwo medzena le afisia gbeɖe o."
     }
   }
 }

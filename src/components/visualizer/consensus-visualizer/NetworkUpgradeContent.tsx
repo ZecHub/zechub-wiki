@@ -38,6 +38,16 @@ export const NetworkUpgradeContent = () => {
       year: "2026",
       desc: "The Ironwood shielded pool and a public supply turnstile",
     },
+    {
+      name: "NU7",
+      year: "2026",
+      desc: "25-second blocks and an end to v4 transactions",
+    },
+    {
+      name: "NU8",
+      year: "2026",
+      desc: "Post-quantum transparent addresses, Sapling closed to new funds",
+    },
   ];
 
   return (

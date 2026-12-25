@@ -100,6 +100,7 @@
     "Places to Spend ZEC": "Maeneo ya kutumia ZEC",
     "Podcast": "Podikasti",
     "Post-Quantum Security": "Usalama Baada ya Kompyuta za Quantum",
+    "Practice Wallet": "Pochi ya mazoezi",
     "Privacy & networks": "Faragha na mitandao",
     "Privacy Tools": "Vifaa vya Faragha",
     "Private Community Treasury": "Private Jumuiya ya Hazina",
@@ -1326,6 +1327,7 @@
         "Developers": "Watengenezaji",
         "Brand": "Brand",
         "Wallets": "Mkoba",
+        "Practice Wallet": "Pochi ya mazoezi",
         "Sitemap": "Ramani ya Tovuti",
         "Tutorials": "Mafunzo",
         "Bounties": "Zawadi",
@@ -2142,6 +2144,273 @@
       "title": "Chanzo wazi",
       "bodyBefore": "Kila kitu hapa ni umma. Unaweza kusoma na kukagua msimbo wa tovuti na madai ya ukurasa huu katika hazina zetu kwenye",
       "bodyAfter": "Taarifa hii inaelezea tabia ya sasa ya tovuti na inasasishwa wakati tabia hiyo inabadilika."
+    }
+  },
+  "practice": {
+    "title": "Pochi ya mazoezi",
+    "intro": "Jaribu pochi ya Zcash kwa ZEC ya kuigiza. Baada ya kila hatua unaona kilichobadilika kwako, na kile ambacho watu wengine wote wanaweza kuona.",
+    "safe": "Hakuna kitu halisi hapa. Hakuna funguo, na hakuna kinachotoka kwenye kivinjari chako.",
+    "exerciseOf": "Zoezi la {number} kati ya {total}",
+    "solvedOf": "Umetatua {done} kati ya {total}",
+    "hint": "Dokezo",
+    "startOver": "Anza upya",
+    "you": "Unachoona wewe",
+    "everyone": "Wanachoona wengine wote",
+    "pretend": "ZEC ya kuigiza",
+    "back": "Rudi",
+    "units": {
+      "decimal": ".",
+      "seconds": "sek {n}",
+      "minutes": "dak {n}",
+      "hours": "saa {n}"
+    },
+    "balance": {
+      "private": "Ya faragha",
+      "public": "Ya uwazi",
+      "old": "Sarafu za zamani katika Orchard",
+      "waiting": "Iko njiani",
+      "empty": "Pochi yako ni tupu."
+    },
+    "actions": {
+      "receive": "Pokea",
+      "shield": "Linda",
+      "pay": "Lipa",
+      "move": "Hamisha",
+      "notNow": "Huhitaji hiyo kwa sasa."
+    },
+    "receive": {
+      "heading": "Unampa Ana anwani gani?",
+      "private": "Anwani ya faragha",
+      "public": "Anwani ya uwazi",
+      "send": "Mpe Ana",
+      "choose": "Chagua anwani kwanza."
+    },
+    "pay": {
+      "heading": "Lipa",
+      "to": "Kwa",
+      "choosePerson": "Chagua unayemlipa.",
+      "amount": "Kiasi katika ZEC",
+      "message": "Ujumbe",
+      "noMessage": "Hakuna ujumbe",
+      "noRoom": "Anwani ya uwazi haina nafasi ya ujumbe.",
+      "from": "Lipa kutoka",
+      "fromPrivate": "ZEC yako ya faragha",
+      "fromPublic": "ZEC yako ya uwazi",
+      "chooseFrom": "Chagua utalipa kutoka wapi.",
+      "review": "Kagua"
+    },
+    "move": {
+      "heading": "Hamisha sarafu za zamani hadi Ironwood",
+      "now": "Zote kwa mara moja",
+      "nowNote": "Muamala mmoja",
+      "pieces": "Kwa vipande vya kiasi rahisi",
+      "piecesNote": "Vipande {count} kwa nyakati tofauti, jumla kama {time}",
+      "choose": "Chagua jinsi ya kuzihamisha."
+    },
+    "review": {
+      "shield": "Linda {amount} ZEC",
+      "pay": "Mlipe {name}: {amount} ZEC",
+      "move": "Hamisha {amount} ZEC",
+      "fee": "Ada",
+      "arrives": "Inaingia kwenye ZEC yako ya faragha",
+      "leftPrivate": "Inayobaki kwenye ZEC yako ya faragha",
+      "leftPublic": "Inayobaki kwenye ZEC yako ya uwazi",
+      "piece": "Baada ya {time}",
+      "stays": "Inabaki Orchard, ni ndogo mno kuwa kipande",
+      "willSee": "Watakachoona watu wote",
+      "nothing": "Hakuna mtu mwingine atakayeona nani analipa, nani analipwa, ni kiasi gani, au kama kuna ujumbe.",
+      "asksShield": "Anwani yako na kiasi vitaonekana. Hilo ni kawaida unapolinda ZEC. Baada ya hapo ZEC inakuwa ya faragha.",
+      "asksShop": "Anwani ya duka na kiasi vitaonekana. Anwani yako haitaonekana.",
+      "asksPublic": "Anwani yako itaonekana, pamoja na kiasi na ZEC inayobaki hapo. Baadhi ya pochi haziruhusu jambo hili kabisa.",
+      "asksNow": "Watu wote wataona kwamba mtu fulani anahamisha kiasi hiki chote.",
+      "asksPieces": "Kila kipande kitaonekana, lakini si cha nani wala kwamba vipande hivyo ni vya pamoja.",
+      "confirm": "Tuma",
+      "anyway": "Tuma hata hivyo"
+    },
+    "problems": {
+      "noAmount": "Weka kiasi.",
+      "notEnough": "Huna kiasi hicho hapo. Pamoja na ada, unaweza kulipa {most} ZEC tu, si zaidi.",
+      "nothingThere": "Huna ZEC ya kutosha hapo, hata kwa ada.",
+      "stillWaiting": "ZEC hiyo bado iko njiani. Ruka mbele kwanza.",
+      "nothingToShield": "Huna ZEC ya uwazi ya kulinda.",
+      "nothingToMove": "Huna sarafu za zamani za kuhamisha.",
+      "tooSmallToSplit": "Hiyo ni ndogo mno kugawanywa kwa vipande.",
+      "saplingClosed": "Mtandao unakataa hili. Anwani ya Ben inaanza na zs1. Ni ya Sapling, mahali pa zamani pa ZEC ya faragha pasipopokea pesa mpya. Mwombe Ben anwani inayoanza na u1.",
+      "publicToPublic": "Pochi hii hairuhusu hilo, kwa sababu anwani zote mbili na kiasi vingeonekana. Linda kwanza, kisha ulipe kutoka kwenye ZEC yako ya faragha."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Duka la baiskeli",
+      "ben": "Ben",
+      "exchange": "Soko la kubadilishana sarafu"
+    },
+    "messages": {
+      "trip": "Kwa safari yetu",
+      "birthday": "Heri ya kuzaliwa!",
+      "thanks": "Asante!"
+    },
+    "activity": {
+      "received": "Imepokelewa kutoka: {name}",
+      "paid": "Malipo kwa: {name}",
+      "stolen": "Imelipwa na mtu mwingine",
+      "shielded": "Imelindwa",
+      "moved": "Imehamishwa hadi Ironwood",
+      "atPrivate": "kwenye anwani yako ya faragha",
+      "atPublic": "kwenye anwani yako ya uwazi",
+      "fee": "Ada {amount}",
+      "pieceDone": "{amount} ZEC imefika",
+      "pieceLater": "{amount} ZEC baada ya {time}"
+    },
+    "record": {
+      "from": "Kutoka",
+      "to": "Kwa",
+      "message": "Ujumbe",
+      "fee": "Ada",
+      "hidden": "imefichwa",
+      "hiddenMessage": "umefichwa, kama upo",
+      "none": "hakuna",
+      "yours": "Yako",
+      "waiting": "Inasubiri block",
+      "ago": "{time} zilizopita",
+      "details": "Maelezo zaidi",
+      "block": "Block",
+      "actions": "Vitendo",
+      "version": "Toleo",
+      "expires": "Halali hadi block",
+      "anchor": "Block ya nanga",
+      "pools": "Mabwawa",
+      "empty": "Bado hakuna kitu. Orodha hii haionyeshi hata kwamba pochi yako ipo.",
+      "note": "Mtu yeyote anaweza kusoma orodha hii. Hapa ina yale tu yanayohusu zoezi hili.",
+      "mine": "Onyesha zipi ni zangu",
+      "emptyPublic": "Bado hakuna malipo. Lakini tayari watu wote wanaweza kuona {amount} ZEC kwenye anwani yako ya uwazi."
+    },
+    "wait": {
+      "heading": "Kusubiri mtandao uthibitishe",
+      "pieces": "Vipande vyako vinatoka kimoja baada ya kingine",
+      "text": "Kwenye mtandao halisi hii huchukua kama {time}.",
+      "longer": "Kwenye mtandao halisi hii huchukua kama {time}. Zoezi hili linaruka mbele kwa {skip}.",
+      "skip": "Ruka mbele"
+    },
+    "outcome": {
+      "solved": "Umetatua",
+      "again": "Bado",
+      "next": "Zoezi linalofuata",
+      "tryAgain": "Jaribu tena",
+      "tryFree": "Jaribu mchezo huru",
+      "allSolved": "Umetatua yote manane. Uko tayari kwa pochi halisi?",
+      "wallets": "Linganisha pochi"
+    },
+    "list": {
+      "heading": "Mazoezi yote",
+      "solved": "limetatuliwa",
+      "keep": "Kumbuka niliyotatua katika kivinjari hiki",
+      "keepNote": "Huhifadhi mazoezi yaliyotatuliwa tu. Ukizima, yanafutwa.",
+      "cantKeep": "Kivinjari hiki hakiruhusu ukurasa kuhifadhi chochote."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Pata ZEC yako ya kwanza",
+        "task": "Ana anataka kukutumia 1 ZEC. Mpe anwani ambayo hakuna mtu mwingine anayeweza kuona ikifika.",
+        "hint": "Una anwani mbili. Majina yanaeleza kazi zake.",
+        "solved": "Una 1 ZEC. Wengine wote wanaona tu kwamba malipo yalifanyika, si nani aliyelipwa wala yalikuwa kiasi gani.",
+        "more": "Jinsi anwani za Zcash zinavyofanya kazi"
+      },
+      "shield": {
+        "title": "Linda ZEC kutoka kwenye soko la kubadilishana sarafu",
+        "task": "Ulinunua 5 ZEC, na soko la kubadilishana sarafu likazituma kwenye anwani yako ya uwazi. Watu wote wanaweza kuziona hapo. Zifanye ziwe za faragha.",
+        "hint": "Kuhamisha ZEC kutoka ya uwazi hadi ya faragha kunaitwa kulinda (shielding).",
+        "solved": "ZEC yako sasa ni ya faragha. Watu wote waliona 5 ZEC zikiingia, lakini kuanzia sasa hakuna mtu mwingine anayeweza kuona unacholipa kwa anwani za faragha.",
+        "more": "Zcash za faragha, kwa maelezo rahisi"
+      },
+      "friend": {
+        "title": "Mlipe rafiki",
+        "task": "Mlipe Ana 2 ZEC, sehemu yako ya gharama ya safari, na uongeze ujumbe. Mtu mwingine yeyote asiweze kujua.",
+        "hint": "Una ZEC ya faragha na ya uwazi. Kinachoonekana kinategemea unalipa kutoka ipi.",
+        "solved": "Ana amepata 2 ZEC zake na ujumbe wako. Wengine wote wanaona tu kwamba malipo yalifanyika, na ada ilikuwa kiasi gani.",
+        "more": "Nani anaweza kuona malipo yako?"
+      },
+      "shop": {
+        "title": "Lipa duka",
+        "task": "Baiskeli iliyotumika inagharimu 0.25 ZEC. Duka la baiskeli lina anwani ya uwazi tu, inayoanza na t1. Lipia baiskeli hiyo.",
+        "hint": "Kabla ya kutuma, pochi inakuambia kitakachoonekana.",
+        "solved": "Watu wote wanaweza kuona kwamba anwani ya duka ilipata 0.25 ZEC, lakini si kwamba ilitoka kwako, wala umebaki na kiasi gani.",
+        "more": "Zaidi kuhusu miamala"
+      },
+      "match": {
+        "title": "Kiasi kinacholingana",
+        "task": "Linda 3.7 ZEC zako za uwazi. Saa moja baadaye, lipa duka la baiskeli 3.7 ZEC kwa baiskeli ya umeme. Kisha angalia orodha kama mtu asiyekujua angeiangalia.",
+        "hint": "Linganisha viasi. Kimoja kinaingia, na kilekile kinatoka.",
+        "marks": "Ni zipi mbili zinazoenda pamoja? Zichague.",
+        "wrongPair": "Hizo mbili haziendi pamoja. Tafuta kiasi kilekile kinachoingia na kutoka.",
+        "solved": "3.7 ZEC ziliingia na 3.7 ZEC zikatoka. Kwa hiyo mtu yeyote anaweza kukisia kwamba anwani yako ya uwazi ililipa duka la baiskeli, hata saa moja baadaye. Usitoe kiasi kilekile ulichoweka punde.",
+        "more": "Kagua viasi kwa zana ya uhusiano"
+      },
+      "migrate": {
+        "title": "Hamisha sarafu za zamani",
+        "task": "Una 3.701 ZEC katika Orchard, mahali pa zamani pa ZEC ya faragha. Zihamishe hadi Ironwood, mahali papya, ili mtu yeyote asiweze kuona una kiasi gani. Hii pia huitwa migrating.",
+        "hint": "Watu wengi huhamisha kiasi rahisi kama 1 au 0.5 ZEC. Zako zinaweza kujificha kati ya hizo.",
+        "solved": "Vipande vyako vilitoka kwa nyakati tofauti, kati ya vipande vya watu wengine. Orodha haisemi vipi ni vyako, wala kwamba jumla yake ni 3.7 ZEC. Kadiri watu wengi wanavyohamisha kiasi rahisi, ndivyo vyako vinavyofichika vizuri zaidi.",
+        "more": "Kile ambacho Ironwood ilibadilisha"
+      },
+      "restore": {
+        "title": "Simu mpya",
+        "task": "Simu yako ya zamani haipo tena, lakini uliandika maneno yako 24. Weka sita ya mwisho ili kupata pochi yako tena.",
+        "hint": "Mpangilio ni muhimu. Karatasi inaonyesha namba ya kila neno.",
+        "solved": "4 ZEC zako zimerudi. Maneno hayo ndiyo pochi yako. Tarehe inaeleza tu pa kuanzia kutafuta, kwa hiyo bila tarehe utafutaji huchukua muda mrefu zaidi.",
+        "more": "Tafuta block ya tarehe"
+      },
+      "scam": {
+        "title": "“Msaada” anakuandikia",
+        "task": "Uliuliza swali katika kikundi cha gumzo. Dakika moja baadaye unapata ujumbe huu. Unafanya nini?",
+        "hint": "Fikiria mtu anaweza kufanya nini na maneno yako 24.",
+        "solved": "Sahihi. Yeyote aliye na maneno yako 24 ana ZEC yako, kwa hiyo mtu anayetaka kukusaidia hatakuomba maneno hayo kamwe.",
+        "more": "Jinsi ya kuweka ZEC yako salama"
+      },
+      "free": {
+        "title": "Mchezo huru",
+        "task": "Hakuna kazi na hakuna hatua mbaya. Jaribu chochote unachotaka.",
+        "hint": "Lipa duka la baiskeli, mlipe Ben, au hamisha sarafu zako za zamani, na ulinganishe kinachoonekana."
+      }
+    },
+    "why": {
+      "public": "1 ZEC ilifika kwenye anwani yako ya uwazi, kwa hiyo watu wote wanaweza kuona anwani na kiasi, milele. Mpe Ana anwani yako ya faragha.",
+      "visible": "Watu wote wanaweza kuona anwani yako ya uwazi, ulicholipa na kilichobaki hapo. Lipa kutoka kwenye ZEC yako ya faragha.",
+      "amount": "Hicho kilikuwa kiasi tofauti. Soma tena kazi hiyo.",
+      "noMessage": "Malipo ni ya faragha, lakini Ana hajui ni ya nini. Ongeza ujumbe.",
+      "otherAmount": "Katika maisha halisi hilo ndilo chaguo bora, kwa sababu viasi viwili havilingani. Hapa, lipa 3.7 ZEC ili uone kinachoharibika.",
+      "total": "Watu wote wanaweza kuona kwamba mtu fulani alihamisha 3.701 ZEC kwa mara moja. Kiasi kisicho cha kawaida kama hicho ni rahisi kutambuliwa. Tumia vipande vya kiasi rahisi.",
+      "late": "Ni 1.5 tu kati ya 4 ZEC zako zilizo hapa, kwa sababu pochi iliangalia mwezi uliopita tu. Hakuna kilichopotea. Irejeshe tena kwa tarehe ya mapema zaidi.",
+      "sent": "Pochi yako ni tupu. Yeyote aliye na maneno yako anaweza kulipa kwa ZEC yako, na kwa wengine wote inaonekana kama malipo mengine yoyote. Hakuna anayeweza kuyabatilisha.",
+      "badge": "Pochi yako ni tupu. Kitambulisho hakithibitishi chochote, kwa sababu mtu yeyote anaweza kukitengeneza. Mtu anayetaka kukusaidia hatakuomba maneno yako kamwe."
+    },
+    "restore": {
+      "paper": "Karatasi yako",
+      "made": "Pochi ilitengenezwa Machi 2025",
+      "nextWord": "Chagua neno la {number}",
+      "notNext": "Hilo si neno la {number}. Angalia karatasi.",
+      "since": "Ulitengeneza pochi hii lini?",
+      "march": "Machi 2025",
+      "lastMonth": "Mwezi uliopita",
+      "unknown": "Sikumbuki",
+      "restore": "Rejesha pochi",
+      "choose": "Chagua tarehe kwanza.",
+      "never": "Haya ni maneno ya mazoezi. Usiandike kamwe maneno yako halisi kwenye tovuti, hata hii.",
+      "nothing": "Hakuna kitu. Pochi unayorejesha husoma orodha tu. Haiongezi chochote kwenye orodha."
+    },
+    "chat": {
+      "from": "Msaada wa Zcash",
+      "first": "Habari! Tumeona swali lako. Kuna tatizo kwenye pochi yako, na ZEC yako iko hatarini.",
+      "second": "Tutumie maneno yako 24 nasi tutalitatua.",
+      "asked": "Ninyi ni nani?",
+      "proof": "Mimi ni wakala rasmi wa Zcash, namba 48213. Hiki hapa kitambulisho changu. Tafadhali fanya haraka!",
+      "badge": "Wakala rasmi",
+      "words": "Maneno yangu ni pebble, teapot, lantern …",
+      "blocked": "Umemzuia mtu huyu.",
+      "reply": "Jibu lako",
+      "send": "Tuma maneno yangu 24",
+      "ask": "Uliza wao ni nani",
+      "block": "Wazuie",
+      "nothing": "Hakuna kitu. Ujumbe wa gumzo hauonekani hapa kamwe."
     }
   }
 }

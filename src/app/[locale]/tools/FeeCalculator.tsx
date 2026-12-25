@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Info } from "lucide-react";
+import { canPay } from "@/lib/poolPayments";
 import { GRACE_ACTIONS, type Pool } from "@/lib/zip317";
 import {
   EMPTY_SHAPE,
@@ -9,6 +10,7 @@ import {
   MAX_COUNT,
   estimateFee,
   parseCount,
+  rejectedBecause,
   transferShape,
   zatsToZec,
   type FeeScheduleId,
@@ -37,8 +39,8 @@ const POOLS: { pool: Pool; label: string; spend: keyof TxShape; output: keyof Tx
 
 const POOL_NAME: Record<Pool, string> = { transparent: "Transparent", sapling: "Sapling", orchard: "Orchard", ironwood: "Ironwood" };
 
-const DEFAULT_FROM: Pool = "orchard";
-const DEFAULT_TO: Pool = "orchard";
+const DEFAULT_FROM: Pool = "ironwood";
+const DEFAULT_TO: Pool = "ironwood";
 
 const toFields = (shape: TxShape) =>
   Object.fromEntries(Object.entries(shape).map(([k, v]) => [k, String(v)])) as Record<keyof TxShape, string>;
@@ -60,6 +62,7 @@ export default function FeeCalculator() {
   const otherFee = estimate.actions.billed * other.marginalFee;
   const { actions } = estimate;
   const padded = estimate.transaction;
+  const rejected = rejectedBecause(shape);
 
   function applyTransfer(nextFrom: Pool, nextTo: Pool) {
     setFrom(nextFrom);
@@ -68,12 +71,12 @@ export default function FeeCalculator() {
   }
 
   const paddingNotes: string[] = [];
-  if ((padded.nOutputsSapling ?? 0) > shape.saplingOutputs)
-    paddingNotes.push(`Sapling is padded to ${padded.nOutputsSapling} outputs.`);
-  if ((padded.nActionsOrchard ?? 0) > Math.max(shape.orchardSpends, shape.orchardOutputs))
-    paddingNotes.push(`Orchard is padded to ${padded.nActionsOrchard} Actions.`);
-  if ((padded.nActionsIronwood ?? 0) > Math.max(shape.ironwoodSpends, shape.ironwoodOutputs))
-    paddingNotes.push(`Ironwood is padded to ${padded.nActionsIronwood} Actions.`);
+  if (padded.saplingOutputs > shape.saplingOutputs)
+    paddingNotes.push(`Sapling is padded to ${padded.saplingOutputs} outputs.`);
+  if (padded.orchardActions > shape.orchardSpends + shape.orchardOutputs)
+    paddingNotes.push(`Orchard is padded to ${padded.orchardActions} Actions.`);
+  if (padded.ironwoodActions > Math.max(shape.ironwoodSpends, shape.ironwoodOutputs))
+    paddingNotes.push(`Ironwood is padded to ${padded.ironwoodActions} Actions.`);
 
   return (
     <div className="space-y-6">
@@ -85,17 +88,18 @@ export default function FeeCalculator() {
             ZIP 317
           </a>{" "}
           is the marginal fee × the number of logical actions, with a minimum of {GRACE_ACTIONS}. Each pool counts the larger of its spends
-          and outputs, and shielded bundles are padded the way wallets build them.
+          and outputs, except Orchard: since NU6.3 every spend and every output there needs its own
+          Action. Shielded bundles are padded the way wallets build them.
         </p>
       </div>
 
       <div>
         <span className={LABEL_CLASS}>Start from a payment</span>
         <div className="grid grid-cols-1 gap-3 imd:grid-cols-2">
-          <PoolSelect id="fee-from" label="Paying from" value={from} onChange={(p) => applyTransfer(p, to)} />
-          <PoolSelect id="fee-to" label="Recipient in" value={to} onChange={(p) => applyTransfer(from, p)} />
+          <PoolSelect id="fee-from" label="Paying from" value={from} onChange={(p) => applyTransfer(p, canPay(p, to) ? to : "ironwood")} />
+          <PoolSelect id="fee-to" label="Recipient in" value={to} payableFrom={from} onChange={(p) => applyTransfer(from, p)} />
         </div>
-        <p className="mt-2 ml-1 text-xs text-zinc-400 dark:text-[#5a6a7e]">One note or UTXO spent, one payment, change back to the sender. Adjust the counts below for anything else.</p>
+        <p className="mt-2 ml-1 text-xs text-zinc-400 dark:text-[#5a6a7e]">One note or UTXO spent, one payment, change back to the sender. Orchard takes no payments since NU6.3, and Sapling only from Sapling since NU8. Adjust the counts below for anything else.</p>
       </div>
 
       <fieldset className="space-y-3">
@@ -148,6 +152,12 @@ export default function FeeCalculator() {
           </div>
         </div>
 
+        {rejected.length > 0 && (
+          <p data-testid="fee-rejected" className="m-0 text-sm leading-relaxed text-red-600 dark:text-red-400">
+            Nodes would reject this payment. {rejected.join(" ")}
+          </p>
+        )}
+
         <div className="grid grid-cols-2 gap-2 imd:grid-cols-4">
           {POOLS.map((row) => (
             <Stat key={row.pool} label={POOL_NAME[row.pool]} value={fmt(actions[row.pool])} />
@@ -165,15 +175,18 @@ export default function FeeCalculator() {
         </ul>
 
         <p className="m-0 border-t border-zinc-200 dark:border-[#243040] pt-3 text-xs leading-relaxed text-zinc-400 dark:text-[#5a6a7e]">
-          Transparent counts assume standard P2PKH inputs (150 bytes) and outputs (34 bytes); larger scripts count as more actions. Counts are
-          capped at {fmt(MAX_COUNT)}. A wallet may pay more than the conventional fee, and a transaction paying less may not be mined.
+          Transparent counts assume standard P2PKH inputs (148 bytes) and outputs (34 bytes). Since NU8, every 160 bytes of inputs or 34 bytes
+          of outputs make one action, whichever comes to more, so larger scripts can cost more. Counts are capped at{" "}
+          {fmt(MAX_COUNT)}. A wallet may pay more than the conventional fee, and a transaction paying less may not be mined.
         </p>
       </div>
     </div>
   );
 }
 
-function PoolSelect({ id, label, value, onChange }: { id: string; label: string; value: Pool; onChange: (pool: Pool) => void }) {
+/** With `payableFrom`, the pools that pool can't pay are shown but can't be chosen. */
+function PoolSelect({ id, label, value, payableFrom, onChange }: { id: string; label: string; value: Pool; payableFrom?: Pool; onChange: (pool: Pool) => void }) {
+  const closed = (pool: Pool) => payableFrom !== undefined && !canPay(payableFrom, pool);
   return (
     <div>
       <label htmlFor={id} className="mb-1 ml-1 block text-xs text-zinc-500 dark:text-[#7a8a9e]">
@@ -181,8 +194,9 @@ function PoolSelect({ id, label, value, onChange }: { id: string; label: string;
       </label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value as Pool)} className={INPUT_CLASS.replace("font-mono ", "")}>
         {POOLS.map((row) => (
-          <option key={row.pool} value={row.pool}>
+          <option key={row.pool} value={row.pool} disabled={closed(row.pool)}>
             {POOL_NAME[row.pool]}
+            {closed(row.pool) ? " (closed)" : ""}
           </option>
         ))}
       </select>

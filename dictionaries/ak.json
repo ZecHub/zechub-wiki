@@ -495,6 +495,7 @@
     "Places to Spend ZEC": "Mmeae a wubetumi de ZEC atɔ nneɛma",
     "Podcast": "Podcast",
     "Post-Quantum Security": "Ahobammɔ a ɛba Quantum akyi",
+    "Practice Wallet": "Sika kotoku a wɔde sua ade",
     "Privacy & networks": "kokoam nsɛm ne nkitahodi nhyehyɛe",
     "Privacy Tools": "Nnwinnade a Wɔde Siesie Kokoam Nsɛm",
     "Private Community Treasury": "Ankorankoro Mpɔtam Sikakorabea",
@@ -1721,6 +1722,7 @@
         "Developers": "Wɔn a wɔyɛ nneɛma",
         "Brand": "Adeban",
         "Wallets": "Sika kotoku",
+        "Practice Wallet": "Sika kotoku a wɔde sua ade",
         "Sitemap": "Sitemap a Wɔde Di Dwuma",
         "Tutorials": "Nkyerɛkyerɛ a wɔde ma",
         "Bounties": "Bounties a wɔde ma",
@@ -2142,6 +2144,273 @@
       "title": "Open source",
       "bodyBefore": "Everything here is public. You can read and audit the site's code and this page's claims in our repositories on",
       "bodyAfter": ". This statement describes the site's current behaviour and is updated when that behaviour changes."
+    }
+  },
+  "practice": {
+    "title": "Sika kotoku a wɔde sua ade",
+    "intro": "Fa sua-ade ZEC sɔ Zcash sika kotoku bi hwɛ. Anammɔn biara akyi no, wubehu nea asesa ama wo ne nea afoforo nyinaa betumi ahu.",
+    "safe": "Biribiara a ɛwɔ ha no nyɛ nokware. Safe biara nni ha, na biribiara mfi wo browser mu nkɔ.",
+    "exerciseOf": "Dwumadi {number} wɔ {total} mu",
+    "solvedOf": "Woawie {done} wɔ {total} mu",
+    "hint": "Akwankyerɛ",
+    "startOver": "Fi ase bio",
+    "you": "Nea wuhu",
+    "everyone": "Nea afoforo nyinaa hu",
+    "pretend": "Sua-ade ZEC",
+    "back": "San kɔ",
+    "units": {
+      "decimal": ".",
+      "seconds": "sekɔnd {n}",
+      "minutes": "simma {n}",
+      "hours": "dɔnhwerew {n}"
+    },
+    "balance": {
+      "private": "Kokoam",
+      "public": "Baguam",
+      "old": "Sika dedaw a ɛwɔ Orchard",
+      "waiting": "Ɛreba",
+      "empty": "Hwee nni wo sika kotoku no mu."
+    },
+    "actions": {
+      "receive": "Gye",
+      "shield": "Bɔ ho ban",
+      "pay": "Tua ka",
+      "move": "Yi kɔ",
+      "notNow": "Ɛho nhia wo mprempren."
+    },
+    "receive": {
+      "heading": "Address bɛn na wode bɛma Ana?",
+      "private": "Kokoam address",
+      "public": "Baguam address",
+      "send": "Fa ma Ana",
+      "choose": "Di kan paw address bi."
+    },
+    "pay": {
+      "heading": "Tua ka",
+      "to": "Kɔ",
+      "choosePerson": "Paw onipa a wobɛtua no ka.",
+      "amount": "Sika dodow wɔ ZEC mu",
+      "message": "Nkra",
+      "noMessage": "Nkra biara nni hɔ",
+      "noRoom": "Baguam address nni baabi a wɔde nkra hyɛ.",
+      "from": "Tua fi",
+      "fromPrivate": "Wo kokoam ZEC",
+      "fromPublic": "Wo baguam ZEC",
+      "chooseFrom": "Paw nea wode betua ka no.",
+      "review": "San hwɛ"
+    },
+    "move": {
+      "heading": "Yi sika dedaw kɔ Ironwood",
+      "now": "Ne nyinaa prɛko",
+      "nowNote": "Nkitahodi biako",
+      "pieces": "Asinasin a ɛnyɛ den",
+      "piecesNote": "Asinasin {count} wɔ mmere ahorow mu, ne nyinaa bɛyɛ {time}",
+      "choose": "Paw sɛnea wobɛyi akɔ."
+    },
+    "review": {
+      "shield": "Bɔ {amount} ZEC ho ban",
+      "pay": "Tua {name} ka: {amount} ZEC",
+      "move": "Yi {amount} ZEC kɔ",
+      "fee": "Fee",
+      "arrives": "Ɛbɛba wo kokoam ZEC mu",
+      "leftPrivate": "Nea ɛbɛka wɔ wo kokoam ZEC mu",
+      "leftPublic": "Nea ɛbɛka wɔ wo baguam ZEC mu",
+      "piece": "{time} akyi",
+      "stays": "Ɛbɛka Orchard, esua dodo sɛ ɛbɛyɛ ɔfa",
+      "willSee": "Nea obiara behu",
+      "nothing": "Obi foforo biara renhu nea ɔretua ka, nea ɔregye, dodow a ɛyɛ, anaa sɛ nkra wɔ mu.",
+      "asksShield": "Wo address ne sika dodow no bɛda adi. Saa na ɛte bere a worebɔ ZEC ho ban. Ɛno akyi no, ZEC no yɛ kokoam de.",
+      "asksShop": "Sotɔɔ no address ne sika dodow no bɛda adi. Wo de renna adi.",
+      "asksPublic": "Wo address bɛda adi, na sika dodow no ne nea aka wɔ hɔ nso bɛda adi. Sika kotoku bi mma ho kwan koraa.",
+      "asksNow": "Obiara behu sɛ obi reyi sika yi nyinaa akɔ.",
+      "asksPieces": "Ɔfa biara bɛda adi, nanso ɛrenkyerɛ onipa ko a ɛyɛ ne de anaa sɛ ne nyinaa yɛ onipa koro de.",
+      "confirm": "Soma",
+      "anyway": "Soma ara"
+    },
+    "problems": {
+      "noAmount": "Kyerɛw sika dodow bi.",
+      "notEnough": "Wunni saa dodow no wɔ hɔ. Sɛ wode fee no ka ho a, {most} ZEC ne nea ɛdɔɔso paa a wubetumi atua.",
+      "nothingThere": "Nea wowɔ wɔ hɔ no nnɔɔso, ɛnnɔɔso mma fee no mpo.",
+      "stillWaiting": "Saa ZEC no da so reba. Di kan huruw kɔ anim.",
+      "nothingToShield": "Wunni baguam ZEC biara a wubetumi abɔ ho ban.",
+      "nothingToMove": "Wunni sika dedaw biara a wubetumi ayi akɔ.",
+      "tooSmallToSplit": "Ɛno sua dodo sɛ wobɛkyɛ mu asinasin.",
+      "saplingClosed": "Network no mpene eyi so. Ben address no fi ase ne zs1. Ɛyɛ Sapling de, beae dedaw bi a wɔde kokoam ZEC sie a ɛnnye sika foforo bio. Bisa Ben address a efi ase ne u1.",
+      "publicToPublic": "Saa sika kotoku yi mma ɛno ho kwan, efisɛ address abien no ne sika dodow no bɛda adi. Di kan bɔ ho ban, na afei fa wo kokoam ZEC tua ka."
+    },
+    "people": {
+      "ana": "Ana",
+      "shop": "Sakre sotɔɔ",
+      "ben": "Ben",
+      "exchange": "Exchange"
+    },
+    "messages": {
+      "trip": "Yɛn akwantu no de",
+      "birthday": "Awoda pa!",
+      "thanks": "Meda wo ase!"
+    },
+    "activity": {
+      "received": "Efi {name} hɔ",
+      "paid": "Ka a woatua: {name}",
+      "stolen": "Obi foforo na otuae",
+      "shielded": "Wɔabɔ ho ban",
+      "moved": "Wɔayi akɔ Ironwood",
+      "atPrivate": "wɔ wo kokoam address so",
+      "atPublic": "wɔ wo baguam address so",
+      "fee": "Fee {amount}",
+      "pieceDone": "{amount} ZEC adu",
+      "pieceLater": "{amount} ZEC wɔ {time} akyi"
+    },
+    "record": {
+      "from": "Efi",
+      "to": "Kɔ",
+      "message": "Nkra",
+      "fee": "Fee",
+      "hidden": "ahintaw",
+      "hiddenMessage": "ahintaw, sɛ bi wɔ hɔ a",
+      "none": "biara nni hɔ",
+      "yours": "Wo de",
+      "waiting": "Ɛretwɛn block",
+      "ago": "{time} a atwam",
+      "details": "Nsɛm pii",
+      "block": "Block",
+      "actions": "Nneyɛe",
+      "version": "Version",
+      "expires": "Ɛyɛ adwuma kosi block",
+      "anchor": "Anchor block",
+      "pools": "Pool",
+      "empty": "Hwee nni hɔ. Saa list yi nkyerɛ mpo sɛ wowɔ sika kotoku.",
+      "note": "Obiara betumi akenkan saa list yi. Ɛha no, nea ɛfa saa dwumadi yi ho nko ara na ɛwɔ mu.",
+      "mine": "Kyerɛ nea ɛyɛ me de",
+      "emptyPublic": "Wontuaa ka biara. Nanso obiara betumi ahu {amount} ZEC a ɛwɔ wo baguam address so no dedaw."
+    },
+    "wait": {
+      "heading": "Yɛretwɛn ma network no asi so dua",
+      "pieces": "Wo asinasin no rekɔ mmiako mmiako",
+      "text": "Wɔ network ankasa so no, eyi gye bɛyɛ {time}.",
+      "longer": "Wɔ network ankasa so no, eyi gye bɛyɛ {time}. Saa dwumadi yi huruw kɔ anim {skip}.",
+      "skip": "Huruw kɔ anim"
+    },
+    "outcome": {
+      "solved": "Woawie",
+      "again": "Ɛnnya nyɛɛ yiye",
+      "next": "Dwumadi a edi hɔ",
+      "tryAgain": "Sɔ hwɛ bio",
+      "tryFree": "Sɔ agodie a wode wo pɛ yɛ hwɛ",
+      "allSolved": "Woawie awotwe no nyinaa. Woasiesie wo ho ama sika kotoku ankasa?",
+      "wallets": "Fa sika kotoku ahorow toto ho"
+    },
+    "list": {
+      "heading": "Dwumadi nyinaa",
+      "solved": "woawie",
+      "keep": "Kae nea mawie wɔ browser yi mu",
+      "keepNote": "Dwumadi a woawie nko ara na ɛkora. Sɛ wudum a, wɔpopa.",
+      "cantKeep": "Saa browser yi mma kratafa no nkora hwee."
+    },
+    "exercises": {
+      "receive": {
+        "title": "Nya wo ZEC a edi kan",
+        "task": "Ana pɛ sɛ ɔde 1 ZEC brɛ wo. Fa address a obi foforo biara rentumi nhu sɛ adu no ma no.",
+        "hint": "Wowɔ address abien. Din no kyerɛ adwuma a ɛyɛ.",
+        "solved": "Wowɔ 1 ZEC. Nea afoforo nyinaa hu ara ne sɛ wɔatua ka bi, na wonhu nea ogyee anaa dodow a na ɛyɛ.",
+        "more": "Sɛnea Zcash address yɛ adwuma"
+      },
+      "shield": {
+        "title": "Bɔ ZEC a efi exchange ho ban",
+        "task": "Wotɔɔ 5 ZEC, na exchange no de kɔɔ wo baguam address so. Obiara betumi ahu wɔ hɔ. Ma ɛnyɛ kokoam de.",
+        "hint": "Sɛ woyi ZEC fi baguam de kɔ kokoam a, wɔfrɛ no ho banbɔ (shielding).",
+        "solved": "Wo ZEC no yɛ kokoam de mprempren. Obiara hui sɛ 5 ZEC kɔɔ mu, nanso efi nnɛ rekɔ no, obi foforo biara rentumi nhu nea wutua kɔ kokoam address so.",
+        "more": "Zcash a wɔabɔ ho ban, nkyerɛkyerɛmu a ɛnyɛ den"
+      },
+      "friend": {
+        "title": "Tua w’adamfo ka",
+        "task": "Tua Ana 2 ZEC, wo kyɛfa wɔ akwantu bi mu, na fa nkra ka ho. Ɛnsɛ sɛ obi foforo biara tumi hu.",
+        "hint": "Wowɔ kokoam ZEC ne baguam ZEC. Nea ɛbɛda adi no gyina nea wode betua ka no so.",
+        "solved": "Ana nsa aka ne 2 ZEC ne wo nkra no. Nea afoforo nyinaa hu ara ne sɛ wɔatua ka bi, ne dodow a na fee no yɛ.",
+        "more": "Hena na obetumi ahu ka a wutua?"
+      },
+      "shop": {
+        "title": "Tua sotɔɔ ka",
+        "task": "Sakre dedaw bi bo yɛ 0.25 ZEC. Baguam address nko ara na sakre sotɔɔ no wɔ, nea efi ase ne t1. Tua sakre no ka.",
+        "hint": "Ansa na wobɛsoma no, sika kotoku no ka nea ɛbɛda adi kyerɛ wo.",
+        "solved": "Obiara betumi ahu sɛ sotɔɔ no address nsa kaa 0.25 ZEC, nanso wonhu sɛ efi wo hɔ, anaa dodow a aka ama wo.",
+        "more": "Nsɛm pii fa nkitahodi ho"
+      },
+      "match": {
+        "title": "Sika dodow a ɛyɛ pɛ",
+        "task": "Bɔ wo baguam 3.7 ZEC no ho ban. Dɔnhwerew biako akyi no, tua sakre sotɔɔ no 3.7 ZEC ma sakre a ɛde anyinam ahoɔden nam. Afei hwɛ list no sɛnea ɔhɔho bɛhwɛ.",
+        "hint": "Fa sika dodow no toto ho. Biako kɔ mu, na nea ɛte saa ara fi mu ba.",
+        "marks": "Abien bɛn na ɛbom? Paw wɔn.",
+        "wrongPair": "Saa abien no mmom. Hwehwɛ sika dodow koro a ɛkɔ mu na efi mu ba.",
+        "solved": "3.7 ZEC kɔɔ mu na 3.7 ZEC fii mu bae. Enti obiara betumi asusuw sɛ wo baguam address no na etuaa sakre sotɔɔ no ka, dɔnhwerew biako akyi mpo. Nyi sika dodow koro a wode ahyɛ mu seesei ara no mfi mu.",
+        "more": "Fa linkability adwinnade no hwɛ sika dodow"
+      },
+      "migrate": {
+        "title": "Yi sika dedaw kɔ",
+        "task": "Wowɔ 3.701 ZEC wɔ Orchard, beae dedaw a wɔde kokoam ZEC sie. Yi kɔ Ironwood, beae foforo no, sɛnea obiara rentumi nhu dodow a wowɔ. Wɔfrɛ eyi migrating nso.",
+        "hint": "Nnipa pii yi sika dodow a ɛnyɛ den te sɛ 1 anaa 0.5 ZEC kɔ. Wo de betumi ahintaw wɔ mu.",
+        "solved": "Wo asinasin no kɔɔ mmere ahorow mu, wɔ nnipa foforo de ntam. List no nkyerɛ nea ɛyɛ wo de, anaa sɛ ne nyinaa bom yɛ 3.7 ZEC. Sɛ nnipa a wɔyi sika dodow a ɛnyɛ den kɔ no dɔɔso a, na wo de no ahintaw yiye.",
+        "more": "Nea Ironwood sesae"
+      },
+      "restore": {
+        "title": "Fon foforo",
+        "task": "Wo fon dedaw no nni hɔ bio, nanso wokyerɛw wo nsɛmfua 24 no too hɔ. Fa asia a etwa to no hyɛ mu na nya wo sika kotoku no bio.",
+        "hint": "Nnidiso no ho hia. Krataa no kyerɛ asɛmfua biara nɔma.",
+        "solved": "Wo 4 ZEC no asan aba. Nsɛmfua no ne wo sika kotoku. Da no kyerɛ baabi a wofi ase hwehwɛ nko ara, enti sɛ enni hɔ a, ɛkyɛ kɛse.",
+        "more": "Hwehwɛ da bi block"
+      },
+      "scam": {
+        "title": "“Mmoa” kyerɛw wo",
+        "task": "Wubisaa asɛm bi wɔ nkɔmmɔbɔ kuw bi mu. Simma biako akyi no, wo nsa ka nkra yi. Dɛn na wobɛyɛ?",
+        "hint": "Susuw nea obi betumi de wo nsɛmfua 24 no ayɛ ho.",
+        "solved": "Ɛyɛ nokware. Obiara a ɔwɔ wo nsɛmfua 24 no wɔ wo ZEC, enti obi a ɔpɛ sɛ ɔboa wo rembisa da.",
+        "more": "Sɛnea wobɛkora wo ZEC so yiye"
+      },
+      "free": {
+        "title": "Agodie a wode wo pɛ yɛ",
+        "task": "Adwuma biara nni hɔ, na mfomso biara nni hɔ. Sɔ nea wopɛ biara hwɛ.",
+        "hint": "Tua sakre sotɔɔ no ka, tua Ben ka, anaa yi wo sika dedaw kɔ, na fa nea ɛda adi toto ho."
+      }
+    },
+    "why": {
+      "public": "1 ZEC no baa wo baguam address so, enti obiara betumi ahu address no ne sika dodow no daa. Fa wo kokoam address ma Ana.",
+      "visible": "Obiara betumi ahu wo baguam address, nea wutuae ne nea aka wɔ hɔ. Fa wo kokoam ZEC tua ka.",
+      "amount": "Ɛno yɛ sika dodow foforo. San hwɛ adwuma no.",
+      "noMessage": "Ka no yɛ kokoam de, nanso Ana nnim nea ɛwɔ hɔ ma. Fa nkra ka ho.",
+      "otherAmount": "Wɔ asetena ankasa mu no, ɛno na eye sen biara, efisɛ sika dodow abien no nyɛ pɛ. Ɛha de, tua 3.7 ZEC na hu nea ɛkɔ basaa.",
+      "total": "Obiara betumi ahu sɛ obi yii 3.701 ZEC kɔɔ prɛko. Sika dodow a ɛyɛ soronko saa no, ɛnyɛ den sɛ wobehu. Fa asinasin a ɛnyɛ den di dwuma.",
+      "late": "Wo 4 ZEC no mu 1.5 pɛ na ɛwɔ ha, efisɛ sika kotoku no hwɛɛ ɔsram a etwaam no nko ara. Hwee nyerae. Fa da a edi kan san gye bio.",
+      "sent": "Hwee nni wo sika kotoku no mu. Obiara a ɔwɔ wo nsɛmfua no betumi de wo ZEC atua ka, na afoforo nyinaa hu no sɛ ka biara a wotua. Obiara rentumi nsesa.",
+      "badge": "Hwee nni wo sika kotoku no mu. ID kaad nkyerɛ hwee, efisɛ obiara betumi ayɛ bi. Obi a ɔpɛ sɛ ɔboa wo rembisa wo nsɛmfua da."
+    },
+    "restore": {
+      "paper": "Wo krataa",
+      "made": "Wɔyɛɛ sika kotoku no wɔ Ɔbɛnem 2025",
+      "nextWord": "Paw asɛmfua {number}",
+      "notNext": "Ɛno nyɛ asɛmfua {number}. Hwɛ krataa no.",
+      "since": "Da bɛn na woyɛɛ saa sika kotoku yi?",
+      "march": "Ɔbɛnem 2025",
+      "lastMonth": "Ɔsram a etwaam",
+      "unknown": "Menkae",
+      "restore": "San gye sika kotoku no",
+      "choose": "Di kan paw da bi.",
+      "never": "Eyinom yɛ nsɛmfua a wɔde sua ade. Nkyerɛw wo de ankasa wɔ wɛbsaet biara so da, eyi mpo so.",
+      "nothing": "Hwee. Sika kotoku a wosan gye no kenkan list no ara kwa. Ɛmfa hwee nka ho."
+    },
+    "chat": {
+      "from": "Zcash Mmoa",
+      "first": "Agoo! Yehuu w’asɛmmisa no. Ɔhaw bi wɔ wo sika kotoku no ho, na wo ZEC wɔ asiane mu.",
+      "second": "Fa wo nsɛmfua 24 no brɛ yɛn na yɛbɛsiesie.",
+      "asked": "Mo ne hena?",
+      "proof": "Meyɛ Zcash ananmusifo a wɔapene me so, nɔma 48213. Me ID kaad ni. Mesrɛ wo, yɛ ntɛm!",
+      "badge": "Ananmusifo a wɔapene so",
+      "words": "Me nsɛmfua ne pebble, teapot, lantern …",
+      "blocked": "Woasiw saa onipa yi kwan.",
+      "reply": "Wo mmuae",
+      "send": "Fa me nsɛmfua 24 no kɔ",
+      "ask": "Bisa onipa ko a ɔyɛ",
+      "block": "Siw no kwan",
+      "nothing": "Hwee. Nkɔmmɔbɔ mu nkra mma ha da."
     }
   }
 }
