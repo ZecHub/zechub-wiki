@@ -1713,6 +1713,11 @@
       "transparentOutputs": "Sorties transparentes",
       "orchardActions": "Actions Orchard",
       "ironwoodActions": "Actions Ironwood",
+      "saplingSpends": "Dépenses Sapling",
+      "saplingOutputs": "Sorties Sapling",
+      "sproutJoinSplits": "JoinSplits Sprout",
+      "postQuantumInputs": "Entrées post-quantiques",
+      "postQuantumOutputs": "Sorties post-quantiques",
       "showDecodedFields": "Afficher les champs décodés",
       "errors": {
         "invalidHex": "Saisissez une transaction hexadécimale valide.",

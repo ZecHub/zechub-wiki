@@ -68,6 +68,11 @@ export default function RawTransactionDecoder({
     setError(null);
   }
 
+  // Rare kinds of activity get a box only when the transaction has some.
+  const joinSplits = result?.joinSplits?.length ?? 0;
+  const pqInputs = result?.pqVin?.length ?? 0;
+  const pqOutputs = result?.pqVout?.length ?? 0;
+
   return (
     <div className="space-y-5">
       <div className="rounded-xl border border-[#F4B728]/10 bg-[#F4B728]/5 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:text-[#aab6c4]">
@@ -137,6 +142,17 @@ export default function RawTransactionDecoder({
             />
             <Summary label={messages.transparentInputs} value={String(result.vin.length)} />
             <Summary label={messages.transparentOutputs} value={String(result.vout.length)} />
+            {pqInputs + pqOutputs > 0 && (
+              <>
+                <Summary label={messages.postQuantumInputs} value={String(pqInputs)} />
+                <Summary label={messages.postQuantumOutputs} value={String(pqOutputs)} />
+              </>
+            )}
+            {joinSplits > 0 && (
+              <Summary label={messages.sproutJoinSplits} value={String(joinSplits)} />
+            )}
+            <Summary label={messages.saplingSpends} value={String(result.nSpendsSapling)} />
+            <Summary label={messages.saplingOutputs} value={String(result.nOutputsSapling)} />
             <Summary label={messages.orchardActions} value={String(result.orchardActions)} />
             <Summary label={messages.ironwoodActions} value={String(result.ironwoodActions)} />
           </dl>
