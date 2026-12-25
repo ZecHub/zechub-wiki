@@ -1,57 +1,64 @@
 // src/lib/parseMarkdown.ts
+
+// "- **Label**: value". French writes a space before the colon and Chinese uses
+// the full-width one, so both are accepted.
+const FIELD_LINE = /^- \*\*[^*]+\*\*\s*[:：]\s*(.*)/;
+const LINKED_TITLE = /^\[(.*?)\]\((.*?)\)/;
+// A tagline paragraph written entirely in italics.
+const TAGLINE = /^\*([^*].*?)\*$/;
+// "> **Site unreachable, checked 16 December 2026.** Details…": the bold lead.
+const NOTICE = /^>\s*\*\*(.+?)\*\*/;
+
+// One section per "## " heading. A horizontal rule or an "# " heading ends it.
+function splitSections(md: string): string[][] {
+  const sections: string[][] = [];
+  let current: string[] | null = null;
+
+  for (const line of md.split('\n').map(l => l.trim())) {
+    if (line.startsWith('## ')) {
+      current = [line];
+      sections.push(current);
+    } else if (/^(---|___)/.test(line) || line.startsWith('# ')) {
+      current = null;
+    } else if (line.length > 0) {
+      current?.push(line);
+    }
+  }
+
+  return sections;
+}
+
 export function parseProcessorMarkdown(md: string) {
-  // First remove any empty lines and trim each line
-  const cleanedMd = md
-    .split('\n')
-    .map(line => line.trim())
-    .filter(line => line.length > 0)
-    .join('\n');
+  const items = splitSections(md).map((lines) => {
+    // Headings are "## [Name](URL)" or "## Name", sometimes followed by a logo
+    // <img> tag that is not part of the name.
+    const title = lines[0].slice(3).replace(/<[^>]*>/g, '').trim();
+    const linkedTitle = title.match(LINKED_TITLE);
+    const name = linkedTitle ? linkedTitle[1] : title;
 
-  const items = cleanedMd.split("---").map((section: string) => {
-    const lines = section.trim().split("\n");
-    
-    // Parse title (either ## [Name](URL) or ## Name format)
-    let name = "";
-    let url = "";
-    const titleLine = lines[0] || "";
-    
-    // Check for ## [Name](URL) format
-    const linkedTitleMatch = titleLine.match(/^## \[(.*?)\]\((.*?)\)/);
-    if (linkedTitleMatch) {
-      name = linkedTitleMatch[1];
-      url = linkedTitleMatch[2];
-    } 
-    // Check for ## Name format
-    else {
-      const plainTitleMatch = titleLine.match(/^## (.*)/);
-      if (plainTitleMatch) {
-        name = plainTitleMatch[1];
-      }
-    }
+    // Fields are read by POSITION among the labelled bullets (support type,
+    // description, URL), so translated labels still parse. Notices placed
+    // between the heading and the bullets do not shift them.
+    const fields = lines.flatMap(line => line.match(FIELD_LINE)?.[1].trim() ?? []);
 
-    // Parse other fields by POSITION with a generic bold label, so translated
-    // field labels (e.g. "Tipo di supporto"/"Descrizione") still parse — the
-    // parser must not depend on English label text.
-    const supportTypeMatch = lines[1]?.match(/- \*\*[^*]+\*\*:\s*(.*)/);
-    const descriptionMatch = lines[2]?.match(/- \*\*[^*]+\*\*:\s*(.*)/);
+    // A plain heading with no fields is ordinary page prose, not a processor.
+    if (!linkedTitle && fields.length === 0) return null;
 
-    // Get URL from URL line if not already set from title
-    const urlLineMatch = lines[3]?.match(/- \*\*[^*]+\*\*:\s*\[.*?\]\((.*?)\)/);
-    if (!url && urlLineMatch) {
-      url = urlLineMatch[1];
-    }
-    
-    // Parse logo/image URL
-    const logoMatch = lines[4]?.match(/<img src="(.*?)"/);
+    const [supportType = '', fieldDescription, urlField = ''] = fields;
+    // Some translations have no bullets at all; show their tagline instead.
+    const tagline = lines.map(line => line.match(TAGLINE)?.[1]).find(Boolean);
+    const notice = lines.map(line => line.match(NOTICE)?.[1].trim()).find(Boolean);
+    const logoMatch = lines.join('\n').match(/<img src="(.*?)"/);
 
     return {
-      name: name,
-      supportType: supportTypeMatch ? supportTypeMatch[1].trim() : "",
-      description: descriptionMatch ? descriptionMatch[1].trim() : "",
-      url: url,
-      logoUrl: logoMatch ? logoMatch[1] : "",
+      name,
+      supportType,
+      description: fieldDescription ?? tagline ?? '',
+      url: linkedTitle?.[2] || urlField.match(/\[.*?\]\((.*?)\)/)?.[1] || '',
+      logoUrl: logoMatch ? logoMatch[1] : '',
+      notice: notice ?? '',
     };
   });
 
-  return items.filter((item) => item.name);
+  return items.filter((item) => item !== null);
 }
