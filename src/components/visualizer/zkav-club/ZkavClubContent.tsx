@@ -11,7 +11,7 @@ import {
   ExternalLink,
   Mic,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSlideProgress } from "../useSlideProgress";
 
 const OPPORTUNITIES_URL = "https://zkav.club/opportunities";
 
@@ -101,40 +101,9 @@ export const ZkavClubContent = ({
   onSlideChange,
   isPlaying,
 }: ZkavClubContentProps) => {
-  const [progress, setProgress] = useState(0);
-
   const slide = slides[currentSlide];
   const Icon = slide.icon;
-
-  useEffect(() => {
-    if (!isPlaying) return;
-
-    const duration = 10000;
-    const interval = 50;
-    const increment = (interval / duration) * 100;
-
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        const newProgress = prev + increment;
-        if (newProgress >= 100) {
-          return 100;
-        }
-        return newProgress;
-      });
-    }, interval);
-
-    return () => clearInterval(timer);
-  }, [isPlaying]);
-
-  useEffect(() => {
-    if (progress >= 100 && isPlaying) {
-      const timer = setTimeout(() => {
-        setProgress(0); onSlideChange(currentSlide + 1);
-      }, 0);
-      return () => clearTimeout(timer);
-    }
-  }, [progress, isPlaying, currentSlide, onSlideChange]);
-
+  const progress = useSlideProgress(currentSlide, isPlaying, () => onSlideChange(currentSlide + 1));
 
   return (
     <div className="max-w-5xl mx-auto px-4">
@@ -156,7 +125,7 @@ export const ZkavClubContent = ({
         {slides.map((_, index) => (
           <button
             key={index}
-            onClick={() => { setProgress(0); onSlideChange(index); }}
+            onClick={() => onSlideChange(index)}
             className="relative"
             aria-label={`Go to slide ${index + 1}`}
           >
