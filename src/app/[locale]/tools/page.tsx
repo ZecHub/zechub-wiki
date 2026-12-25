@@ -48,7 +48,7 @@ export default async function ToolsPage({
           Zcash Tools
         </h1>
         <p className="m-0 text-base leading-7 text-slate-600 dark:text-slate-300">
-          Convert ZEC, build ZIP-321 payment requests in Advanced or Get Paid mode, decode addresses and transactions, decrypt shielded memos, inspect viewing keys, estimate fees, look up block times, check shielded deposits, claim testnet ZEC, and follow Crosslink.
+          Convert ZEC, build ZIP-321 payment requests in Advanced or Get Paid mode, decode addresses and transactions, decrypt shielded memos, inspect viewing keys, estimate fees, look up block times, check shielded deposits, claim testnet ZEC, see when a node release stops running, and follow Crosslink.
         </p>
       </header>
       <ToolTabs messages={messages} locale={locale} />
