@@ -116,8 +116,15 @@ describe("Chain State NSM chart", () => {
 
   it("does not go blank when a pre-NU7 zoom from another chart is carried over", async () => {
     await openChart("txs");
-    // Week zooms to the middle of the whole chain, long before NU7.
+    // Zoom to a week, then drag it to the start of the chain, long before NU7.
     fireEvent.click(screen.getByRole("button", { name: "Week" }));
+    const handle = screen.getByText("🛡️");
+    const track = handle.parentElement as HTMLElement;
+    track.getBoundingClientRect = () => ({ width: 1000 }) as DOMRect;
+    fireEvent(handle, new MouseEvent("pointerdown", { bubbles: true, clientX: 1000 }));
+    fireEvent(track, new MouseEvent("pointermove", { bubbles: true, clientX: 0 }));
+    fireEvent(track, new MouseEvent("pointerup", { bubbles: true }));
+    expect(lineSeries()[0].day).toBe(0);
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "nsm" } });
 
