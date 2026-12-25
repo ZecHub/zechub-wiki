@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { mirroredContentImage } from "@/lib/mirroredContentImage";
 
 const RAW = "https://raw.githubusercontent.com/ZecHub/zechub/main/site/";
@@ -14,6 +16,14 @@ describe("mirroredContentImage", () => {
   it.each(PAGE_IMAGES)("serves %s from the site itself", (file) => {
     const local = mirroredContentImage(RAW + file);
     expect(local).toBe(`/content-images/${file.slice(0, -4).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.webp`);
+  });
+
+  it("serves the Deploy on Akash button of the two Zakura guides from the site itself", () => {
+    const local = mirroredContentImage(
+      "https://raw.githubusercontent.com/akash-network/console/refs/heads/main/apps/deploy-web/public/images/deploy-with-akash-btn.svg",
+    );
+    expect(local).toBe("/deploy-with-akash.png");
+    expect(existsSync(path.join(process.cwd(), "public", local))).toBe(true);
   });
 
   it("returns nothing for an image without a local copy, or from another host", () => {
