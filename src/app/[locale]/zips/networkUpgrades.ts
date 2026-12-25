@@ -1,5 +1,5 @@
 // Curated ZIP → network-upgrade membership.
-// Primary source: the deployment ZIPs in zcash/zips (ZIP 252/253/255/257/258/259/280)
+// Primary source: the deployment ZIPs in zcash/zips (ZIP 201/205/206/250/251/252/253/255/257/258/259/280)
 // Cross-checked against src/app/[locale]/zcash-evolution/data/networkUpgrade.ts
 // Keep in sync when those deployment ZIPs or the evolution data change.
 
@@ -22,6 +22,7 @@ export type NetworkUpgradeId = (typeof NETWORK_UPGRADES)[number]["id"];
 
 const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
   // Overwinter
+  143: ["overwinter"],
   201: ["overwinter", "nu7", "nu8"],
   202: ["overwinter"],
   203: ["overwinter"],
@@ -34,7 +35,6 @@ const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
   // Blossom
   206: ["blossom"],
   208: ["blossom"],
-  211: ["blossom"],
 
   // Heartwood
   213: ["heartwood"],
@@ -42,13 +42,19 @@ const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
   250: ["heartwood"],
 
   // Canopy
-  214: ["canopy", "nu7"],
+  207: ["canopy", "nu6", "nu7"],
+  211: ["canopy"],
+  212: ["canopy"],
+  214: ["canopy", "nu6", "nu6_1", "nu7"],
+  215: ["canopy"],
   251: ["canopy"],
   1014: ["canopy"],
 
   // NU5
+  216: ["nu5"],
   224: ["nu5"],
   225: ["nu5"],
+  239: ["nu5", "nu8"], // Relay of v5 transactions — updated again for NU8
   244: ["nu5"],
   252: ["nu5"],
   316: ["nu5", "nu8"], // Unified Addresses — updated again for NU8
@@ -76,7 +82,6 @@ const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
 
   // NU7
   259: ["nu7"],
-  207: ["nu7"],
   218: ["nu7"],
   235: ["nu7"],
   237: ["nu7"],
@@ -87,7 +92,6 @@ const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
   280: ["nu8"],
   219: ["nu8"],
   233: ["nu8"],
-  239: ["nu8"],
   248: ["nu8"],
   273: ["nu8"],
   274: ["nu8"],
