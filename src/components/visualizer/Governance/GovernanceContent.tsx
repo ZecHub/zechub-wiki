@@ -21,6 +21,7 @@ import {
   Info,
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { BLOCK_SUBSIDY_ZEC, SUBSIDY_SPLIT } from "../blockSubsidy";
 
 export type StageType = "dev-fund" | "zips" | "voting" | "grants" | "impact";
 
@@ -95,8 +96,8 @@ const DevFundAnimation = () => {
   }, []);
 
   const allocations = [
-    { name: "ZCG", percent: 8, color: "from-blue-400 to-blue-600", icon: Target },
-    { name: "Lockbox", percent: 12, color: "from-purple-400 to-purple-600", icon: Shield },
+    { name: "Future Dev and Legal Defense Fund Lockbox", percent: SUBSIDY_SPLIT.futureDevLockbox, color: "from-blue-400 to-blue-600", icon: Target },
+    { name: "Deferred Dev Fund Lockbox", percent: SUBSIDY_SPLIT.deferredLockbox, color: "from-purple-400 to-purple-600", icon: Shield },
   ];
 
   return (
@@ -110,7 +111,7 @@ const DevFundAnimation = () => {
           }}
         >
           <Coins className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2" />
-          <div className="text-xl md:text-2xl font-bold">3.125 ZEC</div>
+          <div className="text-xl md:text-2xl font-bold">{BLOCK_SUBSIDY_ZEC} ZEC</div>
           <div className="text-xs md:text-sm opacity-90">Block Reward</div>
         </motion.div>
 
