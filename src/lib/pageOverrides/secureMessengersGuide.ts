@@ -30,7 +30,7 @@ With E2EE, messages are encrypted on the sender's device and decrypted only on t
 
 | Option | Account needed | What it is good for | Worth knowing |
 | --- | --- | --- | --- |
-| Zcash encrypted memos | A Zcash wallet | Short private notes sent with a shielded payment | 512 bytes per transaction, small fee, delivery takes at least a block |
+| Zcash encrypted memos | A Zcash wallet | Short private notes sent with a shielded payment | 512 bytes per shielded output, small fee, delivery takes at least a block |
 | Signal | Phone number to register | Everyday private chat and calls | Free; usernames let you avoid sharing your number with contacts |
 | Bison Relay | None | Messaging without accounts, with minimal metadata | Every message is paid for over the Decred Lightning Network |
 | Session | None (no phone or email) | Chat with minimal metadata and onion routing | Funding trouble in 2026; see the note below |

@@ -55,7 +55,7 @@ The Orchard pool introduced **Actions**. An Action merges what Sapling handled a
 
 Daira-Emma Hopwood explains Anchor positions in [Explaining the Security of Zcash](https://www.youtube.com/watch?v=f6UToqiIdeY) (Zcon3).
 
-Since the NU6.3 upgrade, the Orchard pool is closed to new inflows and wallets can move funds into the Ironwood pool. For the status of each pool, see [Shielded pools](/using-zcash/shielded-pools).
+Since the NU6.3 upgrade, the Orchard pool is closed to new inflows and wallets can move funds into the Ironwood pool. Ironwood does not change address formats, and at the protocol level the same Orchard key material can spend and view notes in both pools ([ZIP 229](https://zips.z.cash/zip-0229)). For the status of each pool, see [Shielded pools](/using-zcash/shielded-pools).
 
 ## Value balance and privacy
 
