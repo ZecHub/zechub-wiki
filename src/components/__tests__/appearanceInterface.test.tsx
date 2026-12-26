@@ -85,6 +85,19 @@ describe("Appearance menu: Interface section", () => {
     expect(dialog.textContent).not.toContain("Mode");
   });
 
+  it("returns focus to the Appearance button when Escape is pressed inside the menu", async () => {
+    render(<ColorThemePicker withMode />);
+    const trigger = screen.getByRole("button", { name: "Appearance" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Appearance" });
+    await user.tab();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog", { name: "Appearance" })).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
   it("restores a saved interface as the selected option", async () => {
     localStorage.setItem(INTERFACE_KEY, "reader");
     applyInterface("reader");
