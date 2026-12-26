@@ -98,8 +98,8 @@ You need a receiving address before you can withdraw. These wallets are a good p
 
 ## Before you buy
 
-1. **Check the wallet you chose.** Prefer one that lists Sapling or Ironwood under Pools.
-2. **Copy a shielded address if the service accepts it.** A shielded or unified address keeps the withdrawal private.
+1. **Check the wallet you chose.** Prefer one that lists Ironwood under Pools.
+2. **Copy a unified address (u1...) if the service accepts it.** It keeps the withdrawal private. Since NU8, new ZEC can't go to a Sapling address (zs...).
 3. **Otherwise use a transparent address** and shield the funds afterwards. A transparent address is public, so the deposit is visible on-chain until you shield it.
 
 ## After you receive ZEC
@@ -116,7 +116,7 @@ ${frame("6IIRRZ17Q74", "Reviewing all Zcash Shielded Wallets")}
 
 ## Common mistakes
 
-- **Withdrawing to a transparent address when a shielded one is available.** Use the shielded or unified address when the service accepts it.
+- **Withdrawing to a transparent address when a shielded one is available.** Use a unified address when the service accepts it.
 - **Leaving ZEC at a transparent address.** Shield it right after it arrives.
 - **Leaving ZEC on the exchange.** The exchange holds the keys. Withdraw to your own wallet.
 - **Buying a large amount first.** Start small and confirm the flow works.
