@@ -89,7 +89,7 @@
     "New User Guide": "Руководство для новых пользователей",
     "Newsletter": "Дайджест",
     "Nym Mixnet Wallet Setup": "Настройка кошелька для микснета Nym",
-    "Nym VPN": "VPN Nym",
+    "Nym VPN": "Nym VPN",
     "Obscura Labs": "Obscura Labs",
     "Organizations": "Организации",
     "Organizations & governance": "Организации и управление",
@@ -198,7 +198,7 @@
     "zk-SNARKs": "zk-SNARKs"
   },
   "exploreMenu": {
-    "Full Explore": "Полное исследование",
+    "Full Explore": "Все разделы",
     "Start Here": "Начните здесь",
     "Tutorials": "Учебные материалы",
     "Using Zcash": "Использование Zcash",
@@ -207,14 +207,14 @@
     "Zcash Organizations": "Организации Zcash",
     "Zcash Community": "Сообщество Zcash",
     "ZKAV Club": "ZKAV Club",
-    "Privacy Tools": "Инструменты конфиденциальности",
+    "Privacy Tools": "Инструменты приватности",
     "Research": "Исследования",
-    "Glossary & FAQs": "Глоссарий и часто задаваемые вопросы",
+    "Glossary & FAQs": "Глоссарий и частые вопросы",
     "Contribute": "Внести вклад",
-    "For Forks & Maintainers": "Для форков и сопровождающих",
+    "For Forks & Maintainers": "Для авторов форков и сопровождающих",
     "Fork zechub-wiki": "Форк zechub-wiki",
     "Fork zechub": "Форк zechub",
-    "Zcash Evolution": "Zcash Evolution"
+    "Zcash Evolution": "Развитие Zcash"
   },
   "common": {
     "home": "Главная",
@@ -246,16 +246,16 @@
     "governance": "Управление",
     "visualizer": "Визуализатор",
     "dao": "DAO",
-    "newsletter": "Рассылка",
+    "newsletter": "Дайджест",
     "donate": "Пожертвовать",
-    "explore": "Исследуйте",
+    "explore": "Все разделы",
     "developers": "Разработчики",
     "community": "Сообщество",
     "contribute": "Внести вклад",
-    "dashboard": "Панель управления",
+    "dashboard": "Статистика",
     "more": "Ещё",
     "usingZcash": {
-      "label": "Использовать Zcash",
+      "label": "Использование Zcash",
       "buyingZec": "Покупка ZEC",
       "faucets": "Краны",
       "wallets": "Кошельки",
@@ -265,23 +265,23 @@
       "shieldedPools": "Защищённые пулы",
       "transparentExchangeAddresses": "Прозрачные адреса бирж",
       "transactions": "Транзакции",
-      "memos": "Мемо",
-      "mobileTopUps": "Пополнение мобильного",
+      "memos": "Сообщения (memo)",
+      "mobileTopUps": "Пополнение телефона",
       "paymentRequestUris": "URI запросов на оплату",
-      "paymentProcessors": "Платёжные процессоры",
-      "recoveringFunds": "Возврат средств",
-      "testnet": "Testnet",
+      "paymentProcessors": "Платёжные сервисы",
+      "recoveringFunds": "Восстановление доступа к средствам",
+      "testnet": "Тестовая сеть",
       "tools": "Инструменты",
       "useCases": "Сценарии использования",
       "useCasesSubmenu": {
         "startHere": "Начните здесь",
-        "acceptPayments": "Принимайте платежи",
-        "freelancePrivacy": "Конфиденциальность для фрилансеров",
-        "journalistPrivacy": "Конфиденциальность для журналистов",
-        "keepingRecords": "Ведение записей",
-        "privateCommunityTreasury": "Приватное казначейство сообщества",
+        "acceptPayments": "Приём платежей",
+        "freelancePrivacy": "Приватность для фрилансеров",
+        "journalistPrivacy": "Приватность для журналистов",
+        "keepingRecords": "Учёт операций",
+        "privateCommunityTreasury": "Приватная казна сообщества",
         "donations": "Пожертвования",
-        "sendMoneyPrivately": "Отправляйте деньги конфиденциально"
+        "sendMoneyPrivately": "Приватные переводы"
       }
     },
     "zcashCommunity": {
@@ -309,7 +309,7 @@
       "zingoLabs": "Zingo Labs",
       "brand": "Бренд",
       "zkavClub": "ZKAV Club",
-      "coinholderDirectedRetroactiveGrants": "Ретроактивные гранты, направляемые CoinHolder",
+      "coinholderDirectedRetroactiveGrants": "Ретроактивные гранты по решению держателей ZEC",
       "obscuraLabs": "Obscura Labs",
       "sovright": "Sovright",
       "valarGroup": "Valar Group",
@@ -317,30 +317,30 @@
       "zodl": "ZODL"
     },
     "guidesSubmenu": {
-      "zgoPaymentProcessor": "Платежный процессор Zgo",
-      "free2zLive": "Free2z Live",
+      "zgoPaymentProcessor": "Платёжный сервис ZGo",
+      "free2zLive": "Прямые трансляции на Free2Z",
       "keystoneZashi": "Keystone Zashi",
       "mayaProtocol": "Maya Protocol",
       "nymVpn": "Nym VPN",
       "usingZecInDefi": "Использование ZEC в DeFi",
       "usingZecPrivately": "Приватное использование ZEC",
-      "raspberryPiZcashdNode": "Узел Raspberry Pi Zcashd",
-      "raspberryPi5ZebraLightwalletdZingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
-      "raspberryPiZebraNode": "Узел Raspberry Pi Zebra",
+      "raspberryPiZcashdNode": "Узел zcashd на Raspberry Pi",
+      "raspberryPi5ZebraLightwalletdZingo": "Zebra, lightwalletd и Zingo на Raspberry Pi 5",
+      "raspberryPiZebraNode": "Узел Zebra на Raspberry Pi",
       "akashNetwork": "Akash Network",
       "avalancheRedbridge": "Avalanche RedBridge",
-      "zkoolMultisig": "Zkool Multisig",
-      "ywalletFrostDemo": "Демо Ywallet FROST",
+      "zkoolMultisig": "Мультиподпись в Zkool",
+      "ywalletFrostDemo": "Демонстрация FROST в YWallet",
       "blockchainExplorers": "Обозреватели блокчейна",
       "braveWallet": "Brave Wallet",
-      "btcPayServerPlugin": "Плагин BTCPayServer",
+      "btcPayServerPlugin": "Плагин для BTCPay Server",
       "visualizingZcashNetwork": "Визуализация сети Zcash",
       "visualizingZcashAddresses": "Визуализация адресов Zcash",
       "zcashDevtool": "Инструмент разработчика Zcash",
-      "zcashImprovementProposals": "Zcash Improvement Proposals",
-      "zingolibAndZainoTutorial": "Учебник по Zingolib и Zaino",
+      "zcashImprovementProposals": "Предложения по улучшению Zcash",
+      "zingolibAndZainoTutorial": "Руководство по Zingolib и Zaino",
       "zenithInstallation": "Установка Zenith",
-      "zeroKnowledgeVsDecoys": "Нулевое разглашение против систем-обманок"
+      "zeroKnowledgeVsDecoys": "Доказательства с нулевым разглашением и системы с выходами-приманками"
     },
     "overview": "Обзор",
     "shop": "Магазин"
@@ -349,7 +349,7 @@
     "heroTitle": "Добро пожаловать в ZecHub",
     "heroSubtitle": "Образовательный хаб с открытым исходным кодом для Zcash",
     "heroDescription": "Изучайте технологию приватности Zcash, исследуйте интерактивные визуализаторы и вносите вклад в экосистему",
-    "description": "ZecHub — образовательный центр Zcash (ZEC), создаваемый сообществом. Zcash — децентрализованная цифровая валюта для устойчивых к цензуре, безопасных и конфиденциальных платежей. Zcash использует передовую криптографию с нулевым разглашением, позволяющую проверять действительность транзакций без раскрытия конфиденциальной финансовой информации. В 2026 году был представлен экранированный пул Ironwood, формально верифицированный с помощью математических доказательств, проверяемых машинным способом; он гарантирует целостность баланса. Project Tachyon разрабатывает предлагаемый экранированный протокол следующего поколения, призванный значительно повысить масштабируемость конфиденциальных платежей, сократить рост состояния валидаторов и приблизить Zcash к полностью постквантовой защищённой конфиденциальности.",
+    "description": "ZecHub — образовательный центр Zcash (ZEC), создаваемый сообществом. Zcash — децентрализованная цифровая валюта для устойчивых к цензуре, безопасных и приватных платежей. Zcash использует передовую криптографию с нулевым разглашением, позволяющую проверять действительность транзакций без раскрытия финансовой информации. В 2026 году был представлен защищённый пул Ironwood, формально верифицированный с помощью машинно проверяемых математических доказательств; он гарантирует целостность баланса. Project Tachyon разрабатывает предлагаемый защищённый протокол следующего поколения, призванный значительно повысить масштабируемость приватных платежей, сократить рост состояния валидаторов и приблизить Zcash к полностью постквантовой приватности.",
     "featuredSection": "Избранные ресурсы",
     "latestUpdates": "Последние обновления",
     "getInvolved": "Присоединяйтесь",
@@ -366,7 +366,7 @@
       },
       "resources": {
         "title": "Ресурсы по Zcash",
-        "content": "Вот руководства, которые помогают пользователям понять полные ноды Zcash, zk-SNARKs и многое другое"
+        "content": "Руководства, которые помогают разобраться в полных узлах Zcash, zk-SNARKs и многом другом"
       }
     },
     "sections": {
@@ -393,7 +393,7 @@
       },
       "payWithZcash": {
         "title": "Оплатить с помощью Zcash",
-        "description": "Этот сайт — ответ на вопрос: Где я могу платить с помощью Zcash? Каталог бесплатен для использования. Перечисленные элементы приведены исключительно в информационных целях и не являются endorsement'ами какого-либо рода. Наслаждайтесь!",
+        "description": "Этот сайт отвечает на вопрос: «Где можно расплатиться Zcash?» Каталог полностью бесплатен. Перечисленные площадки приведены исключительно в информационных целях и не являются рекомендациями или одобрением какого-либо рода.",
         "mainLink": "paywithz.cash",
         "mapLink": "SPEDN"
       },
@@ -1059,7 +1059,7 @@
         "developerResources": "Ресурсы для разработчиков",
         "developerResourcesDesc": "Ссылки на дополнительную техническую документацию по Zcash.",
         "appliedZcash": "AppliedZcash",
-        "appliedZcashDesc": "Patterns for Zcash developers to build apps from shielded notes, memos, and keys with live demos."
+        "appliedZcashDesc": "Практические паттерны для разработчиков Zcash по созданию приложений с защищёнными note, мемо и ключами, а также интерактивные демо."
       },
       "fundamentalsLinks": {
         "addressEncoding": "Кодирование адресов",
@@ -1304,11 +1304,11 @@
         "Pages": "Страницы",
         "Organizations": "Организации",
         "Guides": "Руководства",
-        "Use Zcash": "Использовать Zcash",
+        "Use Zcash": "Использование Zcash",
         "Ecosystem": "Экосистема",
         "Contribute": "Внести вклад",
-        "Glossary & FAQs": "Глоссарий и часто задаваемые вопросы",
-        "Privacy Tools": "Инструменты конфиденциальности",
+        "Glossary & FAQs": "Глоссарий и частые вопросы",
+        "Privacy Tools": "Инструменты приватности",
         "Research": "Исследования",
         "Start Here": "Начните здесь",
         "Tutorials": "Учебные материалы",
@@ -1319,7 +1319,7 @@
       },
       "links": {
         "Homepage": "Главная страница",
-        "Dashboard": "Панель управления",
+        "Dashboard": "Статистика",
         "Donation": "Пожертвование",
         "Contribute": "Внести вклад",
         "DAO": "DAO",
@@ -1327,20 +1327,20 @@
         "Brand": "Бренд",
         "Wallets": "Кошельки",
         "Sitemap": "Карта сайта",
-        "Tutorials": "Руководства",
+        "Tutorials": "Учебные материалы",
         "Bounties": "Баунти",
         "Buying ZEC": "Покупка ZEC",
         "Faucets": "Краны",
         "Exchanges": "Биржи",
-        "Block Explorers": "Обозреватели блокчейна",
+        "Block Explorers": "Обозреватели блоков",
         "Shielded Pools": "Защищённые пулы",
         "Transparent Exchange Addresses": "Прозрачные адреса бирж",
         "Transactions": "Транзакции",
-        "Memos": "Мемо",
-        "Mobile Top Ups": "Пополнение мобильного",
+        "Memos": "Сообщения (memo)",
+        "Mobile Top Ups": "Пополнение телефона",
         "Payment Request URIs": "URI запросов на оплату",
-        "Payment Processors": "Платежные процессоры",
-        "Recovering Funds": "Восстановление средств",
+        "Payment Processors": "Платёжные сервисы",
+        "Recovering Funds": "Восстановление доступа к средствам",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Форум сообщества",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1356,12 +1356,12 @@
       "seriesSubheading": "Глубокие разборы ключевых концепций Zcash",
       "foundationsSeriesTitle": "Серия Zcash Foundations",
       "coreSeriesBadge": "Базовая серия",
-      "foundationsSeriesCardDescription": "Основополагающие статьи об экранированных транзакциях, моделях приватности и дизайне протокола.",
+      "foundationsSeriesCardDescription": "Основополагающие статьи о защищённых транзакциях, моделях приватности и архитектуре протокола.",
       "exploreSeries": "Изучить серию →",
       "articlesHeading": "Исследовательские статьи",
       "articlesSubheading": "Статьи и заметки от сообщества ZecHub.",
-      "foundationsSeriesDescription": "Коллекция основополагающих статей, охватывающих экранированные транзакции Zcash, модели приватности, дизайн протокола и ключевые концепции, лежащие в основе сети.",
-      "tagShieldedTransactions": "Экранированные транзакции",
+      "foundationsSeriesDescription": "Подборка основополагающих статей о защищённых транзакциях Zcash, моделях приватности, архитектуре протокола и ключевых концепциях, лежащих в основе сети.",
+      "tagShieldedTransactions": "Защищённые транзакции",
       "tagPrivacyModels": "Модели приватности",
       "tagProtocolDesign": "Дизайн протокола",
       "tagZeroKnowledge": "Нулевое разглашение",
@@ -1485,7 +1485,7 @@
   },
   "sideMenu": {
     "navigation": "Навигация",
-    "explore": "Обзор",
+    "explore": "Все разделы",
     "continueReading": {
       "heading": "Продолжить чтение",
       "previous": "Назад",
@@ -1515,15 +1515,15 @@
       "sub": "Структура · Управление · Участники"
     },
     "privacy-tools": {
-      "title": "Инструменты конфиденциальности",
-      "sub": "Практические решения для конфиденциальности"
+      "title": "Инструменты приватности",
+      "sub": "Практические решения для защиты приватности"
     },
     "research": {
       "title": "Исследования",
       "sub": "Изучение доказательств с нулевым разглашением · Конфиденциальности · Криптографии"
     },
     "glossary": {
-      "title": "Глоссарий и часто задаваемые вопросы",
+      "title": "Глоссарий и частые вопросы",
       "sub": "Определения, ответы, ясность."
     },
     "contribute": {
@@ -1634,11 +1634,11 @@
         "description": "Статьи и исследования о Zcash"
       },
       "privacy": {
-        "title": "Инструменты конфиденциальности",
+        "title": "Инструменты приватности",
         "description": "Инструменты для защиты вашей конфиденциальности"
       },
       "glossary": {
-        "title": "Глоссарий и FAQ",
+        "title": "Глоссарий и частые вопросы",
         "description": "Краткие ответы и определения"
       },
       "visualizer": {
@@ -1689,7 +1689,7 @@
     },
     "stats": {
       "circulation": "Объём в обращении",
-      "shielded": "Экранированный объём",
+      "shielded": "Защищённый объём",
       "blocks": "Высота блока",
       "maxSupply": "{percentage}% от максимума в 21 млн",
       "maxSupplyAria": "{percentage}% от максимального объёма в 21 миллион",
@@ -1699,65 +1699,65 @@
   },
   "toolsPage": {
     "rawTransactionDecoder": {
-      "privacyNotice": "Decoding runs in this browser. Transaction hex is not sent to a server.",
-      "inputLabel": "Raw transaction hex",
-      "inputPlaceholder": "Paste raw transaction hex",
-      "networkLabel": "Network",
-      "decodeButton": "Decode transaction",
-      "clearButton": "Clear",
-      "resultLabel": "Decoded transaction",
-      "versionLabel": "Version",
-      "sizeLabel": "Size",
-      "sizeValue": "{size} bytes",
-      "transparentInputs": "Transparent inputs",
-      "transparentOutputs": "Transparent outputs",
-      "orchardActions": "Orchard Actions",
-      "ironwoodActions": "Ironwood Actions",
-      "showDecodedFields": "Show decoded fields",
+      "privacyNotice": "Декодирование выполняется локально в браузере. Hex-код транзакции не отправляется на сервер.",
+      "inputLabel": "Hex-код сырой транзакции",
+      "inputPlaceholder": "Вставьте hex-код сырой транзакции",
+      "networkLabel": "Сеть",
+      "decodeButton": "Декодировать транзакцию",
+      "clearButton": "Очистить",
+      "resultLabel": "Декодированная транзакция",
+      "versionLabel": "Версия",
+      "sizeLabel": "Размер",
+      "sizeValue": "{size} байт",
+      "transparentInputs": "Прозрачные входы",
+      "transparentOutputs": "Прозрачные выходы",
+      "orchardActions": "Действия Orchard",
+      "ironwoodActions": "Действия Ironwood",
+      "showDecodedFields": "Показать декодированные поля",
       "errors": {
-        "invalidHex": "Enter a valid hexadecimal transaction.",
-        "tooShort": "The transaction is too short to decode.",
-        "tooLarge": "The transaction exceeds the 2 MB limit.",
-        "unsupportedVersion": "Transaction version {version} is not supported.",
-        "trailingData": "The transaction contains unexpected trailing data.",
-        "malformed": "The transaction is incomplete or malformed.",
-        "decodeFailed": "Could not decode this transaction."
+        "invalidHex": "Введите корректную шестнадцатеричную строку транзакции.",
+        "tooShort": "Транзакция слишком короткая для декодирования.",
+        "tooLarge": "Размер транзакции превышает ограничение в 2 МБ.",
+        "unsupportedVersion": "Версия транзакции {version} не поддерживается.",
+        "trailingData": "Транзакция содержит лишние данные в конце.",
+        "malformed": "Транзакция неполная или повреждена.",
+        "decodeFailed": "Не удалось декодировать эту транзакцию."
       }
     },
     "memoDecryptor": {
-      "privacyNotice": "Your UFVK is used only in this browser and is never sent. In transaction ID mode, only the public ID is sent to ZecHub and forwarded to the external ZecBlock service. ID lookup supports mainnet only; use raw transaction hex for testnet.",
-      "transactionSource": "Transaction source",
-      "transactionIdSource": "Transaction ID",
-      "rawHexSource": "Raw hex",
-      "txidLabel": "Transaction ID (mainnet)",
-      "rawHexLabel": "Raw transaction hex",
-      "viewingKeyLabel": "Unified Full Viewing Key (UFVK)",
-      "submitButton": "Decrypt memo",
-      "submitting": "Decrypting…",
-      "amountReceived": "Amount received",
-      "decryptedMemoLabel": "Decrypted memo",
-      "emptyMemo": "(empty memo)",
+      "privacyNotice": "Ваш ключ UFVK используется только в браузере и никуда не отправляется. В режиме поиска по ID транзакции публичный ID передаётся в ZecHub и перенаправляется во внешний сервис ZecBlock. Поиск по ID работает только для основной сети; для тестовой сети используйте hex-код сырой транзакции.",
+      "transactionSource": "Источник транзакции",
+      "transactionIdSource": "ID транзакции",
+      "rawHexSource": "Сырой hex",
+      "txidLabel": "ID транзакции (основная сеть)",
+      "rawHexLabel": "Hex-код сырой транзакции",
+      "viewingKeyLabel": "Унифицированный полный ключ просмотра (UFVK)",
+      "submitButton": "Расшифровать мемо",
+      "submitting": "Расшифровка…",
+      "amountReceived": "Полученная сумма",
+      "decryptedMemoLabel": "Расшифрованное мемо",
+      "emptyMemo": "(пустое мемо)",
       "errors": {
-        "missingKey": "Enter a viewing key.",
-        "rawHexTooLarge": "The transaction exceeds the 2 MB limit.",
-        "invalidTxid": "Enter a 64-character hexadecimal transaction ID.",
-        "transactionNotFound": "Transaction not found on mainnet.",
-        "transactionFetchFailed": "Could not retrieve the transaction from ZecBlock.",
-        "invalidApiResponse": "ZecBlock returned an invalid raw transaction.",
-        "invalidKey": "The Unified Full Viewing Key (UFVK) is invalid or unsupported.",
-        "decryptFailed": "Could not decrypt a memo from this transaction."
+        "missingKey": "Введите ключ просмотра.",
+        "rawHexTooLarge": "Размер транзакции превышает ограничение в 2 МБ.",
+        "invalidTxid": "Введите 64-символьный шестнадцатеричный ID транзакции.",
+        "transactionNotFound": "Транзакция не найдена в основной сети.",
+        "transactionFetchFailed": "Не удалось получить транзакцию от ZecBlock.",
+        "invalidApiResponse": "ZecBlock вернул некорректные данные сырой транзакции.",
+        "invalidKey": "Унифицированный полный ключ просмотра (UFVK) некорректен или не поддерживается.",
+        "decryptFailed": "Не удалось расшифровать мемо из этой транзакции."
       }
     }
   },
   "myPath": {
     "myPath": "Мой путь",
-    "closeMyPath": "Закрой мой путь",
+    "closeMyPath": "Закрыть «Мой путь»",
     "pageActions": "Действия на странице «Мой путь»",
     "learningPaths": "Пути обучения",
     "heading": "Найдите свой путь с Zcash.",
     "intro": "Выберите путь, отметьте шаги как выполненные и сохраните страницы на будущее.",
     "privacy": "Не требуется подключение к учетной записи или кошельку.",
-    "storageUnavailable": "Хранилище браузера недоступно. Ваш прогресс является временным и может быть потерян, когда вы покинете этот вид.",
+    "storageUnavailable": "Хранилище браузера недоступно. Ваш прогресс сохраняется временно и может пропасть после закрытия этого окна.",
     "currentPath": "Текущий путь",
     "completeCount": "{done} из {total} завершено",
     "progress": "{title} прогресс",
@@ -1776,7 +1776,7 @@
     "savedPages": "Сохраненные страницы",
     "savedDescription": "Сохраняйте вики-страницы, чтобы найти их позже.",
     "noSaved": "Сохраненных страниц пока нет.",
-    "saveHint": "Используйте страницу сохранения при изучении вики.",
+    "saveHint": "Нажимайте «Сохранить страницу» при изучении вики.",
     "remove": "Удалить",
     "clearConfirm": "Удалить весь прогресс «Мой путь» и сохраненные страницы в этом браузере?",
     "clearAll": "Очистить все данные «Мой путь»",
@@ -1796,8 +1796,8 @@
     "paths": {
       "learn": {
         "title": "Изучите Zcash",
-        "audience": "Новое в Zcash",
-        "description": "Изучите основы Zcash, финансовой конфиденциальности и сети.",
+        "audience": "Новичкам в Zcash",
+        "description": "Изучите основы Zcash, финансовой приватности и устройства сети.",
         "steps": [
           {
             "title": "Основы Zcash",
@@ -1808,19 +1808,19 @@
             "description": "Начните с руководства пользователя Zcash."
           },
           {
-            "title": "Пулы ценности Zcash",
-            "description": "Узнайте о конфиденциальности транзакций Zcash."
+            "title": "Защищённые пулы",
+            "description": "Узнайте о приватности транзакций в Zcash."
           },
           {
-            "title": "Zcash Обновления сети",
-            "description": "Посмотрите, как развивалась Zcash."
+            "title": "Обновления сети",
+            "description": "Посмотрите, как развивалась сеть Zcash."
           },
           {
-            "title": "Денежно-кредитная политика",
-            "description": "Понимать поставку и выпуск ZEC."
+            "title": "Денежная политика",
+            "description": "Узнайте об эмиссии и объёме выпуска ZEC."
           },
           {
-            "title": "Кто может увидеть платеж?",
+            "title": "Кто может видеть платёж?",
             "description": "Узнайте, что видят разные люди."
           },
           {
@@ -1830,20 +1830,20 @@
         ]
       },
       "use": {
-        "title": "Используйте Zcash в личных целях",
-        "audience": "Готов к использованию ZEC",
-        "description": "Изучите кошельки, транзакции и варианты выбора, влияющие на конфиденциальность.",
+        "title": "Приватное использование Zcash",
+        "audience": "Готовым пользоваться ZEC",
+        "description": "Изучите кошельки, транзакции и настройки, влияющие на приватность.",
         "steps": [
           {
             "title": "Использование ZEC с сохранением приватности",
-            "description": "Узнайте, как использовать ZEC в частном порядке."
+            "description": "Узнайте, как пользоваться ZEC с сохранением приватности."
           },
           {
             "title": "Изучите кошельки",
             "description": "Сравните кошельки и их возможности."
           },
           {
-            "title": "Получение Zcash",
+            "title": "Покупка ZEC",
             "description": "Узнайте о способах приобретения ZEC."
           },
           {
@@ -1851,27 +1851,27 @@
             "description": "Узнайте, как работают транзакции Zcash."
           },
           {
-            "title": "Пулы ценности Zcash",
-            "description": "Узнайте, как Zcash защищает конфиденциальность транзакций."
+            "title": "Защищённые пулы",
+            "description": "Узнайте, как Zcash защищает приватность транзакций."
           },
           {
-            "title": "Единые адреса",
-            "description": "Узнайте адреса, используемые для получения Zcash."
+            "title": "Унифицированные адреса",
+            "description": "Разберитесь в адресах для получения Zcash."
           },
           {
-            "title": "Экранированные заметки",
-            "description": "Узнайте, как напоминания работают при защищенных платежах."
+            "title": "Защищённые мемо",
+            "description": "Узнайте, как работают мемо в защищённых платежах."
           },
           {
-            "title": "Возврат средств",
+            "title": "Восстановление доступа к средствам",
             "description": "Узнайте о восстановлении кошелька и резервном копировании."
           }
         ]
       },
       "build": {
-        "title": "Сборка с помощью Zcash",
+        "title": "Разработка на Zcash",
         "audience": "Разработчики",
-        "description": "Найдите технические ресурсы и инструменты, чтобы начать сборку.",
+        "description": "Технические ресурсы и инструменты для старта разработки.",
         "steps": [
           {
             "title": "Ресурсы для разработчиков",
@@ -1882,7 +1882,7 @@
             "description": "Начните работу с инструментами разработки Zcash."
           },
           {
-            "title": "Devtool для Zcash",
+            "title": "Zcash Devtool",
             "description": "Узнайте, как использовать Zcash Devtool."
           },
           {
@@ -1899,7 +1899,7 @@
           },
           {
             "title": "Узлы и индексация",
-            "description": "Узнайте об узлах RPC и индексации блокчейна."
+            "description": "Узнайте об RPC-интерфейсе узлов и индексации блокчейна."
           }
         ]
       },
@@ -1918,50 +1918,50 @@
           },
           {
             "title": "Участие в развитии ZecHub",
-            "description": "Понять рабочий процесс вклада."
+            "description": "Разберитесь в процессе внесения вклада."
           },
           {
             "title": "Руководство по стилю ZecHub",
-            "description": "Изучите правила содержания сообщества."
+            "description": "Изучите правила оформления материалов сообщества."
           },
           {
-            "title": "ZecHub ДАО",
+            "title": "ZecHub DAO",
             "description": "Узнайте, как организуется сообщество ZecHub."
           },
           {
             "title": "ZecWeekly",
-            "description": "Узнайте о новостной рассылке сообщества."
+            "description": "Узнайте о еженедельном дайджесте сообщества."
           }
         ]
       },
       "privacy": {
-        "title": "Конфиденциальность помимо платежей",
-        "audience": "Учащиеся в области конфиденциальности",
-        "description": "Понимание прозрачности транзакций и инструментов, обеспечивающих повседневную конфиденциальность.",
+        "title": "Приватность помимо платежей",
+        "audience": "Изучающим приватность",
+        "description": "Разберитесь в видимости транзакций и инструментах для повседневной приватности.",
         "steps": [
           {
-            "title": "Кто может увидеть платеж?",
+            "title": "Кто может видеть платёж?",
             "description": "Узнайте, какая платежная информация может быть видна."
           },
           {
-            "title": "Заблокировать видимость проводника",
-            "description": "Поймите, что могут раскрыть общедоступные данные блокчейна."
+            "title": "Что видно в обозревателе блоков",
+            "description": "Узнайте, какую информацию могут раскрыть публичные данные блокчейна."
           },
           {
-            "title": "Просмотр ключей",
-            "description": "Изучите возможность выборочного обмена информацией о транзакциях."
+            "title": "Ключи просмотра",
+            "description": "Изучите выборочное раскрытие данных о транзакциях."
           },
           {
             "title": "Безопасные мессенджеры",
-            "description": "Изучите инструменты для частного общения."
+            "description": "Изучите инструменты для приватного общения."
           },
           {
             "title": "Веб-браузеры",
-            "description": "Узнайте о настройках конфиденциальности браузера."
+            "description": "Узнайте о настройках приватности в браузерах."
           },
           {
             "title": "VPN и dVPN",
-            "description": "Изучите инструменты обеспечения конфиденциальности в сети и их преимущества."
+            "description": "Изучите инструменты сетевой приватности и их компромиссы."
           },
           {
             "title": "PGP-шифрование",
@@ -1971,15 +1971,15 @@
       },
       "protocol": {
         "title": "Как работает Zcash",
-        "audience": "Технические учащиеся",
+        "audience": "Техническим специалистам",
         "description": "Углубитесь в исследования защищенных транзакций, криптографии, узлов и протоколов.",
         "steps": [
           {
-            "title": "Zcash фундаменты",
+            "title": "Основы Zcash",
             "description": "Изучите основы защищенных транзакций."
           },
           {
-            "title": "Хэш-функции",
+            "title": "Хеш-функции",
             "description": "Изучите основной криптографический строительный блок."
           },
           {
@@ -1991,7 +1991,7 @@
             "description": "Узнайте, как узлы участвуют в сети."
           },
           {
-            "title": "Узлы Лайткошелька",
+            "title": "Узлы lightwallet",
             "description": "Изучите инфраструктуру, используемую легкими кошельками."
           },
           {
@@ -2007,31 +2007,31 @@
       "real-world": {
         "title": "Zcash в реальном мире",
         "audience": "Повседневное использование",
-        "description": "Изучите платежи, пожертвования, авторов и практические сценарии конфиденциальности.",
+        "description": "Изучите платежи, пожертвования, инструменты для авторов и практические сценарии приватности.",
         "steps": [
           {
-            "title": "Варианты использования Zcash",
+            "title": "Сценарии использования Zcash",
             "description": "Начните с обзора способов использования ZEC."
           },
           {
-            "title": "Торговые платежи",
+            "title": "Приём платежей для бизнеса",
             "description": "Узнайте, как принять Zcash в качестве продавца."
           },
           {
-            "title": "Частные пожертвования",
+            "title": "Приватные пожертвования",
             "description": "Узнайте о получении защищенных пожертвований."
           },
           {
-            "title": "Конфиденциальность фрилансера",
-            "description": "Изучите настройку конфиденциальности для фрилансеров."
+            "title": "Приватность для фрилансеров",
+            "description": "Изучите настройку приватности для фрилансеров."
           },
           {
-            "title": "Конфиденциальность журналистов",
-            "description": "Изучите настройку конфиденциальности для журналистов."
+            "title": "Приватность для журналистов",
+            "description": "Изучите настройку приватности для журналистов."
           },
           {
-            "title": "Создатели и советы",
-            "description": "Откройте для себя инструменты для создателей и сторонников."
+            "title": "Авторы и чаевые",
+            "description": "Откройте для себя инструменты для авторов контента и их аудитории."
           },
           {
             "title": "Платежные запросы",
@@ -2041,11 +2041,11 @@
       },
       "community": {
         "title": "Сообщество и управление Zcash",
-        "audience": "Учащиеся сообщества",
+        "audience": "Изучающим сообщество",
         "description": "Изучите организации, финансирование и людей, формирующих экосистему.",
         "steps": [
           {
-            "title": "Как устроен Zcash",
+            "title": "Как организована экосистема Zcash",
             "description": "Познакомьтесь с группами, работающими над Zcash."
           },
           {
@@ -2061,11 +2061,11 @@
             "description": "Узнайте о консультативной группе сообщества."
           },
           {
-            "title": "Общественные проекты",
+            "title": "Проекты сообщества",
             "description": "Откройте для себя проекты по всей экосистеме."
           },
           {
-            "title": "Арборист звонит",
+            "title": "Arborist Calls",
             "description": "Найдите обсуждения в техническом сообществе."
           },
           {
@@ -2084,10 +2084,10 @@
     "nextPaths": "Следующие пути",
     "stepPages": "Страницы шагов",
     "pageOf": "Страница {page} из {total}",
-    "consentTitle": "Как работает My Path",
-    "consentIntro": "Следуйте по пути обучения, отмечайте шаги как выполненные и сохраняйте страницы. My Path не отправляет ваш прогресс в ZecHub.",
+    "consentTitle": "Как работает «Мой путь»",
+    "consentIntro": "Проходите путь обучения, отмечайте выполненные шаги и сохраняйте страницы. «Мой путь» не отправляет ваш прогресс в ZecHub.",
     "consentDetails": "Если вы решите сохранить, ваш путь, выполненные шаги и сохраненные страницы останутся в этом браузере. Любой, кто использует этот профиль браузера, сможет их увидеть. Вы можете очистить их в любое время.",
-    "consentMemory": "Продолжить без сохранения сохраняет прогресс только до тех пор, пока вы не обновите или не закроете эту страницу. Любые ранее сохраненные данные My Path в этом браузере будут удалены.",
+    "consentMemory": "Вариант «Продолжить без сохранения» хранит прогресс только до обновления или закрытия страницы. Ранее сохранённые данные «Мой путь» в этом браузере будут удалены.",
     "consentSave": "Сохранить в этом браузере",
     "consentNoSave": "Продолжить без сохранения",
     "consentCancel": "Отмена"
