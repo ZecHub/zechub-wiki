@@ -18,21 +18,41 @@ interface Props {
 
 const API_BASE_URL_EMBED_CODE = config.env.NEXT_PUBLIC_API_BASE_URL_EMBED_CODE;
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export default function PaymentRequestWidgetCodeSnippet({ config }: Props) {
   const [copied, setCopied] = useState(false);
 
   const disabled = String(config.disabled);
+  const address = config.address || "u1abc123xyz...";
+  const label = config.label || "Pay with Zcash";
+
+  const escapedSrc = escapeHtmlAttr(API_BASE_URL_EMBED_CODE);
+  const escapedAddress = escapeHtmlAttr(address);
+  const escapedAmount = escapeHtmlAttr(String(config.amount));
+  const escapedZecUsdRate = escapeHtmlAttr(String(config.zecUsdRate));
+  const escapedLabel = escapeHtmlAttr(label);
+  const escapedTheme = escapeHtmlAttr(config.theme);
+  const escapedTarget = escapeHtmlAttr(config.target);
+  const escapedDisabled = escapeHtmlAttr(disabled);
+  const escapedApiBase = escapeHtmlAttr(config.apiBase);
 
   const snippet = `<script
-  src=${API_BASE_URL_EMBED_CODE} 
-  data-address="${config.address}"
-  data-amount="${config.amount}"
-  data-zec-usd-rate="${config.zecUsdRate}"
-  data-label="${config.label}"
-  data-theme="${config.theme}"
-  data-target="${config.target}"
-  data-disabled="${disabled}"
-  data-api-base="${config.apiBase}"
+  src="${escapedSrc}"
+  data-address="${escapedAddress}"
+  data-amount="${escapedAmount}"
+  data-zec-usd-rate="${escapedZecUsdRate}"
+  data-label="${escapedLabel}"
+  data-theme="${escapedTheme}"
+  data-target="${escapedTarget}"
+  data-disabled="${escapedDisabled}"
+  data-api-base="${escapedApiBase}"
 ></script>`;
 
   const handleCopy = async () => {
@@ -132,35 +152,31 @@ export default function PaymentRequestWidgetCodeSnippet({ config }: Props) {
               {"\n"}
               {"  "}
               <span className="text-zcash-gold">src</span>=
-              <span className="text-green-400">{API_BASE_URL_EMBED_CODE}</span>
+              <span className="text-green-400">"{escapedSrc}"</span>
               {"\n"}
               {"  "}
               <span className="text-zcash-gold">data-address</span>=
-              <span className="text-green-400">
-                "{config.address || "u1abc123xyz..."}"
-              </span>
+              <span className="text-green-400">"{escapedAddress}"</span>
               {"\n"}
               {"  "}
               <span className="text-zcash-gold">data-amount</span>=
-              <span className="text-green-400">"{config.amount}"</span>
+              <span className="text-green-400">"{escapedAmount}"</span>
               {"\n"}
               {"  "}
               <span className="text-zcash-gold">data-zec-usd-rate</span>=
-              <span className="text-green-400">"{config.zecUsdRate}"</span>
+              <span className="text-green-400">"{escapedZecUsdRate}"</span>
               {"\n"}
               {"  "}
               <span className="text-zcash-gold">data-label</span>=
-              <span className="text-green-400">
-                "{config.label || "Pay with Zcash"}"
-              </span>
+              <span className="text-green-400">"{escapedLabel}"</span>
               {"\n"} <span className="text-zcash-gold"> data-theme</span>=
-              <span className="text-green-400">"{config.theme}"</span>
+              <span className="text-green-400">"{escapedTheme}"</span>
               {"\n"} <span className="text-zcash-gold"> data-api-base</span>=
-              <span className="text-green-400">"{config.apiBase}"</span>
+              <span className="text-green-400">"{escapedApiBase}"</span>
               {"\n"} <span className="text-zcash-gold"> data-target</span>=
-              <span className="text-green-400">"{config.target}"</span>
+              <span className="text-green-400">"{escapedTarget}"</span>
               {"\n"} <span className="text-zcash-gold"> data-disabled</span>=
-              <span className="text-green-400">"{disabled}"</span>
+              <span className="text-green-400">"{escapedDisabled}"</span>
               {"\n"} <span className="text-pink-400">&gt;&lt;/script&gt;</span>
             </code>
           </pre>
