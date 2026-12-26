@@ -209,20 +209,20 @@ export const HalvingMeter = ({ chartRef, ...props }: HalvingMeterProps) => {
       {/* Highlighted Information Box */}
       <div className='bg-yellow-50 dark:bg-gray-800 border border-yellow-200 rounded-lg p-4 mt-4'>
         <p className='text-sm dark:text-white text-yellow-800 font-medium'>
-          Zcash issuance schedule may change
+          Zcash halvings stay in place
         </p>
         <p className='text-sm dark:text-white text-yellow-700 mt-2'>
-          The Network Sustainability Mechanism is a draft set of features planned for Network Upgrade 7 (NU7). If implemented the Block Subsidy schedule will be smoothed.
+          Network Upgrade 7 (NU7) kept the halving schedule. Under ZIP 237, ZEC held in the Network Sustainability Mechanism will be reissued on top of the normal block subsidy from block 8,939,664.
         </p>
         <div className='text-sm dark:text-white text-yellow-700 mt-2'>
           <p className='font-medium'>Learn More:</p>
           <a 
-            href='https://zips.z.cash/zip-0234' 
+            href='https://zips.z.cash/zip-0237'
             target='_blank' 
             rel='noopener noreferrer'
             className='text-blue-600 hover:text-blue-800 underline'
           >
-            https://zips.z.cash/zip-0234
+            https://zips.z.cash/zip-0237
           </a>
         </div>
       </div>
