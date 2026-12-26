@@ -76,16 +76,18 @@ export async function getIssuanceData(
   }
 }
 
+// An empty history is valid. A failed feed must not count as zero supply.
 export async function getSupplyData(
   url: string,
   signal?: AbortSignal,
-): Promise<SupplyData[]> {
+): Promise<SupplyData[] | null> {
   try {
     const res = await fetch(url, { signal });
-    if (!res.ok) return [];
-    return (await res.json()) as SupplyData[];
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
