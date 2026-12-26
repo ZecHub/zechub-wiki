@@ -15,6 +15,12 @@ export function PinDetails(props: PinDetailsProps) {
   if (!ambassador) return null;
 
   const regionColor = REGION_COLORS[ambassador.region] ?? "#1DAEEE";
+  const projectSite = ambassador.project_site ?? ambassador.projectSite;
+  const countryCode = ambassador.country_code ?? ambassador.countryCode ?? "";
+  const pinNote = ambassador.pin_note ?? ambassador.pinNote ?? "";
+  const coordsSource =
+    ambassador.coords_source ?? ambassador.coordsSource ?? "";
+  const lastUpdate = ambassador.last_update ?? ambassador.lastUpdate ?? "";
 
   return (
     <div
@@ -24,7 +30,7 @@ export function PinDetails(props: PinDetailsProps) {
         right: 0,
         width: "min(360px, 100%)",
         height: "100%",
-        background: "var(--panel-bg, #0D1117",
+        background: "var(--panel-bg, #0D1117)",
         borderLeft: `1px solid var(--panel-border, #1E2A38)`,
         zIndex: 1000,
         display: "flex",
@@ -148,8 +154,7 @@ export function PinDetails(props: PinDetailsProps) {
           >
             {REGION_LABELS[ambassador.region as RegionFilter] ??
               ambassador.region}
-            {" . "}
-            {ambassador.language}
+            {ambassador.language ? ` · ${ambassador.language}` : ""}
           </div>
         </div>
       </div>
@@ -185,12 +190,14 @@ export function PinDetails(props: PinDetailsProps) {
             gap: 10,
           }}
         >
-          <LinkRow
-            href={ambassador.twitter}
-            label="Follow on X"
-            icon="𝕏"
-            color={regionColor}
-          />
+          {ambassador.twitter && (
+            <LinkRow
+              href={ambassador.twitter}
+              label="Follow on X"
+              icon="𝕏"
+              color={regionColor}
+            />
+          )}
 
           {ambassador.blog && (
             <LinkRow
@@ -201,9 +208,9 @@ export function PinDetails(props: PinDetailsProps) {
             />
           )}
 
-          {ambassador.projectSite && (
+          {projectSite && (
             <LinkRow
-              href={ambassador.projectSite}
+              href={projectSite}
               label="Project site"
               icon="⬡"
               color={regionColor}
@@ -221,13 +228,10 @@ export function PinDetails(props: PinDetailsProps) {
             gap: 8,
           }}
         >
-          <MetaRow label="Country" value={ambassador.country_code} />
-          <MetaRow label="Pin" value={ambassador.pin_note} />
-          <MetaRow
-            label="Coords source"
-            value={ambassador.coords_source.toUpperCase()}
-          />
-          <MetaRow label="Last updated" value={ambassador.last_update} />
+          <MetaRow label="Country" value={countryCode} />
+          <MetaRow label="Pin" value={pinNote} />
+          <MetaRow label="Coords source" value={coordsSource.toUpperCase()} />
+          <MetaRow label="Last updated" value={lastUpdate} />
         </div>
       </div>
     </div>

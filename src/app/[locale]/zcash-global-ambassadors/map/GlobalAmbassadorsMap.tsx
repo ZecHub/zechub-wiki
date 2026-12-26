@@ -1,6 +1,5 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { Globe2, Map as MapIcon } from "lucide-react";
-import Head from "next/head";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BASE_COLOR,
@@ -52,9 +51,11 @@ export default function GlobalAmbassadorsMap() {
   const { t } = useLanguage();
   const amb = t?.pages?.zcashGlobalAmbassadors;
   const mapContainRef = useRef<HTMLDivElement>(null);
+  const leafletRef = useRef<any>(null);
   const mapRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
   const layerGroupRef = useRef<any>(null);
+  const loadErrorRef = useRef<string | undefined>(amb?.loadError);
 
   const [ambassadors, setAmbassadors] = useState<AmbassadorFeature[]>([]);
   const [selected, setSelected] = useState<AmbassadorProps | null>(null);
@@ -78,9 +79,15 @@ export default function GlobalAmbassadorsMap() {
     (amb) => regionFilter === "all" || amb.properties.region === regionFilter,
   );
 
+  useEffect(() => {
+    loadErrorRef.current = amb?.loadError;
+  }, [amb?.loadError]);
+
   // Fetch GeoJSON
   useEffect(() => {
-    fetch("/map-data/ambassadors.geojson")
+    const controller = new AbortController();
+
+    fetch("/map-data/ambassadors.geojson", { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -91,12 +98,14 @@ export default function GlobalAmbassadorsMap() {
         setLoading(false);
       })
       .catch((err) => {
-        setError(amb?.loadError ?? "Could not load ambassador data.");
+        if (controller.signal.aborted) return;
+        setError(loadErrorRef.current ?? "Could not load ambassador data.");
         setLoading(false);
         console.error(err);
       });
-    console.log("role...");
-  }, [amb]);
+
+    return () => controller.abort();
+  }, []);
 
   // Init Leaflet map (only for the "map" view, and only once the user has
   // opted in to loading third-party CARTO tiles).
@@ -110,8 +119,14 @@ export default function GlobalAmbassadorsMap() {
     Promise.all([
       import("leaflet"),
       import("leaflet/dist/leaflet.css" as any).catch(console.error),
-    ]).then(([L]) => {
+    ]).then(([leafletModule]) => {
       if (cancelled || mapRef.current || !mapContainRef.current) return;
+
+      const L =
+        typeof (leafletModule as any).map === "function"
+          ? leafletModule
+          : (leafletModule as any).default;
+      leafletRef.current = L;
 
       // Note: markers use L.divIcon (custom SVG pins), so L.Icon.Default is
       // never instantiated — no marker-image URLs need to be configured.
@@ -161,13 +176,15 @@ export default function GlobalAmbassadorsMap() {
       cancelled = true;
       mapRef.current?.remove();
       mapRef.current = null;
+      layerGroupRef.current = null;
+      leafletRef.current = null;
       setMapReady(false);
     };
   }, [viewMode, mapEnabled]);
 
   // Render
   const renderMarkers = useCallback(() => {
-    const L = (window as any).L;
+    const L = leafletRef.current;
     if (!L || !mapRef.current || !layerGroupRef.current) return;
 
     layerGroupRef.current.clearLayers();
@@ -195,8 +212,9 @@ export default function GlobalAmbassadorsMap() {
                <path d="M18 2C10.268 2 4 8.268 4 16c0 10 14 26 14 26s14-16 14-26c0-7.732-6.268-14-14-14z"
                 fill="${color}" opacity="0.92"/>
               <circle cx="18" cy="16" r="6" fill="white" opacity="0.9"/>
-          </div>
+          </svg>
           <div style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;">${p.flag}</div>
+          </div>
         `,
       });
 
@@ -217,7 +235,7 @@ export default function GlobalAmbassadorsMap() {
           ">
           ${p.flag}${" "}${p.name}
           <div style='font-size:11px;color:${color};margin-top:2px;font-weight:400'>
-            ${p.language} · ${REGION_LABELS[p.region as RegionFilter] ?? p.region}
+            ${p.language ? `${p.language} · ` : ""}${REGION_LABELS[p.region as RegionFilter] ?? p.region}
             </div> 
           </div>
         `,
@@ -262,14 +280,6 @@ export default function GlobalAmbassadorsMap() {
 
   return (
     <>
-      <Head>
-        <title>Zcash Global Ambassador · ZecHub</title>
-        <meta
-          name="description"
-          content="Explore the worldwide network of Zcash Ambassador communities"
-        />
-      </Head>
-
       {/* Page wrapper */}
       <div
         className="ambassador-map-font"
