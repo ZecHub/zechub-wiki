@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import {
   detectZcashNetwork,
   fetchZecPrice,
@@ -56,6 +56,7 @@ const Validation = {
 };
 
 export default function PaymentRequestWidget() {
+  const id = useId();
   const [theme, setTheme] = useState("light");
   const [loading, setLoading] = useState(false);
   const { wasmMmoduleRef, wasmReady } = useWasm();
@@ -232,7 +233,7 @@ export default function PaymentRequestWidget() {
               className={`transition-all duration-300 ease-in-out overflow-hidden`}
             >
               <div className="flex justify-between">
-                <label className={LABEL_CLASS}>Recipient Address:</label>
+                <label htmlFor={`${id}-address`} className={LABEL_CLASS}>Recipient Address:</label>
                 {payment.validation.status === "valid" && (
                   <span className={LABEL_CLASS}>
                     {payment.validation.network === "mainnet"
@@ -243,6 +244,7 @@ export default function PaymentRequestWidget() {
                 )}
               </div>
               <input
+                id={`${id}-address`}
                 type="text"
                 value={payment.address}
                 onChange={(e) => {
@@ -252,6 +254,12 @@ export default function PaymentRequestWidget() {
                   }));
                 }}
                 placeholder="u1..., utest..., t1..., or tm... address"
+                aria-invalid={payment.validation.status === "invalid" || undefined}
+                aria-describedby={
+                  payment.validation.status === "invalid"
+                    ? `${id}-address-error`
+                    : undefined
+                }
                 className={INPUT_CLASS}
               />
               {payment.validation.status === "valid" && payment.address && (
@@ -275,7 +283,11 @@ export default function PaymentRequestWidget() {
 
               {payment.validation.status === "invalid" && (
                 <div className="mt-2 rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3">
-                  <p className="text-[13px] text-red-400 font-medium">
+                  <p
+                    id={`${id}-address-error`}
+                    role="alert"
+                    className="text-[13px] text-red-400 font-medium"
+                  >
                     {payment.validation.error}
                   </p>
                 </div>
@@ -293,8 +305,9 @@ export default function PaymentRequestWidget() {
             {/* Label & Theme */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={LABEL_CLASS}>Label</label>
+                <label htmlFor={`${id}-label`} className={LABEL_CLASS}>Label</label>
                 <input
+                  id={`${id}-label`}
                   disabled={!isValid}
                   type="text"
                   value={payment.label}
@@ -310,8 +323,9 @@ export default function PaymentRequestWidget() {
               </div>
 
               <div>
-                <label className={LABEL_CLASS}>Theme</label>
+                <label htmlFor={`${id}-theme`} className={LABEL_CLASS}>Theme</label>
                 <select
+                  id={`${id}-theme`}
                   value={theme}
                   disabled={loading || payment.label === ""}
                   onChange={(e) => setTheme(e.target.value)}
@@ -326,8 +340,9 @@ export default function PaymentRequestWidget() {
             {/* Amount and Currency Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={LABEL_CLASS}>Amount </label>
+                <label htmlFor={`${id}-amount`} className={LABEL_CLASS}>Amount </label>
                 <input
+                  id={`${id}-amount`}
                   disabled={!isValid}
                   type="number"
                   value={payment.amount}
@@ -357,8 +372,9 @@ export default function PaymentRequestWidget() {
               </div>
 
               <div>
-                <label className={LABEL_CLASS}>Currency</label>
+                <label htmlFor={`${id}-currency`} className={LABEL_CLASS}>Currency</label>
                 <select
+                  id={`${id}-currency`}
                   value={currency}
                   disabled={loading || parseFloat(currency) < 0 || !allValid}
                   onChange={(e) => setCurrency(e.target.value)}

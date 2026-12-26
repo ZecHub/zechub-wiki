@@ -4,6 +4,7 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -73,6 +74,7 @@ export default function PaymentRequestBuilder() {
   const [copied, setCopied] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const fieldId = useId();
 
   const [payments, setPayments] = useState<Payment[]>([
     {
@@ -288,6 +290,7 @@ export default function PaymentRequestBuilder() {
 
           const isValid = p.validation.status === "valid";
           const isShielded = isShieldedAddress(p.address);
+          const id = `${fieldId}-${i}`;
 
           return (
             <div
@@ -325,7 +328,7 @@ export default function PaymentRequestBuilder() {
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${isActive ? "max-h-175 opacity-100" : "max-h-0 opacity-0"}`}
                   >
                     <div className="flex justify-between">
-                      <label className={LABEL_CLASS}>Recipient Address:</label>
+                      <label htmlFor={`${id}-address`} className={LABEL_CLASS}>Recipient Address:</label>
                       {p.validation.status === "valid" && (
                         <span className={LABEL_CLASS}>
                           {p.validation.network === "mainnet"
@@ -336,12 +339,19 @@ export default function PaymentRequestBuilder() {
                       )}
                     </div>
                     <input
+                      id={`${id}-address`}
                       type="text"
                       value={p.address}
                       onChange={(e) =>
                         updatePayment(i, "address", e.target.value)
                       }
                       placeholder="u1..., utest..., t1..., or tm... address"
+                      aria-invalid={p.validation.status === "invalid" || undefined}
+                      aria-describedby={
+                        p.validation.status === "invalid"
+                          ? `${id}-address-error`
+                          : undefined
+                      }
                       className={INPUT_CLASS}
                     />
                     {p.validation.status === "valid" && p.address && (
@@ -365,7 +375,11 @@ export default function PaymentRequestBuilder() {
 
                     {p.validation.status === "invalid" && (
                       <div className="mt-2 rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3">
-                        <p className="text-[13px] text-red-400 font-medium">
+                        <p
+                          id={`${id}-address-error`}
+                          role="alert"
+                          className="text-[13px] text-red-400 font-medium"
+                        >
                           {p.validation.error}
                         </p>
                       </div>
@@ -383,8 +397,9 @@ export default function PaymentRequestBuilder() {
                   {/* Amount + Label */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className={LABEL_CLASS}>Amount (ZEC)</label>
+                      <label htmlFor={`${id}-amount`} className={LABEL_CLASS}>Amount (ZEC)</label>
                       <input
+                        id={`${id}-amount`}
                         disabled={!isValid}
                         type="number"
                         value={p.amount}
@@ -410,8 +425,9 @@ export default function PaymentRequestBuilder() {
                       })()}
                     </div>
                     <div>
-                      <label className={LABEL_CLASS}>Label</label>
+                      <label htmlFor={`${id}-label`} className={LABEL_CLASS}>Label</label>
                       <input
+                        id={`${id}-label`}
                         disabled={!isValid}
                         type="text"
                         value={p.label}
@@ -426,8 +442,9 @@ export default function PaymentRequestBuilder() {
 
                   {/* Message */}
                   <div>
-                    <label className={LABEL_CLASS}>Message (public note)</label>
+                    <label htmlFor={`${id}-message`} className={LABEL_CLASS}>Message (public note)</label>
                     <input
+                      id={`${id}-message`}
                       disabled={!isValid}
                       type="text"
                       value={p.message}
@@ -443,7 +460,10 @@ export default function PaymentRequestBuilder() {
                   {isShielded ? (
                     <div>
                       <div className="flex justify-between items-center mb-1.5 ml-1">
-                        <label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e]">
+                        <label
+                          htmlFor={`${id}-memo`}
+                          className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e]"
+                        >
                           Encrypted Memo
                         </label>
                         <span
@@ -459,6 +479,7 @@ export default function PaymentRequestBuilder() {
                         </span>
                       </div>
                       <textarea
+                        id={`${id}-memo`}
                         disabled={!isValid}
                         value={p.memo}
                         onChange={(e) =>
