@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
+    "check:content-images": "node scripts/mirror-content-images.mjs --vendored-only",
     "check:dictionaries": "tsx scripts/check-dictionary-keys.mjs",
     "check:wallet-filter-info": "node scripts/check-wallet-filter-info.mjs",
     "check:wallet-filter-registry": "node scripts/check-wallet-filter-registry.mjs",
