@@ -1,0 +1,62 @@
+name: Content images
+
+# Verifies that every site-absolute /content-images/* reference and every
+# page-relative image reference in ZecHub/zechub markdown (plus local
+# served-en-snapshot/*.md) resolves to a real file in public/content-images/.
+#
+# Closes the silent-404 gap (#1555): pages that reference /content-images/*.webp
+# without vendoring the asset into public/content-images/ fail here immediately.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Upstream-only edits in ZecHub/zechub can introduce unvendored image refs
+    # without any commit in this repo; re-check weekly.
+    - cron: "0 6 * * 1"
+  pull_request:
+    paths:
+      - "public/content-images/**"
+      - "served-en-snapshot/**"
+      - "scripts/mirror-content-images.mjs"
+      - "scripts/__tests__/mirror-content-images.test.mjs"
+      - "src/lib/mirroredContentImage.ts"
+      - "package.json"
+      - ".github/workflows/content-images.yml"
+  push:
+    branches: [main]
+    paths:
+      - "public/content-images/**"
+      - "served-en-snapshot/**"
+      - "scripts/mirror-content-images.mjs"
+      - "scripts/__tests__/mirror-content-images.test.mjs"
+      - "src/lib/mirroredContentImage.ts"
+      - "package.json"
+      - ".github/workflows/content-images.yml"
+
+concurrency:
+  group: content-images-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # matches the other secretless gates
+
+      - name: Run content-images script unit tests
+        run: node --test scripts/__tests__/mirror-content-images.test.mjs
+
+      - name: Verify /content-images/* and page-relative refs exist locally
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/mirror-content-images.mjs --vendored-only
