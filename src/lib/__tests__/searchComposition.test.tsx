@@ -2,8 +2,9 @@ import React from "react";
 import { createEvent, fireEvent, render, screen } from "@testing-library/react";
 import SearchBar from "@/components/SearchBar";
 
+let mockBodyResults: { name: string; desc: string; url: string }[] = [];
 jest.mock("@/components/SearchBar/useBodyResults", () => ({
-  useBodyResults: () => [],
+  useBodyResults: () => mockBodyResults,
 }));
 
 const mockPush = jest.fn();
@@ -65,6 +66,7 @@ function selectedLink() {
 
 beforeEach(() => {
   mockPush.mockClear();
+  mockBodyResults = [];
 });
 
 describe("SearchBar selection", () => {
@@ -199,5 +201,83 @@ describe("SearchBar IME composition", () => {
     expect(screen.getByTestId("ai-panel")).toHaveAttribute("data-nonce", "1");
     expect(mockPush).not.toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+describe("SearchBar arrow-key announcement", () => {
+  const status = () => screen.getByRole("status");
+
+  it("has an empty, visually hidden live region before anything is chosen", async () => {
+    render(<SearchBar openSearch setOpenSearch={jest.fn()} searchItems={items} />);
+    await screen.findByRole("searchbox", { name: "Search" });
+    expect(status()).toHaveClass("sr-only");
+    expect(status()).toHaveAttribute("aria-live", "polite");
+    expect(status()).toBeEmptyDOMElement();
+  });
+
+  it("stays silent while typing, even when the top hit changes", async () => {
+    const { input } = await openSearch();
+    expect(selectedLink()).toHaveAttribute("href", items[0].url);
+    expect(status()).toBeEmptyDOMElement();
+    fireEvent.change(input, { target: { value: "guides" } });
+    expect(selectedLink()).toHaveAttribute("href", items[1].url);
+    expect(status()).toBeEmptyDOMElement();
+  });
+
+  it("reads the highlighted row and its position after ArrowDown and ArrowUp", async () => {
+    const { input } = await openSearch();
+    press(input, { key: "ArrowDown" });
+    expect(status()).toHaveTextContent("2 / 3: 日本語 道具");
+    press(input, { key: "ArrowUp" });
+    expect(status()).toHaveTextContent("1 / 3: 日本語 入門");
+  });
+
+  it("does not change the text when more results arrive under the same row", async () => {
+    const props = { openSearch: true, setOpenSearch: jest.fn(), searchItems: items };
+    const { rerender } = render(<SearchBar {...props} />);
+    const input = await screen.findByRole("searchbox", { name: "Search" });
+    fireEvent.change(input, { target: { value: "日本語" } });
+    press(input, { key: "ArrowDown" });
+    expect(status()).toHaveTextContent("2 / 3: 日本語 道具");
+
+    mockBodyResults = [{ name: "Body hit", desc: "From the page body", url: "/guides/body" }];
+    rerender(<SearchBar {...props} />);
+    expect(screen.getAllByRole("link")).toHaveLength(4);
+    expect(selectedLink()).toHaveAttribute("href", items[1].url);
+    expect(status()).toHaveTextContent("2 / 3: 日本語 道具");
+
+    press(input, { key: "ArrowDown" });
+    expect(status()).toHaveTextContent("3 / 4: 日本語 資料");
+  });
+
+  it("does not announce a row highlighted by the mouse", async () => {
+    await openSearch();
+    fireEvent.mouseEnter(screen.getAllByRole("link")[2]);
+    expect(selectedLink()).toHaveAttribute("href", items[2].url);
+    expect(status()).toBeEmptyDOMElement();
+  });
+
+  it("goes quiet when the query changes, until the next arrow key", async () => {
+    const { input } = await openSearch();
+    press(input, { key: "ArrowDown" });
+    expect(status()).toHaveTextContent("2 / 3:");
+
+    fireEvent.change(input, { target: { value: "guides" } });
+    expect(status()).toBeEmptyDOMElement();
+
+    press(input, { key: "ArrowDown" });
+    expect(status()).toHaveTextContent("2 / 2: 日本語 資料");
+  });
+
+  it("starts silent again after the dialog is closed and reopened", async () => {
+    const props = { setOpenSearch: jest.fn(), searchItems: items };
+    const { rerender } = render(<SearchBar {...props} openSearch />);
+    const input = await screen.findByRole("searchbox", { name: "Search" });
+    press(input, { key: "ArrowDown" });
+    press(input, { key: "Enter" });
+    rerender(<SearchBar {...props} openSearch={false} />);
+    rerender(<SearchBar {...props} openSearch />);
+    await screen.findByRole("searchbox", { name: "Search" });
+    expect(status()).toBeEmptyDOMElement();
   });
 });

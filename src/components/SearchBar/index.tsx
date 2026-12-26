@@ -35,6 +35,8 @@ const SearchBar = ({
   const router = useRouter();
   const [searchInput, setSearchInput] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  // Read out only on arrow keys, so typing and hovering stay silent.
+  const [announcement, setAnnouncement] = useState("");
   const [mode, setMode] = useState<SearchMode>("search");
   const [aiAutoSendQuery, setAiAutoSendQuery] = useState("");
   const [aiAutoSendNonce, setAiAutoSendNonce] = useState(0);
@@ -100,6 +102,7 @@ const SearchBar = ({
   const onClose = useCallback(() => {
     setSearchInput("");
     setSelectedIndex(0);
+    setAnnouncement("");
     setMode("search");
     setOpenSearch(false);
   }, [setOpenSearch]);
@@ -138,7 +141,10 @@ const SearchBar = ({
   }, [onClose]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.value.trim() !== trimmedQuery) setSelectedIndex(0);
+    if (e.target.value.trim() !== trimmedQuery) {
+      setSelectedIndex(0);
+      setAnnouncement("");
+    }
     setSearchInput(e.target.value);
   };
 
@@ -165,12 +171,14 @@ const SearchBar = ({
     if (mode === "ai") return;
     if (!listToShow.length) return;
 
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex(Math.min(visibleIndex + 1, listToShow.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIndex(Math.max(visibleIndex - 1, 0));
+      const next =
+        e.key === "ArrowDown"
+          ? Math.min(visibleIndex + 1, listToShow.length - 1)
+          : Math.max(visibleIndex - 1, 0);
+      setSelectedIndex(next);
+      setAnnouncement(`${next + 1} / ${listToShow.length}: ${listToShow[next].name}`);
     } else if (e.key === "Enter") {
       const item = listToShow[visibleIndex];
       if (item) {
@@ -217,6 +225,9 @@ const SearchBar = ({
                       className="mt-0.5 text-xs text-slate-500 dark:text-slate-400"
                     >
                       {searchHint}
+                    </p>
+                    <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                      {announcement}
                     </p>
                     <div className="mt-2 flex items-center gap-6">
                       <button
