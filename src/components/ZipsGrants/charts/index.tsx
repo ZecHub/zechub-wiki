@@ -84,7 +84,7 @@ export function ZipAndGrantsChart(props: Props) {
       color: "hsl(262, 80%, 60%)",
     },
     {
-      label: "Totals Grantees",
+      label: "Named Grantees",
       value: `${data.totalGrantees}`,
       icon: Users,
       color: "hsl(50, 40%, 60%)",
