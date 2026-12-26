@@ -55,13 +55,24 @@ type IssuanceChartProps = {
   };
 
 export default function IssuanceChart({ chartRef, ...props }: IssuanceChartProps) {
-  const { data, loading } = useIssuanceData(DATA_URL.issuanceUrl);
+  const { data, loading, retry } = useIssuanceData(DATA_URL.issuanceUrl);
   const fontSize = useResponsiveFontSize();
 
   // Toggle visibility for each series
   const [issuanceVisible, setIssuanceVisible] = useState(true);
   const [inflationVisible, setInflationVisible] = useState(true);
 
+
+  if (!loading && data.length === 0) {
+    return (
+      <div role="alert" className="flex items-center justify-center gap-3 py-12">
+        <span>Could not load issuance data.</span>
+        <button type="button" className="cursor-pointer underline" onClick={retry}>
+          Retry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <ErrorBoundary fallback={"Failed to load Issuance Chart"}>
