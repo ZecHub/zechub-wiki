@@ -140,7 +140,7 @@
     {
       "title": "Zcash na Cake Wallet - Tutorial Completo",
       "video_id": "ngzYYqcRa84",
-      "views": 624
+      "views": 626
     },
     {
       "title": "O futuro distópico da moeda digital",
@@ -150,7 +150,7 @@
     {
       "title": "Por que a Zcash é melhor que a Monero para privacidade.",
       "video_id": "XW53tyjerd4",
-      "views": 618
+      "views": 619
     },
     {
       "title": "Soberania Econômica e Blockchain.",
@@ -948,14 +948,14 @@
       "views": 134
     },
     {
-      "title": "Os riscos da dependência da IA.  #ai #podcast #privacidade",
-      "video_id": "dD6amdW_TOA",
+      "title": "Tutorial #ZEC Faucet: A #liberdade começa conhecimento com  e um pouco de #Zcash.",
+      "video_id": "aWK956D8M1w",
       "views": 133
     },
     {
-      "title": "Tutorial #ZEC Faucet: A #liberdade começa conhecimento com  e um pouco de #Zcash.",
-      "video_id": "aWK956D8M1w",
-      "views": 132
+      "title": "Os riscos da dependência da IA.  #ai #podcast #privacidade",
+      "video_id": "dD6amdW_TOA",
+      "views": 133
     },
     {
       "title": "Como Instalar O Zebra Full Node da #Zcash | Tutorial Completo.",
@@ -2133,6 +2133,11 @@
       "views": 55
     },
     {
+      "title": "Retrospectiva 2026 da Zcash Brasil: eventos, upgrades e desafios",
+      "video_id": "0UGwag6RUA8",
+      "views": 55
+    },
+    {
       "title": "O rastreamento de dados oculto no seu dia a dia",
       "video_id": "YYodQdvqHqc",
       "views": 54
@@ -2145,11 +2150,6 @@
     {
       "title": "DAOs o grande desafio legal.",
       "video_id": "yVSccWR7C4s",
-      "views": 54
-    },
-    {
-      "title": "Retrospectiva 2026 da Zcash Brasil: eventos, upgrades e desafios",
-      "video_id": "0UGwag6RUA8",
       "views": 54
     },
     {
@@ -3163,8 +3163,18 @@
       "views": 32
     },
     {
+      "title": "Fedimint Explicado: Privacidade Comunitária para Bitcoin",
+      "video_id": "piit1bFeVGc",
+      "views": 32
+    },
+    {
       "title": "Por que o voto dos coinholders da Zcash levou anos",
       "video_id": "8rerNEJyanw",
+      "views": 32
+    },
+    {
+      "title": "NU8 na mainnet, Coinholder Grants e retrospectiva 2026 | Zec Insider",
+      "video_id": "w1OWvvSQf5U",
       "views": 32
     },
     {
@@ -3273,11 +3283,6 @@
       "views": 30
     },
     {
-      "title": "NU8 na mainnet, Coinholder Grants e retrospectiva 2026 | Zec Insider",
-      "video_id": "w1OWvvSQf5U",
-      "views": 30
-    },
-    {
       "title": "Zcon4 - Zcash Brazil #zcash",
       "video_id": "9GEt_qNbf2U",
       "views": 29
@@ -3310,11 +3315,6 @@
     {
       "title": "Tesouraria, Custódia e Governança: DAT, Grayscale e o Lockbox",
       "video_id": "rrs5xULsIcY",
-      "views": 29
-    },
-    {
-      "title": "Fedimint Explicado: Privacidade Comunitária para Bitcoin",
-      "video_id": "piit1bFeVGc",
       "views": 29
     },
     {
@@ -3558,6 +3558,11 @@
       "views": 25
     },
     {
+      "title": "E se você tuitasse cada compra? Eli Ben-Sasson explica",
+      "video_id": "M2P-EOFceOY",
+      "views": 25
+    },
+    {
       "title": "ZSA casos de uso na Indústria Farmacêutica",
       "video_id": "QT6KJCDu4R8",
       "views": 24
@@ -3610,11 +3615,6 @@
     {
       "title": "Por que ela não quis dançar? Josh Swihart sobre privacidade",
       "video_id": "B8U6_bYzl9g",
-      "views": 24
-    },
-    {
-      "title": "E se você tuitasse cada compra? Eli Ben-Sasson explica",
-      "video_id": "M2P-EOFceOY",
       "views": 24
     },
     {
@@ -3708,6 +3708,16 @@
       "views": 23
     },
     {
+      "title": "Privacidade não é para esconder, diz Iogy na Zcon7",
+      "video_id": "mC_LI2lIf3o",
+      "views": 23
+    },
+    {
+      "title": "20 convidados do Zebra Talk em 2026: privacidade, educação e comunidade",
+      "video_id": "Rp-lRSXCZ2Y",
+      "views": 23
+    },
+    {
       "title": "Zcash - 7º aniversário l Call da Comunidade",
       "video_id": "qH0mCYCLQcE",
       "views": 22
@@ -3738,8 +3748,8 @@
       "views": 22
     },
     {
-      "title": "Privacidade não é para esconder, diz Iogy na Zcon7",
-      "video_id": "mC_LI2lIf3o",
+      "title": "Quem tem ZEC vota 55 propostas até 29/12",
+      "video_id": "eziF_SM8MG8",
       "views": 22
     },
     {
@@ -3820,11 +3830,6 @@
     {
       "title": "Privado, você não tem em outras redes.",
       "video_id": "mgdIbJx429I",
-      "views": 21
-    },
-    {
-      "title": "Quem tem ZEC vota 55 propostas até 29/12",
-      "video_id": "eziF_SM8MG8",
       "views": 21
     },
     {
@@ -4068,6 +4073,11 @@
       "views": 17
     },
     {
+      "title": "Onde o Estado termina e você começa, diz Tyler Winklevoss",
+      "video_id": "8jctCbrlPfM",
+      "views": 17
+    },
+    {
       "title": "WEEKLYCALL #4 - Integração com a Maya?",
       "video_id": "8HFxH4Lz3pY",
       "views": 16
@@ -4160,11 +4170,6 @@
     {
       "title": "A IA descobre quem você é só pelo que você escreve",
       "video_id": "dvDoYkW1rwU",
-      "views": 15
-    },
-    {
-      "title": "Onde o Estado termina e você começa, diz Tyler Winklevoss",
-      "video_id": "8jctCbrlPfM",
       "views": 15
     },
     {
@@ -4460,6 +4465,11 @@
     {
       "title": "Liberdade de comunicação e censura.",
       "video_id": "4dQjR76I8o4",
+      "views": 7
+    },
+    {
+      "title": "Posso te pagar em Bitcoin?",
+      "video_id": "_mmvfLDfuCk",
       "views": 7
     },
     {
