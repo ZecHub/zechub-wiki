@@ -21,7 +21,12 @@ From the [v8.0.0 release notes](https://github.com/ZcashFoundation/zebra/release
   let t = original.replace(h1, callout);
   if (t.includes("## Running Zebra")) t = t.replace("## Running Zebra", upgrading + "\n\n## Running Zebra");
   const mistake = "- Treating an unexpected resync as a fault. A database version change triggers one by design.";
-  if (t.includes(mistake)) t = t.replace(mistake, mistake + "\n- Upgrading Zebra without upgrading the software that reads its database, such as Zallet or Zaino. They need builds that match the new format.");
+  if (t.includes(mistake))
+    t = t.replace(mistake, "- Treating an unexpected resync as a fault. Some database version changes trigger one by design; the release notes say which.\n- Upgrading Zebra without upgrading the software that reads its database, such as Zallet or Zaino. They need builds that match the new format.");
+  t = t.replace(
+    "- Zebra starts an initial sync on every internal database version change, which can mean a full chain download during version upgrades.",
+    "- Some database version changes need a new initial sync, which can mean a full chain download during version upgrades. Zebra 8 converts a 7.x database without one.",
+  );
   return t;
 }
 

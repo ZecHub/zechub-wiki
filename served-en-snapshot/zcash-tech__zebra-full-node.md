@@ -150,7 +150,7 @@ Zebra's test suite may take over an hour to complete depending on your machine s
 
 - Initial Sync: a 300 GB download is required for the initial synchronization, and this figure is expected to grow.
 - Ongoing Updates: daily uploads and downloads ranging from 10 MB to 10 GB, depending on user transaction sizes and peer requests.
-- Zebra starts an initial sync on every internal database version change, which can mean a full chain download during version upgrades.
+- Some database version changes need a new initial sync, which can mean a full chain download during version upgrades. Zebra 8 converts a 7.x database without one.
 - Peers with a round-trip latency of 2 seconds or less are preferred. If latency exceeds this threshold, open a ticket in the Zebra repository.
 
 ## Common Mistakes
@@ -158,7 +158,7 @@ Zebra's test suite may take over an hour to complete depending on your machine s
 - Sizing the disk for today. Cached Mainnet state already sits near 300 GB and keeps growing.
 - Expecting wallet RPCs from `zebrad`. Keys and balances live in [Zallet](https://github.com/zcash/zallet), a separate program.
 - Running `zebrad` alone and expecting light wallets to connect. That path needs an indexer, either lightwalletd or [Zaino](/zcash-tech/zaino).
-- Treating an unexpected resync as a fault. A database version change triggers one by design.
+- Treating an unexpected resync as a fault. Some database version changes trigger one by design; the release notes say which.
 - Upgrading Zebra without upgrading the software that reads its database, such as Zallet or Zaino. They need builds that match the new format.
 
 ## Related Pages

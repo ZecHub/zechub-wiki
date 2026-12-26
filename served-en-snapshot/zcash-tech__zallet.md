@@ -177,7 +177,7 @@ zallet -d /path/to/zallet/datadir confirm-backup
 zallet -d /path/to/zallet/datadir start
 ```
 
-Point `[indexer]` at the local `zebrad` JSON-RPC endpoint with `validator_address`. It is required and does not default to localhost. The zebra backend also needs `[indexer.read_state_service]` and a `zebrad` 7.0.0 or later, built with the `indexer` feature, whose state directory is on the same host, so Zallet can read chain state directly. `indexer.db_path` only configured the removed Zaino backend: it is now ignored with a warning.
+Point `[indexer]` at the local `zebrad` JSON-RPC endpoint with `validator_address`. It is required and does not default to localhost. The zebra backend also needs `[indexer.read_state_service]` and a `zebrad` 8.0.0 or later, built with the `indexer` feature, whose state directory is on the same host, so Zallet can read chain state directly. `indexer.db_path` only configured the removed Zaino backend: it is now ignored with a warning.
 
 Reproducible images can be built with [StageX](https://codeberg.org/stagex/stagex/) (Docker 25+, containerd image store, GNU Make).
 

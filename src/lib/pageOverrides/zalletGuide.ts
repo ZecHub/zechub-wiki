@@ -36,6 +36,7 @@ const EDITS: Array<[string, string]> = [
     "- Latest published release: **v0.1.0-beta.4** (2 November 2026). It follows [NU7](NU7.md) and needs `zebrad` **7.0.0 or later**.",
     "- Latest published release: **v0.1.0-beta.5** (17 December 2026). It follows [NU8](/zcash-tech/nu8) and needs `zebrad` **8.0.0 or later**.",
   ],
+  ["a `zebrad` 7.0.0 or later, built with the `indexer` feature", "a `zebrad` 8.0.0 or later, built with the `indexer` feature"],
   ["## Getting started", REQUIREMENTS + "\n---\n\n## Getting started"],
   ["| | Zallet | zecd | Zashi / ZODL / YWallet |", "| | Zallet | zecd | Zashi / ZODL / Zkool |"],
 ];

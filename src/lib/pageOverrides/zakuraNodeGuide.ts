@@ -41,6 +41,8 @@ const NU7 = [
 ].join("\n");
 
 const EDITS: Array<[string, string]> = [
+  ['The 1.8.x releases are "Supported on Mainnet until block 3,643,309, around December 3, 2026", with upgrade warnings about three days earlier ([v1.8.8](https://github.com/zakura-core/zakura/releases/tag/v1.8.8)). Check the newest release before that date',
+   'Version 1.11.0, for example, stops after block 3,752,904, in early January 2027 ([v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0)). Check for a newer release before that date'],
   ["Zakura publishes pre-built chain snapshots that dramatically reduce initial sync time:", "Zakura publishes pre-built chain snapshots that reduce initial sync time. The times below are the project's own figures:"],
   ["- Sub-500ms worst-case block propagation across the network\n- Mempool aggregation for more efficient transaction relay\n- DoS-resistant gossip protocol to improve network resilience",
    "- Sub-500ms worst-case block propagation across the network\n- Mempool aggregation for more efficient transaction relay\n\nThe README warns that this layer has known denial-of-service risks and is not yet production-hardened. In version 1.7.0 it moved to a Zakura-owned QUIC transport (`zakura-quic`), and earlier releases connect to it only over the legacy Zcash protocol."],
