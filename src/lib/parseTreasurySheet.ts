@@ -232,6 +232,8 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             });
         }
 
+        // A blank FPF cell is unknown, even when the sheet returns an empty string.
+        const summaryValue = (row: GvizRow) => strVal(row, 1) ? numVal(row, 1) : null;
         while (i < normalizedRows.length) {
             const { raw, a } = normalizedRows[i];
             if (!a) {
@@ -243,14 +245,14 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             }
 
             if (a === "Total ZEC Remaining (FPF)") {
-                const z = numVal(raw, 1);
+                const z = summaryValue(raw);
                 const next = normalizedRows[i + 1];
                 const obj: Record<string, number> = {};
                 if (z != null) {
                     obj["Total ZEC Remaining (FPF)"] = roundMantissa(z, 2);
                 }
                 if (next?.a === "Total USD Value") {
-                    const u = numVal(next.raw, 1);
+                    const u = summaryValue(next.raw);
                     if (u != null) {
                         obj["Total USD Value"] = roundMantissa(u, 2);
                     }
@@ -265,7 +267,7 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             }
 
             if (a === "Total USD Value") {
-                const u = numVal(raw, 1);
+                const u = summaryValue(raw);
                 if (u != null) {
                     out.push({ "Total USD Value": roundMantissa(u, 2) });
                 }
@@ -274,7 +276,7 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             }
 
             if (a === "Unreserved ZEC (Spendable)") {
-                const u = numVal(raw, 1);
+                const u = summaryValue(raw);
                 if (u != null) {
                     out.push({
                         "Unreserved ZEC (Spendable)": roundMantissa(u, 2),
@@ -285,14 +287,14 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             }
 
             if (a === "USD Reserved") {
-                const ur = numVal(raw, 1);
+                const ur = summaryValue(raw);
                 const next = normalizedRows[i + 1];
                 const obj: Record<string, number> = {};
                 if (ur != null) {
                     obj["USD Reserved"] = roundMantissa(ur, 2);
                 }
                 if (next?.a === "Current ZEC Value") {
-                    const cz = numVal(next.raw, 1);
+                    const cz = summaryValue(next.raw);
                     if (cz != null) {
                         obj["Current ZEC Value"] = roundMantissa(cz, 2);
                     }
@@ -307,7 +309,7 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
             }
 
             if (a === "Current ZEC Value") {
-                const cz = numVal(raw, 1);
+                const cz = summaryValue(raw);
                 if (cz != null) {
                     out.push({
                         "Current ZEC Value": roundMantissa(cz, 2),
@@ -387,18 +389,25 @@ function parseTreasuryDashboard(gviz: GvizResponse): any[] {
         (r) => r.a === "Total Paid Out USD | ZEC",
     );
     if (paidIdx !== -1) {
-        const paid: Record<string, string> = {};
-        const total = numVal(normalizedRows[paidIdx].raw, 1);
-        if (total != null)
-            paid["Total Paid Out | ZEC"] = String(Math.round(total));
+        const paidAmount = (row: GvizRow) => {
+            const amount = strVal(row, 1) ? numVal(row, 1) : null;
+            return amount == null ? null : String(roundMantissa(amount, 2));
+        };
+        // Keep the section identifiable even when the reported total is blank.
+        const paid: Record<string, string | null> = Object.create(null);
+        paid["Total Paid Out | ZEC"] = paidAmount(normalizedRows[paidIdx].raw);
         for (let j = paidIdx + 1; j < normalizedRows.length; j++) {
             const { raw, a } = normalizedRows[j];
             if (!a) continue;
             if (a === "To Be Paid Out USD | ZEC") break;
-            const n = numVal(raw, 1);
-            if (n != null) paid[a] = String(Math.round(n));
+            const amount = paidAmount(raw);
+            if (amount == null) continue;
+            // Keep the API's label-to-amount map without overwriting repeated grants.
+            let label = a;
+            for (let n = 2; label in paid; n++) label = `${a} (${n})`;
+            paid[label] = amount;
         }
-        out.push(paid);
+        if (Object.values(paid).some((amount) => amount != null)) out.push(paid);
     }
 
     const todoIdx = normalizedRows.findIndex(
