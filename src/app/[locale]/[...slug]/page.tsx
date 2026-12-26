@@ -6108,6 +6108,18 @@ export async function generateMetadata({
     });
   }
 
+  // No article and a URL the manifest does not know: Page answers 404, so the
+  // tab must not get a title made up from the URL. An empty manifest (fetch
+  // failed) counts as known, which keeps the section title below.
+  if (!isKnownContentPath(slug, enKeys)) {
+    return genMetadata({
+      title: "Not Found | ZecHub",
+      url: canonicalUrl,
+      locale,
+      alternates,
+    });
+  }
+
   const sectionTitle = slugToTitle(slug[0]);
   const sectionDesc = getSectionDescription(slug[0]);
 

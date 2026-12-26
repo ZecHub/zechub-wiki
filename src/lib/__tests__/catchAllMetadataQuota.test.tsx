@@ -102,3 +102,31 @@ describe("generateMetadata content reads", () => {
     expect(read).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("generateMetadata title for URLs that Page answers with 404", () => {
+  it.each([
+    [["zcash-tech", "made-up"], "en"],
+    [["zcash-tech", "made-up"], "es"],
+    [["junk", "page"], "en"],
+    [["junk"], "en"],
+  ])("returns Not Found for %j (%s), not a title made from the URL", async (slug, locale) => {
+    await expect(metadataFor(slug, locale)).resolves.toMatchObject({ title: "Not Found | ZecHub" });
+  });
+
+  it("keeps the section title for a known section and a known page whose read fails", async () => {
+    await expect(metadataFor(["zcash-tech"])).resolves.toMatchObject({ title: "Zcash Tech | ZecHub" });
+    await expect(metadataFor(["zcash-tech", "nu5"])).resolves.toMatchObject({ title: "Zcash Tech | ZecHub" });
+  });
+
+  it("keeps the article title when a page the manifest omits is read", async () => {
+    read.mockResolvedValue("# Infographics");
+    await expect(metadataFor(["glossary-and-faqs", "gallery", "infographics"])).resolves.toMatchObject({
+      title: "Article | ZecHub",
+    });
+  });
+
+  it("keeps the section title when the manifest cannot be loaded", async () => {
+    manifest.mockRejectedValue(new Error("GitHub is down"));
+    await expect(metadataFor(["zcash-tech", "made-up"])).resolves.toMatchObject({ title: "Zcash Tech | ZecHub" });
+  });
+});
