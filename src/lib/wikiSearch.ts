@@ -69,10 +69,14 @@ function trigramSim(a: string, b: string): number {
   return (2 * inter) / (ta.size + tb.size);
 }
 
+// Chinese and Japanese titles often have no spaces between words. Match
+// two-character terms inside them without admitting short Latin infixes.
+const TWO_CHAR_TERM = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]{2}$/u;
+
 function tokenWordSim(t: string, w: string): number {
   if (w === t) return 1.0;
   if (w.startsWith(t)) return 0.88;
-  if (w.includes(t) && t.length >= 3) return 0.72;
+  if (w.includes(t) && (t.length >= 3 || TWO_CHAR_TERM.test(t))) return 0.72;
 
   // Allow close inflections such as "upgrade" / "upgrades", but not a
   // short word hidden inside a much longer query (for example, "right" in
