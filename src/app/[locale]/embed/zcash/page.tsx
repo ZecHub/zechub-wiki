@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo,  useEffect, useState, useRef, Suspense } from "react";
+import { useMemo, useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Card,
@@ -24,14 +24,24 @@ import PrivacySetVisualizationChart from "@/components/Charts/Zcash/PrivacySetVi
 import ChartFooter from "@/components/Charts/ChartFooter";
 import useExportDashboardAsPNG from "@/hooks/useExportDashboardAsPNG";
 import { useNetworkParam } from "@/hooks/useNetworkParam";
-import { DATA_URL } from "@/lib/chart/data-url";
-import { getLastUpdatedDate } from "@/lib/chart/helpers";
 import "@/components/Charts/index.css";
+
+const TAB_LABELS = [
+  "Supply",
+  "Difficulty",
+  "Issuance",
+  "Lockbox",
+  "Flows",
+  "Tx Summary",
+  "Privacy Set",
+] as const;
+
+const VALID_TABS = new Set<string>(
+  TAB_LABELS.map((label) => label.toLowerCase())
+);
 
 function ZcashEmbedContent() {
   const searchParams = useSearchParams();
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [activeTabState, setActiveTab] = useState("supply");
   const { divChartRef, handleSaveToPng } = useExportDashboardAsPNG();
   const [network] = useNetworkParam();
 
@@ -39,65 +49,30 @@ function ZcashEmbedContent() {
   const theme = searchParams?.get("theme") || "dark";
   const hideControls = searchParams?.get("hideControls") === "true";
   const isEmbed = searchParams?.get("embed") === "true";
-  const defaultTab = searchParams?.get("tab") || "supply";
-  const darkClasses = useMemo(() => [
-    "bg-slate-900",
-    "text-white",
-    "transition",
-    "duration-500",
-  ], []);
+  const requestedTab = searchParams?.get("tab")?.trim().toLowerCase() ?? "";
+  const initialTab = VALID_TABS.has(requestedTab) ? requestedTab : "supply";
 
-  console.log(theme);
-  if (typeof document !== "undefined") {
-    if (theme === "light") {
-      document.documentElement.classList.remove("dark");
-      document.body.classList.remove(...darkClasses);
-    } else {
-      document.documentElement.classList.add("dark");
-      document.body.classList.add(...darkClasses);
-    }
-  }
+  const [tabSelection, setTabSelection] = useState<{
+    requested: string;
+    value: string;
+  }>({
+    requested: requestedTab,
+    value: initialTab,
+  });
 
-  // Tab labels
-  const tabLabels = [
-    "Supply",
-    "Difficulty",
-    "Issuance",
-    "Lockbox",
-    "Flows",
-    "Tx Summary",
-    "Privacy Set",
-  ];
+  const activeTab =
+    tabSelection.requested === requestedTab ? tabSelection.value : initialTab;
 
-  // activeTab is derived from defaultTab when present
-  const activeTab = defaultTab ? defaultTab.toLowerCase() : activeTabState;
+  const setActiveTab = (nextTab: string) => {
+    setTabSelection({ requested: requestedTab, value: nextTab });
+  };
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const darkClasses = useMemo(
+    () => ["bg-slate-900", "text-white", "transition", "duration-500"],
+    []
+  );
 
-    const fetchData = async () => {
-      try {
-        const lastUpdatedDate = await getLastUpdatedDate(
-          DATA_URL.shieldedUrl,
-          controller.signal
-        );
-
-        if (lastUpdatedDate) {
-          setLastUpdated(new Date(lastUpdatedDate));
-        }
-      } catch (err) {
-        console.error("Error fetching chart data:", err);
-      }
-    };
-
-    fetchData();
-
-    return () => {
-      controller.abort();
-    };
-  }, []);
-
-  // Apply theme class to body
+  // Apply theme class to document root and body
   useEffect(() => {
     if (theme === "light") {
       document.documentElement.classList.remove("dark");
@@ -111,44 +86,40 @@ function ZcashEmbedContent() {
   // Send height to parent iframe for auto-resize
   useEffect(() => {
     if (isEmbed && window.parent !== window) {
-      const sendHeight = () => {
-        // Measure actual body height instead of scrollHeight
-        const height = document.body.offsetHeight;
-        window.parent.postMessage({ type: "zechub-resize", height }, "*");
+      let timerId: ReturnType<typeof setTimeout> | null = null;
+
+      const scheduleHeight = () => {
+        if (timerId !== null) clearTimeout(timerId);
+        timerId = setTimeout(() => {
+          timerId = null;
+          // Measure actual body height instead of scrollHeight
+          const height = document.body.offsetHeight;
+          window.parent.postMessage({ type: "zechub-resize", height }, "*");
+        }, 100);
       };
 
       // Initial
-      setTimeout(sendHeight, 100);
+      scheduleHeight();
 
       // Listen for window resizes
-      window.addEventListener("resize", sendHeight);
+      window.addEventListener("resize", scheduleHeight);
 
       // ResizeObserver for dynamic content
-      const observer = new ResizeObserver(() => {
-        setTimeout(sendHeight, 100);
-      });
-      observer.observe(document.body);
+      const observer =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(scheduleHeight)
+          : null;
+      observer?.observe(document.body);
 
       return () => {
-        window.removeEventListener("resize", sendHeight);
-        observer.disconnect();
+        if (timerId !== null) clearTimeout(timerId);
+        window.removeEventListener("resize", scheduleHeight);
+        observer?.disconnect();
       };
     }
   }, [isEmbed, activeTab]);
 
-  if (!lastUpdated) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500"></div>
-          <p className="mt-4 text-muted-foreground">Loading chart data...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    // <div className={`min-h-screen ${isEmbed ? "p-4" : "p-6"}`}>
     <div style={{ width: "100%", height: "100%" }}>
       {/* Charts Tabs */}
       <Card className="shadow-sm border border-gray-200 dark:border-slate-700">
@@ -157,56 +128,56 @@ function ZcashEmbedContent() {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            {({ activeTab, setActiveTab }: any) => (
+            {({ activeTab: currentTab, setActiveTab: onSelectTab }) => (
               <>
                 <TabsList>
-                  {tabLabels.map((label) => (
+                  {TAB_LABELS.map((label) => (
                     <TabsTrigger
                       key={label}
                       value={label.toLowerCase()}
-                      activeTab={activeTab}
-                      setActiveTab={setActiveTab}
+                      activeTab={currentTab}
+                      setActiveTab={onSelectTab}
                     >
                       {label}
                     </TabsTrigger>
                   ))}
                 </TabsList>
 
-                <TabsContent value="supply" activeTab={activeTab}>
+                <TabsContent value="supply" activeTab={currentTab}>
                   <ShieldedSupplyChart chartRef={divChartRef} />
                 </TabsContent>
 
-                <TabsContent value="difficulty" activeTab={activeTab}>
+                <TabsContent value="difficulty" activeTab={currentTab}>
                   <DifficultyChart chartRef={divChartRef} />
                 </TabsContent>
 
-                <TabsContent value="issuance" activeTab={activeTab}>
-                  {activeTab === "issuance" && (
+                <TabsContent value="issuance" activeTab={currentTab}>
+                  {currentTab === "issuance" && (
                     <IssuanceChart chartRef={divChartRef} />
                   )}
                 </TabsContent>
 
-                <TabsContent value="lockbox" activeTab={activeTab}>
+                <TabsContent value="lockbox" activeTab={currentTab}>
                   <LockboxChart chartRef={divChartRef} />
                 </TabsContent>
 
-                <TabsContent value="flows" activeTab={activeTab}>
+                <TabsContent value="flows" activeTab={currentTab}>
                   <NetInflowsOutflowsChart color="red" chartRef={divChartRef} />
                 </TabsContent>
 
-                <TabsContent value="tx summary" activeTab={activeTab}>
+                <TabsContent value="tx summary" activeTab={currentTab}>
                   <TransactionsSummaryChart chartRef={divChartRef} />
                 </TabsContent>
 
-                <TabsContent value="privacy set" activeTab={activeTab}>
+                <TabsContent value="privacy set" activeTab={currentTab}>
                   <PrivacySetVisualizationChart chartRef={divChartRef} />
                 </TabsContent>
 
                 {!hideControls && (
                   <ChartFooter
-                    imgLabel={activeTab}
+                    imgLabel={currentTab}
                     handleSaveToPng={handleSaveToPng}
-                    lastUpdatedDate={activeTab}
+                    lastUpdatedDate={currentTab}
                     network={network}
                   />
                 )}
@@ -216,7 +187,6 @@ function ZcashEmbedContent() {
         </CardContent>
       </Card>
     </div>
-    // </div>
   );
 }
 
