@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { ErrorBoundary } from "../../../ErrorBoundary/ErrorBoundary";
 import { MetricCard, MetricCardSkeleton } from "./MetricCard";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 // Icons
 import {
