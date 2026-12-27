@@ -565,6 +565,7 @@
         "Devices": {
           "Mobile": "**Mobile** 은 지갑이 휴대폰이나 태블릿의 앱으로 실행된다는 뜻입니다. 모바일 지갑은 보통 전체 블록체인을 저장하지 않고 lightwallet 서버를 통해 동기화하므로 일상 결제에 편리합니다.",
           "Desktop": "**Desktop** 은 지갑이 컴퓨터의 애플리케이션으로 실행된다는 뜻입니다. 지갑에 따라 전체 노드를 동기화하거나 lightwallet 서버에 연결할 수 있습니다.",
+          "Server": "**Server** means the wallet runs as a background service on a server and is controlled from the command line or by other software, not through an app screen.",
           "Hardware": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline.",
           "Web": "**Web** means the wallet runs as a web app in a browser, so no software install is needed."
         },
@@ -668,6 +669,11 @@
           "On-Demand Shielding": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically.",
           "QR Code Communication": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes.",
           "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it.",
+          "Post-Quantum Transparent Address": "**Post-Quantum Transparent Address** – the wallet can receive and hold ZEC at a Bonsai address, the transparent address type that came with NU8 and is designed to resist quantum computers. Amounts and addresses are still public.",
+          "Send to Post-Quantum Address": "**Send to Post-Quantum Address** – the wallet can pay a post-quantum (Bonsai) address, but this does not mean that it can create one to receive ZEC.",
+          "Cross-Chain Payments": "**Cross-Chain Payments** – the wallet can use ZEC to pay someone who receives another asset on a different blockchain.",
+          "Deposit Webhooks": "**Deposit Webhooks** – the wallet can notify another program, such as a shop or exchange backend, when a payment arrives.",
+          "Multi Wallet": "**Multi Wallet** – one installation can manage several separate wallets.",
           "Hardware Wallet Signing": "**Hardware Wallet Signing** – the wallet can sign transactions using a dedicated hardware wallet, keeping your keys offline."
         },
         "Source": {

@@ -25,7 +25,7 @@ describe("walletFilterRegistry", () => {
     expect(WALLET_FILTER_REGISTRY.categories).toHaveLength(9);
     expect(
       WALLET_FILTER_REGISTRY.categories.flatMap((category) => category.values),
-    ).toHaveLength(117);
+    ).toHaveLength(123);
   });
 
   it("uses unique category-prefixed value ids without renumbering", () => {
@@ -60,6 +60,23 @@ describe("walletFilterRegistry", () => {
     ["Features", "Private Payments", "Shielded Transactions"],
     ["Features", "Swap", "Swaps"],
     ["Features", "Air-Gap (QR) Signing", "Offline Signing"],
+    ["Devices", "Web (Browser Extension)", "Web"],
+    ["Devices", "Server (CLI / JSON-RPC API)", "Server"],
+    ["Operating System", "Browser (Chrome Extension)", "Browser"],
+    ["Features", "Batch Payouts", "Batch Payments"],
+    ["Features", "Bitcoin Core-style |JSON-RPC", "RPC Interface"],
+    ["Features", "Offline Signing (PCZT)", "Offline Signing"],
+    ["Features", "Pool Transfer (Sapling to Ironwood)", "Pool Transfer"],
+    [
+      "Features",
+      "Bonsai (Post-Quantum) Addresses",
+      "Post-Quantum Transparent Address",
+    ],
+    [
+      "Features",
+      "Post-Quantum Vault (Bonsai)",
+      "Post-Quantum Transparent Address",
+    ],
     ["Pools", "Shielded", "Shielded (Pool Specification Not Disclosed)"],
     ["Pools", "Shielded (Sapling)", "Sapling"],
   ])("canonicalizes %s alias %s to %s", (category, alias, canonical) => {

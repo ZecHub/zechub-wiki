@@ -565,6 +565,7 @@
         "Devices": {
           "Mobile": "**Mobile** fia be gakotoku la dɔwɔna le asitelefon alo tablet dzi. Asitelefon dzi gakotokuwo zãa lightwallet server tsɔtsɔe hena blockchain blibo dzi, eyata wɔsɔ ɖe gbe sia gbe fe gaɖuɖu nu.",
           "Desktop": "**Desktop** fia be gakotoku la dɔwɔna le kɔmpiuta dzi. Ɖe gakotoku la nu la, ate ŋu asɔ node blibo alo akpɔ lightwallet server gbɔ.",
+          "Server": "**Server** means the wallet runs as a background service on a server and is controlled from the command line or by other software, not through an app screen.",
           "Hardware": "**Hardware** means the wallet runs on a dedicated physical device, such as a hardware wallet, that keeps your keys offline.",
           "Web": "**Web** means the wallet runs as a web app in a browser, so no software install is needed."
         },
@@ -668,6 +669,11 @@
           "On-Demand Shielding": "**On-Demand Shielding** – the wallet can shield transparent ZEC when you choose, rather than only automatically.",
           "QR Code Communication": "**QR Code Communication** – the wallet exchanges addresses, payment requests, or signing data with another device by showing or scanning QR codes.",
           "ZEC Support": "**ZEC Support** – the wallet supports Zcash (ZEC) as an asset, including sending, receiving, or holding it.",
+          "Post-Quantum Transparent Address": "**Post-Quantum Transparent Address** – the wallet can receive and hold ZEC at a Bonsai address, the transparent address type that came with NU8 and is designed to resist quantum computers. Amounts and addresses are still public.",
+          "Send to Post-Quantum Address": "**Send to Post-Quantum Address** – the wallet can pay a post-quantum (Bonsai) address, but this does not mean that it can create one to receive ZEC.",
+          "Cross-Chain Payments": "**Cross-Chain Payments** – the wallet can use ZEC to pay someone who receives another asset on a different blockchain.",
+          "Deposit Webhooks": "**Deposit Webhooks** – the wallet can notify another program, such as a shop or exchange backend, when a payment arrives.",
+          "Multi Wallet": "**Multi Wallet** – one installation can manage several separate wallets.",
           "Hardware Wallet Signing": "**Hardware Wallet Signing** – the wallet can sign transactions using a dedicated hardware wallet, keeping your keys offline."
         },
         "Source": {
