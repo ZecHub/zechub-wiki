@@ -28,6 +28,19 @@ describe("GET /api/amilinkable/shields", () => {
     expect((await res.json()).rows).toEqual(snapshot.rows);
   });
 
+  it("asks Am I Linkable itself every time, never a copy that may be hours old", async () => {
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify(snapshot), { status: 200 }));
+    await GET();
+    const init = fetchMock.mock.calls[0][1];
+    expect(init.cache).toBe("no-store");
+    expect(init.next).toBeUndefined();
+  });
+
+  it("lets the CDN keep its copy for minutes, or for a day while Am I Linkable is down", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify(snapshot), { status: 200 }));
+    expect((await GET()).headers.get("Cache-Control")).toBe("public, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400");
+  });
+
   it("answers 502 when the upstream fails or sends something unexpected", async () => {
     fetchMock.mockRejectedValueOnce(new Error("timeout"));
     expect((await GET()).status).toBe(502);

@@ -11,7 +11,10 @@ export async function GET() {
     upstream = await fetch(`${AMILINKABLE_ORIGIN}/api/v1/shields`, {
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(15_000),
-      next: { revalidate: 300 },
+      // Not `next: { revalidate }`: that hands out the old copy first, at any
+      // age, and renews it in the background. On the live site visitors got
+      // lists up to 14 hours old. The CDN header below is enough of a cache.
+      cache: "no-store",
     });
   } catch {
     return NextResponse.json({ error: "Am I Linkable did not respond." }, { status: 502 });
@@ -24,6 +27,6 @@ export async function GET() {
     return NextResponse.json({ error: "Am I Linkable returned an unexpected snapshot." }, { status: 502 });
   }
   return NextResponse.json(snapshot, {
-    headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" },
+    headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400" },
   });
 }
