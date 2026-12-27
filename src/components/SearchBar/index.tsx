@@ -101,6 +101,9 @@ const SearchBar = ({
     setSearchInput("");
     setSelectedIndex(0);
     setMode("search");
+    // The AI panel remounts on the next open and would send this again.
+    setAiAutoSendQuery("");
+    setAiAutoSendNonce(0);
     setOpenSearch(false);
   }, [setOpenSearch]);
 

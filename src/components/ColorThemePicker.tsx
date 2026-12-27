@@ -43,7 +43,15 @@ export default function ColorThemePicker({ withMode = false }: { withMode?: bool
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // current restored from localStorage in the useState initializer
+    // Only known in the browser, so both are set after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    try {
+      const saved = localStorage.getItem(COLOR_THEME_KEY);
+      if (saved && THEMES.some((t) => t.id === saved)) setCurrent(saved);
+    } catch {
+      /* storage unavailable: stay on default */
+    }
   }, []);
 
   useEffect(() => {
