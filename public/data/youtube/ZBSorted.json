@@ -93,13 +93,13 @@
       "views": 730
     },
     {
-      "title": "0xMert on privacy",
-      "video_id": "kVtf3IfqGlc",
-      "views": 723
-    },
-    {
       "title": "Conheça a P2P.me: Plataforma para comprar e vender USDC de forma anônima",
       "video_id": "9C9Tnc8dEGI",
+      "views": 726
+    },
+    {
+      "title": "0xMert on privacy",
+      "video_id": "kVtf3IfqGlc",
       "views": 723
     },
     {
@@ -435,7 +435,7 @@
     {
       "title": "Tutorial Shielded Zcash na Metamask",
       "video_id": "Et8d-rM7YXQ",
-      "views": 245
+      "views": 246
     },
     {
       "title": "Nas Trincheiras Web3",
@@ -2168,6 +2168,16 @@
       "views": 53
     },
     {
+      "title": "Zcash: De “Difícil Demais” a Uso Real, e a Shielded Pool Disparou",
+      "video_id": "HgYqJG0hMTU",
+      "views": 53
+    },
+    {
+      "title": "20 convidados do Zebra Talk em 2026: privacidade, educação e comunidade",
+      "video_id": "Rp-lRSXCZ2Y",
+      "views": 53
+    },
+    {
       "title": "Zoe - Privacidade nas transações financeiras e Zero knowledge proof na #Zcash.",
       "video_id": "Q0UKnHHzqQo",
       "views": 52
@@ -2205,11 +2215,6 @@
     {
       "title": "Liberdade, Soberania e Sustentabilidade com Shielded Labs",
       "video_id": "5S1oCleYy2s",
-      "views": 52
-    },
-    {
-      "title": "Zcash: De “Difícil Demais” a Uso Real, e a Shielded Pool Disparou",
-      "video_id": "HgYqJG0hMTU",
       "views": 52
     },
     {
@@ -2988,6 +2993,11 @@
       "views": 35
     },
     {
+      "title": "NU7, Tachyon e PIR na Vizor | Zec Insider",
+      "video_id": "tY--OxflKsM",
+      "views": 35
+    },
+    {
       "title": "Balaji Srinivasan: seu nome real entrega demais",
       "video_id": "2hYEq9lefVo",
       "views": 35
@@ -3045,11 +3055,6 @@
     {
       "title": "De Moeda dos Nerds a Ouro Digital: A Jornada do Bitcoin #ZEC #blockchain #direitohumano",
       "video_id": "KxTecHs0qWQ",
-      "views": 34
-    },
-    {
-      "title": "NU7, Tachyon e PIR na Vizor | Zec Insider",
-      "video_id": "tY--OxflKsM",
       "views": 34
     },
     {
@@ -3493,6 +3498,11 @@
       "views": 26
     },
     {
+      "title": "Por que a sua carteira da Zcash lê a blockchain inteira",
+      "video_id": "B5Jfk6sbt60",
+      "views": 26
+    },
+    {
       "title": "Zcash Brasil - Weekly Call - 3 Edição",
       "video_id": "OZm4aV8c4Bg",
       "views": 25
@@ -3618,11 +3628,6 @@
       "views": 24
     },
     {
-      "title": "Por que a sua carteira da Zcash lê a blockchain inteira",
-      "video_id": "B5Jfk6sbt60",
-      "views": 24
-    },
-    {
       "title": "SORTEIO Ledger - Realizado pela Zcash Brasil",
       "video_id": "JKa8qCr2vzk",
       "views": 23
@@ -3713,11 +3718,6 @@
       "views": 23
     },
     {
-      "title": "20 convidados do Zebra Talk em 2026: privacidade, educação e comunidade",
-      "video_id": "Rp-lRSXCZ2Y",
-      "views": 23
-    },
-    {
       "title": "Zcash - 7º aniversário l Call da Comunidade",
       "video_id": "qH0mCYCLQcE",
       "views": 22
@@ -3750,6 +3750,11 @@
     {
       "title": "Quem tem ZEC vota 55 propostas até 29/12",
       "video_id": "eziF_SM8MG8",
+      "views": 22
+    },
+    {
+      "title": "É ilegal minerar no Brasil? Fecoxa foi atrás",
+      "video_id": "5fXia8itiQ0",
       "views": 22
     },
     {
@@ -3835,11 +3840,6 @@
     {
       "title": "Você não está construindo um produto, está construindo liberdade",
       "video_id": "8DD4CvdvLIw",
-      "views": 21
-    },
-    {
-      "title": "É ilegal minerar no Brasil? Fecoxa foi atrás",
-      "video_id": "5fXia8itiQ0",
       "views": 21
     },
     {
@@ -3978,6 +3978,11 @@
       "views": 19
     },
     {
+      "title": "Victor Lacôrte: se o dinheiro não está disponível para mim, está para quem?",
+      "video_id": "1ycRQ6x-9W0",
+      "views": 19
+    },
+    {
       "title": "0xOucan: as lojas nunca vão saber que é uma hardware wallet",
       "video_id": "tayBKSVvQ7w",
       "views": 19
@@ -4010,11 +4015,6 @@
     {
       "title": "Zeugh: não existe servidor do BOAR, os dados são teus",
       "video_id": "PRwqGwTTHsw",
-      "views": 18
-    },
-    {
-      "title": "Victor Lacôrte: se o dinheiro não está disponível para mim, está para quem?",
-      "video_id": "1ycRQ6x-9W0",
       "views": 18
     },
     {
@@ -4130,6 +4130,11 @@
     {
       "title": "Consulta privada: o banco de dados responde sem saber a pergunta",
       "video_id": "RytqJhjdWHU",
+      "views": 16
+    },
+    {
+      "title": "Posso te pagar em Bitcoin?",
+      "video_id": "_mmvfLDfuCk",
       "views": 16
     },
     {
@@ -4465,11 +4470,6 @@
     {
       "title": "Liberdade de comunicação e censura.",
       "video_id": "4dQjR76I8o4",
-      "views": 7
-    },
-    {
-      "title": "Posso te pagar em Bitcoin?",
-      "video_id": "_mmvfLDfuCk",
       "views": 7
     },
     {
