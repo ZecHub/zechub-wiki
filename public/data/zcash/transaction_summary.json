@@ -31502,5 +31502,38 @@
     "ironwood_filter": 949,
     "transactions": 950,
     "transactions_filter": 950
+  },
+  {
+    "height": 3718656,
+    "sapling": 11,
+    "sapling_filter": 11,
+    "orchard": 16,
+    "orchard_filter": 16,
+    "ironwood": 1045,
+    "ironwood_filter": 1045,
+    "transactions": 1053,
+    "transactions_filter": 1053
+  },
+  {
+    "height": 3719808,
+    "sapling": 7,
+    "sapling_filter": 7,
+    "orchard": 1,
+    "orchard_filter": 1,
+    "ironwood": 828,
+    "ironwood_filter": 823,
+    "transactions": 830,
+    "transactions_filter": 825
+  },
+  {
+    "height": 3720960,
+    "sapling": 1,
+    "sapling_filter": 1,
+    "orchard": 7,
+    "orchard_filter": 7,
+    "ironwood": 1012,
+    "ironwood_filter": 1012,
+    "transactions": 1016,
+    "transactions_filter": 1016
   }
 ]
