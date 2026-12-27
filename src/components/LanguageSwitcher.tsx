@@ -153,7 +153,10 @@ export function LanguageSwitcher({ iconOnly = false }: { iconOnly?: boolean } = 
   const q = fold(query.trim());
   const sorted = useMemo(() => [...LANGUAGES].sort(byEnglishName), []);
   const results = q
-    ? sorted.filter((l) => fold(l.nativeLabel).includes(q) || fold(l.label).includes(q) || l.code === q)
+    ? sorted
+        .filter((l) => fold(l.nativeLabel).includes(q) || fold(l.label).includes(q) || l.code === q)
+        // Enter selects the first row. Keep name matches alphabetical after an exact code.
+        .sort((a, b) => Number(b.code === q) - Number(a.code === q))
     : null;
   const suggested = suggestedCodes
     .map((c) => LANGUAGES.find((l) => l.code === c))

@@ -204,6 +204,19 @@ describe("LanguageSwitcher", () => {
     expect(within(screen.getByRole("listbox")).getByText("No language found")).toBeInTheDocument();
   });
 
+  it("puts an exact code ahead of name matches and selects it on Enter", async () => {
+    const user = userEvent.setup();
+    renderPicker();
+    await user.click(trigger());
+
+    // "Japanese" also contains "es" and sorts before "Spanish".
+    await user.type(search(), "ES");
+    expect(optionCodes()).toEqual(["es", "ja"]);
+    await user.keyboard("{Enter}");
+
+    expect(mockReplace).toHaveBeenCalledWith("/dashboard", { locale: "es" });
+  });
+
   it("selects the first match with Enter in the search field", async () => {
     const user = userEvent.setup();
     renderPicker();
