@@ -4037,7 +4037,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ]),
         ul([
           [a("https://keyst.one", "Order and receive your Keystone 3 Pro"), txt(".")],
-          [b("Battery: "), txt("charge above 20% before updating.")],
+          [b("Battery: "), txt("charge to at least 40% before updating.")],
           [b("USB cable or microSD card: "), txt("the USB cable is included; a microSD card (under 1 TB) is bought separately.")],
           [b("Keystone website: "), txt("used for device verification and the firmware update.")],
           [b("Zodl app "), txt("installed on your phone.")],
@@ -4053,7 +4053,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
           [txt("Enter that code on the website to complete verification.")],
         ]),
         el("h3", { dataStep: "2" }, [txt("Update the firmware")]),
-        p(txt("Install the latest "), b("Cypherpunk"), txt(" firmware from the "), a("https://keyst.one/firmware", "Keystone firmware page"), txt(". Keep the battery above 20% and choose one method.")),
+        p(txt("Install the latest "), b("Cypherpunk"), txt(" firmware from the "), a("https://keyst.one/firmware", "Keystone firmware page"), txt(". Keep the battery at 40% or more and choose one method.")),
+        el("guidecallout", { title: "NU8 needs firmware 4.0.6 or later" }, [
+          p(txt("Zcash's NU8 upgrade went live on 17 December 2026. "), a("https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/4.0.6", "Firmware 4.0.6"), txt(" (22 December 2026) is the first Keystone release that supports it, and ZEC payments signed with older firmware fail. If you set up your Keystone earlier, update it before your next send.")),
+          p(txt("If your firmware is below 3.9.9, install the intermediate version that "), a("https://guide.keyst.one/docs/firmware-update", "Keystone's update guide"), txt(" gives for it first, then the latest version.")),
+        ]),
         el("h4", {}, [txt("Update with a microSD card")]),
         ol([
           [txt("Format the card as FAT32 on your computer.")],
