@@ -56,7 +56,7 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
   const itemFallback = filterInfo.itemFallback ?? fallbackItemDescription;
 
   const [openInfo, setOpenInfo] = useState<OpenFilterInfo | null>(null);
-  const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
+  const [toggledCategories, setToggledCategories] = useState<Record<string, boolean>>({});
   const infoButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lastOpenKey = useRef<string | null>(null);
 
@@ -83,14 +83,13 @@ const FilterToggle: React.FC<FilterToggleProps> = ({
   );
 
   const isCategoryOpen = (category: string) =>
-    openCategories.has(category) || activeCategories.has(category);
+    toggledCategories[category] ?? activeCategories.has(category);
 
   const toggleCategory = (category: string) => {
-    setOpenCategories((prev) => {
-      const next = new Set(prev);
-      if (next.has(category)) next.delete(category);
-      else next.add(category);
-      return next;
+    const hasActive = activeCategories.has(category);
+    setToggledCategories((prev) => {
+      const currentlyOpen = prev[category] ?? hasActive;
+      return { ...prev, [category]: !currentlyOpen };
     });
   };
 

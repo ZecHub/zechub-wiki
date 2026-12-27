@@ -64,6 +64,7 @@ describe("FilterToggle info dialog", () => {
     );
     await waitFor(() => expect(info).toHaveFocus());
 
+    await user.click(screen.getByRole("button", { name: "Features" }));
     await user.click(
       screen.getByRole("checkbox", { name: "Automatic Shielding" }),
     );
@@ -103,6 +104,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await user.click(screen.getByRole("button", { name: "Features" }));
     const info = screen.getByRole("button", {
       name: "About Automatic Shielding",
     });
@@ -136,6 +138,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await user.click(screen.getByRole("button", { name: "Pools" }));
     await user.click(
       screen.getByRole("button", { name: "About Orchard" }),
     );
@@ -176,6 +179,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await user.click(screen.getByRole("button", { name: "Pools" }));
     await user.click(screen.getByRole("button", { name: "About Orchard" }));
 
     const dialog = await screen.findByRole("dialog", { name: "About Orchard" });
@@ -204,6 +208,7 @@ describe("FilterToggle info dialog", () => {
       screen.getByRole("button", { name: "Acerca del filtro Features" }),
     ).toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: "Pools" }));
     await user.click(
       screen.getByRole("button", { name: "Acerca de Orchard" }),
     );
@@ -326,5 +331,70 @@ describe("FilterToggle info dialog", () => {
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
+  });
+  it("allows collapsing and re-expanding a category that has active filters", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <FilterToggle
+        filters={filters}
+        activeFilters={["Pools:Orchard"]}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+
+    const poolsHeader = screen.getByRole("button", { name: /^Pools/ });
+    expect(poolsHeader).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("checkbox", { name: "Orchard" })).toBeChecked();
+
+    await user.click(poolsHeader);
+    expect(poolsHeader).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("checkbox", { name: "Orchard" })).not.toBeInTheDocument();
+    expect(poolsHeader.querySelector(".wl-active-count")).toHaveTextContent("1");
+
+    await user.click(poolsHeader);
+    expect(poolsHeader).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("checkbox", { name: "Orchard" })).toBeChecked();
+  });
+
+  it("keeps a manually opened category open after its last active filter is cleared", async () => {
+    const user = userEvent.setup();
+
+    const { rerender } = render(
+      <FilterToggle
+        filters={filters}
+        activeFilters={[]}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+
+    const featuresHeader = screen.getByRole("button", { name: "Features" });
+    await user.click(featuresHeader);
+    expect(featuresHeader).toHaveAttribute("aria-expanded", "true");
+
+    rerender(
+      <FilterToggle
+        filters={filters}
+        activeFilters={["Features:Automatic Shielding"]}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+    expect(featuresHeader).toHaveAttribute("aria-expanded", "true");
+
+    rerender(
+      <FilterToggle
+        filters={filters}
+        activeFilters={[]}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+    expect(featuresHeader).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("checkbox", { name: "Automatic Shielding" }),
+    ).toBeInTheDocument();
   });
 });
