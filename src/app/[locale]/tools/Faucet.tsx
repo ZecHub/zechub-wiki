@@ -13,6 +13,19 @@ function message(body: any, fallback: string) {
   return typeof value === "string" ? value : fallback;
 }
 
+/**
+ * Bech32/Bech32m addresses (Sapling, Unified, TEX) are valid in all-uppercase
+ * form, and the WASM decoder accepts it. Base58 transparent addresses are
+ * case-sensitive, so only an all-uppercase Bech32 address is folded to
+ * lowercase before the network is detected and the claim is sent.
+ */
+const UPPERCASE_BECH32_TESTNET = /^(ZTESTSAPLING1|UTEST1|TEXTEST1)[02-9AC-HJ-NP-Z]+$/;
+
+export function normalizeTestnetAddress(address: string): string {
+  const value = address.trim();
+  return UPPERCASE_BECH32_TESTNET.test(value) ? value.toLowerCase() : value;
+}
+
 function status(body: any): "pending" | "confirmed" | "failed" {
   const value = String(body?.status ?? body?.claim?.status ?? body?.data?.status ?? "pending").toLowerCase();
   return success.has(value) ? "confirmed" : failure.has(value) ? "failed" : "pending";
@@ -55,7 +68,7 @@ export default function Faucet() {
 
   async function claim(event: FormEvent) {
     event.preventDefault();
-    const value = address.trim();
+    const value = normalizeTestnetAddress(address);
     setNotice(null);
     setRequestId(null);
     const validate = wasmMmoduleRef.current?.is_valid_zcash_address;
