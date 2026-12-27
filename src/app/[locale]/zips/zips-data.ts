@@ -19,6 +19,16 @@ export const STATUS_ORDER: ZipStatus[] = [
 
 export const LIFECYCLE: ZipStatus[] = ["Reserved", "Draft", "Proposed", "Final"];
 
+/**
+ * The steps shown for a ZIP. In ZIP 0, Active and Final are separate end points:
+ * an Active ZIP does not go on to Final.
+ */
+export function lifecycleFor(status: ZipStatus): ZipStatus[] {
+  return status === "Active"
+    ? ["Reserved", "Draft", "Proposed", "Active"]
+    : LIFECYCLE;
+}
+
 export function fmtZipNum(n: number): string {
   if (n < 1000) return String(n).padStart(4, "0");
   return String(n);

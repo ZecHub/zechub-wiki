@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  LIFECYCLE,
+  lifecycleFor,
   STATUS_ORDER,
   fmtZipNum,
   zipGithubUrl,
@@ -714,7 +714,8 @@ function Drawer({
     );
   }
 
-  const cur = LIFECYCLE.indexOf(zip.status);
+  const lifecycle = lifecycleFor(zip.status);
+  const cur = lifecycle.indexOf(zip.status);
   const isTerminal = zip.status === "Withdrawn" || zip.status === "Obsolete";
 
   return (
@@ -814,7 +815,7 @@ function Drawer({
                   </div>
                 </div>
               ) : (
-                LIFECYCLE.map((s, i) => {
+                lifecycle.map((s, i) => {
                   const done = i < cur;
                   const current = i === cur;
                   return (

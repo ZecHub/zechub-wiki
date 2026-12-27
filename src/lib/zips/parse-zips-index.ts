@@ -1,16 +1,7 @@
 
 import * as cheerio from "cheerio";
-import type { Zip, ZipStatus } from "@/app/[locale]/zips/types";
-
-const STATUS_KEYWORDS: ZipStatus[] = [
-  "Final",
-  "Active",
-  "Proposed",
-  "Draft",
-  "Reserved",
-  "Withdrawn",
-  "Obsolete",
-];
+import type { Zip } from "@/app/[locale]/zips/types";
+import { pickCurrentStatus } from "./pick-current-status";
 
 export function parseZipsIndex(html: string): Zip[] {
   const $ = cheerio.load(html);
@@ -36,7 +27,7 @@ export function parseZipsIndex(html: string): Zip[] {
       $(cells[1]).find("a").first().text().trim() ||
       $(cells[1]).text().trim();
 
-    const status = pickLatestStatus($(cells[2]).text());
+    const status = pickCurrentStatus($(cells[2]).text());
 
     zips.set(num, {
       num,
@@ -48,24 +39,6 @@ export function parseZipsIndex(html: string): Zip[] {
   });
 
   return [...zips.values()].sort((a, b) => b.num - a.num);
-}
-
-/**
- * Status cells can carry multi-revision strings like
- *   "[Revision 0: Canopy, Revision 1: NU6] Final, [Revision 2: NU6.1] Proposed"
- * The current status is the LAST keyword to appear.
- */
-function pickLatestStatus(cell: string): ZipStatus {
-  let status: ZipStatus = "Draft";
-  let lastIdx = -1;
-  for (const s of STATUS_KEYWORDS) {
-    const idx = cell.lastIndexOf(s);
-    if (idx > lastIdx) {
-      lastIdx = idx;
-      status = s;
-    }
-  }
-  return status;
 }
 
 /**
