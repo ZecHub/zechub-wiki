@@ -27,6 +27,16 @@ describe("examples", () => {
     expect(r.kind === "result" && r.risk).toBe("low");
   });
 
+  it("does not show an amount as common when only older deposits match it", () => {
+    const common = 299_985_000;
+    // Ten deposits have this amount. One fits it plus a fee, and is too old to matter in this crowd.
+    const events = [...Array.from({ length: 10 }, (_, i) => ev(common, 2 + i * 5)), ev(common + 15_000, 24 * 8)];
+    const r = checkWithdrawal(BigInt(common), NOW, events);
+    expect(r).toMatchObject({ risk: "low", onlyOlder: true });
+    expect(pickCommonExample(new ShieldIndex(events), NOW, () => 0)).toBeNull();
+    expect(pickCommonExample(new ShieldIndex([...crowd, ...events]), NOW, () => 0.99)).toBe(99_985_000);
+  });
+
   it("returns null when nothing qualifies", () => {
     const empty = new ShieldIndex([]);
     expect(pickRiskyExample(empty, NOW)).toBeNull();

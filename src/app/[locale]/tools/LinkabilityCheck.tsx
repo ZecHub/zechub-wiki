@@ -30,6 +30,7 @@ const POOL: Record<string, string> = { sprout: "Sprout", sapling: "Sapling", orc
 type Data = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; index: ShieldIndex; generatedAt: string };
 
 function verdict(r: Extract<CheckResult, { kind: "result" }>): string {
+  if (r.onlyOlder) return "Only older deposits match this amount.";
   if (r.anonymitySet === 0) return "No recent deposit matches this amount.";
   if (r.risk === "high") return "This withdrawal may be linkable to a recent deposit.";
   if (r.risk === "medium") return "This withdrawal may be linkable, though the link is weaker.";
@@ -225,8 +226,9 @@ function Tip({ icon: Icon, children }: { icon: typeof Hourglass; children: React
 function Result({ result }: { result: Extract<CheckResult, { kind: "result" }> }) {
   const style = RISK[result.risk];
   const Icon = style.icon;
-  const { wait, commonAmounts, split } = result.suggestions;
+  const { leaveZat, wait, commonAmounts, split } = result.suggestions;
   const firstBetter = wait?.find((w) => w.risk !== result.risk);
+  const firstLow = wait?.find((w) => w.risk === "low");
   const newest = result.matches[0];
   return (
     <>
@@ -244,8 +246,8 @@ function Result({ result }: { result: Extract<CheckResult, { kind: "result" }> }
 
       <div className="grid grid-cols-1 gap-2 imd:grid-cols-3">
         <Stat label="Matching" value={result.anonymitySet.toLocaleString("en-US")} />
-        <Stat label="Exact amount" value={result.exactCount.toLocaleString("en-US")} />
-        <Stat label="Newest" value={newest ? `${describeAge(newest.ageMs)} ago` : "none"} />
+        <Stat label="Close, but no match" value={result.similar.toLocaleString("en-US")} />
+        <Stat label="Newest match" value={newest ? `${describeAge(newest.ageMs)} ago` : "none"} />
       </div>
 
       <ul className="space-y-1 text-sm leading-relaxed text-zinc-600 dark:text-[#c5d0dc]">
@@ -254,25 +256,31 @@ function Result({ result }: { result: Extract<CheckResult, { kind: "result" }> }
         ))}
       </ul>
 
-      {(firstBetter || commonAmounts || split) && (
+      {leaveZat && (
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F4B728]">To blend in</div>
           <ul className="mt-2.5 space-y-2.5 text-sm text-zinc-600 dark:text-[#c5d0dc]">
-            {firstBetter && (
-              <Tip icon={Hourglass}>
-                Wait {firstBetter.afterDays} day{firstBetter.afterDays === 1 ? "" : "s"}: the risk drops to {RISK[firstBetter.risk].label.toLowerCase()}.
-              </Tip>
-            )}
+            <Tip icon={Lock}>
+              Don&apos;t take out the exact amount you put in. Leave at least{" "}
+              <span className="font-mono font-semibold text-zinc-900 dark:text-white">{formatZec(leaveZat)} ZEC</span> shielded, so that the two amounts
+              don&apos;t match.
+            </Tip>
             {commonAmounts?.slice(0, 2).map((c) => (
               <Tip key={c.amountZat} icon={Coins}>
-                Withdraw <span className="font-mono font-semibold text-zinc-900 dark:text-white">{formatZec(c.amountZat)} ZEC</span> instead. It blends in with{" "}
-                {c.anonymitySet.toLocaleString("en-US")} recent deposits; leave the rest shielded.
+                For example, withdraw <span className="font-mono font-semibold text-zinc-900 dark:text-white">{formatZec(c.amountZat)} ZEC</span>. It blends in
+                with {c.anonymitySet.toLocaleString("en-US")} recent deposits, and no single one stands out.
               </Tip>
             ))}
             {split && (
               <Tip icon={Split}>
                 Split it into <span className="font-mono font-semibold text-zinc-900 dark:text-white">{split.map((s) => formatZec(s.amountZat)).join(" + ")} ZEC</span>, each part
                 blending in.
+              </Tip>
+            )}
+            {firstBetter && (
+              <Tip icon={Hourglass}>
+                Wait at least {firstBetter.afterDays} day{firstBetter.afterDays === 1 ? "" : "s"}: the risk drops to {firstBetter.risk}.
+                {firstLow && firstLow !== firstBetter ? ` After ${firstLow.afterDays} days it is low.` : ""}
               </Tip>
             )}
           </ul>
