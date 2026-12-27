@@ -33,6 +33,14 @@ function cached(body: unknown, status = 200) {
   });
 }
 
+// An upstream failure degrades to the same empty array as "no commits", but
+// it must not be cached like one: s-maxage=3600 plus a day of
+// stale-while-revalidate would pin every chart's "last updated" to N/A long
+// after a transient GitHub 403/429 has cleared.
+function uncachedEmpty() {
+  return NextResponse.json([], { headers: { "Cache-Control": "no-store" } });
+}
+
 export async function GET(req: NextRequest) {
   const path = req.nextUrl.searchParams.get("path");
   if (!path || !ALLOWED_PATHS.has(path)) {
@@ -51,13 +59,17 @@ export async function GET(req: NextRequest) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
-    const upstream = await fetch(url, { headers, next: { revalidate: 3600 } });
+    const upstream = await fetch(url, {
+      headers,
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!upstream.ok) {
       // Degrade gracefully: an empty array makes getLastUpdatedDate return "N/A".
-      return cached([]);
+      return uncachedEmpty();
     }
     return cached(await upstream.json());
   } catch {
-    return cached([]);
+    return uncachedEmpty();
   }
 }
