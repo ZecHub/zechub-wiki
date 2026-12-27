@@ -120,11 +120,10 @@ export const MigrationFlow = () => {
   const selectMode = useCallback((next: MigrationMode) => {
     setMode(next);
     setRunId((id) => id + 1);
+    setNotes(buildNotes(next));
   }, []);
 
-  useEffect(() => {
-    setNotes(buildNotes(mode));
-  }, [mode, runId]);
+  // notes rebuilt in selectMode
 
   const allMigrated = notes.every((note) => note.phase === "ironwood");
 

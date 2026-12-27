@@ -16,7 +16,7 @@ function useCountUp(target: number, active: boolean, ms = 1400) {
     if (!active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       from.current = target;
-      setValue(target);
+      queueMicrotask(() => setValue(target));
       return;
     }
     const start = performance.now();

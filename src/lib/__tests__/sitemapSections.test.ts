@@ -6,7 +6,7 @@ import {
   type SiteLinkSection,
 } from "@/constants/siteLinks";
 import { buildSitemapSections } from "@/lib/sitemapSections";
-import { keyToWikiPath } from "@/lib/wikiPaths";
+import { isHiddenContentPath, keyToWikiPath } from "@/lib/wikiPaths";
 
 // The icon is a React component; these tests only care about routes and
 // labels, so a stub keeps the fixtures readable.
@@ -92,7 +92,10 @@ describe("buildSitemapSections", () => {
     const rendered = new Set(hrefs(sections).map((href) => href.toLowerCase()));
 
     for (const key of Object.keys(realManifest)) {
-      expect(rendered).toContain(keyToWikiPath(key));
+      const route = keyToWikiPath(key);
+      // archive/ and tutorials/ pages 404 by design, so they must not be listed.
+      if (isHiddenContentPath(route)) expect(rendered).not.toContain(route);
+      else expect(rendered).toContain(route);
     }
     expect(sections.map((section) => section.title)).toContain(
       "Brand New Category",

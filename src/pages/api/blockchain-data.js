@@ -1,23 +1,19 @@
 // Same-origin proxy for Zcash on-chain data (Dashboard "Zcash Metrics" + Halving
 // meter): block height, circulating supply, and shielded-pool value.
 //
-// Source: Cipherscan, now ZecBlock (keyless). The browser only ever talks to this origin.
+// Source: ZecBlock v1 (keyless). The browser only ever talks to this origin.
 // Blockchair (previously used here, with a now-expired hardcoded key) is gone.
 // Market price / market cap are NOT here — they come from /api/prices/simple.
 //
-// Rate-limit protection is layered so Cipherscan is hit ~once/min regardless of
+// Each ZecBlock endpoint is fetched about once per minute per warm instance despite
 // traffic OR cache-busting query strings:
 //   1. Vercel CDN edge cache (s-maxage) handles the common no-param case.
-//   2. A process-local last-good memo bounds a warm instance to ~1 upstream
-//      call/min even when `?x=<random>` bypasses the CDN, and an in-flight
-//      promise coalesces concurrent misses into a single upstream call.
+//   2. A process-local memo survives CDN misses. Concurrent requests share
+//      one in-flight refresh of both endpoints.
 // A malformed 200 (renamed/missing fields) is rejected, never cached, so the
 // memo can only ever hold a validated snapshot; last-good is served on outage
 // up to MEMO_MAX_STALE_MS, after which the route reports unavailable (503).
-const CIPHERSCAN = "https://api.mainnet.cipherscan.app/api/blockchain-info";
-// Same API (ZecBlock, formerly Cipherscan): 24h transaction count. Optional:
-// if it fails or looks wrong, the card shows N/A and the rest still loads.
-const CIPHERSCAN_STATS = "https://api.mainnet.cipherscan.app/api/network/stats";
+const NETWORK = "https://api.zecblock.com/v1/network";
 const CACHE = "public, s-maxage=60, stale-while-revalidate=300";
 const MEMO_TTL_MS = 60_000;
 const MEMO_MAX_STALE_MS = 15 * 60_000;
@@ -31,7 +27,8 @@ let memo = { at: 0, body: null };
 let inflight = null;
 
 function toZat(v) {
-  const n = v != null ? Number(v) : NaN;
+  // Accept integer zatoshis as numbers or decimal strings, never rounded ZEC.
+  const n = typeof v === "string" && /^\d+$/.test(v) ? Number(v) : v;
   return Number.isSafeInteger(n) && n >= 0 ? n : null;
 }
 
@@ -39,13 +36,12 @@ function toZat(v) {
 // Returns null on any failure or implausible value instead of throwing.
 async function fetchTx24h() {
   try {
-    const r = await fetch(CIPHERSCAN_STATS, {
+    const r = await fetch(`${NETWORK}/stats`, {
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) return null;
-    const n = (await r.json())?.blockchain?.tx24h;
-    // ~1,150 blocks a day means at least that many coinbase transactions.
+    const n = (await r.json())?.data?.blockchain?.tx24h;
     return Number.isSafeInteger(n) && n >= 500 && n < 10_000_000 ? n : null;
   } catch {
     return null;
@@ -54,23 +50,23 @@ async function fetchTx24h() {
 
 async function fetchChain() {
   const txPromise = fetchTx24h();
-  const chainRes = await fetch(CIPHERSCAN, {
+  const chainRes = await fetch(`${NETWORK}/blockchain-info`, {
     headers: { accept: "application/json" },
     signal: AbortSignal.timeout(8000),
   });
-  if (!chainRes.ok) throw new Error(`Cipherscan upstream ${chainRes.status}`);
-  const chain = await chainRes.json();
+  if (!chainRes.ok) throw new Error(`ZecBlock upstream ${chainRes.status}`);
+  const chain = (await chainRes.json())?.data;
 
   // Validate the semantic contract; throw on any violation so a malformed 200
   // runs the stale/503 path instead of becoming a cached all-null payload.
   const blocks = chain?.blocks;
-  if (typeof blocks !== "number" || !Number.isFinite(blocks) || blocks < 0) {
-    throw new Error("Cipherscan: invalid block height");
+  if (!Number.isSafeInteger(blocks) || blocks < 0) {
+    throw new Error("ZecBlock: invalid block height");
   }
   const supplyZat = toZat(chain?.chainSupply?.chainValueZat);
-  if (supplyZat == null) throw new Error("Cipherscan: invalid chainSupply");
+  if (supplyZat == null) throw new Error("ZecBlock: invalid chainSupply");
   if (!Array.isArray(chain?.valuePools)) {
-    throw new Error("Cipherscan: valuePools not an array");
+    throw new Error("ZecBlock: valuePools not an array");
   }
 
   const seen = new Set();
@@ -78,11 +74,11 @@ async function fetchChain() {
   for (const p of chain.valuePools) {
     const id = p?.id;
     if (typeof id !== "string") continue;
-    if (seen.has(id)) throw new Error(`Cipherscan: duplicate pool ${id}`);
+    if (seen.has(id)) throw new Error(`ZecBlock: duplicate pool ${id}`);
     seen.add(id);
     if (SHIELDED_POOLS.has(id)) {
       const z = toZat(p.chainValueZat);
-      if (z == null) throw new Error(`Cipherscan: invalid ${id} pool value`);
+      if (z == null) throw new Error(`ZecBlock: invalid ${id} pool value`);
       shieldedZat += z;
     } else if (!KNOWN_NON_SHIELDED.has(id)) {
       // A pool we don't classify yet — surface it, don't guess its privacy.
@@ -90,7 +86,7 @@ async function fetchChain() {
     }
   }
   if (!Number.isSafeInteger(shieldedZat) || shieldedZat > supplyZat) {
-    throw new Error("Cipherscan: shielded sum out of range");
+    throw new Error("ZecBlock: shielded sum out of range");
   }
 
   return {
@@ -127,7 +123,7 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", CACHE);
     return res.status(200).json(body);
   } catch (error) {
-    console.error("Error fetching Cipherscan blockchain data:", error);
+    console.error("Error fetching ZecBlock blockchain data:", error);
     // Serve last-good only while it isn't too stale, so a long outage doesn't
     // present arbitrarily old chain values as if current.
     if (memo.body && Date.now() - memo.at < MEMO_MAX_STALE_MS) {

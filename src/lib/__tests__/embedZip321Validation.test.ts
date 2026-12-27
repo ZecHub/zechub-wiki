@@ -50,7 +50,7 @@ function loadEmbedZip321Helpers() {
     throw new Error("Could not locate ZIP-321 validation markers in embed script");
   }
   const vendoredSource = source.slice(start, end);
-  // eslint-disable-next-line no-new-func
+   
   const factory = new Function(
     `${vendoredSource}\nreturn { formatZip321Amount, encodeZip321MemoLocal, isTransparentZcashAddress, isQrCapacityError };`,
   );

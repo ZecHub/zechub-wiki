@@ -44,6 +44,15 @@ const TOOLS: CrosslinkTool[] = [
     url: "https://ctaz.cash/",
   },
   {
+    group: "Watch",
+    kind: "hosted",
+    title: "Crosslink Scan",
+    description:
+      "Network explorer for the Crosslink dual-chain (PoW + BFT). Latest blocks, finality status, active stake, mining power, supply, and BFT signature details. No node required.",
+    note: "Independent community explorer.",
+    url: "https://crosslinkscan.org/",
+  },
+  {
     group: "Run locally",
     kind: "local",
     title: "zcash-explorer",

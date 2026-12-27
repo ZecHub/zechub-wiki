@@ -1,6 +1,5 @@
 "use client";
 
-import { QRCodeSVG } from "qrcode.react";
 import {
   useCallback,
   useDeferredValue,
@@ -9,29 +8,22 @@ import {
   useRef,
   useState,
 } from "react";
-import { detectZcashNetwork, type ZcashNetwork } from "./helper";
+import { useSearchParams } from "next/navigation";
+import { detectZcashNetwork, type ZcashNetwork, validateZcashAddress } from "./helper";
 import { useWasm } from "./hooks/useWasm";
 import WasmInitStatus from "./WasmInitStatus";
+import GetPaid from "./GetPaid";
+import PaymentQRCode from "./PaymentQRCode";
 import {
   buildZip321Uri,
   formatZecAmount,
+  closedPoolNote,
   isShieldedAddress,
   isTransparentAddress,
   validateZip321Payment,
   MAX_MEMO_BYTES,
 } from "@/lib/zip321";
 
-function QRCode({ value, size = 176 }: { value: string; size?: number }) {
-  return (
-    <QRCodeSVG
-      value={value}
-      size={size}
-      bgColor="#ffffff"
-      fgColor="#151e29"
-      level="M"
-    />
-  );
-}
 const INPUT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
   "focus:border-brand focus:ring-2 focus:ring-brand/15",
@@ -74,6 +66,10 @@ const Validation = {
 };
 
 export default function PaymentRequestBuilder() {
+  const searchParams = useSearchParams();
+  const [mode, setMode] = useState<"advanced" | "get-paid">(() =>
+    searchParams?.get("tool") === "get-paid" ? "get-paid" : "advanced",
+  );
   const [copied, setCopied] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -89,7 +85,7 @@ export default function PaymentRequestBuilder() {
     },
   ]);
 
-  const { wasmError, wasmMmoduleRef, wasmReady } = useWasm();
+  const { wasmError, wasmModule, wasmMmoduleRef, wasmReady } = useWasm();
 
   const [loading, setLoading] = useState(false);
   const [validation, setValidation] = useState<ValidationState>({
@@ -108,23 +104,9 @@ export default function PaymentRequestBuilder() {
       setLoading(true);
       try {
         const mod = wasmMmoduleRef.current;
-
-        const validateAddress =
-          mod.isZcashAddressValid ?? mod.is_valid_zcash_address;
-        const typeFn = mod.getZcashAddressType ?? mod.get_zcash_address_type;
-
-        if (!validateAddress) {
-          return Validation.invalid("WASM validation functions missing");
-        }
-
-        if (!validateAddress(addr)) {
-          return Validation.invalid("Not a valid Zcash address");
-        }
-
-        return Validation.valid(
-          typeFn ? typeFn(addr) : undefined,
-          detectZcashNetwork(addr),
-        );
+        const result = validateZcashAddress(addr, mod);
+        if (!result.valid) return Validation.invalid(result.error ?? "Validation failed");
+        return Validation.valid(result.addressType, detectZcashNetwork(addr));
       } catch (err: unknown) {
         return Validation.invalid(
           err instanceof Error ? err.message : "Validation failed",
@@ -264,10 +246,43 @@ export default function PaymentRequestBuilder() {
 
   return (
     <div className="w-full space-y-4">
+      <div
+        role="group"
+        aria-label="Payment request mode"
+        className="inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-[#243040] dark:bg-[#0f1720]"
+      >
+        {(
+          [
+            ["advanced", "Advanced"],
+            ["get-paid", "Get Paid"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            onClick={() => setMode(id)}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              mode === id
+                ? "bg-zinc-900 text-white dark:bg-[#e8edf3] dark:text-zinc-900"
+                : "text-zinc-500 hover:text-zinc-800 dark:text-[#7a8a9e] dark:hover:text-[#e8edf3]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {mode === "get-paid" ? (
+        <GetPaid
+          wasmError={wasmError}
+          wasmModule={wasmModule}
+          wasmReady={wasmReady}
+        />
+      ) : (
       <div className="space-y-6">
         {payments.map((p, i) => {
-          // ensure refs array length
-          if (!itemRefs.current[i]) itemRefs.current[i] = null as any;
+          // refs array is sized in an effect
           const isActive = i === activeIndex;
           const v = p.validation;
 
@@ -326,7 +341,7 @@ export default function PaymentRequestBuilder() {
                       onChange={(e) =>
                         updatePayment(i, "address", e.target.value)
                       }
-                      placeholder="t1..., zs1..., u1..., utest..., or tm... address"
+                      placeholder="u1..., utest..., t1..., or tm... address"
                       className={INPUT_CLASS}
                     />
                     {p.validation.status === "valid" && p.address && (
@@ -336,6 +351,15 @@ export default function PaymentRequestBuilder() {
                           : p.address.startsWith("t")
                             ? "◇ Transparent address"
                             : ""}
+                      </p>
+                    )}
+
+                    {p.validation.status === "valid" && closedPoolNote(p.address) && (
+                      <p
+                        role="note"
+                        className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-[13px] text-amber-700 dark:text-amber-300"
+                      >
+                        {closedPoolNote(p.address)}
                       </p>
                     )}
 
@@ -510,7 +534,7 @@ export default function PaymentRequestBuilder() {
         {deferredURI && (
           <div className="flex justify-center pt-1">
             <div className="p-4 bg-white rounded-2xl shadow-xl shadow-black/10 dark:shadow-brand/5 border border-zinc-100 dark:border-[#243040]">
-              <QRCode value={deferredURI} />
+              <PaymentQRCode value={deferredURI} />
             </div>
           </div>
         )}
@@ -534,6 +558,7 @@ export default function PaymentRequestBuilder() {
 
         <WasmInitStatus wasmReady={wasmReady} />
       </div>
+      )}
     </div>
   );
 }

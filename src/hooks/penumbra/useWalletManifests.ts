@@ -23,7 +23,7 @@ export const useWalletManifests = () => {
   };
 
   useEffect(() => {
-    loadManifests();
+    queueMicrotask(() => loadManifests());
   }, []);
 
   return { manifest, loading };

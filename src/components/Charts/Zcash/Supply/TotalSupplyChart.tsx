@@ -23,7 +23,7 @@ type TotalSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function TotalSupplyChart(props: TotalSupplyChartProps) {
+export default function TotalSupplyChart({ chartRef, ...props }: TotalSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [totalSupplyData, setTotalSupplyData] = useState<totalSupply[]>([]);
@@ -125,7 +125,7 @@ export default function TotalSupplyChart(props: TotalSupplyChartProps) {
         </div>
       </ChartHeader>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={filteredData}>
           <defs>
             <linearGradient id="totalSupplyGradient" x1="0" y1="0" x2="0" y2="1">

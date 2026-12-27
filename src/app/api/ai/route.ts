@@ -4,8 +4,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { CHAT_MODEL, getOpenAIClient, hasOpenAIApiKey } from "@/lib/ai/openai";
 import { searchDocs } from "@/lib/ai/vectorSearch";
-import { checkRateLimit } from "@/lib/ai/rateLimit";
+import { rateLimit, tryConsumeDailyBudget } from "@/lib/rateLimit";
+import { readBoundedJsonBody } from "@/lib/apiRequestGuards";
 import type { ChatMessage, RetrievedDocChunk } from "@/lib/ai/types";
+
+// Per-caller request limit (first line of defence; durable across instances).
+const RATE_LIMIT_PER_MIN = 20;
+// Hard global cap on paid model calls per UTC day. Bounds worst-case OpenAI spend
+// even when a caller spoofs X-Forwarded-For to dodge the per-caller limit above.
+const AI_DAILY_MODEL_CALL_BUDGET = Number(process.env.AI_DAILY_MODEL_CALL_BUDGET) || 2000;
 
 // Block Zcash private keys, seed phrases, and addresses from reaching OpenAI.
 const SENSITIVE_PATTERNS: { pattern: RegExp; label: string }[] = [
@@ -40,6 +47,8 @@ const RequestSchema = z.object({
 });
 
 const REQUEST_TIMEOUT_MS = 60_000;
+const MAX_OUTPUT_TOKENS = 800;
+const MAX_HISTORY_CHARS = 6_000;
 
 const SYSTEM_PROMPT_WITH_DOCS = `You are the ZecHub AI assistant — an expert on Zcash and the ZecHub wiki.
 Answer the user's question using ONLY the documentation sections provided below.
@@ -52,6 +61,10 @@ After your answer, output exactly this block (replace the placeholder with the a
 const SYSTEM_PROMPT_FALLBACK = `You are the ZecHub AI assistant — a knowledgeable assistant about Zcash, ZecHub, and the broader Zcash ecosystem.
 The documentation search did not return results for this question, so answer from your general knowledge about Zcash and ZecHub.
 Be accurate and helpful. Remind the user at the end of your answer that for the most up-to-date details they can visit zechub.wiki.`;
+
+const AI_BUDGET_EXCEEDED_ANSWER =
+  "The ZecHub AI assistant has reached its usage limit for today and is temporarily unavailable.\n\n" +
+  "Please try again later, or browse the full documentation at [zechub.wiki](https://zechub.wiki).";
 
 const OUT_OF_SCOPE_ANSWER =
   "I'm ZecHub AI, specialized in answering questions about the **ZecHub wiki** and the **Zcash ecosystem** — topics like shielded transactions, ZEC, wallets, privacy features, the ZecHub DAO, and community resources.\n\n" +
@@ -130,7 +143,11 @@ function buildSourceLinks(chunks: RetrievedDocChunk[]): string {
 
 export async function POST(req: NextRequest) {
   const ip = getCallerIp(req);
-  const { allowed, retryAfterMs } = checkRateLimit(ip);
+  const { allowed, retryAfterMs } = await rateLimit({
+    key: `ai:${ip}`,
+    limit: RATE_LIMIT_PER_MIN,
+    windowSeconds: 60,
+  });
   if (!allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please slow down." },
@@ -138,12 +155,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  const bodyResult = await readBoundedJsonBody(req);
+  if (!bodyResult.ok) {
+    return NextResponse.json({ error: bodyResult.error }, { status: bodyResult.status });
   }
+  const body: unknown = bodyResult.body;
 
   const parsed = RequestSchema.safeParse(body);
   if (!parsed.success) {
@@ -175,8 +191,28 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // history is forwarded to OpenAI as well, so scan it like message and keep only
+  // the most recent turns within a size budget.
+  const trimmedHistory: typeof history = [];
+  let historyChars = 0;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const turn = history[i];
+    const sensitiveTurn = containsSensitiveData(turn.content);
+    if (sensitiveTurn) {
+      return NextResponse.json(
+        {
+          error: `Your conversation history appears to contain a ${sensitiveTurn}. Please remove it and try again.`,
+        },
+        { status: 400 }
+      );
+    }
+    historyChars += turn.content.length;
+    if (historyChars > MAX_HISTORY_CHARS) break;
+    trimmedHistory.unshift(turn);
+  }
+
   const requestStart = Date.now();
-  console.log(`[/api/ai] → request | page=${pageUrl ?? "none"} | historyTurns=${history.length}`);
+  console.log(`[/api/ai] → request | page=${pageUrl ?? "none"} | historyTurns=${trimmedHistory.length}`);
 
   try {
     const answer = await withTimeout(
@@ -209,19 +245,41 @@ export async function POST(req: NextRequest) {
         const messages: { role: "system" | "user" | "assistant"; content: string }[] = [
           { role: "system", content: systemPrompt },
           { role: "user", content: contextInjection },
-          ...history.map((h: ChatMessage) => ({
+          ...trimmedHistory.map((h: ChatMessage) => ({
             role: h.role as "user" | "assistant",
             content: h.content,
           })),
           { role: "user", content: message },
         ];
 
+        // Hard global daily cap on paid model calls. When exhausted, degrade
+        // gracefully rather than spending beyond budget — this is the backstop
+        // that bounds worst-case cost even if per-caller limiting is bypassed.
+        if (!(await tryConsumeDailyBudget("ai-model-calls", AI_DAILY_MODEL_CALL_BUDGET))) {
+          console.warn("[/api/ai] daily model-call budget exhausted — skipping OpenAI call");
+          return AI_BUDGET_EXCEEDED_ANSWER;
+        }
+
         const llmStart = Date.now();
         const openai = getOpenAIClient();
-        const response = await openai.responses.create({
-          model: CHAT_MODEL,
-          input: messages,
-        });
+        // Cap the output and cancel the upstream call on the deadline, otherwise a
+        // timed-out request is still billed to completion.
+        const response = await (async () => {
+          const abortController = new AbortController();
+          const abortTimer = setTimeout(() => abortController.abort(), REQUEST_TIMEOUT_MS);
+          try {
+            return await openai.responses.create(
+              {
+                model: CHAT_MODEL,
+                input: messages,
+                max_output_tokens: MAX_OUTPUT_TOKENS,
+              },
+              { signal: abortController.signal }
+            );
+          } finally {
+            clearTimeout(abortTimer);
+          }
+        })();
         console.log(`[/api/ai] OpenAI ok — ${Date.now() - llmStart}ms | model=${CHAT_MODEL}`);
 
         return response.output_text ?? "";
@@ -233,7 +291,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ answer });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "An unexpected error occurred.";
-    const isTimeout = msg === "Request timed out";
+    const isTimeout = msg === "Request timed out" || (err instanceof Error && err.name === "AbortError");
     console.error(`[/api/ai] ✗ error — total=${Date.now() - requestStart}ms | ${msg}`);
     return NextResponse.json(
       { error: isTimeout ? "The request took too long. Try again." : "Failed to get answer." },

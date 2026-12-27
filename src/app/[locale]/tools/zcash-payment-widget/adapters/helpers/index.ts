@@ -13,9 +13,9 @@ export function loadZcashPaymentUriWidget(src: string): Promise<void> {
   // Currently loading
   if (widgetPromise) return widgetPromise;
 
-  widgetPromise = new Promise((resolve, reject) => {
+  widgetPromise = new Promise<void>((resolve, reject) => {
     const existing = document.querySelector(
-      `script[src="${src}]`,
+      `script[src="${src}"]`,
     ) as HTMLScriptElement | null;
 
     if (existing) {
@@ -30,9 +30,19 @@ export function loadZcashPaymentUriWidget(src: string): Promise<void> {
     script.async = true;
 
     script.onload = () => resolve();
-    script.onerror = reject;
+    script.onerror = () => {
+      // Drop the failed tag so a retry appends a fresh one instead of
+      // waiting on a script that has already errored.
+      script.remove();
+      reject(new Error(`Failed to load ${src}`));
+    };
 
     document.body.appendChild(script);
+  }).catch((err) => {
+    // Don't cache a failure: the next call (auto-retry or the Retry
+    // button) must start a new load.
+    widgetPromise = null;
+    throw err;
   });
 
   return widgetPromise;

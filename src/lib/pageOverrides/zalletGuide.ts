@@ -22,23 +22,15 @@ const REQUIREMENTS = [
   "",
   "From the [Zebra book page on Zallet](https://zebra.zfnd.org/user/zallet.html):",
   "",
-  "- **Match the versions.** Zallet 0.1.0-beta.3 reads database format 28, which Zebra 6.x writes. Zebra 7.0.0 writes format 29, so beta.3's `zebra` backend cannot read its state (the Zebra upgrading guide says the `zaino` backend is not affected). NU7 needs Zebra 7.0.0 or later, so check Zallet's release notes for the supported Zebra version before upgrading either one.",
+  "- **Match the versions.** Zallet 0.1.0-beta.4 follows NU7 and its `zebra` backend requires zebrad 7.0.0 or later ([release notes](https://github.com/zcash/zallet/releases/tag/v0.1.0-beta.4)). Earlier betas (0.1.0-beta.3) read database format 28, which Zebra 6.x writes, and cannot read the format 29 state that Zebra 7.0.0 writes.",
   "- **Same machine.** Zallet reads zebrad's cache directory directly, so it must run on the same machine as zebrad. A remote backend is only a proposal ([zcash/wallet issue 899](https://github.com/zcash/wallet/issues/899)).",
   "- **Indexer build.** zebrad must be built with the `indexer` feature. Release binaries and the published Docker images do not include it. Without it, Zallet starts but reads an empty spending-transaction index.",
   "- **Keep the indexer private.** The indexer gRPC service has no authentication. Bind it to loopback (the book uses 127.0.0.1:8230, with JSON-RPC on 127.0.0.1:8232).",
-  "- **Backends.** The book says that from the release after beta.3, Zebra is Zallet's only chain backend. The Zaino backend described below applies to beta.3 and earlier.",
+  "- **Backends.** From 0.1.0-beta.4, Zebra is Zallet's only chain backend. The Zaino backend was removed.",
   "",
 ].join("\n");
 
 const EDITS: Array<[string, string]> = [
-  [
-    "- Latest published release as of late August 2026: **v0.1.0-beta.3**.",
-    "- Latest release this page was checked against: **v0.1.0-beta.3**. Beta releases are frequent, so check the [releases page](https://github.com/zcash/zallet/releases).\n- **Match your Zebra version.** With its `zebra` backend, beta.3 cannot read the database that Zebra 7.x writes (the `zaino` backend is not affected), and NU7 needs Zebra 7.0.0 or later. See Requirements below.",
-  ],
-  [
-    "Zallet is in **beta**.\n\nWhat that means in practice:",
-    "Zallet is in **beta**. Zallet v0.1.0-beta.2 (July 28, 2026) is listed as Ironwood-capable in the [Zcash Community Forum wallet tracker](https://forum.zcashcommunity.com/t/ironwood-is-here-updated-wallets-libraries-aug-20/56557). Neither that tracker nor the Zallet Book mentions NU7.\n\nWhat that means in practice:",
-  ],
   ["## Getting started", REQUIREMENTS + "\n---\n\n## Getting started"],
   ["| | Zallet | zecd | Zashi / ZODL / YWallet |", "| | Zallet | zecd | Zashi / ZODL / Zkool |"],
 ];

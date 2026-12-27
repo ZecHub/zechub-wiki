@@ -37,8 +37,8 @@ const wallets = [
   url: "https://example.com",
   imageUrl: "/wallet.png",
   pools: ["Orchard"],
-  features: ["Shielded"],
-  walletSupport: ["Unified"],
+  features: ["Shielded Transactions"],
+  walletSupport: ["Unified Address"],
   syncSpeed: "",
   nu7: "Compatible",
 }));
@@ -55,6 +55,19 @@ function renderMobile() {
   );
 }
 
+async function expandCategory(
+  user: ReturnType<typeof userEvent.setup>,
+  container: HTMLElement,
+  name: string,
+) {
+  const header = within(container).getByRole("button", {
+    name: new RegExp(`^${name}`),
+  });
+  if (header.getAttribute("aria-expanded") !== "true") {
+    await user.click(header);
+  }
+}
+
 describe("Wallet filtering keyboard access", () => {
   const originalFetch = global.fetch;
 
@@ -67,6 +80,7 @@ describe("Wallet filtering keyboard access", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
+    window.history.replaceState({}, "", "/wallets");
   });
 
   it.each(["{Enter}", " "])(
@@ -131,26 +145,49 @@ describe("Wallet filtering keyboard access", () => {
 
       await waitFor(() => expect(close).toHaveFocus());
 
+      await expandCategory(user, dialog, "Devices");
+      await expandCategory(user, dialog, "Pools");
+      await expandCategory(user, dialog, "Features");
+      await expandCategory(user, dialog, "Network Upgrades");
+
+      close.focus();
+
       await user.tab({ shift: true });
 
-      // NU7 compatibility is the final filter group.
-      const compatibleInfo = within(dialog).getByRole("button", {
-        name: "About Compatible",
+      expect(
+        within(dialog).getByRole("button", {
+          name: "Copy filter URL",
+        })
+      ).toHaveFocus();
+
+      await user.tab({ shift: true });
+
+      // Network upgrades are the final filter group.
+      const nu8Info = within(dialog).getByRole("button", {
+        name: "About NU8",
       });
 
-      expect(compatibleInfo).toHaveFocus();
+      expect(nu8Info).toHaveFocus();
 
       await user.tab({ shift: true });
 
       expect(
         within(dialog).getByRole("checkbox", {
-          name: "Compatible",
+          name: "NU8",
         })
       ).toHaveFocus();
 
       await user.tab();
 
-      expect(compatibleInfo).toHaveFocus();
+      expect(nu8Info).toHaveFocus();
+
+      await user.tab();
+
+      expect(
+        within(dialog).getByRole("button", {
+          name: "Copy filter URL",
+        })
+      ).toHaveFocus();
 
       await user.tab();
 
@@ -166,6 +203,15 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.tab();
 
+      // Category header comes before its info button and options.
+      expect(
+        within(dialog).getByRole("button", {
+          name: "Devices",
+        })
+      ).toHaveFocus();
+
+      await user.tab();
+
       expect(
         within(dialog).getByRole("button", {
           name: "About the Devices filter",
@@ -174,17 +220,17 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.tab();
 
-      const desktop = within(dialog).getByRole(
+      const mobile = within(dialog).getByRole(
         "checkbox",
-        { name: "Desktop" }
+        { name: "Mobile" }
       );
 
-      expect(desktop).toHaveFocus();
+      expect(mobile).toHaveFocus();
 
       await user.keyboard(" ");
 
-      expect(desktop).toBeChecked();
-      expect(desktop).toHaveFocus();
+      expect(mobile).toBeChecked();
+      expect(mobile).toHaveFocus();
 
       await user.keyboard("{Escape}");
 
@@ -200,13 +246,13 @@ describe("Wallet filtering keyboard access", () => {
 
       expect(
         screen.getByRole("heading", {
-          name: "Desk wallet",
+          name: "Pocket wallet",
         })
       ).toBeInTheDocument();
 
       expect(
         screen.queryByRole("heading", {
-          name: "Pocket wallet",
+          name: "Desk wallet",
         })
       ).not.toBeInTheDocument();
     }
@@ -238,7 +284,7 @@ describe("Wallet filtering keyboard access", () => {
       });
 
       expect(
-        within(infoDialog).getByText(/narrow the wallet list/)
+        within(infoDialog).getByText(/kind of device/)
       ).toBeInTheDocument();
 
       await user.keyboard("{Escape}");
@@ -274,6 +320,8 @@ describe("Wallet filtering keyboard access", () => {
       const drawer = document.querySelector(
         ".wl-mobile-drawer"
       ) as HTMLElement;
+
+      await expandCategory(user, drawer, "Devices");
 
       await user.click(
         within(drawer).getByRole("checkbox", {
@@ -334,10 +382,14 @@ describe("Wallet filtering keyboard access", () => {
         ".wl-mobile-drawer"
       ) as HTMLElement;
 
+      await expandCategory(user, drawer, "Devices");
+      await expandCategory(user, drawer, "Pools");
+      await expandCategory(user, drawer, "Features");
+
       for (const name of [
         "Mobile",
         "Orchard",
-        "Shielded",
+        "Shielded Transactions",
       ]) {
         await user.click(
           within(drawer).getByRole("checkbox", {
@@ -372,7 +424,7 @@ describe("Wallet filtering keyboard access", () => {
 
       await user.click(
         screen.getByRole("button", {
-          name: "Shielded Close",
+          name: "Shielded Transactions Close",
         })
       );
 
@@ -400,6 +452,8 @@ describe("Wallet filtering keyboard access", () => {
       let dialog = await screen.findByRole("dialog", {
         name: "Filters",
       });
+
+      await expandCategory(user, dialog, "Devices");
 
       await user.click(
         within(dialog).getByRole("checkbox", {
@@ -430,6 +484,8 @@ describe("Wallet filtering keyboard access", () => {
       dialog = await screen.findByRole("dialog", {
         name: "Filters",
       });
+
+      await expandCategory(user, dialog, "Devices");
 
       expect(
         within(dialog).getByRole("checkbox", {
@@ -480,6 +536,8 @@ describe("Wallet filtering keyboard access", () => {
         })
       ).not.toBeInTheDocument();
 
+      await expandCategory(user, dialog, "Devices");
+
       await user.click(
         within(dialog).getByRole("checkbox", {
           name: "Mobile",
@@ -526,11 +584,15 @@ describe("Wallet filtering keyboard access", () => {
         name: "Filters",
       });
 
+      await expandCategory(user, dialog, "Devices");
+
       await user.click(
         within(dialog).getByRole("button", {
           name: "Clear all",
         })
       );
+
+      await expandCategory(user, dialog, "Devices");
 
       expect(
         within(dialog).getByRole("checkbox", {
@@ -552,6 +614,9 @@ describe("Wallet filtering keyboard access", () => {
       const user = userEvent.setup();
 
       render(<WalletList allWallets={wallets} />);
+
+      const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+      await expandCategory(user, sidebar, "Devices");
 
       const mobile = await screen.findByRole(
         "checkbox",

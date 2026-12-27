@@ -50,11 +50,6 @@ export const PrivacyUseCasesVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   useEffect(() => {
     if (currentStage === STAGES.length - 1 && onComplete) {
@@ -74,7 +69,7 @@ export const PrivacyUseCasesVisualizer = ({
     }, STAGE_INTERVAL);
 
     return () => clearTimeout(timer);
-  }, [isPlaying, goToNext]);
+  }, [isPlaying, currentStage, goToNext]);
 
   return (
     <VisualizerCanvas

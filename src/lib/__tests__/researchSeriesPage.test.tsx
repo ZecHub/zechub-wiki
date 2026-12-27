@@ -1,5 +1,5 @@
 import Page from "@/app/[locale]/[...slug]/page";
-import { getAllMarkdownRecursively, getFileContentCached, getRootCached } from "@/lib/authAndFetch";
+import { getAllMarkdownRecursively, getFileContentCached, getMenuTitlesCached, getRootCached } from "@/lib/authAndFetch";
 import ResearchIndexGrid from "@/components/Research/ResearchIndexGrid";
 import React from "react";
 import { extractFirstContentImage, transformGithubFilePathToWikiLink } from "@/lib/helpers";
@@ -15,6 +15,7 @@ jest.mock("next/headers", () => ({ headers: jest.fn() }));
 jest.mock("@/components/MdxContainer", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/components/Research/ResearchIndexGrid", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/components/SideMenu/SideMenu", () => ({ __esModule: true, default: () => null }));
+jest.mock("@/components/SectionIndex/SectionIndex", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/i18n/navigation", () => ({ Link: () => null }));
 jest.mock("@/i18n/routing", () => ({ routing: { defaultLocale: "en", locales: ["en"] } }));
 jest.mock("@/lib/helpers", () => ({
@@ -88,6 +89,37 @@ it("passes successful thumbnail extraction to the series grid", async () => {
   });
 });
 
+it("gives a series card the local copy of a GitHub image the CSP would block", async () => {
+  const file = "site/Research/zcash-formal-verification-series/article-1/article-1-the-orchard-bug.md";
+  const slug = "research/zcash-formal-verification-series/article-1/article-1-the-orchard-bug";
+  listing.mockResolvedValue([file]);
+  body.mockResolvedValue("# The Orchard Bug\n![x](image-1.png)");
+  image.mockReturnValue(
+    "https://raw.githubusercontent.com/ZecHub/zechub/main/site/Research/zcash-formal-verification-series/article-1/image-1.png",
+  );
+  wikiLink.mockReturnValue(slug);
+  const page = await Page({ params: params() });
+  expect(findGrid(page)?.props.dynamicCovers).toEqual({
+    [slug]: {
+      src: "/content-images/research-zcash-formal-verification-series-article-1-image-1.webp",
+      alt: "Article thumbnail",
+    },
+  });
+});
+
+it("gives a research index card the local copy of a GitHub image the CSP would block", async () => {
+  const article = "site/Research/What_25_Second_Blocks_Actually_Change.md";
+  const slug = "research/what-25-second-blocks-actually-change";
+  rootListing.mockResolvedValue([article]);
+  body.mockResolvedValue("# ZIP 218\n![x](../Zcash_Tech/assets/nu7-block-timing.png)");
+  image.mockReturnValue("https://raw.githubusercontent.com/ZecHub/zechub/main/site/Zcash_Tech/assets/nu7-block-timing.png");
+  wikiLink.mockReturnValue(slug);
+  const page = await Page({ params: Promise.resolve({ locale: "en", slug: ["research"] }) });
+  expect(findGrid(page)?.props.dynamicCovers).toEqual({
+    [slug]: { src: "/content-images/zcash-tech-assets-nu7-block-timing.webp", alt: "Article thumbnail" },
+  });
+});
+
 it("renders the research index without fetching unused series trees", async () => {
   const article = "site/Research/Intro.md";
   rootListing.mockResolvedValue([article]);
@@ -99,8 +131,23 @@ it("renders the research index without fetching unused series trees", async () =
   expect(listing).not.toHaveBeenCalled();
 });
 
-it("propagates research-index root listing failures", async () => {
-  const error = new Error("GitHub unavailable");
-  rootListing.mockRejectedValue(error);
-  await expect(Page({ params: Promise.resolve({ locale: "en", slug: ["research"] }) })).rejects.toBe(error);
+// A rate-limited root listing must not 500 the research index: it degrades to
+// the article files the English manifest knows about (series cards come from
+// RESEARCH_SERIES and render regardless).
+it("degrades the research index to manifest articles when the root listing fails", async () => {
+  const manifest = {
+    "Research/Intro.md": "Intro",
+    "Research/zcash-foundations-series/article-0/intro.md": "Series intro",
+    "Zcash_Tech/NU5.md": "NU5",
+  };
+  jest.mocked(getMenuTitlesCached).mockResolvedValueOnce(manifest).mockResolvedValueOnce(manifest);
+  rootListing.mockRejectedValue(new Error("API rate limit exceeded"));
+  const page = await Page({ params: Promise.resolve({ locale: "en", slug: ["research"] }) });
+  expect(findGrid(page)?.props.roots).toEqual(["site/Research/Intro.md"]);
+});
+
+it("still renders the research index when both the listing and the manifest are down", async () => {
+  rootListing.mockRejectedValue(new Error("API rate limit exceeded"));
+  const page = await Page({ params: Promise.resolve({ locale: "en", slug: ["research"] }) });
+  expect(findGrid(page)?.props.roots).toEqual([]);
 });

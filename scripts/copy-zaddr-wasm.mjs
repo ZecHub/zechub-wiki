@@ -5,7 +5,7 @@ import path from "node:path";
 const require = createRequire(path.join(process.cwd(), "/"));
 
 const pkgDir = path.dirname(
-  require.resolve("@elemental-zcash/zaddr_wasm_parser/package.json"),
+  require.resolve("@dismad/zaddr-wasm-parser/package.json"),
 );
 const src = path.join(pkgDir, "zaddr_wasm_parser_bg.wasm");
 const destDir = path.join(process.cwd(), "public", "wasm");

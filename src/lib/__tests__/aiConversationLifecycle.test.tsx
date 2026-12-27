@@ -205,6 +205,7 @@ describe("Clear conversation during an ordinary pending answer", () => {
         <AIAssistantPanel autoSendQuery={QUESTION} autoSendNonce={1} onAssistantReply={onAssistantReply} />
       </StrictMode>,
     );
+    await act(async () => { await Promise.resolve(); });
     expect(global.fetch).toHaveBeenCalledTimes(1);
     await act(async () => resolve({ ok: true, json: async () => ({ answer: ANSWER }) }));
     expect(screen.getByText(ANSWER)).toBeInTheDocument();

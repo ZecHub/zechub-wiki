@@ -23,10 +23,10 @@ describe("GET /api/canishield/services/[slug]", () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify(record), { status: 200 }));
     const res = await getOne({} as never, params("binance"));
     expect(res.status).toBe(200);
-    expect(fetchMock.mock.calls[0][0]).toBe("https://canishield.vercel.app/api/services/binance");
+    expect(fetchMock.mock.calls[0][0]).toBe("https://canishield.app/api/services/binance");
     const body = await res.json();
     expect(body.deposit.credit).toBe("about 10 min");
-    expect(body.url).toBe("https://canishield.vercel.app/services/binance");
+    expect(body.url).toBe("https://canishield.app/services/binance");
   });
 
   it("refuses a bad slug without calling upstream", async () => {

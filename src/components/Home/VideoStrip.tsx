@@ -65,7 +65,7 @@ function VideoCard({
             aria-label={(copy?.play ?? "Play {title}").replace("{title}", video.title)}
             className={`group absolute inset-0 ${focusRing}`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img
               src={`/video-thumbs/${video.id}.webp`}
               alt=""

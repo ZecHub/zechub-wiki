@@ -5,13 +5,12 @@ import { QRCodeSVG } from 'qrcode.react';
 
 /*
  * UNIFIED ADDRESS DECODER
- * Uses @elemental-zcash/zaddr_wasm_parser (Rust → WASM)
+ * Uses @dismad/zaddr-wasm-parser (Rust → WASM, NU8 / PQ support)
  * Browser equivalent of: zcash-cli z_listunifiedreceivers <address>
  *
  * Do not import the package root. That file statically imports the .wasm and
  * hits a Turbopack/Vercel URL bug. Load bg.js + public/wasm ourselves.
  */
-
 
 interface AddressReceivers {
   p2pkh: string | null;
@@ -19,6 +18,7 @@ interface AddressReceivers {
   sapling: string | null;
   orchard: string | null;
   tex: string | null;
+  pq: string | null;
 }
 
 interface ZaddrModuleAny {
@@ -44,12 +44,40 @@ function QRCode({ value, size = 176 }: { value: string; size?: number }) {
   );
 }
 
+function BonsaiIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* pot */}
+      <path d="M9 24h14l-1.6 4.2a1.2 1.2 0 0 1-1.1.8H11.7a1.2 1.2 0 0 1-1.1-.8L9 24z" fill="#a16207" />
+      <rect x="8" y="21.5" width="16" height="3" rx="0.6" fill="#ca8a04" />
+      {/* trunk */}
+      <path
+        d="M16 22c0-2.6-.6-4.2-1.1-5.8-.4-1-.8-1.8-.5-2.8.2-.5.7-.9 1.3-.7.5.1.9.5.9 1.1 0 1.6-.7 2.9-.2 4.2.3.9.9 1.7 1.5 2.3"
+        stroke="#78350f"
+        strokeWidth="2.2"
+        fill="none"
+        strokeLinecap="round"
+      />
+      {/* canopy */}
+      <circle cx="11.5" cy="12.5" r="3.6" fill="#16a34a" />
+      <circle cx="17.5" cy="11" r="4.2" fill="#15803d" />
+      <circle cx="14.5" cy="8.5" r="3.1" fill="#22c55e" />
+      <circle cx="20" cy="14" r="2.4" fill="#166534" />
+    </svg>
+  );
+}
+
 const RECEIVER_META: Record<string, { label: string; icon: string; accent: string }> = {
   p2pkh: { label: 'Transparent (P2PKH)', icon: '◇', accent: '#64748b' },
   p2sh: { label: 'Script (P2SH)', icon: '◈', accent: '#6b7280' },
   sapling: { label: 'Sapling', icon: '✦', accent: '#34d399' },
   orchard: { label: 'Orchard', icon: '❋', accent: '#a78bfa' },
   tex: { label: 'TEX (P2PKH wrapped)', icon: '⬡', accent: '#fb923c' },
+  pq: { label: 'Post-quantum transparent (Bonsai)', icon: "bonsai", accent: '#22c55e' },
   full: { label: 'Full Address', icon: '⬡', accent: '#147DF6' },
 };
 
@@ -65,6 +93,16 @@ const LABEL_CLASS =
 
 const WASM_URL = '/wasm/zaddr_wasm_parser_bg.wasm';
 const WASM_IMPORT_MODULE = './zaddr_wasm_parser_bg.js';
+
+/** Classify HRP for clearer type badges on NU8 addresses. */
+function classifyHrp(addr: string): string | null {
+  const lower = addr.toLowerCase();
+  if (lower.startsWith('tutest1')) return 'Post-quantum (TU testnet)';
+  if (lower.startsWith('tu1')) return 'Post-quantum (TU)';
+  if (lower.startsWith('zutest1')) return 'Post-quantum (ZU testnet)';
+  if (lower.startsWith('zu1')) return 'Post-quantum (ZU)';
+  return null;
+}
 
 export default function AddressDecoder() {
   const [input, setInput] = useState('');
@@ -91,7 +129,7 @@ export default function AddressDecoder() {
         const bytes = await res.arrayBuffer();
 
         const bg: ZaddrModuleAny = await import(
-          '@elemental-zcash/zaddr_wasm_parser/zaddr_wasm_parser_bg.js'
+          '@dismad/zaddr-wasm-parser/zaddr_wasm_parser_bg.js'
         );
         if (typeof bg.__wbg_set_wasm !== 'function') {
           throw new Error('zaddr_wasm_parser_bg.js missing __wbg_set_wasm');
@@ -109,7 +147,7 @@ export default function AddressDecoder() {
           importObject[WASM_IMPORT_MODULE] = bg;
         }
 
-       const instance = await WebAssembly.instantiate(
+        const instance = await WebAssembly.instantiate(
           compiled,
           importObject as unknown as WebAssembly.Imports,
         );
@@ -163,7 +201,11 @@ export default function AddressDecoder() {
         return;
       }
 
-      if (typeFn) {
+      // Prefer a specific PQ label when the HRP indicates it
+      const hrpLabel = classifyHrp(addr);
+      if (hrpLabel) {
+        setAddressType(hrpLabel);
+      } else if (typeFn) {
         setAddressType(typeFn(addr));
       }
 
@@ -174,6 +216,7 @@ export default function AddressDecoder() {
       if (result.sapling) list.push({ key: 'sapling', address: result.sapling });
       if (result.orchard) list.push({ key: 'orchard', address: result.orchard });
       if (result.tex) list.push({ key: 'tex', address: result.tex });
+      if (result.pq) list.push({ key: 'pq', address: result.pq });
       list.push({ key: 'full', address: addr });
       setReceivers(list);
     } catch (err: unknown) {
@@ -199,6 +242,8 @@ export default function AddressDecoder() {
   const getMeta = (key: string) =>
     RECEIVER_META[key] || { label: key, icon: '•', accent: '#64748b' };
 
+  const isPqType = addressType?.toLowerCase().includes('post-quantum') ?? false;
+
   return (
     <div className="w-full space-y-4">
       {wasmError && (
@@ -206,7 +251,7 @@ export default function AddressDecoder() {
           <p className="text-[13px] text-amber-400 font-semibold">Failed to initialize WASM decoder</p>
           <p className="text-[12px] text-zinc-500 dark:text-[#5a6a7e] leading-relaxed">
             This tool requires{' '}
-            <code className="text-brand dark:text-brand-soft text-[11px]">@elemental-zcash/zaddr_wasm_parser</code> to
+            <code className="text-brand dark:text-brand-soft text-[11px]">@dismad/zaddr-wasm-parser</code> to
             decode addresses in the browser.
           </p>
           <details className="text-[11px]">
@@ -223,7 +268,7 @@ export default function AddressDecoder() {
       {wasmReady && (
         <div className="flex items-center gap-2 ml-1">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[11px] font-mono text-emerald-400/70">WASM decoder ready</span>
+          <span className="text-[11px] font-mono text-emerald-400/70">WASM decoder ready (NU8)</span>
         </div>
       )}
 
@@ -235,7 +280,7 @@ export default function AddressDecoder() {
           onChange={(e) => setInput(e.target.value)}
           placeholder={
             wasmReady
-              ? 'Paste any Zcash address (t1, zs1, u1, tex1...)'
+              ? 'Paste any Zcash address (t1, zs1, u1, tu1, zu1, tex1...)'
               : wasmError
                 ? 'WASM decoder unavailable'
                 : 'Loading WASM decoder...'
@@ -254,7 +299,13 @@ export default function AddressDecoder() {
 
       {addressType && (
         <div className="ml-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-brand/10 border border-brand/15 text-brand dark:text-brand-soft px-2.5 py-1 rounded">
+          <span
+            className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border ${
+              isPqType
+                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                : 'bg-brand/10 border-brand/15 text-brand dark:text-brand-soft'
+            }`}
+          >
             {addressType}
           </span>
         </div>
@@ -280,7 +331,7 @@ export default function AddressDecoder() {
             generate individual QR codes.
           </p>
           <p className="text-xs text-zinc-400 dark:text-[#3d4e60] mt-2 font-mono">
-            Supports: t1 (transparent) · zs1 (sapling) · u1 (unified) · tex1 (TEX)
+            Supports: t1 · t3 · zs1 · u1 · tu1 / tutest1 (PQ) · zu1 / zutest1 (PQ) · tex1
           </p>
         </div>
       )}
@@ -307,7 +358,11 @@ export default function AddressDecoder() {
                     className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base"
                     style={{ backgroundColor: `${meta.accent}12`, color: meta.accent }}
                   >
-                    {meta.icon}
+                    {meta.icon === 'bonsai' ? (
+                      <BonsaiIcon className="w-7 h-7" />
+                    ) : (
+                      meta.icon
+                    )}
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="text-[13px] font-semibold" style={{ color: meta.accent }}>
@@ -328,7 +383,7 @@ export default function AddressDecoder() {
                         : 'bg-transparent border-zinc-200 dark:border-[#1e2d3d] text-zinc-400 dark:text-[#4a5a6e] hover:border-brand/50 hover:text-brand'
                     }`}
                   >
-                    {isCopied ? '✓ Copied' : 'Copy'}
+                    {isCopied ? 'Copied' : 'Copy'}
                   </button>
                   <svg
                     width="16"

@@ -48,6 +48,7 @@ const OG_LOCALE_MAP: Record<string, string> = {
   id: "id_ID",
   el: "el_GR",
   fa: "fa_IR",
+  ha: "ha_NG",
 };
 
 export const toOgLocale = (locale: string): string => {

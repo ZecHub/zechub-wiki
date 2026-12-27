@@ -45,11 +45,6 @@ export const BlockchainFoundationVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic
   useEffect(() => {

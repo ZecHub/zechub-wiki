@@ -26,10 +26,12 @@ import {
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import ZcashStats from "./ZcashStats";
+import LatestArticles from "./LatestArticles";
 import VideoStrip from "./VideoStrip";
 import { useDarkModeContext } from "@/hooks/useDarkModeContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { socialNav } from "@/constants/navigation";
+import { HomePathCard } from "@/components/MyPath/PathEntry";
 
 // Artwork lives in /public/explore/{dark,light}/. A plain string is the same
 // file name in both folders; use {dark, light} when the names differ, and a
@@ -413,12 +415,11 @@ const Home = () => {
   const { t } = useLanguage();
   const { dark } = useDarkModeContext();
   const h = t?.homeLanding;
-  const [variant, setVariant] = useState<"filled" | "outline">("filled");
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("cards") === "outline") {
-      setVariant("outline");
-    }
-  }, []);
+  const [variant] = useState<"filled" | "outline">(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("cards") === "outline"
+      ? "outline"
+      : "filled"
+  );
   const styles = cardStyles[variant];
 
   return (
@@ -434,17 +435,22 @@ const Home = () => {
         />
         <div className={`${wrap} relative py-10 text-center md:py-16`}>
           <Image
-            src={
-              dark
-                ? "/hero-dark-transparent.png"
-                : "/hero-white-transparent.png"
-            }
+            src="/hero-white-transparent.png"
             alt="ZecHub"
             width={1504}
             height={424}
             priority
             unoptimized
-            className="mx-auto mb-8 h-auto w-full max-w-2xl"
+            className="mx-auto mb-8 h-auto w-full max-w-2xl block dark:hidden"
+          />
+          <Image
+            src="/hero-dark-transparent.png"
+            alt="ZecHub"
+            width={1504}
+            height={424}
+            priority
+            unoptimized
+            className="mx-auto mb-8 h-auto w-full max-w-2xl hidden dark:block"
           />
           <h1 className="sr-only">ZecHub</h1>
           <p className="mx-auto max-w-xl text-lg text-slate-700 dark:text-slate-200 md:text-xl">
@@ -469,6 +475,10 @@ const Home = () => {
             </ul>
           ) : null}
         </div>
+      </section>
+
+      <section id="my-path" className={`${wrap} pt-10`}>
+        <HomePathCard className={styles.base} />
       </section>
 
       {/* Live chain numbers (hidden if the feed is unavailable) */}
@@ -524,11 +534,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 1b. Video path for newcomers */}
-      <div className={wrap}>
-        <hr className="border-slate-200 dark:border-slate-800" />
-      </div>
+      {/* 1b. Latest articles — newest pages from git history (issue #1425).
+             Renders nothing when no manifest was generated at build time. */}
+      <section id="latest" className={`${wrap} pb-4`}>
+        <LatestArticles />
+      </section>
 
+      {/* 1c. Video path for newcomers */}
       <section id="videos" className={`${wrap} py-16 md:py-20`}>
         <VideoStrip />
       </section>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ALLOWED_COINGECKO_NAMES } from "@/lib/chart/coingeckoNames";
+import { DAO_PRICE_IDS } from "@/lib/chart/coingeckoDaoIds";
 
 // Same-origin proxy for CoinGecko's simple/price endpoint. Keeps the API key
 // server-side (out of the browser) and stops the visitor's browser from
@@ -8,30 +9,34 @@ import { ALLOWED_COINGECKO_NAMES } from "@/lib/chart/coingeckoNames";
 //
 // Hardened against cache-busting fan-out (an attacker varying query strings to
 // force many distinct upstream calls and burn the CoinGecko key/rate limit):
-//   - VALUE allow-lists, not just param names: ids is locked to the coins the
-//     app actually queries (only `zcash`); vs_currencies to usd/btc; booleans
-//     to true/false; `names` to the coins the Metric card shows
-//     (src/lib/chart/coingeckoNames.ts).
+//   - VALUE allow-lists, not just param names: ids is locked to the two sets
+//     the app actually queries (`zcash` alone, or the fixed DAO treasury set
+//     from src/lib/chart/coingeckoDaoIds.ts; no other subset or mix);
+//     vs_currencies to usd/btc; booleans to true/false; `names` to the coins
+//     the Metric card shows (src/lib/chart/coingeckoNames.ts).
 //   - A process-local memo keyed by the CANONICAL query (params sorted) with a
 //     60s TTL, an in-flight promise per key to coalesce concurrent misses, a
 //     key cap sized to the whole allowed key space, and last-good served on
 //     upstream failure.
 const CG_BASE = "https://api.coingecko.com/api/v3/simple/price";
-const ALLOWED_IDS = new Set(["zcash"]); // the only coin queried by id in-app
+// The only `ids` values queried in-app, each a whole canonical set.
+const ALLOWED_ID_SETS = new Set(["zcash", DAO_PRICE_IDS]);
 const ALLOWED_VS = new Set(["usd", "btc"]);
 const BOOL = new Set(["true", "false"]);
 const BOOL_PARAMS = [
   "include_market_cap",
   "include_24hr_vol",
   "include_24hr_change",
+  "include_last_updated_at", // lets the DAO chart date prices CoinGecko froze
 ];
 const CACHE_CONTROL = "public, s-maxage=60, stale-while-revalidate=300";
 const MEMO_TTL_MS = 60_000;
 // Must cover the whole allowed key space, or an attacker cycling through more
 // valid shapes than the cap evicts every entry before reuse and each request
-// misses again. Space: ids (absent|zcash) × names (absent + ≤15 allowed) ×
-// vs_currencies (3) × booleans (2^3) = 2 × 16 × 3 × 8 = 768. Entries are small.
-const MEMO_MAX_KEYS = 1024;
+// misses again. Space: ids (absent|zcash|DAO set) × names (absent + ≤15
+// allowed) × vs_currencies (3) × booleans (2^4) = 3 × 16 × 3 × 16 = 2304.
+// Entries are small.
+const MEMO_MAX_KEYS = 4096;
 
 type Entry = { at: number; data: unknown };
 const memo = new Map<string, Entry>();
@@ -54,10 +59,9 @@ export async function GET(req: NextRequest) {
 
   const idsRaw = sp.get("ids");
   if (idsRaw != null) {
-    const ids = [...new Set(csv(idsRaw))];
-    if (!ids.length || ids.some((id) => !ALLOWED_IDS.has(id)))
-      return bad("invalid ids");
-    out.set("ids", ids.sort().join(","));
+    const ids = [...new Set(csv(idsRaw))].sort().join(",");
+    if (!ALLOWED_ID_SETS.has(ids)) return bad("invalid ids");
+    out.set("ids", ids);
   }
 
   const namesRaw = sp.get("names");

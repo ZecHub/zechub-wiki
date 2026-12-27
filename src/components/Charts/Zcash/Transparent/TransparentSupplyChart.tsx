@@ -21,13 +21,16 @@ type Network = "mainnet" | "testnet";
 
 type TransparentSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
+  network: Network;
 };
 
-export default function TransparentSupplyChart(props: TransparentSupplyChartProps) {
+export default function TransparentSupplyChart({
+  chartRef,
+  network,
+}: TransparentSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [supplyData, setSupplyData] = useState<SupplyData[]>([]);
-  const [network, setNetwork] = useState<Network>("mainnet");
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
 
@@ -81,32 +84,6 @@ export default function TransparentSupplyChart(props: TransparentSupplyChartProp
     <ErrorBoundary fallback={"Failed to load Transparent Supply Chart"}>
       <ChartHeader title={chartTitle}>
         <div className="flex flex-wrap gap-16 items-center">
-          <div className="relative flex rounded-full bg-slate-800/60 p-0.5 text-xs font-medium">
-            <div
-              className={`absolute top-0.5 bottom-0.5 rounded-full transition-all duration-200 shadow-sm ${
-                network === "mainnet"
-                  ? "bg-emerald-700 left-0.5 right-[calc(50%+2px)]"
-                  : "bg-amber-700 left-[calc(50%+2px)] right-0.5"
-              }`}
-            />
-            <button
-              onClick={() => setNetwork("mainnet")}
-              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
-                network === "mainnet" ? "text-white" : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Mainnet
-            </button>
-            <button
-              onClick={() => setNetwork("testnet")}
-              className={`relative z-10 px-3 py-0.5 rounded-full transition-colors ${
-                network === "testnet" ? "text-white" : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Testnet
-            </button>
-          </div>
-
           <div className="flex gap-2 items-center">
             <label className="text-sm font-medium">Year</label>
             <DefaultSelect
@@ -125,7 +102,7 @@ export default function TransparentSupplyChart(props: TransparentSupplyChartProp
         </div>
       </ChartHeader>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={filteredData}>
           <defs>
             <linearGradient id="supplyGradient" x1="0" y1="0" x2="0" y2="1">

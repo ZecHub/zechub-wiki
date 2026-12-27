@@ -11,6 +11,12 @@ const nextConfig = {
   // its own copy of React and crashes with "Cannot read properties of null
   // (reading 'useState')". Bundling it with the app shares Next's React.
   transpilePackages: ["next-mdx-remote"],
+
+  // Default is 60s. Several data-heavy pages (/dex, /zechub-tutorials,
+  // /using-zcash/centralized-swaps) exceed that under Vercel’s build
+  // constraints (especially with unauthenticated GitHub requests).
+  staticPageGenerationTimeout: 180,
+
   allowedDevOrigins: [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
@@ -105,6 +111,19 @@ const nextConfig = {
         destination: "/:locale/zero-to-zero-knowledge/:path*",
         permanent: true,
       },
+      {
+        // The Namada governance page read public/data/namada/, which moved to
+        // ZecHub/Namada in Oct 2025, so it only showed HTTP 404 errors. Namada
+        // data lives on the Namada site.
+        source: "/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
+      {
+        source: "/:locale/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
     ];
   },
   async rewrites() {
@@ -125,7 +144,7 @@ const nextConfig = {
       {
         // Raw-markdown endpoint for LLM/crawler discovery: any content page is
         // also served at its `.md` URL. `:path(.*)` greedily captures the whole
-        // pre-`.md` path (locale prefix included, e.g. "es/using-zcash/x"),
+        // pre`.md` path (locale prefix included, e.g. "es/using-zcash/x"),
         // backtracking so the literal `\.md` binds to the final suffix; the
         // route handler peels off any leading locale. The strict `\.md$` match
         // never intercepts the static public/ files (/llms.txt, /llms-full.txt,
@@ -165,7 +184,7 @@ const nextConfig = {
     //     frame) — monitor a PRODUCTION deploy, or filter those out.
     // Enforcing nonce-based CSP is set in src/proxy.ts.
 
-        const baseline = [
+    const baseline = [
       // Send only the ORIGIN (scheme+host, never the path) to cross-origin
       // destinations, and nothing on an HTTPS->HTTP downgrade. We do NOT use
       // no-referrer: YouTube's embed player refuses to play (PlayabilityStatus
@@ -206,9 +225,21 @@ const nextConfig = {
     ];
   },
 
+  // Import CSV data as raw text in both bundlers.
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.csv$/,
+      type: "asset/source",
+    });
+    return config;
+  },
+
   // Force correct project root (avoids picking parent package-lock.json)
   turbopack: {
     root: __dirname,
+    rules: {
+      "*.csv": { type: "text" },
+    },
   },
 };
 

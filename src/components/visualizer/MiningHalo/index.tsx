@@ -55,11 +55,6 @@ export const MiningHaloVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic
   useEffect(() => {
@@ -81,7 +76,7 @@ export const MiningHaloVisualizer = ({
     }, STAGE_INTERVAL);
 
     return () => clearTimeout(timer);
-  }, [isPlaying, goToNext]);
+  }, [isPlaying, currentStage, goToNext]);
 
   return (
     <VisualizerCanvas

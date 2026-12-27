@@ -1,3 +1,8 @@
+import {
+  compareNetworkUpgradeVersions,
+  normalizeNetworkUpgradeVersion,
+  type WalletNetworkUpgrade,
+} from "./walletFilterInfo";
 
 export function parseMarkdown(md: string) {
   const cleanedMd = md
@@ -28,6 +33,7 @@ export function parseMarkdown(md: string) {
     const features: string[] = [];
     const operatingSystem: string[] = [];
     const walletSupport: string[] = [];
+    const networkUpgrades: WalletNetworkUpgrade[] = [];
 
     lines.forEach(line => {
       if (line.startsWith('## [')) {
@@ -61,9 +67,20 @@ export function parseMarkdown(md: string) {
         const value = line.split(': ')[1];
         if (value) features.push(...value.split(' | ').map(s => s.trim()));
       }
-      else if (line.startsWith('- NU7:')) {
-        const value = line.split(': ')[1];
-        if (value) nu7 = value.trim();
+      else if (/^- NU\d+(?:\.\d+)?:/i.test(line)) {
+        const match = line.match(/^- (NU\d+(?:\.\d+)?):\s*(.+)$/i);
+        if (match) {
+          const version = normalizeNetworkUpgradeVersion(match[1]);
+          const status = match[2].trim();
+          if (status) {
+            const existing = networkUpgrades.findIndex(
+              (upgrade) => upgrade.version === version,
+            );
+            if (existing === -1) networkUpgrades.push({ version, status });
+            else networkUpgrades[existing] = { version, status };
+            if (version === "NU7") nu7 = status;
+          }
+        }
       }
       else if (line.startsWith('- Nym Mixnet:')) {
         const value = line.split(': ')[1];
@@ -106,6 +123,9 @@ export function parseMarkdown(md: string) {
       walletSupport: [...new Set(walletSupport)],
       syncSpeed,
       nu7,
+      networkUpgrades: [...networkUpgrades].sort((a, b) =>
+        compareNetworkUpgradeVersions(a.version, b.version),
+      ),
       nymMixnet,
       sourceCode,
       source,

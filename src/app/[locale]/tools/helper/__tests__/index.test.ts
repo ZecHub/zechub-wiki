@@ -13,6 +13,12 @@ describe("detectZcashNetwork", () => {
     ).toBe("testnet");
   });
 
+  it("detects testnet P2SH (t2) addresses as testnet", () => {
+    expect(detectZcashNetwork("t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw")).toBe(
+      "testnet",
+    );
+  });
+
   it("still detects existing testnet address prefixes", () => {
     expect(detectZcashNetwork("tm9iMLAuYMzJ6jtFLcA7rzUmfreCV2z6vys")).toBe(
       "testnet",
@@ -39,6 +45,14 @@ describe("detectZcashNetwork", () => {
     expect(
       detectZcashNetwork("u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29"),
     ).toBe("mainnet");
+  });
+
+  it("detects mainnet P2SH (t3) transparent addresses", () => {
+    // A valid mainnet P2SH / multisig address. Before this was recognized it
+    // fell through to "unknown", which the payment tools render as "Testnet".
+    expect(detectZcashNetwork("t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo")).toBe(
+      "mainnet",
+    );
   });
 
   it("returns unknown for unrecognized or empty input", () => {

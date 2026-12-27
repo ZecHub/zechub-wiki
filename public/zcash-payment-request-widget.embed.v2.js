@@ -153,6 +153,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return (
       trimmed.startsWith("t1") ||
       trimmed.startsWith("t3") ||
+      trimmed.startsWith("t2") ||
       trimmed.startsWith("tm") ||
       trimmed.startsWith("tex1") ||
       trimmed.startsWith("textest1")
@@ -439,7 +440,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             el(
               "p",
               "zwg-amt-val",
-              el("b", null, Number(amount).toFixed(3)),
+              el("b", null, formattedAmount),
               el("small", null, "ZEC"),
             ),
             usdEl,

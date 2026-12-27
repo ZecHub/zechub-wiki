@@ -175,7 +175,6 @@ export default function WalletLogo({ src, alt, keepColors = false }: { src: stri
 
   useEffect(() => {
     let alive = true;
-    setFailed(false);
     const img = new window.Image();
     img.onerror = () => {
       if (alive) setFailed(true);
@@ -211,9 +210,9 @@ export default function WalletLogo({ src, alt, keepColors = false }: { src: stri
   if (v) {
     return (
       <>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        { }
         <img src={v.light} alt={alt} className={`${FRAME} dark:hidden`} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        { }
         <img src={v.dark} alt={alt} className={`${FRAME} hidden dark:block`} />
       </>
     );

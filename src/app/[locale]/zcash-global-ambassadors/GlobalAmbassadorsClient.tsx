@@ -26,7 +26,7 @@ function AmbassadorCard({
     <article className="flex h-full flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand/40">
       <div className="flex items-center gap-4">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-slate-900 ring-2 ring-brand/50">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          { }
           <img
             src={project.image}
             alt={`${project.name} logo`}

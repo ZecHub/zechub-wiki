@@ -523,11 +523,6 @@ export const navigations: Array<NavigationItem> = [
       { name: "Ecosystem Dashboard", path: "/dashboard", icon: LayoutDashboard },
       { name: "Chain State Explorer", path: "/chain-stats", icon: Activity },
       {
-        name: "Protocol Parameters",
-        path: "/protocol-parameters",
-        icon: SlidersHorizontal,
-      },
-      {
         name: "Network & Infrastructure",
         path: "/zcash-infrastructure-visualizer",
         icon: Network,
@@ -707,7 +702,7 @@ export const menuSections: Record<string, MenuSection[]> = {
     },
     {
       title: "Protocol",
-      items: ["Network Upgrades", "Protocol Parameters", "Zcash Improvement Proposals", "Post-Quantum Security"],
+      items: ["Network Upgrades", "Zcash Improvement Proposals", "Post-Quantum Security"],
     },
     {
       title: "Cryptography",

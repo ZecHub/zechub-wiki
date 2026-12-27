@@ -80,12 +80,7 @@ const ZKSNARKProofVisualizer = ({
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(autoStart);
 
-  // Auto-start when Play All starts this visualizer.
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
+  // isPlaying initialized from autoStart
 
   // Auto-play through steps
   useEffect(() => {

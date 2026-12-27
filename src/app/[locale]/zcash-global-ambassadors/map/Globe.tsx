@@ -144,11 +144,13 @@ export default function Globe({
   }, []);
 
   const ambassadorsRef = useRef(ambassadors);
-  ambassadorsRef.current = ambassadors;
   const selectedRef = useRef(selected);
-  selectedRef.current = selected;
   const onSelectRef = useRef(onSelect);
-  onSelectRef.current = onSelect;
+  useEffect(() => {
+    ambassadorsRef.current = ambassadors;
+    selectedRef.current = selected;
+    onSelectRef.current = onSelect;
+  }, [ambassadors, selected, onSelect]);
 
   // Decide what the globe rotates toward: a selected ambassador first, otherwise
   // the centre of the filtered continent, otherwise nothing (free auto-rotate).

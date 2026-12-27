@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle } from "@/components/UI/shadcn/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/UI/shadcn/card";
 import { RefObject, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import CardContentShielded from "./Shielded/CardContent";
@@ -7,6 +7,7 @@ import { ZcashMetrics } from "./ZcashMetrics/ZcashMetrics";
 import CardContentSupply from "./Supply/CardContentSupply";
 import HeroPopoverTabs from "../HeroPopoverTabs";
 import NetworkUpgradesChart from "./NetworkUpgradesChart";
+import PriceTrend from "../PriceTrend";
 
 type ZcashChartProps = {
   divChartRef: RefObject<HTMLDivElement | null>;
@@ -31,6 +32,7 @@ function ZcashChart(props: ZcashChartProps) {
     { value: "difficulty", label: chartT?.difficulty || "Difficulty" },
     { value: "issuance", label: chartT?.issuance || "Issuance" },
     { value: "lockbox", label: chartT?.lockbox || "Lockbox" },
+    { value: "nsm", label: chartT?.nsm || "NSM" },
     { value: "flows", label: chartT?.flows || "Flows" },
     { value: "tx summary", label: chartT?.txSummary || "TX Summary" },
     { value: "privacy set", label: chartT?.privacySet || "Privacy Set" },
@@ -40,6 +42,7 @@ function ZcashChart(props: ZcashChartProps) {
     { value: "mining pools", label: chartT?.miningPools || "Mining Pools" },
     { value: "halving meter", label: chartT?.halvingMeter || "Halving Meter" },
     { value: "network upgrades", label: "Network Upgrades" },
+    { value: "price", label: chartT?.price || "Price" },
   ];
 
   const handleTabChange = (newTab: string) => {
@@ -68,18 +71,25 @@ function ZcashChart(props: ZcashChartProps) {
         />
 
         {/* Supply sub-tabs */}
-        {supplyTab === "shielded" && (
-          <CardContentShielded
-            {...props}
-            activeTab={activeTab}
-            onTabChange={handleTabChange}
-          />
-        )}
+        {supplyTab === "shielded" &&
+          activeTab !== "price" &&
+          activeTab !== "network upgrades" && (
+            <CardContentShielded
+              {...props}
+              activeTab={activeTab}
+              onTabChange={handleTabChange}
+            />
+          )}
         {supplyTab === "transparent" && <CardContentTxn {...props} />}
         {supplyTab === "totalSupply" && <CardContentSupply {...props} />}
 
         {/* New standalone tab */}
         {activeTab === "network upgrades" && <NetworkUpgradesChart />}
+        {activeTab === "price" && (
+          <CardContent>
+            <PriceTrend />
+          </CardContent>
+        )}
       </Card>
     </div>
   );

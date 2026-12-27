@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { act, render, screen } from "@testing-library/react";
 import { navMaxBarLevel, useNavFit } from "../useNavFit";
 
@@ -24,7 +24,7 @@ function Header({ labels, widths = WIDTHS }: { labels: string; widths?: number[]
   const rowRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const level = useNavFit(rowRef, navRef, labels, MAX);
-  lastLevel = level;
+  useEffect(() => { lastLevel = level; }, [level]);
   return (
     <>
       <div ref={rowRef} data-testid="row">

@@ -40,6 +40,7 @@ export const LANGUAGES: Language[] = [
   { code: 'id',  label: 'Indonesian', nativeLabel: 'Bahasa Indonesia', flag: '🇮🇩' },
   { code: 'el',  label: 'Greek',      nativeLabel: 'Ελληνικά',   flag: '🇬🇷' },
   { code: 'fa',  label: 'Persian',    nativeLabel: 'فارسی',      flag: '🇮🇷', dir: 'rtl' },
+    { code: 'ha',  label: 'Hausa',      nativeLabel: 'Hausa',       flag: '🇳🇬' },
 ];
 
 export type Locale = string;
@@ -130,7 +131,7 @@ export function LanguageProvider({
   const urlLocale = useLocale();
   useEffect(() => {
     if (urlLocale && urlLocale !== locale && LANGUAGES.some((l) => l.code === urlLocale)) {
-      setLocaleState(urlLocale as Locale);
+      queueMicrotask(() => setLocaleState(urlLocale as Locale));
       document.documentElement.lang = urlLocale;
       const lang = LANGUAGES.find((l) => l.code === urlLocale);
       document.documentElement.dir = lang?.dir ?? 'ltr';

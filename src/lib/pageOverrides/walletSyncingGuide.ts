@@ -144,6 +144,7 @@ Several teams are working on it, and some publish benchmarks, but those figures 
 - [Pepper Sync](/zcash-tech/pepper-sync) - Zingo's sync engine, with non-linear scanning
 - [Private Information Retrieval](/zcash-tech/private-information-retrieval) - fetching data without revealing what you asked for
 - [Project Tachyon](/zcash-tech/project-tachyon) - a proposal to remove trial decryption
+- [Wallet Birthday Height](/using-zcash/wallet-birthday-height) - the block a wallet starts scanning from when you restore it
 - [FROST](/zcash-tech/frost) - distributed signing authority for shielded ZEC
 
 ## Resources

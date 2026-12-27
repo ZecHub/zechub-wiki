@@ -70,8 +70,6 @@ export const ZcashDexVisualizer = ({
 
   useEffect(() => {
     if (autoStart && onComplete) {
-      setIsPlaying(true);
-
       const timer = setTimeout(() => {
         onComplete();
       }, 15000);

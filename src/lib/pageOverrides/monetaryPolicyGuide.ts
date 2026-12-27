@@ -1,23 +1,12 @@
-// Zcash Monetary Policy (start-here/zcash-monetary-policy). The source page still says a block arrives every 75 seconds
-// and pays 1.5625 ZEC, which stopped being true when NU7 activated (block 3,543,405). Figures below come from
+// Fallback for the pre-NU7 revision of start-here/zcash-monetary-policy. Figures below come from
 // ZIP 259 (what NU7 deploys), ZIP 218 (25-second blocks), ZIP 235 (fee removal), ZIP 237 (NSM) and ZIP 214 (funding streams).
 // If the page structure does not match, the original markdown is returned untouched.
 const BODY = [
   "# Zcash Monetary Policy",
   "",
-  "## TL;DR",
-  "",
-  "- The supply is capped at **21 million ZEC**, the same cap as Bitcoin.",
-  "- The block reward is cut in half about every four years. The halvings so far were in 2020 and 2024, and the next is expected in 2028.",
-  "- **Network Upgrade 7 (NU7)** changed the schedule at block 3,543,405: blocks now arrive every **25 seconds** instead of 75, and each pays a third of the previous reward. The amount issued per day stays about the same.",
-  "- Since NU7, **60% of transaction fees** are removed from circulation instead of going to miners. They are not destroyed for good: the protocol is designed to reissue them through later block rewards.",
-  "- **20% of every block reward** funds ecosystem development, and the other 80% goes to miners.",
-  "",
-  "---",
-  "",
   "## What are the economics of Zcash?",
   "",
-  "Zcash has a fixed maximum supply of 21 million ZEC. New coins enter circulation only as block rewards, and the reward halves on a fixed schedule until the supply is exhausted. Inflation falls with every halving, in the same way as Bitcoin's.",
+  "Zcash has a fixed maximum supply of 21 million ZEC. New coins enter circulation only as block rewards, and the reward halves on a fixed schedule until the supply is exhausted. Inflation falls with every halving, in the same way as Bitcoin's. Halvings happen about every four years: the ones so far were in 2020 and 2024, and the next is expected in 2028.",
   "",
   "A [block](https://zcash.readthedocs.io/en/latest/rtd_pages/glossary.html#:~:text=Block,mempool%20in%20an%20unconfirmed%20state.) is a batch of transactions added to the chain by a miner, who is paid the block reward plus a share of the transaction fees.",
   "",
@@ -61,8 +50,9 @@ const BODY = [
 
 export function rewriteMonetaryPolicyGuide(original: string): string {
   if (!original.includes("What are the economics of Zcash?")) return original;
-  if (!original.includes("1.5625 ZEC")) return original;
-  const i = original.search(/^# /m);
+  // Updated guides retain 1.5625 ZEC in the history of the second halving.
+  if (!original.includes("a block reward of 1.5625 ZEC comes into circulation.")) return original;
+  const i = original.search(/^# Zcash Basics[ \t]*\r?$/m);
   if (i < 0) return original;
   return original.slice(0, i) + BODY;
 }

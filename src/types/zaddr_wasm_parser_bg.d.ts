@@ -1,4 +1,4 @@
-declare module '@elemental-zcash/zaddr_wasm_parser/zaddr_wasm_parser_bg.js' {
+declare module '@dismad/zaddr-wasm-parser/zaddr_wasm_parser_bg.js' {
   export function __wbg_set_wasm(val: unknown): void;
   export function normalize_zcash_address(addr: string): string;
   export function is_valid_zcash_address(addr: string): boolean;
@@ -9,5 +9,6 @@ declare module '@elemental-zcash/zaddr_wasm_parser/zaddr_wasm_parser_bg.js' {
     sapling: string | null;
     orchard: string | null;
     tex: string | null;
+    pq: string | null;
   };
 }

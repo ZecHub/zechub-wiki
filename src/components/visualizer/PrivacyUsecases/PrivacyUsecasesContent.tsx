@@ -260,7 +260,7 @@ const RemittancesAnimation = () => {
           <div className="text-sm md:text-base font-semibold text-green-400 mb-2">Zcash</div>
           <div className="text-xs md:text-sm space-y-1">
             <div>• ~$0.01 fees</div>
-            <div>• ~75 seconds</div>
+            <div>• ~25 seconds</div>
             <div>• Full privacy</div>
           </div>
         </div>

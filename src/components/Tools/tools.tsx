@@ -43,8 +43,10 @@ export const Tools: React.FC<ToolsProps> = ({
 
   // Initialize with default selection
   useEffect(() => {
+    // Mount-only init; parent owns subsequent changes.
     onToolChange(defaultSelected);
-  }, []); // Empty dependency array to run only once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex justify-end gap-2 text-right my-4 text-sm text-gray-500">

@@ -80,11 +80,6 @@ export default function DistributedDatabaseVisualizer({
    * Play All can turn this visualizer on after it
    * has already mounted.
    */
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // navigation
   const goto = useCallback((nextIndex: number) => {

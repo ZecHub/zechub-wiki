@@ -20,7 +20,43 @@ type LockboxChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function LockboxChart(props: LockboxChartProps) {
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
+          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
+            {label}
+          </p>
+          {payload.map((entry: any, index: number) => (
+            <p
+              key={index}
+              className="text-sm flex items-center gap-2"
+              style={{ color: entry.color }}
+            >
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: entry.color }}
+              />
+              <span className="font-medium">
+                {entry.dataKey === "lockbox"
+                  ? "Lockbox"
+                  : entry.dataKey === "fdldf"
+                  ? "FDLDF"
+                  : "Coinholders Fund"}
+                :
+              </span>
+              <span className="font-semibold">
+                {entry.value.toLocaleString()}
+              </span>
+            </p>
+          ))}
+        </div>
+      );
+    }
+    return null;
+  };
+
+export default function LockboxChart({ chartRef, ...props }: LockboxChartProps) {
   const [loading, setLoading] = useState(false);
   const [lockboxData, setLockboxData] = useState<LockBox[]>([]);
   const [processedData, setProcessedData] = useState<LockBox[]>([]);
@@ -30,6 +66,7 @@ export default function LockboxChart(props: LockboxChartProps) {
   // Toggle visibility for each series
   const [lockboxVisible, setLockboxVisible] = useState(true);
   const [coinholdersVisible, setCoinholdersVisible] = useState(true);
+  const [fdldfVisible, setFdldfVisible] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -71,41 +108,12 @@ export default function LockboxChart(props: LockboxChartProps) {
     return () => controller.abort();
   }, []);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
-          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
-            {label}
-          </p>
-          {payload.map((entry: any, index: number) => (
-            <p
-              key={index}
-              className="text-sm flex items-center gap-2"
-              style={{ color: entry.color }}
-            >
-              <span
-                className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
-              <span className="font-medium">
-                {entry.dataKey === "lockbox" ? "Lockbox" : "Coinholders Fund"}:
-              </span>
-              <span className="font-semibold">
-                {entry.value.toLocaleString()}
-              </span>
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   const latestData = processedData[processedData.length - 1];
   const lockboxTotal = latestData?.lockbox || 0;
   const coinholdersTotal = latestData?.coinholders_fund || 0;
-  const grandTotal = lockboxTotal + coinholdersTotal;
+  const fdldfTotal = latestData?.fdldf || 0;
+  const grandTotal = lockboxTotal + coinholdersTotal + fdldfTotal;
 
   const handleCopyAddress = async () => {
     try {
@@ -171,7 +179,7 @@ export default function LockboxChart(props: LockboxChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={processedData}>
           <defs>
             <linearGradient id="lockboxGradient" x1="0" y1="0" x2="0" y2="1">
@@ -181,6 +189,10 @@ export default function LockboxChart(props: LockboxChartProps) {
             <linearGradient id="coinholderGradient" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#ef4444" stopOpacity={0.6} />
               <stop offset="100%" stopColor="#ef4444" stopOpacity={0.05} />
+            </linearGradient>
+            <linearGradient id="fdldfGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f59e0b" stopOpacity={0.6} />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity={0.05} />
             </linearGradient>
           </defs>
 
@@ -239,6 +251,19 @@ export default function LockboxChart(props: LockboxChartProps) {
                     Coinholders Fund
                   </span>
                 </button>
+
+                {/* FDLDF legend item */}
+                <button
+                  onClick={() => setFdldfVisible(!fdldfVisible)}
+                  className={`flex items-center gap-2 cursor-pointer transition-colors ${
+                    fdldfVisible ? "" : "opacity-40 line-through"
+                  }`}
+                >
+                  <span className="inline-block w-3 h-3 rounded-full bg-[#f59e0b]" />
+                  <span className="font-medium text-slate-700 dark:text-slate-300">
+                    FDLDF
+                  </span>
+                </button>
               </div>
             }
           />
@@ -261,11 +286,20 @@ export default function LockboxChart(props: LockboxChartProps) {
             hide={!coinholdersVisible}
             name="Coinholders Fund"
           />
+          <Area
+            type="monotone"
+            dataKey="fdldf"
+            stroke="#f59e0b"
+            fill="url(#fdldfGradient)"
+            strokeWidth={2}
+            hide={!fdldfVisible}
+            name="FDLDF"
+          />
         </AreaChart>
       </ChartContainer>
 
       {/* Totals Section */}
-      <div className="grid grid-cols-1 imd:grid-cols-3 gap-4 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
         <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-2xl p-4">
           <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
             Lockbox Total
@@ -280,6 +314,14 @@ export default function LockboxChart(props: LockboxChartProps) {
           </p>
           <p className="text-2xl font-semibold text-red-700 dark:text-red-300 mt-1">
             {coinholdersTotal.toLocaleString()}
+          </p>
+        </div>
+        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-2xl p-4">
+          <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
+            Future Dev &amp; Legal Defense Fund Total
+          </p>
+          <p className="text-2xl font-semibold text-amber-700 dark:text-amber-300 mt-1">
+            {fdldfTotal.toLocaleString()}
           </p>
         </div>
         <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-4">

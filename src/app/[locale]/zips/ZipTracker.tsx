@@ -10,6 +10,14 @@ import {
 } from "./zips-data";
 import type { Zip, ZipStatus } from "./types";
 import { SANDBOXES, hasSandbox } from "./sandboxes";
+import {
+  NETWORK_UPGRADES,
+  getNetworkUpgrades,
+  primaryUpgrade,
+  upgradeLabel,
+  upgradeEraColor,
+  type NetworkUpgradeId,
+} from "./networkUpgrades";
 
 export interface ZipTrackerProps {
   zips: Zip[];
@@ -93,6 +101,7 @@ export default function ZipTracker({
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<ZipStatus | "all">("all");
   const [cat, setCat] = useState<string>("all");
+  const [nu, setNu] = useState<string>("all");
   const [sort, setSort] = useState<SortKey>("number-desc");
   const [drawerNum, setDrawerNum] = useState<number | null>(null);
   const [sandboxNum, setSandboxNum] = useState<number | null>(null);
@@ -147,9 +156,11 @@ export default function ZipTracker({
     let arr = zips.filter((z) => {
       if (status !== "all" && z.status !== status) return false;
       if (cat !== "all" && !z.tags.includes(cat)) return false;
+      if (nu !== "all" && !getNetworkUpgrades(z.num).includes(nu as NetworkUpgradeId)) return false;
       if (!tokens.length) return true;
+      const upgrades = getNetworkUpgrades(z.num).map(upgradeLabel).join(" ");
       const hay =
-        `${z.num} zip-${z.num} ${z.title} ${z.tags.join(" ")} ${z.summary || ""}`.toLowerCase();
+        `${z.num} zip-${z.num} ${z.title} ${z.tags.join(" ")} ${upgrades} ${z.summary || ""}`.toLowerCase();
       return tokens.every((t) => hay.includes(t));
     });
     arr = [...arr];
@@ -172,12 +183,7 @@ export default function ZipTracker({
         break;
     }
     return arr;
-  }, [zips, search, status, cat, sort]);
-
-  const nu7Zips = useMemo(
-    () => zips.filter((z) => z.tags.includes("nu7")),
-    [zips],
-  );
+  }, [zips, search, status, cat, nu, sort]);
 
   const drawerZip =
     drawerNum != null ? zips.find((z) => z.num === drawerNum) : null;
@@ -242,9 +248,9 @@ export default function ZipTracker({
             </em>
           </h1>
           <p className="text-[16px] md:text-[17px] text-zinc-600 dark:text-zinc-300 max-w-[680px] leading-relaxed mb-7">
-            Track every ZIP from Draft to Final. Filter by category, search by
-            keyword, and follow what's queued for the next network upgrade — all
-            kept in sync with the canonical{" "}
+            Track every ZIP from Draft to Final. Filter by status, category, or
+            network upgrade, search by keyword, and follow what landed in each
+            upgrade — all kept in sync with the canonical{" "}
             <a
               href="https://github.com/zcash/zips"
               className="text-brand dark:text-[#3fa3e0] hover:underline"
@@ -275,68 +281,6 @@ export default function ZipTracker({
           </div>
         </section>
       )}
-
-      {/* NU7 BAND */}
-      <section
-        className={`text-zinc-100 py-7 md:py-9 relative overflow-hidden ${embedded ? "rounded-md px-4 md:px-6" : "px-4 md:px-8"}`}
-        style={{
-          background: "linear-gradient(135deg, #0f1827 0%, #142943 100%)",
-        }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle at 80% 20%, rgba(244, 183, 40, 0.12) 0%, transparent 40%), radial-gradient(circle at 20% 80%, rgba(25, 132, 200, 0.18) 0%, transparent 50%)`,
-          }}
-        />
-        <div className="relative max-w-[1320px] mx-auto">
-          <div className="flex justify-between items-baseline mb-5 flex-wrap gap-4">
-            <div>
-              <div
-                className="text-[24px] md:text-[28px] tracking-tight font-medium"
-                style={{ fontFamily: "'Fraunces', serif" }}
-              >
-                <span className="font-mono text-[11px] font-semibold bg-[#F4B728] text-zinc-900 px-2.5 py-1 rounded-sm align-middle mr-3 tracking-wider">
-                  NU7
-                </span>
-                Candidate ZIPs for the next network upgrade
-              </div>
-              <div className="text-[13px] text-zinc-400 mt-2 max-w-[540px] leading-relaxed">
-                These ZIPs are under consideration for deployment in NU7. Final
-                inclusion will be defined by draft-arya-deploy-nu7. No decision
-                has been made yet.
-              </div>
-            </div>
-          </div>
-          <div
-            className="grid gap-px border border-white/10"
-            style={{
-              background: "rgba(255,255,255,0.08)",
-              gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-            }}
-          >
-            {nu7Zips.map((z) => (
-              <button
-                key={z.num}
-                onClick={() => setDrawerNum(z.num)}
-                className="text-left bg-white/[0.02] hover:bg-[#F4B728]/10 transition-colors px-5 py-4 flex flex-col gap-1.5"
-              >
-                <div className="font-mono text-[11px] text-[#F4B728] tracking-wider font-semibold">
-                  ZIP {fmtZipNum(z.num)}
-                </div>
-                <div className="text-[14px] font-medium text-zinc-100 leading-snug">
-                  {z.title}
-                </div>
-                {hasSandbox(z.num) && (
-                  <span className="font-mono text-[9px] mt-1 inline-flex items-center gap-1 self-start px-1.5 py-0.5 rounded bg-[#F4B728]/15 text-[#F4B728]">
-                    ⚗ SANDBOX
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CONTROLS */}
       <section
@@ -410,7 +354,6 @@ export default function ZipTracker({
           label="Category"
           options={[
             { id: "all", label: "All categories" },
-            { id: "nu7", label: "NU7 candidate" },
             { id: "consensus", label: "Consensus" },
             { id: "wallet", label: "Wallet" },
             { id: "network", label: "Network" },
@@ -422,6 +365,29 @@ export default function ZipTracker({
             "bg-zinc-900 border-zinc-900 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-900"
           }
         />
+
+        <div className="flex gap-3 items-center">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 font-semibold shrink-0">
+            Network upgrade
+          </span>
+          <select
+            value={nu}
+            onChange={(e) => setNu(e.target.value)}
+            className="bg-white dark:bg-[#0f1720] border border-zinc-200 dark:border-zinc-700 text-[12px] text-zinc-900 dark:text-zinc-100 rounded-full px-3 py-1.5 cursor-pointer outline-none hover:border-zinc-400 dark:hover:border-zinc-500 min-w-[140px]"
+          >
+            <option value="all">All upgrades</option>
+            {NETWORK_UPGRADES.map((u) => {
+              const count = zips.filter((z) =>
+                getNetworkUpgrades(z.num).includes(u.id),
+              ).length;
+              return (
+                <option key={u.id} value={u.id}>
+                  {u.label} ({count})
+                </option>
+              );
+            })}
+          </select>
+        </div>
 
         <div className="flex justify-between items-center pt-1 text-[12px] text-zinc-500 dark:text-zinc-400">
           <span className="font-mono text-[11px]">
@@ -458,9 +424,14 @@ export default function ZipTracker({
           {filtered.length === 0 ? (
             <div className="py-16 text-center text-zinc-500 dark:text-zinc-400">
               <strong className="block text-zinc-900 dark:text-zinc-100 mb-1.5 text-[16px]">
-                No ZIPs match your filters
+                No ZIPs match these filters
               </strong>
-              Try clearing the search or switching to "All".
+              {nu !== "all" && (
+                <span className="block text-[13px] mb-1">
+                  No proposals are associated with {upgradeLabel(nu)}.
+                </span>
+              )}
+              Try clearing the search or switching any filter to "All".
             </div>
           ) : (
             filtered.map((z) => (
@@ -587,25 +558,30 @@ function Filters({
   value,
   onChange,
   activeColor,
+  scroll,
 }: {
   label: string;
   options: { id: string; label: string; count?: number }[];
   value: string;
   onChange: (v: string) => void;
   activeColor: (id: string) => string;
+  scroll?: boolean;
 }) {
-  return (
-    <div className="flex gap-2 flex-wrap items-center">
-      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 font-semibold mr-1">
-        {label}
-      </span>
+  const chips = (
+    <div
+      className={`flex gap-2 items-center ${
+        scroll
+          ? "overflow-x-auto flex-nowrap scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-700 pb-1"
+          : "flex-wrap"
+      }`}
+    >
       {options.map((o) => {
         const active = value === o.id;
         return (
           <button
             key={o.id}
             onClick={() => onChange(o.id)}
-            className={`text-[12px] px-3 py-1.5 rounded-full border transition-colors font-medium inline-flex items-center gap-1.5
+            className={`text-[12px] px-3 py-1.5 rounded-full border transition-colors font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0
               ${
                 active
                   ? activeColor(o.id)
@@ -621,6 +597,14 @@ function Filters({
           </button>
         );
       })}
+    </div>
+  );
+  return (
+    <div className="flex gap-3 items-center">
+      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 font-semibold shrink-0">
+        {label}
+      </span>
+      <div className={scroll ? "flex-1 min-w-0" : ""}>{chips}</div>
     </div>
   );
 }
@@ -663,6 +647,28 @@ function ZipRow({
             {t}
           </span>
         ))}
+        {(() => {
+          const ups = getNetworkUpgrades(zip.num);
+          const primary = primaryUpgrade(zip.num);
+          const ordered = primary
+            ? [primary, ...ups.filter((id) => id !== primary)]
+            : ups;
+          return ordered.map((id) => (
+            <span
+              key={id}
+              className="font-mono text-[10px] px-2 py-0.5 rounded font-medium tracking-wide border"
+              style={{
+                backgroundColor: `hsl(${upgradeEraColor(id)} / 0.15)`,
+                color: `hsl(${upgradeEraColor(id)})`,
+                borderColor: `hsl(${upgradeEraColor(id)} / 0.35)`,
+              }}
+              title={id === primary ? "Primary network upgrade" : "Also associated with"}
+            >
+              {upgradeLabel(id)}
+              {id === primary && ups.length > 1 ? " ·" : ""}
+            </span>
+          ));
+        })()}
       </div>
       <div className="inline-flex items-center gap-2 text-[12px] font-medium text-zinc-700 dark:text-zinc-300">
         <span
@@ -761,6 +767,28 @@ function Drawer({
                 {t}
               </span>
             ))}
+            {(() => {
+              const ups = getNetworkUpgrades(zip.num);
+              const primary = primaryUpgrade(zip.num);
+              const ordered = primary
+                ? [primary, ...ups.filter((id) => id !== primary)]
+                : ups;
+              return ordered.map((id) => (
+                <span
+                  key={id}
+                  className="font-mono text-[10px] px-2 py-0.5 rounded font-medium tracking-wide border"
+                  style={{
+                    backgroundColor: `hsl(${upgradeEraColor(id)} / 0.15)`,
+                    color: `hsl(${upgradeEraColor(id)})`,
+                    borderColor: `hsl(${upgradeEraColor(id)} / 0.35)`,
+                  }}
+                  title={id === primary ? "Primary network upgrade" : "Also associated with"}
+                >
+                  {upgradeLabel(id)}
+                  {id === primary && ups.length > 1 ? " ·" : ""}
+                </span>
+              ));
+            })()}
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cn } from "@/lib/util";
 import { motion } from "framer-motion";
 import { Eye, Lock, Shield } from "lucide-react";
@@ -32,6 +33,13 @@ export const PoolContainer = ({
   amount,
   className,
 }: PoolContainerProps) => {
+
+  const [bubbles] = useState(() =>
+    Array.from({ length: 5 }, () => ({
+      x: `${20 + Math.random() * 60}%`,
+      y: `${Math.random() * 80}%`,
+    }))
+  );
   const Icon = privacyIcons[pool.privacyLevel];
 
   const getPoolStyles = () => {
@@ -157,14 +165,14 @@ export const PoolContainer = ({
         {/* Animated particles for shielded pools */}
         {pool.type !== "transparent" && isFocused && (
           <div className="absolute inset-0">
-            {[...Array(5)].map((_, i) => (
+            {bubbles.map((b, i) => (
               <motion.div
                 key={i}
                 className={cn("absolute w-1 h-1 rounded-full", styles.bg)}
                 initial={{ x: "50%", y: "100%", opacity: 0 }}
                 animate={{
-                  x: `${20 + Math.random() * 60}%`,
-                  y: `${Math.random() * 80}%`,
+                  x: b.x,
+                  y: b.y,
                   opacity: [0, 1, 0],
                 }}
                 transition={{

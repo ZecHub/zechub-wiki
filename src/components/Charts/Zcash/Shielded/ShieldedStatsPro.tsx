@@ -111,6 +111,87 @@ const parseInt10 = (value: string | number): number => {
 };
 
 // Main Component
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (!active || !payload?.length) return null;
+
+    return (
+      <div className="bg-white dark:bg-gray-800 p-4 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg">
+        <p className="font-semibold text-gray-900 dark:text-white mb-2">
+          {label}
+        </p>
+        {payload.map((entry: any, index: number) => {
+          const formattedValue = entry.name.includes("%")
+            ? formatPercentage(entry.value)
+            : entry.dataKey === "closingPrice" ||
+                entry.dataKey === "shieldedMarketCap"
+              ? formatCurrency(entry.value)
+              : formatValue(entry.value);
+          return (
+            <p key={index} className="text-sm" style={{ color: entry.color }}>
+              {`${entry.name}: ${formattedValue}`}
+            </p>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const StatCard = ({
+    label,
+    value,
+    change,
+  }: {
+    label: string;
+    value: string | number;
+    change: number;
+  }) => (
+    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+      <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+        {label}
+      </div>
+      <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1 truncate">
+        {value}
+      </div>
+      <div
+        className={`text-sm font-medium ${
+          change >= 0 ? "text-green-600" : "text-red-600"
+        }`}
+      >
+        {change >= 0 ? "+" : ""}
+        {change.toFixed(1)}%
+      </div>
+    </div>
+  );
+
+  const TabButton = ({
+    active,
+    onClick,
+    label,
+  }: {
+    active: boolean;
+    onClick: () => void;
+    label: string;
+  }) => (
+    <button
+      onClick={onClick}
+      className={`cursor-pointer px-4 py-2 text-sm font-medium rounded-lg transition-all ${
+        active
+          ? "bg-blue-600 text-white shadow-md"
+          : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  const ChartWrapper = ({ children, isMobile }: { children: React.ReactElement; isMobile: boolean }) => (
+    <div className={`w-full ${isMobile ? "h-[340px]" : "h-[450px]"}`}>
+      <ResponsiveContainer width="100%" height="100%">
+        {children}
+      </ResponsiveContainer>
+    </div>
+  );
+
 export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
   const isMobile = useInMobile();
   const [data, setData] = useState<ProcessedData[]>([]);
@@ -232,86 +313,6 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
     height: 80,
   };
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (!active || !payload?.length) return null;
-
-    return (
-      <div className="bg-white dark:bg-gray-800 p-4 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg">
-        <p className="font-semibold text-gray-900 dark:text-white mb-2">
-          {label}
-        </p>
-        {payload.map((entry: any, index: number) => {
-          const formattedValue = entry.name.includes("%")
-            ? formatPercentage(entry.value)
-            : entry.dataKey === "closingPrice" ||
-                entry.dataKey === "shieldedMarketCap"
-              ? formatCurrency(entry.value)
-              : formatValue(entry.value);
-          return (
-            <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {`${entry.name}: ${formattedValue}`}
-            </p>
-          );
-        })}
-      </div>
-    );
-  };
-
-  const StatCard = ({
-    label,
-    value,
-    change,
-  }: {
-    label: string;
-    value: string | number;
-    change: number;
-  }) => (
-    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-      <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-        {label}
-      </div>
-      <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1 truncate">
-        {value}
-      </div>
-      <div
-        className={`text-sm font-medium ${
-          change >= 0 ? "text-green-600" : "text-red-600"
-        }`}
-      >
-        {change >= 0 ? "+" : ""}
-        {change.toFixed(1)}%
-      </div>
-    </div>
-  );
-
-  const TabButton = ({
-    active,
-    onClick,
-    label,
-  }: {
-    active: boolean;
-    onClick: () => void;
-    label: string;
-  }) => (
-    <button
-      onClick={onClick}
-      className={`cursor-pointer px-4 py-2 text-sm font-medium rounded-lg transition-all ${
-        active
-          ? "bg-blue-600 text-white shadow-md"
-          : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-      }`}
-    >
-      {label}
-    </button>
-  );
-
-  const ChartWrapper = ({ children }: { children: React.ReactElement }) => (
-    <div className={`w-full ${isMobile ? "h-[340px]" : "h-[450px]"}`}>
-      <ResponsiveContainer width="100%" height="100%">
-        {children}
-      </ResponsiveContainer>
-    </div>
-  );
 
   if (loading) {
     return (
@@ -371,7 +372,7 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
       <div className="bg-white dark:bg-gray-900 py-4 md:p-6 rounded-lg border border-gray-200 dark:border-gray-700">
         {/* Transactions tab */}
         {activeTab === "transactions" && (
-          <ChartWrapper>
+          <ChartWrapper isMobile={isMobile}>
             <ComposedChart
               data={data}
               barCategoryGap={isMobile ? 25 : 40}
@@ -515,7 +516,7 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
 
         {/* Price & Market Cap tab */}
         {activeTab === "price" && (
-          <ChartWrapper>
+          <ChartWrapper isMobile={isMobile}>
             <ComposedChart data={data}>
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -606,7 +607,7 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
 
         {/* Network Nodes tab */}
         {activeTab === "nodes" && (
-          <ChartWrapper>
+          <ChartWrapper isMobile={isMobile}>
             <ComposedChart data={data}>
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -716,7 +717,7 @@ export default function ZcashDashboard({ chartRef }: ZcashDashboardProps) {
 
         {/* Shielded Metrics tab */}
         {activeTab === "shielded" && (
-          <ChartWrapper>
+          <ChartWrapper isMobile={isMobile}>
             <ComposedChart data={data}>
               <CartesianGrid
                 strokeDasharray="3 3"

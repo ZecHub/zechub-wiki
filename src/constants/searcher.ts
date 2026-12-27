@@ -626,23 +626,9 @@ export const searcher: Searcher[] = [
   },
   {
     name: "Tutorials",
-    desc: "How to buy ZEC in Gemini",
-    url: "/tutorials/exchanges",
-  },
-  {
-    name: "Full Node Tutorials",
-    desc: "Full Nodes validate transparent and shielded transactions on the Network",
-    url: "/tutorials/full-node-tutorials",
-  },
-  {
-    name: "Shielding ZEC",
-    desc: "This video was created to show users how to shield their ZEC.",
-    url: "/tutorials/using-zcash",
-  },
-  {
-    name: "Wallet Tutorials",
-    desc: "Below are a list of wallet tutorials that can help you get started with ZEC.",
-    url: "/tutorials/wallet-tutorials",
+    desc: "Hands-on tutorials and video walkthroughs for wallets, exchanges, shielding ZEC and running a node.",
+    url: "/zechub-tutorials",
+    aliases: ["Wallet Tutorials", "Full Node Tutorials", "Shielding ZEC", "Exchange Tutorials", "video tutorials"],
   },
   {
     name: "Wallets",

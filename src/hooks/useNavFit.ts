@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 // The desktop menu bar needs more room in some languages ("Fa Zcash di dwuma",
 // "Использовать Zcash"). Instead of dropping the whole bar as soon as it does
@@ -38,7 +38,7 @@ export function useNavFit(
   onBarFits?: () => void,
 ) {
   const onBarFitsRef = useRef(onBarFits);
-  onBarFitsRef.current = onBarFits;
+  useEffect(() => { onBarFitsRef.current = onBarFits; }, [onBarFits]);
   const [level, setLevel] = useState(0);
   // needed[l] = content width of level l, recorded when it overflowed.
   const neededRef = useRef<number[]>([]);
@@ -55,7 +55,7 @@ export function useNavFit(
       neededRef.current = [];
       fallbackRowRef.current = 0;
       if (level !== 0) {
-        setLevel(0);
+        queueMicrotask(() => setLevel(0));
         return;
       }
     }
