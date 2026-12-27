@@ -444,6 +444,12 @@ export function parseZcashTransaction(
   if (version < 1 || version > 7) {
     throw new Error(`Unsupported transaction version: ${version}`);
   }
+  if (version >= 3 && !fOverwintered) {
+    throw new Error(`v${version} transaction must set fOverwintered`);
+  }
+  if (version < 3 && fOverwintered) {
+    throw new Error(`v${version} transaction must not set fOverwintered`);
+  }
 
   const tx: ParsedTransaction = {
     version,
@@ -462,10 +468,9 @@ export function parseZcashTransaction(
   let parsed: ParsedTransaction;
   const isTestnet = network === 'testnet';
   if (version === 7) {
-    if (!fOverwintered) throw new Error('v7 transaction must set fOverwintered');
     parsed = parseV7Transaction(reader, tx, isTestnet);
-  } else if (version >= 5 && fOverwintered) {
-    // V5 transactions (NU5+) have a different field ordering per ZIP-225.
+  } else if (version >= 5) {
+    // V5/V6 transactions (NU5+/Ironwood) have a different field ordering per ZIP-225 / ZIP-229.
     parsed = parseV5Transaction(reader, tx, isTestnet);
   } else {
     parsed = parseLegacyTransaction(reader, tx, version, fOverwintered, isTestnet);

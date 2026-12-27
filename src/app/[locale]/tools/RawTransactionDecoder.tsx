@@ -21,6 +21,32 @@ const versionLabel = (tx: ParsedTransaction) => {
   return `v${tx.version}`;
 };
 
+function mapDecodeError(
+  errorMessage: string,
+  errors: RawTransactionDecoderMessages["errors"],
+): string {
+  const versionMatch = errorMessage.match(/^Unsupported transaction version: (\d+)$/);
+  if (errorMessage === "Invalid hex string") return errors.invalidHex;
+  if (errorMessage === "Transaction hex is too short") return errors.tooShort;
+  if (errorMessage.includes("2 MB limit")) return errors.tooLarge;
+  if (versionMatch) {
+    return errors.unsupportedVersion.replace("{version}", versionMatch[1]);
+  }
+  if (errorMessage === "Unexpected trailing transaction data") {
+    return errors.trailingData;
+  }
+  if (
+    errorMessage.startsWith("Unexpected end") ||
+    errorMessage.startsWith("Cannot skip") ||
+    /trailing bytes/i.test(errorMessage) ||
+    /\bv7\b/.test(errorMessage) ||
+    errorMessage.includes("fOverwintered")
+  ) {
+    return errors.malformed;
+  }
+  return errors.decodeFailed;
+}
+
 export default function RawTransactionDecoder({
   messages,
   locale,
@@ -33,32 +59,32 @@ export default function RawTransactionDecoder({
   const [result, setResult] = useState<ParsedTransaction | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  function decode() {
+  function decodeWith(rawHex: string, targetNetwork: "mainnet" | "testnet") {
     setError(null);
     setResult(null);
     try {
-      const parsed = parseZcashTransaction(hex, network);
+      const parsed = parseZcashTransaction(rawHex, targetNetwork);
       setResult(parsed);
     } catch (reason) {
       const errorMessage = reason instanceof Error ? reason.message : "";
-      const versionMatch = errorMessage.match(/^Unsupported transaction version: (\d+)$/);
-      if (errorMessage === "Invalid hex string") setError(messages.errors.invalidHex);
-      else if (errorMessage === "Transaction hex is too short") setError(messages.errors.tooShort);
-      else if (errorMessage.includes("2 MB limit")) setError(messages.errors.tooLarge);
-      else if (versionMatch) {
-        setError(messages.errors.unsupportedVersion.replace("{version}", versionMatch[1]));
-      } else if (errorMessage === "Unexpected trailing transaction data") {
-        setError(messages.errors.trailingData);
-      } else if (
-        errorMessage.startsWith("Unexpected end") ||
-        errorMessage.startsWith("Cannot skip") ||
-        errorMessage.includes("trailing bytes") ||
-        errorMessage.startsWith("v7 ")
-      ) {
-        setError(messages.errors.malformed);
-      } else {
-        setError(messages.errors.decodeFailed);
-      }
+      setError(mapDecodeError(errorMessage, messages.errors));
+    }
+  }
+
+  function decode() {
+    decodeWith(hex, network);
+  }
+
+  function handleHexChange(nextHex: string) {
+    setHex(nextHex);
+    if (result !== null) setResult(null);
+    if (error !== null) setError(null);
+  }
+
+  function handleNetworkChange(nextNetwork: "mainnet" | "testnet") {
+    setNetwork(nextNetwork);
+    if (result !== null && hex.trim()) {
+      decodeWith(hex, nextNetwork);
     }
   }
 
@@ -67,6 +93,9 @@ export default function RawTransactionDecoder({
     setResult(null);
     setError(null);
   }
+
+  const transparentInputsCount = result ? result.vin.length + (result.pqVin?.length ?? 0) : 0;
+  const transparentOutputsCount = result ? result.vout.length + (result.pqVout?.length ?? 0) : 0;
 
   return (
     <div className="space-y-5">
@@ -81,7 +110,7 @@ export default function RawTransactionDecoder({
         <textarea
           id="raw-zcash-transaction"
           value={hex}
-          onChange={(event) => setHex(event.target.value)}
+          onChange={(event) => handleHexChange(event.target.value)}
           placeholder={messages.inputPlaceholder}
           className={`${INPUT_CLASS} min-h-36 resize-y`}
           autoComplete="off"
@@ -96,7 +125,7 @@ export default function RawTransactionDecoder({
           <select
             id="transaction-network"
             value={network}
-            onChange={(event) => setNetwork(event.target.value as "mainnet" | "testnet")}
+            onChange={(event) => handleNetworkChange(event.target.value as "mainnet" | "testnet")}
             className={INPUT_CLASS}
           >
             <option value="mainnet">Mainnet</option>
@@ -135,8 +164,8 @@ export default function RawTransactionDecoder({
                 new Intl.NumberFormat(locale).format(result.size),
               )}
             />
-            <Summary label={messages.transparentInputs} value={String(result.vin.length)} />
-            <Summary label={messages.transparentOutputs} value={String(result.vout.length)} />
+            <Summary label={messages.transparentInputs} value={String(transparentInputsCount)} />
+            <Summary label={messages.transparentOutputs} value={String(transparentOutputsCount)} />
             <Summary label={messages.orchardActions} value={String(result.orchardActions)} />
             <Summary label={messages.ironwoodActions} value={String(result.ironwoodActions)} />
           </dl>
