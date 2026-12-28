@@ -79,11 +79,19 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 }
 
 function getCallerIp(req: NextRequest): string {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("x-real-ip") ??
-    "unknown"
-  );
+  // The leftmost x-forwarded-for entry is client-supplied and spoofable, so it
+  // must not key the rate limiter: rotating it would mint a fresh bucket per
+  // request and defeat the only cost control on this endpoint. Trust only the
+  // hop appended by our own proxy, reading TRUSTED_PROXY_HOPS entries in from
+  // the right (default 1, e.g. the platform edge).
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) {
+    const parts = xff.split(",").map((p) => p.trim()).filter(Boolean);
+    const hops = Math.max(1, Number(process.env.TRUSTED_PROXY_HOPS ?? "1") || 1);
+    const idx = parts.length - hops;
+    if (idx >= 0 && parts[idx]) return parts[idx];
+  }
+  return req.headers.get("x-real-ip")?.trim() ?? "unknown";
 }
 
 function pathToWikiUrl(rawPath: string): string {
