@@ -14,6 +14,7 @@ import WalletBirthday from "./WalletBirthday";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
+import WhatsPublic from "./WhatsPublic";
 import RawTransactionDecoder from "./RawTransactionDecoder";
 import MemoDecryptor from "./MemoDecryptor";
 import type { ToolsPageMessages } from "./tool-messages";
@@ -28,6 +29,7 @@ type TabId =
   | "address-decoder"
   | "viewing-key"
   | "fee-calculator"
+  | "whats-public"
   | "linkability"
   | "faucet"
   | "block-time"
@@ -102,6 +104,14 @@ const TABS: Tab[] = [
     badge: "ZIP-317",
     title: "Fee Calculator",
     subtitle: "Work out a transaction's conventional fee from its inputs and outputs",
+  },
+  {
+    id: "whats-public",
+    label: "What the World Sees",
+    shortLabel: "Public?",
+    badge: "Privacy",
+    title: "What the World Sees",
+    subtitle: "Find out what anyone can read about your address or your payment",
   },
   {
     id: "linkability",
@@ -269,6 +279,7 @@ export default function ToolTabs({
           {active === "address-decoder" && <AddressDecoder />}
           {active === "viewing-key" && <ViewingKeyInspector />}
           {active === "fee-calculator" && <FeeCalculator />}
+          {active === "whats-public" && <WhatsPublic />}
           {active === "linkability" && <LinkabilityCheck />}
           {active === "faucet" && <Faucet />}
           {active === "block-time" && <BlockTime />}
