@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/UI/shadcn/card";
-import { RefObject, useState } from "react";
+import { RefObject, useEffect, useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import CardContentShielded from "./Shielded/CardContent";
 import CardContentTxn from "./Transparent/CardContent";
@@ -20,9 +21,13 @@ type ZcashChartProps = {
 
 type SupplyType = "shielded" | "transparent" | "totalSupply";
 
+const CHART_PARAM = "chart";
+
 function ZcashChart(props: ZcashChartProps) {
   const { t } = useLanguage();
   const chartT = t?.pages?.dashboard?.charts?.zcashChart;
+  const router = useRouter();
+  const pathname = usePathname();
 
   const [supplyTab, setSupplyTab] = useState<SupplyType>("shielded");
   const [activeTab, setActiveTab] = useState("supply");
@@ -45,11 +50,36 @@ function ZcashChart(props: ZcashChartProps) {
     { value: "price", label: chartT?.price || "Price" },
   ];
 
+  const validValues = tabs.map((t) => t.value);
+
+  // Read ?chart= after mount so the server render stays stable.
+  // Same pattern as the parent dashboard's ?tab= effect.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const chart = params.get(CHART_PARAM);
+    if (chart && validValues.includes(chart)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveTab(chart);
+    }
+    // validValues is derived from static tabs; no need to re-run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleTabChange = (newTab: string) => {
     if (supplyTab !== "shielded") {
       setSupplyTab("shielded");
     }
     setActiveTab(newTab);
+
+    if (!pathname) return;
+    const params = new URLSearchParams(window.location.search);
+    if (newTab === "supply") {
+      params.delete(CHART_PARAM);
+    } else {
+      params.set(CHART_PARAM, newTab);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
   return (
