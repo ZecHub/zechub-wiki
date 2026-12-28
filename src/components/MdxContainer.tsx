@@ -96,7 +96,7 @@ export default async function MdxContainer({
         }`}
       >
         {hasSideMenu && (
-          <div className="relative w-full shrink-0 lg:w-72 lg:min-w-[18rem] lg:max-w-xs">
+          <div className="relative w-full shrink-0 lg:flex lg:flex-col lg:w-72 lg:min-w-[18rem] lg:max-w-xs">
             {sideMenu}
           </div>
         )}
