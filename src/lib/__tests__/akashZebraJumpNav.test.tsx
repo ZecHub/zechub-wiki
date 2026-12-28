@@ -6,7 +6,7 @@
 
 import Page from "@/app/[locale]/[...slug]/page";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MDXRemote } from "@/components/MDXRemote";
 import React from "react";
 
 jest.mock("next-intl", () => ({

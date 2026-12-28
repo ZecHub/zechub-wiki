@@ -169,7 +169,7 @@ import { Metadata } from "next";
 import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MDXRemote } from "@/components/MDXRemote";
 import MdxComponents from "@/components/MdxComponents/MdxComponent";
 import MdxReady from "@/components/MdxReady";
 import { rehypeStripDangerous } from "@/lib/rehypeStripDangerous";
@@ -6451,7 +6451,7 @@ export default async function Page(props: {
   // markdown (HTML or markdown form) and show it as <EditPageLink/> instead, on every page alike.
   let editUrl = "";
   processedMarkdown = processedMarkdown
-    .replace(/<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*<img\b[^>]*shields\.io\/badge\/Edit[^>]*\/?>\s*<\/a>[ \t]*\n?/gi, (_m, u) => {
+    .replace(/<a\b[^>]*\bhref="([^"]+)"[^>]*>[^<]*<img\b[^>]*shields\.io\/badge\/Edit[^>]*\/?>\s*<\/a>[ \t]*\n?/gi, (_m, u) => {
       editUrl = editUrl || u;
       return "";
     })
@@ -7127,6 +7127,7 @@ export default async function Page(props: {
           {editUrl ? <EditPageLink href={editUrl} /> : null}
           <MDXRemote
             source={mdxSource}
+            file={`${locale}: ${contentUrl}`}
             components={MdxComponents}
             options={{ blockJS: true, mdxOptions: mdxCompileOptions }}
           />
