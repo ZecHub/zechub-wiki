@@ -202,5 +202,5 @@ Filter by the Zcash network upgrades a wallet supports. Each option is a network
 
 | ID | Label | Aliases | Definition |
 | --- | --- | --- | --- |
-| 9.1 | NU7 | — | **NU7** is the current Zcash network upgrade, active since November 2026. It introduced 25-second target blocks, the Network Sustainability Mechanism, and the end of version 4 transactions. Wallets marked **Compatible** or **Compatible for Transparent ZEC** are included; **In Progress**, **Not Ready**, and **Not Verified** are not. |
-| 9.2 | NU8 | — | **NU8** is the next planned Zcash network upgrade. It is not active yet. A wallet appears under this filter when the directory reports NU8 compatibility; until then, the filter returns no wallets. See [Zakura's NU8 guide](https://zakura.com/nu8/) for details. |
+| 9.1 | NU7 | — | **NU7** is a previous Zcash network upgrade. This historical filter is shown only when wallet metadata lists NU7; it does not affect wallet ranking. |
+| 9.2 | NU8 | — | **NU8** is the active Zcash network upgrade. Wallets marked **Compatible**, **Ready**, or **Compatible for Transparent ZEC** appear under this filter. NU8 compatibility does not necessarily mean support for post-quantum addresses. |
