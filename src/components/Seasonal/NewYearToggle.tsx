@@ -1,28 +1,29 @@
 "use client";
-import { useEffect, useState } from "react";
-import { isNewYearSeason, previewOverride } from "@/lib/newYearSeason";
+import { useSyncExternalStore } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { isNewYearSeason, previewOverride } from "@/lib/newYearSeason";
 import { SPARKLES_EVENT, readSparklesEnabled, writeSparklesEnabled } from "@/lib/newYearPreference";
+
+const subscribeNever = () => () => {};
+
+function subscribePreference(onChange: () => void) {
+  window.addEventListener(SPARKLES_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(SPARKLES_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+const canShow = () =>
+  isNewYearSeason(new Date(), previewOverride()) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Footer switch for the new year sparkles. It only appears on the home page (the only place the sparkles run), during
 // the season, and not for visitors who asked for reduced motion (the sparkles do not run for them anyway).
 export default function NewYearToggle() {
-  const [visible, setVisible] = useState(false);
-  const [enabled, setEnabled] = useState(true);
   const onHome = usePathname() === "/";
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setVisible(isNewYearSeason(new Date(), previewOverride()) && !motion.matches);
-    const sync = () => setEnabled(readSparklesEnabled());
-    sync();
-    window.addEventListener(SPARKLES_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(SPARKLES_EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
+  const visible = useSyncExternalStore(subscribeNever, canShow, () => false);
+  const enabled = useSyncExternalStore(subscribePreference, readSparklesEnabled, () => true);
 
   if (!visible || !onHome) return null;
   return (
