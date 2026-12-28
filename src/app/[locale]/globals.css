@@ -1178,12 +1178,13 @@ main table tbody tr:hover {
    picked a colour theme. SeasonTheme sets the attribute.
    --------------------------------------------------------------------------- */
 :root[data-season="newyear"]:not([data-color-theme]) {
-  --color-brand: #a87500;
-  --color-brand-hover: #855b00;
+  --color-brand: #8f6200;
+  --color-brand-hover: #764f00;
   --color-brand-soft: #e8b245;
 }
 :root.dark[data-season="newyear"]:not([data-color-theme]) {
   --color-brand: #e8b245;
   --color-brand-hover: #c99524;
   --color-brand-soft: #f3cf7f;
+  --color-on-brand: #1a1305;
 }
