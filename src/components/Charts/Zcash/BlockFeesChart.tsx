@@ -21,6 +21,21 @@ type BlockFeesChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
+const NU7_HEIGHT = 3_543_405;
+
+function rollingMedian(values: number[], window: number): number[] {
+  const half = Math.floor(window / 2);
+  return values.map((_, i) => {
+    const slice = values
+      .slice(Math.max(0, i - half), i + half + 1)
+      .filter((v) => Number.isFinite(v) && v > 0)
+      .sort((a, b) => a - b);
+    if (!slice.length) return 0;
+    const mid = Math.floor(slice.length / 2);
+    return slice.length % 2 ? slice[mid] : (slice[mid - 1] + slice[mid]) / 2;
+  });
+}
+
 export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
   const [blockFees, setBlockFees] = useState<BlockFees[]>([]);
   const [loading, setLoading] = useState(false);
@@ -55,7 +70,6 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
     };
   }, []);
 
-  // Extract available years from the data
   const availableYears = useMemo(() => {
     const years = new Set<string>();
     blockFees.forEach((d) => {
@@ -63,33 +77,38 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
         try {
           const year = dateFns.format(new Date(d.Date), "yyyy");
           years.add(year);
-        } catch (err) {
-          console.error("Error parsing date:", d.Date);
+        } catch {
+          // ignore bad dates
         }
       }
     });
-    return Array.from(years).sort((a, b) => b.localeCompare(a)); // Sort descending
+    return Array.from(years).sort((a, b) => b.localeCompare(a));
   }, [blockFees]);
 
   const parsedData = useMemo(() => {
     let filtered = blockFees;
 
-    // Filter by year if a specific year is selected
     if (selectedYear !== "all") {
       filtered = blockFees.filter((d) => {
         if (!d.Date) return false;
         try {
-          const year = dateFns.format(new Date(d.Date), "yyyy");
-          return year === selectedYear;
-        } catch (err) {
+          return dateFns.format(new Date(d.Date), "yyyy") === selectedYear;
+        } catch {
           return false;
         }
       });
     }
 
-    return filtered.map((d) => ({
+    const fees = filtered.map((d) => Number(d.Fees) || 0);
+    const medians = rollingMedian(fees, 7);
+
+    return filtered.map((d, i) => ({
       block: d.Block,
-      fees: parseFloat(d.Fees),
+      fees: Number(d.Fees) || 0,
+      minerFees: d.Block >= NU7_HEIGHT ? (d.MinerFees ?? null) : null,
+      nsmContribution:
+        d.Block >= NU7_HEIGHT ? (d.NsmContribution ?? null) : null,
+      median: medians[i] > 0 ? medians[i] : null,
       date: d.Date,
     }));
   }, [blockFees, selectedYear]);
@@ -99,7 +118,6 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
       <div className="flex items-center justify-between mb-4">
         <ChartHeader title="Block Fees" />
 
-        {/* Year Filter Dropdown */}
         <div className="flex items-center gap-2">
           <label
             htmlFor="year-filter"
@@ -142,15 +160,18 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
           <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.1} />
           <XAxis dataKey="block" tick={{ fontSize, fill: "#94a3b8" }} />
           <YAxis
+            scale="log"
+            domain={[0.00001, "auto"]}
+            allowDataOverflow
             tickFormatter={(v) =>
-              v >= 1_000_000
-                ? `${v / 1_000_000}M`
-                : v >= 1_000
-                ? `${v / 1_000}K`
-                : v
+              v >= 1
+                ? v.toFixed(2)
+                : v >= 0.001
+                ? v.toFixed(4)
+                : v.toExponential(0)
             }
             tick={{ fontSize, fill: "#94a3b8" }}
-            width={60}
+            width={70}
           />
           <Tooltip
             content={({ active, payload, label }) => {
@@ -160,7 +181,7 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
 
               return (
                 <div className="rounded-md px-3 py-2 shadow-md border text-sm bg-slate-800 border-slate-700 text-slate-100">
-                  <p className="font-semibold">{block}</p>
+                  <p className="font-semibold">Block {block}</p>
                   <p className="text-xs text-slate-400 mb-2">{date}</p>
 
                   {payload.map((entry, idx) => (
@@ -170,7 +191,12 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
                       style={{ color: entry.color }}
                     >
                       <span>{entry.name}</span>
-                      <span className="text-slate-50">{entry.value} ZEC</span>
+                      <span className="text-slate-50">
+                        {typeof entry.value === "number"
+                          ? entry.value.toFixed(6)
+                          : entry.value}{" "}
+                        ZEC
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -184,14 +210,38 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
             content={() => (
               <div
                 style={{ paddingTop: 20 }}
-                className="flex justify-center gap-6 text-sm text-slate-600 dark:text-slate-300"
+                className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-300"
               >
                 <div className="flex items-center gap-2">
                   <span
                     className="w-3 h-3 inline-block rounded-sm"
-                    style={{ background: "#3b82f6" }}
+                    style={{ background: "hsl(var(--chart-4))" }}
                   />
-                  <p>Block Fees</p>
+                  <p>Total Fees</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-3 h-3 inline-block rounded-sm"
+                    style={{ background: "#22c55e" }}
+                  />
+                  <p>Miner Fees (40%)</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-3 h-3 inline-block rounded-sm"
+                    style={{ background: "#f59e0b" }}
+                  />
+                  <p>NSM (60%)</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-3 h-0.5 inline-block"
+                    style={{
+                      background: "#e2e8f0",
+                      borderTop: "2px dashed #e2e8f0",
+                    }}
+                  />
+                  <p>7-pt Median</p>
                 </div>
               </div>
             )}
@@ -199,11 +249,43 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
           <Area
             type="monotone"
             dataKey="fees"
-            name="Fees"
+            name="Total Fees"
             stroke="hsl(var(--chart-4))"
-            fillOpacity={1}
             fill="url(#blockFeesGradient)"
+            fillOpacity={0.25}
+            strokeWidth={1.5}
+            connectNulls
+          />
+          <Area
+            type="monotone"
+            dataKey="minerFees"
+            name="Miner Fees (40%)"
+            stroke="#22c55e"
+            fill="#22c55e"
+            fillOpacity={0.15}
+            strokeWidth={1.5}
+            connectNulls
+          />
+          <Area
+            type="monotone"
+            dataKey="nsmContribution"
+            name="NSM (60%)"
+            stroke="#f59e0b"
+            fill="#f59e0b"
+            fillOpacity={0.15}
+            strokeWidth={1.5}
+            connectNulls
+          />
+          <Area
+            type="monotone"
+            dataKey="median"
+            name="7-pt Median"
+            stroke="#e2e8f0"
+            fill="none"
             strokeWidth={2}
+            strokeDasharray="4 3"
+            dot={false}
+            connectNulls
           />
         </AreaChart>
       </ChartContainer>

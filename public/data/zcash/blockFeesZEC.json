@@ -18357,948 +18357,1264 @@
     "Date": "11/06/2026",
     "Block": 3543968,
     "Fees": 0.00003,
+    "MinerFees": 0.000012,
+    "NsmContribution": 0.000018,
     "TxCount": 2
   },
   {
     "Date": "11/06/2026",
     "Block": 3545120,
     "Fees": 0.00019068,
+    "MinerFees": 0.00007627,
+    "NsmContribution": 0.00011441,
     "TxCount": 2
   },
   {
     "Date": "11/06/2026",
     "Block": 3546272,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/07/2026",
     "Block": 3547424,
     "Fees": 0.00016212,
+    "MinerFees": 0.00006485,
+    "NsmContribution": 0.00009727,
     "TxCount": 2
   },
   {
     "Date": "11/07/2026",
     "Block": 3548576,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "11/07/2026",
     "Block": 3549728,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/08/2026",
     "Block": 3550880,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/08/2026",
     "Block": 3552032,
     "Fees": 0.00012826,
+    "MinerFees": 0.0000513,
+    "NsmContribution": 0.00007696,
     "TxCount": 2
   },
   {
     "Date": "11/08/2026",
     "Block": 3553184,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/09/2026",
     "Block": 3554336,
     "Fees": 0.0011145,
+    "MinerFees": 0.0004458,
+    "NsmContribution": 0.0006687,
     "TxCount": 9
   },
   {
     "Date": "11/09/2026",
     "Block": 3555488,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/09/2026",
     "Block": 3556640,
     "Fees": 0.0015,
+    "MinerFees": 0.0006,
+    "NsmContribution": 0.0009,
     "TxCount": 10
   },
   {
     "Date": "11/10/2026",
     "Block": 3557792,
     "Fees": 0.001,
+    "MinerFees": 0.0004,
+    "NsmContribution": 0.0006,
     "TxCount": 5
   },
   {
     "Date": "11/10/2026",
     "Block": 3558944,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/10/2026",
     "Block": 3560096,
     "Fees": 0.0005,
+    "MinerFees": 0.0002,
+    "NsmContribution": 0.0003,
     "TxCount": 5
   },
   {
     "Date": "11/11/2026",
     "Block": 3561248,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/11/2026",
     "Block": 3562400,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/11/2026",
     "Block": 3563552,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "11/12/2026",
     "Block": 3564704,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/12/2026",
     "Block": 3565856,
     "Fees": 0.0008,
+    "MinerFees": 0.00032,
+    "NsmContribution": 0.00048,
     "TxCount": 6
   },
   {
     "Date": "11/12/2026",
     "Block": 3567008,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/13/2026",
     "Block": 3568160,
     "Fees": 0.0002,
+    "MinerFees": 0.00008,
+    "NsmContribution": 0.00012,
     "TxCount": 3
   },
   {
     "Date": "11/13/2026",
     "Block": 3569312,
     "Fees": 0.00003,
+    "MinerFees": 0.000012,
+    "NsmContribution": 0.000018,
     "TxCount": 2
   },
   {
     "Date": "11/13/2026",
     "Block": 3570464,
     "Fees": 0.00205932,
+    "MinerFees": 0.00082373,
+    "NsmContribution": 0.00123559,
     "TxCount": 8
   },
   {
     "Date": "11/14/2026",
     "Block": 3571616,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "11/14/2026",
     "Block": 3572768,
     "Fees": 0.0002,
+    "MinerFees": 0.00008,
+    "NsmContribution": 0.00012,
     "TxCount": 2
   },
   {
     "Date": "11/14/2026",
     "Block": 3573920,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/15/2026",
     "Block": 3575072,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/15/2026",
     "Block": 3576224,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/15/2026",
     "Block": 3577376,
     "Fees": 0.000512,
+    "MinerFees": 0.0002048,
+    "NsmContribution": 0.0003072,
     "TxCount": 6
   },
   {
     "Date": "11/16/2026",
     "Block": 3578528,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "11/16/2026",
     "Block": 3579680,
     "Fees": 0.00039044,
+    "MinerFees": 0.00015618,
+    "NsmContribution": 0.00023426,
     "TxCount": 3
   },
   {
     "Date": "11/16/2026",
     "Block": 3580832,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/17/2026",
     "Block": 3581984,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/17/2026",
     "Block": 3583136,
     "Fees": 0.00108825,
+    "MinerFees": 0.0004353,
+    "NsmContribution": 0.00065295,
     "TxCount": 2
   },
   {
     "Date": "11/17/2026",
     "Block": 3584288,
     "Fees": 0.00076334,
+    "MinerFees": 0.00030534,
+    "NsmContribution": 0.000458,
     "TxCount": 4
   },
   {
     "Date": "11/18/2026",
     "Block": 3585440,
     "Fees": 0.00145,
+    "MinerFees": 0.00058,
+    "NsmContribution": 0.00087,
     "TxCount": 5
   },
   {
     "Date": "11/18/2026",
     "Block": 3586592,
     "Fees": 0.0013736,
+    "MinerFees": 0.00054944,
+    "NsmContribution": 0.00082416,
     "TxCount": 8
   },
   {
     "Date": "11/18/2026",
     "Block": 3587744,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/19/2026",
     "Block": 3588896,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/19/2026",
     "Block": 3590048,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/19/2026",
     "Block": 3591200,
     "Fees": 0.0003,
+    "MinerFees": 0.00012,
+    "NsmContribution": 0.00018,
     "TxCount": 2
   },
   {
     "Date": "11/20/2026",
     "Block": 3592352,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/20/2026",
     "Block": 3593504,
     "Fees": 0.0004,
+    "MinerFees": 0.00016,
+    "NsmContribution": 0.00024,
     "TxCount": 3
   },
   {
     "Date": "11/20/2026",
     "Block": 3594656,
     "Fees": 0.00025,
+    "MinerFees": 0.0001,
+    "NsmContribution": 0.00015,
     "TxCount": 2
   },
   {
     "Date": "11/21/2026",
     "Block": 3595808,
     "Fees": 0.00075,
+    "MinerFees": 0.0003,
+    "NsmContribution": 0.00045,
     "TxCount": 7
   },
   {
     "Date": "11/21/2026",
     "Block": 3596960,
     "Fees": 0.00085652,
+    "MinerFees": 0.00034261,
+    "NsmContribution": 0.00051391,
     "TxCount": 7
   },
   {
     "Date": "11/21/2026",
     "Block": 3598112,
     "Fees": 0.00052,
+    "MinerFees": 0.000208,
+    "NsmContribution": 0.000312,
     "TxCount": 9
   },
   {
     "Date": "11/22/2026",
     "Block": 3599264,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/22/2026",
     "Block": 3600416,
     "Fees": 0.000113,
+    "MinerFees": 0.0000452,
+    "NsmContribution": 0.0000678,
     "TxCount": 2
   },
   {
     "Date": "11/22/2026",
     "Block": 3601568,
     "Fees": 0.00002,
+    "MinerFees": 8e-6,
+    "NsmContribution": 0.000012,
     "TxCount": 2
   },
   {
     "Date": "11/23/2026",
     "Block": 3602720,
     "Fees": 0.00045,
+    "MinerFees": 0.00018,
+    "NsmContribution": 0.00027,
     "TxCount": 4
   },
   {
     "Date": "11/23/2026",
     "Block": 3603872,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/23/2026",
     "Block": 3605024,
     "Fees": 0.00045,
+    "MinerFees": 0.00018,
+    "NsmContribution": 0.00027,
     "TxCount": 4
   },
   {
     "Date": "11/24/2026",
     "Block": 3606176,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/24/2026",
     "Block": 3607328,
     "Fees": 0.0002,
+    "MinerFees": 0.00008,
+    "NsmContribution": 0.00012,
     "TxCount": 3
   },
   {
     "Date": "11/24/2026",
     "Block": 3608480,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/25/2026",
     "Block": 3609632,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "11/25/2026",
     "Block": 3610784,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/25/2026",
     "Block": 3611936,
     "Fees": 0.00037826,
+    "MinerFees": 0.0001513,
+    "NsmContribution": 0.00022696,
     "TxCount": 4
   },
   {
     "Date": "11/26/2026",
     "Block": 3613088,
     "Fees": 0.000394,
+    "MinerFees": 0.0001576,
+    "NsmContribution": 0.0002364,
     "TxCount": 3
   },
   {
     "Date": "11/26/2026",
     "Block": 3614240,
     "Fees": 0.00042,
+    "MinerFees": 0.000168,
+    "NsmContribution": 0.000252,
     "TxCount": 5
   },
   {
     "Date": "11/26/2026",
     "Block": 3615392,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/27/2026",
     "Block": 3616544,
     "Fees": 0.0016,
+    "MinerFees": 0.00064,
+    "NsmContribution": 0.00096,
     "TxCount": 7
   },
   {
     "Date": "11/27/2026",
     "Block": 3617696,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/27/2026",
     "Block": 3618848,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/28/2026",
     "Block": 3620000,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/28/2026",
     "Block": 3621152,
     "Fees": 0.00002,
+    "MinerFees": 8e-6,
+    "NsmContribution": 0.000012,
     "TxCount": 2
   },
   {
     "Date": "11/28/2026",
     "Block": 3622304,
     "Fees": 0.000465,
+    "MinerFees": 0.000186,
+    "NsmContribution": 0.000279,
     "TxCount": 3
   },
   {
     "Date": "11/29/2026",
     "Block": 3623456,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "11/29/2026",
     "Block": 3624608,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/29/2026",
     "Block": 3625760,
     "Fees": 0.00018,
+    "MinerFees": 0.000072,
+    "NsmContribution": 0.000108,
     "TxCount": 3
   },
   {
     "Date": "11/30/2026",
     "Block": 3626912,
     "Fees": 0.00035,
+    "MinerFees": 0.00014,
+    "NsmContribution": 0.00021,
     "TxCount": 2
   },
   {
     "Date": "11/30/2026",
     "Block": 3628064,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "11/30/2026",
     "Block": 3629216,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/01/2026",
     "Block": 3630368,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "12/01/2026",
     "Block": 3631520,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/01/2026",
     "Block": 3632672,
     "Fees": 0.00089068,
+    "MinerFees": 0.00035627,
+    "NsmContribution": 0.00053441,
     "TxCount": 7
   },
   {
     "Date": "12/02/2026",
     "Block": 3633824,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/02/2026",
     "Block": 3634976,
     "Fees": 0.0018,
+    "MinerFees": 0.00072,
+    "NsmContribution": 0.00108,
     "TxCount": 5
   },
   {
     "Date": "12/02/2026",
     "Block": 3636128,
     "Fees": 0.0003,
+    "MinerFees": 0.00012,
+    "NsmContribution": 0.00018,
     "TxCount": 2
   },
   {
     "Date": "12/03/2026",
     "Block": 3637280,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/03/2026",
     "Block": 3638432,
     "Fees": 0.0011511,
+    "MinerFees": 0.00046044,
+    "NsmContribution": 0.00069066,
     "TxCount": 5
   },
   {
     "Date": "12/03/2026",
     "Block": 3639584,
     "Fees": 0.00025,
+    "MinerFees": 0.0001,
+    "NsmContribution": 0.00015,
     "TxCount": 3
   },
   {
     "Date": "12/04/2026",
     "Block": 3640736,
     "Fees": 0.00077826,
+    "MinerFees": 0.0003113,
+    "NsmContribution": 0.00046696,
     "TxCount": 6
   },
   {
     "Date": "12/04/2026",
     "Block": 3641888,
     "Fees": 0.0003,
+    "MinerFees": 0.00012,
+    "NsmContribution": 0.00018,
     "TxCount": 3
   },
   {
     "Date": "12/04/2026",
     "Block": 3643040,
     "Fees": 0.000613,
+    "MinerFees": 0.0002452,
+    "NsmContribution": 0.0003678,
     "TxCount": 6
   },
   {
     "Date": "12/05/2026",
     "Block": 3644192,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/05/2026",
     "Block": 3645344,
     "Fees": 0.00542826,
+    "MinerFees": 0.0021713,
+    "NsmContribution": 0.00325696,
     "TxCount": 4
   },
   {
     "Date": "12/05/2026",
     "Block": 3646496,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/06/2026",
     "Block": 3647648,
     "Fees": 0.001133,
+    "MinerFees": 0.0004532,
+    "NsmContribution": 0.0006798,
     "TxCount": 4
   },
   {
     "Date": "12/06/2026",
     "Block": 3648800,
     "Fees": 0.00022,
+    "MinerFees": 0.000088,
+    "NsmContribution": 0.000132,
     "TxCount": 3
   },
   {
     "Date": "12/06/2026",
     "Block": 3649952,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/07/2026",
     "Block": 3651104,
     "Fees": 0.00036,
+    "MinerFees": 0.000144,
+    "NsmContribution": 0.000216,
     "TxCount": 3
   },
   {
     "Date": "12/07/2026",
     "Block": 3652256,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/08/2026",
     "Block": 3653408,
     "Fees": 0.00045,
+    "MinerFees": 0.00018,
+    "NsmContribution": 0.00027,
     "TxCount": 4
   },
   {
     "Date": "12/08/2026",
     "Block": 3654560,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/08/2026",
     "Block": 3655712,
     "Fees": 0.0003,
+    "MinerFees": 0.00012,
+    "NsmContribution": 0.00018,
     "TxCount": 3
   },
   {
     "Date": "12/08/2026",
     "Block": 3656864,
     "Fees": 0.00002,
+    "MinerFees": 8e-6,
+    "NsmContribution": 0.000012,
     "TxCount": 2
   },
   {
     "Date": "12/09/2026",
     "Block": 3658016,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/09/2026",
     "Block": 3659168,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/09/2026",
     "Block": 3660320,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/10/2026",
     "Block": 3661472,
     "Fees": 0.0004,
+    "MinerFees": 0.00016,
+    "NsmContribution": 0.00024,
     "TxCount": 4
   },
   {
     "Date": "12/10/2026",
     "Block": 3662624,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/10/2026",
     "Block": 3663776,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/11/2026",
     "Block": 3664928,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/11/2026",
     "Block": 3666080,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/11/2026",
     "Block": 3667232,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/12/2026",
     "Block": 3668384,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/12/2026",
     "Block": 3669536,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/12/2026",
     "Block": 3670688,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "12/13/2026",
     "Block": 3671840,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/13/2026",
     "Block": 3672992,
     "Fees": 0.0001,
+    "MinerFees": 0.00004,
+    "NsmContribution": 0.00006,
     "TxCount": 2
   },
   {
     "Date": "12/13/2026",
     "Block": 3674144,
     "Fees": 0.00019,
+    "MinerFees": 0.000076,
+    "NsmContribution": 0.000114,
     "TxCount": 5
   },
   {
     "Date": "12/14/2026",
     "Block": 3675296,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/14/2026",
     "Block": 3676448,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/15/2026",
     "Block": 3677600,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "12/15/2026",
     "Block": 3678752,
     "Fees": 0.0030325,
+    "MinerFees": 0.001213,
+    "NsmContribution": 0.0018195,
     "TxCount": 4
   },
   {
     "Date": "12/15/2026",
     "Block": 3679904,
     "Fees": 0.00025,
+    "MinerFees": 0.0001,
+    "NsmContribution": 0.00015,
     "TxCount": 3
   },
   {
     "Date": "12/15/2026",
     "Block": 3681056,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/16/2026",
     "Block": 3682208,
     "Fees": 0.005245,
+    "MinerFees": 0.002098,
+    "NsmContribution": 0.003147,
     "TxCount": 7
   },
   {
     "Date": "12/16/2026",
     "Block": 3683360,
     "Fees": 0.00035,
+    "MinerFees": 0.00014,
+    "NsmContribution": 0.00021,
     "TxCount": 4
   },
   {
     "Date": "12/17/2026",
     "Block": 3684512,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/17/2026",
     "Block": 3685664,
     "Fees": 0.000448,
+    "MinerFees": 0.0001792,
+    "NsmContribution": 0.0002688,
     "TxCount": 5
   },
   {
     "Date": "12/17/2026",
     "Block": 3686816,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/17/2026",
     "Block": 3687968,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "12/18/2026",
     "Block": 3689120,
     "Fees": 0.00017138,
+    "MinerFees": 0.00006855,
+    "NsmContribution": 0.00010283,
     "TxCount": 3
   },
   {
     "Date": "12/18/2026",
     "Block": 3690272,
     "Fees": 0.00099068,
+    "MinerFees": 0.00039627,
+    "NsmContribution": 0.00059441,
     "TxCount": 5
   },
   {
     "Date": "12/19/2026",
     "Block": 3691424,
     "Fees": 0.0002,
+    "MinerFees": 0.00008,
+    "NsmContribution": 0.00012,
     "TxCount": 5
   },
   {
     "Date": "12/19/2026",
     "Block": 3692576,
     "Fees": 0.00012,
+    "MinerFees": 0.000048,
+    "NsmContribution": 0.000072,
     "TxCount": 3
   },
   {
     "Date": "12/19/2026",
     "Block": 3693728,
     "Fees": 0.000963,
+    "MinerFees": 0.0003852,
+    "NsmContribution": 0.0005778,
     "TxCount": 7
   },
   {
     "Date": "12/20/2026",
     "Block": 3694880,
     "Fees": 0.00075044,
+    "MinerFees": 0.00030018,
+    "NsmContribution": 0.00045026,
     "TxCount": 9
   },
   {
     "Date": "12/20/2026",
     "Block": 3696032,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/20/2026",
     "Block": 3697184,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/21/2026",
     "Block": 3698336,
     "Fees": 0.00021068,
+    "MinerFees": 0.00008427,
+    "NsmContribution": 0.00012641,
     "TxCount": 3
   },
   {
     "Date": "12/21/2026",
     "Block": 3699488,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/21/2026",
     "Block": 3700640,
     "Fees": 0.00105824,
+    "MinerFees": 0.0004233,
+    "NsmContribution": 0.00063494,
     "TxCount": 7
   },
   {
     "Date": "12/21/2026",
     "Block": 3701792,
     "Fees": 0.00025,
+    "MinerFees": 0.0001,
+    "NsmContribution": 0.00015,
     "TxCount": 2
   },
   {
     "Date": "12/22/2026",
     "Block": 3702944,
     "Fees": 0.00025,
+    "MinerFees": 0.0001,
+    "NsmContribution": 0.00015,
     "TxCount": 3
   },
   {
     "Date": "12/22/2026",
     "Block": 3704096,
     "Fees": 0.00168924,
+    "MinerFees": 0.0006757,
+    "NsmContribution": 0.00101354,
     "TxCount": 15
   },
   {
     "Date": "12/23/2026",
     "Block": 3705248,
     "Fees": 0.003645,
+    "MinerFees": 0.001458,
+    "NsmContribution": 0.002187,
     "TxCount": 8
   },
   {
     "Date": "12/23/2026",
     "Block": 3706400,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/23/2026",
     "Block": 3707552,
     "Fees": 0.001246,
+    "MinerFees": 0.0004984,
+    "NsmContribution": 0.0007476,
     "TxCount": 9
   },
   {
     "Date": "12/23/2026",
     "Block": 3708704,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/24/2026",
     "Block": 3709856,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/24/2026",
     "Block": 3711008,
     "Fees": 0.00115,
+    "MinerFees": 0.00046,
+    "NsmContribution": 0.00069,
     "TxCount": 3
   },
   {
     "Date": "12/25/2026",
     "Block": 3712160,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "12/25/2026",
     "Block": 3713312,
     "Fees": 0.00139212,
+    "MinerFees": 0.00055685,
+    "NsmContribution": 0.00083527,
     "TxCount": 4
   },
   {
     "Date": "12/25/2026",
     "Block": 3714464,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/26/2026",
     "Block": 3715616,
     "Fees": 0.00015,
+    "MinerFees": 0.00006,
+    "NsmContribution": 0.00009,
     "TxCount": 2
   },
   {
     "Date": "12/26/2026",
     "Block": 3716768,
     "Fees": 0.00013,
+    "MinerFees": 0.000052,
+    "NsmContribution": 0.000078,
     "TxCount": 3
   },
   {
     "Date": "12/26/2026",
     "Block": 3717920,
     "Fees": 0.00065068,
+    "MinerFees": 0.00026027,
+    "NsmContribution": 0.00039041,
     "TxCount": 6
   },
   {
     "Date": "12/27/2026",
     "Block": 3719072,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/27/2026",
     "Block": 3720224,
     "Fees": 0.00003,
+    "MinerFees": 0.000012,
+    "NsmContribution": 0.000018,
     "TxCount": 2
   },
   {
     "Date": "12/27/2026",
     "Block": 3721376,
     "Fees": 0.0,
+    "MinerFees": 0.0,
+    "NsmContribution": 0.0,
     "TxCount": 1
   },
   {
     "Date": "12/28/2026",
     "Block": 3722528,
     "Fees": 0.0005,
+    "MinerFees": 0.0002,
+    "NsmContribution": 0.0003,
     "TxCount": 2
   },
   {
     "Date": "12/28/2026",
     "Block": 3723680,
     "Fees": 0.00153016,
+    "MinerFees": 0.00061206,
+    "NsmContribution": 0.0009181,
     "TxCount": 8
   },
   {
     "Date": "12/28/2026",
     "Block": 3724832,
     "Fees": 0.00303852,
+    "MinerFees": 0.00121541,
+    "NsmContribution": 0.00182311,
     "TxCount": 15
   }
 ]
