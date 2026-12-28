@@ -9,7 +9,8 @@ jest.mock("next/navigation", () => ({
   usePathname: () => "/visualizer",
   useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
 }));
-// next-intl's navigation can't be loaded here; the overview has no links of its own.
+// next-intl can't be loaded here; the overview has no links of its own.
+jest.mock("next-intl", () => ({ useLocale: () => "en" }));
 jest.mock("@/i18n/navigation", () => ({ Link: () => null, useRouter: () => ({}), usePathname: () => "/visualizer" }));
 
 it("shows the title and all lessons before the code of the page is there", () => {
