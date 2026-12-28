@@ -132,6 +132,20 @@ describe("body search index loading", () => {
     expect(result.current).toEqual([]);
   });
 
+  // The index has "/es/zcash-tech/heartwood" and the site's Link adds the
+  // language itself, so the result pointed at "/es/es/zcash-tech/heartwood".
+  it("gives paths without the language, like the title results", async () => {
+    mockLocale = "es";
+    loadIndex.mockResolvedValue({
+      ...index,
+      locale: "es",
+      docs: index.docs.map(([title, url, lead]) => [title, `/es${url}`, lead]),
+    });
+    const { result } = renderHook(() => useBodyResults("flyclient", []));
+    await act(async () => {});
+    expect(result.current.map((hit: { url: string }) => hit.url)).toEqual(["/zcash-tech/heartwood"]);
+  });
+
   it("returns no body results when the index is missing", async () => {
     loadIndex.mockResolvedValue(null);
     const empty = renderHook(() => useBodyResults("flyclient", []));

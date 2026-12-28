@@ -72,7 +72,7 @@ async function structural() {
   console.log("structural tier");
 
   const { tokenize, markdownToText } = await importTs("src/lib/search/tokenize.ts");
-  const { buildIndex, parseLlmsFull } = await import(
+  const { buildIndex, localizedPage, parseLlmsFull } = await import(
     pathToFileURL(join(root, "scripts/generate-search-index.mjs")).href
   );
   const { search } = await importTs("src/lib/search/client.ts");
@@ -126,6 +126,18 @@ async function structural() {
   if (search(null, "anything").length !== 0) {
     fail("a missing index does not degrade silently");
   } else pass("a missing index degrades to no results, not a crash");
+
+  // Other languages: the address has the language once, and an article nobody
+  // has translated yet is found by its English text.
+  const memos = { title: "Memos", url: "https://zechub.wiki/using-zcash/memos" };
+  const untranslated = localizedPage("ja", memos, null, "A private note.");
+  const translated = localizedPage("ja", memos, "メモ", "A private note.");
+  if (untranslated?.url !== "/ja/using-zcash/memos") {
+    fail(`a Japanese result leads to ${untranslated?.url}`);
+  } else pass("a translated result leads to its page");
+  if (untranslated?.markdown !== "A private note." || translated?.markdown !== "メモ") {
+    fail("an untranslated article is missing from its language's index");
+  } else pass("untranslated articles are indexed in English");
 }
 
 async function contentRepo() {

@@ -29,13 +29,16 @@ import type { Searcher } from "@/types";
 /** Appended below the title results, so the fold still belongs to them. */
 const MAX_BODY_RESULTS = 8;
 
-/** Compare by path, ignoring any origin or locale prefix. */
-function pathKey(url: string): string {
+/** The path without its language: the site's Link and router add that themselves. */
+function sitePath(url: string): string {
   return url
     .replace(/^https?:\/\/[^/]+/, "")
-    .replace(/^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/i, "")
-    .replace(/\/+$/, "")
-    .toLowerCase();
+    .replace(/^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/i, "");
+}
+
+/** Compare by path, ignoring any origin or locale prefix. */
+function pathKey(url: string): string {
+  return sitePath(url).replace(/\/+$/, "").toLowerCase();
 }
 
 export function useBodyResults(
@@ -68,7 +71,7 @@ export function useBodyResults(
     for (const hit of search(index, query, MAX_BODY_RESULTS * 3)) {
       if (seen.has(pathKey(hit.url))) continue;
       seen.add(pathKey(hit.url));
-      out.push({ name: hit.title, desc: hit.snippet, url: hit.url });
+      out.push({ name: hit.title, desc: hit.snippet, url: sitePath(hit.url) });
       if (out.length >= MAX_BODY_RESULTS) break;
     }
     return out;
