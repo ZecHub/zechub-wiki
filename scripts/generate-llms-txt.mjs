@@ -18,6 +18,9 @@
 //     missing config, a per-page fetch error, or a timeout skips just that page
 //     (or the whole full file) with a warning — it never fails the build. Any
 //     stale llms-full.txt is removed first so a skip never serves old content.
+//   - About a hundred pages are rewritten by src/lib/pageOverrides before readers
+//     see them. servedEnglish() does the same here, so both files (and the search
+//     index, which is built from llms-full.txt) hold the text on the page.
 //   - External links (target:_blank / non-"/" hrefs), protocol-relative "//"
 //     links, /dao and its subpaths (kept out of robots), and the archive/ and
 //     tutorials/ folders (the page route 404s them) are excluded.
@@ -227,6 +230,7 @@ const CONCURRENCY = 8;
 const all = [...pages.values()];
 if (haveRepo) {
   const { resolveContentPath } = await importTs("src/lib/helpers.ts");
+  const { servedEnglish } = await importTs("src/lib/servedEnglish.ts");
   let next = 0;
   const worker = async () => {
     while (next < all.length) {
@@ -234,7 +238,8 @@ if (haveRepo) {
       const path =
         page.contentPath ??
         resolveContentPath(page.href.split("/").filter(Boolean)).replace(/^\/+/, "");
-      page.markdown = await fetchRaw(path);
+      const original = await fetchRaw(path);
+      page.markdown = original && (await servedEnglish(page.href.replace(/^\/+/, ""), original));
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
