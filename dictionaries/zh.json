@@ -468,6 +468,10 @@
       "title": "Zcash 交易所（DEX）",
       "description": "通过去中心化交易所无许可、抗审查地获取 ZEC"
     },
+    "followTheMoney": {
+      "title": "追踪资金",
+      "description": "一个游戏：你是间谍，有六个案件等你来破"
+    },
     "hashFunction": {
       "title": "哈希函数",
       "description": "什么是哈希函数？"

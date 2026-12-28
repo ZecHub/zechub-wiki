@@ -1,0 +1,112 @@
+{
+  "title": "Segui i soldi",
+  "description": "Sei la spia. Quanto riesci a scoprire su Alice?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Panificio",
+    "bikeShop": "Negozio di bici",
+    "doctor": "Dott. Stern",
+    "landlord": "Padrone di casa"
+  },
+  "record": {
+    "title": "Il registro pubblico",
+    "day": "Giorno {number}",
+    "line": "Riga {number}",
+    "fee": "Commissione: {amount}",
+    "hidden": "nascosto",
+    "pool": "Pool privato",
+    "wentIn": "Entrati (ZEC)",
+    "cameOut": "Usciti (ZEC)",
+    "tap": "Tocca un indirizzo per seguirlo.",
+    "follow": "Segui {address}",
+    "lines": "Righe: {number}",
+    "received": "Ricevuti: {amount}",
+    "handedOver": "Consegnati: {amount}"
+  },
+  "play": {
+    "cases": "Casi",
+    "case": "Caso {number}: {title}",
+    "right": "giusto",
+    "wrong": "sbagliato",
+    "nobody": "Nessuno può saperlo",
+    "withdrawal": "{amount} a {address}",
+    "answer": "Questa è la mia risposta",
+    "hint": "Dammi un suggerimento",
+    "anotherHint": "Un altro suggerimento",
+    "next": "Prossimo caso",
+    "again": "Nuova partita, nuovi casi",
+    "madeUp": "Alice, i negozi e tutti gli indirizzi sono inventati. Ogni nuova partita ha nuovi casi."
+  },
+  "verdict": {
+    "solved": "Caso risolto.",
+    "notThatOne": "Non è quello.",
+    "canBeTold": "Si può scoprire, ed ecco come.",
+    "nobody": "Giusto. Nessuno può saperlo, nemmeno tu.",
+    "luckyGuess": "Ci hai preso! Ma hai tirato a indovinare, e non potresti dimostrarlo a nessuno.",
+    "unluckyGuess": "Non era la risposta giusta, e non c'era modo di saperlo."
+  },
+  "cases": {
+    "salary": {
+      "title": "Lo stipendio",
+      "story": "Alice ti ha venduto la sua vecchia bici, quindi conosci il suo indirizzo: {alice}. L'indirizzo del panificio dove lavora lo conoscono tutti. Su questa chain è tutto pubblico.",
+      "question": "Quanto guadagna Alice al mese?",
+      "hint1": "Tocca l'indirizzo di Alice per seguirlo nel registro.",
+      "hint2": "Cerca un importo che arriva di continuo dallo stesso pagatore.",
+      "why": "Il panificio le paga {amount} ogni mese. E siccome paga tutti insieme, ora sai anche quanto guadagnano i suoi colleghi.",
+      "lesson": "Lo può leggere chiunque conosca il suo indirizzo: il padrone di casa, l'ex, il prossimo datore di lavoro."
+    },
+    "change": {
+      "title": "Il resto",
+      "story": "Alice ha fatto spese tre volte, partendo da {alice}. Il suo portafoglio consegna sempre tutti i soldi e riceve il resto su un indirizzo nuovo di zecca. Lei crede che questo la nasconda.",
+      "question": "Quale indirizzo ha ora i soldi di Alice?",
+      "hint1": "Ogni pagamento ha due parti. Una è andata a un negozio, l'altra è tornata ad Alice.",
+      "hint2": "Nessun negozio chiede {amount}. L'importo tondo è il prezzo.",
+      "why": "L'importo con tanti decimali è sempre il suo resto. Seguilo tre volte e arrivi a {answer}.",
+      "lesson": "Un indirizzo nuovo per ogni pagamento sembra privato. Il resto lo tradisce."
+    },
+    "together": {
+      "title": "Il secondo indirizzo",
+      "story": "Conosci l'indirizzo di Alice, {alice}. Ne ha anche un secondo, e non ne ha mai parlato a nessuno.",
+      "question": "Quale altro indirizzo è di Alice?",
+      "hint1": "Cerca un pagamento partito da due indirizzi insieme.",
+      "hint2": "Chi paga da due indirizzi ha le chiavi di entrambi.",
+      "why": "Ha pagato il padrone di casa da tutti e due gli indirizzi insieme, quindi anche {answer} è suo. Guarda che cos'altro è stato pagato da lì: ora sai che va dal medico, e da quale.",
+      "lesson": "Un solo pagamento distratto collega due indirizzi per sempre."
+    },
+    "shortcut": {
+      "title": "La scorciatoia",
+      "story": "Alice ha scoperto il pool privato. Ci mette {amount} e li riprende su un nuovo indirizzo. Dentro il pool nessuno può seguirla.",
+      "question": "Quale prelievo è il suo?",
+      "hint1": "La commissione è pubblica: {fee} per entrare e altrettanto per uscire.",
+      "hint2": "Confronta gli importi fino all'ultima cifra.",
+      "why": "Togli la commissione due volte e corrisponde un solo prelievo, arrivato poco dopo. Il pool ha nascosto tutto tranne l'importo, ed è bastato.",
+      "lesson": "Lo stesso importo in entrata e in uscita, a poca distanza: è così che ci si tradisce."
+    },
+    "patient": {
+      "title": "La paziente",
+      "story": "Ora Alice fa le cose per bene. Lascia una parte nel pool privato, preleva un importo tondo che usano in molti e aspetta qualche giorno.",
+      "question": "Quale prelievo è il suo?",
+      "hint1": "C'è un prelievo che corrisponde al suo deposito fino all'ultima cifra?",
+      "hint2": "Quanti prelievi potrebbero essere suoi allo stesso modo?",
+      "why": "Ogni prelievo evidenziato potrebbe essere il suo, e niente nel registro li distingue.",
+      "lesson": "Un altro importo e un po' di pazienza: lo stesso pool privato, ma questa volta funziona."
+    },
+    "private": {
+      "title": "Tutto privato",
+      "story": "Ora Alice ha un indirizzo privato, e così tutti quelli che paga. Una di queste righe è il suo pagamento.",
+      "question": "Quale riga è di Alice?",
+      "hint1": "C'è qualcosa che distingue una riga dalle altre?",
+      "hint2": "Nessun mittente, nessun destinatario, nessun importo. Che cosa resta?",
+      "why": "Una spia vede che è successo qualcosa, e quando. Non chi, non a chi e non quanto.",
+      "lesson": "Niente da fare bene e niente da sbagliare. I pagamenti privati semplicemente non lasciano una pista da seguire."
+    }
+  },
+  "end": {
+    "score": "Hai risolto {number} dei {total} casi che si possono risolvere. Gli altri due non li risolve nessuno, per quanto sia furbo.",
+    "how": "Come essere l'Alice della fine e non quella dell'inizio:",
+    "wallet": "Usa un <link>portafoglio con indirizzi privati</link> e dai solo quelli.",
+    "pay": "Paga verso indirizzi privati quando puoi.",
+    "takeOut": "Se togli ZEC dal pool privato, scegli un altro importo e aspetta. Il <link>Linkability Check</link> ti dice se passi inosservato."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Fuata Pesa",
+  "description": "Wewe ni jasusi. Unaweza kujua mangapi kuhusu Alice?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Duka la mikate",
+    "bikeShop": "Duka la baiskeli",
+    "doctor": "Dkt. Stern",
+    "landlord": "Mwenye nyumba"
+  },
+  "record": {
+    "title": "Rekodi ya umma",
+    "day": "Siku ya {number}",
+    "line": "Mstari wa {number}",
+    "fee": "Ada: {amount}",
+    "hidden": "imefichwa",
+    "pool": "Bwawa la faragha",
+    "wentIn": "Iliyoingia (ZEC)",
+    "cameOut": "Iliyotoka (ZEC)",
+    "tap": "Gusa anwani ili kuifuata.",
+    "follow": "Fuata {address}",
+    "lines": "Mistari: {number}",
+    "received": "Zilizopokelewa: {amount}",
+    "handedOver": "Zilizotolewa: {amount}"
+  },
+  "play": {
+    "cases": "Kesi",
+    "case": "Kesi ya {number}: {title}",
+    "right": "sahihi",
+    "wrong": "si sahihi",
+    "nobody": "Hakuna anayeweza kujua",
+    "withdrawal": "{amount} kwenda {address}",
+    "answer": "Hili ndilo jibu langu",
+    "hint": "Nipe dokezo",
+    "anotherHint": "Dokezo jingine",
+    "next": "Kesi inayofuata",
+    "again": "Mchezo mpya, kesi mpya",
+    "madeUp": "Alice, maduka na kila anwani hapa ni za kubuni. Kila mchezo mpya una kesi mpya."
+  },
+  "verdict": {
+    "solved": "Kesi imetatuliwa.",
+    "notThatOne": "Hapana, sivyo.",
+    "canBeTold": "Inaweza kujulikana, na hivi ndivyo.",
+    "nobody": "Sahihi. Hakuna anayeweza kujua, hata wewe.",
+    "luckyGuess": "Kweli ulikuwa huo! Lakini ulikisia, na usingeweza kumthibitishia mtu yeyote.",
+    "unluckyGuess": "Haukuwa huo, na hakukuwa na njia ya kujua."
+  },
+  "cases": {
+    "salary": {
+      "title": "Mshahara",
+      "story": "Alice alikuuzia baiskeli yake ya zamani, kwa hiyo unajua anwani yake: {alice}. Kila mtu anajua anwani ya duka la mikate anakofanya kazi. Kila kitu kwenye mnyororo huu ni cha wazi.",
+      "question": "Alice anapata kiasi gani kwa mwezi?",
+      "hint1": "Gusa anwani ya Alice ili kuifuata kwenye rekodi.",
+      "hint2": "Tafuta kiasi kinachoingia tena na tena kutoka kwa mlipaji yuleyule.",
+      "why": "Duka la mikate humlipa {amount} kila mwezi. Na kwa kuwa huwalipa wote kwa pamoja, sasa unajua pia wenzake wanapata kiasi gani.",
+      "lesson": "Yeyote anayejua anwani yake anaweza kusoma haya: mwenye nyumba, mpenzi wake wa zamani, mwajiri wake ajaye."
+    },
+    "change": {
+      "title": "Chenji",
+      "story": "Alice alinunua vitu mara tatu, akianzia {alice}. Pochi yake hutoa pesa zote kila mara na kupokea zinazobaki kwenye anwani mpya kabisa. Anadhani hilo linamficha.",
+      "question": "Ni anwani gani yenye pesa za Alice sasa?",
+      "hint1": "Kila malipo yana sehemu mbili. Moja ilikwenda dukani, nyingine ilirudi kwa Alice.",
+      "hint2": "Hakuna duka linalotoza {amount}. Kiasi kamili ndicho bei.",
+      "why": "Kiasi kisicho kamili daima ni chenji yake. Kifuate mara tatu na utafika {answer}.",
+      "lesson": "Anwani mpya kwa kila malipo huonekana ya faragha. Chenji huifichua."
+    },
+    "together": {
+      "title": "Anwani ya pili",
+      "story": "Unajua anwani ya Alice, {alice}. Ana ya pili pia, na hajawahi kumwambia mtu yeyote.",
+      "question": "Ni anwani gani nyingine ni ya Alice?",
+      "hint1": "Tafuta malipo yaliyotoka kwenye anwani mbili kwa wakati mmoja.",
+      "hint2": "Anayelipa kutoka anwani mbili ana funguo za zote mbili.",
+      "why": "Alimlipa mwenye nyumba kutoka anwani zote mbili kwa pamoja, kwa hiyo {answer} ni yake pia. Sasa tazama ile ililipia nini kingine: unajua kwamba anamwona daktari, na ni yupi.",
+      "lesson": "Malipo moja ya kizembe huunganisha anwani mbili milele."
+    },
+    "shortcut": {
+      "title": "Njia ya mkato",
+      "story": "Alice amegundua bwawa la faragha. Anaingiza {amount} na kuzitoa tena kwenye anwani mpya. Ndani ya bwawa, hakuna anayeweza kumfuata.",
+      "question": "Ni utoaji gani ni wake?",
+      "hint1": "Ada ni ya wazi: {fee} kuingia, na kiasi hichohicho kutoka.",
+      "hint2": "Linganisha viasi hadi tarakimu ya mwisho.",
+      "why": "Ondoa ada mara mbili na utoaji mmoja tu unalingana, na ulifanyika muda mfupi baadaye. Bwawa lilificha kila kitu isipokuwa kiasi, na hilo lilitosha.",
+      "lesson": "Kiasi kilekile kuingia na kutoka, muda mfupi baina yake: hivyo ndivyo watu hujifichua."
+    },
+    "patient": {
+      "title": "Mwenye subira",
+      "story": "Sasa Alice anafanya vizuri. Anaacha sehemu kwenye bwawa la faragha, anatoa kiasi kamili ambacho watu wengi hutumia, na anasubiri siku chache.",
+      "question": "Ni utoaji gani ni wake?",
+      "hint1": "Je, kuna utoaji unaolingana na alichoweka hadi tarakimu ya mwisho?",
+      "hint2": "Ni utoaji mwingapi unaweza kuwa wake vilevile?",
+      "why": "Kila utoaji uliowekwa alama unaweza kuwa wake, na hakuna kitu kwenye rekodi kinachoutofautisha.",
+      "lesson": "Kiasi kingine na subira kidogo: bwawa lilelile la faragha, lakini safari hii inafanikiwa."
+    },
+    "private": {
+      "title": "Yote ya faragha",
+      "story": "Sasa Alice ana anwani ya faragha, na kila anayemlipa pia. Mmoja wa mistari hii ni malipo yake.",
+      "question": "Ni mstari gani wa Alice?",
+      "hint1": "Je, kuna chochote kinachofanya mstari mmoja uwe tofauti na mingine?",
+      "hint2": "Hakuna mtumaji, hakuna mpokeaji, hakuna kiasi. Kimebaki nini?",
+      "why": "Jasusi anaona kwamba jambo fulani lilitokea, na lini. Si nani, si kwa nani, wala si kiasi gani.",
+      "lesson": "Hakuna cha kufanya vizuri na hakuna cha kukosea. Malipo ya faragha hayaachi alama yoyote ya kufuata."
+    }
+  },
+  "end": {
+    "score": "Umetatua {number} kati ya kesi {total} zinazoweza kutatuliwa. Mbili nyingine hakuna anayezitatua, hata awe mwerevu kiasi gani.",
+    "how": "Jinsi ya kuwa Alice wa mwishoni, na si yule wa mwanzoni:",
+    "wallet": "Tumia <link>pochi yenye anwani za faragha</link>, na utoe hizo tu.",
+    "pay": "Lipa kwenye anwani za faragha pale unapoweza.",
+    "takeOut": "Ukitoa ZEC kwenye bwawa la faragha, chagua kiasi kingine na usubiri. <link>Linkability Check</link> inakuambia jinsi usivyoonekana kwa urahisi."
+  }
+}

@@ -22,6 +22,11 @@ export const BASIC_VISUALIZER_MODULES = [
       "Permissionless, censorship-resistant access to ZEC using decentralized exchanges",
   },
   {
+    id: "follow-the-money",
+    title: "Follow the Money",
+    description: "A game: you are the spy, and you have six cases to solve",
+  },
+  {
     id: "hash-function",
     title: "Hash Functions",
     description: "What is a Hash Function?",

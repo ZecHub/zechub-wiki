@@ -468,6 +468,10 @@
       "title": "Exchanges Zcash (DEX)",
       "description": "Accès sans permission et résistant à la censure au ZEC via des exchanges décentralisés"
     },
+    "followTheMoney": {
+      "title": "Suivez l'argent",
+      "description": "Un jeu : vous êtes l'espion et vous avez six affaires à résoudre"
+    },
     "hashFunction": {
       "title": "Fonctions de hachage",
       "description": "Qu'est-ce qu'une fonction de hachage ?"

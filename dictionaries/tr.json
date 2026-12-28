@@ -482,6 +482,10 @@
       "title": "Zcash Borsaları (DEX)",
       "description": "Merkeziyetsiz borsalar kullanarak ZEC'e izinsiz ve sansüre dayanıklı erişim"
     },
+    "followTheMoney": {
+      "title": "Paranın İzini Sür",
+      "description": "Bir oyun: casus sizsiniz ve çözmeniz gereken altı vaka var"
+    },
     "hashFunction": {
       "title": "Hash Fonksiyonları",
       "description": "Bir Hash Fonksiyonu nedir?"

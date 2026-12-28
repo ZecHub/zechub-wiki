@@ -468,6 +468,10 @@
       "title": "Zcash Exchanges (DEX)",
       "description": "Enweghị ikike, nnweta na-eguzogide ọgwụ na ZEC site na iji mgbanwe mgbanwe"
     },
+    "followTheMoney": {
+      "title": "Soro Ego Ahụ",
+      "description": "Egwuregwu: ị bụ onye nledo, ị nwekwara ikpe isii ị ga-edozi"
+    },
     "hashFunction": {
       "title": "Ọrụ Hash",
       "description": "Kedu ihe bụ Ọrụ Hash?"

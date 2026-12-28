@@ -468,6 +468,10 @@
       "title": "Zcash Exchange (DEX)",
       "description": "Akses tanpa izin dan tahan sensor ke ZEC menggunakan exchange terdesentralisasi"
     },
+    "followTheMoney": {
+      "title": "Ikuti Uangnya",
+      "description": "Sebuah permainan: Anda mata-matanya, dan ada enam kasus untuk dipecahkan"
+    },
     "hashFunction": {
       "title": "Fungsi Hash",
       "description": "Apa itu Fungsi Hash?"

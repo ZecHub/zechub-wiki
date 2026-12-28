@@ -18,6 +18,7 @@ export const VISUALIZER_I18N_KEYS: Record<string, string> = {
   pool: "pools",
   "pay-with-zcash": "payWith",
   "zcash-dex": "dex",
+  "follow-the-money": "followTheMoney",
   "hash-function": "hashFunction",
   "blockchain-foundation": "blockchain",
   zkproof: "zkproof",

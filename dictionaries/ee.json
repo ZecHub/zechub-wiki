@@ -468,6 +468,10 @@
       "title": "Zcash ƒe Asitsaƒewo (DEX) .",
       "description": "Mɔɖeɖe manɔmee, si me womeɖe mɔ ɖe eŋu o, mɔɖeɖe ɖe ZEC ŋu to asitɔtrɔ siwo woɖe ɖe vovo zazã me"
     },
+    "followTheMoney": {
+      "title": "Dze Ga la Yome",
+      "description": "Fefe aɖe: wòe nye ŋkutsalawo, eye nya ade le asiwò nàkpɔ gbɔ"
+    },
     "hashFunction": {
       "title": "Hash ƒe Dɔwɔwɔwo",
       "description": "Nukae nye Hash Function?"

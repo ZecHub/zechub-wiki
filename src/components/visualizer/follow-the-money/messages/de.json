@@ -1,0 +1,112 @@
+{
+  "title": "Folge dem Geld",
+  "description": "Du bist der Spion. Wie viel findest du über Alice heraus?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Bäckerei",
+    "bikeShop": "Fahrradladen",
+    "doctor": "Dr. Stern",
+    "landlord": "Vermieter"
+  },
+  "record": {
+    "title": "Das öffentliche Verzeichnis",
+    "day": "Tag {number}",
+    "line": "Zeile {number}",
+    "fee": "Gebühr: {amount}",
+    "hidden": "verborgen",
+    "pool": "Privater Pool",
+    "wentIn": "Hinein (ZEC)",
+    "cameOut": "Heraus (ZEC)",
+    "tap": "Tippe auf eine Adresse, um ihr zu folgen.",
+    "follow": "{address} folgen",
+    "lines": "Zeilen: {number}",
+    "received": "Erhalten: {amount}",
+    "handedOver": "Hergegeben: {amount}"
+  },
+  "play": {
+    "cases": "Fälle",
+    "case": "Fall {number}: {title}",
+    "right": "richtig",
+    "wrong": "falsch",
+    "nobody": "Das kann niemand wissen",
+    "withdrawal": "{amount} an {address}",
+    "answer": "Das ist meine Antwort",
+    "hint": "Gib mir einen Tipp",
+    "anotherHint": "Noch ein Tipp",
+    "next": "Nächster Fall",
+    "again": "Neues Spiel, neue Fälle",
+    "madeUp": "Alice, die Läden und alle Adressen hier sind erfunden. Jedes neue Spiel hat neue Fälle."
+  },
+  "verdict": {
+    "solved": "Fall gelöst.",
+    "notThatOne": "Das war's nicht.",
+    "canBeTold": "Man kann es herausfinden, und zwar so.",
+    "nobody": "Richtig. Das kann niemand wissen, auch du nicht.",
+    "luckyGuess": "Das war sie wirklich! Aber du hast geraten und könntest es niemandem beweisen.",
+    "unluckyGuess": "Das war sie nicht, und wissen konnte man es nicht."
+  },
+  "cases": {
+    "salary": {
+      "title": "Das Gehalt",
+      "story": "Alice hat dir ihr altes Fahrrad verkauft, deshalb kennst du ihre Adresse: {alice}. Die Adresse der Bäckerei, in der sie arbeitet, kennt jeder. Alles auf dieser Chain ist öffentlich.",
+      "question": "Wie viel verdient Alice im Monat?",
+      "hint1": "Tippe auf Alices Adresse, um ihr durch das Verzeichnis zu folgen.",
+      "hint2": "Such nach einem Betrag, der immer wieder vom selben Absender kommt.",
+      "why": "Die Bäckerei zahlt ihr jeden Monat {amount}. Und weil sie alle auf einmal bezahlt, weißt du jetzt auch, was ihre Kollegen verdienen.",
+      "lesson": "Das kann jeder lesen, der ihre Adresse kennt: ihr Vermieter, ihr Ex, ihr nächster Arbeitgeber."
+    },
+    "change": {
+      "title": "Das Wechselgeld",
+      "story": "Alice war dreimal einkaufen, angefangen bei {alice}. Ihre Wallet gibt immer das ganze Geld her und bekommt den Rest auf einer ganz neuen Adresse zurück. Alice glaubt, dass man sie so nicht mehr findet.",
+      "question": "Auf welcher Adresse liegt Alices Geld jetzt?",
+      "hint1": "Jede Zahlung hat zwei Teile. Einer ging an einen Laden, der andere kam zu Alice zurück.",
+      "hint2": "Kein Laden verlangt {amount}. Der runde Betrag ist der Preis.",
+      "why": "Der krumme Betrag ist immer ihr Wechselgeld. Folge ihm dreimal, und du landest bei {answer}.",
+      "lesson": "Eine neue Adresse für jede Zahlung sieht privat aus. Das Wechselgeld verrät sie."
+    },
+    "together": {
+      "title": "Die zweite Adresse",
+      "story": "Du kennst Alices Adresse {alice}. Sie hat noch eine zweite, von der sie nie jemandem erzählt hat.",
+      "question": "Welche Adresse gehört auch Alice?",
+      "hint1": "Such nach einer Zahlung, die von zwei Adressen gleichzeitig kam.",
+      "hint2": "Wer von zwei Adressen zahlt, hat die Schlüssel zu beiden.",
+      "why": "Sie hat ihren Vermieter von beiden Adressen zugleich bezahlt, also gehört ihr auch {answer}. Schau jetzt, was von dort noch bezahlt wurde: Du weißt, dass sie zum Arzt geht, und zu welchem.",
+      "lesson": "Eine unachtsame Zahlung verbindet zwei Adressen für immer."
+    },
+    "shortcut": {
+      "title": "Die Abkürzung",
+      "story": "Alice hat den privaten Pool entdeckt. Sie schickt {amount} hinein und holt es auf einer neuen Adresse wieder heraus. Im Pool kann ihr niemand folgen.",
+      "question": "Welche Auszahlung ist ihre?",
+      "hint1": "Die Gebühr ist öffentlich: {fee} für den Weg hinein und noch einmal so viel für den Weg heraus.",
+      "hint2": "Vergleiche die Beträge bis zur letzten Stelle.",
+      "why": "Zieh die Gebühr zweimal ab, und nur eine Auszahlung passt. Sie kam auch kurz danach. Der Pool hat alles verborgen, nur den Betrag nicht, und das hat gereicht.",
+      "lesson": "Derselbe Betrag hinein und heraus, kurz hintereinander: So verraten sich Leute."
+    },
+    "patient": {
+      "title": "Die Geduldige",
+      "story": "Jetzt macht Alice es richtig. Sie lässt einen Teil im privaten Pool, holt einen runden Betrag heraus, den viele benutzen, und lässt sich ein paar Tage Zeit.",
+      "question": "Welche Auszahlung ist ihre?",
+      "hint1": "Passt irgendeine Auszahlung bis zur letzten Stelle zu ihrer Einzahlung?",
+      "hint2": "Wie viele Auszahlungen könnten genauso gut ihre sein?",
+      "why": "Jede markierte Auszahlung könnte ihre sein, und nichts im Verzeichnis unterscheidet sie.",
+      "lesson": "Ein anderer Betrag und ein wenig Geduld: derselbe private Pool, aber diesmal klappt es."
+    },
+    "private": {
+      "title": "Alles privat",
+      "story": "Alice hat jetzt eine private Adresse, und alle, die sie bezahlt, auch. Eine dieser Zeilen ist ihre Zahlung.",
+      "question": "Welche Zeile gehört Alice?",
+      "hint1": "Gibt es irgendetwas, das eine Zeile von den anderen unterscheidet?",
+      "hint2": "Kein Absender, kein Empfänger, kein Betrag. Was bleibt übrig?",
+      "why": "Ein Spion sieht, dass etwas passiert ist, und wann. Nicht wer, nicht an wen und nicht wie viel.",
+      "lesson": "Man kann nichts richtig und nichts falsch machen. Private Zahlungen hinterlassen einfach keine Spur, der man folgen könnte."
+    }
+  },
+  "end": {
+    "score": "Du hast {number} von {total} lösbaren Fällen gelöst. Die anderen beiden löst niemand, egal wie schlau.",
+    "how": "So wirst du zur Alice vom Schluss und nicht zur Alice vom Anfang:",
+    "wallet": "Benutze eine <link>Wallet mit privaten Adressen</link> und gib nur diese weiter.",
+    "pay": "Zahle an private Adressen, wo immer es geht.",
+    "takeOut": "Wenn du ZEC aus dem privaten Pool holst, wähle einen anderen Betrag und warte. Der <link>Linkability Check</link> sagt dir, wie wenig du auffällst."
+  }
+}

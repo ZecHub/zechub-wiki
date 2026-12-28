@@ -704,6 +704,10 @@
       "title": "Dandalin Musayar Zcash (DEX)",
       "description": "Samun ZEC ba tare da izini ba kuma ba tare da takunkumi ba ta amfani da dandalan musayar kuɗaɗe masu rarraba iko"
     },
+    "followTheMoney": {
+      "title": "Bi Sawun Kuɗi",
+      "description": "Wasa: ku ne ɗan leƙen asirin, kuma kuna da shari'o'i shida da za ku warware"
+    },
     "hashFunction": {
       "title": "Ayyukan Hash",
       "description": "Menene Aikin Hash?"

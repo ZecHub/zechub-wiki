@@ -1,0 +1,112 @@
+{
+  "title": "Sigue el dinero",
+  "description": "Eres el espía. ¿Cuánto puedes averiguar sobre Alice?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Panadería",
+    "bikeShop": "Tienda de bicis",
+    "doctor": "Dr. Stern",
+    "landlord": "Casero"
+  },
+  "record": {
+    "title": "El registro público",
+    "day": "Día {number}",
+    "line": "Línea {number}",
+    "fee": "Comisión: {amount}",
+    "hidden": "oculto",
+    "pool": "Pool privado",
+    "wentIn": "Entró (ZEC)",
+    "cameOut": "Salió (ZEC)",
+    "tap": "Toca una dirección para seguirla.",
+    "follow": "Seguir {address}",
+    "lines": "Líneas: {number}",
+    "received": "Recibido: {amount}",
+    "handedOver": "Entregado: {amount}"
+  },
+  "play": {
+    "cases": "Casos",
+    "case": "Caso {number}: {title}",
+    "right": "correcto",
+    "wrong": "incorrecto",
+    "nobody": "Nadie puede saberlo",
+    "withdrawal": "{amount} a {address}",
+    "answer": "Esta es mi respuesta",
+    "hint": "Dame una pista",
+    "anotherHint": "Otra pista",
+    "next": "Siguiente caso",
+    "again": "Nueva partida, nuevos casos",
+    "madeUp": "Alice, las tiendas y todas las direcciones son inventadas. Cada partida nueva trae casos nuevos."
+  },
+  "verdict": {
+    "solved": "Caso resuelto.",
+    "notThatOne": "Esa no es.",
+    "canBeTold": "Sí se puede saber, y así se hace.",
+    "nobody": "Correcto. Nadie puede saberlo, ni siquiera tú.",
+    "luckyGuess": "¡Era esa de verdad! Pero la adivinaste, y no podrías demostrárselo a nadie.",
+    "unluckyGuess": "No era esa, y no había forma de saberlo."
+  },
+  "cases": {
+    "salary": {
+      "title": "El sueldo",
+      "story": "Alice te vendió su bici vieja, así que conoces su dirección: {alice}. La dirección de la panadería donde trabaja la conoce todo el mundo. En esta cadena todo es público.",
+      "question": "¿Cuánto gana Alice al mes?",
+      "hint1": "Toca la dirección de Alice para seguirla por el registro.",
+      "hint2": "Busca una cantidad que llega una y otra vez del mismo pagador.",
+      "why": "La panadería le paga {amount} cada mes. Y como paga a todos a la vez, ahora también sabes cuánto ganan sus compañeros.",
+      "lesson": "Esto lo puede leer cualquiera que conozca su dirección: su casero, su ex, su próximo jefe."
+    },
+    "change": {
+      "title": "El cambio",
+      "story": "Alice fue de compras tres veces, empezando desde {alice}. Su billetera siempre entrega todo el dinero y recibe el resto en una dirección nueva. Ella cree que eso la esconde.",
+      "question": "¿Qué dirección tiene ahora el dinero de Alice?",
+      "hint1": "Cada pago tiene dos partes. Una fue a una tienda, la otra volvió a Alice.",
+      "hint2": "Ninguna tienda cobra {amount}. La cantidad redonda es el precio.",
+      "why": "La cantidad con muchos decimales es siempre su cambio. Síguela tres veces y llegas a {answer}.",
+      "lesson": "Una dirección nueva para cada pago parece privada. El cambio la delata."
+    },
+    "together": {
+      "title": "La segunda dirección",
+      "story": "Conoces la dirección de Alice, {alice}. También tiene una segunda, y nunca le ha hablado de ella a nadie.",
+      "question": "¿Qué otra dirección es de Alice?",
+      "hint1": "Busca un pago que salió de dos direcciones a la vez.",
+      "hint2": "Quien paga desde dos direcciones tiene las claves de ambas.",
+      "why": "Pagó a su casero desde las dos direcciones a la vez, así que {answer} también es suya. Mira ahora qué más se pagó desde ahí: sabes que va al médico, y a cuál.",
+      "lesson": "Un solo pago descuidado une dos direcciones para siempre."
+    },
+    "shortcut": {
+      "title": "El atajo",
+      "story": "Alice ha descubierto el pool privado. Mete {amount} y lo saca otra vez a una dirección nueva. Dentro del pool nadie puede seguirla.",
+      "question": "¿Qué retirada es la suya?",
+      "hint1": "La comisión es pública: {fee} por entrar y lo mismo por salir.",
+      "hint2": "Compara las cantidades hasta la última cifra.",
+      "why": "Resta la comisión dos veces y solo encaja una retirada, que además llegó poco después. El pool lo ocultó todo menos la cantidad, y con eso bastó.",
+      "lesson": "La misma cantidad al entrar y al salir, con poco tiempo entre medias: así se delata la gente."
+    },
+    "patient": {
+      "title": "La paciente",
+      "story": "Ahora Alice lo hace bien. Deja una parte en el pool privado, saca una cantidad redonda que usa mucha gente y espera unos días.",
+      "question": "¿Qué retirada es la suya?",
+      "hint1": "¿Encaja alguna retirada con su depósito hasta la última cifra?",
+      "hint2": "¿Cuántas retiradas podrían ser igualmente suyas?",
+      "why": "Cualquiera de las retiradas marcadas podría ser suya, y nada en el registro las distingue.",
+      "lesson": "Otra cantidad y un poco de paciencia: el mismo pool privado, pero esta vez funciona."
+    },
+    "private": {
+      "title": "Todo privado",
+      "story": "Alice tiene ahora una dirección privada, y también todos a quienes paga. Una de estas líneas es su pago.",
+      "question": "¿Qué línea es la de Alice?",
+      "hint1": "¿Hay algo que distinga una línea de las demás?",
+      "hint2": "Sin remitente, sin destinatario, sin cantidad. ¿Qué queda?",
+      "why": "Un espía ve que pasó algo, y cuándo. No quién, ni a quién, ni cuánto.",
+      "lesson": "No hay nada que hacer bien ni nada que hacer mal. Los pagos privados simplemente no dejan un rastro que seguir."
+    }
+  },
+  "end": {
+    "score": "Has resuelto {number} de los {total} casos que se pueden resolver. Los otros dos no los resuelve nadie, por listo que sea.",
+    "how": "Cómo ser la Alice del final y no la del principio:",
+    "wallet": "Usa una <link>billetera con direcciones privadas</link> y da solo esas.",
+    "pay": "Paga a direcciones privadas siempre que puedas.",
+    "takeOut": "Si sacas ZEC del pool privado, elige otra cantidad y espera. El <link>Linkability Check</link> te dice si pasas desapercibido."
+  }
+}

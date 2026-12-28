@@ -1,0 +1,112 @@
+{
+  "title": "Siga o dinheiro",
+  "description": "Você é o espião. Quanto consegue descobrir sobre a Alice?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Padaria",
+    "bikeShop": "Loja de bicicletas",
+    "doctor": "Dr. Stern",
+    "landlord": "Proprietário"
+  },
+  "record": {
+    "title": "O registro público",
+    "day": "Dia {number}",
+    "line": "Linha {number}",
+    "fee": "Taxa: {amount}",
+    "hidden": "oculto",
+    "pool": "Pool privado",
+    "wentIn": "Entrou (ZEC)",
+    "cameOut": "Saiu (ZEC)",
+    "tap": "Toque em um endereço para segui-lo.",
+    "follow": "Seguir {address}",
+    "lines": "Linhas: {number}",
+    "received": "Recebido: {amount}",
+    "handedOver": "Entregue: {amount}"
+  },
+  "play": {
+    "cases": "Casos",
+    "case": "Caso {number}: {title}",
+    "right": "certo",
+    "wrong": "errado",
+    "nobody": "Ninguém pode saber",
+    "withdrawal": "{amount} para {address}",
+    "answer": "Esta é a minha resposta",
+    "hint": "Quero uma dica",
+    "anotherHint": "Outra dica",
+    "next": "Próximo caso",
+    "again": "Novo jogo, novos casos",
+    "madeUp": "A Alice, as lojas e todos os endereços são inventados. Cada novo jogo traz novos casos."
+  },
+  "verdict": {
+    "solved": "Caso resolvido.",
+    "notThatOne": "Não é isso.",
+    "canBeTold": "Dá para saber, e é assim.",
+    "nobody": "Certo. Ninguém pode saber, nem você.",
+    "luckyGuess": "Era essa mesmo! Mas você adivinhou, e não conseguiria provar a ninguém.",
+    "unluckyGuess": "Não era essa, e não havia como saber."
+  },
+  "cases": {
+    "salary": {
+      "title": "O salário",
+      "story": "A Alice vendeu a você a bicicleta velha dela, então você conhece o endereço dela: {alice}. Todos conhecem o endereço da padaria onde ela trabalha. Nesta chain tudo é público.",
+      "question": "Quanto a Alice ganha por mês?",
+      "hint1": "Toque no endereço da Alice para segui-lo pelo registro.",
+      "hint2": "Procure um valor que chega várias vezes do mesmo pagador.",
+      "why": "A padaria paga a ela {amount} todo mês. E como paga a todos de uma vez, agora você também sabe quanto ganham os colegas dela.",
+      "lesson": "Qualquer pessoa que conheça o endereço dela pode ler isto: o proprietário, o ex, o próximo patrão."
+    },
+    "change": {
+      "title": "O troco",
+      "story": "A Alice fez compras três vezes, começando em {alice}. A carteira dela sempre entrega todo o dinheiro e recebe o resto em um endereço novinho. Ela acha que isso a esconde.",
+      "question": "Qual endereço tem agora o dinheiro da Alice?",
+      "hint1": "Cada pagamento tem duas partes. Uma foi para uma loja, a outra voltou para a Alice.",
+      "hint2": "Nenhuma loja cobra {amount}. O valor redondo é o preço.",
+      "why": "O valor quebrado é sempre o troco dela. Siga-o três vezes e você chega a {answer}.",
+      "lesson": "Um endereço novo para cada pagamento parece privado. O troco o denuncia."
+    },
+    "together": {
+      "title": "O segundo endereço",
+      "story": "Você conhece o endereço da Alice, {alice}. Ela também tem um segundo, e nunca falou dele a ninguém.",
+      "question": "Que outro endereço é da Alice?",
+      "hint1": "Procure um pagamento que saiu de dois endereços ao mesmo tempo.",
+      "hint2": "Quem paga de dois endereços tem as chaves dos dois.",
+      "why": "Ela pagou ao proprietário com os dois endereços ao mesmo tempo, então {answer} também é dela. Veja o que mais foi pago dali: agora você sabe que ela vai ao médico, e a qual.",
+      "lesson": "Um único pagamento descuidado liga dois endereços para sempre."
+    },
+    "shortcut": {
+      "title": "O atalho",
+      "story": "A Alice descobriu o pool privado. Ela coloca {amount} e retira de novo em um endereço novo. Dentro do pool, ninguém consegue segui-la.",
+      "question": "Qual retirada é a dela?",
+      "hint1": "A taxa é pública: {fee} para entrar e o mesmo para sair.",
+      "hint2": "Compare os valores até o último dígito.",
+      "why": "Tire a taxa duas vezes e só uma retirada encaixa, e ela veio logo depois. O pool escondeu tudo menos o valor, e isso bastou.",
+      "lesson": "O mesmo valor entrando e saindo, em pouco tempo: é assim que as pessoas se entregam."
+    },
+    "patient": {
+      "title": "A paciente",
+      "story": "Agora a Alice faz do jeito certo. Deixa uma parte no pool privado, retira um valor redondo que muita gente usa e espera alguns dias.",
+      "question": "Qual retirada é a dela?",
+      "hint1": "Alguma retirada encaixa no depósito dela até o último dígito?",
+      "hint2": "Quantas retiradas poderiam ser dela do mesmo jeito?",
+      "why": "Qualquer retirada marcada poderia ser a dela, e nada no registro as distingue.",
+      "lesson": "Outro valor e um pouco de paciência: o mesmo pool privado, mas desta vez funciona."
+    },
+    "private": {
+      "title": "Tudo privado",
+      "story": "Agora a Alice tem um endereço privado, e todos a quem ela paga também. Uma destas linhas é o pagamento dela.",
+      "question": "Qual linha é a da Alice?",
+      "hint1": "Há algo que diferencie uma linha das outras?",
+      "hint2": "Sem remetente, sem destinatário, sem valor. O que sobra?",
+      "why": "Um espião vê que algo aconteceu, e quando. Não quem, nem para quem, nem quanto.",
+      "lesson": "Nada para acertar e nada para errar. Pagamentos privados simplesmente não deixam um rastro para seguir."
+    }
+  },
+  "end": {
+    "score": "Você resolveu {number} dos {total} casos que podem ser resolvidos. Os outros dois ninguém resolve, por mais esperto que seja.",
+    "how": "Como ser a Alice do fim, e não a do começo:",
+    "wallet": "Use uma <link>carteira com endereços privados</link> e passe só esses.",
+    "pay": "Pague para endereços privados sempre que puder.",
+    "takeOut": "Se tirar ZEC do pool privado, escolha outro valor e espere. O <link>Linkability Check</link> diz se você passa despercebido."
+  }
+}
