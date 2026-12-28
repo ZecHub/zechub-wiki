@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Kurudisha Fedha",
+    "Sapling Pause": "Kusimamishwa kwa Sapling",
     "Reference": "Marejeleo",
     "Research": "Utafiti",
     "Run a node": "Endesha nodi",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "Maombi ya malipo URI",
         "Payment Processors": "Processors Malipo",
         "Recovering Funds": "Kurudisha Fedha",
+        "Sapling Pause": "Kusimamishwa kwa Sapling",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Mkutano wa Jumuiya",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "chanzo wazi elimu kitovu kwa ajili ya Zcash"
+  },
+  "sapling": {
+    "title": "Je, ZEC zangu za zamani zinaathirika?",
+    "intro": "Huenda Zcash ikasimamisha kwa muda Sapling, bwawa lake la faragha la zamani, tarehe {date}. Jua kama hilo linakuhusu, na la kufanya.",
+    "translated": "Ukurasa huu umetafsiriwa na AI. Ukiwa na shaka, ukurasa wa Kiingereza ndio unaotumika.",
+    "english": "Fungua ukurasa wa Kiingereza",
+    "status": {
+      "heading": "Hali ilivyo sasa",
+      "label": "Kusimamishwa kwa Sapling",
+      "stage": {
+        "proposed": "Imependekezwa, haijaamuliwa",
+        "decided": "Imeamuliwa",
+        "paused": "Sapling imesimamishwa kwa muda",
+        "reopened": "Sapling imefunguliwa tena",
+        "dropped": "Hakuna tarehe ya kusimamishwa",
+        "outdated": "Huenda hili limebadilika"
+      },
+      "text": {
+        "proposed": "Timu kumi za Zcash zinapendekeza kusimamisha kwa muda malipo yote yanayotoka Sapling tarehe {date}. Kura zinaendelea hadi {votes}, na wachimbaji pia wangepaswa kukubali. Bado hakuna kilichoamuliwa, na ukurasa huu hauegemei upande wowote.",
+        "decided": "Malipo yote yanayotoka Sapling yatasimama tarehe {date}. Hadi wakati huo bado unaweza kuhamisha ZEC zako.",
+        "paused": "Malipo yanayotoka Sapling yalisimama tarehe {date}. ZEC zako bado zipo, na hakuna mtu mwingine anayeweza kuzihamisha pia. Weka maneno yako ya kurejesha na pochi yako salama hadi Sapling ifunguliwe tena.",
+        "reopened": "Unaweza tena kutoa ZEC kwenye Sapling. Sasisha pochi yako kwanza.",
+        "dropped": "Hakuna tena tarehe ya kusimamishwa, lakini bado kunaweza kutokea kwa onyo la muda mfupi. Kutoa ZEC zako kwenye Sapling kunabaki kuwa chaguo salama.",
+        "outdated": "Huenda kitu kimebadilika tangu ukurasa huu ulipokaguliwa mara ya mwisho tarehe {checked}. Angalia kura na jukwaa kupata hali ya karibuni."
+      },
+      "safe": "Leo bado unaweza kutoa ZEC zako, na hilo ndilo chaguo salama vyovyote kura zitakavyoisha.",
+      "daysLeft": "Siku zilizobaki",
+      "stillIn": "Bado zipo Sapling",
+      "checked": "Ilikaguliwa mwisho",
+      "proposal": "Soma pendekezo",
+      "votes": "Tazama kura zote",
+      "remind": "Weka kwenye kalenda yangu",
+      "reminder": "Toa ZEC za zamani kwenye Sapling",
+      "steps": {
+        "closed": "Hakuna kipya kinachoweza kuingia Sapling",
+        "votes": "Kura zinaisha",
+        "pause": "Malipo yanayotoka Sapling yangesimama",
+        "later": "Baadaye",
+        "open": "Sapling imepangwa kufunguliwa tena na sasisho jipya la mtandao"
+      }
+    },
+    "question": "Una nini?",
+    "choices": {
+      "wallet": {
+        "label": "Programu ya pochi inayofunguka",
+        "hint": "ZODL, Zkool, Zingo na nyingine"
+      },
+      "words": {
+        "label": "Maneno ya kurejesha tu",
+        "hint": "Maneno 12 hadi 24"
+      },
+      "walletDat": {
+        "label": "Faili ya wallet.dat",
+        "hint": "kutoka zcashd, full node ya zamani"
+      },
+      "key": {
+        "label": "Ufunguo mmoja mrefu wa siri",
+        "hint": "unaanza na secret-extended-key"
+      },
+      "address": {
+        "label": "Anwani tu",
+        "hint": "zs1…, u1… au t1…"
+      },
+      "hardware": {
+        "label": "Hardware wallet",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC kwenye soko la kubadilishana sarafu",
+        "hint": "Coinbase, Kraken, Binance na mengine"
+      },
+      "multisig": {
+        "label": "Pochi ya pamoja",
+        "hint": "FROST: watu kadhaa husaini pamoja"
+      },
+      "unsure": {
+        "label": "Sijui",
+        "hint": "sehemu tatu za kutafuta"
+      }
+    },
+    "toolsHeading": "Unachohitaji",
+    "missedHeading": "Ukikosa tarehe",
+    "missed": {
+      "words": "Weka maneno yako ya kurejesha salama. Kwa maneno hayo unatarajiwa kupata tena ZEC zako Sapling itakapofunguliwa tena, lakini hakuna anayeweza kuahidi ni lini."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Ikiwa tu bado ina ZEC kwenye Sapling",
+        "why": "Baadhi ya pochi ziliendelea kutumia Sapling kwa miaka mingi baada ya mabwawa mapya kuja. Kwa hiyo inategemea pochi na wakati, si kiasi.",
+        "steps": [
+          "Sasisha programu. Matoleo ya zamani hayawezi tena kutuma tangu {upgrade}.",
+          "Tafuta Sapling. Kwenye ZODL, gusa salio. Kwenye Zkool, gusa Pool Balances. Kwenye Zingo, fungua Menu kisha Pools.",
+          "Ikiwa kuna ZEC kwenye Sapling, zihamishe zote kwenda Ironwood. ZODL inatoa chaguo hilo kwenye skrini ya mwanzo, kuanzia 0.01 ZEC. Kwenye Zkool linaitwa Note Migration na linaweza kuchukua muda, kwa hiyo usiliache hadi siku ya mwisho.",
+          "Programu yako haionyeshi mabwawa yoyote? Hilo halithibitishi chochote. Rejesha maneno yako kwenye ZODL au Zkool na uangalie huko."
+        ]
+      },
+      "words": {
+        "verdict": "Labda. Pochi lazima iangalie kwanza",
+        "why": "Maneno hayakuambii ZEC zako ziko wapi. Pochi hugundua unapoyarejesha.",
+        "steps": [
+          "Maneno 24: yarejeshe kwenye ZODL au Zkool. Maneno 12 hadi 21: tumia programu yalikotoka, au Zkool au Argos.",
+          "Weka urefu wa kuanzia wa mapema, la sivyo utaona sifuri. Block 419200 inajumuisha kila kitu kilichowahi kuwa kwenye Sapling.",
+          "Je, yametoka Zecwallet Lite? Tumia Argos, kwa sababu pochi nyingine zinaweza kukosa sehemu.",
+          "Je, yametoka zcashd? Basi sifuri haithibitishi chochote, kwa sababu pochi hizi hutafuta mahali tofauti. Tafuta faili ya wallet.dat. Ikiwa huna tena, uliza kwenye jukwaa.",
+          "ZEC zikionekana kwenye Sapling, zihamishe zote kwenda Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Angalia ndani kabla ya {date}",
+        "why": "zcashd iliweka funguo zake kwenye faili hii, mara nyingi za Sapling pia. Mpango wa baadaye unajumuisha faili nzima za pochi, lakini ni rasimu tu, na haujumuishi funguo moja moja ambazo mtu aliziingiza kwenye faili.",
+        "steps": [
+          "Tengeneza nakala na ufanye kazi na nakala hiyo tu. Kamwe usipakie faili mahali popote.",
+          "Fungua pochi mpya kwenye ZODL au Zkool, andika maneno yake na unakili anwani yake (u1…).",
+          "Fungua nakala kwa Argos kwenye kompyuta. Inatafuta ZEC na kuzituma kwenye anwani yako mpya. Linganisha anwani kwanza, kwa sababu uhamisho hauwezi kurudishwa.",
+          "Je, zcashd ilikupa pia maneno 24? Hayarudishi anwani za zamani zaidi. Weka vyote viwili, lakini faili ina thamani zaidi."
+        ],
+        "missed": "Weka faili na nenosiri lake. Vina thamani kuliko ufunguo mmoja unaoutoa humo."
+      },
+      "key": {
+        "verdict": "Chukua hatua kabla ya {date}",
+        "why": "Ufunguo mmoja uliotolewa unakosa sehemu ambayo njia iliyopangwa ya kurejesha inahitaji. Sehemu hiyo haiwezi kukokotolewa kutoka kwenye ufunguo.",
+        "steps": [
+          "Fungua pochi mpya kwenye ZODL au Zkool, andika maneno yake na unakili anwani yake (u1…).",
+          "Ingiza ufunguo kwenye Argos kwenye kompyuta. Kamwe usiubandike kwenye tovuti.",
+          "Tuma zote kwenye anwani yako mpya. Linganisha anwani kwanza, kwa sababu uhamisho hauwezi kurudishwa.",
+          "Weka ufunguo hadi ZEC zifike."
+        ],
+        "missed": "Usitegemee kupata ZEC hizi baada ya kusimamishwa. Kuna mawazo kuhusu funguo moja moja, lakini hakuna hata moja lililoamuliwa.",
+        "note": "Je, ufunguo wako unaanza na 5, K au L? Basi ni wa anwani ya uwazi, na kusimamishwa hakuuhusu."
+      },
+      "address": {
+        "verdict": "Hebu tuiangalie",
+        "why": "Anwani inaonyesha ZEC zinaingia bwawa lipi. Ibandike hapa: inasomwa kwenye kivinjari chako na haitumwi kamwe.",
+        "field": "Anwani yako",
+        "clear": "Futa",
+        "note": "Anwani peke yake haiwezi kuhamisha chochote. Unahitaji pochi, maneno au ufunguo wa anwani hiyo."
+      },
+      "hardware": {
+        "verdict": "Huenda hapana",
+        "why": "Ledger, Trezor na Keystone huweka ZEC kwenye anwani za uwazi au kwenye mabwawa mapya zaidi.",
+        "steps": [
+          "Isipokuwa kimoja: ikiwa ulitumia programu ya ziada ya ZEC za faragha kwenye Ledger, ZEC za zamani zinaweza kuwa Sapling. Uliza kwenye jukwaa.",
+          "Usiandike maneno ya kifaa chako kwenye programu au tovuti kwa sababu tu mtu amekuambia ufanye hivyo."
+        ]
+      },
+      "exchange": {
+        "verdict": "Huhitaji kufanya chochote",
+        "why": "Soko ndilo linalohifadhi ZEC, kwa hiyo ndilo linalopaswa kuzihamisha.",
+        "steps": [
+          "Unapotoa, tumia anwani ya u1… au t1… kutoka pochi yako mwenyewe. Anwani ya zamani ya zs1… haifanyi kazi tena, kwa sababu hakuna kipya kinachoweza kuingia Sapling."
+        ]
+      },
+      "multisig": {
+        "verdict": "Chukua hatua sasa, bwawa lolote zilimo",
+        "why": "Zcash Foundation inaomba kila mtu mwenye ZEC kwenye pochi ya FROST azitoe. Njia iliyopangwa ya kurejesha haiwezi kufanya kazi kwa funguo hizi.",
+        "steps": [
+          "Soma tangazo la Foundation, na ukubaliane siku na wasaini wengine.",
+          "Uliza watengenezaji wa pochi yako kama lazima uisasishe kwanza. Baadhi ya matoleo ya zamani hayawezi tena kusaini.",
+          "Hamisha zote kwenye pochi ya kawaida, au kwenye anwani ya uwazi ya saini nyingi ikiwa pochi yako inaiunga mkono."
+        ],
+        "missed": "Kwenye Sapling, hatujui njia yoyote baada ya kusimamishwa. Kwenye Orchard na Ironwood hakuna kinachosimama tarehe {date}, lakini njia iliyopangwa ya kurejesha haitakufanyia kazi huko pia."
+      },
+      "unsure": {
+        "verdict": "Sehemu tatu za kutafuta",
+        "why": "Sapling ilianza Oktoba 2018, na hakuna kipya kinachoweza kuingia tangu {upgrade}.",
+        "steps": [
+          "Tafuta zs1 kwenye barua pepe zako, maandishi yako na utoaji wa fedha kutoka masoko. Kila anwani ya Sapling huanza hivyo.",
+          "Tafuta kwenye kompyuta za zamani na USB faili inayoitwa wallet.dat.",
+          "Tafuta kwenye karatasi zako maneno 12 hadi 24 au ufunguo mrefu.",
+          "Bado huna uhakika? Uliza kwenye jukwaa. Kamwe usichapishe maneno au funguo huko."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Hii ni anwani ya Sapling",
+        "text": "Ikiwa bado kuna ZEC ndani yake, unaathirika. Anwani inaonyesha tu zilipoingia. Huenda pochi yako imezihamisha tangu wakati huo."
+      },
+      "mixed": {
+        "verdict": "Labda. Anwani hii ina sehemu ya Sapling",
+        "text": "ZEC zilizotumwa kwake zinaweza kuwa Sapling. Pochi yako inaweza kukuambia."
+      },
+      "none": {
+        "verdict": "Anwani hii haina sehemu ya Sapling",
+        "text": "ZEC zilizotumwa kwake hazikuingia Sapling. Anwani ya zamani zaidi ya pochi hiyohiyo bado inaweza kuathirika."
+      },
+      "public": {
+        "verdict": "Hii ni anwani ya uwazi",
+        "text": "Si sehemu ya Sapling. Lakini ikiwa pochi yako ilihamisha ZEC kutoka hapa kwenda bwawa la faragha, angalia pochi pia."
+      },
+      "sprout": {
+        "verdict": "Hii ni Sprout, bwawa la zamani zaidi",
+        "text": "Hakuna zana inayoweza kutoa ZEC kwenye Sprout tangu Novemba 2026. Weka ufunguo salama endapo njia itapatikana."
+      },
+      "testnet": {
+        "verdict": "Hii ni anwani ya majaribio",
+        "text": "Sarafu za majaribio hazina thamani, kwa hiyo hakuna la kufanya."
+      },
+      "viewingKey": {
+        "verdict": "Huo ni ufunguo wa kutazama, si anwani",
+        "text": "Unaweza kuonyesha malipo lakini hauwezi kuyahamisha. Unahitaji pochi au maneno ulikotoka. Tumeuondoa kwenye sehemu ya kuandika."
+      },
+      "secret": {
+        "verdict": "Kuwa makini, hiyo ni siri",
+        "text": "Yeyote aliye nayo anaweza kuchukua ZEC zako. Tumeiondoa kwenye sehemu ya kuandika, na haikutumwa popote. Kamwe usiibandike kwenye tovuti, hata hii."
+      },
+      "broken": {
+        "verdict": "Kuna kitu kinakosekana",
+        "text": "Nakili tena anwani yote."
+      },
+      "unknown": {
+        "verdict": "Hiyo si anwani ya Zcash",
+        "text": "Anwani za Zcash huanza na zs1, u1, t1 au t3."
+      }
+    },
+    "tools": {
+      "zodl": "Pochi ya simu. Hutoa ZEC kwenye Sapling kwa kitufe kimoja.",
+      "zkool": "Pochi ya simu na kompyuta. Huonyesha kila bwawa.",
+      "argos": "Zana ya uokoaji ya kompyuta. Hufungua wallet.dat, Zecwallet Lite na funguo moja moja. Mchango wa 10% umewashwa. Ikiwa hutaki kuutoa, bonyeza “No thanks, skip donation”.",
+      "version": "Toleo la {version} au jipya zaidi",
+      "official": "Ukurasa rasmi",
+      "guide": "Hatua kwa hatua: kurejesha fedha",
+      "forum": "Uliza kwenye jukwaa",
+      "foundation": "Tangazo la Foundation",
+      "others": "Pochi zaidi zinazoweza kufanya hivyo"
+    },
+    "pause": {
+      "heading": "Kusimamishwa kungemaanisha nini",
+      "points": [
+        "Hakuna ambaye angeweza kutoa ZEC kwenye Sapling: si wewe, wala mwizi.",
+        "ZEC zako zingebaki kuwa zako, na zingebaki zilipo.",
+        "Sapling imepangwa kufunguliwa tena na sasisho la baadaye la mtandao. Timu zinalenga Januari, lakini hilo si hakika.",
+        "Ironwood, Orchard na anwani za uwazi zingeendelea kufanya kazi."
+      ]
+    },
+    "reasons": {
+      "heading": "Kwa nini, na nini kinachopinga",
+      "forTitle": "Wanaounga mkono",
+      "for": "Mashambulizi dhidi ya aina ya hisabati inayoiendesha Sapling yamekuwa nafuu zaidi tangu Novemba. Hakuna anayejulikana kuweza kufanya shambulizi hilo leo, na timu zinataka kuchukua hatua kabla hilo halijabadilika.",
+      "againstTitle": "Wanaopinga",
+      "against": "Hakuna shambulizi la vitendo linalojulikana, kura zinafanyika wakati wa sikukuu, na ZEC zingebaki zimefungwa hadi sasisho ambalo bado halijakamilika. Baadhi ya watu wasio na maneno ya kurejesha huenda wasipate zao kamwe."
+    },
+    "moving": {
+      "heading": "Unapohamisha ZEC zako",
+      "points": [
+        "Andika maneno ya pochi unayohamishia, na uyahakiki.",
+        "Jitumie wewe mwenyewe, si mtu mwingine. La sivyo chenji inaweza kurudi tena kwenye Sapling.",
+        "Kila mtu anaweza kuona kiasi kinachotoka Sapling, lakini si cha nani. Sehemu kadhaa kwa siku tofauti hufichua kidogo zaidi."
+      ]
+    },
+    "scams": {
+      "heading": "Jihadhari na wanaojitolea kukusaidia",
+      "text": "Hakuna anayehitaji maneno au funguo zako ili kukusaidia. Hakuna tovuti inayohamisha ZEC zako, na hakuna huduma ya msaada inayokuandikia kwanza. Yeyote anayejitolea kuzifungua anataka kuziiba. Pata pochi tu kutoka kurasa rasmi zilizounganishwa hapa."
+    },
+    "sources": "Vyanzo",
+    "notice": {
+      "proposed": "Huenda Zcash ikasimamisha Sapling kwa muda tarehe {date}. Ikiwa bado una ZEC huko, zihamishe kabla ya hapo.",
+      "decided": "Sapling itasimamishwa kwa muda tarehe {date}. Ikiwa bado una ZEC huko, zihamishe kabla ya hapo.",
+      "paused": "Sapling imesimamishwa kwa muda. ZEC ambazo bado zipo huko haziwezi kuhamishwa sasa.",
+      "frost": "Zcash Foundation inaomba kila mtu mwenye ZEC kwenye pochi ya FROST azitoe sasa.",
+      "link": "Je, ninaathirika?"
+    }
   },
   "sectionBanners": {
     "start-here": {

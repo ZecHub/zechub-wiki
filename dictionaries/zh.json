@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra 节点",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra lightwalletd Zingo",
     "Recovering Funds": "追回资金",
+    "Sapling Pause": "Sapling 暂停",
     "Reference": "参考",
     "Research": "研究",
     "Run a node": "运行节点",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "支付请求 URI",
         "Payment Processors": "支付处理商",
         "Recovering Funds": "资金追回",
+        "Sapling Pause": "Sapling 暂停",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "社区论坛",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub 维基",
     "description": "一个面向 Zcash 的开源教育中心"
+  },
+  "sapling": {
+    "title": "我的旧 ZEC 受影响吗？",
+    "intro": "Zcash 可能会在{date}暂停 Sapling，这是一个较旧的私密池。看看这是否与你有关，以及该怎么做。",
+    "translated": "本页由 AI 翻译。如有疑问，以英文页面为准。",
+    "english": "打开英文页面",
+    "status": {
+      "heading": "目前的情况",
+      "label": "Sapling 暂停",
+      "stage": {
+        "proposed": "已提议，尚未决定",
+        "decided": "已决定",
+        "paused": "Sapling 已暂停",
+        "reopened": "Sapling 已重新开放",
+        "dropped": "没有暂停日期",
+        "outdated": "情况可能已经改变"
+      },
+      "text": {
+        "proposed": "十个 Zcash 团队提议在{date}暂停所有从 Sapling 转出的支付。投票持续到{votes}，矿工也必须配合。目前什么都没有决定，本页也不偏向任何一方。",
+        "decided": "所有从 Sapling 转出的支付将在{date}停止。在那之前，你仍然可以转移你的 ZEC。",
+        "paused": "从 Sapling 转出的支付已在{date}停止。你的 ZEC 还在那里，别人也无法转移它。在 Sapling 重新开放之前，请妥善保管你的助记词和钱包。",
+        "reopened": "你又可以把 ZEC 转出 Sapling 了。请先更新钱包。",
+        "dropped": "现在没有暂停日期了，但仍可能在很短的预告后暂停。把你的 ZEC 转出 Sapling 仍然是稳妥的选择。",
+        "outdated": "自本页上次在{checked}核对以来，情况可能有变。请查看投票和论坛了解最新状态。"
+      },
+      "safe": "今天你仍然可以把 ZEC 转出来，无论投票结果如何，这都是稳妥的选择。",
+      "daysLeft": "剩余天数",
+      "stillIn": "仍在 Sapling 中",
+      "checked": "上次核对",
+      "proposal": "阅读提案",
+      "votes": "查看所有投票",
+      "remind": "加入我的日历",
+      "reminder": "把旧 ZEC 转出 Sapling",
+      "steps": {
+        "closed": "新的资金不能再进入 Sapling",
+        "votes": "投票结束",
+        "pause": "从 Sapling 转出的支付将会停止",
+        "later": "之后",
+        "open": "计划在一次新的升级中重新开放 Sapling"
+      }
+    },
+    "question": "你手上有什么？",
+    "choices": {
+      "wallet": {
+        "label": "一个能打开的钱包应用",
+        "hint": "ZODL、Zkool、Zingo 等"
+      },
+      "words": {
+        "label": "只有助记词",
+        "hint": "12 到 24 个词"
+      },
+      "walletDat": {
+        "label": "一个 wallet.dat 文件",
+        "hint": "来自 zcashd，旧的全节点"
+      },
+      "key": {
+        "label": "一个很长的私钥",
+        "hint": "以 secret-extended-key 开头"
+      },
+      "address": {
+        "label": "只有一个地址",
+        "hint": "zs1…、u1… 或 t1…"
+      },
+      "hardware": {
+        "label": "一个硬件钱包",
+        "hint": "Ledger、Trezor、Keystone"
+      },
+      "exchange": {
+        "label": "交易所里的 ZEC",
+        "hint": "Coinbase、Kraken、Binance 等"
+      },
+      "multisig": {
+        "label": "一个共享钱包",
+        "hint": "FROST：几个人一起签名"
+      },
+      "unsure": {
+        "label": "我不知道",
+        "hint": "三个可以找的地方"
+      }
+    },
+    "toolsHeading": "你需要什么",
+    "missedHeading": "如果错过了日期",
+    "missed": {
+      "words": "请妥善保管你的助记词。等 Sapling 重新开放后，预计你可以用它们取回 ZEC，但没有人能保证是什么时候。"
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "只有当它在 Sapling 中仍有 ZEC 时",
+        "why": "有些钱包在新池出现后，仍然使用了 Sapling 很多年。所以这取决于钱包和时间，而不是金额。",
+        "steps": [
+          "更新应用。自{upgrade}起，旧版本已无法发送。",
+          "查找 Sapling。在 ZODL 中，点按余额。在 Zkool 中，点按 Pool Balances。在 Zingo 中，打开 Menu，再打开 Pools。",
+          "如果 Sapling 中有 ZEC，请全部转到 Ironwood。ZODL 会在主屏幕上提供这个选项，从 0.01 ZEC 起。在 Zkool 中它叫 Note Migration，可能需要一些时间，所以不要等到最后一天。",
+          "你的应用不显示任何池？这说明不了什么。请在 ZODL 或 Zkool 中恢复你的助记词，然后在那里查看。"
+        ]
+      },
+      "words": {
+        "verdict": "也许。得先让钱包查一下",
+        "why": "这些词不会告诉你 ZEC 在哪里。你恢复它们时，钱包会查出来。",
+        "steps": [
+          "24 个词：在 ZODL 或 Zkool 中恢复。12 到 21 个词：使用它们来自的那个应用，或者 Zkool 或 Argos。",
+          "请输入较早的起始高度，否则你会看到零。区块 419200 涵盖了曾经在 Sapling 中的一切。",
+          "它们来自 Zecwallet Lite 吗？请使用 Argos，因为其他钱包可能会漏掉一部分。",
+          "它们来自 zcashd 吗？那么零说明不了什么，因为这些钱包查找的是另一个位置。请找 wallet.dat 文件。如果你已经没有它了，请到论坛询问。",
+          "如果 Sapling 中出现了 ZEC，请全部转到 Ironwood。"
+        ]
+      },
+      "walletDat": {
+        "verdict": "在{date}之前看看里面",
+        "why": "zcashd 把密钥保存在这个文件里，通常也包括 Sapling 的密钥。以后的计划涵盖完整的钱包文件，但它只是草案，而且不涵盖别人导入到文件里的单个密钥。",
+        "steps": [
+          "先复制一份，只用副本操作。千万不要把这个文件上传到任何地方。",
+          "在 ZODL 或 Zkool 中创建一个新钱包，写下它的助记词，并复制它的地址（u1…）。",
+          "在电脑上用 Argos 打开副本。它会查找 ZEC，并发送到你的新地址。请先核对地址，因为转账无法撤销。",
+          "zcashd 还给过你 24 个词吗？它们无法找回更早的地址。两样都要保留，但文件更有价值。"
+        ],
+        "missed": "保留好文件和它的密码。它们比你从中导出的单个密钥更有价值。"
+      },
+      "key": {
+        "verdict": "请在{date}之前行动",
+        "why": "单个导出的密钥缺少计划中的取回方式所需要的一部分。这一部分无法从密钥推算出来。",
+        "steps": [
+          "在 ZODL 或 Zkool 中创建一个新钱包，写下它的助记词，并复制它的地址（u1…）。",
+          "在电脑上把密钥导入 Argos。千万不要把它粘贴到网站上。",
+          "把全部资金发送到你的新地址。请先核对地址，因为转账无法撤销。",
+          "在 ZEC 到账之前，请保留密钥。"
+        ],
+        "missed": "不要指望暂停之后还能取出这些 ZEC。针对单个密钥有一些想法，但都还没有决定。",
+        "note": "你的密钥以 5、K 或 L 开头吗？那么它属于公开地址，暂停与它无关。"
+      },
+      "address": {
+        "verdict": "我们来看看",
+        "why": "地址会显示 ZEC 进入哪个池。把它粘贴到这里：它只在你的浏览器中读取，绝不会发送出去。",
+        "field": "你的地址",
+        "clear": "清除",
+        "note": "光有地址什么都转不了。你需要它所属的钱包、助记词或密钥。"
+      },
+      "hardware": {
+        "verdict": "大概不受影响",
+        "why": "Ledger、Trezor 和 Keystone 把 ZEC 保存在公开地址或较新的池中。",
+        "steps": [
+          "有一个例外：如果你在 Ledger 上用过专门处理私密 ZEC 的附加应用，旧 ZEC 可能在 Sapling 中。请到论坛询问。",
+          "不要因为别人叫你这么做，就把设备的助记词输入到应用或网站里。"
+        ]
+      },
+      "exchange": {
+        "verdict": "你什么都不用做",
+        "why": "ZEC 由交易所保管，所以应该由它来转移。",
+        "steps": [
+          "提现时，请使用你自己钱包的 u1… 或 t1… 地址。旧的 zs1… 地址已经不能用了，因为新的资金不能再进入 Sapling。"
+        ]
+      },
+      "multisig": {
+        "verdict": "现在就行动，无论在哪个池中",
+        "why": "Zcash Foundation 请所有在 FROST 钱包中有 ZEC 的人把它转出来。计划中的取回方式无法用于这些密钥。",
+        "steps": [
+          "阅读 Foundation 的通知，并和其他签名人约定一个日子。",
+          "询问你的钱包开发者是否需要先更新。一些较旧的版本已经无法签名。",
+          "把全部资金转到普通钱包，或者如果你的钱包支持，转到公开的多签地址。"
+        ],
+        "missed": "在 Sapling 中，暂停之后我们不知道有任何办法。在 Orchard 和 Ironwood 中，{date}什么都不会停止，但计划中的取回方式在那里同样对你无效。"
+      },
+      "unsure": {
+        "verdict": "三个可以找的地方",
+        "why": "Sapling 始于 2018 年 10 月，自{upgrade}起，新的资金不能再进入。",
+        "steps": [
+          "在你的电子邮件、笔记和交易所提现记录中搜索 zs1。每个 Sapling 地址都是这样开头的。",
+          "在旧电脑和 U 盘里找一个名为 wallet.dat 的文件。",
+          "在你的纸质资料里找 12 到 24 个词，或一个很长的密钥。",
+          "还是不确定？到论坛询问。千万不要在那里发布助记词或密钥。"
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "这是一个 Sapling 地址",
+        "text": "如果上面还有 ZEC，你就受影响。地址只显示资金进到了哪里。你的钱包之后可能已经把它转走了。"
+      },
+      "mixed": {
+        "verdict": "也许。这个地址包含 Sapling 部分",
+        "text": "发送到这个地址的 ZEC 可能在 Sapling 中。你的钱包可以告诉你。"
+      },
+      "none": {
+        "verdict": "这个地址没有 Sapling 部分",
+        "text": "发送到这个地址的 ZEC 没有进入 Sapling。同一个钱包的更早地址仍可能受影响。"
+      },
+      "public": {
+        "verdict": "这是一个公开地址",
+        "text": "它不属于 Sapling。但如果你的钱包曾把 ZEC 从这里转入私密池，也请查看钱包。"
+      },
+      "sprout": {
+        "verdict": "这是 Sprout，最老的池",
+        "text": "自 2026 年 11 月起，没有任何工具能把 ZEC 转出 Sprout。请妥善保管密钥，以防将来找到办法。"
+      },
+      "testnet": {
+        "verdict": "这是一个测试地址",
+        "text": "测试币没有价值，所以什么都不用做。"
+      },
+      "viewingKey": {
+        "verdict": "这是 viewing key，不是地址",
+        "text": "它能显示支付记录，但不能转移资金。你需要它所来自的钱包或助记词。我们已把它从输入框中移除。"
+      },
+      "secret": {
+        "verdict": "小心，这是机密",
+        "text": "谁拿到它，谁就能拿走你的 ZEC。我们已把它从输入框中移除，它没有被发送到任何地方。千万不要把它粘贴到任何网站，包括这个网站。"
+      },
+      "broken": {
+        "verdict": "缺了一部分",
+        "text": "请重新完整复制地址。"
+      },
+      "unknown": {
+        "verdict": "这不是 Zcash 地址",
+        "text": "它们以 zs1、u1、t1 或 t3 开头。"
+      }
+    },
+    "tools": {
+      "zodl": "手机钱包。一键把 ZEC 转出 Sapling。",
+      "zkool": "手机和电脑钱包。显示每一个池。",
+      "argos": "电脑上的救援工具。可以打开 wallet.dat、Zecwallet Lite 和单个密钥。默认开启 10% 的捐赠。如果你不想捐，请按“No thanks, skip donation”。",
+      "version": "{version} 或更新版本",
+      "official": "官方页面",
+      "guide": "分步指南：取回资金",
+      "forum": "到论坛询问",
+      "foundation": "Foundation 的通知",
+      "others": "更多可以做到这一点的钱包"
+    },
+    "pause": {
+      "heading": "暂停意味着什么",
+      "points": [
+        "没有人能把 ZEC 转出 Sapling：你不能，小偷也不能。",
+        "你的 ZEC 仍然属于你，并留在原处。",
+        "计划在之后的一次升级中重新开放 Sapling。各团队的目标是 1 月，但这并不确定。",
+        "Ironwood、Orchard 和公开地址会继续正常使用。"
+      ]
+    },
+    "reasons": {
+      "heading": "为什么要暂停，又有哪些反对理由",
+      "forTitle": "赞成",
+      "for": "自 11 月以来，针对 Sapling 所用数学类型的攻击成本大幅降低。目前没有已知的人能够实施这种攻击，各团队希望在情况改变之前采取行动。",
+      "againstTitle": "反对",
+      "against": "目前没有已知的实际可行的攻击，投票正值节假日，而且 ZEC 会一直锁定到一次尚未完成的升级。一些没有助记词的人可能永远拿不回自己的 ZEC。"
+    },
+    "moving": {
+      "heading": "转移 ZEC 的时候",
+      "points": [
+        "写下目标钱包的助记词，并核对一遍。",
+        "发给你自己，不要发给别人。否则找零可能又回到 Sapling 中。",
+        "每个人都能看到离开 Sapling 的金额，但看不到是谁的。分成几部分在不同日子转出，透露的信息更少。"
+      ]
+    },
+    "scams": {
+      "heading": "当心主动提供帮助的人",
+      "text": "没有人需要你的助记词或密钥才能帮你。没有哪个网站能替你转移 ZEC，也没有会主动联系你的客服。谁提出帮你解锁，谁就是想偷走它。只从这里链接的官方页面获取钱包。"
+    },
+    "sources": "来源",
+    "notice": {
+      "proposed": "Zcash 可能会在{date}暂停 Sapling。如果你在那里还有 ZEC，请提前转移。",
+      "decided": "Sapling 将在{date}暂停。如果你在那里还有 ZEC，请提前转移。",
+      "paused": "Sapling 已暂停。仍在那里的 ZEC 目前无法转移。",
+      "frost": "Zcash Foundation 请所有在 FROST 钱包中有 ZEC 的人现在就把它转出来。",
+      "link": "我受影响吗？"
+    }
   },
   "sectionBanners": {
     "start-here": {

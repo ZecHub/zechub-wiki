@@ -122,6 +122,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry Pi 4 üzerinde Zebra",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry Pi 5'te Zebra, lightwalletd ve Zingo",
     "Recovering Funds": "Fonları Kurtarma",
+    "Sapling Pause": "Sapling duraklaması",
     "Reference": "Başvuru kaynakları",
     "Research": "Araştırma",
     "Run a node": "Düğüm çalıştırın",
@@ -1355,6 +1356,7 @@
         "Payment Request URIs": "Ödeme Talebi URI'leri",
         "Payment Processors": "Ödeme İşleyicileri",
         "Recovering Funds": "Fonların Kurtarılması",
+        "Sapling Pause": "Sapling duraklaması",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Topluluk Forumu",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1510,6 +1512,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Zcash için açık kaynaklı bir eğitim merkezi"
+  },
+  "sapling": {
+    "title": "Eski ZEC’im etkileniyor mu?",
+    "intro": "Zcash, daha eski bir gizli havuz olan Sapling’i {date} tarihinde duraklatabilir. Bunun sizi ilgilendirip ilgilendirmediğini ve ne yapmanız gerektiğini öğrenin.",
+    "translated": "Bu sayfa yapay zekâ ile çevrildi. Şüpheniz varsa İngilizce sayfa geçerlidir.",
+    "english": "İngilizce sayfayı aç",
+    "status": {
+      "heading": "Son durum",
+      "label": "Sapling duraklaması",
+      "stage": {
+        "proposed": "Önerildi, karar verilmedi",
+        "decided": "Karar verildi",
+        "paused": "Sapling duraklatıldı",
+        "reopened": "Sapling yeniden açık",
+        "dropped": "Duraklama için tarih yok",
+        "outdated": "Bu değişmiş olabilir"
+      },
+      "text": {
+        "proposed": "On Zcash ekibi, Sapling’den çıkan tüm ödemelerin {date} tarihinde duraklatılmasını öneriyor. Oylamalar {votes} tarihine kadar sürüyor ve madencilerin de buna uyması gerekiyor. Henüz hiçbir şeye karar verilmedi ve bu sayfa taraf tutmuyor.",
+        "decided": "Sapling’den çıkan tüm ödemeler {date} tarihinde duruyor. O zamana kadar ZEC’inizi hâlâ taşıyabilirsiniz.",
+        "paused": "Sapling’den çıkan ödemeler {date} tarihinde durdu. ZEC’iniz hâlâ orada ve başka kimse de onu taşıyamaz. Sapling yeniden açılana kadar kurtarma kelimelerinizi ve cüzdanınızı güvende tutun.",
+        "reopened": "ZEC’i yeniden Sapling’den çıkarabilirsiniz. Önce cüzdanınızı güncelleyin.",
+        "dropped": "Artık duraklama için bir tarih yok, ama yine de kısa süre önceden haber verilerek gelebilir. ZEC’inizi Sapling’den çıkarmak güvenli seçim olmaya devam ediyor.",
+        "outdated": "Bu sayfanın son kontrol edildiği {checked} tarihinden beri bir şeyler değişmiş olabilir. En yeni durum için oylamalara ve foruma bakın."
+      },
+      "safe": "ZEC’inizi bugün hâlâ çıkarabilirsiniz ve oylamalar nasıl biterse bitsin güvenli seçim budur.",
+      "daysLeft": "Kalan gün",
+      "stillIn": "Hâlâ Sapling’de",
+      "checked": "Son kontrol",
+      "proposal": "Öneriyi oku",
+      "votes": "Tüm oylamaları gör",
+      "remind": "Takvimime ekle",
+      "reminder": "Eski ZEC’i Sapling’den çıkar",
+      "steps": {
+        "closed": "Sapling’e artık yeni bir şey giremiyor",
+        "votes": "Oylamalar bitiyor",
+        "pause": "Öneriye göre Sapling’den çıkan ödemeler durur",
+        "later": "Daha sonra",
+        "open": "Sapling’in yeni bir yükseltmeyle yeniden açılması planlanıyor"
+      }
+    },
+    "question": "Elinizde ne var?",
+    "choices": {
+      "wallet": {
+        "label": "Açılan bir cüzdan uygulaması",
+        "hint": "ZODL, Zkool, Zingo ve diğerleri"
+      },
+      "words": {
+        "label": "Yalnızca kurtarma kelimeleri",
+        "hint": "12 ila 24 kelime"
+      },
+      "walletDat": {
+        "label": "Bir wallet.dat dosyası",
+        "hint": "eski tam düğüm zcashd’den"
+      },
+      "key": {
+        "label": "Uzun bir gizli anahtar",
+        "hint": "secret-extended-key ile başlar"
+      },
+      "address": {
+        "label": "Yalnızca bir adres",
+        "hint": "zs1…, u1… veya t1…"
+      },
+      "hardware": {
+        "label": "Bir donanım cüzdanı",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "Borsada ZEC",
+        "hint": "Coinbase, Kraken, Binance ve diğerleri"
+      },
+      "multisig": {
+        "label": "Ortak bir cüzdan",
+        "hint": "FROST: birkaç kişi birlikte imzalar"
+      },
+      "unsure": {
+        "label": "Bilmiyorum",
+        "hint": "bakılacak üç yer"
+      }
+    },
+    "toolsHeading": "Size gerekenler",
+    "missedHeading": "Tarihi kaçırırsanız",
+    "missed": {
+      "words": "Kurtarma kelimelerinizi güvende tutun. Sapling yeniden açıldığında onlarla ZEC’inizi geri almanız bekleniyor, ama bunun ne zaman olacağına kimse söz veremez."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Yalnızca içinde hâlâ Sapling’de ZEC varsa",
+        "why": "Bazı cüzdanlar, daha yeni havuzlar geldikten sonra da yıllarca Sapling kullandı. Yani bu miktara değil, cüzdana ve zamana bağlı.",
+        "steps": [
+          "Uygulamayı güncelleyin. Eski sürümler {upgrade} tarihinden beri artık gönderim yapamıyor.",
+          "Sapling’i arayın. ZODL’da bakiyeye dokunun. Zkool’da Pool Balances öğesine dokunun. Zingo’da önce Menu, sonra Pools öğesini açın.",
+          "Sapling’de ZEC varsa hepsini Ironwood’a taşıyın. ZODL bunu ana ekranda, 0,01 ZEC’ten itibaren sunar. Zkool’da adı Note Migration ve biraz sürebilir, bu yüzden son güne bırakmayın.",
+          "Uygulamanız hiç havuz göstermiyor mu? Bu hiçbir şeyi kanıtlamaz. Kelimelerinizi ZODL veya Zkool’da geri yükleyin ve oraya bakın."
+        ]
+      },
+      "words": {
+        "verdict": "Belki. Önce bir cüzdanın bakması gerekir",
+        "why": "Kelimeler size ZEC’inizin nerede olduğunu söylemez. Cüzdan bunu, kelimeleri geri yüklediğinizde bulur.",
+        "steps": [
+          "24 kelime: ZODL veya Zkool’da geri yükleyin. 12 ila 21 kelime: geldikleri uygulamayı ya da Zkool veya Argos’u kullanın.",
+          "Erken bir başlangıç yüksekliği girin, yoksa sıfır görürsünüz. 419200 numaralı blok, Sapling’de bulunmuş her şeyi kapsar.",
+          "Zecwallet Lite’tan mı geliyorlar? Argos’u kullanın, çünkü diğer cüzdanlar bir kısmını kaçırabilir.",
+          "zcashd’den mi geliyorlar? O zaman sıfır hiçbir şeyi kanıtlamaz, çünkü bu cüzdanlar başka bir yere bakar. wallet.dat dosyasını arayın. Artık sizde yoksa forumda sorun.",
+          "Sapling’de ZEC çıkarsa hepsini Ironwood’a taşıyın."
+        ]
+      },
+      "walletDat": {
+        "verdict": "{date} tarihinden önce içine bakın",
+        "why": "zcashd anahtarlarını, çoğu zaman Sapling için olanları da, bu dosyada tuttu. Sonrası için olan plan bütün cüzdan dosyalarını kapsıyor, ama yalnızca bir taslak ve birinin dosyaya içe aktardığı tek anahtarları kapsamıyor.",
+        "steps": [
+          "Bir kopya çıkarın ve yalnızca kopyayla çalışın. Dosyayı asla bir yere yüklemeyin.",
+          "ZODL veya Zkool’da yeni bir cüzdan kurun, kelimelerini yazın ve adresini (u1…) kopyalayın.",
+          "Kopyayı bir bilgisayarda Argos ile açın. Argos ZEC’i arar ve yeni adresinize gönderir. Önce adresi karşılaştırın, çünkü transfer geri alınamaz.",
+          "zcashd size 24 kelime de verdi mi? Bunlar daha eski adresleri geri getirmez. İkisini de saklayın, ama dosya daha değerlidir."
+        ],
+        "missed": "Dosyayı ve parolasını saklayın. Bunlar, dosyadan dışa aktaracağınız tek bir anahtardan daha değerlidir."
+      },
+      "key": {
+        "verdict": "{date} tarihinden önce harekete geçin",
+        "why": "Dışa aktarılmış tek bir anahtarda, planlanan geri dönüş yolunun gerektirdiği bir parça eksiktir. Bu parça anahtardan hesaplanamaz.",
+        "steps": [
+          "ZODL veya Zkool’da yeni bir cüzdan kurun, kelimelerini yazın ve adresini (u1…) kopyalayın.",
+          "Anahtarı bir bilgisayarda Argos’a aktarın. Asla bir web sitesine yapıştırmayın.",
+          "Her şeyi yeni adresinize gönderin. Önce adresi karşılaştırın, çünkü transfer geri alınamaz.",
+          "ZEC ulaşana kadar anahtarı saklayın."
+        ],
+        "missed": "Bir duraklamadan sonra bu ZEC’i çıkarabileceğinize güvenmeyin. Tek anahtarlar için fikirler var, ama hiçbirine karar verilmedi.",
+        "note": "Anahtarınız 5, K veya L ile mi başlıyor? O zaman herkese açık bir adrese aittir ve bir duraklama onu ilgilendirmez."
+      },
+      "address": {
+        "verdict": "Bir bakalım",
+        "why": "Bir adres, ZEC’in hangi havuza gittiğini gösterir. Buraya yapıştırın: tarayıcınızda okunur ve asla gönderilmez.",
+        "field": "Adresiniz",
+        "clear": "Temizle",
+        "note": "Adres tek başına hiçbir şeyi taşıyamaz. Ait olduğu cüzdan, kelimeler veya anahtar gerekir."
+      },
+      "hardware": {
+        "verdict": "Muhtemelen hayır",
+        "why": "Ledger, Trezor ve Keystone, ZEC’i herkese açık adreslerde veya daha yeni havuzlarda tutar.",
+        "steps": [
+          "Bir istisna: Ledger’da gizli ZEC için ek bir uygulama kullandıysanız eski ZEC Sapling’de olabilir. Forumda sorun.",
+          "Biri size söyledi diye cihazınızın kelimelerini bir uygulamaya veya web sitesine yazmayın."
+        ]
+      },
+      "exchange": {
+        "verdict": "Hiçbir şey yapmanız gerekmiyor",
+        "why": "ZEC’i borsa tutuyor, bu yüzden taşıması gereken de borsadır.",
+        "steps": [
+          "Çekim yaparken kendi cüzdanınızdan bir u1… veya t1… adresi kullanın. Eski bir zs1… adresi artık çalışmaz, çünkü Sapling’e yeni bir şey giremez."
+        ]
+      },
+      "multisig": {
+        "verdict": "Hangi havuzda olursa olsun şimdi harekete geçin",
+        "why": "Zcash Foundation, FROST cüzdanında ZEC’i olan herkesten onu çıkarmasını istiyor. Planlanan geri dönüş yolu bu anahtarlarla çalışamaz.",
+        "steps": [
+          "Foundation’ın duyurusunu okuyun ve diğer imzacılarla bir gün üzerinde anlaşın.",
+          "Cüzdanınızı yapanlara önce güncelleme gerekip gerekmediğini sorun. Bazı eski sürümler artık imzalayamıyor.",
+          "Her şeyi normal bir cüzdana veya cüzdanınız destekliyorsa herkese açık bir çoklu imza (multisig) adresine taşıyın."
+        ],
+        "missed": "Sapling’de bir duraklamadan sonra bildiğimiz bir yol yok. Orchard ve Ironwood’da {date} tarihinde hiçbir şey durmuyor, ama planlanan geri dönüş yolu orada da sizin için çalışmayacak."
+      },
+      "unsure": {
+        "verdict": "Bakılacak üç yer",
+        "why": "Sapling Ekim 2018’de başladı ve {upgrade} tarihinden beri yeni bir şey giremiyor.",
+        "steps": [
+          "E-postalarınızda, notlarınızda ve borsa çekimlerinizde zs1 arayın. Her Sapling adresi böyle başlar.",
+          "Eski bilgisayarlarda ve USB belleklerde wallet.dat adlı bir dosya arayın.",
+          "Kâğıtlarınızda 12 ila 24 kelime veya uzun bir anahtar arayın.",
+          "Hâlâ emin değil misiniz? Forumda sorun. Orada asla kelime veya anahtar paylaşmayın."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Bu bir Sapling adresi",
+        "text": "Üzerinde hâlâ ZEC varsa etkileniyorsunuz. Adres yalnızca ZEC’in nereye geldiğini gösterir. Cüzdanınız onu o zamandan beri taşımış olabilir."
+      },
+      "mixed": {
+        "verdict": "Belki. Bu adresin bir Sapling bölümü var",
+        "text": "Ona gönderilen ZEC Sapling’de olabilir. Cüzdanınız bunu söyleyebilir."
+      },
+      "none": {
+        "verdict": "Bu adresin Sapling bölümü yok",
+        "text": "Ona gönderilen ZEC Sapling’e girmedi. Aynı cüzdanın daha eski bir adresi yine de etkilenebilir."
+      },
+      "public": {
+        "verdict": "Bu herkese açık bir adres",
+        "text": "Sapling’in parçası değil. Ama cüzdanınız buradan gizli bir havuza ZEC taşıdıysa cüzdana da bakın."
+      },
+      "sprout": {
+        "verdict": "Bu Sprout, en eski havuz",
+        "text": "Kasım 2026’dan beri hiçbir araç Sprout’tan ZEC çıkaramıyor. Bir yol bulunursa diye anahtarı güvende tutun."
+      },
+      "testnet": {
+        "verdict": "Bu bir test adresi",
+        "text": "Test paralarının değeri yoktur, bu yüzden yapılacak bir şey yok."
+      },
+      "viewingKey": {
+        "verdict": "Bu bir görüntüleme anahtarı, adres değil",
+        "text": "Ödemeleri gösterebilir ama taşıyamaz. Geldiği cüzdan veya kelimeler gerekir. Onu alandan sildik."
+      },
+      "secret": {
+        "verdict": "Dikkat, bu bir sır",
+        "text": "Ona sahip olan herkes ZEC’inizi alabilir. Onu alandan sildik ve hiçbir yere gönderilmedi. Asla bir web sitesine yapıştırmayın, buna da."
+      },
+      "broken": {
+        "verdict": "Bir şey eksik",
+        "text": "Adresi baştan sona yeniden kopyalayın."
+      },
+      "unknown": {
+        "verdict": "Bu bir Zcash adresi değil",
+        "text": "Zcash adresleri zs1, u1, t1 veya t3 ile başlar."
+      }
+    },
+    "tools": {
+      "zodl": "Telefon cüzdanı. ZEC’i tek düğmeyle Sapling’den çıkarır.",
+      "zkool": "Telefon ve bilgisayar cüzdanı. Her havuzu gösterir.",
+      "argos": "Bilgisayar için kurtarma aracı. wallet.dat, Zecwallet Lite ve tek anahtarları açar. %10 bağış açık gelir. Vermek istemiyorsanız “No thanks, skip donation” düğmesine basın.",
+      "version": "Sürüm {version} veya daha yenisi",
+      "official": "Resmî sayfa",
+      "guide": "Adım adım: fonları kurtarma",
+      "forum": "Forumda sor",
+      "foundation": "Foundation’ın duyurusu",
+      "others": "Bunu yapabilen diğer cüzdanlar"
+    },
+    "pause": {
+      "heading": "Bir duraklama ne anlama gelir",
+      "points": [
+        "Kimse Sapling’den ZEC çıkaramaz: ne siz ne de bir hırsız.",
+        "ZEC’iniz sizin kalır ve olduğu yerde durur.",
+        "Sapling’in daha sonraki bir yükseltmeyle yeniden açılması planlanıyor. Ekipler ocak ayını hedefliyor, ama bu kesin değil.",
+        "Ironwood, Orchard ve herkese açık adresler çalışmaya devam eder."
+      ]
+    },
+    "reasons": {
+      "heading": "Neden, ve buna karşı ne söyleniyor",
+      "forTitle": "Lehte",
+      "for": "Sapling’in dayandığı matematik türüne yönelik saldırılar kasımdan beri çok ucuzladı. Bugün bunu yapabilen kimse bilinmiyor ve ekipler bu değişmeden harekete geçmek istiyor.",
+      "againstTitle": "Aleyhte",
+      "against": "Bilinen pratik bir saldırı yok, oylamalar tatil dönemine denk geliyor ve ZEC, henüz bitmemiş bir yükseltmeye kadar kilitli kalır. Kurtarma kelimeleri olmayan bazı kişiler ZEC’lerini belki hiç geri alamaz."
+    },
+    "moving": {
+      "heading": "ZEC’inizi taşırken",
+      "points": [
+        "Taşıdığınız cüzdanın kelimelerini yazın ve kontrol edin.",
+        "Başkasına değil, kendinize gönderin. Yoksa para üstü yeniden Sapling’de kalabilir.",
+        "Sapling’den çıkan miktarı herkes görebilir, ama kimin olduğunu göremez. Farklı günlerde birkaç parça daha az şey ele verir."
+      ]
+    },
+    "scams": {
+      "heading": "Yardım teklif edenlere dikkat",
+      "text": "Size yardım etmek için kimsenin kelimelerinize veya anahtarlarınıza ihtiyacı yoktur. ZEC’inizi taşıyan bir web sitesi yoktur, size ilk yazan bir destek ekibi de yoktur. Kilidi açmayı teklif eden, onu çalmak istiyordur. Cüzdanları yalnızca burada bağlantısı verilen resmî sayfalardan alın."
+    },
+    "sources": "Kaynaklar",
+    "notice": {
+      "proposed": "Zcash, Sapling’i {date} tarihinde duraklatabilir. Orada hâlâ ZEC’iniz varsa önceden taşıyın.",
+      "decided": "Sapling {date} tarihinde duraklatılıyor. Orada hâlâ ZEC’iniz varsa önceden taşıyın.",
+      "paused": "Sapling duraklatıldı. Hâlâ orada olan ZEC şu anda taşınamaz.",
+      "frost": "Zcash Foundation, FROST cüzdanında ZEC’i olan herkesten onu şimdi çıkarmasını istiyor.",
+      "link": "Etkileniyor muyum?"
+    }
   },
   "sectionBanners": {
     "start-here": {

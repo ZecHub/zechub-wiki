@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra 노드",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "자금 복구",
+    "Sapling Pause": "Sapling 일시 중지",
     "Reference": "레퍼런스",
     "Research": "연구",
     "Run a node": "노드 실행",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "결제 요청 URI",
         "Payment Processors": "결제 지원 서비스",
         "Recovering Funds": "자금 복구",
+        "Sapling Pause": "Sapling 일시 중지",
         "MetaMask Snap": "MetaMask Snap — MetaMask 지갑에서 ZEC 사용",
         "Community Forum": "커뮤니티 포럼",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Zcash를 위한 오픈 소스 교육 허브"
+  },
+  "sapling": {
+    "title": "제 오래된 ZEC도 영향을 받나요?",
+    "intro": "Zcash가 오래된 비공개 풀인 Sapling을 {date}에 일시 중지할 수 있습니다. 나와 관련이 있는지, 무엇을 해야 하는지 알아보세요.",
+    "translated": "이 페이지는 AI로 번역되었습니다. 의심스러우면 영어 페이지가 기준입니다.",
+    "english": "영어 페이지 열기",
+    "status": {
+      "heading": "현재 상황",
+      "label": "Sapling 일시 중지",
+      "stage": {
+        "proposed": "제안됨, 결정되지 않음",
+        "decided": "결정됨",
+        "paused": "Sapling이 일시 중지되었습니다",
+        "reopened": "Sapling이 다시 열렸습니다",
+        "dropped": "중지 날짜 없음",
+        "outdated": "상황이 바뀌었을 수 있습니다"
+      },
+      "text": {
+        "proposed": "Zcash 팀 열 곳이 {date}에 Sapling에서 나가는 모든 결제를 일시 중지하자고 제안합니다. 투표는 {votes}까지 진행되며, 채굴자들도 동참해야 합니다. 아직 아무것도 결정되지 않았고, 이 페이지는 어느 편도 들지 않습니다.",
+        "decided": "Sapling에서 나가는 모든 결제가 {date}에 멈춥니다. 그때까지는 아직 ZEC를 옮길 수 있습니다.",
+        "paused": "Sapling에서 나가는 결제가 {date}에 멈췄습니다. ZEC는 아직 그곳에 있고, 다른 누구도 옮길 수 없습니다. Sapling이 다시 열릴 때까지 복구 단어와 지갑을 안전하게 보관하세요.",
+        "reopened": "다시 Sapling에서 ZEC를 꺼낼 수 있습니다. 먼저 지갑을 업데이트하세요.",
+        "dropped": "이제 중지 날짜는 없지만, 짧은 예고만으로 중지될 수도 있습니다. Sapling에서 ZEC를 꺼내는 것이 여전히 안전한 선택입니다.",
+        "outdated": "이 페이지를 마지막으로 확인한 {checked} 이후 바뀐 것이 있을 수 있습니다. 최신 상황은 투표와 포럼에서 확인하세요."
+      },
+      "safe": "오늘은 아직 ZEC를 꺼낼 수 있고, 투표 결과가 어떻든 그것이 안전한 선택입니다.",
+      "daysLeft": "남은 날",
+      "stillIn": "아직 Sapling에 있음",
+      "checked": "마지막 확인",
+      "proposal": "제안 읽기",
+      "votes": "모든 투표 보기",
+      "remind": "내 캘린더에 추가",
+      "reminder": "오래된 ZEC를 Sapling에서 꺼내기",
+      "steps": {
+        "closed": "새 자금은 더 이상 Sapling에 들어갈 수 없습니다",
+        "votes": "투표가 끝납니다",
+        "pause": "Sapling에서 나가는 결제가 멈추게 됩니다",
+        "later": "나중에",
+        "open": "새 업그레이드와 함께 Sapling을 다시 열 계획입니다"
+      }
+    },
+    "question": "무엇을 가지고 있나요?",
+    "choices": {
+      "wallet": {
+        "label": "열리는 지갑 앱",
+        "hint": "ZODL, Zkool, Zingo 등"
+      },
+      "words": {
+        "label": "복구 단어만",
+        "hint": "단어 12~24개"
+      },
+      "walletDat": {
+        "label": "wallet.dat 파일",
+        "hint": "예전 풀 노드 zcashd의 파일"
+      },
+      "key": {
+        "label": "긴 비밀 키 하나",
+        "hint": "secret-extended-key로 시작"
+      },
+      "address": {
+        "label": "주소만",
+        "hint": "zs1…, u1… 또는 t1…"
+      },
+      "hardware": {
+        "label": "하드웨어 지갑",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "거래소에 있는 ZEC",
+        "hint": "Coinbase, Kraken, Binance 등"
+      },
+      "multisig": {
+        "label": "공동 지갑",
+        "hint": "FROST: 여러 사람이 함께 서명"
+      },
+      "unsure": {
+        "label": "모르겠어요",
+        "hint": "찾아볼 곳 세 군데"
+      }
+    },
+    "toolsHeading": "필요한 것",
+    "missedHeading": "날짜를 놓치면",
+    "missed": {
+      "words": "복구 단어를 안전하게 보관하세요. Sapling이 다시 열리면 그 단어로 ZEC를 되찾을 수 있을 것으로 예상되지만, 언제가 될지는 아무도 약속할 수 없습니다."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Sapling에 아직 ZEC가 있을 때만",
+        "why": "일부 지갑은 새 풀이 나온 뒤에도 몇 년 동안 Sapling을 계속 썼습니다. 그래서 금액이 아니라 지갑과 시기에 달려 있습니다.",
+        "steps": [
+          "앱을 업데이트하세요. 이전 버전은 {upgrade}부터 더 이상 보낼 수 없습니다.",
+          "Sapling을 찾아보세요. ZODL에서는 잔액을 누르세요. Zkool에서는 Pool Balances를 누르세요. Zingo에서는 Menu를 연 다음 Pools를 여세요.",
+          "Sapling에 ZEC가 있으면 모두 Ironwood로 옮기세요. ZODL은 0.01 ZEC부터 홈 화면에서 이 기능을 제공합니다. Zkool에서는 Note Migration이라고 하며 시간이 걸릴 수 있으니 마지막 날까지 미루지 마세요.",
+          "앱에 풀이 하나도 보이지 않나요? 그것은 아무것도 증명하지 못합니다. ZODL이나 Zkool에서 단어로 지갑을 복구하고 그곳에서 확인하세요."
+        ]
+      },
+      "words": {
+        "verdict": "어쩌면요. 먼저 지갑이 찾아봐야 합니다",
+        "why": "단어만 봐서는 ZEC가 어디에 있는지 알 수 없습니다. 단어로 복구하면 지갑이 알아냅니다.",
+        "steps": [
+          "단어 24개: ZODL이나 Zkool에서 복구하세요. 단어 12~21개: 단어를 받은 앱이나 Zkool 또는 Argos를 쓰세요.",
+          "시작 높이를 이른 블록으로 입력하세요. 그러지 않으면 0이 보입니다. 블록 419200이면 지금까지 Sapling에 있었던 모든 것이 포함됩니다.",
+          "Zecwallet Lite의 단어인가요? 다른 지갑은 일부를 놓칠 수 있으니 Argos를 쓰세요.",
+          "zcashd의 단어인가요? 그렇다면 0이 보여도 아무것도 증명하지 못합니다. 이 지갑들은 다른 곳을 찾기 때문입니다. wallet.dat 파일을 찾아보세요. 더 이상 없다면 포럼에 물어보세요.",
+          "Sapling에 ZEC가 나타나면 모두 Ironwood로 옮기세요."
+        ]
+      },
+      "walletDat": {
+        "verdict": "{date} 전에 안을 확인하세요",
+        "why": "zcashd는 키를 이 파일에 보관했고, Sapling 키도 들어 있는 경우가 많습니다. 이후 계획은 전체 지갑 파일을 포함하지만 아직 초안이며, 누군가 파일로 가져온 개별 키는 포함하지 않습니다.",
+        "steps": [
+          "사본을 만들고 사본으로만 작업하세요. 파일을 절대로 어디에도 업로드하지 마세요.",
+          "ZODL이나 Zkool에서 새 지갑을 만들고, 단어를 적어 두고, 주소(u1…)를 복사하세요.",
+          "컴퓨터에서 Argos로 사본을 여세요. Argos가 ZEC를 찾아 새 주소로 보냅니다. 전송은 되돌릴 수 없으니 먼저 주소를 비교하세요.",
+          "zcashd가 단어 24개도 주었나요? 그 단어로는 더 오래된 주소를 되찾을 수 없습니다. 둘 다 보관하되, 파일이 더 중요합니다."
+        ],
+        "missed": "파일과 비밀번호를 보관하세요. 파일에서 내보낸 개별 키보다 더 중요합니다."
+      },
+      "key": {
+        "verdict": "{date} 전에 행동하세요",
+        "why": "내보낸 개별 키에는 계획된 되찾기 방법에 필요한 부분이 없습니다. 그 부분은 키에서 계산해 낼 수 없습니다.",
+        "steps": [
+          "ZODL이나 Zkool에서 새 지갑을 만들고, 단어를 적어 두고, 주소(u1…)를 복사하세요.",
+          "컴퓨터에서 키를 Argos로 가져오세요. 절대로 웹사이트에 붙여 넣지 마세요.",
+          "모두 새 주소로 보내세요. 전송은 되돌릴 수 없으니 먼저 주소를 비교하세요.",
+          "ZEC가 도착할 때까지 키를 보관하세요."
+        ],
+        "missed": "중지된 뒤에 이 ZEC를 꺼낼 수 있다고 기대하지 마세요. 개별 키를 위한 아이디어는 있지만 아직 결정된 것은 없습니다.",
+        "note": "키가 5, K 또는 L로 시작하나요? 그렇다면 공개 주소의 키이며, 중지와는 관련이 없습니다."
+      },
+      "address": {
+        "verdict": "함께 확인해 봅시다",
+        "why": "주소를 보면 ZEC가 어느 풀로 들어가는지 알 수 있습니다. 여기에 붙여 넣으세요. 브라우저에서만 읽고 절대로 전송하지 않습니다.",
+        "field": "내 주소",
+        "clear": "지우기",
+        "note": "주소만으로는 아무것도 옮길 수 없습니다. 그 주소가 속한 지갑, 단어 또는 키가 필요합니다."
+      },
+      "hardware": {
+        "verdict": "아마 아닐 겁니다",
+        "why": "Ledger, Trezor, Keystone은 ZEC를 공개 주소나 더 새로운 풀에 보관합니다.",
+        "steps": [
+          "예외가 하나 있습니다. Ledger에서 비공개 ZEC용 추가 앱을 썼다면 오래된 ZEC가 Sapling에 있을 수 있습니다. 포럼에 물어보세요.",
+          "누가 시킨다고 해서 기기의 단어를 앱이나 웹사이트에 입력하지 마세요."
+        ]
+      },
+      "exchange": {
+        "verdict": "아무것도 하지 않아도 됩니다",
+        "why": "ZEC는 거래소가 보관하므로 옮기는 일도 거래소가 해야 합니다.",
+        "steps": [
+          "출금할 때는 내 지갑의 u1… 또는 t1… 주소를 쓰세요. 새 자금은 Sapling에 들어갈 수 없으므로 오래된 zs1… 주소는 더 이상 쓸 수 없습니다."
+        ]
+      },
+      "multisig": {
+        "verdict": "어느 풀에 있든 지금 행동하세요",
+        "why": "Zcash Foundation은 FROST 지갑에 ZEC가 있는 모든 사람에게 ZEC를 꺼내라고 요청합니다. 계획된 되찾기 방법은 이런 키로는 작동할 수 없습니다.",
+        "steps": [
+          "Foundation의 공지를 읽고 다른 서명자들과 날짜를 정하세요.",
+          "먼저 업데이트해야 하는지 지갑 개발자에게 물어보세요. 일부 이전 버전은 더 이상 서명할 수 없습니다.",
+          "모두 일반 지갑으로 옮기거나, 지갑이 지원하면 공개 다중 서명 주소로 옮기세요."
+        ],
+        "missed": "Sapling에서는 중지 뒤의 방법을 우리는 알지 못합니다. Orchard와 Ironwood에서는 {date}에 아무것도 멈추지 않지만, 계획된 되찾기 방법은 그곳에서도 작동하지 않습니다."
+      },
+      "unsure": {
+        "verdict": "찾아볼 곳 세 군데",
+        "why": "Sapling은 2018년 10월에 시작되었고, {upgrade}부터 새 자금은 들어갈 수 없습니다.",
+        "steps": [
+          "이메일, 메모, 거래소 출금 내역에서 zs1을 검색하세요. 모든 Sapling 주소는 이렇게 시작합니다.",
+          "오래된 컴퓨터와 USB에서 wallet.dat라는 파일을 찾아보세요.",
+          "서류에서 단어 12~24개나 긴 키를 찾아보세요.",
+          "아직 확실하지 않나요? 포럼에 물어보세요. 그곳에 단어나 키를 절대로 올리지 마세요."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Sapling 주소입니다",
+        "text": "아직 ZEC가 있다면 영향을 받습니다. 주소는 어디로 들어왔는지만 보여 줍니다. 그 뒤에 지갑이 옮겼을 수도 있습니다."
+      },
+      "mixed": {
+        "verdict": "어쩌면요. 이 주소에는 Sapling 부분이 있습니다",
+        "text": "이 주소로 보낸 ZEC는 Sapling에 있을 수 있습니다. 지갑에서 확인할 수 있습니다."
+      },
+      "none": {
+        "verdict": "이 주소에는 Sapling 부분이 없습니다",
+        "text": "이 주소로 보낸 ZEC는 Sapling에 들어가지 않았습니다. 하지만 같은 지갑의 더 오래된 주소는 영향을 받을 수 있습니다."
+      },
+      "public": {
+        "verdict": "공개 주소입니다",
+        "text": "Sapling의 일부가 아닙니다. 하지만 지갑이 여기서 비공개 풀로 ZEC를 옮겼다면 지갑 안도 확인하세요."
+      },
+      "sprout": {
+        "verdict": "가장 오래된 풀인 Sprout입니다",
+        "text": "2026년 11월부터 어떤 도구로도 Sprout에서 ZEC를 꺼낼 수 없습니다. 방법이 생길 경우를 대비해 키를 안전하게 보관하세요."
+      },
+      "testnet": {
+        "verdict": "테스트 주소입니다",
+        "text": "테스트 코인은 가치가 없으므로 할 일이 없습니다."
+      },
+      "viewingKey": {
+        "verdict": "이것은 주소가 아니라 viewing key입니다",
+        "text": "결제를 보여 줄 수는 있지만 옮길 수는 없습니다. 이 키가 나온 지갑이나 단어가 필요합니다. 입력란에서 지웠습니다."
+      },
+      "secret": {
+        "verdict": "조심하세요, 비밀 정보입니다",
+        "text": "이것을 가진 사람은 누구나 ZEC를 가져갈 수 있습니다. 입력란에서 지웠고, 어디로도 전송되지 않았습니다. 이 사이트를 포함해 어떤 웹사이트에도 절대로 붙여 넣지 마세요."
+      },
+      "broken": {
+        "verdict": "빠진 부분이 있습니다",
+        "text": "주소 전체를 다시 복사하세요."
+      },
+      "unknown": {
+        "verdict": "Zcash 주소가 아닙니다",
+        "text": "Zcash 주소는 zs1, u1, t1 또는 t3로 시작합니다."
+      }
+    },
+    "tools": {
+      "zodl": "휴대폰용 지갑. 버튼 하나로 ZEC를 Sapling에서 꺼냅니다.",
+      "zkool": "휴대폰과 컴퓨터용 지갑. 모든 풀을 보여 줍니다.",
+      "argos": "컴퓨터용 구조 도구. wallet.dat, Zecwallet Lite, 개별 키를 엽니다. 10% 기부가 켜져 있습니다. 기부하고 싶지 않으면 “No thanks, skip donation”을 누르세요.",
+      "version": "버전 {version} 이상",
+      "official": "공식 페이지",
+      "guide": "단계별 안내: 자금 복구",
+      "forum": "포럼에 물어보기",
+      "foundation": "Foundation의 공지",
+      "others": "이 기능이 있는 다른 지갑"
+    },
+    "pause": {
+      "heading": "중지되면 어떻게 되나",
+      "points": [
+        "아무도 Sapling에서 ZEC를 꺼낼 수 없습니다. 나도, 도둑도 마찬가지입니다.",
+        "ZEC는 여전히 내 것이고, 있던 자리에 그대로 남습니다.",
+        "이후 업그레이드와 함께 Sapling을 다시 열 계획입니다. 팀들은 1월을 목표로 하지만 확실하지는 않습니다.",
+        "Ironwood, Orchard, 공개 주소는 계속 작동합니다."
+      ]
+    },
+    "reasons": {
+      "heading": "왜 하려는지, 반대 의견은 무엇인지",
+      "forTitle": "찬성",
+      "for": "Sapling의 바탕이 되는 수학에 대한 공격 비용이 11월부터 크게 낮아졌습니다. 오늘 이런 공격을 할 수 있다고 알려진 사람은 없으며, 팀들은 상황이 바뀌기 전에 행동하려고 합니다.",
+      "againstTitle": "반대",
+      "against": "실제로 가능한 공격은 알려진 것이 없고, 투표는 연휴 기간에 진행되며, ZEC는 아직 완성되지 않은 업그레이드까지 묶이게 됩니다. 복구 단어가 없는 일부 사람들은 영영 되찾지 못할 수도 있습니다."
+    },
+    "moving": {
+      "heading": "ZEC를 옮길 때",
+      "points": [
+        "옮겨 갈 지갑의 단어를 적어 두고 확인하세요.",
+        "다른 사람이 아니라 나에게 보내세요. 그러지 않으면 거스름돈이 다시 Sapling에 들어갈 수 있습니다.",
+        "Sapling에서 나가는 금액은 누구나 볼 수 있지만, 누구의 것인지는 볼 수 없습니다. 여러 날에 나누어 옮기면 드러나는 것이 줄어듭니다."
+      ]
+    },
+    "scams": {
+      "heading": "도와주겠다는 사람을 조심하세요",
+      "text": "도와주기 위해 단어나 키가 필요한 사람은 아무도 없습니다. ZEC를 대신 옮겨 주는 웹사이트는 없고, 먼저 연락하는 고객 지원도 없습니다. 잠금을 풀어 주겠다는 사람은 훔치려는 것입니다. 지갑은 여기에 링크된 공식 페이지에서만 받으세요."
+    },
+    "sources": "출처",
+    "notice": {
+      "proposed": "Zcash가 {date}에 Sapling을 일시 중지할 수 있습니다. 아직 그곳에 ZEC가 있다면 그 전에 옮기세요.",
+      "decided": "Sapling이 {date}에 일시 중지됩니다. 아직 그곳에 ZEC가 있다면 그 전에 옮기세요.",
+      "paused": "Sapling이 일시 중지되었습니다. 아직 그곳에 있는 ZEC는 지금 옮길 수 없습니다.",
+      "frost": "Zcash Foundation은 FROST 지갑에 ZEC가 있는 모든 사람에게 지금 꺼내라고 요청합니다.",
+      "link": "저도 영향을 받나요?"
+    }
   },
   "sectionBanners": {
     "start-here": {

@@ -107,6 +107,15 @@ export const searcher: Searcher[] = [
     url: "/using-zcash/recovering-funds",
   },
   {
+    name: "Sapling Pause",
+    desc: "Is my old ZEC affected? Find out whether a pause concerns you, and what to do.",
+    url: "/sapling",
+    aliases: [
+      "old ZEC", "old wallet", "zs1", "wallet.dat", "zcashd", "secret-extended-key", "Zecwallet Lite",
+      "freeze", "frozen", "stuck ZEC", "January 12", "quantum", "FROST", "Ironwood migration",
+    ],
+  },
+  {
     name: "Value Pools",
     desc: "There are currently 4 value pools in Zcash.",
     url: "/using-zcash/shielded-pools",

@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Memulihkan Dana",
+    "Sapling Pause": "Jeda Sapling",
     "Reference": "Referensi",
     "Research": "Riset",
     "Run a node": "Jalankan node",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "URI Permintaan Pembayaran",
         "Payment Processors": "Pemroses Pembayaran",
         "Recovering Funds": "Memulihkan Dana",
+        "Sapling Pause": "Jeda Sapling",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Forum Komunitas",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "Wiki ZecHub",
     "description": "Pusat edukasi sumber terbuka untuk Zcash"
+  },
+  "sapling": {
+    "title": "Apakah ZEC lama saya terdampak?",
+    "intro": "Zcash mungkin akan menjeda Sapling, pool privat yang lebih lama, pada {date}. Cari tahu apakah itu menyangkut Anda, dan apa yang perlu dilakukan.",
+    "translated": "Halaman ini diterjemahkan dengan AI. Jika ragu, halaman bahasa Inggris yang berlaku.",
+    "english": "Buka halaman bahasa Inggris",
+    "status": {
+      "heading": "Keadaan saat ini",
+      "label": "Jeda Sapling",
+      "stage": {
+        "proposed": "Diusulkan, belum diputuskan",
+        "decided": "Sudah diputuskan",
+        "paused": "Sapling sedang dijeda",
+        "reopened": "Sapling sudah dibuka lagi",
+        "dropped": "Tidak ada tanggal untuk jeda",
+        "outdated": "Ini mungkin sudah berubah"
+      },
+      "text": {
+        "proposed": "Sepuluh tim Zcash mengusulkan untuk menjeda semua pembayaran keluar dari Sapling pada {date}. Pemungutan suara berlangsung sampai {votes}, dan para penambang harus ikut serta. Belum ada yang diputuskan, dan halaman ini tidak memihak.",
+        "decided": "Semua pembayaran keluar dari Sapling berhenti pada {date}. Sampai saat itu Anda masih bisa memindahkan ZEC Anda.",
+        "paused": "Pembayaran keluar dari Sapling berhenti pada {date}. ZEC Anda masih ada di sana, dan orang lain juga tidak bisa memindahkannya. Simpan kata-kata seed dan dompet Anda dengan aman sampai Sapling dibuka lagi.",
+        "reopened": "Anda bisa memindahkan ZEC keluar dari Sapling lagi. Perbarui dompet Anda dulu.",
+        "dropped": "Tidak ada lagi tanggal untuk jeda, tetapi jeda masih bisa datang dengan sedikit peringatan. Memindahkan ZEC Anda keluar dari Sapling tetap pilihan yang aman.",
+        "outdated": "Mungkin ada yang berubah sejak halaman ini terakhir diperiksa pada {checked}. Lihat pemungutan suara dan forum untuk keadaan terbaru."
+      },
+      "safe": "Anda masih bisa memindahkan ZEC Anda keluar hari ini, dan itu pilihan yang aman apa pun hasil pemungutan suara.",
+      "daysLeft": "Sisa hari",
+      "stillIn": "Masih di Sapling",
+      "checked": "Terakhir diperiksa",
+      "proposal": "Baca usulannya",
+      "votes": "Lihat semua pemungutan suara",
+      "remind": "Masukkan ke kalender saya",
+      "reminder": "Pindahkan ZEC lama keluar dari Sapling",
+      "steps": {
+        "closed": "Tidak ada lagi yang baru bisa masuk ke Sapling",
+        "votes": "Pemungutan suara berakhir",
+        "pause": "Pembayaran keluar dari Sapling akan berhenti",
+        "later": "Nanti",
+        "open": "Sapling direncanakan dibuka lagi dengan upgrade baru"
+      }
+    },
+    "question": "Apa yang Anda punya?",
+    "choices": {
+      "wallet": {
+        "label": "Aplikasi dompet yang bisa dibuka",
+        "hint": "ZODL, Zkool, Zingo, dan lainnya"
+      },
+      "words": {
+        "label": "Hanya kata-kata seed",
+        "hint": "12 sampai 24 kata"
+      },
+      "walletDat": {
+        "label": "File wallet.dat",
+        "hint": "dari zcashd, full node yang lama"
+      },
+      "key": {
+        "label": "Satu kunci rahasia yang panjang",
+        "hint": "diawali dengan secret-extended-key"
+      },
+      "address": {
+        "label": "Hanya alamat",
+        "hint": "zs1…, u1…, atau t1…"
+      },
+      "hardware": {
+        "label": "Dompet perangkat keras",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC di exchange",
+        "hint": "Coinbase, Kraken, Binance, dan lainnya"
+      },
+      "multisig": {
+        "label": "Dompet bersama",
+        "hint": "FROST: beberapa orang menandatangani bersama"
+      },
+      "unsure": {
+        "label": "Saya tidak tahu",
+        "hint": "tiga tempat untuk mencari"
+      }
+    },
+    "toolsHeading": "Yang Anda butuhkan",
+    "missedHeading": "Jika Anda melewatkan tanggalnya",
+    "missed": {
+      "words": "Simpan kata-kata seed Anda dengan aman. Dengan kata-kata itu Anda diharapkan mendapatkan kembali ZEC Anda setelah Sapling dibuka lagi, tetapi tidak ada yang bisa menjanjikan kapan."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Hanya jika masih menyimpan ZEC di Sapling",
+        "why": "Beberapa dompet tetap memakai Sapling selama bertahun-tahun setelah pool yang lebih baru hadir. Jadi itu bergantung pada dompet dan waktunya, bukan pada jumlahnya.",
+        "steps": [
+          "Perbarui aplikasinya. Versi lama tidak bisa mengirim lagi sejak {upgrade}.",
+          "Cari Sapling. Di ZODL, ketuk saldo. Di Zkool, ketuk Pool Balances. Di Zingo, buka Menu lalu Pools.",
+          "Jika ada ZEC di Sapling, pindahkan semuanya ke Ironwood. ZODL menawarkannya di layar utama, mulai dari 0,01 ZEC. Di Zkool namanya Note Migration dan bisa memakan waktu, jadi jangan tunda sampai hari terakhir.",
+          "Aplikasi Anda tidak menampilkan pool apa pun? Itu tidak membuktikan apa-apa. Pulihkan kata-kata Anda di ZODL atau Zkool dan lihat di sana."
+        ]
+      },
+      "words": {
+        "verdict": "Mungkin. Sebuah dompet harus melihatnya dulu",
+        "why": "Kata-kata itu tidak memberi tahu di mana ZEC Anda berada. Dompet mengetahuinya saat Anda memulihkannya.",
+        "steps": [
+          "24 kata: pulihkan di ZODL atau Zkool. 12 sampai 21 kata: pakai aplikasi asalnya, atau Zkool atau Argos.",
+          "Masukkan tinggi blok awal yang lama, kalau tidak Anda akan melihat nol. Blok 419200 mencakup semua yang pernah ada di Sapling.",
+          "Berasal dari Zecwallet Lite? Pakai Argos, karena dompet lain bisa melewatkan sebagian.",
+          "Berasal dari zcashd? Maka angka nol tidak membuktikan apa-apa, karena dompet-dompet ini mencari di tempat lain. Cari file wallet.dat. Jika Anda tidak punya lagi, tanyakan di forum.",
+          "Jika ada ZEC yang muncul di Sapling, pindahkan semuanya ke Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Lihat isinya sebelum {date}",
+        "why": "zcashd menyimpan kuncinya di file ini, sering kali juga untuk Sapling. Rencana untuk nanti mencakup file dompet yang utuh, tetapi itu baru rancangan, dan tidak mencakup kunci tunggal yang diimpor seseorang ke dalam file.",
+        "steps": [
+          "Buat salinan dan bekerjalah hanya dengan salinan itu. Jangan pernah mengunggah file ini ke mana pun.",
+          "Buat dompet baru di ZODL atau Zkool, tulis kata-katanya, dan salin alamatnya (u1…).",
+          "Buka salinan itu dengan Argos di komputer. Argos mencari ZEC dan mengirimkannya ke alamat baru Anda. Bandingkan alamatnya dulu, karena transfernya tidak bisa dibatalkan.",
+          "zcashd juga memberi Anda 24 kata? Kata-kata itu tidak mengembalikan alamat yang lebih lama. Simpan keduanya, tetapi filenya lebih berharga."
+        ],
+        "missed": "Simpan file dan kata sandinya. Keduanya lebih berharga daripada satu kunci yang Anda ekspor darinya."
+      },
+      "key": {
+        "verdict": "Bertindaklah sebelum {date}",
+        "why": "Kunci tunggal yang diekspor tidak memiliki bagian yang dibutuhkan jalan kembali yang direncanakan. Bagian itu tidak bisa dihitung dari kuncinya.",
+        "steps": [
+          "Buat dompet baru di ZODL atau Zkool, tulis kata-katanya, dan salin alamatnya (u1…).",
+          "Impor kunci itu ke Argos di komputer. Jangan pernah menempelkannya ke situs web.",
+          "Kirim semuanya ke alamat baru Anda. Bandingkan alamatnya dulu, karena transfernya tidak bisa dibatalkan.",
+          "Simpan kunci itu sampai ZEC tiba."
+        ],
+        "missed": "Jangan berharap bisa mengeluarkan ZEC ini setelah jeda. Ada gagasan untuk kunci tunggal, tetapi belum ada yang diputuskan.",
+        "note": "Kunci Anda diawali dengan 5, K, atau L? Maka kunci itu milik alamat publik, dan jeda tidak menyangkutnya."
+      },
+      "address": {
+        "verdict": "Mari kita lihat",
+        "why": "Alamat menunjukkan ke pool mana ZEC masuk. Tempelkan di sini: alamat dibaca di browser Anda dan tidak pernah dikirim.",
+        "field": "Alamat Anda",
+        "clear": "Hapus",
+        "note": "Alamat saja tidak bisa memindahkan apa pun. Anda butuh dompet, kata-kata, atau kunci pemilik alamat itu."
+      },
+      "hardware": {
+        "verdict": "Kemungkinan tidak",
+        "why": "Ledger, Trezor, dan Keystone menyimpan ZEC di alamat publik atau di pool yang lebih baru.",
+        "steps": [
+          "Satu pengecualian: jika Anda memakai aplikasi tambahan untuk ZEC privat di Ledger, ZEC lama bisa berada di Sapling. Tanyakan di forum.",
+          "Jangan mengetik kata-kata perangkat Anda ke aplikasi atau situs web hanya karena seseorang menyuruh Anda."
+        ]
+      },
+      "exchange": {
+        "verdict": "Anda tidak perlu melakukan apa-apa",
+        "why": "Exchange yang menyimpan ZEC itu, jadi merekalah yang harus memindahkannya.",
+        "steps": [
+          "Saat menarik dana, pakai alamat u1… atau t1… dari dompet Anda sendiri. Alamat lama zs1… tidak berfungsi lagi, karena tidak ada yang baru bisa masuk ke Sapling."
+        ]
+      },
+      "multisig": {
+        "verdict": "Bertindaklah sekarang, di pool mana pun",
+        "why": "Zcash Foundation meminta semua orang yang punya ZEC di dompet FROST untuk mengeluarkannya. Jalan kembali yang direncanakan tidak bisa bekerja untuk kunci-kunci ini.",
+        "steps": [
+          "Baca pemberitahuan Foundation, dan sepakati satu hari dengan para penanda tangan lainnya.",
+          "Tanyakan kepada pembuat dompet Anda apakah harus diperbarui dulu. Beberapa versi lama tidak bisa menandatangani lagi.",
+          "Pindahkan semuanya ke dompet biasa, atau ke alamat multisig publik jika dompet Anda mendukungnya."
+        ],
+        "missed": "Di Sapling, kami tidak tahu jalan apa pun setelah jeda. Di Orchard dan Ironwood tidak ada yang berhenti pada {date}, tetapi jalan kembali yang direncanakan juga tidak akan berhasil untuk Anda di sana."
+      },
+      "unsure": {
+        "verdict": "Tiga tempat untuk mencari",
+        "why": "Sapling dimulai pada Oktober 2018, dan sejak {upgrade} tidak ada yang baru bisa masuk.",
+        "steps": [
+          "Cari zs1 di email, catatan, dan penarikan exchange Anda. Setiap alamat Sapling diawali seperti itu.",
+          "Cari file bernama wallet.dat di komputer dan USB lama.",
+          "Cari 12 sampai 24 kata atau kunci yang panjang di antara kertas-kertas Anda.",
+          "Masih belum yakin? Tanyakan di forum. Jangan pernah memposting kata-kata atau kunci di sana."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Ini alamat Sapling",
+        "text": "Jika masih ada ZEC di sana, Anda terdampak. Alamat hanya menunjukkan ke mana ZEC masuk. Dompet Anda mungkin sudah memindahkannya sejak itu."
+      },
+      "mixed": {
+        "verdict": "Mungkin. Alamat ini punya bagian Sapling",
+        "text": "ZEC yang dikirim ke alamat ini mungkin berada di Sapling. Dompet Anda bisa memberi tahu."
+      },
+      "none": {
+        "verdict": "Alamat ini tidak punya bagian Sapling",
+        "text": "ZEC yang dikirim ke alamat ini tidak masuk ke Sapling. Alamat yang lebih lama dari dompet yang sama masih bisa terdampak."
+      },
+      "public": {
+        "verdict": "Ini alamat publik",
+        "text": "Alamat ini bukan bagian dari Sapling. Tetapi jika dompet Anda memindahkan ZEC dari sini ke pool privat, lihat juga di dompetnya."
+      },
+      "sprout": {
+        "verdict": "Ini Sprout, pool tertua",
+        "text": "Sejak November 2026 tidak ada alat yang bisa memindahkan ZEC keluar dari Sprout. Simpan kuncinya dengan aman kalau-kalau ada jalan ditemukan."
+      },
+      "testnet": {
+        "verdict": "Ini alamat uji coba",
+        "text": "Koin uji coba tidak punya nilai, jadi tidak ada yang perlu dilakukan."
+      },
+      "viewingKey": {
+        "verdict": "Itu viewing key, bukan alamat",
+        "text": "Kunci itu bisa menampilkan pembayaran tetapi tidak bisa memindahkannya. Anda butuh dompet atau kata-kata asalnya. Kami sudah menghapusnya dari kolom."
+      },
+      "secret": {
+        "verdict": "Hati-hati, itu rahasia",
+        "text": "Siapa pun yang memilikinya bisa mengambil ZEC Anda. Kami sudah menghapusnya dari kolom, dan itu tidak dikirim ke mana pun. Jangan pernah menempelkannya ke situs web, termasuk situs ini."
+      },
+      "broken": {
+        "verdict": "Ada yang kurang",
+        "text": "Salin lagi alamatnya secara lengkap."
+      },
+      "unknown": {
+        "verdict": "Itu bukan alamat Zcash",
+        "text": "Alamat Zcash diawali dengan zs1, u1, t1, atau t3."
+      }
+    },
+    "tools": {
+      "zodl": "Dompet untuk ponsel. Memindahkan ZEC keluar dari Sapling dengan satu tombol.",
+      "zkool": "Dompet untuk ponsel dan komputer. Menampilkan setiap pool.",
+      "argos": "Alat penyelamat untuk komputer. Membuka wallet.dat, Zecwallet Lite, dan kunci tunggal. Donasi 10% sudah aktif. Jika Anda tidak ingin memberikannya, tekan “No thanks, skip donation”.",
+      "version": "Versi {version} atau lebih baru",
+      "official": "Halaman resmi",
+      "guide": "Langkah demi langkah: memulihkan dana",
+      "forum": "Tanya di forum",
+      "foundation": "Pemberitahuan Foundation",
+      "others": "Dompet lain yang bisa melakukannya"
+    },
+    "pause": {
+      "heading": "Apa arti sebuah jeda",
+      "points": [
+        "Tidak ada yang bisa memindahkan ZEC keluar dari Sapling: tidak Anda, tidak pula pencuri.",
+        "ZEC Anda tetap milik Anda, dan tetap berada di tempatnya.",
+        "Sapling direncanakan dibuka lagi dengan upgrade berikutnya. Tim-tim menargetkan Januari, tetapi itu belum pasti.",
+        "Ironwood, Orchard, dan alamat publik akan tetap berfungsi."
+      ]
+    },
+    "reasons": {
+      "heading": "Mengapa, dan apa yang menentangnya",
+      "forTitle": "Mendukung",
+      "for": "Serangan terhadap jenis matematika di balik Sapling menjadi jauh lebih murah sejak November. Tidak ada yang diketahui mampu melakukannya hari ini, dan tim-tim itu ingin bertindak sebelum hal itu berubah.",
+      "againstTitle": "Menentang",
+      "against": "Tidak ada serangan praktis yang diketahui, pemungutan suara berlangsung selama hari libur, dan ZEC akan tetap terkunci sampai ada upgrade yang belum selesai. Beberapa orang tanpa kata-kata seed mungkin tidak akan pernah mendapatkan miliknya kembali."
+    },
+    "moving": {
+      "heading": "Saat Anda memindahkan ZEC",
+      "points": [
+        "Tulis kata-kata dompet tujuan Anda, lalu periksa.",
+        "Kirim ke diri Anda sendiri, bukan ke orang lain. Kalau tidak, kembaliannya bisa berakhir di Sapling lagi.",
+        "Semua orang bisa melihat jumlah yang keluar dari Sapling, tetapi bukan milik siapa. Beberapa bagian pada hari yang berbeda mengungkap lebih sedikit."
+      ]
+    },
+    "scams": {
+      "heading": "Waspadai orang yang menawarkan bantuan",
+      "text": "Tidak ada yang butuh kata-kata atau kunci Anda untuk membantu Anda. Tidak ada situs web yang memindahkan ZEC Anda, dan tidak ada layanan bantuan yang menghubungi Anda lebih dulu. Siapa pun yang menawarkan untuk membukanya ingin mencurinya. Dapatkan dompet hanya dari halaman resmi yang ditautkan di sini."
+    },
+    "sources": "Sumber",
+    "notice": {
+      "proposed": "Zcash mungkin akan menjeda Sapling pada {date}. Jika Anda masih punya ZEC di sana, pindahkan sebelum itu.",
+      "decided": "Sapling dijeda pada {date}. Jika Anda masih punya ZEC di sana, pindahkan sebelum itu.",
+      "paused": "Sapling sedang dijeda. ZEC yang masih ada di sana tidak bisa dipindahkan untuk saat ini.",
+      "frost": "Zcash Foundation meminta semua orang yang punya ZEC di dompet FROST untuk mengeluarkannya sekarang.",
+      "link": "Apakah saya terdampak?"
+    }
   },
   "sectionBanners": {
     "start-here": {

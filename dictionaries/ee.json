@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra ƒe Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra ƒe Kekeli ƒe Zingo",
     "Recovering Funds": "Gawo Xɔxɔ",
+    "Sapling Pause": "Sapling tɔtɔ",
     "Reference": "Kpɔɖeŋu",
     "Research": "Numekuku",
     "Run a node": "Zã node aɖe",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "Fexexe ƒe Biabia ƒe URIwo",
         "Payment Processors": "Fexexe Ŋuti Dɔwɔlawo",
         "Recovering Funds": "Gawo Xɔxɔ",
+        "Sapling Pause": "Sapling tɔtɔ",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Nutoa me Takpekpe",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT ƒe agbalẽa"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub ƒe Wiki",
     "description": "Hehenaƒe si le ʋuʋu ɖi na Zcash"
+  },
+  "sapling": {
+    "title": "Ðe wòka nye ZEC xoxoawoa?",
+    "intro": "Zcash ate ŋu atɔ te Sapling, eƒe gaƒuƒoƒo ɣaɣla xoxo, hena ɣeyiɣi aɖe le {date}. Kpɔe ɖa be eku ɖe ŋuwò hã, kple nu si nàwɔ.",
+    "translated": "AI ye ɖe axa sia gɔme. Ne èke ɖi la, Eŋlisigbe me axa lae míawɔ ɖe edzi.",
+    "english": "Ʋu Eŋlisigbe me axa la",
+    "status": {
+      "heading": "Afi si nya la ɖo",
+      "label": "Sapling tɔtɔ",
+      "stage": {
+        "proposed": "Wodo susua ɖa, womeɖo kpe edzi o",
+        "decided": "Woɖo kpe edzi",
+        "paused": "Wotɔ te Sapling",
+        "reopened": "Sapling gaʋu",
+        "dropped": "Ŋkeke aɖeke meli na tɔtɔ o",
+        "outdated": "Ðewohĩ esia trɔ"
+      },
+      "text": {
+        "proposed": "Zcash ƒe ƒuƒoƒo ewo do susua ɖa be woatɔ te fexexe siwo katã do go le Sapling me le {date}. Akɔdada le edzi yim vaseɖe {votes}, eye ele be nukulawo hã nalɔ̃. Womeɖo naneke kpe edzi haɖe o, eye axa sia mede ame aɖeke dzi o.",
+        "decided": "Fexexe siwo katã do go le Sapling me la atɔ le {date}. Vaseɖe ɣemaɣi la, àte ŋu aɖe wò ZEC kokoko.",
+        "paused": "Fexexe siwo do go le Sapling me la tɔ le {date}. Wò ZEC gale afi ma, eye ame bubu aɖeke hã mate ŋu aɖee o. Dzra wò gbugbɔgaxɔ nyawo kple wò gakotoku ɖo nyuie vaseɖe esime Sapling agaʋu.",
+        "reopened": "Àte ŋu agaɖe ZEC tso Sapling me. Gbã wɔ wò gakotoku yeyee.",
+        "dropped": "Ŋkeke aɖeke megali na tɔtɔ o, gake ate ŋu ava kple nuxlɔ̃ame kpui aɖe ko kokoko. Wò ZEC ɖeɖe tso Sapling me gakpɔtɔ nye tiatia si me dedienɔnɔ le.",
+        "outdated": "Ðewohĩ nane trɔ tso esime wokpɔ axa sia ɖa zi mamlɛtɔ le {checked}. Kpɔ akɔdadawo kple dzeɖoƒea na nɔnɔme yeyetɔ."
+      },
+      "safe": "Egbea àte ŋu aɖe wò ZEC kokoko, eye eyae nye tiatia si me dedienɔnɔ le, aleke kee akɔdadaa wu enu ɖo o.",
+      "daysLeft": "Ŋkeke siwo susɔ",
+      "stillIn": "Egale Sapling me",
+      "checked": "Wokpɔe ɖa zi mamlɛtɔ",
+      "proposal": "Xlẽ susua",
+      "votes": "Kpɔ akɔdadawo katã",
+      "remind": "Tsɔe de nye kalenda me",
+      "reminder": "Ðe ZEC xoxowo tso Sapling me",
+      "steps": {
+        "closed": "Nu yeye aɖeke mate ŋu age ɖe Sapling me o",
+        "votes": "Akɔdadaa wu enu",
+        "pause": "Fexexe siwo do go le Sapling me la atɔ",
+        "later": "Emegbe",
+        "open": "Woɖoe be Sapling agaʋu kple upgrade yeye"
+      }
+    },
+    "question": "Nu kae le asiwò?",
+    "choices": {
+      "wallet": {
+        "label": "Gakotoku app si ʋuna",
+        "hint": "ZODL, Zkool, Zingo kple bubuwo"
+      },
+      "words": {
+        "label": "Gbugbɔgaxɔ nyawo ko",
+        "hint": "Nya 12 vaseɖe 24"
+      },
+      "walletDat": {
+        "label": "wallet.dat faɛl",
+        "hint": "tso zcashd, ɣaɣla dzesi ŋɔŋlɔ blibo xoxoa me"
+      },
+      "key": {
+        "label": "Ɣaɣla safui didi ɖeka",
+        "hint": "edzea egɔme kple secret-extended-key"
+      },
+      "address": {
+        "label": "Gaɖoƒe ƒe dzesi ko",
+        "hint": "zs1…, u1… alo t1…"
+      },
+      "hardware": {
+        "label": "Asikplɔwo dzra mɔ",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC le gatrɔƒe",
+        "hint": "Coinbase, Kraken, Binance kple bubuwo"
+      },
+      "multisig": {
+        "label": "Gakotoku si ame geɖewo kpɔ",
+        "hint": "FROST: ame geɖewo dea asi te ɖekae"
+      },
+      "unsure": {
+        "label": "Nyemenya o",
+        "hint": "teƒe etɔ̃ siwo nàkpɔ"
+      }
+    },
+    "toolsHeading": "Nu siwo hiã wò",
+    "missedHeading": "Ne ŋkekea to ŋuwò",
+    "missed": {
+      "words": "Dzra wò gbugbɔgaxɔ nyawo ɖo nyuie. Wokpɔ mɔ be àtsɔ wo agaxɔ wò ZEC ne Sapling gaʋu, gake ame aɖeke mate ŋu ado ŋugbe na ɣeyiɣi si o."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Ne ZEC gale eme le Sapling ko",
+        "why": "Gakotoku aɖewo yi Sapling zazã dzi ƒe geɖewo le esime gaƒuƒoƒo yeyewo va megbe. Eyata enɔ te ɖe gakotokua kple ɣeyiɣia dzi, menye ga agbɔsɔsɔme dzi o.",
+        "steps": [
+          "Wɔ app la yeyee. Tɔtrɔ xoxowo mate ŋu agaɖo ga ɖa o tso {upgrade}.",
+          "Di Sapling. Le ZODL me la, tɔ asi ga agbɔsɔsɔmea dzi. Le Zkool me la, tɔ asi Pool Balances dzi. Le Zingo me la, ʋu Menu, emegbe Pools.",
+          "Ne ZEC le Sapling me la, ʋu wo katã yi Ironwood. ZODL fiaa esia le axa gbãtɔ dzi, tso 0.01 ZEC dzi. Le Zkool me la, woyɔnɛ be Note Migration eye ate ŋu axɔ ɣeyiɣi, eyata mègagblẽe ɖi vaseɖe ŋkeke mamlɛtɔ dzi o.",
+          "Wò app la mefia gaƒuƒoƒo aɖeke oa? Ema meɖo kpe naneke dzi o. Gbugbɔ wò nyawo tsɔ ʋu gakotokua le ZODL alo Zkool me eye nàkpɔe le afi ma."
+        ]
+      },
+      "words": {
+        "verdict": "Ðewohĩ. Ele be gakotoku nakpɔe gbã",
+        "why": "Nyawo megblɔa afi si wò ZEC le na wò o. Gakotokua kenɛ ɖe eŋu ne ètsɔ wo gaʋui.",
+        "steps": [
+          "Nya 24: tsɔ wo gaʋu gakotokua le ZODL alo Zkool me. Nya 12 vaseɖe 21: zã app si me wotso, alo Zkool alo Argos.",
+          "Ŋlɔ gaɖoɖowo ƒuƒoƒe gbãtɔ si le xoxo wu, ne menye nenema o la àkpɔ zero. Gaɖoɖowo ƒuƒoƒe 419200 xɔ nu sia nu si nɔ Sapling me kpɔ.",
+          "Ðe wotso Zecwallet Lite mea? Zã Argos, elabena gakotoku bubuwo ate ŋu agblẽ akpa aɖe ɖi.",
+          "Ðe wotso zcashd mea? Ekema zero meɖo kpe naneke dzi o, elabena gakotoku siawo kpɔa teƒe bubu. Di wallet.dat faɛl la. Ne megale asiwò o la, bia le dzeɖoƒea.",
+          "Ne ZEC dze le Sapling me la, ʋu wo katã yi Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Kpɔ eme hafi {date} naɖo",
+        "why": "zcashd dzraa eƒe safuiwo ɖo ɖe faɛl sia me, zi geɖe Sapling tɔwo hã. Ðoɖo si li na emegbe la xɔ gakotoku faɛl blibowo, gake nuŋɔŋlɔ gbãtɔ ko wònye, eye mexɔ safui ɖeka ɖeka siwo ame aɖe tsɔ de faɛl la me o.",
+        "steps": [
+          "Wɔ kɔpi eye nàzã kɔpia ko. Mègatsɔ faɛl la de afi aɖeke le Internet dzi gbeɖe o.",
+          "Wɔ gakotoku yeye le ZODL alo Zkool me, ŋlɔ eƒe nyawo ɖi eye nàkɔpi eƒe gaɖoƒe ƒe dzesi (u1…).",
+          "Tsɔ Argos ʋu kɔpia le kɔmpita dzi. Edia ZEC eye wòɖonɛ ɖe wò gaɖoƒe ƒe dzesi yeyea. Tsɔ dzesia sɔ kple ɖeka gbã, elabena womate ŋu agaxɔ ga si woɖo ɖa o.",
+          "Ðe zcashd na nya 24 wò hãa? Womegbugbɔa gaɖoƒe ƒe dzesi xoxowo vanɛ o. Dzra wo ame evea katã ɖo, gake faɛl lae xɔ asi wu."
+        ],
+        "missed": "Dzra faɛl la kple eƒe password ɖo. Wo xɔ asi wu safui ɖeka si nàɖe tso eme."
+      },
+      "key": {
+        "verdict": "Wɔ nane hafi {date} naɖo",
+        "why": "Akpa aɖe si hiã na gbugbɔgaxɔ mɔ si woɖo la mele safui ɖeka si woɖe me o. Womate ŋu abu akɔnta akpɔe tso safuia me o.",
+        "steps": [
+          "Wɔ gakotoku yeye le ZODL alo Zkool me, ŋlɔ eƒe nyawo ɖi eye nàkɔpi eƒe gaɖoƒe ƒe dzesi (u1…).",
+          "Tsɔ safuia de Argos me le kɔmpita dzi. Mègatsɔe de website aɖeke dzi gbeɖe o.",
+          "Ðo wo katã ɖe wò gaɖoƒe ƒe dzesi yeyea. Tsɔ dzesia sɔ kple ɖeka gbã, elabena womate ŋu agaxɔ ga si woɖo ɖa o.",
+          "Dzra safuia ɖo vaseɖe esime ZEC la naɖo."
+        ],
+        "missed": "Mègaɖo ŋu ɖe edzi be yeaɖe ZEC sia le tɔtɔ la megbe o. Susuwo li ɖe safui ɖeka ɖekawo ŋu, gake womeɖo kpe wo dometɔ aɖeke dzi o.",
+        "note": "Ðe wò safuia dzea egɔme kple 5, K alo L hã? Ekema dutoƒo gaɖoƒe ƒe dzesi tɔe, eye tɔtɔ la meku ɖe eŋu o."
+      },
+      "address": {
+        "verdict": "Na míakpɔe ɖa",
+        "why": "Gaɖoƒe ƒe dzesi fiaa gaƒuƒoƒo si me ZEC gena ɖo. Tsɔe de afi sia: woxlẽnɛ le wò browser me eye womeɖonɛ ɖe afi aɖeke gbeɖe o.",
+        "field": "Wò gaɖoƒe ƒe dzesi",
+        "clear": "Tutui",
+        "note": "Gaɖoƒe ƒe dzesi ɖeɖe mate ŋu aɖe naneke o. Gakotokua, nyawo alo safui si tɔ wònye la hiã wò."
+      },
+      "hardware": {
+        "verdict": "Ðewohĩ meku ɖe ŋuwò o",
+        "why": "Ledger, Trezor kple Keystone dzraa ZEC ɖo ɖe dutoƒo gaɖoƒe ƒe dzesiwo dzi alo gaƒuƒoƒo yeyewo me.",
+        "steps": [
+          "Nu ɖeka to vovo: ne èzã app bubu na ZEC ɣaɣlawo le Ledger dzi la, ZEC xoxowo ate ŋu anɔ Sapling me. Bia le dzeɖoƒea.",
+          "Mègaŋlɔ wò mɔ̃a ƒe nyawo ɖe app alo website aɖeke me le esi ame aɖe gblɔ be nàwɔe ta o."
+        ]
+      },
+      "exchange": {
+        "verdict": "Mehiã be nàwɔ naneke o",
+        "why": "Gatrɔƒea ye le ZEC la dzram ɖo, eyata eyae wòle be wòaɖee.",
+        "steps": [
+          "Ne èle ga ɖem la, zã u1… alo t1… gaɖoƒe ƒe dzesi si tso wò ŋutɔ wò gakotoku me. zs1… dzesi xoxo megawɔa dɔ o, elabena nu yeye aɖeke mate ŋu age ɖe Sapling me o."
+        ]
+      },
+      "multisig": {
+        "verdict": "Wɔ nane fifia, gaƒuƒoƒo ka kee wòle o",
+        "why": "Zcash Foundation le biabiam tso ame sia ame si si ZEC le FROST gakotoku me la be wòaɖee. Gbugbɔgaxɔ mɔ si woɖo la mate ŋu awɔ dɔ na safui siawo o.",
+        "steps": [
+          "Xlẽ Foundation ƒe nyanyanaa, eye wò kple ame bubu siwo dea asi te la nalɔ̃ ɖe ŋkeke aɖe dzi.",
+          "Bia ame siwo wɔ wò gakotoku be ele be nàwɔe yeyee gbã hã. Tɔtrɔ xoxo aɖewo mate ŋu agade asi te o.",
+          "Ʋu wo katã yi gakotoku si wozãna ɖaa me, alo dutoƒo gaɖoƒe ƒe dzesi si te ame geɖewo dea asi ne wò gakotoku lɔ̃ ɖe edzi."
+        ],
+        "missed": "Le Sapling me la, míenya mɔ aɖeke le tɔtɔ la megbe o. Le Orchard kple Ironwood me la, naneke matɔ le {date} o, gake gbugbɔgaxɔ mɔ si woɖo la mawɔ dɔ na wò le afi ma hã o."
+      },
+      "unsure": {
+        "verdict": "Teƒe etɔ̃ siwo nàkpɔ",
+        "why": "Sapling dze egɔme le kele 2018, eye nu yeye aɖeke mate ŋu age ɖe eme o tso {upgrade}.",
+        "steps": [
+          "Di zs1 le wò e-mailwo, wò nuŋɔŋlɔwo kple ga siwo nèɖe le gatrɔƒe me. Nenemae Sapling gaɖoƒe ƒe dzesi ɖe sia ɖe dzea egɔmee.",
+          "Di faɛl si woyɔna be wallet.dat le kɔmpita xoxowo kple USBwo dzi.",
+          "Di nya 12 vaseɖe 24 alo safui didi le wò agbalẽwo me.",
+          "Ðe mèka ɖe edzi haɖe oa? Bia le dzeɖoƒea. Mègaŋlɔ nyawo alo safuiwo ɖe afi ma gbeɖe o."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Esia nye Sapling gaɖoƒe ƒe dzesi",
+        "text": "Ne ZEC gale edzi la, eku ɖe ŋuwò. Dzesia fiaa afi si wòge ɖo ko. Ðewohĩ wò gakotoku ɖee tso ɣemaɣi."
+      },
+      "mixed": {
+        "verdict": "Ðewohĩ. Sapling ƒe akpa aɖe le dzesi sia me",
+        "text": "ZEC siwo woɖo ɖe eŋu la ate ŋu anɔ Sapling me. Wò gakotoku ate ŋu agblɔe na wò."
+      },
+      "none": {
+        "verdict": "Sapling ƒe akpa aɖeke mele dzesi sia me o",
+        "text": "ZEC siwo woɖo ɖe eŋu la mege ɖe Sapling me o. Ate ŋu aka gakotoku ma ke ƒe dzesi xoxo aɖe kokoko."
+      },
+      "public": {
+        "verdict": "Esia nye dutoƒo gaɖoƒe ƒe dzesi",
+        "text": "Menye Sapling ƒe akpa aɖeke o. Gake ne wò gakotoku ʋu ZEC tso afi sia yi gaƒuƒoƒo ɣaɣla aɖe me la, kpɔ gakotokua me hã."
+      },
+      "sprout": {
+        "verdict": "Esia nye Sprout, gaƒuƒoƒo xoxotɔ",
+        "text": "Dɔwɔnu aɖeke mate ŋu aɖe ZEC tso Sprout me o tso adeɛmekpɔxe 2026. Dzra safuia ɖo nyuie, ɖewohĩ woakpɔ mɔ aɖe."
+      },
+      "testnet": {
+        "verdict": "Esia nye dodokpɔ gaɖoƒe ƒe dzesi",
+        "text": "Dodokpɔ gawo mexɔ asi o, eyata naneke meli nàwɔ o."
+      },
+      "viewingKey": {
+        "verdict": "Ema nye nukpɔsafui, menye gaɖoƒe ƒe dzesi o",
+        "text": "Ate ŋu afia fexexewo gake mate ŋu aʋu wo o. Gakotokua alo nya siwo me wòtso la hiã wò. Míeɖee le aɖakaa me."
+      },
+      "secret": {
+        "verdict": "Kpɔ nyuie, ema nye nya ɣaɣla",
+        "text": "Ame sia ame si si wòle la ate ŋu axɔ wò ZEC. Míeɖee le aɖakaa me, eye womeɖoe ɖe afi aɖeke o. Mègatsɔe de website aɖeke dzi gbeɖe o, esia hã menye o."
+      },
+      "broken": {
+        "verdict": "Nane bu",
+        "text": "Gakɔpi dzesia katã."
+      },
+      "unknown": {
+        "verdict": "Ema menye Zcash gaɖoƒe ƒe dzesi o",
+        "text": "Wodzea egɔme kple zs1, u1, t1 alo t3."
+      }
+    },
+    "tools": {
+      "zodl": "Telefon gakotoku. Etsɔa button ɖeka ɖea ZEC tso Sapling me.",
+      "zkool": "Telefon kple kɔmpita gakotoku. Efiaa gaƒuƒoƒo ɖe sia ɖe.",
+      "argos": "Kɔmpita dzi ɖeɖe dɔwɔnu. Eʋua wallet.dat, Zecwallet Lite kple safui ɖeka ɖekawo. Wosi 10% nunana ɖe edzi. Ne mèdi be yeanae o la, tɔ asi “No thanks, skip donation” dzi.",
+      "version": "Version {version} alo yeyetɔ",
+      "official": "Ewɔlawo ƒe axa",
+      "guide": "Afɔɖeɖe ɖe afɔɖeɖe: ga gbugbɔgaxɔ",
+      "forum": "Bia le dzeɖoƒea",
+      "foundation": "Foundation ƒe nyanyanaa",
+      "others": "Gakotoku bubu siwo ate ŋu awɔe"
+    },
+    "pause": {
+      "heading": "Nu si tɔtɔ la afia",
+      "points": [
+        "Ame aɖeke mate ŋu aɖe ZEC tso Sapling me o: menye wò o, eye menye fiafitɔ hã o.",
+        "Wò ZEC akpɔtɔ anye tɔwò, eye woanɔ afi si wole.",
+        "Woɖoe be Sapling agaʋu kple upgrade si gbɔna emegbe. Ƒuƒoƒoawo ɖo dzove, gake meka ɖe edzi o.",
+        "Ironwood, Orchard kple dutoƒo gaɖoƒe ƒe dzesiwo ayi dɔwɔwɔ dzi."
+      ]
+    },
+    "reasons": {
+      "heading": "Nu si ta, kple nya siwo tsi tre ɖe eŋu",
+      "forTitle": "Ame siwo lɔ̃ ɖe edzi",
+      "for": "Akɔnta si dzi Sapling nɔ te ɖo la dzi dzedze bɔbɔ asi ŋutɔ tso adeɛmekpɔxe me. Womenya ame aɖeke si ate ŋu awɔe egbea o, eye ƒuƒoƒoawo di be yewoawɔ nane hafi ema natrɔ.",
+      "againstTitle": "Ame siwo tsi tre ɖe eŋu",
+      "against": "Womenya dzidzedze ŋutɔŋutɔ aɖeke o, akɔdadaa le edzi yim le ŋkekenyui me, eye ZEC la anɔ tutu vaseɖe upgrade si womewu enu haɖe o dzi. Ame aɖewo siwo si gbugbɔgaxɔ nyawo mele o la ate ŋu agbe wo tɔ kpɔkpɔ gbeɖe."
+    },
+    "moving": {
+      "heading": "Ne èle wò ZEC ʋum",
+      "points": [
+        "Ŋlɔ gakotoku si me nèle eʋum ɖo la ƒe nyawo ɖi, eye nàkpɔ wo ɖa.",
+        "Ðoe ɖe ɖokuiwò, menye ame bubu o. Ne menye nenema o la, ga susɔea ate ŋu agage ɖe Sapling me.",
+        "Ame sia ame ate ŋu akpɔ ga agbɔsɔsɔme si do go le Sapling me, gake makpɔ ame si tɔ wònye o. Mama ɖe ŋkeke vovovowo dzi ɖea nu ʋɛ aɖewo ko ɖe go."
+      ]
+    },
+    "scams": {
+      "heading": "Kpɔ nyuie le ame siwo be yewoakpe ɖe ŋuwò ŋu",
+      "text": "Wò nyawo alo wò safuiwo mehiã na ame aɖeke hafi wòakpe ɖe ŋuwò o. Website aɖeke meli si ʋua wò ZEC o, eye kpekpeɖeŋunala aɖeke meli si aŋlɔ nu na wò gbã o. Ame si be yeaʋui na wò la di be yeafi. Xɔ gakotokuwo tso ewɔlawo ƒe axa siwo míetsɔ de afi sia ko dzi."
+    },
+    "sources": "Afi siwo nyawo tso",
+    "notice": {
+      "proposed": "Zcash ate ŋu atɔ te Sapling hena ɣeyiɣi aɖe le {date}. Ne ZEC gale asiwò le afi ma la, ʋui do ŋgɔ.",
+      "decided": "Woatɔ te Sapling hena ɣeyiɣi aɖe le {date}. Ne ZEC gale asiwò le afi ma la, ʋui do ŋgɔ.",
+      "paused": "Wotɔ te Sapling. Womate ŋu aʋu ZEC siwo gale afi ma fifia o.",
+      "frost": "Zcash Foundation le biabiam tso ame sia ame si si ZEC le FROST gakotoku me la be wòaɖee fifia.",
+      "link": "Ðe wòka nyea?"
+    }
   },
   "sectionBanners": {
     "start-here": {

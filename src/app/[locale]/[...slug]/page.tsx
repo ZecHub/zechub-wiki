@@ -119,6 +119,7 @@ import { rewriteHackathonBuildersGuide } from "@/lib/pageOverrides/hackathonBuil
 import { rewriteGalleryPage, rewriteInfographicsPage } from "@/lib/pageOverrides/galleryPages";
 import GlossaryHub from "@/components/Hubs/GlossaryHub";
 import EditPageLink from "@/components/EditPageLink";
+import SaplingNotice from "@/components/SaplingPause/SaplingNotice";
 import { rewriteRecoveringFundsGuide } from "@/lib/pageOverrides/recoveringFundsGuide";
 import { rewriteWhatIsZecHub, ZECHUB_MARKERS } from "@/lib/pageOverrides/whatIsZecHub";
 import { rewritePaymentProcessorsGuide, PROCESSORS_MARKER, type ProcessorCardData } from "@/lib/pageOverrides/paymentProcessorsGuide";
@@ -7125,6 +7126,7 @@ export default async function Page(props: {
           fallback={<span className="text-center text-3xl">Loading...</span>}
         >
           {editUrl ? <EditPageLink href={editUrl} /> : null}
+          <SaplingNotice path={slug.join("/").toLowerCase()} locale={locale} />
           <MDXRemote
             source={mdxSource}
             components={MdxComponents}

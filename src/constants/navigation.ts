@@ -36,6 +36,7 @@ import {
   Building2,
   Activity,
   Cpu,
+  CirclePause,
   ShieldCheck as PrivacyShield,
   FlaskConical,
 } from "lucide-react";
@@ -286,6 +287,7 @@ export const navigations: Array<NavigationItem> = [
         name: "Recovering Funds",
         path: "/using-zcash/recovering-funds",
       },
+      { name: "Sapling Pause", path: "/sapling", icon: CirclePause },
       {
         name: "Tools",
         path: "/tools",
@@ -643,7 +645,7 @@ export const menuSections: Record<string, MenuSection[]> = {
   "Using Zcash": [
     {
       title: "Get started",
-      items: ["Buying ZEC", "Wallets", "Exchanges", "Faucets", "Recovering Funds"],
+      items: ["Buying ZEC", "Wallets", "Exchanges", "Faucets", "Recovering Funds", "Sapling Pause"],
     },
     {
       title: "Spend & pay",

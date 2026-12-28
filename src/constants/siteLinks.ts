@@ -235,6 +235,7 @@ export const SITE_LINKS: SiteLinkSection[] = [
       },
       { label: "Payment Processors", href: "/payment-processors" },
       { label: "Recovering Funds", href: "/using-zcash/recovering-funds" },
+      { label: "Sapling Pause", href: "/sapling" },
     ],
   },
   {

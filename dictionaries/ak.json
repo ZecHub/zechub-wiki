@@ -507,6 +507,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Sika a Wɔbɛsan Agye",
+    "Sapling Pause": "Sapling gyinae",
     "Reference": "Nkyerɛkyerɛmu",
     "Research": "Hwehwɛ mu",
     "Run a node": "Yɛ node bi adwuma",
@@ -1736,6 +1737,7 @@
         "Payment Request URIs": "Katua Abisade URI ahorow",
         "Payment Processors": "Wɔn a Wɔyɛ Katua Ho Nsiesiei",
         "Recovering Funds": "Sika a Wɔbɛsan Agye",
+        "Sapling Pause": "Sapling gyinae",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Mpɔtam Hɔ Nhyiam",
         "Cypherpunk Zero NFT": "Cypherpunk a ɛyɛ Zero NFT na ɛwɔ hɔ"
@@ -1891,6 +1893,268 @@
   "meta": {
     "title": "ZecHub Wiki a ɛwɔ hɔ",
     "description": "Nhomasua beae a wɔabue ano ma Zcash"
+  },
+  "sapling": {
+    "title": "So eyi ka me ZEC dedaw no?",
+    "intro": "Ebia Zcash begyina Sapling, ne kokoam pool dedaw no, so kakra wɔ {date}. Hwɛ sɛ ɛfa wo ho anaa, ne nea ɛsɛ sɛ woyɛ.",
+    "translated": "AI na ɛkyerɛɛ saa krataafa yi ase. Sɛ wunnye ho dwoodwoo a, Borɔfo krataafa no na yɛde di dwuma.",
+    "english": "Bue Borɔfo krataafa no",
+    "status": {
+      "heading": "Baabi a asɛm no adu",
+      "label": "Sapling gyinae",
+      "stage": {
+        "proposed": "Wɔde ato gua, wonsii gyinae",
+        "decided": "Wɔasi gyinae",
+        "paused": "Wɔagyina Sapling so kakra",
+        "reopened": "Sapling abue bio",
+        "dropped": "Da biara nni hɔ a ebegyina",
+        "outdated": "Ebia eyi asesa"
+      },
+      "text": {
+        "proposed": "Zcash akuw du kamfo kyerɛ sɛ wonnyina akatua a efi Sapling mu nyinaa so kakra wɔ {date}. Abatow no kɔ so kosi {votes}, na ɛsɛ sɛ wɔn a wotu ZEC no nso pene so. Wonsii hwee ho gyinae, na saa krataafa yi nnyina obiara afã.",
+        "decided": "Akatua a efi Sapling mu nyinaa begyina wɔ {date}. Enkosi saa bere no, wubetumi ayi wo ZEC.",
+        "paused": "Akatua a efi Sapling mu gyinae wɔ {date}. Wo ZEC da so wɔ hɔ, na obi foforo biara nso ntumi nyi. Fa wo recovery nsɛmfua ne wo sika kotoku sie yiye kosi sɛ Sapling bebue bio.",
+        "reopened": "Wubetumi ayi ZEC afi Sapling mu bio. Di kan yɛ wo sika kotoku no foforo.",
+        "dropped": "Da biara nni hɔ bio a ebegyina, nanso ebetumi aba a kɔkɔbɔ tiaa pɛ na edi kan. Wo ZEC a wubeyi afi Sapling mu da so ara yɛ ɔkwan a ahobammɔ wom.",
+        "outdated": "Ebia biribi asesa fi bere a wɔhwɛɛ krataafa yi twa to wɔ {checked}. Hwɛ abatow no ne nkɔmmɔbea hɔ na hu nea ɛrekɔ so mprempren."
+      },
+      "safe": "Ɛnnɛ wubetumi ayi wo ZEC afi mu, na ɛno ne ɔkwan a ahobammɔ wom, sɛnea abatow no bɛkɔ awiei biara.",
+      "daysLeft": "Nna a aka",
+      "stillIn": "Ɛda so wɔ Sapling mu",
+      "checked": "Wɔhwɛe twa to",
+      "proposal": "Kenkan nea wɔde ato gua no",
+      "votes": "Hwɛ abatow no nyinaa",
+      "remind": "Fa kɔ me kalenda mu",
+      "reminder": "Yi ZEC dedaw fi Sapling mu",
+      "steps": {
+        "closed": "Ade foforo biara ntumi nkɔ Sapling mu",
+        "votes": "Abatow no ba awiei",
+        "pause": "Akatua a efi Sapling mu begyina",
+        "later": "Akyiri yi",
+        "open": "Wɔahyɛ da sɛ Sapling bebue bio ne upgrade foforo"
+      }
+    },
+    "question": "Dɛn na wowɔ?",
+    "choices": {
+      "wallet": {
+        "label": "Sika kotoku app a ebue",
+        "hint": "ZODL, Zkool, Zingo ne afoforo"
+      },
+      "words": {
+        "label": "Recovery nsɛmfua nko ara",
+        "hint": "Nsɛmfua 12 kosi 24"
+      },
+      "walletDat": {
+        "label": "wallet.dat faeli",
+        "hint": "efi zcashd, full node dedaw no"
+      },
+      "key": {
+        "label": "Kokoam safoa tenten baako",
+        "hint": "efi ase ne secret-extended-key"
+      },
+      "address": {
+        "label": "Address nko ara",
+        "hint": "zs1…, u1… anaa t1…"
+      },
+      "hardware": {
+        "label": "Sika kotoku a ɛyɛ mfiri",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC a ɛwɔ exchange so",
+        "hint": "Coinbase, Kraken, Binance ne afoforo"
+      },
+      "multisig": {
+        "label": "Sika kotoku a nnipa pii kura",
+        "hint": "FROST: nnipa pii bom de wɔn nsa hyɛ ase"
+      },
+      "unsure": {
+        "label": "Minnim",
+        "hint": "mmeae abiɛsa a wobɛhwɛ"
+      }
+    },
+    "toolsHeading": "Nea wuhia",
+    "missedHeading": "Sɛ da no twam wo so a",
+    "missed": {
+      "words": "Fa wo recovery nsɛmfua sie yiye. Wɔhwɛ kwan sɛ wode bɛsan anya wo ZEC bere a Sapling bebue bio, nanso obiara ntumi nhyɛ bere pɔtee ho bɔ."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Gye sɛ ZEC da so wɔ mu wɔ Sapling",
+        "why": "Sika nkotoku bi kɔɔ so de Sapling dii dwuma mfe pii bere a pool foforo bae no. Enti egyina sika kotoku no ne bere no so, ɛnyɛ sika dodow no.",
+        "steps": [
+          "Yɛ app no foforo. Nea ɛyɛ dedaw no ntumi nsoma sika bio fi {upgrade}.",
+          "Hwehwɛ Sapling. Wɔ ZODL mu, mia sika dodow no so. Wɔ Zkool mu, mia Pool Balances. Wɔ Zingo mu, bue Menu, afei Pools.",
+          "Sɛ ZEC wɔ Sapling mu a, yi ne nyinaa kɔ Ironwood. ZODL de kyerɛ wɔ krataafa a edi kan so, fi 0.01 ZEC. Wɔ Zkool mu no, wɔfrɛ no Note Migration na ebetumi agye bere, enti nnyaw kosi da a etwa to.",
+          "Wo app no nkyerɛ pool biara? Ɛno nkyerɛ hwee. Fa wo nsɛmfua no san bue sika kotoku no wɔ ZODL anaa Zkool mu na hwɛ hɔ."
+        ]
+      },
+      "words": {
+        "verdict": "Ebia. Ɛsɛ sɛ sika kotoku bi di kan hwɛ",
+        "why": "Nsɛmfua no nkyerɛ wo baabi a wo ZEC wɔ. Sika kotoku no hu bere a wode san bue no.",
+        "steps": [
+          "Nsɛmfua 24: fa san bue wɔ ZODL anaa Zkool mu. Nsɛmfua 12 kosi 21: fa app a efi mu no di dwuma, anaa Zkool anaa Argos.",
+          "Kyerɛw block a ɛyɛ kan sɛ mfiase, anyɛ saa a wubehu hwee. Block 419200 kata biribiara a ɛwɔ Sapling mu pɛn so.",
+          "So efi Zecwallet Lite? Fa Argos di dwuma, efisɛ sika nkotoku a aka no betumi apa ɔfã bi.",
+          "So efi zcashd? Ɛnde hwee a wubehu no nkyerɛ hwee, efisɛ sika nkotoku yi hwɛ baabi foforo. Hwehwɛ wallet.dat faeli no. Sɛ wunni bio a, bisa wɔ nkɔmmɔbea hɔ.",
+          "Sɛ ZEC da adi wɔ Sapling mu a, yi ne nyinaa kɔ Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Hwɛ mu ansa na {date} adu",
+        "why": "zcashd de ne nsafoa siee faeli yi mu, mpɛn pii no Sapling de nso. Nhyehyɛe a ɛfa akyiri yi ho no ka sika kotoku faeli mũ ho, nanso ɛyɛ nea wɔakyerɛw kan kɛkɛ, na ɛnka nsafoa baako baako a obi de hyɛɛ faeli no mu ho.",
+        "steps": [
+          "Yɛ copy na fa copy no nko ara yɛ adwuma. Mfa faeli no nkɔ baabiara wɔ intanɛt so da.",
+          "Yɛ sika kotoku foforo wɔ ZODL anaa Zkool mu, kyerɛw ne nsɛmfua no to hɔ, na copy ne address (u1…).",
+          "Fa Argos bue copy no wɔ kɔmputa so. Ɛhwehwɛ ZEC na ɛde kɔ wo address foforo no so. Di kan fa address no toto ho, efisɛ wontumi nsan mfa mma.",
+          "So zcashd maa wo nsɛmfua 24 nso? Ɛmfa address dedaw no mma bio. Fa abien no nyinaa sie, nanso faeli no na ɛsom bo sen."
+        ],
+        "missed": "Fa faeli no ne ne password sie. Ɛsom bo sen safoa baako a wuyi fi mu."
+      },
+      "key": {
+        "verdict": "Yɛ biribi ansa na {date} adu",
+        "why": "Safoa baako a wɔayi afi mu no nni ɔfã bi a san-ba kwan a wɔahyɛ ho nhyehyɛe no hia. Wontumi mfi safoa no mu mmu ho akontaa.",
+        "steps": [
+          "Yɛ sika kotoku foforo wɔ ZODL anaa Zkool mu, kyerɛw ne nsɛmfua no to hɔ, na copy ne address (u1…).",
+          "Fa safoa no hyɛ Argos mu wɔ kɔmputa so. Mfa nhyɛ website biara so da.",
+          "Fa ne nyinaa kɔ wo address foforo no so. Di kan fa address no toto ho, efisɛ wontumi nsan mfa mma.",
+          "Fa safoa no sie kosi sɛ ZEC no bedu."
+        ],
+        "missed": "Mfa wo ho nto so sɛ wubetumi ayi saa ZEC yi bere a wɔagyina so no. Adwene ahorow wɔ hɔ ma nsafoa baako baako, nanso wonsii emu biara ho gyinae.",
+        "note": "So wo safoa no fi ase ne 5, K anaa L? Ɛnde ɛyɛ baguam address de, na gyinae no mfa ho."
+      },
+      "address": {
+        "verdict": "Ma yɛnhwɛ",
+        "why": "Address kyerɛ pool a ZEC kɔ mu. Fa hyɛ ha: wɔkenkan wɔ wo browser mu na wɔmfa nkɔ baabiara da.",
+        "field": "Wo address",
+        "clear": "Pepa",
+        "note": "Address nko ara ntumi nyi hwee. Wuhia sika kotoku, nsɛmfua anaa safoa a ɛyɛ ne de no."
+      },
+      "hardware": {
+        "verdict": "Ebia ɛmfa wo ho",
+        "why": "Ledger, Trezor ne Keystone de ZEC sie baguam address so anaa pool foforo no mu.",
+        "steps": [
+          "Ade baako na ɛda nsow: sɛ wode app foforo dii dwuma maa kokoam ZEC wɔ Ledger so a, ebia ZEC dedaw wɔ Sapling mu. Bisa wɔ nkɔmmɔbea hɔ.",
+          "Nkyerɛw wo mfiri no nsɛmfua nhyɛ app anaa website mu esiane sɛ obi se yɛ saa nti."
+        ]
+      },
+      "exchange": {
+        "verdict": "Enhia sɛ woyɛ hwee",
+        "why": "Exchange no na ekura ZEC no, enti ɛno na ɛsɛ sɛ eyi.",
+        "steps": [
+          "Sɛ woreyi sika a, fa u1… anaa t1… address a efi w'ankasa wo sika kotoku mu di dwuma. zs1… address dedaw no nyɛ adwuma bio, efisɛ ade foforo biara ntumi nkɔ Sapling mu."
+        ]
+      },
+      "multisig": {
+        "verdict": "Yɛ biribi seesei, pool biara a ɛwɔ mu",
+        "why": "Zcash Foundation srɛ obiara a ɔwɔ ZEC wɔ FROST sika kotoku mu sɛ onyi mfi mu. San-ba kwan a wɔahyɛ ho nhyehyɛe no ntumi nyɛ adwuma mma saa nsafoa yi.",
+        "steps": [
+          "Kenkan Foundation no nkaebɔ no, na wo ne wɔn a wɔde wɔn nsa hyɛ ase no mpene da bi so.",
+          "Bisa wɔn a wɔyɛɛ wo sika kotoku no sɛ ɛsɛ sɛ wudi kan yɛ no foforo anaa. Nea ɛyɛ dedaw bi ntumi mfa nsa nhyɛ ase bio.",
+          "Yi ne nyinaa kɔ sika kotoku a ɛyɛ daa de mu, anaa baguam address a nnipa pii de wɔn nsa hyɛ ase so sɛ wo sika kotoku no gye tom a."
+        ],
+        "missed": "Wɔ Sapling mu no, yennim kwan biara wɔ gyinae no akyi. Wɔ Orchard ne Ironwood mu no, hwee nnyina wɔ {date}, nanso san-ba kwan a wɔahyɛ ho nhyehyɛe no nyɛ adwuma mma wo wɔ hɔ nso."
+      },
+      "unsure": {
+        "verdict": "Mmeae abiɛsa a wobɛhwɛ",
+        "why": "Sapling fii ase wɔ Ahinime 2018, na ade foforo biara ntumi nkɔ mu fi {upgrade}.",
+        "steps": [
+          "Hwehwɛ zs1 wɔ wo email, wo nsɛm a woakyerɛw ne sika a woayi afi exchange so mu. Sapling address biara fi ase saa.",
+          "Hwehwɛ faeli a wɔfrɛ no wallet.dat wɔ kɔmputa dedaw ne USB so.",
+          "Hwehwɛ nsɛmfua 12 kosi 24 anaa safoa tenten wɔ wo nkrataa mu.",
+          "Wunnye ho dwoodwoo ara? Bisa wɔ nkɔmmɔbea hɔ. Mfa nsɛmfua anaa nsafoa nto hɔ da."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Eyi yɛ Sapling address",
+        "text": "Sɛ ZEC da so wɔ so a, ɛfa wo ho. Address no kyerɛ baabi a ɛbaa mu nko ara. Ebia wo sika kotoku no ayi afi saa bere no."
+      },
+      "mixed": {
+        "verdict": "Ebia. Saa address yi wɔ Sapling fã",
+        "text": "ZEC a wɔsoma kɔɔ so no betumi awɔ Sapling mu. Wo sika kotoku no betumi akyerɛ wo."
+      },
+      "none": {
+        "verdict": "Saa address yi nni Sapling fã",
+        "text": "ZEC a wɔsoma kɔɔ so no ankɔ Sapling mu. Ebetumi aka saa sika kotoku no ara address dedaw bi."
+      },
+      "public": {
+        "verdict": "Eyi yɛ baguam address",
+        "text": "Ɛnyɛ Sapling fã. Nanso sɛ wo sika kotoku no yii ZEC fii ha kɔɔ kokoam pool mu a, hwɛ sika kotoku no mu nso."
+      },
+      "sprout": {
+        "verdict": "Eyi yɛ Sprout, pool a akyɛ sen biara",
+        "text": "Adwinnade biara ntumi nyi ZEC mfi Sprout mu fi Obubuo 2026. Fa safoa no sie yiye, ebia wobenya kwan bi."
+      },
+      "testnet": {
+        "verdict": "Eyi yɛ sɔhwɛ address",
+        "text": "Sɔhwɛ sika nsom bo, enti hwee nni hɔ a woyɛ."
+      },
+      "viewingKey": {
+        "verdict": "Ɛno yɛ ahwɛ safoa, ɛnyɛ address",
+        "text": "Ebetumi akyerɛ akatua nanso entumi nyi. Wuhia sika kotoku anaa nsɛmfua a efi mu no. Yɛayi afi adaka no mu."
+      },
+      "secret": {
+        "verdict": "Hwɛ yiye, ɛno yɛ kokoamsɛm",
+        "text": "Obiara a ɔwɔ no betumi afa wo ZEC. Yɛayi afi adaka no mu, na wɔamfa ankɔ baabiara. Mfa nhyɛ website biara so da, eyi mpo."
+      },
+      "broken": {
+        "verdict": "Biribi ayera",
+        "text": "San copy address no nyinaa."
+      },
+      "unknown": {
+        "verdict": "Ɛno nyɛ Zcash address",
+        "text": "Efi ase ne zs1, u1, t1 anaa t3."
+      }
+    },
+    "tools": {
+      "zodl": "Fon sika kotoku. Ɛde bɔtɔn baako yi ZEC fi Sapling mu.",
+      "zkool": "Fon ne kɔmputa sika kotoku. Ɛkyerɛ pool biara.",
+      "argos": "Kɔmputa so ogye adwinnade. Ebue wallet.dat, Zecwallet Lite ne nsafoa baako baako. Wɔasɔ 10% ntoboa. Sɛ wompɛ sɛ wode ma a, mia “No thanks, skip donation”.",
+      "version": "Version {version} anaa nea ɛyɛ foforo",
+      "official": "Wɔn a wɔyɛe no krataafa",
+      "guide": "Anammɔn anammɔn: wo sika a wobɛsan anya",
+      "forum": "Bisa wɔ nkɔmmɔbea hɔ",
+      "foundation": "Foundation no nkaebɔ",
+      "others": "Sika nkotoku foforo a ebetumi ayɛ"
+    },
+    "pause": {
+      "heading": "Nea gyinae no bɛkyerɛ",
+      "points": [
+        "Obiara rentumi nyi ZEC mfi Sapling mu: ɛnyɛ wo, ɛnyɛ owifo.",
+        "Wo ZEC bɛkɔ so ayɛ wo de, na ebegyina baabi a ɛwɔ no.",
+        "Wɔahyɛ da sɛ Sapling bebue bio ne upgrade a ɛbɛba akyiri yi. Akuw no ani da Ɔpɛpɔn so, nanso wonsii so dua.",
+        "Ironwood, Orchard ne baguam address bɛkɔ so ayɛ adwuma."
+      ]
+    },
+    "reasons": {
+      "heading": "Nea enti, ne nea ɛne no bɔ abira",
+      "forTitle": "Wɔn a wɔpene so",
+      "for": "Akontaabu a Sapling gyina so no, ne so ntua abɛyɛ fo koraa fi Obubuo. Yennim obiara a obetumi ayɛ ɛnnɛ, na akuw no pɛ sɛ wɔyɛ biribi ansa na ɛno asesa.",
+      "againstTitle": "Wɔn a wɔsɔre tia",
+      "against": "Ntua biara a ɛyɛ adwuma ankasa nni hɔ a wonim, abatow no kɔ so wɔ afahyɛ bere mu, na ZEC no bɛka akyi kosi upgrade a wonwiee. Ebia nnipa bi a wonni recovery nsɛmfua rensan nnya wɔn de da."
+    },
+    "moving": {
+      "heading": "Bere a woreyi wo ZEC",
+      "points": [
+        "Kyerɛw sika kotoku a wode rekɔ mu no nsɛmfua to hɔ, na hwɛ sɛ ɛyɛ pɛ.",
+        "Fa kɔma w'ankasa, ɛnyɛ obi foforo. Anyɛ saa a, nsesae no betumi asan akɔ Sapling mu.",
+        "Obiara betumi ahu sika dodow a efi Sapling mu, nanso onhu nea ɛyɛ ne de. Sɛ wokyɛ mu nna ahorow so a, ɛda kakraa bi adi."
+      ]
+    },
+    "scams": {
+      "heading": "Hwɛ yiye wɔ wɔn a wɔse wɔbɛboa wo ho",
+      "text": "Obiara nhia wo nsɛmfua anaa wo nsafoa ansa na waboa wo. Website biara nni hɔ a eyi wo ZEC, na mmoafo biara nni hɔ a wodi kan kyerɛw wo. Nea ɔse obebue ama wo no pɛ sɛ owia. Nya sika kotoku fi wɔn a wɔyɛe nkrataafa a yɛde ahyɛ ha no nko ara so."
+    },
+    "sources": "Mmeae a nsɛm no fi",
+    "notice": {
+      "proposed": "Ebia Zcash begyina Sapling so kakra wɔ {date}. Sɛ woda so wɔ ZEC wɔ hɔ a, yi ansa na adu.",
+      "decided": "Wobegyina Sapling so kakra wɔ {date}. Sɛ woda so wɔ ZEC wɔ hɔ a, yi ansa na adu.",
+      "paused": "Wɔagyina Sapling so kakra. ZEC a ɛda so wɔ hɔ no, wontumi nyi seesei.",
+      "frost": "Zcash Foundation srɛ obiara a ɔwɔ ZEC wɔ FROST sika kotoku mu sɛ onyi mfi mu seesei.",
+      "link": "So ɛfa me ho?"
+    }
   },
   "sectionBanners": {
     "start-here": {

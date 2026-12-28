@@ -239,6 +239,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * discovered through the wiki manifest.
    */
 
+  // A page with every text in every language.
+  pushEntry(
+    "/sapling",
+    Object.fromEntries(
+      routing.locales.map((locale) => [locale, toUrl(locale, "/sapling")]),
+    ),
+  );
+
   let siteLinkCount = 0;
 
   for (const path of collectSiteLinkPaths()) {

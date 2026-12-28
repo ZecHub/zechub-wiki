@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Gelder wiederherstellen",
+    "Sapling Pause": "Sapling-Pause",
     "Reference": "Referenz",
     "Research": "Forschung",
     "Run a node": "Einen Node betreiben",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "Zahlungsanforderungs-URIs",
         "Payment Processors": "Zahlungsabwickler",
         "Recovering Funds": "Wiederherstellung von Guthaben",
+        "Sapling Pause": "Sapling-Pause",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Community-Forum",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Ein Open-Source-Bildungsportal für Zcash"
+  },
+  "sapling": {
+    "title": "Sind meine alten ZEC betroffen?",
+    "intro": "Zcash pausiert vielleicht am {date} Sapling, einen älteren privaten Pool. Finde heraus, ob dich das betrifft und was du tun kannst.",
+    "translated": "Diese Seite wurde mit KI übersetzt. Im Zweifel gilt die englische Seite.",
+    "english": "Englische Seite öffnen",
+    "status": {
+      "heading": "Stand der Dinge",
+      "label": "Sapling-Pause",
+      "stage": {
+        "proposed": "Vorgeschlagen, nicht beschlossen",
+        "decided": "Beschlossen",
+        "paused": "Sapling ist pausiert",
+        "reopened": "Sapling ist wieder offen",
+        "dropped": "Kein Termin für eine Pause",
+        "outdated": "Das kann sich geändert haben"
+      },
+      "text": {
+        "proposed": "Zehn Zcash-Teams schlagen vor, am {date} alle Zahlungen aus Sapling zu pausieren. Darüber wird bis zum {votes} abgestimmt, und die Miner müssten mitmachen. Noch ist nichts beschlossen, und diese Seite ergreift keine Partei.",
+        "decided": "Am {date} werden alle Zahlungen aus Sapling gestoppt. Bis dahin kannst du deine ZEC noch verschieben.",
+        "paused": "Seit dem {date} sind Zahlungen aus Sapling gestoppt. Deine ZEC sind noch da, und auch sonst kann sie niemand bewegen. Bewahre deine Seed-Wörter und deine Wallet sicher auf, bis Sapling wieder öffnet.",
+        "reopened": "Du kannst ZEC wieder aus Sapling verschieben. Aktualisiere vorher deine Wallet.",
+        "dropped": "Es gibt keinen Termin für eine Pause mehr, aber sie könnte noch kurzfristig kommen. Deine ZEC aus Sapling zu verschieben, bleibt die sichere Wahl.",
+        "outdated": "Seit der letzten Prüfung dieser Seite am {checked} kann sich etwas geändert haben. Den neuesten Stand findest du bei den Abstimmungen und im Forum."
+      },
+      "safe": "Du kannst deine ZEC heute noch verschieben. Das ist die sichere Wahl, egal wie die Abstimmungen ausgehen.",
+      "daysLeft": "Verbleibende Tage",
+      "stillIn": "Noch in Sapling",
+      "checked": "Zuletzt geprüft",
+      "proposal": "Vorschlag lesen",
+      "votes": "Alle Abstimmungen ansehen",
+      "remind": "In meinen Kalender eintragen",
+      "reminder": "Alte ZEC aus Sapling verschieben",
+      "steps": {
+        "closed": "In Sapling kommt nichts Neues mehr hinein",
+        "votes": "Die Abstimmungen enden",
+        "pause": "Zahlungen aus Sapling würden gestoppt",
+        "later": "Später",
+        "open": "Sapling soll mit einem neuen Upgrade wieder öffnen"
+      }
+    },
+    "question": "Was hast du?",
+    "choices": {
+      "wallet": {
+        "label": "Eine Wallet-App, die sich öffnen lässt",
+        "hint": "ZODL, Zkool, Zingo und andere"
+      },
+      "words": {
+        "label": "Nur Seed-Wörter",
+        "hint": "12 bis 24 Wörter"
+      },
+      "walletDat": {
+        "label": "Eine wallet.dat-Datei",
+        "hint": "von zcashd, dem alten vollständigen Knoten"
+      },
+      "key": {
+        "label": "Einen langen geheimen Schlüssel",
+        "hint": "beginnt mit secret-extended-key"
+      },
+      "address": {
+        "label": "Nur eine Adresse",
+        "hint": "zs1…, u1… oder t1…"
+      },
+      "hardware": {
+        "label": "Eine Hardware-Wallet",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC auf einer Börse",
+        "hint": "Coinbase, Kraken, Binance und andere"
+      },
+      "multisig": {
+        "label": "Eine gemeinsame Wallet",
+        "hint": "FROST: mehrere unterschreiben zusammen"
+      },
+      "unsure": {
+        "label": "Ich weiß es nicht",
+        "hint": "drei Stellen zum Nachsehen"
+      }
+    },
+    "toolsHeading": "Was du brauchst",
+    "missedHeading": "Falls du den Termin verpasst",
+    "missed": {
+      "words": "Bewahre deine Seed-Wörter sicher auf. Mit ihnen solltest du deine ZEC zurückbekommen, sobald Sapling wieder öffnet. Wann das ist, kann aber niemand versprechen."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Nur wenn darin noch ZEC in Sapling liegen",
+        "why": "Manche Wallets haben Sapling noch jahrelang benutzt, als es schon neuere Pools gab. Es kommt also auf die Wallet und die Zeit an, nicht auf den Betrag.",
+        "steps": [
+          "Aktualisiere die App. Alte Versionen können seit dem {upgrade} nichts mehr senden.",
+          "Such nach Sapling. In ZODL tippst du auf das Guthaben. In Zkool tippst du auf Pool Balances. In Zingo öffnest du Menu und dann Pools.",
+          "Liegen ZEC in Sapling, dann verschiebe alles nach Ironwood. ZODL bietet das auf dem Startbildschirm an, ab 0,01 ZEC. In Zkool heißt es Note Migration und kann eine Weile dauern. Warte also nicht bis zum letzten Tag.",
+          "Deine App zeigt keine Pools? Das beweist nichts. Stelle deine Wörter in ZODL oder Zkool wieder her und sieh dort nach."
+        ]
+      },
+      "words": {
+        "verdict": "Vielleicht. Das muss erst eine Wallet nachsehen",
+        "why": "Die Wörter verraten dir nicht, wo deine ZEC liegen. Eine Wallet findet es heraus, wenn du sie wiederherstellst.",
+        "steps": [
+          "24 Wörter: Stelle sie in ZODL oder Zkool wieder her. 12 bis 21 Wörter: Nimm die App, aus der sie stammen, oder Zkool oder Argos.",
+          "Gib eine frühe Starthöhe ein, sonst siehst du null. Block 419200 deckt alles ab, was je in Sapling war.",
+          "Stammen sie aus Zecwallet Lite? Dann nimm Argos, denn andere Wallets können einen Teil übersehen.",
+          "Stammen sie von zcashd? Dann beweist eine Null nichts, denn diese Wallets suchen an einer anderen Stelle. Such die Datei wallet.dat. Falls du sie nicht mehr hast, frag im Forum.",
+          "Tauchen ZEC in Sapling auf, dann verschiebe alles nach Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Sieh vor dem {date} hinein",
+        "why": "zcashd hat seine Schlüssel in dieser Datei aufbewahrt, oft auch die für Sapling. Der Plan für später gilt für ganze Wallet-Dateien, ist aber nur ein Entwurf. Einzelne Schlüssel, die jemand in die Datei importiert hat, deckt er nicht ab.",
+        "steps": [
+          "Mach eine Kopie und arbeite nur mit der Kopie. Lade die Datei nirgends hoch.",
+          "Richte in ZODL oder Zkool eine neue Wallet ein, schreib ihre Wörter auf und kopiere ihre Adresse (u1…).",
+          "Öffne die Kopie am Computer mit Argos. Es sucht nach ZEC und schickt sie an deine neue Adresse. Vergleiche vorher die Adresse, denn die Überweisung ist endgültig.",
+          "Hat dir zcashd auch 24 Wörter gegeben? Ältere Adressen bringen sie nicht zurück. Behalte beides, aber die Datei ist mehr wert."
+        ],
+        "missed": "Behalte die Datei und ihr Passwort. Sie sind mehr wert als ein einzelner Schlüssel, den du daraus exportierst."
+      },
+      "key": {
+        "verdict": "Handle vor dem {date}",
+        "why": "Einem einzelnen exportierten Schlüssel fehlt ein Teil, den der geplante Rückweg braucht. Aus dem Schlüssel lässt er sich nicht berechnen.",
+        "steps": [
+          "Richte in ZODL oder Zkool eine neue Wallet ein, schreib ihre Wörter auf und kopiere ihre Adresse (u1…).",
+          "Importiere den Schlüssel am Computer in Argos. Füge ihn niemals auf einer Website ein.",
+          "Schick alles an deine neue Adresse. Vergleiche vorher die Adresse, denn die Überweisung ist endgültig.",
+          "Behalte den Schlüssel, bis die ZEC angekommen sind."
+        ],
+        "missed": "Rechne nicht damit, diese ZEC nach einer Pause noch herauszubekommen. Für einzelne Schlüssel gibt es Ideen, aber beschlossen ist keine davon.",
+        "note": "Beginnt dein Schlüssel mit 5, K oder L? Dann gehört er zu einer öffentlichen Adresse, und eine Pause betrifft ihn nicht."
+      },
+      "address": {
+        "verdict": "Sehen wir sie uns an",
+        "why": "Eine Adresse zeigt, in welchen Pool ZEC gehen. Füge sie hier ein: Sie wird in deinem Browser gelesen und nie gesendet.",
+        "field": "Deine Adresse",
+        "clear": "Leeren",
+        "note": "Mit einer Adresse allein lässt sich nichts bewegen. Du brauchst die Wallet, die Wörter oder den Schlüssel dazu."
+      },
+      "hardware": {
+        "verdict": "Wahrscheinlich nicht",
+        "why": "Ledger, Trezor und Keystone bewahren ZEC auf öffentlichen Adressen oder in den neueren Pools auf.",
+        "steps": [
+          "Eine Ausnahme: Hast du auf einem Ledger eine Zusatz-App für private ZEC benutzt, können alte ZEC in Sapling liegen. Frag im Forum.",
+          "Tippe die Wörter deines Geräts nicht in eine App oder auf einer Website ein, nur weil dich jemand dazu auffordert."
+        ]
+      },
+      "exchange": {
+        "verdict": "Du musst nichts tun",
+        "why": "Die Börse verwahrt die ZEC, also muss sie sie auch verschieben.",
+        "steps": [
+          "Wenn du abhebst, nimm eine u1…- oder t1…-Adresse aus deiner eigenen Wallet. Eine alte zs1…-Adresse geht nicht mehr, weil nichts Neues in Sapling hineinkommt."
+        ]
+      },
+      "multisig": {
+        "verdict": "Handle jetzt, egal in welchem Pool",
+        "why": "Die Zcash Foundation bittet alle, die ZEC in einer FROST-Wallet haben, sie herauszuholen. Der geplante Rückweg kann mit diesen Schlüsseln nicht funktionieren.",
+        "steps": [
+          "Lies den Hinweis der Foundation und vereinbare mit den anderen Unterzeichnern einen Tag.",
+          "Frag den Hersteller deiner Wallet, ob du sie vorher aktualisieren musst. Manche älteren Versionen können nicht mehr unterschreiben.",
+          "Verschiebe alles in eine normale Wallet oder, falls deine Wallet das kann, auf eine öffentliche Multisig-Adresse."
+        ],
+        "missed": "In Sapling kennen wir nach einer Pause keinen Weg. In Orchard und Ironwood wird am {date} nichts gestoppt, aber der geplante Rückweg wird auch dort nicht für dich funktionieren."
+      },
+      "unsure": {
+        "verdict": "Drei Stellen zum Nachsehen",
+        "why": "Sapling begann im Oktober 2018, und seit dem {upgrade} kommt nichts Neues mehr hinein.",
+        "steps": [
+          "Durchsuche deine E-Mails, Notizen und Auszahlungen von Börsen nach zs1. So beginnt jede Sapling-Adresse.",
+          "Sieh auf alten Computern und USB-Sticks nach einer Datei namens wallet.dat.",
+          "Sieh deine Unterlagen nach 12 bis 24 Wörtern oder einem langen Schlüssel durch.",
+          "Immer noch unsicher? Frag im Forum. Poste dort niemals Wörter oder Schlüssel."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Das ist eine Sapling-Adresse",
+        "text": "Wenn darauf noch ZEC liegen, bist du betroffen. Die Adresse zeigt nur, wo sie ankamen. Deine Wallet kann sie seitdem verschoben haben."
+      },
+      "mixed": {
+        "verdict": "Vielleicht. Diese Adresse hat einen Sapling-Teil",
+        "text": "ZEC, die an sie geschickt wurden, können in Sapling liegen. Deine Wallet kann es dir sagen."
+      },
+      "none": {
+        "verdict": "Diese Adresse hat keinen Sapling-Teil",
+        "text": "ZEC, die an sie geschickt wurden, gingen nicht in Sapling. Eine ältere Adresse derselben Wallet kann trotzdem betroffen sein."
+      },
+      "public": {
+        "verdict": "Das ist eine öffentliche Adresse",
+        "text": "Sie gehört nicht zu Sapling. Falls deine Wallet aber ZEC von hier in einen privaten Pool verschoben hat, sieh auch in der Wallet nach."
+      },
+      "sprout": {
+        "verdict": "Das ist Sprout, der älteste Pool",
+        "text": "Seit November 2026 kann kein Werkzeug mehr ZEC aus Sprout herausholen. Bewahre den Schlüssel sicher auf, falls sich ein Weg findet."
+      },
+      "testnet": {
+        "verdict": "Das ist eine Testadresse",
+        "text": "Testmünzen haben keinen Wert, also gibt es nichts zu tun."
+      },
+      "viewingKey": {
+        "verdict": "Das ist ein Viewing Key, keine Adresse",
+        "text": "Er kann Zahlungen zeigen, aber nichts bewegen. Du brauchst die Wallet oder die Wörter, aus denen er stammt. Wir haben ihn aus dem Feld entfernt."
+      },
+      "secret": {
+        "verdict": "Vorsicht, das ist geheim",
+        "text": "Wer das hat, kann deine ZEC nehmen. Wir haben es aus dem Feld entfernt, und es wurde nirgendwohin gesendet. Füge es niemals auf einer Website ein, auch nicht auf dieser."
+      },
+      "broken": {
+        "verdict": "Da fehlt etwas",
+        "text": "Kopiere die Adresse noch einmal vollständig."
+      },
+      "unknown": {
+        "verdict": "Das ist keine Zcash-Adresse",
+        "text": "Sie beginnen mit zs1, u1, t1 oder t3."
+      }
+    },
+    "tools": {
+      "zodl": "Wallet fürs Handy. Verschiebt ZEC mit einem Knopf aus Sapling.",
+      "zkool": "Wallet für Handy und Computer. Zeigt jeden Pool.",
+      "argos": "Rettungswerkzeug für den Computer. Öffnet wallet.dat, Zecwallet Lite und einzelne Schlüssel. Eine Spende von 10 % ist eingeschaltet. Wenn du sie nicht geben willst, drück auf „No thanks, skip donation“.",
+      "version": "Version {version} oder neuer",
+      "official": "Offizielle Seite",
+      "guide": "Schritt für Schritt: Guthaben wiederherstellen",
+      "forum": "Im Forum fragen",
+      "foundation": "Der Hinweis der Foundation",
+      "others": "Weitere Wallets, die das können"
+    },
+    "pause": {
+      "heading": "Was eine Pause bedeuten würde",
+      "points": [
+        "Niemand könnte ZEC aus Sapling bewegen: du nicht, und ein Dieb auch nicht.",
+        "Deine ZEC würden dir weiter gehören und bleiben, wo sie sind.",
+        "Sapling soll mit einem späteren Upgrade wieder öffnen. Die Teams peilen Januar an, aber sicher ist das nicht.",
+        "Ironwood, Orchard und öffentliche Adressen würden weiter funktionieren."
+      ]
+    },
+    "reasons": {
+      "heading": "Warum, und was dagegen spricht",
+      "forTitle": "Dafür",
+      "for": "Angriffe auf die Art von Mathematik hinter Sapling sind seit November viel billiger geworden. Soweit bekannt, kann heute niemand einen ausführen, und die Teams wollen handeln, bevor sich das ändert.",
+      "againstTitle": "Dagegen",
+      "against": "Es ist kein praktisch möglicher Angriff bekannt, die Abstimmungen laufen über die Feiertage, und die ZEC blieben gesperrt, bis ein Upgrade kommt, das noch nicht fertig ist. Manche Menschen ohne Seed-Wörter bekommen ihre vielleicht nie zurück."
+    },
+    "moving": {
+      "heading": "Wenn du deine ZEC verschiebst",
+      "points": [
+        "Schreib die Wörter der neuen Wallet auf und prüfe sie.",
+        "Schick sie an dich selbst, nicht an jemand anderen. Sonst kann das Wechselgeld wieder in Sapling landen.",
+        "Alle können den Betrag sehen, der Sapling verlässt, aber nicht, wem er gehört. Mehrere Teile an verschiedenen Tagen verraten weniger."
+      ]
+    },
+    "scams": {
+      "heading": "Vorsicht vor Helfern",
+      "text": "Niemand braucht deine Wörter oder Schlüssel, um dir zu helfen. Es gibt keine Website, die deine ZEC verschiebt, und keinen Support, der dich zuerst anschreibt. Wer dir anbietet, sie freizuschalten, will sie stehlen. Hol dir Wallets nur von den offiziellen Seiten, die hier verlinkt sind."
+    },
+    "sources": "Quellen",
+    "notice": {
+      "proposed": "Zcash pausiert Sapling vielleicht am {date}. Wenn du dort noch ZEC hast, verschiebe sie vorher.",
+      "decided": "Sapling wird am {date} pausiert. Wenn du dort noch ZEC hast, verschiebe sie vorher.",
+      "paused": "Sapling ist pausiert. ZEC, die noch dort liegen, lassen sich gerade nicht bewegen.",
+      "frost": "Die Zcash Foundation bittet alle, die ZEC in einer FROST-Wallet haben, sie jetzt herauszuholen.",
+      "link": "Bin ich betroffen?"
+    }
   },
   "sectionBanners": {
     "start-here": {

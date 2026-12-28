@@ -103,6 +103,7 @@
     "Raspberry pi 4 Zebra Node": "Zebra on Raspberry Pi 4",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Zebra stack on Raspberry Pi 5",
     "Recovering Funds": "Maido da kuɗaɗe",
+    "Sapling Pause": "Dakatar da Sapling",
     "Reference": "Nassoshi",
     "Research": "Bincike",
     "Run a node": "Gudanar da node",
@@ -1577,6 +1578,7 @@
         "Payment Request URIs": "Adireshin neman biyan kuɗi",
         "Payment Processors": "Masu sarrafa biyan kuɗi",
         "Recovering Funds": "Maido da kuɗaɗe",
+        "Sapling Pause": "Dakatar da Sapling",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Dandalin tattaunawar al'umma",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1732,6 +1734,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Cibiyar ilimi ta buɗaɗɗen tushe game da Zcash"
+  },
+  "sapling": {
+    "title": "Shin abin ya shafi tsofaffin ZEC ɗina?",
+    "intro": "Zcash na iya dakatar da Sapling, tsohon pool ɗinsa na sirri, a ranar {date}. Gano ko abin ya shafe ku, da abin da za ku yi.",
+    "translated": "AI ne ya fassara wannan shafi. Idan akwai shakka, shafin Turanci ne ake bi.",
+    "english": "Buɗe shafin Turanci",
+    "status": {
+      "heading": "Halin da ake ciki",
+      "label": "Dakatar da Sapling",
+      "stage": {
+        "proposed": "An gabatar da shawara, ba a yanke hukunci ba",
+        "decided": "An yanke hukunci",
+        "paused": "An dakatar da Sapling",
+        "reopened": "An sake buɗe Sapling",
+        "dropped": "Babu ranar dakatarwa",
+        "outdated": "Wannan na iya canzawa"
+      },
+      "text": {
+        "proposed": "Ƙungiyoyi goma na Zcash suna ba da shawarar dakatar da duk biyan kuɗin da ke fita daga Sapling a ranar {date}. Ana kaɗa ƙuri'a har zuwa {votes}, kuma masu hakar ma'adinan crypto ma dole su amince. Ba a yanke komai ba tukuna, kuma wannan shafi ba ya goyon bayan kowane ɓangare.",
+        "decided": "Duk biyan kuɗin da ke fita daga Sapling zai tsaya a ranar {date}. Kafin nan har yanzu kuna iya matsar da ZEC ɗinku.",
+        "paused": "Biyan kuɗin da ke fita daga Sapling ya tsaya a ranar {date}. ZEC ɗinku har yanzu suna nan, kuma babu wani da zai iya matsar da su. Ku ajiye kalmomin dawo da wallet ɗinku da wallet ɗinku lafiya har sai an sake buɗe Sapling.",
+        "reopened": "Kuna iya sake fitar da ZEC daga Sapling. Ku fara sabunta wallet ɗinku.",
+        "dropped": "Babu sauran ranar dakatarwa, amma har yanzu za ta iya zuwa da ɗan gajeren gargaɗi. Fitar da ZEC ɗinku daga Sapling ya kasance zaɓi mai aminci.",
+        "outdated": "Wataƙila wani abu ya canza tun da aka duba wannan shafi na ƙarshe a ranar {checked}. Ku duba ƙuri'un da dandalin tattaunawa don sabon hali."
+      },
+      "safe": "Har yanzu yau kuna iya fitar da ZEC ɗinku, kuma wannan ne zaɓi mai aminci ko yaya ƙuri'un suka ƙare.",
+      "daysLeft": "Kwanakin da suka rage",
+      "stillIn": "Har yanzu a Sapling",
+      "checked": "An duba na ƙarshe",
+      "proposal": "Karanta shawarar",
+      "votes": "Duba duk ƙuri'un",
+      "remind": "Saka a kalandata",
+      "reminder": "Fitar da tsofaffin ZEC daga Sapling",
+      "steps": {
+        "closed": "Babu sabon abin da zai iya shiga Sapling",
+        "votes": "Ƙuri'un suna ƙarewa",
+        "pause": "Biyan kuɗin da ke fita daga Sapling zai tsaya",
+        "later": "Daga baya",
+        "open": "An tsara sake buɗe Sapling tare da sabon haɓakawa"
+      }
+    },
+    "question": "Me kuke da shi?",
+    "choices": {
+      "wallet": {
+        "label": "Manhajar wallet da ke buɗewa",
+        "hint": "ZODL, Zkool, Zingo da sauransu"
+      },
+      "words": {
+        "label": "Kalmomin dawo da wallet kawai",
+        "hint": "Kalmomi 12 zuwa 24"
+      },
+      "walletDat": {
+        "label": "Fayil ɗin wallet.dat",
+        "hint": "daga zcashd, tsohon full node"
+      },
+      "key": {
+        "label": "Dogon mabuɗin sirri ɗaya",
+        "hint": "yana farawa da secret-extended-key"
+      },
+      "address": {
+        "label": "Adireshi kawai",
+        "hint": "zs1…, u1… ko t1…"
+      },
+      "hardware": {
+        "label": "Wallet na na'urar ajiya",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC a dandali na cinikin kudaden dijital",
+        "hint": "Coinbase, Kraken, Binance da sauransu"
+      },
+      "multisig": {
+        "label": "Wallet na haɗin gwiwa",
+        "hint": "FROST: mutane da yawa suna sa hannu tare"
+      },
+      "unsure": {
+        "label": "Ban sani ba",
+        "hint": "wurare uku da za a duba"
+      }
+    },
+    "toolsHeading": "Abin da kuke buƙata",
+    "missedHeading": "Idan kuka rasa ranar",
+    "missed": {
+      "words": "Ku ajiye kalmomin dawo da wallet ɗinku lafiya. Da su ana sa ran za ku dawo da ZEC ɗinku idan aka sake buɗe Sapling, amma babu wanda zai iya yin alkawarin lokacin."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Sai idan har yanzu yana da ZEC a Sapling",
+        "why": "Wasu wallet sun ci gaba da amfani da Sapling tsawon shekaru bayan sabbin pools sun zo. Don haka ya dogara da wallet ɗin da lokacin, ba da adadin ba.",
+        "steps": [
+          "Ku sabunta manhajar. Tsofaffin sigogi ba sa iya aikawa tun {upgrade}.",
+          "Ku nemi Sapling. A ZODL, ku taɓa ma'aunin kuɗi. A Zkool, ku taɓa Pool Balances. A Zingo, ku buɗe Menu sannan Pools.",
+          "Idan akwai ZEC a Sapling, ku matsar da su duka zuwa Ironwood. ZODL yana ba da wannan a babban allo, daga 0.01 ZEC. A Zkool ana kiransa Note Migration kuma yana iya ɗaukar lokaci, don haka kada ku bar shi sai ranar ƙarshe.",
+          "Manhajarku ba ta nuna wani pool? Hakan ba ya tabbatar da komai. Ku dawo da kalmominku a ZODL ko Zkool ku duba a can."
+        ]
+      },
+      "words": {
+        "verdict": "Watakila. Dole wallet ya fara dubawa",
+        "why": "Kalmomin ba sa gaya muku inda ZEC ɗinku suke. Wallet yana ganowa idan kuka dawo da su.",
+        "steps": [
+          "Kalmomi 24: ku dawo da su a ZODL ko Zkool. Kalmomi 12 zuwa 21: ku yi amfani da manhajar da suka fito, ko Zkool ko Argos.",
+          "Ku shigar da tsayin farawa na da wuri, in ba haka ba za ku ga sifili. Tubalin bayanai 419200 ya ƙunshi duk abin da ya taɓa kasancewa a Sapling.",
+          "Shin sun fito daga Zecwallet Lite? Ku yi amfani da Argos, domin sauran wallet na iya rasa wani ɓangare.",
+          "Shin sun fito daga zcashd? To sifili ba ya tabbatar da komai, domin waɗannan wallet suna dubawa a wani wuri dabam. Ku nemi fayil ɗin wallet.dat. Idan ba ku da shi yanzu, ku yi tambaya a dandalin tattaunawa.",
+          "Idan ZEC suka bayyana a Sapling, ku matsar da su duka zuwa Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Ku duba ciki kafin {date}",
+        "why": "zcashd ya ajiye mabuɗansa a wannan fayil, sau da yawa har da na Sapling. Tsarin da za a bi daga baya ya haɗa da cikakkun fayilolin wallet, amma daftari ne kawai, kuma bai haɗa da mabuɗan guda-guda da wani ya shigar cikin fayil ɗin ba.",
+        "steps": [
+          "Ku yi kwafi ku yi aiki da kwafin kawai. Kada ku taɓa loda fayil ɗin a ko'ina.",
+          "Ku buɗe sabon wallet a ZODL ko Zkool, ku rubuta kalmominsa ku kwafi adireshinsa (u1…).",
+          "Ku buɗe kwafin da Argos a kwamfuta. Yana neman ZEC ya aika su zuwa sabon adireshinku. Ku fara kwatanta adireshin, domin ba za a iya mayar da aikawar ba.",
+          "Shin zcashd ya ba ku kalmomi 24 kuma? Ba sa dawo da tsofaffin adiresoshi. Ku ajiye duka biyun, amma fayil ɗin ya fi daraja."
+        ],
+        "missed": "Ku ajiye fayil ɗin da kalmar sirrinsa. Sun fi mabuɗi guda da kuka fitar daga ciki daraja."
+      },
+      "key": {
+        "verdict": "Ku ɗauki mataki kafin {date}",
+        "why": "Mabuɗi guda da aka fitar ba shi da wani ɓangare da hanyar dawowa da aka tsara take buƙata. Ba za a iya lissafa shi daga mabuɗin ba.",
+        "steps": [
+          "Ku buɗe sabon wallet a ZODL ko Zkool, ku rubuta kalmominsa ku kwafi adireshinsa (u1…).",
+          "Ku shigar da mabuɗin cikin Argos a kwamfuta. Kada ku taɓa liƙa shi a wani gidan yanar gizo.",
+          "Ku aika komai zuwa sabon adireshinku. Ku fara kwatanta adireshin, domin ba za a iya mayar da aikawar ba.",
+          "Ku ajiye mabuɗin har sai ZEC sun iso."
+        ],
+        "missed": "Kada ku dogara da fitar da waɗannan ZEC bayan dakatarwa. Akwai ra'ayoyi game da mabuɗan guda-guda, amma ba a yanke ko ɗaya ba.",
+        "note": "Shin mabuɗinku yana farawa da 5, K ko L? To na adireshi bayyane ne, kuma dakatarwa ba ta shafe shi ba."
+      },
+      "address": {
+        "verdict": "Bari mu duba shi",
+        "why": "Adireshi yana nuna pool ɗin da ZEC ke shiga. Ku liƙa shi a nan: ana karanta shi a burauzarku kuma ba a taɓa aikawa da shi.",
+        "field": "Adireshinku",
+        "clear": "Share",
+        "note": "Adireshi kaɗai ba zai iya matsar da komai ba. Kuna buƙatar wallet, kalmomi ko mabuɗin da adireshin nasa ne."
+      },
+      "hardware": {
+        "verdict": "Watakila a'a",
+        "why": "Ledger, Trezor da Keystone suna ajiye ZEC a adiresoshi bayyane ko a sabbin pools.",
+        "steps": [
+          "Banda ɗaya: idan kun yi amfani da ƙarin manhaja don ZEC na sirri a Ledger, tsofaffin ZEC na iya kasancewa a Sapling. Ku yi tambaya a dandalin tattaunawa.",
+          "Kada ku rubuta kalmomin na'urarku a manhaja ko gidan yanar gizo saboda wani ya ce ku yi haka."
+        ]
+      },
+      "exchange": {
+        "verdict": "Ba sai kun yi komai ba",
+        "why": "Dandali na cinikin kudaden dijital ne ke ajiye ZEC, don haka shi ne zai matsar da su.",
+        "steps": [
+          "Idan za ku cire kuɗi, ku yi amfani da adireshin u1… ko t1… daga wallet ɗinku. Tsohon adireshin zs1… ba ya aiki yanzu, domin babu sabon abin da zai iya shiga Sapling."
+        ]
+      },
+      "multisig": {
+        "verdict": "Ku ɗauki mataki yanzu, a kowane pool suke",
+        "why": "Zcash Foundation tana roƙon duk wanda ke da ZEC a wallet na FROST ya fitar da su. Hanyar dawowa da aka tsara ba za ta iya yin aiki da waɗannan mabuɗan ba.",
+        "steps": [
+          "Ku karanta sanarwar Foundation, ku yarda da sauran masu sa hannu kan wata rana.",
+          "Ku tambayi masu yin wallet ɗinku ko dole ku fara sabunta shi. Wasu tsofaffin sigogi ba sa iya sa hannu yanzu.",
+          "Ku matsar da komai zuwa wallet na yau da kullum, ko zuwa adireshi bayyane mai sa hannu da yawa idan wallet ɗinku yana goyon bayansa."
+        ],
+        "missed": "A Sapling, ba mu san wata hanya ba bayan dakatarwa. A Orchard da Ironwood babu abin da zai tsaya a ranar {date}, amma hanyar dawowa da aka tsara ba za ta yi muku aiki a can ma ba."
+      },
+      "unsure": {
+        "verdict": "Wurare uku da za a duba",
+        "why": "Sapling ya fara a Oktoba 2018, kuma babu sabon abin da zai iya shiga tun {upgrade}.",
+        "steps": [
+          "Ku nemi zs1 a imel ɗinku, bayananku da kuɗin da kuka cire daga dandali na cinikin kudaden dijital. Kowane adireshin Sapling haka yake farawa.",
+          "Ku duba tsofaffin kwamfutoci da USB don fayil mai suna wallet.dat.",
+          "Ku duba takardunku don kalmomi 12 zuwa 24 ko dogon mabuɗi.",
+          "Har yanzu ba ku tabbata ba? Ku yi tambaya a dandalin tattaunawa. Kada ku taɓa wallafa kalmomi ko mabuɗai a can."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Wannan adireshin Sapling ne",
+        "text": "Idan har yanzu akwai ZEC a kansa, abin ya shafe ku. Adireshin yana nuna inda suka shigo kawai. Wataƙila wallet ɗinku ya matsar da su tun daga lokacin."
+      },
+      "mixed": {
+        "verdict": "Watakila. Wannan adireshi yana da ɓangaren Sapling",
+        "text": "ZEC da aka aika masa na iya kasancewa a Sapling. Wallet ɗinku zai iya gaya muku."
+      },
+      "none": {
+        "verdict": "Wannan adireshi ba shi da ɓangaren Sapling",
+        "text": "ZEC da aka aika masa ba su shiga Sapling ba. Har yanzu abin zai iya shafar tsohon adireshi na wallet ɗin nan."
+      },
+      "public": {
+        "verdict": "Wannan adireshi ne bayyane",
+        "text": "Ba ya cikin Sapling. Amma idan wallet ɗinku ya matsar da ZEC daga nan zuwa pool na sirri, ku duba wallet ɗin ma."
+      },
+      "sprout": {
+        "verdict": "Wannan Sprout ne, mafi tsufan pool",
+        "text": "Babu kayan aikin da zai iya fitar da ZEC daga Sprout tun Nuwamba 2026. Ku ajiye mabuɗin lafiya ko za a sami wata hanya."
+      },
+      "testnet": {
+        "verdict": "Wannan adireshin gwaji ne",
+        "text": "Kuɗin gwaji ba su da daraja, don haka babu abin da za ku yi."
+      },
+      "viewingKey": {
+        "verdict": "Wannan viewing key ne, ba adireshi ba",
+        "text": "Yana iya nuna biyan kuɗi amma ba zai iya matsar da su ba. Kuna buƙatar wallet ko kalmomin da ya fito. Mun cire shi daga filin."
+      },
+      "secret": {
+        "verdict": "Ku yi hankali, wannan sirri ne",
+        "text": "Duk wanda yake da shi zai iya ɗaukar ZEC ɗinku. Mun cire shi daga filin, kuma ba a aika shi ko'ina ba. Kada ku taɓa liƙa shi a gidan yanar gizo, har da wannan."
+      },
+      "broken": {
+        "verdict": "Wani abu ya ɓace",
+        "text": "Ku sake kwafin adireshin gaba ɗaya."
+      },
+      "unknown": {
+        "verdict": "Wannan ba adireshin Zcash ba ne",
+        "text": "Suna farawa da zs1, u1, t1 ko t3."
+      }
+    },
+    "tools": {
+      "zodl": "Wallet na waya. Yana fitar da ZEC daga Sapling da maɓalli ɗaya.",
+      "zkool": "Wallet na waya da kwamfuta. Yana nuna kowane pool.",
+      "argos": "Kayan ceto na kwamfuta. Yana buɗe wallet.dat, Zecwallet Lite da mabuɗan guda-guda. An kunna gudummawar 10%. Idan ba ku son bayarwa, ku danna “No thanks, skip donation”.",
+      "version": "Siga {version} ko sabuwa",
+      "official": "Shafin hukuma",
+      "guide": "Mataki-mataki: dawo da kuɗi",
+      "forum": "Yi tambaya a dandalin tattaunawa",
+      "foundation": "Sanarwar Foundation",
+      "others": "Ƙarin wallet da za su iya yin haka"
+    },
+    "pause": {
+      "heading": "Me dakatarwa za ta nufa",
+      "points": [
+        "Babu wanda zai iya fitar da ZEC daga Sapling: ba ku ba, ba ɓarawo ba.",
+        "ZEC ɗinku za su kasance naku, kuma za su zauna inda suke.",
+        "An tsara sake buɗe Sapling tare da haɓakawa ta gaba. Ƙungiyoyin suna nufin Janairu, amma wannan ba tabbas ba ne.",
+        "Ironwood, Orchard da adiresoshi bayyane za su ci gaba da aiki."
+      ]
+    },
+    "reasons": {
+      "heading": "Dalili, da abin da ake faɗa a kansa",
+      "forTitle": "Masu goyon baya",
+      "for": "Hare-hare kan irin lissafin da Sapling ya dogara da shi sun yi arha sosai tun Nuwamba. Ba a san wanda zai iya yin irin wannan harin a yau ba, kuma ƙungiyoyin suna son ɗaukar mataki kafin hakan ya canza.",
+      "againstTitle": "Masu adawa",
+      "against": "Babu wani hari na zahiri da aka sani, ana kaɗa ƙuri'un a lokacin hutu, kuma ZEC za su kasance a kulle har sai haɓakawar da ba a gama ba tukuna. Wasu mutane marasa kalmomin dawo da wallet na iya rasa nasu har abada."
+    },
+    "moving": {
+      "heading": "Idan kuna matsar da ZEC ɗinku",
+      "points": [
+        "Ku rubuta kalmomin wallet ɗin da kuke matsarwa zuwa gare shi, ku tabbatar da su.",
+        "Ku aika wa kanku, ba ga wani ba. In ba haka ba canjin na iya sake komawa Sapling.",
+        "Kowa yana iya ganin adadin da ke fita daga Sapling, amma ba na wane ne ba. Rarraba shi cikin kwanaki daban-daban yana bayyana kaɗan."
+      ]
+    },
+    "scams": {
+      "heading": "Ku yi hankali da masu cewa za su taimaka",
+      "text": "Babu wanda ke buƙatar kalmominku ko mabuɗanku don ya taimake ku. Babu gidan yanar gizo da ke matsar da ZEC ɗinku, kuma babu masu tallafi da ke rubuto muku da farko. Duk wanda ya ce zai buɗe su yana son sace su. Ku samo wallet daga shafukan hukuma da aka haɗa a nan kawai."
+    },
+    "sources": "Tushe",
+    "notice": {
+      "proposed": "Zcash na iya dakatar da Sapling a ranar {date}. Idan har yanzu kuna da ZEC a can, ku matsar da su kafin nan.",
+      "decided": "Za a dakatar da Sapling a ranar {date}. Idan har yanzu kuna da ZEC a can, ku matsar da su kafin nan.",
+      "paused": "An dakatar da Sapling. ZEC da har yanzu suke can ba za a iya matsar da su yanzu ba.",
+      "frost": "Zcash Foundation tana roƙon duk wanda ke da ZEC a wallet na FROST ya fitar da su yanzu.",
+      "link": "Shin abin ya shafe ni?"
+    }
   },
   "sectionBanners": {
     "start-here": {

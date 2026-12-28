@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node (ìkànnì ìkànnì tí wọ́n ń pè ní Zebra)",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo ì í ì ì ë ¤ì ' ì ì í êμ¬ë§¤í ì ì ' ë ¤.",
     "Recovering Funds": "Gbígba Owó Pa Dà",
+    "Sapling Pause": "Ìdádúró Sapling",
     "Reference": "Ìtọ́kasí",
     "Research": "Ìwádìí",
     "Run a node": "Ṣe àgbékalẹ̀ nóòdù",
@@ -1503,6 +1504,7 @@
         "Payment Request URIs": "Àwọn URI fún Ìbéèrè fún Ìsanwó",
         "Payment Processors": "Awọn Oluṣakoso Isanwo",
         "Recovering Funds": "Gbígba Owó Pa Dà",
+        "Sapling Pause": "Ìdádúró Sapling",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Àjọ Ìparapọ̀",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1658,6 +1660,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Aarin ẹkọ orisun ṣiṣi fun Zcash"
+  },
+  "sapling": {
+    "title": "Ṣé ó kan àwọn ZEC mi àtijọ́?",
+    "intro": "Zcash lè dá Sapling, púùlù ìkọ̀kọ̀ rẹ̀ tó ti pẹ́, dúró fún ìgbà díẹ̀ ní {date}. Wo bóyá ó kàn ọ́, àti ohun tí o máa ṣe.",
+    "translated": "AI ló túmọ̀ ojú ìwé yìí. Tí iyèméjì bá wà, ojú ìwé Gẹ̀ẹ́sì ló dúró.",
+    "english": "Ṣí ojú ìwé Gẹ̀ẹ́sì",
+    "status": {
+      "heading": "Ibi tí ọ̀rọ̀ dé",
+      "label": "Ìdádúró Sapling",
+      "stage": {
+        "proposed": "Wọ́n dábàá rẹ̀, wọn kò tíì pinnu",
+        "decided": "Wọ́n ti pinnu",
+        "paused": "Sapling ti dúró fún ìgbà díẹ̀",
+        "reopened": "Sapling ti ṣí padà",
+        "dropped": "Kò sí ọjọ́ fún ìdádúró",
+        "outdated": "Èyí lè ti yí padà"
+      },
+      "text": {
+        "proposed": "Àwọn ẹgbẹ́ Zcash mẹ́wàá dábàá pé kí gbogbo ìsanwó tó ń jáde láti Sapling dúró fún ìgbà díẹ̀ ní {date}. Ìdìbò ń lọ títí di {votes}, àwọn miner náà sì gbọ́dọ̀ gbà. Wọn kò tíì pinnu ohunkóhun, ojú ìwé yìí kò sì gbè sẹ́yìn ẹnikẹ́ni.",
+        "decided": "Gbogbo ìsanwó tó ń jáde láti Sapling yóò dúró ní {date}. Títí di ìgbà náà, o ṣì lè gbé ZEC rẹ.",
+        "paused": "Àwọn ìsanwó tó ń jáde láti Sapling dúró ní {date}. ZEC rẹ ṣì wà níbẹ̀, kò sì sí ẹlòmíràn tó lè gbé e. Tọ́jú àwọn ọ̀rọ̀ ìmúpadàbọ̀ rẹ àti àpò owó rẹ dáadáa títí Sapling yóò fi ṣí padà.",
+        "reopened": "O tún lè gbé ZEC jáde láti Sapling. Kọ́kọ́ ṣe ìmúdójúìwọ̀n àpò owó rẹ.",
+        "dropped": "Kò sí ọjọ́ fún ìdádúró mọ́, ṣùgbọ́n ó ṣì lè wáyé pẹ̀lú ìkìlọ̀ kúkúrú. Gbígbé ZEC rẹ jáde láti Sapling ṣì ni ọ̀nà tó láàbò.",
+        "outdated": "Nǹkan lè ti yí padà láti ìgbà tí a yẹ ojú ìwé yìí wò kẹ́yìn ní {checked}. Wo ìdìbò àti àpérò náà fún ipò tuntun."
+      },
+      "safe": "Lónìí o ṣì lè gbé ZEC rẹ jáde, òun sì ni ọ̀nà tó láàbò bó ti wù kí ìdìbò náà parí.",
+      "daysLeft": "Ọjọ́ tó kù",
+      "stillIn": "Ó ṣì wà nínú Sapling",
+      "checked": "A yẹ̀ ẹ́ wò kẹ́yìn",
+      "proposal": "Ka àbá náà",
+      "votes": "Wo gbogbo ìdìbò",
+      "remind": "Fi sínú kàlẹ́ńdà mi",
+      "reminder": "Gbé ZEC àtijọ́ jáde láti Sapling",
+      "steps": {
+        "closed": "Kò sí ohun tuntun tó lè wọ Sapling",
+        "votes": "Ìdìbò parí",
+        "pause": "Àwọn ìsanwó tó ń jáde láti Sapling yóò dúró",
+        "later": "Lẹ́yìn náà",
+        "open": "Wọ́n gbèrò pé Sapling yóò ṣí padà pẹ̀lú ìmúgbòòrò tuntun"
+      }
+    },
+    "question": "Kí ni o ní?",
+    "choices": {
+      "wallet": {
+        "label": "Áàpù àpò owó tó ń ṣí",
+        "hint": "ZODL, Zkool, Zingo àti àwọn mìíràn"
+      },
+      "words": {
+        "label": "Àwọn ọ̀rọ̀ ìmúpadàbọ̀ nìkan",
+        "hint": "Ọ̀rọ̀ 12 sí 24"
+      },
+      "walletDat": {
+        "label": "Fáìlì wallet.dat",
+        "hint": "láti zcashd, nódù kíkún àtijọ́"
+      },
+      "key": {
+        "label": "Kọ́kọ́rọ́ àṣírí gígùn kan",
+        "hint": "ó bẹ̀rẹ̀ pẹ̀lú secret-extended-key"
+      },
+      "address": {
+        "label": "Àdírẹ́sì nìkan",
+        "hint": "zs1…, u1… tàbí t1…"
+      },
+      "hardware": {
+        "label": "Hardware wallet",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC ní ilé paṣípààrọ̀",
+        "hint": "Coinbase, Kraken, Binance àti àwọn mìíràn"
+      },
+      "multisig": {
+        "label": "Àpò owó àjùmọ̀ní",
+        "hint": "FROST: ọ̀pọ̀ ènìyàn ń fọwọ́ sí i pa pọ̀"
+      },
+      "unsure": {
+        "label": "Mi ò mọ̀",
+        "hint": "ibi mẹ́ta láti wò"
+      }
+    },
+    "toolsHeading": "Ohun tí o nílò",
+    "missedHeading": "Tí ọjọ́ náà bá kọjá lára rẹ",
+    "missed": {
+      "words": "Tọ́jú àwọn ọ̀rọ̀ ìmúpadàbọ̀ rẹ dáadáa. A retí pé wàá fi wọ́n gba ZEC rẹ padà nígbà tí Sapling bá ṣí padà, ṣùgbọ́n kò sí ẹni tó lè ṣèlérí ìgbà tó máa jẹ́."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Àfi tí ó bá ṣì ní ZEC nínú Sapling",
+        "why": "Àwọn àpò owó kan ṣì ń lo Sapling fún ọ̀pọ̀ ọdún lẹ́yìn tí àwọn púùlù tuntun dé. Nítorí náà, àpò owó náà àti ìgbà ló ṣe pàtàkì, kì í ṣe iye owó.",
+        "steps": [
+          "Ṣe ìmúdójúìwọ̀n áàpù náà. Àwọn ẹ̀yà àtijọ́ kò lè fi owó ránṣẹ́ mọ́ láti {upgrade}.",
+          "Wá Sapling. Nínú ZODL, tẹ iye owó. Nínú Zkool, tẹ Pool Balances. Nínú Zingo, ṣí Menu, lẹ́yìn náà Pools.",
+          "Tí ZEC bá wà nínú Sapling, gbé gbogbo rẹ̀ lọ sí Ironwood. ZODL ń fi hàn lójú ewé àkọ́kọ́, láti 0.01 ZEC. Nínú Zkool, Note Migration ni orúkọ rẹ̀, ó sì lè gba àkókò, nítorí náà má ṣe fi í sílẹ̀ di ọjọ́ ìkẹyìn.",
+          "Áàpù rẹ kò fi púùlù kankan hàn? Ìyẹn kò fi ohunkóhun múlẹ̀. Mú àwọn ọ̀rọ̀ rẹ padà nínú ZODL tàbí Zkool, kí o wò ó níbẹ̀."
+        ]
+      },
+      "words": {
+        "verdict": "Bóyá. Àpò owó gbọ́dọ̀ kọ́kọ́ wò ó",
+        "why": "Àwọn ọ̀rọ̀ náà kò sọ ibi tí ZEC rẹ wà fún ọ. Àpò owó ló máa rí i nígbà tí o bá mú wọn padà.",
+        "steps": [
+          "Ọ̀rọ̀ 24: mú wọn padà nínú ZODL tàbí Zkool. Ọ̀rọ̀ 12 sí 21: lo áàpù tí wọ́n ti wá, tàbí Zkool tàbí Argos.",
+          "Tẹ nọ́ńbà búlọ́ọ̀kù ìbẹ̀rẹ̀ tó pẹ́ sẹ́yìn, bí bẹ́ẹ̀ kọ́ wàá rí òdo. Búlọ́ọ̀kù 419200 kó gbogbo ohun tó ti wà nínú Sapling rí.",
+          "Ṣé láti Zecwallet Lite ni wọ́n ti wá? Lo Argos, nítorí àwọn àpò owó mìíràn lè fo apá kan.",
+          "Ṣé láti zcashd ni wọ́n ti wá? Òdo kò fi ohunkóhun múlẹ̀ nígbà náà, nítorí ibòmíràn ni àwọn àpò owó wọ̀nyí ń wò. Wá fáìlì wallet.dat. Tí o kò bá ní i mọ́, béèrè nínú àpérò.",
+          "Tí ZEC bá hàn nínú Sapling, gbé gbogbo rẹ̀ lọ sí Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Wo inú rẹ̀ ṣáájú {date}",
+        "why": "zcashd ń tọ́jú àwọn kọ́kọ́rọ́ rẹ̀ sínú fáìlì yìí, lọ́pọ̀ ìgbà ti Sapling náà. Ètò fún ẹ̀yìn ìgbà náà kó àwọn fáìlì àpò owó lódindi, ṣùgbọ́n àkọsílẹ̀ àkọ́kọ́ lásán ni, kò sì kó àwọn kọ́kọ́rọ́ ẹyọ kan tí ẹnì kan kó wọ inú fáìlì náà.",
+        "steps": [
+          "Ṣe ẹ̀dà kan, kí o sì lo ẹ̀dà náà nìkan. Má ṣe gbé fáìlì náà sórí ìkànnì kankan láé.",
+          "Ṣẹ̀dá àpò owó tuntun nínú ZODL tàbí Zkool, kọ àwọn ọ̀rọ̀ rẹ̀ sílẹ̀, kí o sì da àdírẹ́sì rẹ̀ (u1…) kọ.",
+          "Fi Argos ṣí ẹ̀dà náà lórí kọ̀ǹpútà. Ó ń wá ZEC, ó sì ń fi í ránṣẹ́ sí àdírẹ́sì tuntun rẹ. Kọ́kọ́ fi àdírẹ́sì náà wéra, nítorí a kò lè dá ìfiránṣẹ́ náà padà.",
+          "Ṣé zcashd fún ọ ní ọ̀rọ̀ 24 pẹ̀lú? Wọn kì í mú àwọn àdírẹ́sì àtijọ́ padà. Tọ́jú méjèèjì, ṣùgbọ́n fáìlì náà ló níye lórí jù."
+        ],
+        "missed": "Tọ́jú fáìlì náà àti ọ̀rọ̀ aṣínà rẹ̀. Wọ́n níye lórí ju kọ́kọ́rọ́ ẹyọ kan tí o yọ jáde nínú rẹ̀ lọ."
+      },
+      "key": {
+        "verdict": "Gbé ìgbésẹ̀ ṣáájú {date}",
+        "why": "Kọ́kọ́rọ́ ẹyọ kan tí a yọ jáde kò ní apá kan tí ọ̀nà ìpadàbọ̀ tí wọ́n gbèrò nílò. A kò lè ṣírò apá náà láti inú kọ́kọ́rọ́ náà.",
+        "steps": [
+          "Ṣẹ̀dá àpò owó tuntun nínú ZODL tàbí Zkool, kọ àwọn ọ̀rọ̀ rẹ̀ sílẹ̀, kí o sì da àdírẹ́sì rẹ̀ (u1…) kọ.",
+          "Kó kọ́kọ́rọ́ náà wọ inú Argos lórí kọ̀ǹpútà. Má ṣe lẹ̀ ẹ́ mọ́ ìkànnì kankan láé.",
+          "Fi gbogbo rẹ̀ ránṣẹ́ sí àdírẹ́sì tuntun rẹ. Kọ́kọ́ fi àdírẹ́sì náà wéra, nítorí a kò lè dá ìfiránṣẹ́ náà padà.",
+          "Tọ́jú kọ́kọ́rọ́ náà títí ZEC náà yóò fi dé."
+        ],
+        "missed": "Má ṣe gbẹ́kẹ̀ lé e pé wàá gba ZEC yìí jáde lẹ́yìn ìdádúró. Àwọn èrò wà fún àwọn kọ́kọ́rọ́ ẹyọ kan, ṣùgbọ́n wọn kò tíì pinnu ọ̀kankan.",
+        "note": "Ṣé 5, K tàbí L ni kọ́kọ́rọ́ rẹ fi bẹ̀rẹ̀? Ti àdírẹ́sì gbangba ni nígbà náà, ìdádúró kò sì kàn án."
+      },
+      "address": {
+        "verdict": "Jẹ́ ká wò ó",
+        "why": "Àdírẹ́sì ń fi púùlù tí ZEC ń wọ̀ hàn. Lẹ̀ ẹ́ mọ́ ibí: inú aṣàwákiri rẹ la ti ń kà á, a kì í sì fi í ránṣẹ́ láé.",
+        "field": "Àdírẹ́sì rẹ",
+        "clear": "Pa á rẹ́",
+        "note": "Àdírẹ́sì nìkan kò lè gbé ohunkóhun. O nílò àpò owó, àwọn ọ̀rọ̀ tàbí kọ́kọ́rọ́ tó ni ín."
+      },
+      "hardware": {
+        "verdict": "Ó ṣeé ṣe kó máà kàn ọ́",
+        "why": "Ledger, Trezor àti Keystone ń tọ́jú ZEC sí àwọn àdírẹ́sì gbangba tàbí sínú àwọn púùlù tuntun.",
+        "steps": [
+          "Ohun kan yàtọ̀: tí o bá lo áàpù àfikún fún ZEC ìkọ̀kọ̀ lórí Ledger, ZEC àtijọ́ lè wà nínú Sapling. Béèrè nínú àpérò.",
+          "Má ṣe tẹ àwọn ọ̀rọ̀ ẹ̀rọ rẹ sínú áàpù tàbí ìkànnì nítorí pé ẹnì kan ní kí o ṣe bẹ́ẹ̀."
+        ]
+      },
+      "exchange": {
+        "verdict": "O kò ní láti ṣe ohunkóhun",
+        "why": "Ilé paṣípààrọ̀ ló ń tọ́jú ZEC náà, nítorí náà òun ló gbọ́dọ̀ gbé e.",
+        "steps": [
+          "Nígbà tí o bá ń gba owó jáde, lo àdírẹ́sì u1… tàbí t1… láti inú àpò owó tìrẹ. Àdírẹ́sì zs1… àtijọ́ kò ṣiṣẹ́ mọ́, nítorí kò sí ohun tuntun tó lè wọ Sapling."
+        ]
+      },
+      "multisig": {
+        "verdict": "Gbé ìgbésẹ̀ báyìí, púùlù yòówù kó wà",
+        "why": "Zcash Foundation ń bẹ gbogbo ẹni tó ní ZEC nínú àpò owó FROST pé kí wọ́n gbé e jáde. Ọ̀nà ìpadàbọ̀ tí wọ́n gbèrò kò lè ṣiṣẹ́ fún àwọn kọ́kọ́rọ́ wọ̀nyí.",
+        "steps": [
+          "Ka ìkéde Foundation, kí o sì fi ọjọ́ kan ṣe àdéhùn pẹ̀lú àwọn tó kù tó ń fọwọ́ sí i.",
+          "Béèrè lọ́wọ́ àwọn tó ṣe àpò owó rẹ bóyá o gbọ́dọ̀ kọ́kọ́ ṣe ìmúdójúìwọ̀n rẹ̀. Àwọn ẹ̀yà àtijọ́ kan kò lè fọwọ́ sí i mọ́.",
+          "Gbé gbogbo rẹ̀ lọ sí àpò owó lásán, tàbí sí àdírẹ́sì gbangba olópọ̀ ìfọwọ́sí tí àpò owó rẹ bá gbà á."
+        ],
+        "missed": "Nínú Sapling, a kò mọ ọ̀nà kankan lẹ́yìn ìdádúró. Nínú Orchard àti Ironwood, kò sí ohun tó dúró ní {date}, ṣùgbọ́n ọ̀nà ìpadàbọ̀ tí wọ́n gbèrò kò ní ṣiṣẹ́ fún ọ níbẹ̀ náà."
+      },
+      "unsure": {
+        "verdict": "Ibi mẹ́ta láti wò",
+        "why": "Sapling bẹ̀rẹ̀ ní Oṣù Ọ̀wàrà 2018, kò sì sí ohun tuntun tó lè wọ inú rẹ̀ láti {upgrade}.",
+        "steps": [
+          "Wá zs1 nínú ímeèlì rẹ, àwọn àkọsílẹ̀ rẹ àti owó tí o gbà jáde láti ilé paṣípààrọ̀. Bẹ́ẹ̀ ni gbogbo àdírẹ́sì Sapling ṣe ń bẹ̀rẹ̀.",
+          "Wá fáìlì tó ń jẹ́ wallet.dat lórí àwọn kọ̀ǹpútà àtijọ́ àti àwọn USB.",
+          "Wá ọ̀rọ̀ 12 sí 24 tàbí kọ́kọ́rọ́ gígùn nínú àwọn ìwé rẹ.",
+          "Kò tíì dá ọ lójú? Béèrè nínú àpérò. Má ṣe fi àwọn ọ̀rọ̀ tàbí kọ́kọ́rọ́ síbẹ̀ láé."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Àdírẹ́sì Sapling nìyí",
+        "text": "Tí ZEC bá ṣì wà lórí rẹ̀, ó kàn ọ́. Ibi tó wọlé nìkan ni àdírẹ́sì náà ń fi hàn. Àpò owó rẹ lè ti gbé e láti ìgbà náà."
+      },
+      "mixed": {
+        "verdict": "Bóyá. Àdírẹ́sì yìí ní apá Sapling",
+        "text": "ZEC tí wọ́n fi ránṣẹ́ sí i lè wà nínú Sapling. Àpò owó rẹ lè sọ fún ọ."
+      },
+      "none": {
+        "verdict": "Àdírẹ́sì yìí kò ní apá Sapling",
+        "text": "ZEC tí wọ́n fi ránṣẹ́ sí i kò wọ Sapling. Ó ṣì lè kan àdírẹ́sì àtijọ́ ti àpò owó kan náà."
+      },
+      "public": {
+        "verdict": "Àdírẹ́sì gbangba nìyí",
+        "text": "Kì í ṣe ara Sapling. Ṣùgbọ́n tí àpò owó rẹ bá gbé ZEC láti ibí lọ sí púùlù ìkọ̀kọ̀, wo inú àpò owó náà pẹ̀lú."
+      },
+      "sprout": {
+        "verdict": "Sprout nìyí, púùlù tó pẹ́ jù lọ",
+        "text": "Kò sí irinṣẹ́ tó lè gbé ZEC jáde láti Sprout láti Oṣù Bélú 2026. Tọ́jú kọ́kọ́rọ́ náà dáadáa, bóyá wọ́n á rí ọ̀nà kan."
+      },
+      "testnet": {
+        "verdict": "Àdírẹ́sì ìdánwò nìyí",
+        "text": "Owó ìdánwò kò níye lórí, nítorí náà kò sí ohun tí o máa ṣe."
+      },
+      "viewingKey": {
+        "verdict": "Viewing key nìyẹn, kì í ṣe àdírẹ́sì",
+        "text": "Ó lè fi àwọn ìsanwó hàn ṣùgbọ́n kò lè gbé wọn. O nílò àpò owó tàbí àwọn ọ̀rọ̀ tó ti wá. A ti yọ ọ́ kúrò nínú àpótí náà."
+      },
+      "secret": {
+        "verdict": "Ṣọ́ra, àṣírí nìyẹn",
+        "text": "Ẹnikẹ́ni tó bá ní i lè kó ZEC rẹ. A ti yọ ọ́ kúrò nínú àpótí náà, a kò sì fi í ránṣẹ́ síbì kankan. Má ṣe lẹ̀ ẹ́ mọ́ ìkànnì láé, títí kan èyí."
+      },
+      "broken": {
+        "verdict": "Nǹkan kan kò sí níbẹ̀",
+        "text": "Tún da gbogbo àdírẹ́sì náà kọ."
+      },
+      "unknown": {
+        "verdict": "Ìyẹn kì í ṣe àdírẹ́sì Zcash",
+        "text": "zs1, u1, t1 tàbí t3 ni wọ́n fi ń bẹ̀rẹ̀."
+      }
+    },
+    "tools": {
+      "zodl": "Àpò owó fún fóònù. Ó ń fi bọ́tìnnì kan gbé ZEC jáde láti Sapling.",
+      "zkool": "Àpò owó fún fóònù àti kọ̀ǹpútà. Ó ń fi gbogbo púùlù hàn.",
+      "argos": "Irinṣẹ́ ìgbàlà fún kọ̀ǹpútà. Ó ń ṣí wallet.dat, Zecwallet Lite àti àwọn kọ́kọ́rọ́ ẹyọ kan. Ọrẹ 10% ti wà ní títàn. Tí o kò bá fẹ́ fún wọn, tẹ “No thanks, skip donation”.",
+      "version": "Ẹ̀yà {version} tàbí èyí tó tuntun jù",
+      "official": "Ojú ìwé àwọn tó ṣe é",
+      "guide": "Ìgbésẹ̀ kọ̀ọ̀kan: gbígba owó padà",
+      "forum": "Béèrè nínú àpérò",
+      "foundation": "Ìkéde Foundation",
+      "others": "Àwọn àpò owó mìíràn tó lè ṣe é"
+    },
+    "pause": {
+      "heading": "Ohun tí ìdádúró yóò túmọ̀ sí",
+      "points": [
+        "Kò sí ẹni tó máa lè gbé ZEC jáde láti Sapling: kì í ṣe ìwọ, kì í sì í ṣe olè.",
+        "ZEC rẹ yóò ṣì jẹ́ tìrẹ, yóò sì wà níbi tó wà.",
+        "Wọ́n gbèrò pé Sapling yóò ṣí padà pẹ̀lú ìmúgbòòrò tó ń bọ̀. Oṣù Ṣẹ́rẹ́ ni àwọn ẹgbẹ́ náà ń lépa, ṣùgbọ́n kò dájú.",
+        "Ironwood, Orchard àti àwọn àdírẹ́sì gbangba yóò máa ṣiṣẹ́."
+      ]
+    },
+    "reasons": {
+      "heading": "Ìdí rẹ̀, àti ohun tó takò ó",
+      "forTitle": "Àwọn tó gbà á",
+      "for": "Ìkọlù sí irú ìṣirò tó wà lẹ́yìn Sapling ti dín owó púpọ̀ láti Oṣù Bélú. A kò mọ ẹnikẹ́ni tó lè ṣe é lónìí, àwọn ẹgbẹ́ náà sì fẹ́ gbé ìgbésẹ̀ kí èyí tó yí padà.",
+      "againstTitle": "Àwọn tó takò ó",
+      "against": "Kò sí ìkọlù gidi tí a mọ̀, ìdìbò ń wáyé nígbà ọdún, ZEC yóò sì wà ní títì pa títí di ìmúgbòòrò tí kò tíì parí. Àwọn kan tí kò ní ọ̀rọ̀ ìmúpadàbọ̀ lè máà rí tiwọn gbà padà láé."
+    },
+    "moving": {
+      "heading": "Nígbà tí o bá ń gbé ZEC rẹ",
+      "points": [
+        "Kọ àwọn ọ̀rọ̀ àpò owó tí o ń gbé e lọ sí sílẹ̀, kí o sì yẹ̀ wọ́n wò.",
+        "Fi í ránṣẹ́ sí ara rẹ, kì í ṣe sí ẹlòmíràn. Bí bẹ́ẹ̀ kọ́, ṣéńjì náà lè tún padà sínú Sapling.",
+        "Gbogbo ènìyàn lè rí iye tó jáde láti Sapling, ṣùgbọ́n wọn kò lè rí ẹni tó ni ín. Pípín in sí ọjọ́ ọ̀tọ̀ọ̀tọ̀ kì í jẹ́ kí wọ́n mọ púpọ̀."
+      ]
+    },
+    "scams": {
+      "heading": "Ṣọ́ra fún àwọn tó ní àwọn fẹ́ ràn ọ́ lọ́wọ́",
+      "text": "Kò sí ẹni tó nílò àwọn ọ̀rọ̀ rẹ tàbí kọ́kọ́rọ́ rẹ láti ràn ọ́ lọ́wọ́. Kò sí ìkànnì tó ń gbé ZEC rẹ, kò sì sí olùrànlọ́wọ́ tó máa kọ́kọ́ kọ̀wé sí ọ. Ẹni tó bá ní òun máa ṣí i fẹ́ jí i ni. Gba àpò owó láti àwọn ojú ìwé àwọn tó ṣe wọ́n tí a so mọ́ ibí nìkan."
+    },
+    "sources": "Àwọn orísun",
+    "notice": {
+      "proposed": "Zcash lè dá Sapling dúró fún ìgbà díẹ̀ ní {date}. Tí o bá ṣì ní ZEC níbẹ̀, gbé e ṣáájú ìgbà náà.",
+      "decided": "Sapling yóò dúró fún ìgbà díẹ̀ ní {date}. Tí o bá ṣì ní ZEC níbẹ̀, gbé e ṣáájú ìgbà náà.",
+      "paused": "Sapling ti dúró fún ìgbà díẹ̀. A kò lè gbé ZEC tó ṣì wà níbẹ̀ báyìí.",
+      "frost": "Zcash Foundation ń bẹ gbogbo ẹni tó ní ZEC nínú àpò owó FROST pé kí wọ́n gbé e jáde báyìí.",
+      "link": "Ṣé ó kàn mí?"
+    }
   },
   "sectionBanners": {
     "start-here": {

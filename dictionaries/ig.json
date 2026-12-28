@@ -112,6 +112,7 @@
     "Raspberry pi 4 Zebra Node": "Raspberry pi 4 Zebra Node",
     "Raspberry pi5 Zebra Lightwalletd Zingo": "Raspberry pi5 Zebra Lightwalletd Zingo",
     "Recovering Funds": "Nkwụghachi Ego",
+    "Sapling Pause": "Nkwụsịtụ Sapling",
     "Reference": "Ntụaka",
     "Research": "Nnyocha",
     "Run a node": "Gbaa node",
@@ -1341,6 +1342,7 @@
         "Payment Request URIs": "Ịkwụ Ụgwọ Arịrịọ URI",
         "Payment Processors": "Ndị na-arụ ọrụ ịkwụ ụgwọ",
         "Recovering Funds": "Nkwụghachi Ego",
+        "Sapling Pause": "Nkwụsịtụ Sapling",
         "MetaMask Snap": "MetaMask Snap",
         "Community Forum": "Nzukọ Ndị Isi Obodo",
         "Cypherpunk Zero NFT": "Cypherpunk Zero NFT"
@@ -1496,6 +1498,268 @@
   "meta": {
     "title": "ZecHub Wiki",
     "description": "Ebe agụmakwụkwọ mepere emepe maka Zcash"
+  },
+  "sapling": {
+    "title": "Ọ̀ metụtara ZEC ochie m?",
+    "intro": "Zcash nwere ike ịkwụsịtụ Sapling, pool nzuzo ya ochie, na {date}. Chọpụta ma ọ̀ metụtara gị, na ihe ị ga-eme.",
+    "translated": "Ọ bụ AI sụgharịrị peeji a. Ọ bụrụ na obi abụọ dị, peeji Bekee ka a na-eso.",
+    "english": "Mepee peeji Bekee",
+    "status": {
+      "heading": "Ebe ihe ruru ugbu a",
+      "label": "Nkwụsịtụ Sapling",
+      "stage": {
+        "proposed": "A tụrụ aro ya, e kpebibeghị",
+        "decided": "E kpebiela",
+        "paused": "A kwụsịtụla Sapling",
+        "reopened": "Sapling emegheela ọzọ",
+        "dropped": "Enweghị ụbọchị nkwụsịtụ",
+        "outdated": "Nke a nwere ike ịgbanweela"
+      },
+      "text": {
+        "proposed": "Otu iri nke Zcash na-atụ aro ka a kwụsịtụ ịkwụ ụgwọ niile na-apụ na Sapling na {date}. A na-atụ vootu ruo {votes}, ndị na-egwụputa ZEC ga-ekwekwa. E kpebibeghị ihe ọ bụla, peeji a anaghịkwa akwado akụkụ ọ bụla.",
+        "decided": "Ịkwụ ụgwọ niile na-apụ na Sapling ga-akwụsị na {date}. Ruo mgbe ahụ, ị ka nwere ike ibufe ZEC gị.",
+        "paused": "Ịkwụ ụgwọ na-apụ na Sapling kwụsịrị na {date}. ZEC gị ka nọ ebe ahụ, ọ dịghịkwa onye ọzọ nwere ike ibufe ya. Debe okwu mweghachi gị na e-akpa ego gị nke ọma ruo mgbe Sapling ga-emeghe ọzọ.",
+        "reopened": "Ị nwere ike iwepụ ZEC na Sapling ọzọ. Buru ụzọ melite e-akpa ego gị.",
+        "dropped": "Enwekwaghị ụbọchị nkwụsịtụ, mana ọ ka nwere ike ịbịa na obere ịdọ aka ná ntị. Iwepụ ZEC gị na Sapling ka bụ nhọrọ kacha nwee nchekwa.",
+        "outdated": "Ihe nwere ike ịgbanweela kemgbe a lebara peeji a anya ikpeazụ na {checked}. Lee vootu na nzukọ mkparịta ụka maka ọnọdụ kacha ọhụrụ."
+      },
+      "safe": "Taa ị ka nwere ike iwepụ ZEC gị, ọ bụkwa ya bụ nhọrọ nwere nchekwa otu ọ bụla vootu si kwụsị.",
+      "daysLeft": "Ụbọchị fọrọ",
+      "stillIn": "Ka nọ na Sapling",
+      "checked": "Nlele ikpeazụ",
+      "proposal": "Gụọ aro ahụ",
+      "votes": "Lee vootu niile",
+      "remind": "Tinye na kalenda m",
+      "reminder": "Wepụ ZEC ochie na Sapling",
+      "steps": {
+        "closed": "Ihe ọhụrụ enweghị ike ịbanye na Sapling",
+        "votes": "Vootu agwụ",
+        "pause": "Ịkwụ ụgwọ na-apụ na Sapling ga-akwụsị",
+        "later": "Mgbe e mesịrị",
+        "open": "E zubere ka Sapling meghee ọzọ site na nkwalite ọhụrụ"
+      }
+    },
+    "question": "Gịnị ka i nwere?",
+    "choices": {
+      "wallet": {
+        "label": "Ngwa e-akpa ego na-emeghe",
+        "hint": "ZODL, Zkool, Zingo na ndị ọzọ"
+      },
+      "words": {
+        "label": "Naanị okwu mweghachi",
+        "hint": "Okwu 12 ruo 24"
+      },
+      "walletDat": {
+        "label": "Faịlụ wallet.dat",
+        "hint": "sitere na zcashd, full node ochie"
+      },
+      "key": {
+        "label": "Otu igodo nzuzo toro ogologo",
+        "hint": "na-ebido na secret-extended-key"
+      },
+      "address": {
+        "label": "Naanị adreesị",
+        "hint": "zs1…, u1… ma ọ bụ t1…"
+      },
+      "hardware": {
+        "label": "Hardware wallet",
+        "hint": "Ledger, Trezor, Keystone"
+      },
+      "exchange": {
+        "label": "ZEC na exchange",
+        "hint": "Coinbase, Kraken, Binance na ndị ọzọ"
+      },
+      "multisig": {
+        "label": "E-akpa ego e ji ọnụ enwe",
+        "hint": "FROST: ọtụtụ mmadụ na-abịanye aka ọnụ"
+      },
+      "unsure": {
+        "label": "Amaghị m",
+        "hint": "ebe atọ ị ga-ele"
+      }
+    },
+    "toolsHeading": "Ihe ị chọrọ",
+    "missedHeading": "Ọ bụrụ na ụbọchị ahụ agafee gị",
+    "missed": {
+      "words": "Debe okwu mweghachi gị nke ọma. A na-atụ anya na ị ga-eji ha nwetaghachi ZEC gị mgbe Sapling ga-emeghe ọzọ, mana ọ dịghị onye nwere ike ikwe nkwa mgbe ọ ga-abụ."
+    },
+    "answers": {
+      "wallet": {
+        "verdict": "Naanị ma ọ bụrụ na o ka nwere ZEC na Sapling",
+        "why": "Ụfọdụ e-akpa ego nọgidere na-eji Sapling ọtụtụ afọ mgbe pool ọhụrụ bịara. Ya mere ọ dabere na e-akpa ego na oge, ọ bụghị na ego ole.",
+        "steps": [
+          "Melite ngwa ahụ. Ụdị ochie enwekwaghị ike iziga ego kemgbe {upgrade}.",
+          "Chọọ Sapling. Na ZODL, pịa ego fọdụrụ. Na Zkool, pịa Pool Balances. Na Zingo, mepee Menu, mgbe ahụ Pools.",
+          "Ọ bụrụ na ZEC dị na Sapling, bufee ya niile na Ironwood. ZODL na-egosi ya na ihuenyo mbụ, malite na 0.01 ZEC. Na Zkool a na-akpọ ya Note Migration, ọ nwekwara ike iwe oge, ya mere ahapụla ya ruo ụbọchị ikpeazụ.",
+          "Ngwa gị anaghị egosi pool ọ bụla? Nke ahụ egosighị ihe ọ bụla. Weghachi okwu gị na ZODL ma ọ bụ Zkool ma lelee ebe ahụ."
+        ]
+      },
+      "words": {
+        "verdict": "Ma eleghị anya. E-akpa ego ga-ebu ụzọ lelee",
+        "why": "Okwu ndị ahụ anaghị agwa gị ebe ZEC gị nọ. E-akpa ego na-achọpụta ya mgbe ị weghachiri ha.",
+        "steps": [
+          "Okwu 24: weghachi ha na ZODL ma ọ bụ Zkool. Okwu 12 ruo 21: jiri ngwa ha si na ya, ma ọ bụ Zkool ma ọ bụ Argos.",
+          "Tinye ọnụọgụ block mbido dị anya, ma ọ bụghị ya ị ga-ahụ efu. Block 419200 kpuchiri ihe niile nọtụrụla na Sapling.",
+          "Hà si na Zecwallet Lite? Jiri Argos, n'ihi na e-akpa ego ndị ọzọ nwere ike ịhapụ otu akụkụ.",
+          "Hà si na zcashd? Mgbe ahụ efu egosighị ihe ọ bụla, n'ihi na e-akpa ego ndị a na-ele n'ebe dị iche. Chọọ faịlụ wallet.dat. Ọ bụrụ na i nwekwaghị ya, jụọ na nzukọ mkparịta ụka.",
+          "Ọ bụrụ na ZEC pụta na Sapling, bufee ya niile na Ironwood."
+        ]
+      },
+      "walletDat": {
+        "verdict": "Lelee n'ime ya tupu {date}",
+        "why": "zcashd debere igodo ya na faịlụ a, ọtụtụ mgbe nke Sapling kwa. Atụmatụ maka mgbe e mesịrị gụnyere faịlụ e-akpa ego zuru ezu, mana ọ bụ naanị ihe e dere mbụ, ọ gụnyeghịkwa igodo otu otu mmadụ webatara na faịlụ ahụ.",
+        "steps": [
+          "Mepụta nnomi ma jiri naanị nnomi ahụ rụọ ọrụ. Ebugola faịlụ ahụ n'ebe ọ bụla na ịntanetị.",
+          "Mepụta e-akpa ego ọhụrụ na ZODL ma ọ bụ Zkool, dee okwu ya ma detuo adreesị ya (u1…).",
+          "Jiri Argos mepee nnomi ahụ na kọmputa. Ọ na-achọ ZEC ma na-ezigara ya na adreesị ọhụrụ gị. Buru ụzọ tụnyere adreesị ahụ, n'ihi na a pụghị ịkpọghachi mbufe ahụ.",
+          "Ọ̀ bụ na zcashd nyekwara gị okwu 24? Ha anaghị eweghachi adreesị ndị ka ochie. Debe ha abụọ, mana faịlụ ahụ ka baa uru."
+        ],
+        "missed": "Debe faịlụ ahụ na paswọọdụ ya. Ha bara uru karịa otu igodo ị na-ewepụta na ya."
+      },
+      "key": {
+        "verdict": "Mee ihe tupu {date}",
+        "why": "Otu igodo e wepụtara enweghị akụkụ ụzọ nlọghachi e zubere chọrọ. A pụghị ịgbakọ akụkụ ahụ site na igodo ahụ.",
+        "steps": [
+          "Mepụta e-akpa ego ọhụrụ na ZODL ma ọ bụ Zkool, dee okwu ya ma detuo adreesị ya (u1…).",
+          "Webata igodo ahụ na Argos na kọmputa. Etinyela ya na weebụsaịtị ọ bụla.",
+          "Zigara ihe niile na adreesị ọhụrụ gị. Buru ụzọ tụnyere adreesị ahụ, n'ihi na a pụghị ịkpọghachi mbufe ahụ.",
+          "Debe igodo ahụ ruo mgbe ZEC ruru."
+        ],
+        "missed": "Atụkwasịla obi na ị ga-ewepụta ZEC a mgbe nkwụsịtụ gasịrị. E nwere echiche maka igodo otu otu, mana e kpebibeghị nke ọ bụla n'ime ha.",
+        "note": "Igodo gị ọ̀ na-ebido na 5, K ma ọ bụ L? Mgbe ahụ ọ bụ nke adreesị ọha, nkwụsịtụ emetụtaghịkwa ya."
+      },
+      "address": {
+        "verdict": "Ka anyị lelee ya",
+        "why": "Adreesị na-egosi pool ZEC na-abanye. Tinye ya ebe a: a na-agụ ya na ihe nchọgharị gị, a naghịkwa eziga ya.",
+        "field": "Adreesị gị",
+        "clear": "Hichapụ",
+        "note": "Naanị adreesị enweghị ike ibufe ihe ọ bụla. Ị chọrọ e-akpa ego, okwu ma ọ bụ igodo nwe ya."
+      },
+      "hardware": {
+        "verdict": "O yikarịrị ka ọ metụtaghị gị",
+        "why": "Ledger, Trezor na Keystone na-edebe ZEC na adreesị ọha ma ọ bụ na pool ndị ka ọhụrụ.",
+        "steps": [
+          "Otu ihe dị iche: ọ bụrụ na i ji ngwa mgbakwunye maka ZEC nzuzo na Ledger, ZEC ochie nwere ike ịnọ na Sapling. Jụọ na nzukọ mkparịta ụka.",
+          "Edela okwu ngwaọrụ gị na ngwa ma ọ bụ weebụsaịtị n'ihi na mmadụ gwara gị mee ya."
+        ]
+      },
+      "exchange": {
+        "verdict": "Ọ dịghị ihe ị ga-eme",
+        "why": "Exchange na-edebe ZEC ahụ, ya mere ọ bụ ya ga-ebufe ya.",
+        "steps": [
+          "Mgbe ị na-ewepụ ego, jiri adreesị u1… ma ọ bụ t1… sitere na e-akpa ego nke gị. Adreesị zs1… ochie anaghịzi arụ ọrụ, n'ihi na ihe ọhụrụ enweghị ike ịbanye na Sapling."
+        ]
+      },
+      "multisig": {
+        "verdict": "Mee ihe ugbu a, pool ọ bụla ọ nọ",
+        "why": "Zcash Foundation na-arịọ onye ọ bụla nwere ZEC na e-akpa ego FROST ka o wepụ ya. Ụzọ nlọghachi e zubere enweghị ike ịrụ ọrụ maka igodo ndị a.",
+        "steps": [
+          "Gụọ ọkwa Foundation, ma soro ndị ọzọ na-abịanye aka kweta n'otu ụbọchị.",
+          "Jụọ ndị mere e-akpa ego gị ma ị̀ ga-ebu ụzọ melite ya. Ụfọdụ ụdị ochie enwekwaghị ike ịbịanye aka.",
+          "Bufee ihe niile na e-akpa ego nkịtị, ma ọ bụ na adreesị ọha nke ọtụtụ mmadụ na-abịanye aka ma ọ bụrụ na e-akpa ego gị kwadoro ya."
+        ],
+        "missed": "Na Sapling, anyị amaghị ụzọ ọ bụla mgbe nkwụsịtụ gasịrị. Na Orchard na Ironwood ọ dịghị ihe na-akwụsị na {date}, mana ụzọ nlọghachi e zubere agaghị arụrụ gị ọrụ ebe ahụ kwa."
+      },
+      "unsure": {
+        "verdict": "Ebe atọ ị ga-ele",
+        "why": "Sapling malitere n'Ọktoba 2018, ihe ọhụrụ enweghịkwa ike ịbanye kemgbe {upgrade}.",
+        "steps": [
+          "Chọọ zs1 na email gị, ihe i dere na ego i wepụrụ na exchange. Otú ahụ ka adreesị Sapling ọ bụla si ebido.",
+          "Chọọ faịlụ a na-akpọ wallet.dat na kọmputa ochie na USB.",
+          "Chọọ okwu 12 ruo 24 ma ọ bụ igodo toro ogologo n'akwụkwọ gị.",
+          "Ị ka ejighị n'aka? Jụọ na nzukọ mkparịta ụka. Ebipụtala okwu ma ọ bụ igodo ebe ahụ."
+        ]
+      }
+    },
+    "found": {
+      "sapling": {
+        "verdict": "Nke a bụ adreesị Sapling",
+        "text": "Ọ bụrụ na ZEC ka dị na ya, ọ metụtara gị. Adreesị ahụ na-egosi naanị ebe ọ batara. E-akpa ego gị nwere ike ibufela ya kemgbe ahụ."
+      },
+      "mixed": {
+        "verdict": "Ma eleghị anya. Adreesị a nwere akụkụ Sapling",
+        "text": "ZEC e zigara ya nwere ike ịnọ na Sapling. E-akpa ego gị nwere ike ịgwa gị."
+      },
+      "none": {
+        "verdict": "Adreesị a enweghị akụkụ Sapling",
+        "text": "ZEC e zigara ya abanyeghị na Sapling. Ọ ka nwere ike imetụta adreesị ka ochie nke otu e-akpa ego ahụ."
+      },
+      "public": {
+        "verdict": "Nke a bụ adreesị ọha",
+        "text": "Ọ bụghị akụkụ nke Sapling. Mana ọ bụrụ na e-akpa ego gị si ebe a bufee ZEC na pool nzuzo, lelekwa n'ime e-akpa ego ahụ."
+      },
+      "sprout": {
+        "verdict": "Nke a bụ Sprout, pool kacha ochie",
+        "text": "Enweghị ngwaọrụ nwere ike iwepụ ZEC na Sprout kemgbe Novemba 2026. Debe igodo ahụ nke ọma ma ọ bụrụ na a chọta ụzọ."
+      },
+      "testnet": {
+        "verdict": "Nke a bụ adreesị nnwale",
+        "text": "Ego nnwale enweghị uru, ya mere ọ dịghị ihe ị ga-eme."
+      },
+      "viewingKey": {
+        "verdict": "Nke ahụ bụ viewing key, ọ bụghị adreesị",
+        "text": "O nwere ike igosi ịkwụ ụgwọ mana o nweghị ike ibufe ha. Ị chọrọ e-akpa ego ma ọ bụ okwu o si na ya. Anyị ewepụla ya n'igbe ahụ."
+      },
+      "secret": {
+        "verdict": "Kpachara anya, nke ahụ bụ ihe nzuzo",
+        "text": "Onye ọ bụla nwere ya nwere ike iwere ZEC gị. Anyị ewepụla ya n'igbe ahụ, e zigaghịkwa ya ebe ọ bụla. Etinyela ya na weebụsaịtị ọ bụla, ma nke a."
+      },
+      "broken": {
+        "verdict": "Ihe na-efu",
+        "text": "Detuo adreesị ahụ niile ọzọ."
+      },
+      "unknown": {
+        "verdict": "Nke ahụ abụghị adreesị Zcash",
+        "text": "Ha na-ebido na zs1, u1, t1 ma ọ bụ t3."
+      }
+    },
+    "tools": {
+      "zodl": "E-akpa ego maka ekwentị. Ọ na-eji otu bọtịnụ ewepụ ZEC na Sapling.",
+      "zkool": "E-akpa ego maka ekwentị na kọmputa. Ọ na-egosi pool niile.",
+      "argos": "Ngwaọrụ nnapụta maka kọmputa. Ọ na-emepe wallet.dat, Zecwallet Lite na igodo otu otu. Agbanyere onyinye 10%. Ọ bụrụ na ị chọghị inye ya, pịa “No thanks, skip donation”.",
+      "version": "Ụdị {version} ma ọ bụ nke ka ọhụrụ",
+      "official": "Peeji ndị mere ya",
+      "guide": "Nzọụkwụ site na nzọụkwụ: inwetaghachi ego",
+      "forum": "Jụọ na nzukọ mkparịta ụka",
+      "foundation": "Ọkwa Foundation",
+      "others": "E-akpa ego ndị ọzọ nwere ike ime ya"
+    },
+    "pause": {
+      "heading": "Ihe nkwụsịtụ ga-apụta",
+      "points": [
+        "Ọ dịghị onye ga-enwe ike iwepụ ZEC na Sapling: ọ bụghị gị, ọ bụghịkwa onye ohi.",
+        "ZEC gị ga-abụ nke gị, ọ ga-anọkwa ebe ọ nọ.",
+        "E zubere ka Sapling meghee ọzọ site na nkwalite na-abịa. Otu ndị ahụ na-achọ Jenụwarị, mana e jighị ya n'aka.",
+        "Ironwood, Orchard na adreesị ọha ga-anọgide na-arụ ọrụ."
+      ]
+    },
+    "reasons": {
+      "heading": "Ihe kpatara ya, na ihe megidere ya",
+      "forTitle": "Ndị kwadoro",
+      "for": "Mwakpo megide ụdị mgbakọ na mwepụ Sapling dabeere na ya adịla ọnụ ala karịa kemgbe Novemba. A maghị onye ọ bụla nwere ike ime ya taa, otu ndị ahụ chọkwara ime ihe tupu nke ahụ agbanwee.",
+      "againstTitle": "Ndị megidere",
+      "against": "Enweghị mwakpo dị irè a maara, a na-atụ vootu n'oge ezumike, ZEC ga-anọkwa na mkpọchi ruo nkwalite a ka na-emecha. Ụfọdụ ndị na-enweghị okwu mweghachi nwere ike ha agaghị enwetaghachi nke ha ma ọlị."
+    },
+    "moving": {
+      "heading": "Mgbe ị na-ebufe ZEC gị",
+      "points": [
+        "Dee okwu nke e-akpa ego ị na-ebufe na ya, ma lelee ha.",
+        "Zigara ya onwe gị, ọ bụghị onye ọzọ. Ma ọ bụghị ya, change ahụ nwere ike ịlaghachi na Sapling.",
+        "Onye ọ bụla nwere ike ịhụ ego ole na-apụ na Sapling, mana ọ bụghị onye nwe ya. Ikewa ya n'ụbọchị dị iche iche na-ekpughe obere ihe."
+      ]
+    },
+    "scams": {
+      "heading": "Kpachara anya maka ndị sị na ha ga-enyere gị aka",
+      "text": "Ọ dịghị onye chọrọ okwu gị ma ọ bụ igodo gị iji nyere gị aka. Enweghị weebụsaịtị na-ebufe ZEC gị, enweghịkwa ndị nkwado na-ebu ụzọ degara gị akwụkwọ. Onye ọ bụla sị na ọ ga-emeghe ya chọrọ izu ya. Nweta e-akpa ego naanị na peeji ndị mere ha ejikọrọ ebe a."
+    },
+    "sources": "Isi mmalite",
+    "notice": {
+      "proposed": "Zcash nwere ike ịkwụsịtụ Sapling na {date}. Ọ bụrụ na i ka nwere ZEC ebe ahụ, bufee ya tupu mgbe ahụ.",
+      "decided": "A ga-akwụsịtụ Sapling na {date}. Ọ bụrụ na i ka nwere ZEC ebe ahụ, bufee ya tupu mgbe ahụ.",
+      "paused": "A kwụsịtụla Sapling. A pụghị ibufe ZEC ka nọ ebe ahụ ugbu a.",
+      "frost": "Zcash Foundation na-arịọ onye ọ bụla nwere ZEC na e-akpa ego FROST ka o wepụ ya ugbu a.",
+      "link": "Ọ̀ metụtara m?"
+    }
   },
   "sectionBanners": {
     "start-here": {
