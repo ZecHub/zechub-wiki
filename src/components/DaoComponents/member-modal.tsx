@@ -4,11 +4,13 @@ import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
+  closedPoolOf,
   encodeZip321Memo,
   isShieldedAddress,
   MAX_MEMO_BYTES,
 } from "@/lib/zip321";
 import { openPaymentUri } from "@/lib/openPaymentUri";
+import { unavailableText } from "./messaging";
 
 interface MemberModalProps {
   member: {
@@ -37,7 +39,10 @@ export default function MemberModal({
   const [message, setMessage] = useState("");
   const messageBytes = new TextEncoder().encode(message).length;
   const isMessageTooLong = messageBytes > MAX_MEMO_BYTES;
-  const canMessage = isShieldedAddress(member.zcashAddress);
+  // Sapling (since NU8) and Sprout (since Canopy) accept no new funds, so most
+  // wallets can't send the 0.01 ZEC message payment to such an address.
+  const closedPool = closedPoolOf(member.zcashAddress);
+  const canMessage = isShieldedAddress(member.zcashAddress) && !closedPool;
   const unavailableId = useId();
   const openerRef = useRef<HTMLElement | null>(null);
   const messageButtonRef = useRef<HTMLButtonElement>(null);
@@ -178,7 +183,7 @@ export default function MemberModal({
                       id={unavailableId}
                       className="mt-3 rounded-lg bg-white/90 px-3 py-1.5 text-sm text-slate-800 dark:bg-slate-900/70 dark:text-slate-300"
                     >
-                      Messaging unavailable: no shielded address listed.
+                      {unavailableText(closedPool)}
                     </p>
                   )}
                 </div>

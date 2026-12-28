@@ -142,7 +142,48 @@ describe("FilterToggle info dialog", () => {
 
     const dialog = await screen.findByRole("dialog", { name: "About Orchard" });
     expect(within(dialog).getByTestId("markdown")).toHaveTextContent(
-      "**Orchard** is Zcash's shielded pool introduced in NU5.",
+      "**Orchard** is a Zcash shielded pool introduced in NU5",
+    );
+  });
+
+  it("uses the registry definition when the dictionary has no entry", async () => {
+    const user = userEvent.setup();
+    mockLanguage = {
+      t: {
+        wallets: {
+          ...en.wallets,
+          filterInfo: {
+            ...en.wallets.filterInfo,
+            categories: {
+              ...en.wallets.filterInfo.categories,
+              Pools: undefined,
+            },
+            items: {
+              ...en.wallets.filterInfo.items,
+              Pools: {},
+            },
+          },
+        },
+      },
+    };
+
+    render(
+      <FilterToggle
+        filters={filters}
+        activeFilters={[]}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "About Orchard" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "About Orchard" });
+    expect(within(dialog).getByTestId("markdown")).toHaveTextContent(
+      "**Orchard**",
+    );
+    expect(within(dialog).getByTestId("markdown")).toHaveTextContent(
+      "Ironwood",
     );
   });
 
@@ -215,10 +256,14 @@ describe("FilterToggle info dialog", () => {
 
   it("falls back to generic guidance when no description is supplied", async () => {
     const user = userEvent.setup();
+    const customFilters = {
+      ...filters,
+      "Custom Category": new Set(["Custom Value"]),
+    } as unknown as typeof filters;
 
     render(
       <FilterToggle
-        filters={filters}
+        filters={customFilters}
         activeFilters={[]}
         toggleFilter={jest.fn()}
         handleToggleFilter={jest.fn()}
@@ -226,7 +271,7 @@ describe("FilterToggle info dialog", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "About the Pools filter" }),
+      screen.getByRole("button", { name: "About the Custom Category filter" }),
     );
 
     const dialog = await screen.findByRole("dialog");

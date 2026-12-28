@@ -28,7 +28,12 @@ export function menuLabelFor(
     const fix = DUPLICATE_BASICS_TITLES[base];
     if (fix) return fix;
   }
-  // Manifest titles are often the page H1 and wrap the sidebar, so prefer the short filename label when the title is much longer.
+  // A real translation is kept at any length: the filename label is English, so it would put English on a
+  // localized page.
+  const localized = titles[key]?.trim();
+  if (!SHORT_TRAIL_LABELS[key] && localized && localized !== enTitles[key]?.trim()) return localized;
+  // English and untranslated manifest titles are often the page H1 and wrap the sidebar, so prefer the short
+  // filename label when the title is much longer.
   if (titled && titled.length <= 36) return titled;
   return fromFile;
 }

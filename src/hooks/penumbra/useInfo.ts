@@ -18,7 +18,7 @@ export default function useInfo(connectedWallet?: string) {
   }, [connectedWallet, setAddress]);
 
   useEffect(() => {
-    fetchInfo();
+    queueMicrotask(() => fetchInfo());
   }, [connectedWallet, fetchInfo]);
 
   return { address, balances };

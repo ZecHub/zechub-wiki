@@ -74,14 +74,7 @@ export function ZcashPaymentURI(props: Props) {
       instanceRef.current?.destroy();
     };
   }, [
-    props.address,
-    props.amount,
-    props.apiBase,
-    props.disabled,
-    props.label,
-    props.memo,
-    props.theme,
-    props.zecUsdRate,
+    props,
     retryKey,
   ]);
 

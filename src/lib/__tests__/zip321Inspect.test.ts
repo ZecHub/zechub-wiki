@@ -5,7 +5,7 @@ import {
   inspectZip321Uri,
   zip321AmountToZatoshis,
 } from "../zip321Inspect";
-import { buildZip321Uri } from "../zip321";
+import { buildZip321Uri, SAPLING_CLOSED_NOTE } from "../zip321";
 
 if (typeof globalThis.TextEncoder === "undefined") {
   globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
@@ -39,7 +39,10 @@ describe("inspectZip321Uri: valid examples from ZIP 321", () => {
       `zcash:${SAPLING}?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase`,
     );
     expect(r.valid).toBe(true);
-    expect(r.issues).toEqual([]);
+    // Still valid ZIP 321, but since NU8 most wallets can't pay a Sapling-only address.
+    expect(r.issues).toEqual([
+      { level: "warning", message: SAPLING_CLOSED_NOTE, index: 0, param: "address (in the path)" },
+    ]);
     expect(r.network).toBe("testnet");
     expect(r.payments).toHaveLength(1);
     const [p] = r.payments;
@@ -216,6 +219,14 @@ describe("inspectZip321Uri: other parameters, networks and warnings", () => {
     expect(r.issues).toEqual([expect.objectContaining({ level: "warning", param: "foo" })]);
   });
 
+  it("warns on Sapling-only recipients but not on Unified or transparent ones", () => {
+    const r = inspectZip321Uri(`zcash:?address=${UNIFIED}&address.1=${SAPLING}&address.2=${TRANSPARENT}`);
+    expect(r.valid).toBe(true);
+    expect(r.issues).toEqual([
+      { level: "warning", message: SAPLING_CLOSED_NOTE, index: 1, param: "address.1" },
+    ]);
+  });
+
   it("warns that + in a label is a literal plus sign", () => {
     const r = inspectZip321Uri(`zcash:${TRANSPARENT}?label=Coffee+shop`);
     expect(r.valid).toBe(true);
@@ -260,7 +271,8 @@ describe("inspectZip321Uri: round trip with the Payment Request builder", () => 
     const uri = buildZip321Uri(payments);
     const r = inspectZip321Uri(uri);
     expect(r.valid).toBe(true);
-    expect(r.issues).toEqual([]);
+    // The only issues are the NU8 warnings on Sapling-only recipients.
+    expect(r.issues.filter((i) => i.message !== SAPLING_CLOSED_NOTE)).toEqual([]);
     expect(
       r.payments.map((p) => ({
         address: p.address,

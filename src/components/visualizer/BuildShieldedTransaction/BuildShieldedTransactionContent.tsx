@@ -1073,7 +1073,7 @@ export const ZkProofStage = () => {
     if (paused) return;
     const t = setInterval(() => setPhase((p) => (p + 1) % phases.length), 1900);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, phases.length]);
 
   const cur = phases[phase];
 

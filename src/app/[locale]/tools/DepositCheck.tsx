@@ -62,7 +62,7 @@ export default function DepositCheck() {
   const [services, setServices] = useState<DepositService[] | null>(null);
   const [slug, setSlug] = useState("");
   const [record, setRecord] = useState<DepositRecord | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -82,9 +82,6 @@ export default function DepositCheck() {
   useEffect(() => {
     if (!slug) return;
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
-    setRecord(null);
     getJson<DepositRecord>(`/api/canishield/services/${encodeURIComponent(slug)}`, controller.signal)
       .then(setRecord)
       .catch((e) => {

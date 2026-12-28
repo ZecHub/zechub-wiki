@@ -21,13 +21,41 @@ test.describe("Dashboard", () => {
       }),
     );
     // These tests cover the dashboard, not the changing global navigation menu.
+    await page.route("**/data/zcash/shielded_supply.json", (route) =>
+      route.fulfill({
+        json: [
+          { close: "09/01/2026", supply: 1000 },
+          { close: "09/02/2026", supply: 1010 },
+        ],
+      }),
+    );
     await page.goto("/dashboard");
+    // Wait for the pool select (renders once loadingDashboard clears and the supply chart mounts)
+    await page
+      .getByRole("combobox")
+      .filter({ has: page.getByRole("option", { name: "All Pools", exact: true }) })
+      .waitFor({ state: "visible", timeout: 15000 });
   });
 
   test("has export button", async ({ page }) => {
     await expect(
       page.getByRole("button", { name: "Export PNG", exact: true }),
     ).toBeVisible();
+  });
+
+  test("Network Upgrades does not offer a chart export", async ({ page }) => {
+    const exportButton = page.getByRole("button", { name: "Export PNG", exact: true });
+    const allTabs = page.getByRole("button", { name: "All Tabs", exact: true });
+    await expect(exportButton).toBeVisible();
+
+    await allTabs.click();
+    await page.getByRole("button", { name: "Network Upgrades", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Network Upgrades", exact: true })).toBeVisible();
+    await expect(exportButton).toHaveCount(0);
+
+    await allTabs.click();
+    await page.getByRole("button", { name: "Supply", exact: true }).click();
+    await expect(exportButton).toBeVisible();
   });
 
   for (const pool of ["sprout", "sapling", "orchard"] as const) {

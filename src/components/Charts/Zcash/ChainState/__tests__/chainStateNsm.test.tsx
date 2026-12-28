@@ -126,3 +126,27 @@ describe("Chain State NSM chart", () => {
     expect(series[series.length - 1].nsm_cumul).toBeCloseTo((SEED_ZATS + 20 * FEE_ZATS) / 1e8, 4);
   });
 });
+
+describe("Chain State zoom", () => {
+  function shownSeries(): unknown[] {
+    const chart =
+      screen.queryByTestId("line-chart") ??
+      screen.queryByTestId("bar-chart") ??
+      screen.queryByTestId("composed-chart");
+    return JSON.parse(chart?.textContent || "[]");
+  }
+
+  it("follows a preset zoom and returns to the full range", async () => {
+    await openChart("txs");
+    const full = shownSeries().length;
+    expect(full).toBe(buildResults().per_day.length);
+
+    fireEvent.click(screen.getByRole("button", { name: "Week" }));
+    const zoomed = shownSeries().length;
+    expect(zoomed).toBeGreaterThan(0);
+    expect(zoomed).toBeLessThan(full);
+
+    fireEvent.click(screen.getByRole("button", { name: "Full" }));
+    expect(shownSeries().length).toBe(full);
+  });
+});

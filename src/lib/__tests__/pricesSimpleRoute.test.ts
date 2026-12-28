@@ -80,6 +80,107 @@ describe("/api/prices/simple", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  // The DAO allocation chart (src/components/DAO/TreasuryTab.tsx) prices
+  // JUNO, ATOM, OSMO, UM and NAM in one request.
+  const DAO_IDS = ["cosmos", "juno-network", "namada", "osmosis", "penumbra"];
+
+  it("accepts the fixed DAO id set and sends it upstream in canonical order", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    const res = await GET(get(`ids=${DAO_IDS.join(",")}&vs_currencies=usd`));
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const upstream = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(upstream.origin + upstream.pathname).toBe(
+      "https://api.coingecko.com/api/v3/simple/price",
+    );
+    expect(upstream.searchParams.get("ids")).toBe(DAO_IDS.join(","));
+    expect(upstream.searchParams.get("vs_currencies")).toBe("usd");
+  });
+
+  it("passes include_last_updated_at through, so stale prices can be told apart", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    const res = await GET(
+      get(`ids=${DAO_IDS.join(",")}&vs_currencies=usd&include_last_updated_at=true`),
+    );
+    expect(res.status).toBe(200);
+    const upstream = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(upstream.searchParams.get("include_last_updated_at")).toBe("true");
+    // "false" is the default and shares the key of the absent flag.
+    await GET(get(`ids=${DAO_IDS.join(",")}&vs_currencies=usd&include_last_updated_at=false`));
+    await GET(get(`ids=${DAO_IDS.join(",")}&vs_currencies=usd`));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      (await GET(get("ids=zcash&include_last_updated_at=yes"))).status,
+    ).toBe(400);
+  });
+
+  it("gives every spelling of the DAO set one cache key", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    for (const ids of [
+      DAO_IDS.join(","),
+      [...DAO_IDS].reverse().join("%2C"),
+      `${DAO_IDS.map((id) => id.toUpperCase()).join(",")},namada, osmosis`,
+    ]) {
+      expect((await GET(get(`ids=${ids}&vs_currencies=usd`))).status).toBe(200);
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ...DAO_IDS.map((drop) => [
+      `the DAO set without ${drop}`,
+      DAO_IDS.filter((id) => id !== drop).join(","),
+    ]),
+    ["a single DAO coin", "osmosis"],
+    ["two DAO coins", "cosmos,osmosis"],
+    ["the DAO set plus zcash", [...DAO_IDS, "zcash"].join(",")],
+    ["zcash plus a DAO coin", "zcash,namada"],
+    ["the DAO set plus an unknown id", [...DAO_IDS, "bitcoin"].join(",")],
+    ["an unknown id", "bitcoin"],
+    ["an empty list", ","],
+  ])("rejects %s without calling CoinGecko", async (_label, ids) => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    const res = await GET(get(`ids=${ids}&vs_currencies=usd`));
+    expect(res.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps every valid ids/names/vs/flag shape memoised (cycling cannot force misses)", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    const idsValues = [null, "zcash", DAO_IDS.join(",")];
+    const nameValues = [null, ...ALLOWED_COINGECKO_NAMES];
+    const flags = [
+      "include_market_cap",
+      "include_24hr_vol",
+      "include_24hr_change",
+      "include_last_updated_at",
+    ];
+    const shapes: string[] = [];
+    for (const ids of idsValues) {
+      for (const name of nameValues) {
+        if (ids == null && name == null) continue;
+        for (const vs of ["usd", "btc", "usd%2Cbtc"]) {
+          for (let mask = 0; mask < 1 << flags.length; mask++) {
+            const q = new URLSearchParams();
+            if (ids) q.set("ids", ids);
+            if (name) q.set("names", name);
+            flags.forEach((f, i) => mask & (1 << i) && q.set(f, "true"));
+            shapes.push(`${q.toString()}&vs_currencies=${vs}`);
+          }
+        }
+      }
+    }
+    for (let round = 0; round < 2; round++) {
+      for (const q of shapes) expect((await GET(get(q))).status).toBe(200);
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(shapes.length);
+  });
+
   it("treats include_*=false like an absent flag (one cache key)", async () => {
     const fetchMock = mockUpstream();
     const { GET } = await loadRoute();

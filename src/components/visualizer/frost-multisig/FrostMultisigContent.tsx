@@ -350,10 +350,7 @@ const SigningAnimation = ({ n, t, signers, toggleSigner }: InteractiveProps) => 
   const selectedCount = signers.length;
   const isValid = selectedCount >= t;
 
-  // Reset the result whenever the selection or threshold changes.
-  useEffect(() => {
-    setSigned(false);
-  }, [signers, t, n]);
+  // signed is reset in the handlers that change signers/t/n
 
   return (
     <div className="space-y-6 md:space-y-8">

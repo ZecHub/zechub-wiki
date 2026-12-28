@@ -31,8 +31,6 @@ export async function generateMetadata({
 const DESCRIPTIONS: Record<string, string> = {
   "Ecosystem Dashboard":
     "Live ZEC metrics, shielded supply, governance, ZCG grants, YouTube and code activity.",
-  "Protocol Parameters":
-    "Protocol parameters and governance proposals with their current values.",
   "All Visualizers":
     "Interactive lessons and quizzes on Zcash technology and the ecosystem.",
   "Network & Infrastructure":

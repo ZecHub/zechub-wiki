@@ -37,16 +37,16 @@ jest.mock("@/context/LanguageContext", () => ({
   }),
 }));
 
-jest.mock("../Navigation/ZecPrice", () => () => <div data-testid="zec-price" />);
+jest.mock("../Navigation/ZecPrice", () => { const ZecPrice = () => <div data-testid="zec-price" />; ZecPrice.displayName = "ZecPrice"; return ZecPrice; });
 jest.mock("../SearchBar", () => () => null);
 jest.mock("../MyPath/PathEntry", () => ({
   PathEntry: () => <div data-testid="path-entry" />,
 }));
-jest.mock("../ColorThemePicker", () => () => <button type="button">Theme color</button>);
+jest.mock("../ColorThemePicker", () => { const ColorThemePicker = () => <button type="button">Theme color</button>; ColorThemePicker.displayName = "ColorThemePicker"; return ColorThemePicker; });
 jest.mock("../LanguageSwitcher", () => ({
   LanguageSwitcher: () => <button type="button">Language</button>,
 }));
-jest.mock("@/components/UI/DonationBtn", () => () => <a href="/donate">Donate</a>);
+jest.mock("@/components/UI/DonationBtn", () => { const DonationBtn = () => <button type="button">Donate</button>; DonationBtn.displayName = "DonationBtn"; return DonationBtn; });
 
 describe("MobileDrawer keyboard focus transitions (#1358)", () => {
   beforeEach(() => {

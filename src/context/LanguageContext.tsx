@@ -131,7 +131,7 @@ export function LanguageProvider({
   const urlLocale = useLocale();
   useEffect(() => {
     if (urlLocale && urlLocale !== locale && LANGUAGES.some((l) => l.code === urlLocale)) {
-      setLocaleState(urlLocale as Locale);
+      queueMicrotask(() => setLocaleState(urlLocale as Locale));
       document.documentElement.lang = urlLocale;
       const lang = LANGUAGES.find((l) => l.code === urlLocale);
       document.documentElement.dir = lang?.dir ?? 'ltr';

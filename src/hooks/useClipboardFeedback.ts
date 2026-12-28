@@ -26,13 +26,12 @@ export default function useClipboardFeedback(text: string) {
 
   useEffect(() => {
     mounted.current = true;
-    reset();
     return () => {
       mounted.current = false;
       attempt.current += 1;
       clearTimer();
     };
-  }, [text, reset, clearTimer]);
+  }, [text, clearTimer]);
 
   const copy = useCallback(async () => {
     if (!text || inFlight.current) return;

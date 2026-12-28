@@ -20,7 +20,7 @@ function Thumb({ id, className = "" }: { id: string; className?: string }) {
   const [ok, setOk] = useState(true);
   if (!ok) return <span aria-hidden="true" className={`block bg-slate-800 ${className}`} />;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
+     
     <img
       src={`/video-thumbs/${id}.webp`}
       alt=""

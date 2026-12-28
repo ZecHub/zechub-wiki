@@ -33,7 +33,39 @@ async function getNsmData(url: string, signal: AbortSignal): Promise<NsmPoint[] 
   return Array.isArray(data) ? data : null;
 }
 
-export default function NsmChart(props: NsmChartProps) {
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
+          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
+            {label}
+          </p>
+          {payload.map((entry: any, index: number) => (
+            <p
+              key={index}
+              className="text-sm flex items-center gap-2"
+              style={{ color: entry.color }}
+            >
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: entry.color }}
+              />
+              <span className="font-medium">NSM Value Balance:</span>
+              <span className="font-semibold">
+                {entry.value.toLocaleString(undefined, {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 8,
+                })}
+              </span>
+            </p>
+          ))}
+        </div>
+      );
+    }
+    return null;
+  };
+
+export default function NsmChart({ chartRef, ...props }: NsmChartProps) {
   const [loading, setLoading] = useState(false);
   const [processedData, setProcessedData] = useState<NsmPoint[]>([]);
   const fontSize = useResponsiveFontSize();
@@ -68,37 +100,6 @@ export default function NsmChart(props: NsmChartProps) {
     return () => controller.abort();
   }, []);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
-          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
-            {label}
-          </p>
-          {payload.map((entry: any, index: number) => (
-            <p
-              key={index}
-              className="text-sm flex items-center gap-2"
-              style={{ color: entry.color }}
-            >
-              <span
-                className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
-              <span className="font-medium">NSM Value Balance:</span>
-              <span className="font-semibold">
-                {entry.value.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 8,
-                })}
-              </span>
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   const latest = processedData[processedData.length - 1];
   const current = latest?.nsm || 0;
@@ -113,7 +114,7 @@ export default function NsmChart(props: NsmChartProps) {
         {REISSUANCE_HEIGHT.toLocaleString()}.
       </p>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={processedData}>
           <defs>
             <linearGradient id="nsmGradient" x1="0" y1="0" x2="0" y2="1">

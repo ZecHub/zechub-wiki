@@ -20,7 +20,6 @@ For the visual story of how Zcash's privacy has evolved across these upgrades, s
 | [NU6.2](../zcash-tech/nu6-2) | June 3, 2026 | 3,364,600 | 5437f330 | An emergency fix that corrected the Orchard circuit |
 | [Ironwood (NU6.3)](../zcash-tech/ironwood) | July 28, 2026 | 3,428,143 | 37a5165b | The Ironwood pool and a public turnstile that lets anyone audit the supply |
 | [NU7](../zcash-tech/nu7) | November 6, 2026 | 3,543,405 | 77190ad9 | 25-second blocks (ZIP 218), NSM fee recycling (ZIP 235+237), Sprout retirement (ZIP 2003) |
-| [**NU8**](https://zips.z.cash/zip-0280) | December 17, 2026 | 3,685,000 | 42e13092 | Bonsai post-quantum signatures for transparent addresses (ZIP 274), v7 transaction format (ZIP 248), no new deposits into Sapling (ZIP 219) |
 | [NU8](../zcash-tech/nu8) | December 17, 2026 | 3,685,000 | 42e13092 | Post-quantum transparent addresses with Bonsai signatures (ZIP 273+274), no new deposits into Sapling (ZIP 219), v7 transactions (ZIP 248) |
 
 </div>
@@ -41,7 +40,6 @@ For the visual story of how Zcash's privacy has evolved across these upgrades, s
 | [NU6.2](../zcash-tech/nu6-2)<br />An emergency fix that corrected the Orchard circuit | June 3, 2026<br />Block 3,364,600 |
 | [Ironwood (NU6.3)](../zcash-tech/ironwood)<br />The Ironwood pool and a public turnstile that lets anyone audit the supply | July 28, 2026<br />Block 3,428,143 |
 | [NU7](../zcash-tech/nu7)<br />25-second blocks (ZIP 218), NSM fee recycling (ZIP 235+237), Sprout retirement (ZIP 2003) | November 6, 2026<br />Block 3,543,405 |
-| [**NU8**](https://zips.z.cash/zip-0280)<br />Bonsai post-quantum signatures for transparent addresses (ZIP 274), v7 transaction format (ZIP 248), no new deposits into Sapling (ZIP 219) | December 17, 2026<br />Block 3,685,000 |
 | [NU8](../zcash-tech/nu8)<br />Post-quantum transparent addresses with Bonsai signatures (ZIP 273+274), no new deposits into Sapling (ZIP 219), v7 transactions (ZIP 248) | December 17, 2026<br />Block 3,685,000 |
 
 </div>

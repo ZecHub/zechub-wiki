@@ -5,11 +5,6 @@
 // funds become unspendable" and "reissued ... starting ~February 2031" were replaced by the rules the ZIPs state (ZIP 218:
 // no Sprout JoinSplits in blocks; ZIP 2003: version 4 transactions disallowed; ZIP 237: reissuance starts at block 8,939,664).
 // If the page does not have the expected anchors, the original markdown is returned untouched.
-const ROW_ANCHOR =
-  "| [NU7](../zcash-tech/nu7) | November 6, 2026 | 3,543,405 | 77190ad9 | 25-second blocks (ZIP 218), NSM fee recycling (ZIP 235+237), Sprout retirement (ZIP 2003) |";
-const ROW_NEW =
-  ROW_ANCHOR + "\n" +
-  "| [**NU8**](https://zips.z.cash/zip-0280) | December 17, 2026 | 3,685,000 | 42e13092 | Bonsai post-quantum signatures for transparent addresses (ZIP 274), v7 transaction format (ZIP 248), no new deposits into Sapling (ZIP 219) |";
 
 const HOW = [
   "## How a network upgrade works",
@@ -85,8 +80,8 @@ export function rewriteNetworkUpgradesGuide(original: string): string {
   if (!/^# Zcash Network Upgrades\s*$/im.test(original)) return original;
   const a = original.indexOf("### NU7 status");
   const b = original.indexOf("See the [Evolution of Privacy]");
-  if (a < 0 || b < a || !original.includes(ROW_ANCHOR)) return original;
-  let text = original.replace(ROW_ANCHOR, ROW_NEW);
+  if (a < 0 || b < a) return original;
+  let text = original;
   const i = text.indexOf("### NU7 status");
   const j = text.indexOf("See the [Evolution of Privacy]");
   text = text.slice(0, i) + HOW + NU7 + NU8 + text.slice(j);

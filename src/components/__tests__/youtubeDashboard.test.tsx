@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import Dashboard from "../Charts";
+import { resetYouTubeDashboardData } from "@/lib/youtubeDashboardData";
 
 // Only the YouTube tab is under test; stub the other dashboards and the
 // locale-aware navigation helpers.
@@ -46,15 +47,27 @@ const barWidth = (title: string) => {
   return bar.style.width;
 };
 
+const serveVideos = async (input: unknown) => {
+  const videos = String(input).includes("ByDate") ? latest : byViews;
+  return {
+    ok: true,
+    status: 200,
+    json: async () => ({ channelIcon: "", videos }),
+  };
+};
+
+const youtubeFetches = () =>
+  (global.fetch as jest.Mock).mock.calls.filter(([input]) =>
+    String(input).startsWith("/data/youtube/"),
+  ).length;
+
 describe("YouTube dashboard view bars", () => {
   const originalFetch = global.fetch;
 
   beforeEach(() => {
+    resetYouTubeDashboardData();
     window.history.pushState({}, "", "/dashboard?tab=youtube");
-    global.fetch = jest.fn(async (input) => {
-      const videos = String(input).includes("ByDate") ? latest : byViews;
-      return { json: async () => ({ channelIcon: "", videos }) };
-    }) as jest.Mock;
+    global.fetch = jest.fn(serveVideos) as jest.Mock;
   });
 
   afterEach(() => {
@@ -86,5 +99,69 @@ describe("YouTube dashboard view bars", () => {
 
     expect(barWidth(latest[2].title)).toBe("100%");
     expect(barWidth(latest[1].title)).toBe(`${(100 / 543) * 100}%`);
+  });
+});
+
+describe("YouTube dashboard loading", () => {
+  const originalFetch = global.fetch;
+  const originalConsoleError = console.error;
+
+  beforeEach(() => {
+    resetYouTubeDashboardData();
+    window.history.pushState({}, "", "/dashboard?tab=youtube");
+    global.fetch = jest.fn(serveVideos) as jest.Mock;
+    console.error = jest.fn();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    console.error = originalConsoleError;
+    window.history.pushState({}, "", "/");
+  });
+
+  it("shows an error with Try again when the video files fail to load", async () => {
+    (global.fetch as jest.Mock).mockImplementation(async () => ({
+      ok: false,
+      status: 404,
+      json: async () => {
+        throw new SyntaxError("Unexpected token '<'");
+      },
+    }));
+
+    render(<Dashboard zipsData={{} as any} />);
+
+    expect(
+      await screen.findByRole("alert", {}, { timeout: 3000 }),
+    ).toHaveTextContent("Couldn't load the videos for ZecHub.");
+    expect(
+      screen.queryByText("Top 15 Videos by Views"),
+    ).not.toBeInTheDocument();
+
+    (global.fetch as jest.Mock).mockImplementation(serveVideos);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(
+      await screen.findByText("Top 15 Videos by Views"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("does not download the video files again when you come back to the tab", async () => {
+    render(<Dashboard zipsData={{} as any} />);
+
+    await screen.findByText("Top 15 Videos by Views", {}, { timeout: 3000 });
+    expect(youtubeFetches()).toBe(10);
+
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "ZecHub Dashboard" })[0],
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "YouTube Dashboard" })[0],
+    );
+
+    expect(
+      await screen.findByText("Top 15 Videos by Views"),
+    ).toBeInTheDocument();
+    expect(youtubeFetches()).toBe(10);
   });
 });

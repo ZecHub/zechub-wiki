@@ -1,5 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
 import FilterToggle from "@/components/FilterToggle";
@@ -9,14 +11,22 @@ import {
   NETWORK_UPGRADE_CATEGORY,
   getNetworkUpgradeFilterValues,
   walletSupportsNetworkUpgrade,
+  type WalletFilterCategory,
   type WalletNetworkUpgrade,
 } from "@/lib/walletFilterInfo";
+import {
+  canonicalizeWalletFilterValue,
+  compareWalletFilterValues,
+  getWalletFilterCategoryOrder,
+  getWalletFilterRegistryEntry,
+} from "@/lib/walletFilterRegistry";
 import {
   buildWalletFilterSearch,
   parseWalletFilters,
   toWalletFilterToken,
   type WalletFilterValueResolver,
 } from "@/lib/walletFilterUrl";
+import type { WalletFilterGroups } from "@/components/FilterToggle";
 
 interface Wallet {
   title: string;
@@ -54,21 +64,21 @@ const sourceStatus = (w: Wallet) => {
 
 const isBeta = (w: Wallet) => w.stage?.trim().toLowerCase() === "beta";
 
-// NU7 compatibility sorting order.
-const NU7_ORDER = [
+// NU8 compatibility breaks rating ties; older upgrades do not affect rank.
+const NU8_ORDER = [
   "compatible",
   "compatible for transparent zec",
   "in progress",
   "not ready",
   "not verified",
 ];
-const nu7Index = (value?: string) => {
-  const i = NU7_ORDER.indexOf(value?.trim().toLowerCase() ?? "");
-  return i === -1 ? NU7_ORDER.length : i;
+const nu8Rank = (w: Wallet) => {
+  const status = w.networkUpgrades
+    ?.find((upgrade) => upgrade.version.trim().toUpperCase() === "NU8")
+    ?.status.trim().toLowerCase();
+  const i = NU8_ORDER.indexOf(status === "ready" ? "compatible" : status ?? "");
+  return i === -1 ? NU8_ORDER.length : i;
 };
-const walletNu7Status = (w: Wallet) =>
-  w.nu7 ?? w.networkUpgrades?.find((upgrade) => upgrade.version === "NU7")?.status;
-const nu7Rank = (w: Wallet) => nu7Index(walletNu7Status(w));
 
 const splitFilterKey = (filter: string): [string, string] => {
   const separator = filter.indexOf(":");
@@ -77,44 +87,103 @@ const splitFilterKey = (filter: string): [string, string] => {
     : [filter.slice(0, separator), filter.slice(separator + 1)];
 };
 
-const buildWalletFilterOptions = (allWallets: Wallet[]) => {
+const addCanonicalFilterValue = (
+  values: Set<string>,
+  category: WalletFilterCategory,
+  value: string | undefined,
+) => {
+  const trimmed = value?.trim();
+  if (!trimmed) return;
+  const entry = getWalletFilterRegistryEntry(category, trimmed);
+  if (!entry) return;
+  values.add(entry.label);
+};
+
+const sortFilterValues = (
+  values: Set<string>,
+  category: WalletFilterCategory,
+) =>
+  new Set(
+    Array.from(values).sort((left, right) =>
+      compareWalletFilterValues(category, left, right),
+    ),
+  );
+
+const canonicalFilterValues = (
+  category: WalletFilterCategory,
+  values: string[] | undefined,
+) => [
+  ...new Set(
+    (values ?? [])
+      .map((value) => {
+        const trimmed = value.trim();
+        return getWalletFilterRegistryEntry(category, trimmed)?.label ?? trimmed;
+      })
+      .filter(Boolean),
+  ),
+];
+
+const buildWalletFilterOptions = (allWallets: Wallet[]): WalletFilterGroups => {
   const activeWallets = allWallets.filter((wallet) => !isDeprecated(wallet));
-  const devicesSet = new Set<string>();
-  const operatingSystemSet = new Set<string>();
-  const poolsSet = new Set<string>();
-  const walletSupportSet = new Set<string>();
-  const featuresSet = new Set<string>();
-  const stageSet = new Set<string>();
-  const nymMixnetSet = new Set<string>();
+  const valuesByCategory = Object.fromEntries(
+    getWalletFilterCategoryOrder().map((category) => [
+      category,
+      new Set<string>(),
+    ]),
+  ) as Record<WalletFilterCategory, Set<string>>;
 
   activeWallets.forEach((wallet) => {
-    wallet.devices.forEach((device) => devicesSet.add(device.trim()));
-    wallet.operatingSystem?.forEach((os) => operatingSystemSet.add(os.trim()));
-    wallet.pools.forEach((pool) => poolsSet.add(pool.trim()));
-    wallet.walletSupport?.forEach((support) =>
-      walletSupportSet.add(support.trim()),
+    wallet.devices.forEach((device) =>
+      addCanonicalFilterValue(valuesByCategory.Devices, "Devices", device),
     );
-    wallet.features.forEach((feature) => featuresSet.add(feature.trim()));
-    if (wallet.stage) stageSet.add(wallet.stage.trim());
-    if (wallet.nymMixnet) nymMixnetSet.add(wallet.nymMixnet.trim());
+    wallet.operatingSystem?.forEach((os) =>
+      addCanonicalFilterValue(
+        valuesByCategory["Operating System"],
+        "Operating System",
+        os,
+      ),
+    );
+    wallet.pools.forEach((pool) =>
+      addCanonicalFilterValue(valuesByCategory.Pools, "Pools", pool),
+    );
+    wallet.walletSupport?.forEach((support) =>
+      addCanonicalFilterValue(
+        valuesByCategory["Wallet Support"],
+        "Wallet Support",
+        support,
+      ),
+    );
+    wallet.features.forEach((feature) =>
+      addCanonicalFilterValue(
+        valuesByCategory.Features,
+        "Features",
+        baseFeatureName(feature),
+      ),
+    );
+    addCanonicalFilterValue(valuesByCategory.Stage, "Stage", wallet.stage);
+    addCanonicalFilterValue(
+      valuesByCategory["Nym Mixnet"],
+      "Nym Mixnet",
+      wallet.nymMixnet,
+    );
   });
 
-  const sorted = (values: Set<string>) =>
-    new Set(Array.from(values).sort((a, b) => a.localeCompare(b)));
-
-  return {
-    Devices: sorted(devicesSet),
-    "Operating System": sorted(operatingSystemSet),
-    Pools: sorted(poolsSet),
-    "Wallet Support": sorted(walletSupportSet),
-    Features: sorted(featuresSet),
-    Stage: sorted(stageSet),
-    "Nym Mixnet": sorted(nymMixnetSet),
-    Source: new Set(["Open Source", "Closed Source"]),
-    [NETWORK_UPGRADE_CATEGORY]: new Set(
-      getNetworkUpgradeFilterValues(activeWallets),
+  ["Open Source", "Closed Source"].forEach((source) =>
+    addCanonicalFilterValue(valuesByCategory.Source, "Source", source),
+  );
+  getNetworkUpgradeFilterValues(activeWallets).forEach((version) =>
+    addCanonicalFilterValue(
+      valuesByCategory[NETWORK_UPGRADE_CATEGORY],
+      NETWORK_UPGRADE_CATEGORY,
+      version,
     ),
-  };
+  );
+
+  const filters: WalletFilterGroups = {};
+  for (const category of getWalletFilterCategoryOrder()) {
+    filters[category] = sortFilterValues(valuesByCategory[category], category);
+  }
+  return filters;
 };
 
 interface Props {
@@ -136,13 +205,18 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       const options = filters[category];
       if (!options) return undefined;
 
+      const canonical = canonicalizeWalletFilterValue(category, value);
+      if (options.has(canonical)) return canonical;
+
       const needle = value.toLowerCase();
       const token = toWalletFilterToken(value).toLowerCase();
+      const canonicalToken = toWalletFilterToken(canonical).toLowerCase();
 
       return [...options].find(
         (option) =>
           option.toLowerCase() === needle ||
-          toWalletFilterToken(option).toLowerCase() === token,
+          toWalletFilterToken(option).toLowerCase() === token ||
+          toWalletFilterToken(option).toLowerCase() === canonicalToken,
       );
     },
     [filters],
@@ -152,11 +226,14 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     if (urlFiltersAppliedRef.current) return;
     urlFiltersAppliedRef.current = true;
 
+    // Read the URL after mount, not in a useState initializer: the server has no
+    // location.search, so reading it during render would break hydration.
     const initialFilters = parseWalletFilters(
       window.location.search,
       resolveFilterValue,
     );
     if (initialFilters.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveFilters((prev) =>
         Array.from(new Set([...prev, ...initialFilters])),
       );
@@ -196,6 +273,9 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     (t?.wallets?.activeCount ?? "{count} active").replace("{count}", String(count));
   const closeLabel = t?.wallets?.close ?? "Close";
   const clearAllLabel = t?.wallets?.clearAll ?? "Clear all";
+  const readViewLabel = t?.wallets?.readView ?? "Read view";
+  const noResultsLabel = t?.wallets?.noResults ?? "No wallets match these filters.";
+  const noResultsHint = t?.wallets?.noResultsHint ?? "Try removing a filter or clearing all to see more wallets.";
   const savedReviewMsg = t?.wallets?.savedReview ?? "We saved your review!";
   const errorGettingLikesMsgPrefix =
     t?.wallets?.errorGettingLikes ?? "Error getting likes:";
@@ -278,7 +358,7 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     };
 
     fetchLikes();
-  }, [allWallets]);
+  }, [allWallets, errorGettingLikesMsgPrefix]);
 
   function toggleFilter(filterCategory: string, filterValue: string) {
     const filterKey = `${filterCategory}:${filterValue}`;
@@ -331,18 +411,52 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
     }
   };
 
+  const matchesFilterValue = (
+    category: WalletFilterCategory,
+    walletValue: string | undefined,
+    filterValue: string,
+  ) => {
+    if (walletValue === undefined) return false;
+
+    const registryValue =
+      category === "Features" ? baseFeatureName(walletValue) : walletValue;
+    return (
+      getWalletFilterRegistryEntry(category, registryValue)?.label === filterValue
+    );
+  };
+
+  const matchesFilterList = (
+    category: WalletFilterCategory,
+    walletValues: string[] | undefined,
+    filterValue: string,
+  ) =>
+    walletValues?.some((walletValue) =>
+      matchesFilterValue(category, walletValue, filterValue),
+    ) ?? false;
+
   const matchesFilters = (wallet: Wallet) =>
     activeFilters.every((filter) => {
       const [category, value] = splitFilterKey(filter);
-      if (category === "Devices") return wallet.devices.includes(value);
-      if (category === "Operating System") return wallet.operatingSystem?.includes(value) ?? false;
-      if (category === "Pools") return wallet.pools.includes(value);
-      if (category === "Wallet Support") return wallet.walletSupport?.includes(value) ?? false;
+      if (category === "Devices")
+        return matchesFilterList("Devices", wallet.devices, value);
+      if (category === "Operating System")
+        return matchesFilterList(
+          "Operating System",
+          wallet.operatingSystem,
+          value,
+        );
+      if (category === "Pools")
+        return matchesFilterList("Pools", wallet.pools, value);
+      if (category === "Wallet Support")
+        return matchesFilterList("Wallet Support", wallet.walletSupport, value);
       if (category === "Features")
-        return wallet.features.some((f) => baseFeatureName(f) === value);
-      if (category === "Stage") return wallet.stage === value;
-      if (category === "Nym Mixnet") return wallet.nymMixnet === value;
-      if (category === "Source") return sourceStatus(wallet) === value;
+        return matchesFilterList("Features", wallet.features, value);
+      if (category === "Stage")
+        return matchesFilterValue("Stage", wallet.stage, value);
+      if (category === "Nym Mixnet")
+        return matchesFilterValue("Nym Mixnet", wallet.nymMixnet, value);
+      if (category === "Source")
+        return matchesFilterValue("Source", sourceStatus(wallet), value);
       if (category === NETWORK_UPGRADE_CATEGORY)
         return walletSupportsNetworkUpgrade(wallet, value);
       return true;
@@ -352,12 +466,12 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
   // lists deprecated wallets that don't match; the section hides when none do.
   const filteredDeprecated = deprecatedWallets.filter(matchesFilters);
 
-  // NU7-compatible wallets first, then In Progress, Not Ready and Not verified;
-  // the rating orders wallets within each group.
+  // Community rating first, then NU8 compatibility and a stable name tie-break.
   const sortedWallets = [...filteredWallets].sort(
     (a, b) =>
-      nu7Rank(a) - nu7Rank(b) ||
-      (likes[b.title] ?? 0) - (likes[a.title] ?? 0),
+      (likes[b.title] ?? 0) - (likes[a.title] ?? 0) ||
+      nu8Rank(a) - nu8Rank(b) ||
+      a.title.localeCompare(b.title),
   );
 
   const productionWallets = sortedWallets.filter((wallet) => !isBeta(wallet));
@@ -370,9 +484,18 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
       link={wallet.url}
       logo={wallet.imageUrl}
       tags={[
-        { category: "Devices", values: wallet.devices },
-        { category: "Pools", values: wallet.pools },
-        { category: "Features", values: wallet.features },
+        {
+          category: "Devices",
+          values: canonicalFilterValues("Devices", wallet.devices),
+        },
+        {
+          category: "Pools",
+          values: canonicalFilterValues("Pools", wallet.pools),
+        },
+        {
+          category: "Features",
+          values: canonicalFilterValues("Features", wallet.features),
+        },
       ]}
       likes={likes[wallet.title] || 0}
       syncSpeed={wallet.syncSpeed}
@@ -509,11 +632,31 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
 
           {/* Results - 3-column grid + correct tags format */}
           <section className="wl-results">
-            <div className="wl-results-meta">
-              <span className="wl-results-count">
+            <div className="wl-results-meta wl-results-toolbar">
+              <span className="wl-results-count" aria-live="polite">
                 {walletCountLabel(sortedWallets.length)}
               </span>
+              <Link href="/using-zcash/wallets" className="wl-btn-read">
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                {readViewLabel}
+              </Link>
             </div>
+
+            {sortedWallets.length === 0 && filteredDeprecated.length === 0 && (
+              <div className="wl-empty">
+                <p className="text-base font-medium text-slate-700 dark:text-slate-200">{noResultsLabel}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{noResultsHint}</p>
+                {activeFilters.length > 0 && (
+                  <button
+                    type="button"
+                    className="wl-btn mt-4"
+                    onClick={() => setActiveFilters([])}
+                  >
+                    {clearAllLabel}
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="wl-wallet-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {productionWallets.map((wallet) => renderWalletCard(wallet))}

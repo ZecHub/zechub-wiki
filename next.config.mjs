@@ -111,6 +111,19 @@ const nextConfig = {
         destination: "/:locale/zero-to-zero-knowledge/:path*",
         permanent: true,
       },
+      {
+        // The Namada governance page read public/data/namada/, which moved to
+        // ZecHub/Namada in Oct 2025, so it only showed HTTP 404 errors. Namada
+        // data lives on the Namada site.
+        source: "/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
+      {
+        source: "/:locale/protocol-parameters",
+        destination: "https://namada.zechub.wiki",
+        permanent: false,
+      },
     ];
   },
   async rewrites() {
@@ -212,9 +225,21 @@ const nextConfig = {
     ];
   },
 
+  // Import CSV data as raw text in both bundlers.
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.csv$/,
+      type: "asset/source",
+    });
+    return config;
+  },
+
   // Force correct project root (avoids picking parent package-lock.json)
   turbopack: {
     root: __dirname,
+    rules: {
+      "*.csv": { type: "text" },
+    },
   },
 };
 

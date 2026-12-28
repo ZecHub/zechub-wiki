@@ -2,7 +2,11 @@ import { TextDecoder, TextEncoder } from "util";
 import {
   MAX_MEMO_BYTES,
   MAX_ZEC_SUPPLY,
+  SAPLING_CLOSED_NOTE,
+  SPROUT_CLOSED_NOTE,
   buildZip321Uri,
+  closedPoolNote,
+  closedPoolOf,
   decodeZip321Memo,
   encodeZip321Memo,
   formatZecAmount,
@@ -118,6 +122,8 @@ describe("ZIP-321 Address Types & Memo Restrictions", () => {
   it("distinguishes transparent and shielded addresses", () => {
     expect(isTransparentAddress(transparentT1)).toBe(true);
     expect(isTransparentAddress(transparentT3)).toBe(true);
+    // Testnet P2SH ("t2") is transparent too, so it cannot carry a memo.
+    expect(isTransparentAddress("t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw")).toBe(true);
     expect(isTransparentAddress("tex1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq54stdn")).toBe(true);
     expect(isTransparentAddress(shieldedSapling)).toBe(false);
     expect(isTransparentAddress(shieldedUnified)).toBe(false);
@@ -428,5 +434,51 @@ describe("ZIP-321 recipient addresses pasted with surrounding whitespace", () =>
     expect(buildZip321Uri([{ address: ` ${first}` }, { address: `${second} ` }])).toBe(
       `zcash:?address=${first}&address.1=${second}`,
     );
+  });
+});
+
+describe("closedPoolOf / closedPoolNote (NU8 closed Sapling, Canopy closed Sprout)", () => {
+  const sapling =
+    "zs1znewaqucqpc372x6ajmfnmkmxsafnc3fuxmg6g5kq3mkvkv8ufx9hgx9vgcrqncqm3umz56a7pd";
+  const saplingTestnet =
+    "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez";
+  const sprout =
+    "zcU1Cd6zYyZCd2VJF8yKgmzjxdiiU1rgTTjEwoN1CGUWCziPkUTXUjXmX7TMqdMNsTfuiGN1jQoVN4kGxUR4sAPN4XZ7pxb";
+  const unified =
+    "u1p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29g9mptfsq6f77q7c4v7p2p0n8x9f36h4j";
+
+  it("flags Sapling-only addresses on every network, trimmed or not", () => {
+    expect(closedPoolOf(sapling)).toBe("sapling");
+    expect(closedPoolOf(`  ${sapling}\n`)).toBe("sapling");
+    expect(closedPoolOf(saplingTestnet)).toBe("sapling");
+    expect(closedPoolOf("zregtestsapling1qqqq")).toBe("sapling");
+    expect(closedPoolNote(sapling)).toBe(SAPLING_CLOSED_NOTE);
+  });
+
+  it("flags 95-character Sprout addresses", () => {
+    expect(closedPoolOf(sprout)).toBe("sprout");
+    expect(closedPoolOf(`zt${sprout.slice(2)}`)).toBe("sprout");
+    expect(closedPoolNote(sprout)).toBe(SPROUT_CLOSED_NOTE);
+  });
+
+  it("leaves Unified, transparent, TEX and malformed input alone", () => {
+    for (const a of [
+      unified,
+      "utest1abc",
+      "t1VpMigELggqi6TBghQNehqspAcBBDYvRQC",
+      "tex1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq54stdn",
+      "zcash",
+      "zc",
+      `${sprout}x`,
+      "",
+    ]) {
+      expect(closedPoolOf(a)).toBeNull();
+      expect(closedPoolNote(a)).toBeNull();
+    }
+  });
+
+  it("uses no em dashes in the notes", () => {
+    expect(SAPLING_CLOSED_NOTE).not.toMatch(/\u2014/);
+    expect(SPROUT_CLOSED_NOTE).not.toMatch(/\u2014/);
   });
 });

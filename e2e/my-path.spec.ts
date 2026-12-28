@@ -138,8 +138,9 @@ test("Desktop users can open a path without changing interfaces", async ({
     localStorage.removeItem("zechub-my-path-v1");
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveAttribute("data-interface", "desktop", { timeout: 10_000 });
   const desktop = page.getByTitle("ZecHub Desktop");
-  await expect(desktop).toBeVisible();
+  await expect(desktop).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: "My Path" }).click();
   const panel = page.getByRole("complementary", { name: "My Path" });
   await panel

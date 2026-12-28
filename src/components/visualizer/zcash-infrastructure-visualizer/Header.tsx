@@ -1,10 +1,18 @@
 "use client";
 
 import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
 export const Header: React.FC = () => {
+  const [sparks] = useState(() =>
+    Array.from({ length: 10 }, () => ({
+      x: Math.random() * 100 + "%",
+      duration: Math.random() * 3 + 2,
+      delay: Math.random() * 5,
+    }))
+  );
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}
@@ -13,12 +21,12 @@ export const Header: React.FC = () => {
     >
       {/* Reduced particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(10)].map((_, i) => (
+        {sparks.map((sp, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-yellow-400/30 rounded-full"
             initial={{
-              x: Math.random() * 100 + "%",
+              x: sp.x,
               y: -10,
               opacity: 0,
             }}
@@ -27,9 +35,9 @@ export const Header: React.FC = () => {
               opacity: [0, 1, 0],
             }}
             transition={{
-              duration: Math.random() * 3 + 2,
+              duration: sp.duration,
               repeat: Infinity,
-              delay: Math.random() * 5,
+              delay: sp.delay,
               ease: "linear",
             }}
           />

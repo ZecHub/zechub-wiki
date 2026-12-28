@@ -7,6 +7,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import TransactionsSummaryChart from "../Charts/Zcash/TransactionSummaryChart";
+import { blockHeightToWeek } from "@/lib/chart/helpers";
 
 // JSDOM has no layout measurements; give the real chart a fixed viewport.
 jest.mock("recharts", () => ({
@@ -114,4 +115,68 @@ describe("Transactions Summary height range", () => {
       expect(screen.getByText("#16128")).toBeInTheDocument();
     },
   );
+});
+
+// NU7 (ZIP 259) activated at 3,543,405 and cut the target block spacing from
+// 75 s to 25 s (ZIP 218): a week is 8,064 blocks before and 24,192 after.
+describe("blockHeightToWeek", () => {
+  it("counts 8,064-block weeks before NU7", () => {
+    expect(blockHeightToWeek(8_063)).toBe(0);
+    expect(blockHeightToWeek(8_064)).toBe(1);
+    expect(blockHeightToWeek(3_540_096)).toBe(439);
+    expect(blockHeightToWeek(3_540_096 - 1)).toBe(438);
+  });
+
+  it("counts 24,192-block weeks after NU7", () => {
+    const start = 3_557_670; // first week boundary after NU7
+    expect(blockHeightToWeek(start)).toBe(440);
+    expect(blockHeightToWeek(start + 24_191)).toBe(440);
+    expect(blockHeightToWeek(start + 24_192)).toBe(441);
+    expect(blockHeightToWeek(start + 10 * 24_192)).toBe(450);
+  });
+
+  it("gives the week that straddles NU7 a full week of target time", () => {
+    // 3,309 blocks at 75 s + 14,265 blocks at 25 s = 604,800 s.
+    expect(blockHeightToWeek(3_543_404)).toBe(439);
+    expect(blockHeightToWeek(3_543_405)).toBe(439);
+    expect(blockHeightToWeek(3_557_669)).toBe(439);
+    expect(blockHeightToWeek(3_557_670)).toBe(440);
+  });
+});
+
+describe("Transactions Summary bars around NU7", () => {
+  const originalFetch = global.fetch;
+  // One sample every 1,152 blocks, like transaction_summary.json.
+  const rows = Array.from({ length: 67 }, (_, i) =>
+    sample(3_532_032 + i * 1_152, 100),
+  );
+
+  beforeEach(() => {
+    global.fetch = jest.fn(async () => ({
+      ok: true,
+      json: async () => rows,
+    })) as jest.Mock;
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  it("plots one bar per week of target block time", async () => {
+    const { container } = await renderChart();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Cumulative/ }));
+    await screen.findByText("#3608064");
+
+    const plotted = [
+      ...container.querySelectorAll(".recharts-xAxis-tick-labels tspan"),
+    ].map((el) => el.textContent);
+    expect(plotted).toEqual([
+      "#3532032",
+      "#3540096", // last week before NU7
+      "#3558528", // week straddling NU7 (3,543,405)
+      "#3582720", // 24,192 blocks later
+      "#3606912",
+      "#3608064", // latest sample
+    ]);
+  });
 });

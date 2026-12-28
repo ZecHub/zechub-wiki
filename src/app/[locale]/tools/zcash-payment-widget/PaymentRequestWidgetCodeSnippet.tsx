@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+ 
 import { useEffect, useRef, useState } from "react";
 import { config } from "./config";
 interface Config {

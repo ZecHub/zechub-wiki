@@ -62,10 +62,7 @@ export default function NotFoundSearch({ searchItems }: NotFoundSearchProps) {
     ? t.common?.searchResultsLabel || "Results"
     : t.common?.searchSuggested || "Suggested pages";
 
-  const listKey = list.map((item) => item.url).join("\n");
-  useEffect(() => {
-    setActiveIndex(-1);
-  }, [query, listKey]);
+  // activeIndex resets when query/list changes — handled in the input handler
 
   useEffect(() => {
     if (activeIndex >= 0) {

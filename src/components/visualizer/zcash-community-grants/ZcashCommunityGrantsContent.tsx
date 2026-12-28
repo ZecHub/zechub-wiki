@@ -111,10 +111,7 @@ export const ZcashCommunityGrantsContent = ({
 
   // Auto-advance slides when playing
   useEffect(() => {
-    if (!isPlaying) {
-      setProgress(0);
-      return;
-    }
+    if (!isPlaying) return;
 
     const duration = 10000;
     const interval = 50;
@@ -137,15 +134,12 @@ export const ZcashCommunityGrantsContent = ({
   useEffect(() => {
     if (progress >= 100 && isPlaying) {
       const timer = setTimeout(() => {
-        onSlideChange(currentSlide + 1);
+        setProgress(0); onSlideChange(currentSlide + 1);
       }, 0);
       return () => clearTimeout(timer);
     }
   }, [progress, isPlaying, currentSlide, onSlideChange]);
 
-  useEffect(() => {
-    setProgress(0);
-  }, [currentSlide]);
 
   return (
     <div className="max-w-5xl mx-auto px-4">
@@ -168,7 +162,7 @@ export const ZcashCommunityGrantsContent = ({
         {slides.map((_, index) => (
           <button
             key={index}
-            onClick={() => onSlideChange(index)}
+            onClick={() => { setProgress(0); onSlideChange(index); }}
             className="relative"
           >
             <div

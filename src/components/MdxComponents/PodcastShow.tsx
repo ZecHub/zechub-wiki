@@ -13,7 +13,7 @@ export default function PodcastShow(props: Record<string, unknown>) {
     <section className="not-prose my-10">
       <div className="flex items-center gap-3">
         {logo ? (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img src={logo} alt="" width={44} height={44} loading="lazy" className="m-0 h-11 w-11 shrink-0 rounded-xl bg-white object-cover ring-1 ring-slate-200 dark:ring-white/20" />
         ) : (
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand dark:text-brand-soft">

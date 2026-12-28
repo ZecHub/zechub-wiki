@@ -23,6 +23,7 @@ import { ORG_ID, jsonLdScript } from "@/lib/helpers";
 import { getMenuTitlesCached } from "@/lib/authAndFetch";
 import { searcher } from "@/constants/searcher";
 import { buildSearchIndex } from "@/lib/searchIndex";
+import { ChristmasBackground } from "@/components/Christmas/ChristmasBackground";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 // Headings use JetBrains Mono (same choice as the Nym docs); body stays Inter.
@@ -114,13 +115,13 @@ export default async function RootLayout({
 
   // Preload the locale dictionary on the server so the UI chrome renders in the
   // correct language during SSR (no English flash before client hydration).
-  const [initialDictionary, englishTitles, localizedTitles] = await Promise.all([
-    getDictionary(locale),
-    getMenuTitlesCached("en"),
-    locale === "en"
-      ? Promise.resolve({})
-      : getMenuTitlesCached(locale),
-  ]);
+  const [initialDictionary, englishTitles, localizedTitles] = await Promise.all(
+    [
+      getDictionary(locale),
+      getMenuTitlesCached("en"),
+      locale === "en" ? Promise.resolve({}) : getMenuTitlesCached(locale),
+    ],
+  );
 
   const searchItems = buildSearchIndex({
     englishTitles,
@@ -129,7 +130,12 @@ export default async function RootLayout({
   });
 
   return (
-    <html lang={locale} dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* Manual RSS link as backup for better feed detection (Brave, Feedly, etc.) */}
         <link
@@ -146,7 +152,9 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd) }}
         />
       </head>
-      <body className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} bg-page dark:bg-surface dark:text-white`}>
+      <body
+        className={`px-0 ${inter.className} ${inter.variable} ${headingFont.variable} ${readerFont.variable} bg-page dark:bg-surface dark:text-white`}
+      >
         <ColorThemeInit />
         <InterfaceInit />
         {/* First focusable element on the page, so keyboard and screen-reader
@@ -154,7 +162,9 @@ export default async function RootLayout({
             here rather than inside the providers so nothing precedes it in the
             tab order. */}
         <SkipToContent
-          label={(initialDictionary as Record<string, any>)?.common?.skipToContent}
+          label={
+            (initialDictionary as Record<string, any>)?.common?.skipToContent
+          }
         />
         <NextIntlClientProvider>
           <ThemeProvider
@@ -169,6 +179,7 @@ export default async function RootLayout({
             enableColorScheme={true}
           >
             <AuroraBackground />
+            <ChristmasBackground intensity="medium" footerMode="stop" />
             <LanguageProvider
               initialLocale={locale}
               initialDictionary={initialDictionary}

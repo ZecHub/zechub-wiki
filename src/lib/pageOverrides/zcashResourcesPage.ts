@@ -54,7 +54,7 @@ const GROUPS: Array<{ title: string; intro: string; items: Res[] }> = [
       [
         "Zcash GitHub",
         "https://github.com/zcash/zcash",
-        "Got coding chops and want to dive deeper into the technical side of Zcash? The Zcash GitHub Repo is the repository for zcashd, the first Zcash node implementation. zcashd reached its automatic end-of-support halt on 18 July 2026 and is no longer maintained, and the download page this entry used to link to is no longer served. The maintained stack is [Zebra](https://github.com/ZcashFoundation/zebra) for the node and [Zallet](https://github.com/zcash/zallet) for the wallet. See the [zcashd to Zebra and Zallet migration guide](/guides/migration-guide-zcashd-to-zebrad-zallet)",
+        "Got coding chops and want to dive deeper into the technical side of Zcash? The Zcash GitHub Repo is the repository for zcashd, the first Zcash node implementation. zcashd reached its automatic end-of-support halt on 18 July 2026 and is no longer maintained, and the download page this entry used to link to is no longer served. The maintained stack is [Zebra](https://github.com/ZcashFoundation/zebra) for the node and [Zallet](https://github.com/zcash/zallet) for the wallet. See the [zcashd to Zebra and Zallet migration guide](/guides/migration-guide-zcashd-to-zebrad-zallet). [Zakura](https://github.com/zakura-core/zakura), a full node forked from Zebra, is another node option and has a zcashd compatibility mode",
       ],
       [
         "Zcash Foundation GitHub",

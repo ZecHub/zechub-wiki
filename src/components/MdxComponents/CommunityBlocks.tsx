@@ -222,7 +222,7 @@ export function OrgCard(props: Record<string, unknown> & { children?: React.Reac
       <div className="flex items-center gap-3">
         {props.logo ? (
           <span className="flex h-14 w-14 shrink-0 items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img
               src={String(props.logo)}
               alt=""
@@ -232,7 +232,7 @@ export function OrgCard(props: Record<string, unknown> & { children?: React.Reac
               className={`m-0 h-14 w-14 object-contain ${props.logoDark ? "dark:hidden" : ""}`}
             />
             {props.logoDark ? (
-              // eslint-disable-next-line @next/next/no-img-element
+               
               <img src={String(props.logoDark)} alt="" width={56} height={56} loading="lazy" className="m-0 hidden h-14 w-14 object-contain dark:block" />
             ) : null}
           </span>

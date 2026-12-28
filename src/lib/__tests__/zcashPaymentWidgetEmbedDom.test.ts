@@ -72,7 +72,7 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
 
 beforeAll(() => {
   const source = fs.readFileSync(EMBED_SCRIPT_PATH, "utf8");
-  // eslint-disable-next-line no-new-func
+   
   new Function(source)();
 });
 

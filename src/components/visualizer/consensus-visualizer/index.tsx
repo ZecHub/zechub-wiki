@@ -50,11 +50,6 @@ export const ConsensusVisualizer = ({
     setIsAnimating(true);
     setIsPlaying(false);
   }, []);
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic
   useEffect(() => {

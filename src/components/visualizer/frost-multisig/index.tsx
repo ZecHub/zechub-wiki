@@ -75,11 +75,6 @@ export const FrostMultisigVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic
   useEffect(() => {

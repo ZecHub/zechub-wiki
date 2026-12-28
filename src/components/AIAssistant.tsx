@@ -332,7 +332,7 @@ export default function AIAssistantPanel({
     } finally {
       if (isCurrentRequest()) setIsLoading(false);
     }
-  }, [autoResize, input, isLoading, messages]);
+  }, [autoResize, input, isLoading, messages, onAssistantReply, s.messageTooLong, s.serverError, s.somethingWrong, s.unknownError]);
 
   useEffect(() => {
     if (autoSendNonce === undefined || autoSendNonce === processedAutoSendNonceRef.current) {
@@ -341,7 +341,7 @@ export default function AIAssistantPanel({
     processedAutoSendNonceRef.current = autoSendNonce;
     const query = autoSendQuery?.trim();
     if (!query) return;
-    void sendMessage(query);
+    queueMicrotask(() => sendMessage(query));
   }, [autoSendNonce, autoSendQuery, sendMessage]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {

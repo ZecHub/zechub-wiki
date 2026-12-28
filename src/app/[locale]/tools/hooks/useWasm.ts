@@ -40,6 +40,7 @@ function loadWasmModule() {
 export function useWasm() {
   const [wasmReady, setWasmReady] = useState(false);
   const [wasmError, setWasmError] = useState<string | null>(null);
+  const [wasmModule, setWasmModule] = useState<ZaddrModuleAny | null>(null);
 
   const wasmMmoduleRef = useRef<ZaddrModuleAny | null>(null);
 
@@ -53,6 +54,7 @@ export function useWasm() {
 
         if (!cancelled) {
           wasmMmoduleRef.current = mod;
+          setWasmModule(mod);
           setWasmReady(true);
         }
       } catch (err: unknown) {
@@ -73,6 +75,7 @@ export function useWasm() {
 
   return {
     wasmError,
+    wasmModule,
     wasmReady,
     wasmMmoduleRef,
   };

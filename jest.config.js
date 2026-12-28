@@ -29,6 +29,9 @@ const customJestConfig = {
             "<rootDir>/src/lib/__tests__/fixtures/latest-manifest.stub.json",
         }),
   },
+  transform: {
+    "\\.csv$": "<rootDir>/jest-csv-transformer.cjs",
+  },
   collectCoverageFrom: [
     "**/*.{js,jsx}",
     "!**/node_modules/**",

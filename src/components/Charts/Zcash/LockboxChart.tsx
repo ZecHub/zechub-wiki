@@ -20,7 +20,43 @@ type LockboxChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
 };
 
-export default function LockboxChart(props: LockboxChartProps) {
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
+          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
+            {label}
+          </p>
+          {payload.map((entry: any, index: number) => (
+            <p
+              key={index}
+              className="text-sm flex items-center gap-2"
+              style={{ color: entry.color }}
+            >
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: entry.color }}
+              />
+              <span className="font-medium">
+                {entry.dataKey === "lockbox"
+                  ? "Lockbox"
+                  : entry.dataKey === "fdldf"
+                  ? "FDLDF"
+                  : "Coinholders Fund"}
+                :
+              </span>
+              <span className="font-semibold">
+                {entry.value.toLocaleString()}
+              </span>
+            </p>
+          ))}
+        </div>
+      );
+    }
+    return null;
+  };
+
+export default function LockboxChart({ chartRef, ...props }: LockboxChartProps) {
   const [loading, setLoading] = useState(false);
   const [lockboxData, setLockboxData] = useState<LockBox[]>([]);
   const [processedData, setProcessedData] = useState<LockBox[]>([]);
@@ -72,41 +108,6 @@ export default function LockboxChart(props: LockboxChartProps) {
     return () => controller.abort();
   }, []);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3">
-          <p className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
-            {label}
-          </p>
-          {payload.map((entry: any, index: number) => (
-            <p
-              key={index}
-              className="text-sm flex items-center gap-2"
-              style={{ color: entry.color }}
-            >
-              <span
-                className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
-              <span className="font-medium">
-                {entry.dataKey === "lockbox"
-                  ? "Lockbox"
-                  : entry.dataKey === "fdldf"
-                  ? "FDLDF"
-                  : "Coinholders Fund"}
-                :
-              </span>
-              <span className="font-semibold">
-                {entry.value.toLocaleString()}
-              </span>
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   const latestData = processedData[processedData.length - 1];
   const lockboxTotal = latestData?.lockbox || 0;
@@ -178,7 +179,7 @@ export default function LockboxChart(props: LockboxChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={processedData}>
           <defs>
             <linearGradient id="lockboxGradient" x1="0" y1="0" x2="0" y2="1">

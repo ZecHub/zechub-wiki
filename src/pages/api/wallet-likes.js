@@ -15,7 +15,7 @@ const isValidTitle = (title) =>
   typeof title === 'string' &&
   title.length >= 1 &&
   title.length <= MAX_TITLE_LENGTH &&
-  // eslint-disable-next-line no-control-regex
+   
   !/[\u0000-\u001F\u007F]/.test(title);
 
 // A single shared connection pool, created lazily and reused across invocations

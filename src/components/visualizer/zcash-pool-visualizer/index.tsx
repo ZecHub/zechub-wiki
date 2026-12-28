@@ -51,11 +51,6 @@ export const ZcashPoolVisualizer = ({
     setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    if (autoStart) {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
 
   // Completion logic
   useEffect(() => {

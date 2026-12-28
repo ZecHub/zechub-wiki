@@ -51,7 +51,7 @@ You do not need a new address. See [Ironwood](/zcash-tech/ironwood) for the upgr
 ![img2](/content-images/a672e001-6dbc-4e76-ab31-0ed7d7d2ff72-93b5a23e5d.webp)
 Fig 2: The Orchard pool up to 29 October 2025, before Ironwood activated
 
-Orchard activated on 31 May 2022 with the NU5 network upgrade. It introduced a shielded protocol with no trusted setup, based on **Actions** instead of separate shielded inputs and outputs, and it became the main pool used by unified addresses.
+Orchard activated on 31 May 2022 with the NU5 network upgrade. It introduced a [shielded protocol](/zcash-tech/orchard) with no trusted setup, based on **Actions** instead of separate shielded inputs and outputs, and it became the main pool used by unified addresses.
 
 Since Ironwood activated, **Orchard is spend-only**. No new value can enter it. Funds already there can still be spent, and they move into Ironwood through the turnstile. Wallets handle the move, and most let you control its pace. Each move out of Orchard shows its amount on the blockchain, so how a wallet splits and times it matters for privacy.
 

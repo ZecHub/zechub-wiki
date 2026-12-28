@@ -67,6 +67,56 @@ beforeEach(() => {
   mockPush.mockClear();
 });
 
+describe("SearchBar selection", () => {
+  it("resets the suggestions on close and reopen", async () => {
+    const props = { setOpenSearch: jest.fn(), searchItems: items };
+    const { rerender } = render(<SearchBar {...props} openSearch />);
+    const input = await screen.findByRole("searchbox", { name: "Search" });
+    press(input, { key: "ArrowDown" });
+    press(input, { key: "Enter" });
+    expect(mockPush).toHaveBeenCalledWith(items[1].url);
+    expect(props.setOpenSearch).toHaveBeenCalledWith(false);
+    rerender(<SearchBar {...props} openSearch={false} />);
+    rerender(<SearchBar {...props} openSearch />);
+    await screen.findByRole("searchbox", { name: "Search" });
+    expect(selectedLink()).toHaveAttribute("href", items[0].url);
+  });
+
+  it("opens the only remaining hit after narrowing a query", async () => {
+    const { input } = await openSearch();
+    press(input, { key: "ArrowDown" });
+    press(input, { key: "ArrowDown" });
+
+    fireEvent.change(input, { target: { value: "日本語 入門" } });
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    press(input, { key: "Enter" });
+    expect(mockPush).toHaveBeenCalledWith(items[0].url);
+  });
+
+  it("starts a new query at the first hit even when the old index still fits", async () => {
+    const { input } = await openSearch();
+    press(input, { key: "ArrowDown" });
+    fireEvent.change(input, { target: { value: "guides" } });
+
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(2);
+    expect(selectedLink()).toBe(links[0]);
+  });
+
+  it("keeps the highlight and Enter in sync when the list shrinks", async () => {
+    const props = { openSearch: true, setOpenSearch: jest.fn() };
+    const { rerender } = render(<SearchBar {...props} searchItems={items} />);
+    const input = await screen.findByRole("searchbox", { name: "Search" });
+    press(input, { key: "ArrowDown" });
+    press(input, { key: "ArrowDown" });
+
+    rerender(<SearchBar {...props} searchItems={items.slice(0, 2)} />);
+    expect(selectedLink()).toHaveAttribute("href", items[1].url);
+    press(input, { key: "Enter" });
+    expect(mockPush).toHaveBeenCalledWith(items[1].url);
+  });
+});
+
 describe("SearchBar IME composition", () => {
   it("leaves composing Enter to the IME, then opens the result after composition ends", async () => {
     const { input, onClose } = await openSearch();

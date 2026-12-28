@@ -15,7 +15,7 @@ export function ProcessorLogo(props: Record<string, unknown>) {
   const place = String(props.inline ?? "") === "true" ? "mr-3 align-middle" : "";
   return logo ? (
     <span aria-hidden="true" className={`${place} inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 ring-1 ring-slate-200 dark:ring-white/10`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      { }
       <img src={logo} alt="" className="m-0 h-full w-full object-contain" />
     </span>
   ) : (

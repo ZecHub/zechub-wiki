@@ -13,5 +13,6 @@ export interface Zip {
   status: ZipStatus;
   tags: string[];
   summary?: string | null;
+  /** Network upgrades this ZIP is associated with (from curated data). */
+  networkUpgrades?: string[];
 }
-

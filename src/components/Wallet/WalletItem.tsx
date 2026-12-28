@@ -50,7 +50,7 @@ const chip =
 
 // Logos that replace the image coming from the wallet list in the content repo.
 const walletLogoOverrides: { [key: string]: { src: string; keepColors?: boolean } } = {
-  zallet: { src: "/dex-logos/zebra-icon.png", keepColors: true }, // Zcash Foundation zebra
+  zallet: { src: "/Logo/zcash-logo.png", keepColors: true }, // Zcash logo
   noirwallet: { src: "/dex-logos/noirwallet-text.png" }, // wordmark only, no grey backdrop
   atomicwallet: { src: "/content-images/wallets/atomic.webp", keepColors: true }, // preserve dark blue circle in dark mode
 };
@@ -64,6 +64,10 @@ const walletNotes: { [key: string]: string } = {
 // Network upgrade compatibility status -> badge colours (the status text comes from Wallets.md).
 const networkUpgradeBadgeStyles: { [key: string]: { pill: string; dot: string } } = {
   "compatible": {
+    pill: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+    dot: "bg-emerald-500",
+  },
+  "ready": {
     pill: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
     dot: "bg-emerald-500",
   },

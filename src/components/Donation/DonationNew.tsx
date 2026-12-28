@@ -23,7 +23,7 @@ const DonationComp = () => {
   const [selectedSymbol, setSelectedSymbol] = useState<Symbol>("zec");
   const [imgLogo, setImgLogo] = useState(images.zcash);
   const [imgFade, setImgFade] = useState(false);
-  const [isPenumbraVisible, setIsPenumbraVisible] = useState(false);
+  const [isPenumbraVisibleState, setIsPenumbraVisible] = useState(false);
 
   // Static donation addresses
   const zcashAddress =
@@ -35,10 +35,7 @@ const DonationComp = () => {
   const penumbraDonationAddress =
     "penumbra1jy08usn0vmp05amty8d74c3xt5kv4dg36snzql9ndp2xefmvk3fwmrzytrfdpvxduaak8t76gsdggtgtscd26tknjnkwkxh8us3pprjv0nknmkqmx9h4xermdsw3dl7ev36sx7";
 
-  // Update Penumbra-specific UI as needed
-  useEffect(() => {
-    setIsPenumbraVisible(selectedCurrency === "penumbra");
-  }, [selectedCurrency]);
+  const isPenumbraVisible = selectedCurrency === "penumbra";
 
   // Return the donation address based on the selected currency
   const getDonationAddress = () => {

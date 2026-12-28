@@ -156,7 +156,7 @@ const Gallery: React.FC<{ set?: string }> = ({ set = "wallpapers" }) => {
             </div>
 
             <div className="relative flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={selectedImage.src}
                 alt={selectedImage.alt}

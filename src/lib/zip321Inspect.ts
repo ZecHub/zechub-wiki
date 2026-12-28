@@ -23,11 +23,14 @@
  *   base64url; any other `req-` parameter;
  * - Sprout addresses, and requests mixing mainnet and testnet addresses.
  *
+ * It warns on Sapling-only recipients: since NU8 (ZIP 219) most wallets cannot
+ * pay them.
+ *
  * It needs no network access and no WASM, so it runs the same in the browser
  * and in tests. Checksum validation of each address is left to the caller.
  */
 
-import { MAX_MEMO_BYTES, MAX_ZEC_SUPPLY, ZATOSHI_DECIMALS, buildZip321Uri } from "./zip321";
+import { MAX_MEMO_BYTES, MAX_ZEC_SUPPLY, ZATOSHI_DECIMALS, buildZip321Uri, SAPLING_CLOSED_NOTE } from "./zip321";
 
 export type Zip321AddressKind =
   | "transparent"
@@ -350,6 +353,8 @@ export function inspectZip321Uri(input: string): Zip321Inspection {
       payment.network = network;
       if (kind === "sprout") {
         error("Sprout addresses must not be used in payment requests (ZIP 321, ZIP 211).", index, addressParam.key);
+      } else if (kind === "sapling") {
+        warn(SAPLING_CLOSED_NOTE, index, addressParam.key);
       } else if (kind === "unknown") {
         warn("Unrecognised address format; check it with the Address Decoder.", index, addressParam.key);
       }

@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   prettier,
   {
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
       "react/no-unescaped-entities": "off",
       "@next/next/no-img-element": "off",
@@ -19,14 +20,17 @@ const eslintConfig = defineConfig([
     // Existing code has ~140 violations; fixing them changes component
     // behaviour, so they are warnings until cleaned up incrementally.
     // Every other rule, including the rest of react-hooks, stays an error.
+    // Scope to the same extensions as eslint-config-next: it defines the
+    // react-hooks plugin there, so `.cjs` files must not inherit these rules.
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/static-components": "warn",
-      "react-hooks/immutability": "warn",
-      "react-hooks/use-memo": "warn",
-      "react-hooks/globals": "warn",
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/refs": "error",
+      "react-hooks/purity": "error",
+      "react-hooks/static-components": "error",
+      "react-hooks/immutability": "error",
+      "react-hooks/use-memo": "error",
+      "react-hooks/globals": "error",
     },
   },
   globalIgnores([

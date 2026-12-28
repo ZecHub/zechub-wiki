@@ -22,7 +22,7 @@ function calendarYear(date: string) {
   return date.includes("/") ? date.split("/")[2] : date.slice(0, 4);
 }
 
-export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
+export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupplyChartProps) {
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedPool, setSelectedPool] = useState<PoolKey>("all");
@@ -86,9 +86,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
     return () => controller.abort();
   }, [getPoolUrl]);
 
-  useEffect(() => {
-    setSelectedYear("all");
-  }, [network]);
+  // selectedYear reset happens in the network change handler
 
   const normalizePools = useCallback(() => {
     const normalizeDate = (dateStr: string) => {
@@ -218,19 +216,19 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
 
   const display = getCurrentDisplay();
 
-  const toggle = (key: string) => {
+  const toggle = useCallback((key: string) => {
     if (key === "sprout") { const v = !sproutVisible; setSproutVisible(v); if (v) setTotalVisible(false); }
     if (key === "sapling") { const v = !saplingVisible; setSaplingVisible(v); if (v) setTotalVisible(false); }
     if (key === "orchard") { const v = !orchardVisible; setOrchardVisible(v); if (v) setTotalVisible(false); }
     if (key === "ironwood") { const v = !ironwoodVisible; setIronwoodVisible(v); if (v) setTotalVisible(false); }
-  };
+  }, [sproutVisible, saplingVisible, orchardVisible, ironwoodVisible]);
 
-  const toggleTotal = () => {
+  const toggleTotal = useCallback(() => {
     const v = !totalVisible; setTotalVisible(v);
     if (v) {
       setSproutVisible(false); setSaplingVisible(false); setOrchardVisible(false); setIronwoodVisible(false);
     }
-  };
+  }, [totalVisible]);
 
   const legendContent = useMemo(() => (
     <div className="flex justify-center gap-8 text-sm mt-4 flex-wrap">
@@ -266,7 +264,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
         </button>
       )}
     </div>
-  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible]);
+  ), [selectedPool, sproutVisible, saplingVisible, orchardVisible, ironwoodVisible, totalVisible, toggle, toggleTotal]);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null;
@@ -327,7 +325,7 @@ export default function ShieldedSupplyChart(props: ShieldedSupplyChartProps) {
         </div>
       </div>
 
-      <ChartContainer ref={props.chartRef} loading={loading}>
+      <ChartContainer ref={chartRef} loading={loading}>
         <AreaChart data={poolData}>
           <defs>
             <linearGradient id="sproutGradient" x1="0" y1="0" x2="0" y2="1">

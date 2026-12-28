@@ -84,22 +84,23 @@ export default function PaymentUriInspector() {
   const [input, setInput] = useState(() => searchParams?.get("uri") ?? "");
   const [copied, setCopied] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
-  const [canScan, setCanScan] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const { wasmReady, wasmMmoduleRef } = useWasm();
 
-  useEffect(() => setCanScan(getBarcodeDetector() !== null), []);
+  const [canScan] = useState(() => getBarcodeDetector() !== null);
 
   const inspection = useMemo(() => (input.trim() ? inspectZip321Uri(input) : null), [input]);
 
   // Checksums need the address WASM module; the grammar checks above do not.
-  const addressChecks = useMemo(() => {
+  const [addressChecks, setAddressChecks] = useState<Map<number, AddressCheck>>(new Map());
+  useEffect(() => {
     const checks = new Map<number, AddressCheck>();
-    if (!inspection || !wasmReady) return checks;
-    for (const p of inspection.payments) {
-      if (p.address) checks.set(p.index, checkAddress(wasmMmoduleRef.current, p.address));
+    if (inspection && wasmReady && wasmMmoduleRef.current) {
+      for (const p of inspection.payments) {
+        if (p.address) checks.set(p.index, checkAddress(wasmMmoduleRef.current, p.address));
+      }
     }
-    return checks;
+    queueMicrotask(() => setAddressChecks(checks));
   }, [inspection, wasmReady, wasmMmoduleRef]);
 
   const issues: Zip321Issue[] = useMemo(() => {
