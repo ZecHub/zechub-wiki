@@ -37,8 +37,8 @@ const importTs = (rel) => import(pathToFileURL(join(root, rel)).href);
  * neither is space-delimited, so both are indexed as overlapping character
  * bigrams, which produces roughly one distinct key per character. The weight is
  * in the rare bigrams, which are exactly the ones that make a specific page
- * findable, so pruning them would trade Chinese search for a number. Measured:
- * zh 427 KB, ja 315 KB. The budget is set above both rather than below.
+ * findable. Large indexes group these bigrams by first character on disk.
+ * The client restores every posting before ranking.
  */
 const BUDGET_GZIP = 450 * 1024;
 
@@ -93,6 +93,16 @@ async function structural() {
   if (parsed.length !== 1 || parsed[0].url !== "https://zechub.wiki/zcash-tech/heartwood") {
     fail("llms-full.txt parsing broke — English pages would vanish from the index");
   } else pass("llms-full.txt parses to pages");
+
+  // A page may itself start with front matter or contain horizontal rules.
+  const body = "---\ntitle: Field notes\n---\n\n# Notes\n\nBefore\n\n---\n\n# After\n\nNeedle";
+  const records = parseLlmsFull(
+    sample + "\n---\n\n# Notes\nSource: https://zechub.wiki/guides/notes\n\n" +
+    body + "\n\n---\n\n# Next\nSource: https://zechub.wiki/guides/next\n\nNext page.",
+  );
+  if (records.length !== 3 || records[1].markdown.trim() !== body || records[2].markdown.trim() !== "Next page.") {
+    fail("a Markdown divider split an article or two articles ran together");
+  } else pass("front matter and internal rules stay with the right page");
 
   // Index shape and ranking.
   const curated = new Map([
