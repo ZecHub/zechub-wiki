@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isChristmasSeason } from "./NavbarChristmas";
 
 /**
  * Christmas background: falling snowflakes + drifting Zcash coins.
@@ -127,6 +128,7 @@ export function ChristmasBackground({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (!isChristmasSeason()) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");

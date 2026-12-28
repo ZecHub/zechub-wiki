@@ -14,7 +14,7 @@ export type WalletFilterCategory = (typeof WALLET_FILTER_CATEGORIES)[number];
 
 export const NETWORK_UPGRADE_CATEGORY = "Network Upgrades" as const;
 
-export const NETWORK_UPGRADE_VERSIONS = ["NU7", "NU8"] as const;
+export const NETWORK_UPGRADE_VERSIONS = ["NU8"] as const;
 
 export interface WalletNetworkUpgrade {
   version: string;
@@ -45,6 +45,7 @@ export const compareNetworkUpgradeVersions = (a: string, b: string) => {
 
 const SUPPORTED_NETWORK_UPGRADE_STATUSES = new Set([
   "compatible",
+  "ready",
   "compatible for transparent zec",
 ]);
 
