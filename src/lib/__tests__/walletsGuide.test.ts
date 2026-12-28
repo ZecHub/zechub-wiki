@@ -39,4 +39,12 @@ describe("wallets guide logo icons", () => {
     expect(out).toContain('<img src="/content-images/wallets/onekey-icon.webp" alt="OneKey Wallet logo"');
     expect(out).not.toContain("-icon-icon");
   });
+
+  it("uses the standalone Zcash logo for Zallet without rewriting its path", () => {
+    const zallet = wallet("Zallet", "https://github.com/zcash/zallet", "zallet.webp")
+      .replace("/content-images/wallets/zallet.webp", "/Logo/zcash-logo.png");
+    const out = rewriteWalletsGuide(page + "\n" + zallet);
+    expect(out).toContain('<img src="/Logo/zcash-logo.png" alt="Zallet logo"');
+    expect(out).not.toContain("zcash-logo-icon");
+  });
 });

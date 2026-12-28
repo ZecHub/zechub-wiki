@@ -1,7 +1,6 @@
 import React from "react";
 import { getLocalizedFileContentCached, getRootCached } from "@/lib/authAndFetch";
 import { getDictionary } from "@/lib/getDictionary";
-import { getBanner } from "@/lib/helpers";
 import { parseMarkdown } from "@/lib/parseMarkdown";
 import WalletList from "@/components/Wallet/WalletList";
 import { genMetadata } from "@/lib/helpers";
@@ -9,7 +8,7 @@ import { buildAlternatesAllLocales } from "@/lib/localeCoverage";
 import { routing } from "@/i18n/routing";
 import { Metadata } from "next";
 
-const imgUrl = getBanner(`using-zcash`); // still used for metadata
+const imgUrl = "/content-banners/wallets-og.jpg";
 
 type WalletsDictionary = {
   pages?: {
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       w?.description ??
       "Find and compare secure Zcash wallets supporting shielded addresses, unified addresses, and privacy features on mobile, desktop, and hardware devices.",
     url: `https://zechub.wiki${localePrefix}/wallets`,
-    image: imgUrl || "/content-banners/usingzcash.png",
+    image: imgUrl,
     locale,
     alternates: buildAlternatesAllLocales("/wallets", locale),
   });

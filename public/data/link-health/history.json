@@ -100,5 +100,22 @@
       "error": 7,
       "invalid": 0
     }
+  },
+  {
+    "date": "2026-12-28",
+    "generatedAt": "2026-12-28T21:05:02.986Z",
+    "filesScanned": 263,
+    "serious": 23,
+    "totals": {
+      "broken": 22,
+      "dns": 1,
+      "blocked": 234,
+      "redirect": 230,
+      "route": 0,
+      "asset": 0,
+      "timeout": 1,
+      "error": 5,
+      "invalid": 0
+    }
   }
 ]
