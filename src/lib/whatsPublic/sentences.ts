@@ -146,7 +146,7 @@ function who(tx: TransactionFacts): Sentence[] {
         seen("How much it was", tx.receivers === 1 ? `${zec(tx.publicOutZat)}.` : `Up to ${zec(tx.publicOutZat)}. A part of it may be change that went back to the sender.`),
       ];
     case "mining":
-      return [seen("How much it was", `${zec(tx.publicOutZat + tx.privateZat)} for the miner and the development funds.`), seen("Who got it", "Block rewards can always be read, even when they go to a private address.")];
+      return [seen("How much it was", `${zec(tx.publicOutZat + tx.privateZat)}, new coins and fees together.`), seen("Who got it", "Block rewards can always be read, even when they go to a private address.")];
   }
 }
 

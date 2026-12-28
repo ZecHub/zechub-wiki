@@ -106,7 +106,8 @@ describe("about a transaction", () => {
     expect(story({ type: "out-of-private", receivers: 2, publicOutZat: 100_000_000 })).toMatch(/hidden: Who sent it[\s\S]*1 ZEC arrived[\s\S]*seen: Who got it: 2 public addresses, with their/);
     expect(story({ type: "between-pools", privateZat: 100_000_000 })).toMatch(/hidden: Who sent it[\s\S]*seen: How much changed pools: 1 ZEC/);
     expect(story({ type: "public", senders: 1, receivers: 1, publicOutZat: 100_000_000 })).not.toContain("hidden");
-    expect(story({ type: "mining", feeZat: null, publicOutZat: 100_000_000 })).not.toContain("fee");
+    expect(story({ type: "mining", feeZat: null, publicOutZat: 41_770_000 })).toContain("0.4177 ZEC, new coins and fees together.");
+    expect(story({ type: "mining", feeZat: null, publicOutZat: 100_000_000 })).not.toContain("What it cost");
   });
 
   it("is honest about change", () => {

@@ -169,7 +169,9 @@ export function transactionFacts(answer: unknown, linkability: unknown): Transac
   const tx = object(answer);
   const inputs = list(tx.inputs);
   const payers = addresses(inputs);
-  const [change, outputs] = [true, false].map((back) => list(tx.outputs).filter((coin) => payers.has(String(coin.address)) === back));
+  // A note next to a payment is an output with neither an address nor a value.
+  const coins = list(tx.outputs).filter((coin) => text(coin.address) || whole(coin.value) > 0);
+  const [change, outputs] = [true, false].map((back) => coins.filter((coin) => payers.has(String(coin.address)) === back));
   const changeZat = change.reduce((zat, coin) => zat + whole(coin.value), 0);
   // Positive: value leaves the pool. The fee of a private payment leaves it too.
   const balances = POOLS.map((pool) => whole(tx[`valueBalance${pool}Zat`])).filter((zat) => zat !== 0);

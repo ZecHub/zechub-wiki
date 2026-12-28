@@ -155,6 +155,10 @@ describe("a transaction", () => {
     expect(transactionFacts(tx({ ...spent, outputs: [...output, note] }), none)).toMatchObject({ type: "public", receivers: 1, publicOutZat: 100000000 });
     const back = { address: "t1a", value: "100000000" };
     expect(transactionFacts(tx({ ...spent, outputs: [back, note] }), none)).toMatchObject({ type: "public", receivers: 0, publicOutZat: 0 });
+    // A deposit stays a deposit, and nobody public got anything.
+    const deposit = { inputs: input, totalInputZat: "100003000", valueBalanceIronwoodZat: "-100000000" };
+    expect(transactionFacts(tx({ ...deposit, outputs: [note] }), none)).toMatchObject({ type: "into-private", receivers: 0 });
+    expect(transactionFacts(tx({ valueBalanceIronwoodZat: "3000", outputs: [note] }), none)).toMatchObject({ type: "private", receivers: 0 });
   });
 
   it("counts an address once, however many coins it spends", () => {
