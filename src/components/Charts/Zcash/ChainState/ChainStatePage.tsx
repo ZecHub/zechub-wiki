@@ -73,7 +73,6 @@ const CHARTS = [
   { id: "anchors", label: "Anchors cited", keys: ["sapling_anchors", "orchard_anchors", "ironwood_anchors"], group: "shielded" },
   { id: "trees", label: "Tree size", keys: ["sapling_tree", "orchard_tree", "ironwood_tree", "sprout_tree"], group: "shielded" },
   { id: "nullifiers", label: "Nullifier set", keys: ["sapling_nf_set", "orchard_nf_set", "ironwood_nf_set", "sprout_nf_set"], group: "shielded" },
-  { id: "unspent", label: "Unspent notes", keys: ["sapling_unspent", "orchard_unspent", "ironwood_unspent"], group: "shielded" },
   { id: "types", label: "Tx type mix", keys: ["fully_shielded", "mixed", "transparent_only"], group: "types" },
   { id: "coinbase", label: "Coinbase vs user", keys: ["coinbase", "user"], group: "types" },
   { id: "shielded_cb", label: "Shielded coinbases", keys: ["shielded_coinbase", "transparent_coinbase"], group: "types" },
@@ -96,7 +95,7 @@ const INFO: Record<string, { title: string; body: string }> = {
   },
   value: {
     title: "Value balances",
-    body: "Net value moving into or out of each shielded pool per window, in ZEC. Positive means value entered the pool; negative means it left. Sprout uses vpub_old (left) and vpub_new (entered).",
+    body: "Net value moving into or out of each shielded pool per window, in ZEC. Positive means value entered the pool; negative means it left. Sprout uses vpub_old (entered) and vpub_new (left).",
   },
   nsm: {
     title: "NSM",
@@ -169,9 +168,6 @@ const COLORS: Record<string, string> = {
   orchard_nf_set: "#22d3ee",
   ironwood_nf_set: "#fb923c",
   sprout_nf_set: "#ef4444",
-  sapling_unspent: "#8b5cf6",
-  orchard_unspent: "#22d3ee",
-  ironwood_unspent: "#fb923c",
   fully_shielded: "#22c55e",
   mixed: "#eab308",
   transparent_only: "#64748b",
@@ -370,9 +366,6 @@ export default function ChainStatePage() {
       orchard_nf_set: c.orch,
       ironwood_nf_set: c.iron,
       sprout_nf_set: c.sprout,
-      sapling_unspent: Math.max(0, (row.sapling_tree || 0) - c.sap),
-      orchard_unspent: Math.max(0, (row.orchard_tree || 0) - c.orch),
-      ironwood_unspent: Math.max(0, (row.ironwood_tree || 0) - c.iron),
     };
   });
   const series = logScale
@@ -411,12 +404,14 @@ export default function ChainStatePage() {
     if (lookupQuery === null) return null;
     const h = Number(lookupQuery.trim());
     if (!lookupQuery.trim() || !Number.isFinite(h) || h < 0) return null;
+    if (h > boundEnd) return { type: "unknown", pools: [], height: h };
     const rec = shieldedCb.find((r) => r.height === h);
     if (rec) {
+      // The scan counts value that enters a pool as negative.
       const pools: string[] = [];
-      if (rec.sapling_outputs > 0) pools.push(`Sapling (${rec.sapling_outputs} out, ${(rec.sapling_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
-      if (rec.orchard_actions > 0) pools.push(`Orchard (${rec.orchard_actions} actions, ${(rec.orchard_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
-      if (rec.ironwood_actions > 0) pools.push(`Ironwood (${rec.ironwood_actions} actions, ${(rec.ironwood_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
+      if (rec.sapling_outputs > 0) pools.push(`Sapling (${rec.sapling_outputs} out, ${(-rec.sapling_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
+      if (rec.orchard_actions > 0) pools.push(`Orchard (${rec.orchard_actions} actions, ${(-rec.orchard_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
+      if (rec.ironwood_actions > 0) pools.push(`Ironwood (${rec.ironwood_actions} actions, ${(-rec.ironwood_value_balance / 1e8).toLocaleString(undefined, { maximumFractionDigits: 4 })} ZEC)`);
       return { type: "shielded", pools, height: h };
     }
     return { type: "transparent", pools: [], height: h };
@@ -445,11 +440,11 @@ export default function ChainStatePage() {
           </svg>
         </a>
       </div>
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div className="relative flex items-center gap-2">
           <h2 className="text-lg font-semibold">{active.label}</h2>
           {INFO[chartId] && (
-            <div className="relative">
+            <div>
               <button
                 onClick={() => setInfoOpen((v) => !v)}
                 className="w-5 h-5 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center"
@@ -457,7 +452,7 @@ export default function ChainStatePage() {
                 i
               </button>
               {infoOpen && (
-                <div className="absolute left-0 top-7 z-20 w-72 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 shadow-lg text-sm">
+                <div className="absolute start-0 top-full mt-1 z-20 w-72 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 shadow-lg text-sm">
                   <div className="font-medium text-slate-900 dark:text-slate-200 mb-1">{INFO[chartId].title}</div>
                   <div className="text-slate-600 dark:text-slate-400">{INFO[chartId].body}</div>
                 </div>
@@ -559,9 +554,9 @@ export default function ChainStatePage() {
       )}
       {chartId !== "expiry_delta" && rangeEnd > rangeStart && (
         <div className="mb-4 px-2">
-          <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 mb-1">
+          <div className="flex flex-wrap justify-between items-center gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-1">
             <span>{zoomStart.toLocaleString()}</span>
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-center gap-1 order-first w-full md:order-none md:w-auto">
               <div className="flex gap-1">
                 {[
                   { label: "Day", blocks: 1152 },
@@ -806,7 +801,12 @@ export default function ChainStatePage() {
             </button>
             <span className="text-xs text-slate-500">Enter a height and click Check</span>
           </div>
-          {lookupResult && (
+          {lookupResult?.type === "unknown" && (
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Block {lookupResult.height.toLocaleString()} isn&apos;t in this data yet. It ends at block {boundEnd.toLocaleString()}.
+            </p>
+          )}
+          {lookupResult && lookupResult.type !== "unknown" && (
             <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 text-sm">
               <div className="font-medium mb-1">Block {lookupResult.height.toLocaleString()}</div>
               {lookupResult.type === "shielded" ? (
