@@ -53,12 +53,16 @@ function ZcashChart(props: ZcashChartProps) {
   const validValues = tabs.map((t) => t.value);
 
   // Read ?chart= after mount so the server render stays stable.
+  // Same pattern as the parent dashboard's ?tab= effect.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const chart = params.get(CHART_PARAM);
     if (chart && validValues.includes(chart)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveTab(chart);
     }
+    // validValues is derived from static tabs; no need to re-run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleTabChange = (newTab: string) => {
