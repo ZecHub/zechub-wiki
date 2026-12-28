@@ -152,7 +152,7 @@ export function EvolutinCard(props: EvolutinCardProps) {
             {props.upgrade.blockHeight !== null && (
               <span className="flex items-center gap-1 font-mono">
                 <Blocks className="h-3 w-3" />#
-                {props.upgrade.blockHeight.toLocaleString()}
+                {props.upgrade.blockHeight.toLocaleString("en-US")}
               </span>
             )}
           </div>

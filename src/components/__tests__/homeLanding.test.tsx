@@ -27,7 +27,7 @@ beforeEach(() => {
 });
 
 test("the homepage uses translated section, card, link, and CTA copy without changing destinations", () => {
-  language = { locale: "fr", t: { homeLanding: {
+  language = { locale: "fr", t: { ...en, homeLanding: {
     ...en.homeLanding,
     hero: { ...en.homeLanding.hero, tagline: "Apprendre Zcash ensemble" },
     featured: { ...en.homeLanding.featured, wallet: { ...en.homeLanding.featured.wallet, title: "Choisir un portefeuille", links: { ...en.homeLanding.featured.wallet.links, first: "Tous les portefeuilles" } } },

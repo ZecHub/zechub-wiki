@@ -1,6 +1,7 @@
 import { DarkModeProvider } from "@/provider/DarkModeProvider";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { getDictionary } from "@/lib/getDictionary";
+import { getCompleteDictionary } from "@/lib/completeDictionary";
 import { Metadata } from "next";
 import AuroraBackground from "@/components/Background/AuroraBackground";
 import { Inter, JetBrains_Mono, Literata } from "next/font/google";
@@ -115,9 +116,10 @@ export default async function RootLayout({
 
   // Preload the locale dictionary on the server so the UI chrome renders in the
   // correct language during SSR (no English flash before client hydration).
+  // Complete, with English for missing texts: the browser doesn't load it again.
   const [initialDictionary, englishTitles, localizedTitles] = await Promise.all(
     [
-      getDictionary(locale),
+      getCompleteDictionary(locale),
       getMenuTitlesCached("en"),
       locale === "en" ? Promise.resolve({}) : getMenuTitlesCached(locale),
     ],

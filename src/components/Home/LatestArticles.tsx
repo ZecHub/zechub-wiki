@@ -95,7 +95,13 @@ function LatestCard({
         <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">
           {article.section}
         </span>
-        <span className="ml-auto whitespace-nowrap font-medium text-slate-500 dark:text-slate-400">
+        {/* Chrome has no dates in Yoruba, Igbo, Hausa and Ewe and would write them
+            in its own language. Without this, React drops the finished page and
+            draws all of it again; with it, the server's date stays. */}
+        <span
+          suppressHydrationWarning
+          className="ml-auto whitespace-nowrap font-medium text-slate-500 dark:text-slate-400"
+        >
           {isNew ? (
             <b className="font-bold text-green-600 dark:text-green-400">New · </b>
           ) : null}

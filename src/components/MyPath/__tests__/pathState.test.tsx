@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PathProvider, parsePathState, resetPathSessionForTests, useMyPath } from "../PathProvider";
 
-jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {} }) }));
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: jest.requireActual("../../../../dictionaries/en.json") }) }));
 
 function Controls() {
   const {
