@@ -702,8 +702,8 @@
           "Production": "**Production** – 钱包已有正式版本，开发团队持续维护并发布更新。"
         },
         "Network Upgrades": {
-          "NU7": "**NU7** 是 Zcash 于 2026 年 11 月启用的网络升级。它将目标出块时间调整为 25 秒，引入网络可持续性机制，并停用第 4 版交易。此筛选项包括标为 **Compatible**（兼容）或 **Compatible for Transparent ZEC**（兼容透明 ZEC）的钱包，排除标为 **In Progress**（开发中）、**Not Ready**（尚未就绪）和 **Not Verified**（尚未核实）的钱包。",
-          "NU8": "**NU8** 是 Zcash 计划中的下一次主网升级，目前尚未在主网启用。只有目录标明兼容 NU8 的钱包才会出现在筛选结果中。在此之前，结果列表为空。详见 [Zakura 的 NU8 指南](https://zakura.com/nu8/)。"
+          "NU7": "**NU7** 是此前的 Zcash 网络升级。此历史筛选项仅在钱包元数据列出 NU7 时显示，不影响钱包排名。",
+          "NU8": "**NU8** 是当前生效的 Zcash 网络升级。标为 **Compatible**（兼容）、**Ready**（就绪）或 **Compatible for Transparent ZEC**（兼容透明 ZEC）的钱包会出现在此筛选结果中。NU8 兼容并不一定意味着支持后量子地址。"
         }
       },
       "categories": {
