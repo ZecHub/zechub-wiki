@@ -1,4 +1,4 @@
-import { search, type SearchIndex } from "../client";
+import { loadIndex, search, type SearchIndex } from "../client";
 
 /**
  * A hand-built index, so every assertion below is about ranking rather than
@@ -40,6 +40,60 @@ const index: SearchIndex = {
 };
 
 const titles = (q: string, n = 4) => search(index, q, n).map((h) => h.title);
+
+describe("loadIndex", () => {
+  const originalFetch = Object.getOwnPropertyDescriptor(globalThis, "fetch");
+  const request = jest.fn();
+
+  beforeEach(() => {
+    request.mockReset();
+    Object.defineProperty(globalThis, "fetch", { configurable: true, value: request });
+  });
+
+  afterEach(() => {
+    if (originalFetch) Object.defineProperty(globalThis, "fetch", originalFetch);
+    else Reflect.deleteProperty(globalThis, "fetch");
+  });
+
+  it.each(["a network failure", "HTTP 503", "truncated JSON"])(
+    "recovers body results on the next search after %s",
+    async (failure) => {
+      const base = "/" + encodeURIComponent(failure);
+      if (failure === "a network failure") {
+        request.mockRejectedValueOnce(new TypeError("offline"));
+      } else if (failure === "HTTP 503") {
+        request.mockResolvedValueOnce({ ok: false, status: 503 });
+      } else {
+        request.mockResolvedValueOnce({
+          ok: true,
+          json: async () => {
+            throw new SyntaxError("truncated JSON");
+          },
+        });
+      }
+      request.mockResolvedValueOnce({ ok: true, json: async () => index });
+
+      const first = loadIndex("en", base);
+      expect(loadIndex("en", base)).toBe(first);
+      expect(await first).toBeNull();
+      expect(request).toHaveBeenCalledTimes(1);
+
+      const retry = loadIndex("en", base);
+      expect(loadIndex("en", base)).toBe(retry);
+      expect(search(await retry, "flyclient")[0]?.title).toBe("Heartwood");
+      expect(await loadIndex("en", base)).toBe(index);
+      expect(request).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it.each([404, 410])("caches a missing index (HTTP %i)", async (status) => {
+    request.mockResolvedValue({ ok: false, status });
+    const base = "/missing-" + status;
+    expect(await loadIndex("en", base)).toBeNull();
+    expect(await loadIndex("en", base)).toBeNull();
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe("search", () => {
   it("returns nothing without an index, so a missing file degrades silently", () => {
