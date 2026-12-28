@@ -48,7 +48,7 @@ const walletsPath =
 // The filter categories the UI renders, and the WalletList.tsx field that
 // contributes each category's values. "Source" is not derived from content —
 // it is a fixed pair.
-const NETWORK_UPGRADE_VERSIONS = ["NU7", "NU8"];
+const NETWORK_UPGRADE_VERSIONS = ["NU8"];
 const CATEGORY_FIELDS = [
   ["Devices", "devices"],
   ["Operating System", "operatingSystem"],
