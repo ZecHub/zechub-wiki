@@ -10,6 +10,7 @@ import {
   AreaChart,
   CartesianGrid,
   Legend,
+  ReferenceLine,
   Tooltip,
   XAxis,
   YAxis,
@@ -22,6 +23,8 @@ type BlockFeesChartProps = {
 };
 
 const NU7_HEIGHT = 3_543_405;
+const BLOSSOM_HEIGHT = 653_600;
+const NU7_LINE = 3_543_968; // nearest sampled block
 const MEDIAN_WINDOW = 21;
 const MAX_DISPLAY_POINTS = 700;
 const ZAT = 1e8;
@@ -228,29 +231,27 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
             />
           )}
 
-          {!showNsm && (
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="year-filter"
-                className="text-sm text-slate-600 dark:text-slate-300"
-              >
-                Year:
-              </label>
-              <select
-                id="year-filter"
-                value={selectedYear}
-                onChange={(e) => setSelectedYear(e.target.value)}
-                className="cursor-pointer px-3 py-1.5 text-sm rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="all">All</option>
-                {availableYears.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="year-filter"
+              className="text-sm text-slate-600 dark:text-slate-300"
+            >
+              Year:
+            </label>
+            <select
+              id="year-filter"
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+              className="cursor-pointer px-3 py-1.5 text-sm rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="all">All</option>
+              {availableYears.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -281,6 +282,25 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
               style: { fill: "#64748b", fontSize: 11 },
             }}
           />
+          {!showNsm && displayData.some((d) => d.block >= BLOSSOM_HEIGHT) && (
+            <ReferenceLine
+              x={BLOSSOM_HEIGHT}
+              stroke="#64748b"
+              strokeDasharray="3 3"
+              strokeOpacity={0.6}
+            />
+          )}
+          {(() => {
+            const nu7Point = displayData.find((d) => d.block >= NU7_HEIGHT);
+            return nu7Point ? (
+              <ReferenceLine
+                x={nu7Point.block}
+                stroke="#a855f7"
+                strokeDasharray="3 3"
+                strokeOpacity={0.7}
+              />
+            ) : null;
+          })()}
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
@@ -373,6 +393,34 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
                     style={{ background: COLOR_RAW }}
                   />
                   <p>Raw</p>
+                </div>
+                {!showNsm && (
+                  <div
+                    className="flex items-center gap-2 cursor-help"
+                    title="Blossom activation (block 653,600) — block time 150s → 75s"
+                  >
+                    <span
+                      className="w-4 h-0.5 inline-block"
+                      style={{
+                        background:
+                          "repeating-linear-gradient(90deg, #64748b 0 3px, transparent 3px 6px)",
+                      }}
+                    />
+                    <p className="text-slate-500">Blossom</p>
+                  </div>
+                )}
+                <div
+                  className="flex items-center gap-2 cursor-help"
+                  title="NU7 activation (block 3,543,405) — 40/60 fee split, block time 75s → 25s"
+                >
+                  <span
+                    className="w-4 h-0.5 inline-block"
+                    style={{
+                      background:
+                        "repeating-linear-gradient(90deg, #a855f7 0 3px, transparent 3px 6px)",
+                    }}
+                  />
+                  <p className="text-purple-400">NU7</p>
                 </div>
               </div>
             )}
