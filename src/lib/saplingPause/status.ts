@@ -71,6 +71,7 @@ const SAPLING_ARTICLES = [
   "zcash-tech/road-to-quantum-safe-zec",
   "zcash-tech/is-zcash-post-quantum",
   "zcash-tech/post-quantum-security",
+  "using-zcash/moving-out-of-sapling",
   "using-zcash/recovering-funds",
   "using-zcash/shielded-pools",
   "using-zcash/wallet-birthday-height",

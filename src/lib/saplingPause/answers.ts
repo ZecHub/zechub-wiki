@@ -19,6 +19,7 @@ export const TOOLS = {
 export type Tool = keyof typeof TOOLS;
 
 export const LINKS = {
+  moving: "/using-zcash/moving-out-of-sapling",
   guide: "/using-zcash/recovering-funds",
   forum: SAPLING_LINKS.forum,
   foundation: SAPLING_LINKS.foundation,
@@ -38,8 +39,8 @@ interface Answer {
 }
 
 export const ANSWERS: Record<Choice, Answer> = {
-  wallet: { tone: "look", tools: ["zodl", "zkool"], links: ["others"], missed: "words", stepsInPause: [0, 1, 3] },
-  words: { tone: "look", tools: ["zodl", "zkool", "argos"], links: ["guide", "forum"], missed: "words", stepsInPause: [0, 1, 2, 3] },
+  wallet: { tone: "look", tools: ["zodl", "zkool"], links: ["moving", "others"], missed: "words", stepsInPause: [0, 1, 3] },
+  words: { tone: "look", tools: ["zodl", "zkool", "argos"], links: ["moving", "guide", "forum"], missed: "words", stepsInPause: [0, 1, 2, 3] },
   walletDat: { tone: "act", tools: ["argos", "zodl", "zkool"], links: ["guide"], dated: true, stepsInPause: [0, 3] },
   key: { tone: "act", tools: ["argos", "zodl", "zkool"], links: ["guide"], dated: true, stepsInPause: [] },
   address: { tone: "look" },

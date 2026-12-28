@@ -1796,6 +1796,7 @@
       "argos": "Rescue tool for the computer. Opens wallet.dat, Zecwallet Lite and single keys. A donation of 10% is switched on. If you don't want to give it, press “No thanks, skip donation”.",
       "version": "Version {version} or newer",
       "official": "Official page",
+      "moving": "Step by step: moving ZEC out of Sapling",
       "guide": "Step by step: recovering funds",
       "forum": "Ask in the forum",
       "foundation": "The Foundation's notice",

@@ -1727,6 +1727,7 @@
       "argos": "Alat penyelamat untuk komputer. Membuka wallet.dat, Zecwallet Lite, dan kunci tunggal. Donasi 10% sudah aktif. Jika Anda tidak ingin memberikannya, tekan “No thanks, skip donation”.",
       "version": "Versi {version} atau lebih baru",
       "official": "Halaman resmi",
+      "moving": "Langkah demi langkah: memindahkan ZEC lama keluar dari Sapling",
       "guide": "Langkah demi langkah: memulihkan dana",
       "forum": "Tanya di forum",
       "foundation": "Pemberitahuan Foundation",

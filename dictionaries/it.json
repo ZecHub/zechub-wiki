@@ -1727,6 +1727,7 @@
       "argos": "Strumento di recupero per il computer. Apre wallet.dat, Zecwallet Lite e singole chiavi. È attiva una donazione del 10%. Se non vuoi farla, premi “No thanks, skip donation”.",
       "version": "Versione {version} o successiva",
       "official": "Pagina ufficiale",
+      "moving": "Passo dopo passo: spostare i vecchi ZEC fuori da Sapling",
       "guide": "Passo dopo passo: recuperare i fondi",
       "forum": "Chiedi nel forum",
       "foundation": "L'avviso della Foundation",

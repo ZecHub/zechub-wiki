@@ -59,7 +59,7 @@ describe("the notice above an article", () => {
   const today = at("2026-12-28T12:00:00Z");
 
   it("stands where readers would otherwise learn that there's no need to hurry", () => {
-    for (const path of ["zcash-tech/nu8", "zcash-tech/road-to-quantum-safe-zec", "zcash-tech/sapling", "using-zcash/recovering-funds"])
+    for (const path of ["zcash-tech/nu8", "zcash-tech/road-to-quantum-safe-zec", "zcash-tech/sapling", "using-zcash/recovering-funds", "using-zcash/moving-out-of-sapling"])
       expect([path, noticeFor(path, today, pause("proposed"))]).toEqual([path, "proposed"]);
     expect(noticeFor("zcash-tech/halo", today, pause("proposed"))).toBeNull();
   });

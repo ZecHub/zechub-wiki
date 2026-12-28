@@ -1727,6 +1727,7 @@
       "argos": "Rettungswerkzeug für den Computer. Öffnet wallet.dat, Zecwallet Lite und einzelne Schlüssel. Eine Spende von 10 % ist eingeschaltet. Wenn du sie nicht geben willst, drück auf „No thanks, skip donation“.",
       "version": "Version {version} oder neuer",
       "official": "Offizielle Seite",
+      "moving": "Schritt für Schritt: alte ZEC aus Sapling verschieben",
       "guide": "Schritt für Schritt: Guthaben wiederherstellen",
       "forum": "Im Forum fragen",
       "foundation": "Der Hinweis der Foundation",

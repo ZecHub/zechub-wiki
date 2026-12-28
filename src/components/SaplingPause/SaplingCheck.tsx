@@ -138,13 +138,14 @@ interface AnswerProps extends Props {
 }
 
 function Answer({ choice, copy, stage, ahead, onChoose }: AnswerProps) {
-  const { tone, tools: all, links = [], missed: shared, dated, stepsInPause } = ANSWERS[choice];
+  const { tone, tools: all, links: everyLink = [], missed: shared, dated, stepsInPause } = ANSWERS[choice];
   const { verdict, why, steps: every = [], note, missed = shared && copy.missed[shared] }: AnswerCopy = copy.answers[choice];
   const paused = stage === "paused";
   // An answer that names the date makes way for the new state once the date is over.
   const isOver = dated && !ahead;
   const steps = paused && stepsInPause ? stepsInPause.map((k) => every[k]) : every;
   const tools = paused && isOver ? undefined : all;
+  const links = paused ? everyLink.filter((name) => name !== "moving") : everyLink;
   return (
     <>
       {isOver ? (
@@ -186,7 +187,7 @@ function Answer({ choice, copy, stage, ahead, onChoose }: AnswerProps) {
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
           {links.map((name) => (
             <li key={name}>
-              {name === "guide" ? (
+              {LINKS[name].startsWith("/") ? (
                 <Link href={LINKS[name]} className={link}>{copy.tools[name]}</Link>
               ) : (
                 <a href={LINKS[name]} target="_blank" rel="noopener noreferrer" className={link}>{copy.tools[name]}</a>

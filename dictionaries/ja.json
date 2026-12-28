@@ -1727,6 +1727,7 @@
       "argos": "パソコン用の救出ツール。wallet.dat、Zecwallet Lite、単独の鍵を開けます。10%の寄付が最初からオンになっています。寄付したくない場合は“No thanks, skip donation”を押してください。",
       "version": "バージョン{version}以降",
       "official": "公式ページ",
+      "moving": "手順ごとの説明：古いZECをSaplingから出す",
       "guide": "手順ごとの説明：資金の復元",
       "forum": "フォーラムで聞く",
       "foundation": "Foundationのお知らせ",

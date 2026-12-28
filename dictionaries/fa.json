@@ -1727,6 +1727,7 @@
       "argos": "ابزار نجات برای کامپیوتر. wallet.dat، Zecwallet Lite و کلیدهای تکی را باز می‌کند. کمک مالی 10% از پیش روشن است. اگر نمی‌خواهید آن را بدهید، روی ‎“No thanks, skip donation”‎ بزنید.",
       "version": "نسخهٔ {version} یا جدیدتر",
       "official": "صفحهٔ رسمی",
+      "moving": "قدم به قدم: خارج کردن ZEC قدیمی از Sapling",
       "guide": "قدم به قدم: بازیابی دارایی‌ها",
       "forum": "پرسیدن در انجمن",
       "foundation": "اطلاعیهٔ Foundation",

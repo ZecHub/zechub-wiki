@@ -1727,6 +1727,7 @@
       "argos": "أداة إنقاذ للحاسوب. تفتح wallet.dat وZecwallet Lite والمفاتيح المنفردة. التبرع بنسبة 10% مفعّل. إذا لم ترد دفعه، فاضغط على ‎“No thanks, skip donation”‎.",
       "version": "الإصدار {version} أو أحدث",
       "official": "الصفحة الرسمية",
+      "moving": "خطوة بخطوة: إخراج ZEC القديمة من Sapling",
       "guide": "خطوة بخطوة: استرداد الأموال",
       "forum": "اسأل في المنتدى",
       "foundation": "إشعار Foundation",

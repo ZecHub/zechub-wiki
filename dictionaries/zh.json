@@ -1727,6 +1727,7 @@
       "argos": "电脑上的救援工具。可以打开 wallet.dat、Zecwallet Lite 和单个密钥。默认开启 10% 的捐赠。如果你不想捐，请按“No thanks, skip donation”。",
       "version": "{version} 或更新版本",
       "official": "官方页面",
+      "moving": "分步指南：把旧 ZEC 转出 Sapling",
       "guide": "分步指南：取回资金",
       "forum": "到论坛询问",
       "foundation": "Foundation 的通知",

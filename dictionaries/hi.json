@@ -1727,6 +1727,7 @@
       "argos": "कंप्यूटर के लिए बचाव टूल। wallet.dat, Zecwallet Lite और अकेली कुंजियाँ खोलता है। 10% का दान पहले से चालू है। अगर आप नहीं देना चाहते, तो “No thanks, skip donation” दबाएँ।",
       "version": "वर्शन {version} या नया",
       "official": "आधिकारिक पेज",
+      "moving": "कदम-दर-कदम: पुराने ZEC को Sapling से निकालना",
       "guide": "कदम-दर-कदम: फंड की रिकवरी",
       "forum": "फ़ोरम में पूछें",
       "foundation": "Foundation की सूचना",

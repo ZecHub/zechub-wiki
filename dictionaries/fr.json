@@ -1727,6 +1727,7 @@
       "argos": "Outil de secours pour l’ordinateur. Ouvre wallet.dat, Zecwallet Lite et les clés isolées. Un don de 10 % est activé. Si vous ne voulez pas le faire, appuyez sur « No thanks, skip donation ».",
       "version": "Version {version} ou plus récente",
       "official": "Page officielle",
+      "moving": "Pas à pas : sortir les anciens ZEC de Sapling",
       "guide": "Pas à pas : récupérer ses fonds",
       "forum": "Demander sur le forum",
       "foundation": "L’avis de la Foundation",

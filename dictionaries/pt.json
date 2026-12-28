@@ -1727,6 +1727,7 @@
       "argos": "Ferramenta de resgate para o computador. Abre wallet.dat, Zecwallet Lite e chaves avulsas. Uma doação de 10% vem ativada. Se você não quiser dar, aperte “No thanks, skip donation”.",
       "version": "Versão {version} ou mais nova",
       "official": "Página oficial",
+      "moving": "Passo a passo: tirar ZEC antigos do Sapling",
       "guide": "Passo a passo: recuperar fundos",
       "forum": "Perguntar no fórum",
       "foundation": "O aviso da Foundation",

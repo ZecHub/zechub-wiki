@@ -1741,6 +1741,7 @@
       "argos": "Bilgisayar için kurtarma aracı. wallet.dat, Zecwallet Lite ve tek anahtarları açar. %10 bağış açık gelir. Vermek istemiyorsanız “No thanks, skip donation” düğmesine basın.",
       "version": "Sürüm {version} veya daha yenisi",
       "official": "Resmî sayfa",
+      "moving": "Adım adım: eski ZEC’i Sapling’den çıkarma",
       "guide": "Adım adım: fonları kurtarma",
       "forum": "Forumda sor",
       "foundation": "Foundation’ın duyurusu",

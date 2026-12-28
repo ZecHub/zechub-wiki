@@ -1727,6 +1727,7 @@
       "argos": "컴퓨터용 구조 도구. wallet.dat, Zecwallet Lite, 개별 키를 엽니다. 10% 기부가 켜져 있습니다. 기부하고 싶지 않으면 “No thanks, skip donation”을 누르세요.",
       "version": "버전 {version} 이상",
       "official": "공식 페이지",
+      "moving": "단계별 안내: 오래된 ZEC를 Sapling에서 꺼내기",
       "guide": "단계별 안내: 자금 복구",
       "forum": "포럼에 물어보기",
       "foundation": "Foundation의 공지",

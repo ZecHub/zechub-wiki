@@ -77,6 +77,11 @@ describe("what somebody has", () => {
       "https://zodl.com/", "https://hhanh00.github.io/zkool2/", "https://argos.sovright.com/",
     ]);
   });
+
+  it.each(["wallet", "words"] as const)("leads somebody with %s to the guide for moving ZEC out", async (choice) => {
+    const { getByRole } = await opened(choice);
+    expect(getByRole("link", { name: copy.tools.moving })).toHaveAttribute("href", "/using-zcash/moving-out-of-sapling");
+  });
 });
 
 it.each([
@@ -111,6 +116,7 @@ describe("while Sapling is paused", () => {
       if ((kept as readonly number[]).includes(k)) expect(getByText(step)).toBeVisible();
       else expect(queryByText(step)).toBeNull();
     });
+    expect(queryByText(copy.tools.moving)).toBeNull();
     expect(getByText(status.stage.paused)).toBeVisible();
     expect(getByText(copy.missed.words)).toBeVisible();
   });
