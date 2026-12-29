@@ -80,7 +80,7 @@ ZODL's engineers include many of the people who built Zcash's shielded protocols
 
 - [Zcash developers establish new entity and rebrand wallet](https://forklog.com/en/news/zcash-developers-establish-new-entity-and-rebrand-wallet), ForkLog, 17 February 2026
 - [Zashi becomes Zodl](https://bitcoinist.com/zashi-becomes-zodl-zcash-wallet/), Bitcoinist
-- [Zcash Open Development Lab raises over $25 million in seed funding](https://www.fxstreet.com/amp/cryptocurrencies/news/zcash-open-development-lab-raises-over-25-million-in-seed-funding-202603100327), FXStreet, 10 March 2026
+- [Zcash Open Development Lab raises over $25 million in seed funding](https://www.fxstreet.com/cryptocurrencies/news/zcash-open-development-lab-raises-over-25-million-in-seed-funding-202603100327), FXStreet, 10 March 2026
 - [Cypherpunk Makes $5M Investment into ZODL](https://finviz.com/news/333645/cypherpunk-makes-5m-investment-into-zcash-open-development-lab-zodl), press release, 9 March 2026
 - [ZODL website](https://zodl.com/)
 `;
