@@ -14,10 +14,22 @@ export function normalizeQuery(q: string): string {
     .toLowerCase();
 }
 
+/**
+ * The words questions are made of, with the "s" of "what's" and the "t" of "don't".
+ * "Zcash" and "ZEC" say as little: every page here is about them.
+ */
+const FILLER = new Set(
+  `a about am an and any are as at be been but by can could did do does for from had has have how
+   i if im in into is it its me my now of on or should so than that the their them then there these
+   they this to use used using was we were what whats when where which who whose why will with would
+   you your zcash zec s t m`.split(/\s+/),
+);
+
+/** The words that say what a query is about. When there are none, all of them. */
 export function tokenizeQuery(q: string): string[] {
-  const n = normalizeQuery(q);
-  if (!n) return [];
-  return n.split(/\s+/).filter(Boolean);
+  const words = normalizeQuery(q).split(/\s+/).filter(Boolean);
+  const subject = words.filter((word) => !FILLER.has(word));
+  return subject.length > 0 ? subject : words;
 }
 
 export function pathSectionLabel(url: string): string {
