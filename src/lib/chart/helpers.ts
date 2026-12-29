@@ -1,3 +1,4 @@
+import type { Network } from "@/lib/networkParam";
 import { DATA_URL, DATE_URL } from "./data-url";
 import {
   BlockchainInfo,
@@ -109,7 +110,28 @@ export async function getLastUpdatedDate(
   }
 }
 
-export function getCommitUrlForTab(tabLabel: string): string {
+const testnetUrl = (url: string) => url.replace("/zcash/", "/zcash/testnet/");
+
+// Tabs whose chart has a Mainnet / Testnet switch, and the files it loads on
+// testnet. The other tabs always show mainnet data.
+const TESTNET_DATA_URLS: Record<string, string[] | undefined> = {
+  supply: [
+    DATA_URL.sproutUrl,
+    DATA_URL.saplingUrl,
+    DATA_URL.orchardUrl,
+    DATA_URL.ironwoodUrl,
+  ].map(testnetUrl),
+  "total supply": [testnetUrl(DATA_URL.totalSupplyUrl)],
+  transparent: [testnetUrl(DATA_URL.transparentSupplyUrl)],
+  "transparent split": [testnetUrl(DATA_URL.transparentSplitUrl)],
+};
+
+/** Commit lookup for a tab's data file, or null for testnet data, which has none. */
+export function getCommitUrlForTab(
+  tabLabel: string,
+  network: Network = "mainnet",
+): string | null {
+  if (network === "testnet" && TESTNET_DATA_URLS[tabLabel]) return null;
   const urlMap: Record<string, string> = {
     supply: DATE_URL.shieldedUrl,
     difficulty: DATE_URL.difficultyUrl,
@@ -120,6 +142,7 @@ export function getCommitUrlForTab(tabLabel: string): string {
     "privacy set": DATE_URL.shieldedTxCountUrl,
     rewards: DATE_URL.namadaRewardUrl,
     transparent: DATE_URL.transparentSupplyUrl,
+    "transparent split": DATE_URL.transparentSplitUrl,
     "shielded stats": DATE_URL.zcashShieldedStatsUrl,
     "mining pools": "",
     "Halving Meter": "",
@@ -175,7 +198,13 @@ function extractLatestDateFromArray(arr: unknown[]): Date | null {
 }
 
 /** Data file URLs that back each dashboard tab. Supply checks every pool file the chart actually loads. */
-export function getDataUrlsForTab(tabLabel: string): string[] {
+export function getDataUrlsForTab(
+  tabLabel: string,
+  network: Network = "mainnet",
+): string[] {
+  if (network === "testnet" && TESTNET_DATA_URLS[tabLabel]) {
+    return TESTNET_DATA_URLS[tabLabel];
+  }
   const map: Record<string, string | string[]> = {
     supply: [
       DATA_URL.sproutUrl,
@@ -192,6 +221,7 @@ export function getDataUrlsForTab(tabLabel: string): string[] {
     "privacy set": DATA_URL.shieldedTxCountUrl,
     rewards: DATA_URL.namadaRewardUrl,
     transparent: DATA_URL.transparentSupplyUrl,
+    "transparent split": DATA_URL.transparentSplitUrl,
     "shielded stats": DATA_URL.zcashShieldedStatsUrl,
     "total supply": DATA_URL.totalSupplyUrl,
     "network solps": DATA_URL.networkSolpsUrl,
@@ -211,8 +241,9 @@ export function getDataUrlsForTab(tabLabel: string): string[] {
 export async function getLatestDataDateForTab(
   tabLabel: string,
   signal?: AbortSignal,
+  network: Network = "mainnet",
 ): Promise<string | null> {
-  const urls = getDataUrlsForTab(tabLabel);
+  const urls = getDataUrlsForTab(tabLabel, network);
   if (!urls.length) return null;
 
   const dates: Date[] = [];

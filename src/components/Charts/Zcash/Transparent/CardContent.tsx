@@ -129,7 +129,8 @@ const CardContentTxn = (props: ZcashChartProps) => {
       <ChartFooter
         imgLabel="supply"
         handleSaveToPng={props.handleSaveToPng}
-        lastUpdatedDate={"transparent"}
+        lastUpdatedDate={showSplit ? "transparent split" : "transparent"}
+        network={network}
       />
     </CardContent>
   );
