@@ -7,7 +7,7 @@
 // metrics/admin listener is unauthenticated. The READMEs do not mention Ironwood, so the Ironwood status comes from the Zainod release announcements
 // (forum.zcashcommunity.com/t/zainod-release-announcements/55845) and the 0.6.0 release notes (newreleases.io mirror):
 // 0.6.0 (2026-07-13) added full Ironwood (NU6.3) support, upgrade before block 3,428,143, Zebra 6.0.0. NU7 (0.11.0) and NU8 (0.12.0) come from the
-// release notes in Zaino's new repository (github.com/umbriel-sys/zaino/releases), checked 26 Dec 2026. The "Last updated: August 2026" line was removed (it goes stale). Every edit is optional.
+// release notes in Zaino's new repository (github.com/umbriel-sys/zaino/releases), checked 26 Dec 2026. The "Last updated" line was removed (it goes stale). Every edit is optional.
 const EDITS: Array<[string, string]> = [
   [
     "## Zaino and lightwalletd",
@@ -26,8 +26,8 @@ const EDITS: Array<[string, string]> = [
     "[lightwalletd](/zcash-tech/lightwallet-nodes) is the original light wallet server. Zaino is the Rust-based successor path for this role.",
   ],
   [
-    "Zaino exposes two kinds of network service. The gRPC service is the lightwallet-facing API. The JSON-RPC service is intended for loopback or trusted private networks unless an external layer provides protection. Do not expose an unauthenticated or unencrypted JSON-RPC endpoint to the public internet.",
-    "Zaino exposes two kinds of network service. In Z3 the mainnet ports are 8137 for gRPC and 8237 for JSON-RPC.\n\n* **gRPC** is the lightwallet-facing API. It may bind to a public address only with TLS configured.\n* **JSON-RPC** has no transport encryption. It is meant for loopback or trusted private networks, and Zaino rejects public binds unless a build feature explicitly allows them. Do not expose it to the public internet.\n* The optional metrics and admin listener is unauthenticated and unencrypted. Keep it on a private network.",
+    "Zaino exposes two kinds of network services. The gRPC service is the lightwallet-facing API. The JSON-RPC service is intended for loopback or trusted private networks unless an external layer provides protection. Do not expose an unauthenticated or unencrypted JSON-RPC endpoint to the public internet.",
+    "Zaino exposes two kinds of network services. In Z3 the mainnet ports are 8137 for gRPC and 8237 for JSON-RPC.\n\n* **gRPC** is the lightwallet-facing API. It may bind to a public address only with TLS configured.\n* **JSON-RPC** has no transport encryption. It is meant for loopback or trusted private networks, and Zaino rejects public binds unless a build feature explicitly allows them. Do not expose it to the public internet.\n* The optional metrics and admin listener is unauthenticated and unencrypted. Keep it on a private network.",
   ],
   [
     "**Presenting planned features as already deployed.** Zaino is actively developed, so check the current release notes and docs before describing a feature as available.",
@@ -41,7 +41,7 @@ const EDITS: Array<[string, string]> = [
     "[Zaino releases](https://github.com/zingolabs/zaino/releases)",
     "[Zaino releases](https://github.com/umbriel-sys/zaino/releases)",
   ],
-  ["\n**Last updated:** August 2026\n", "\n"],
+  ["\n**Last updated:** November 2026\n", "\n"],
 ];
 
 export function rewriteZainoGuide(original: string): string {

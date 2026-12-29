@@ -101,7 +101,11 @@ docker compose --env-file .env.<network> --profile indexer up -d
 
 Run the normal Z3 setup first and wait for Zebra to sync before starting dependent services on mainnet or testnet.
 
-Zaino exposes two kinds of network services. The gRPC service is the lightwallet-facing API. The JSON-RPC service is intended for loopback or trusted private networks unless an external layer provides protection. Do not expose an unauthenticated or unencrypted JSON-RPC endpoint to the public internet.
+Zaino exposes two kinds of network services. In Z3 the mainnet ports are 8137 for gRPC and 8237 for JSON-RPC.
+
+* **gRPC** is the lightwallet-facing API. It may bind to a public address only with TLS configured.
+* **JSON-RPC** has no transport encryption. It is meant for loopback or trusted private networks, and Zaino rejects public binds unless a build feature explicitly allows them. Do not expose it to the public internet.
+* The optional metrics and admin listener is unauthenticated and unencrypted. Keep it on a private network.
 
 ## Common Mistakes
 
@@ -133,4 +137,3 @@ Zaino exposes two kinds of network services. The gRPC service is the lightwallet
 * [Zebra documentation](https://zebra.zfnd.org/)
 * [Zaino grant and project discussion](https://forum.zcashcommunity.com/t/zingo-labs-accelerates-zcashd-deprecation-with-zaino/48545)
 
-**Last updated:** November 2026

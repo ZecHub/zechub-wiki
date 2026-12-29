@@ -14,7 +14,7 @@ Zakura is a free, open-source full node implementation for Zcash, built for scal
 - NU8 activated on December 17, 2026. Mainnet nodes need a Zakura or Zebra release that supports it. Each release stops at a set block, so install the newest one.
 - Native block pruning and published snapshots cut disk use and sync time, by the project's own figures.
 - An optional compatibility mode reproduces the legacy zcashd RPC interface.
-- The experimental P2P transport is off by default and not yet production-hardened.
+- The experimental P2P transport is off by default on Mainnet and not yet production-hardened. The generated config turns it on for other networks.
 
 ---
 
@@ -54,7 +54,7 @@ Zakura includes a compatibility mode that reproduces the legacy `zcashd` JSON-RP
 
 ### Experimental P2P Transport Layer
 
-Zakura ships with a next-generation peer-to-peer transport layer, currently **disabled by default**. When enabled, it targets:
+Zakura ships with a next-generation peer-to-peer transport layer, currently **disabled by default on Mainnet**. When enabled, it targets:
 
 - Sub-500ms worst-case block propagation across the network
 - Mempool aggregation for more efficient transaction relay
@@ -111,7 +111,7 @@ The comparison below follows the Zakura project's own description of the nodes.
 | | zcashd | Zebra | Zakura |
 |--|--------|-------|--------|
 | Language | C++ (forked from Bitcoin) | Rust | Rust (forked from Zebra) |
-| Status | Deprecated | Active | Active (v1.0.0 Jul 2026; v1.8.8 Nov 2026) |
+| Status | End of life (July 2026) | Active | Active |
 | Sync speed | Baseline | Reference | Nearly 5× faster (project figure) |
 | Block pruning | No | No | Yes |
 | Snapshot bootstrap | No | No | Yes (less than 2 min) |
@@ -144,7 +144,7 @@ A few things from the 1.8 release notes that catch operators out:
 
 - **Releases expire.** Every Zakura release has an end-of-support height, and a Mainnet node running it halts at that block. Version 1.11.0, for example, stops after block 3,752,904, in early January 2027 ([v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0)). Check for a newer release before yours stops, and don't pin an old version in scripts or deployment templates without a plan to bump it.
 - **x86-64 CPU requirement since 1.8.0.** Release binaries and Docker images use BMI2/ADX instructions, which means Intel Broadwell, AMD Zen or newer. On an older CPU `zakurad` exits at startup with an error naming the missing extensions. Build from source with `--features portable` to run on those machines ([v1.8.0](https://github.com/zakura-core/zakura/releases/tag/v1.8.0)).
-- **Old generated configs and native P2P.** `zakurad generate` used to write `peer_memory_budget_bytes = 8589934592` (8 GiB). Since 1.8.3 that admits about half as many native P2P connections, and 4 GiB or less won't start a node that runs native P2P. Raise `[network.zakura] peer_memory_budget_bytes` to at least 15 GiB, or delete the line to use the new 15 GiB default ([v1.8.3](https://github.com/zakura-core/zakura/releases/tag/v1.8.3)).
+- **Old generated configs and native P2P.** `zakurad generate` used to write `peer_memory_budget_bytes`. Version 1.11.0 ignores that line and logs that it is deprecated: `[memory] budget` now sets the size. You can delete the old line.
 - **State tools moved into `zakurad`.** Since 1.8.3 the standalone `zakura-prune-state` and `zakura-rollback-state` binaries are no longer shipped, including in Docker. Use `zakurad prune-state` and `zakurad rollback-state` instead. They take the same arguments but load `zakura.toml`, so pass `--cache-dir` to point at a specific state directory.
 
 ---
@@ -152,7 +152,7 @@ A few things from the 1.8 release notes that catch operators out:
 ## Related Pages
 
 - [Zebra Full Node](Zebra_Full_Node.md) — the upstream Zcash full node Zakura was forked from
-- [Zaino Indexer](Zaino.md) — a Rust-based indexer that reads chain data from a Zebra validator
+- [Zaino Indexer](Zaino.md) — a Rust-based indexer that reads chain data from a Zebra or Zakura validator
 - [Full Nodes](/zcash-tech/full-nodes) — overview of Zcash full node options
 - [Lightwallet Nodes](Lightwallet_Nodes.md) — lightweight client alternatives
 
