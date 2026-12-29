@@ -11,7 +11,7 @@ const TLDR = [
   "## TL;DR",
   "",
   "- Zakura is a Zcash full node written in Rust, forked from Zebra and consensus-compatible with it.",
-  "- NU8 activated on December 17, 2026. Mainnet nodes need Zakura 1.11.0 or later (1.10.x stops around December 29), or Zebra 8.0.0 or later.",
+  "- NU8 activated on December 17, 2026. Mainnet nodes need a Zakura or Zebra release that supports it. Each release stops at a set block, so install the newest one.",
   "- Native block pruning and published snapshots cut disk use and sync time, by the project's own figures.",
   "- An optional compatibility mode reproduces the legacy zcashd RPC interface.",
   "- The experimental P2P transport is off by default and not yet production-hardened.",
@@ -21,7 +21,7 @@ const TLDR = [
 const NU7 = [
   "### NU8, NU7 and Ironwood",
   "",
-  "NU8 activated on mainnet at block 3,685,000 on December 17, 2026. Zakura 1.10.0 (December 14, 2026) was the first stable release to follow the chain past it. Every 1.9.x release stopped after block 3,678,627, and every 1.10.x release stops after block 3,728,739, around December 29, 2026, so use 1.11.0 or later. If you run a separate zcashd sidecar, it needs v1.4.0 or later. Each release stops at a set block a few weeks after it ships, so install the newest one from the [releases page](https://github.com/zakura-core/zakura/releases). Sources: release notes of [v1.10.0](https://github.com/zakura-core/zakura/releases/tag/v1.10.0) and [v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0).",
+  "NU8 activated on mainnet at block 3,685,000 on December 17, 2026. Zakura 1.10.0 (December 14, 2026) was the first stable release to follow the chain past it. The last block is 3,678,627 for every 1.9.x release, 3,728,739 (around December 29, 2026) for every 1.10.x release, and 3,752,904 (early January 2027) for 1.11.0. If you run a separate zcashd sidecar, it needs v1.4.0 or later. Each release stops at a set block a few weeks after it ships, so install the newest one from the [releases page](https://github.com/zakura-core/zakura/releases). Sources: release notes of [v1.10.0](https://github.com/zakura-core/zakura/releases/tag/v1.10.0) and [v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0).",
   "",
   "Earlier upgrades: Ironwood (NU6.3) activated on July 28, 2026, and NU7 at block 3,543,405 on November 6, 2026.",
   "",
@@ -42,7 +42,7 @@ const NU7 = [
 
 const EDITS: Array<[string, string]> = [
   ['The 1.8.x releases are "Supported on Mainnet until block 3,643,309, around December 3, 2026", with upgrade warnings about three days earlier ([v1.8.8](https://github.com/zakura-core/zakura/releases/tag/v1.8.8)). Check the newest release before that date',
-   'Version 1.11.0, for example, stops after block 3,752,904, in early January 2027 ([v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0)). Check for a newer release before that date'],
+   'Version 1.11.0, for example, stops after block 3,752,904, in early January 2027 ([v1.11.0](https://github.com/zakura-core/zakura/releases/tag/v1.11.0)). Check for a newer release before yours stops'],
   ["Zakura publishes pre-built chain snapshots that dramatically reduce initial sync time:", "Zakura publishes pre-built chain snapshots that reduce initial sync time. The times below are the project's own figures:"],
   ["- Sub-500ms worst-case block propagation across the network\n- Mempool aggregation for more efficient transaction relay\n- DoS-resistant gossip protocol to improve network resilience",
    "- Sub-500ms worst-case block propagation across the network\n- Mempool aggregation for more efficient transaction relay\n\nThe README warns that this layer has known denial-of-service risks and is not yet production-hardened. In version 1.7.0 it moved to a Zakura-owned QUIC transport (`zakura-quic`), and earlier releases connect to it only over the legacy Zcash protocol."],
