@@ -127,7 +127,7 @@ const CardContentTxn = (props: ZcashChartProps) => {
       )}
 
       <ChartFooter
-        imgLabel="supply"
+        imgLabel="transparent"
         handleSaveToPng={props.handleSaveToPng}
         lastUpdatedDate={"transparent"}
       />

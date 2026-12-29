@@ -24,7 +24,7 @@ const CardContentSupply = (props: ZcashChartProps) => {
       <CardContent>
         <TotalSupplyChart chartRef={props.divChartRef} />
         <ChartFooter
-          imgLabel={"activeTab"}
+          imgLabel={"total supply"}
           handleSaveToPng={props.handleSaveToPng}
           lastUpdatedDate={"total supply"}
         />
