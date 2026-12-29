@@ -37,6 +37,7 @@ import FaqGlance from "./FaqGlance";
 import OrgLinks from "./OrgLinks";
 import DvpnDiagram from "./DvpnDiagram";
 import { mirroredContentImage } from "@/lib/mirroredContentImage";
+import { youTubePlaylistId } from "@/lib/youtube";
 
 // Pull a YouTube video id out of any embed/watch/short/v/youtu.be URL form.
 // Requires a YouTube host first (no over-match of unrelated iframes).
@@ -372,6 +373,7 @@ const MdxComponents = {
       return (
         <LiteYouTube
           videoId={id}
+          playlistId={youTubePlaylistId(src) ?? undefined}
           title={typeof props.title === "string" ? props.title : undefined}
           className="rounded-lg my-4 w-full aspect-video"
         />

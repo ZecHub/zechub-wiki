@@ -10,6 +10,8 @@ interface LiteYouTubeProps {
   style?: CSSProperties;
   /** Mount the iframe straight away (used after an explicit click on a video card). */
   startActive?: boolean;
+  /** Play this playlist instead of one video (videoId is then ignored, no cover image). */
+  playlistId?: string;
 }
 
 /**
@@ -27,11 +29,13 @@ export default function LiteYouTube({
   className,
   style,
   startActive = false,
+  playlistId,
 }: LiteYouTubeProps) {
   const [activated, setActivated] = useState(startActive);
   // Cover image served from this site (public/video-thumbs, see scripts/video-thumbnails.mjs).
   // It never contacts YouTube; when the file does not exist the dark placeholder is shown.
-  const [hasThumb, setHasThumb] = useState(true);
+  // Playlists have no cover file, so they start on the placeholder.
+  const [hasThumb, setHasThumb] = useState(!playlistId);
   const thumbRef = useRef<HTMLImageElement>(null);
   // A missing file can fail before React attaches onError, so check once after mount too.
   useEffect(() => {
@@ -44,7 +48,11 @@ export default function LiteYouTube({
       <iframe
         className={className}
         style={style}
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+        src={
+          playlistId
+            ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}&autoplay=1`
+            : `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`
+        }
         title={title}
         // Send only the origin (never the page path) to Google. no-referrer
         // makes YouTube's player error out ("video player configuration error"),
