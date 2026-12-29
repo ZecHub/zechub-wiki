@@ -135,13 +135,11 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
           filteredData.push({
             height: d.height,
             sapling: saplingSum,
-            sapling_filter: saplingSum - saplingFilterSum,
+            sapling_filter: saplingFilterSum,
             orchard: orchardSum || null,
-            orchard_filter:
-              orchardFilterSum > 0 ? orchardSum - orchardFilterSum : null,
+            orchard_filter: orchardFilterSum || null,
             ironwood: ironwoodSum || null,
-            ironwood_filter:
-              ironwoodFilterSum > 0 ? ironwoodSum - ironwoodFilterSum : null,
+            ironwood_filter: ironwoodFilterSum || null,
           });
 
           saplingSum = 0;
@@ -427,59 +425,29 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
             />
 
             {(pool === "default" || pool === "sapling") && (
-              <>
-                {filter && (
-                  <Bar
-                    dataKey="sapling_filter"
-                    name="Sapling Filter"
-                    fill="#60a5fa"
-                    stackId="stack"
-                  />
-                )}
-                <Bar
-                  dataKey="sapling"
-                  name="Sapling"
-                  fill="#3b82f6"
-                  stackId="stack"
-                />
-              </>
+              <Bar
+                dataKey={filter ? "sapling_filter" : "sapling"}
+                name={filter ? "Sapling Filter" : "Sapling"}
+                fill={filter ? "#60a5fa" : "#3b82f6"}
+                stackId="stack"
+              />
             )}
             {(pool === "default" || pool === "orchard") && (
-              <>
-                {filter && (
-                  <Bar
-                    dataKey="orchard_filter"
-                    name="Orchard Filter"
-                    fill="#fb7185"
-                    stackId="stack"
-                  />
-                )}
-                <Bar
-                  dataKey="orchard"
-                  name="Orchard"
-                  fill="#f43f5e"
-                  stackId="stack"
-                />
-              </>
+              <Bar
+                dataKey={filter ? "orchard_filter" : "orchard"}
+                name={filter ? "Orchard Filter" : "Orchard"}
+                fill={filter ? "#fb7185" : "#f43f5e"}
+                stackId="stack"
+              />
             )}
 
             {(pool === "default" || pool === "ironwood") && (
-              <>
-                {filter && (
-                  <Bar
-                    dataKey="ironwood_filter"
-                    name="Ironwood Filter"
-                    fill="#fdba74"
-                    stackId="stack"
-                  />
-                )}
-                <Bar
-                  dataKey="ironwood"
-                  name="Ironwood"
-                  fill="#c2410c"
-                  stackId="stack"
-                />
-              </>
+              <Bar
+                dataKey={filter ? "ironwood_filter" : "ironwood"}
+                name={filter ? "Ironwood Filter" : "Ironwood"}
+                fill={filter ? "#fdba74" : "#c2410c"}
+                stackId="stack"
+              />
             )}
           </BarChart>
         )}

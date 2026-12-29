@@ -256,8 +256,9 @@ export default function ChainStatePage() {
   const zoomFits = zoomPicked && clampedStart < clampedEnd;
   const zoomStart = zoomFits ? clampedStart : boundStart;
   const zoomEnd = zoomFits ? clampedEnd : boundEnd;
-  // logScale forced off for certain charts — derive it
-  const logScale = (chartId === "shielded_cb" || chartId === "nsm") ? false : logScaleState;
+  // logScale forced off for certain charts — derive it. Value balances go
+  // negative on withdrawals, which a log axis cannot show.
+  const logScale = (chartId === "shielded_cb" || chartId === "nsm" || chartId === "value") ? false : logScaleState;
   // Once per dataset: the histogram is large enough that ranking it on every
   // render stalled each zoom drag step, legend click and chart switch.
   const expiryChart = useMemo(

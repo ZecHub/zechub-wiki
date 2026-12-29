@@ -89,7 +89,7 @@ describe("Transactions Summary height range", () => {
       return el!;
     });
     // Only block 16,128 is in range; the 1,000 txs at 8,064 are not.
-    expect(tooltip.textContent).toMatch(/Sapling : 10(?!\d)/);
+    expect(tooltip.textContent).toMatch(/Sapling Filter : 10(?!\d)/);
   });
 
   it.each([
@@ -115,6 +115,56 @@ describe("Transactions Summary height range", () => {
       expect(screen.getByText("#16128")).toBeInTheDocument();
     },
   );
+});
+
+describe("Transactions Summary spam filter in the per-period bars", () => {
+  const originalFetch = global.fetch;
+  // 60,000 Sapling transactions in the week, 7,000 of them left once known
+  // spam is removed. The *_filter fields hold the count that is left.
+  const rows = [
+    sample(8064, 1000),
+    { ...sample(16128, 60000), sapling_filter: 7000, transactions_filter: 7000 },
+    sample(24192, 20),
+  ];
+
+  beforeEach(() => {
+    global.fetch = jest.fn(async () => ({
+      ok: true,
+      json: async () => rows,
+    })) as jest.Mock;
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  it("shows the count without spam, and the full count when unticked", async () => {
+    const { container } = await renderChart();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Cumulative/ }));
+
+    const hoverSecondBar = async (expected: RegExp) => {
+      await act(async () => {
+        fireEvent.mouseMove(container.querySelector(".recharts-wrapper")!, {
+          clientX: 430,
+          clientY: 200,
+        });
+      });
+      return waitFor(() => {
+        const el = container.querySelector(".recharts-tooltip-wrapper");
+        expect(el?.textContent).toContain("16128");
+        expect(el?.textContent).toMatch(expected);
+        return el!.textContent;
+      });
+    };
+
+    const filtered = await hoverSecondBar(/Sapling Filter : 7000(?!\d)/);
+    // The full count must not be stacked on top of the filtered one.
+    expect(filtered).not.toMatch(/Sapling : /);
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /Filter Spam/ }));
+    const unfiltered = await hoverSecondBar(/Sapling : 60000(?!\d)/);
+    expect(unfiltered).not.toMatch(/Sapling Filter/);
+  });
 });
 
 // NU7 (ZIP 259) activated at 3,543,405 and cut the target block spacing from
@@ -192,7 +242,7 @@ describe("Transactions Summary bars around NU7", () => {
         await waitFor(() =>
           expect(
             container.querySelector(".recharts-tooltip-wrapper"),
-          ).toHaveTextContent(/Sapling : 400(?!\d)/),
+          ).toHaveTextContent(/Sapling Filter : 400(?!\d)/),
         );
       }
     },
