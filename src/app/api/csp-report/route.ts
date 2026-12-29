@@ -1,3 +1,4 @@
+import { readBoundedJsonBody } from "@/lib/apiRequestGuards";
 import { NextRequest, NextResponse } from "next/server";
 
 // CSP violation sink. While the policy ships as Content-Security-Policy-Report-Only,
@@ -39,12 +40,15 @@ function summarize(entry: any): string | null {
 
 export async function POST(req: NextRequest) {
   try {
-    // Content-Length fast-reject before buffering (best-effort; platform also caps).
-    const len = Number(req.headers.get("content-length") || 0);
-    if (len > MAX_BODY) return new NextResponse(null, { status: 204 });
-    const raw = await req.text();
-    if (!raw || raw.length > MAX_BODY) return new NextResponse(null, { status: 204 });
-    const parsed = JSON.parse(raw);
+    // Bounded read, not req.text(): the size check below used to run only
+    // after the whole body was buffered, so a chunked (or lying
+    // Content-Length) sender could make this sink buffer up to the platform
+    // cap before the 16KB limit was ever applied. readBoundedJsonBody
+    // aborts the stream as soon as the cap is crossed, like the other
+    // body-reading routes. Every failure still answers the same silent 204.
+    const result = await readBoundedJsonBody(req, MAX_BODY);
+    if (!result.ok) return new NextResponse(null, { status: 204 });
+    const parsed = result.body;
     // Reporting API sends an array of reports; report-uri sends a single object.
     const entries = (Array.isArray(parsed) ? parsed : [parsed]).slice(0, MAX_ENTRIES);
     for (const e of entries) {
