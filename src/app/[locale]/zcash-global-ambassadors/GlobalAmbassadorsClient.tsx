@@ -2,7 +2,13 @@
 
 import ambassadorProjects from "./ambassador_list_v2.json";
 import { useLanguage } from "@/context/LanguageContext";
-import { LuExternalLink, LuGlobe, LuInstagram, LuSend } from "react-icons/lu";
+import {
+  LuExternalLink,
+  LuGlobe,
+  LuInstagram,
+  LuMessageCircle,
+  LuSend,
+} from "react-icons/lu";
 import { socialIcons } from "@/components/UI/SvgIcons";
 import GlobalAmbassadorsMap from "./map/GlobalAmbassadorsMap";
 
@@ -17,27 +23,43 @@ function AmbassadorCard({
   project: (typeof ambassadorProjects)[number];
   description: string;
 }) {
-  const extra = project as { language?: string; instagram?: string; website?: string; telegram?: string };
+  const extra = project as {
+    language?: string;
+    instagram?: string;
+    website?: string;
+    telegram?: string;
+    whatsapp?: string;
+    substack?: string;
+    websiteLabel?: string;
+    blogLabel?: string;
+  };
   const language = extra.language;
   const instagram = extra.instagram;
   const telegram = extra.telegram;
+  const whatsapp = extra.whatsapp;
   const website = extra.website ?? project.projectSite ?? undefined;
   return (
     <article className="flex h-full flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand/40">
       <div className="flex items-center gap-4">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-slate-900 ring-2 ring-brand/50">
-          { }
-          <img
-            src={project.image}
-            alt={`${project.name} logo`}
-            width={80}
-            height={80}
-            loading="lazy"
-            className="h-full w-full object-cover"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
-            }}
-          />
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`${project.name} logo`}
+              width={80}
+              height={80}
+              loading="lazy"
+              className="h-full w-full object-cover"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
+              }}
+            />
+          ) : (
+            <LuGlobe
+              aria-hidden="true"
+              className="h-full w-full p-5 text-brand"
+            />
+          )}
         </div>
         <div className="min-w-0">
           <h3 className="m-0 text-lg font-semibold leading-tight text-slate-900 dark:text-white">
@@ -73,6 +95,12 @@ function AmbassadorCard({
             Instagram
           </a>
         )}
+        {whatsapp && (
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+            <LuMessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            WhatsApp
+          </a>
+        )}
         {telegram && (
           <a href={telegram} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
             <LuSend className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,13 +110,19 @@ function AmbassadorCard({
         {website && (
           <a href={website} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
             <LuGlobe className="h-3.5 w-3.5" aria-hidden="true" />
-            Website
+            {extra.websiteLabel ?? "Website"}
           </a>
         )}
         {project.blog && project.blog !== website && (
           <a href={project.blog} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
             <LuExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Blog
+            {extra.blogLabel ?? "Blog"}
+          </a>
+        )}
+        {extra.substack && (
+          <a href={extra.substack} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+            <LuExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            Substack
           </a>
         )}
       </div>

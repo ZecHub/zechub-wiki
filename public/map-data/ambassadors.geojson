@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "metadata": {
     "schema_version": "1.0",
-    "generated": "2026-06-12",
+    "generated": "2026-12-29",
     "source": "manual update from ambassador_list_v2.json",
-    "total_features": 15,
+    "total_features": 16,
     "note": "Drop-in GeoJSON for the Zcash Ambassador Map. Keep region values lowercase: africa, asia, americas, europe."
   },
   "features": [
@@ -381,6 +381,31 @@
         "coords_source": "manual",
         "active": true,
         "last_update": "2026-06-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.8248, 8.6195]
+      },
+      "properties": {
+        "id": "amb_afrique",
+        "name": "Zcash Afrique",
+        "flag": "🇹🇬",
+        "description": "Francophone Zcash community connecting enthusiasts and builders across Africa",
+        "image": "/ambassadors-icons/zcashAfrique.png",
+        "twitter": "https://x.com/ZcashAfrique",
+        "x_handle": "ZcashAfrique",
+        "project_site": "http://gleyo.app/ZcashAfrique",
+        "blog": "https://zcashafrique.medium.com/",
+        "country_code": "TG",
+        "region": "africa",
+        "language": "French",
+        "pin_note": "Representative pin for Togo",
+        "coords_source": "manual",
+        "active": true,
+        "last_update": "2026-12-29"
       }
     }
   ]

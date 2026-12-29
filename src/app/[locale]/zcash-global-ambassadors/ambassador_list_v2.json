@@ -195,5 +195,25 @@
     "about": "South African community focused on raising awareness of Zcash, teaching people how private money works, and encouraging adoption in the region.",
     "website": "https://medium.com/@zcashsouthafrica",
     "telegram": "https://t.me/zcashSA"
+  },
+  {
+    "name": "Zcash Afrique",
+    "flag": "🇹🇬",
+    "twitter": "https://x.com/ZcashAfrique",
+    "description": "Francophone Zcash community connecting enthusiasts and builders across Africa",
+    "projectSite": "http://gleyo.app/ZcashAfrique",
+    "image": "/ambassadors-icons/zcashAfrique.png",
+    "blog": "https://zcashafrique.medium.com/",
+    "countryCode": "TG",
+    "region": "africa",
+    "language": "French",
+    "geo_query": "Togo",
+    "pin_note": "Representative pin for Togo",
+    "about": "Zcash Afrique brings together enthusiasts, developers, users, entrepreneurs, and contributors who want to discover Zcash and help grow the ecosystem across Francophone Africa.",
+    "whatsapp": "https://chat.whatsapp.com/CeJKB22WC5u1vyAICgVU11?s=cl&p=i&iam=2",
+    "telegram": "https://t.me/ZcashAfrique",
+    "substack": "https://zcashafrique.substack.com/",
+    "websiteLabel": "Gleyo",
+    "blogLabel": "Medium"
   }
 ]
