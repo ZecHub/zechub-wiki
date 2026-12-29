@@ -23,6 +23,7 @@ import TransactionsSummaryChart from "@/components/Charts/Zcash/TransactionSumma
 import PrivacySetVisualizationChart from "@/components/Charts/Zcash/PrivacySetVisualizationChart";
 import ChartFooter from "@/components/Charts/ChartFooter";
 import useExportDashboardAsPNG from "@/hooks/useExportDashboardAsPNG";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 import { DATA_URL } from "@/lib/chart/data-url";
 import { getLastUpdatedDate } from "@/lib/chart/helpers";
 import "@/components/Charts/index.css";
@@ -32,6 +33,7 @@ function ZcashEmbedContent() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [activeTabState, setActiveTab] = useState("supply");
   const { divChartRef, handleSaveToPng } = useExportDashboardAsPNG();
+  const [network] = useNetworkParam();
 
   // Get embed parameters
   const theme = searchParams?.get("theme") || "dark";
@@ -205,6 +207,7 @@ function ZcashEmbedContent() {
                     imgLabel={activeTab}
                     handleSaveToPng={handleSaveToPng}
                     lastUpdatedDate={activeTab}
+                    network={network}
                   />
                 )}
               </>
