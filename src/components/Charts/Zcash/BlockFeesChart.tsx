@@ -3,7 +3,6 @@ import { useResponsiveFontSize } from "@/hooks/useResponsiveFontSize";
 import { DATA_URL } from "@/lib/chart/data-url";
 import { getBlockFeesData } from "@/lib/chart/helpers";
 import { BlockFees } from "@/lib/chart/types";
-import * as dateFns from "date-fns";
 import { RefObject, useEffect, useMemo, useState } from "react";
 import {
   Area,
@@ -24,7 +23,6 @@ type BlockFeesChartProps = {
 
 const NU7_HEIGHT = 3_543_405;
 const BLOSSOM_HEIGHT = 653_600;
-const NU7_LINE = 3_543_968; // nearest sampled block
 const MEDIAN_WINDOW = 21;
 const MAX_DISPLAY_POINTS = 700;
 const ZAT = 1e8;
@@ -50,10 +48,52 @@ function rollingMedian(
   });
 }
 
+function extractYear(dateStr?: string): string | null {
+  if (!dateStr) return null;
+  const trimmed = dateStr.trim();
+  const mdy = trimmed.match(/^\d{1,2}\/\d{1,2}\/(\d{4})/);
+  if (mdy) return mdy[1];
+  const ymd = trimmed.match(/^(\d{4})[-/]\d{1,2}[-/]\d{1,2}/);
+  if (ymd) return ymd[1];
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : String(parsed.getUTCFullYear());
+}
+
+function toPositiveZats(zec: number | undefined): number | null {
+  if (typeof zec !== "number" || !Number.isFinite(zec) || zec <= 0) {
+    return null;
+  }
+  const zats = Math.round(zec * ZAT);
+  return zats > 0 ? zats : null;
+}
+
 function downsample<T>(arr: T[], max: number): T[] {
   if (arr.length <= max) return arr;
   const step = Math.ceil(arr.length / max);
-  return arr.filter((_, i) => i % step === 0);
+  const lastIndex = arr.length - 1;
+  return arr.filter((_, i) => i % step === 0 || i === lastIndex);
+}
+
+function findReferenceBlock(
+  points: { block: number }[],
+  targetHeight: number,
+  maxStartBlock = targetHeight,
+): number | null {
+  if (!points.length) return null;
+  const first = points[0].block;
+  const last = points[points.length - 1].block;
+  if (first > maxStartBlock || last < targetHeight) return null;
+
+  let best = points[0].block;
+  let bestDist = Math.abs(best - targetHeight);
+  for (let i = 1; i < points.length; i++) {
+    const dist = Math.abs(points[i].block - targetHeight);
+    if (dist < bestDist) {
+      best = points[i].block;
+      bestDist = dist;
+    }
+  }
+  return best;
 }
 
 function niceLogDomain(values: number[], singleYear: boolean): [number, number] {
@@ -66,7 +106,7 @@ function niceLogDomain(values: number[], singleYear: boolean): [number, number] 
   const padLo = singleYear ? 0.2 : 0.25;
   const padHi = singleYear ? 3 : 2.5;
   const floor = Math.max(lo * padLo, 50);
-  const ceil = hi * padHi;
+  const ceil = Math.max(hi * padHi, floor * 2);
   return [floor, ceil];
 }
 
@@ -137,71 +177,77 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
           DATA_URL.blockFeesUrl,
           controller.signal,
         );
-        if (data) setBlockFees(data);
+        if (!controller.signal.aborted && data) {
+          setBlockFees(data);
+        }
       } catch (err) {
-        console.error("Error fetching block fees:", err);
+        if (!controller.signal.aborted) {
+          console.error("Error fetching block fees:", err);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
     fetchAllData();
     return () => controller.abort();
   }, []);
 
-  const availableYears = useMemo(() => {
-    const years = new Set<string>();
-    for (const d of blockFees) {
-      if (!d.Date) continue;
-      try {
-        years.add(dateFns.format(new Date(d.Date), "yyyy"));
-      } catch {
-        /* skip */
-      }
-    }
-    return Array.from(years).sort((a, b) => b.localeCompare(a));
-  }, [blockFees]);
-
-  const hasNsmData = useMemo(
-    () => blockFees.some((d) => d.Block >= NU7_HEIGHT),
+  const nsmRows = useMemo(
+    () => blockFees.filter((d) => d.Block >= NU7_HEIGHT),
     [blockFees],
   );
 
-  const { displayData, yDomain } = useMemo(() => {
-    let filtered = blockFees;
+  const hasNsmData = nsmRows.length > 0;
+  const firstNu7Block = nsmRows[0]?.Block ?? null;
 
-    if (showNsm) {
-      filtered = blockFees.filter((d) => d.Block >= NU7_HEIGHT);
-    } else if (selectedYear !== "all") {
-      filtered = blockFees.filter((d) => {
-        if (!d.Date) return false;
-        try {
-          return dateFns.format(new Date(d.Date), "yyyy") === selectedYear;
-        } catch {
-          return false;
-        }
-      });
+  const modeRows = showNsm ? nsmRows : blockFees;
+
+  const availableYears = useMemo(() => {
+    const years = new Set<string>();
+    for (const d of modeRows) {
+      const year = extractYear(d.Date);
+      if (year) years.add(year);
     }
+    return Array.from(years).sort((a, b) => b.localeCompare(a));
+  }, [modeRows]);
+
+  const effectiveYear =
+    selectedYear !== "all" && availableYears.includes(selectedYear)
+      ? selectedYear
+      : "all";
+
+  const { displayData, yDomain, blossomBlock, nu7Block } = useMemo(() => {
+    const filtered =
+      effectiveYear === "all"
+        ? modeRows
+        : modeRows.filter((d) => extractYear(d.Date) === effectiveYear);
 
     const feesZec = filtered.map((d) => {
       const v = Number(d.Fees);
-      return v > 0 ? v : null;
+      return Number.isFinite(v) && v > 0 ? v : null;
     });
     const mediansZec = rollingMedian(feesZec, MEDIAN_WINDOW);
 
-    const rows = filtered.map((d, i) => ({
-      block: d.Block,
-      fees: feesZec[i] != null ? Math.round(feesZec[i]! * ZAT) : null,
-      minerFees:
-        d.Block >= NU7_HEIGHT && (d.MinerFees ?? 0) > 0
-          ? Math.round((d.MinerFees ?? 0) * ZAT)
-          : null,
-      nsmContribution:
-        d.Block >= NU7_HEIGHT && (d.NsmContribution ?? 0) > 0
-          ? Math.round((d.NsmContribution ?? 0) * ZAT)
-          : null,
-      median: mediansZec[i] != null ? Math.round(mediansZec[i]! * ZAT) : null,
-      date: d.Date,
-    }));
+    const rows = filtered.map((d, i) => {
+      const minerFees =
+        d.Block >= NU7_HEIGHT ? toPositiveZats(d.MinerFees) : null;
+      const nsmContribution =
+        d.Block >= NU7_HEIGHT ? toPositiveZats(d.NsmContribution) : null;
+      return {
+        block: d.Block,
+        fees: feesZec[i] != null ? toPositiveZats(feesZec[i]!) : null,
+        minerFees,
+        nsmContribution,
+        nsmBand:
+          minerFees != null && nsmContribution != null
+            ? ([minerFees, minerFees + nsmContribution] as [number, number])
+            : null,
+        median: mediansZec[i] != null ? toPositiveZats(mediansZec[i]!) : null,
+        date: d.Date,
+      };
+    });
 
     const sampled = downsample(rows, isMobile ? 400 : MAX_DISPLAY_POINTS);
 
@@ -212,11 +258,32 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
       (v): v is number => typeof v === "number" && v > 0,
     );
 
+    const blossom = showNsm
+      ? null
+      : findReferenceBlock(sampled, BLOSSOM_HEIGHT);
+    const nu7 =
+      firstNu7Block != null
+        ? findReferenceBlock(sampled, NU7_HEIGHT, firstNu7Block)
+        : null;
+
     return {
       displayData: sampled,
-      yDomain: niceLogDomain(domainValues, showNsm || selectedYear !== "all"),
+      yDomain: niceLogDomain(domainValues, showNsm || effectiveYear !== "all"),
+      blossomBlock: blossom,
+      nu7Block: nu7,
     };
-  }, [blockFees, selectedYear, isMobile, showNsm]);
+  }, [modeRows, effectiveYear, isMobile, showNsm, firstNu7Block]);
+
+  const handleModeChange = (next: "fees" | "nsm") => {
+    const nextShowNsm = next === "nsm";
+    setShowNsm(nextShowNsm);
+    if (nextShowNsm && selectedYear !== "all") {
+      const hasYearInNsm = nsmRows.some(
+        (d) => extractYear(d.Date) === selectedYear,
+      );
+      if (!hasYearInNsm) setSelectedYear("all");
+    }
+  };
 
   return (
     <ErrorBoundary fallback={"Failed to load Block Fees Chart"}>
@@ -227,7 +294,7 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
           {hasNsmData && (
             <ModePill
               value={showNsm ? "nsm" : "fees"}
-              onChange={(v) => setShowNsm(v === "nsm")}
+              onChange={handleModeChange}
             />
           )}
 
@@ -240,7 +307,7 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
             </label>
             <select
               id="year-filter"
-              value={selectedYear}
+              value={effectiveYear}
               onChange={(e) => setSelectedYear(e.target.value)}
               className="cursor-pointer px-3 py-1.5 text-sm rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
@@ -256,7 +323,6 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
       </div>
 
       <ChartContainer ref={chartRef} loading={loading}>
-        <div className="transition-opacity duration-300">
         <AreaChart
           data={displayData}
           margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
@@ -265,7 +331,7 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
           <XAxis
             dataKey="block"
             tick={{ fontSize: isMobile ? 10 : fontSize, fill: "#94a3b8" }}
-            interval={Math.max(1, Math.floor(displayData.length / 8))}
+            interval={Math.max(0, Math.floor(displayData.length / 8))}
           />
           <YAxis
             scale="log"
@@ -282,33 +348,50 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
               style: { fill: "#64748b", fontSize: 11 },
             }}
           />
-          {!showNsm && displayData.some((d) => d.block >= BLOSSOM_HEIGHT) && (
+          {blossomBlock != null && (
             <ReferenceLine
-              x={BLOSSOM_HEIGHT}
+              x={blossomBlock}
               stroke="#64748b"
               strokeDasharray="3 3"
               strokeOpacity={0.6}
             />
           )}
-          {(() => {
-            const nu7Point = displayData.find((d) => d.block >= NU7_HEIGHT);
-            return nu7Point ? (
-              <ReferenceLine
-                x={nu7Point.block}
-                stroke="#a855f7"
-                strokeDasharray="3 3"
-                strokeOpacity={0.7}
-              />
-            ) : null;
-          })()}
+          {nu7Block != null && (
+            <ReferenceLine
+              x={nu7Block}
+              stroke="#a855f7"
+              strokeDasharray="3 3"
+              strokeOpacity={0.7}
+            />
+          )}
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null;
               const row = payload[0].payload;
               const { date, block, fees } = row;
-              const visible = payload.filter(
-                (e) => e.value != null && Number(e.value) > 0,
-              );
+              const visible = payload
+                .map((e) => {
+                  const value =
+                    e.dataKey === "nsmBand"
+                      ? row.nsmContribution
+                      : Array.isArray(e.value)
+                        ? Number(e.value[1]) - Number(e.value[0])
+                        : e.value;
+                  return {
+                    dataKey: e.dataKey,
+                    name: e.name,
+                    color: e.color,
+                    value,
+                  };
+                })
+                .filter((e) => e.value != null && Number(e.value) > 0)
+                .sort((a, b) =>
+                  a.dataKey === "minerFees" && b.dataKey === "nsmBand"
+                    ? -1
+                    : a.dataKey === "nsmBand" && b.dataKey === "minerFees"
+                      ? 1
+                      : 0,
+                );
               if (!visible.length && !fees) return null;
               return (
                 <div className="rounded-md px-3 py-2 shadow-md border text-sm bg-slate-800 border-slate-700 text-slate-100">
@@ -394,7 +477,7 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
                   />
                   <p>Raw</p>
                 </div>
-                {!showNsm && (
+                {blossomBlock != null && (
                   <div
                     className="flex items-center gap-2 cursor-help"
                     title="Blossom activation (block 653,600) — block time 150s → 75s"
@@ -409,19 +492,21 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
                     <p className="text-slate-500">Blossom</p>
                   </div>
                 )}
-                <div
-                  className="flex items-center gap-2 cursor-help"
-                  title="NU7 activation (block 3,543,405) — 40/60 fee split, block time 75s → 25s"
-                >
-                  <span
-                    className="w-4 h-0.5 inline-block"
-                    style={{
-                      background:
-                        "repeating-linear-gradient(90deg, #a855f7 0 3px, transparent 3px 6px)",
-                    }}
-                  />
-                  <p className="text-purple-400">NU7</p>
-                </div>
+                {nu7Block != null && (
+                  <div
+                    className="flex items-center gap-2 cursor-help"
+                    title="NU7 activation (block 3,543,405) — 40/60 fee split, block time 75s → 25s"
+                  >
+                    <span
+                      className="w-4 h-0.5 inline-block"
+                      style={{
+                        background:
+                          "repeating-linear-gradient(90deg, #a855f7 0 3px, transparent 3px 6px)",
+                      }}
+                    />
+                    <p className="text-purple-400">NU7</p>
+                  </div>
+                )}
               </div>
             )}
           />
@@ -430,11 +515,10 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
             <>
               <Area
                 type="monotone"
-                dataKey="minerFees"
-                name="Miner (40%)"
-                stackId="split"
-                stroke={COLOR_MINER}
-                fill={COLOR_MINER}
+                dataKey="nsmBand"
+                name="NSM (60%)"
+                stroke={COLOR_NSM}
+                fill={COLOR_NSM}
                 fillOpacity={0.45}
                 strokeWidth={1.5}
                 connectNulls
@@ -443,11 +527,10 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
               />
               <Area
                 type="monotone"
-                dataKey="nsmContribution"
-                name="NSM (60%)"
-                stackId="split"
-                stroke={COLOR_NSM}
-                fill={COLOR_NSM}
+                dataKey="minerFees"
+                name="Miner (40%)"
+                stroke={COLOR_MINER}
+                fill={COLOR_MINER}
                 fillOpacity={0.45}
                 strokeWidth={1.5}
                 connectNulls
@@ -469,7 +552,6 @@ export default function BlockFeesChart({ chartRef }: BlockFeesChartProps) {
             />
           )}
         </AreaChart>
-        </div>
       </ChartContainer>
     </ErrorBoundary>
   );
