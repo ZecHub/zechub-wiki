@@ -14,6 +14,8 @@ const DEFAULT_TOP_K = 5;
 
 const SIMILARITY_THRESHOLD = 0.45;
 
+export const CACHE_RETRY_BACKOFF_MS = 30_000;
+
 interface CachedEmbedding {
   id: string;
   embedding: Float32Array;
@@ -22,66 +24,126 @@ interface CachedEmbedding {
 interface GlobalCache {
   data: CachedEmbedding[] | null;
   promise: Promise<CachedEmbedding[]> | null;
+  retryAfter: number;
 }
 
 const g = globalThis as typeof globalThis & { __zechubEmbCache?: GlobalCache };
 if (!g.__zechubEmbCache) {
-  g.__zechubEmbCache = { data: null, promise: null };
+  g.__zechubEmbCache = { data: null, promise: null, retryAfter: 0 };
+} else if (typeof g.__zechubEmbCache.retryAfter !== "number") {
+  g.__zechubEmbCache.retryAfter = 0;
 }
 const _cache = g.__zechubEmbCache;
+
+/** Test-only: clears the in-memory embedding cache and retry cooldown. */
+export function __resetEmbeddingCache(): void {
+  _cache.data = null;
+  _cache.promise = null;
+  _cache.retryAfter = 0;
+}
+
+function parseEmbedding(raw: unknown): Float32Array | null {
+  let arr: unknown = raw;
+  if (typeof raw === "string") {
+    try {
+      arr = JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+  if (!Array.isArray(arr) || arr.length !== EMBEDDING_DIMENSIONS) {
+    return null;
+  }
+  const vec = new Float32Array(EMBEDDING_DIMENSIONS);
+  for (let i = 0; i < EMBEDDING_DIMENSIONS; i++) {
+    const n = arr[i];
+    if (typeof n !== "number" || !Number.isFinite(n)) {
+      return null;
+    }
+    vec[i] = n;
+  }
+  return vec;
+}
 
 async function loadEmbeddingCache(
   supabase: ReturnType<typeof getSupabaseAdminClient>
 ): Promise<CachedEmbedding[]> {
   if (_cache.data) return _cache.data;
   if (_cache.promise) return _cache.promise;
+  if (Date.now() < _cache.retryAfter) return [];
 
   const loadStart = Date.now();
   console.log("[vectorSearch] cache: loading all embeddings from Supabase...");
 
-  _cache.promise = (async () => {
+  // Do not commit empty or truncated page loads to _cache.data, and always clear
+  // _cache.promise on settlement so a transient Supabase error or network blip
+  // cannot permanently poison or lock out the warm instance.
+  const pending: Promise<CachedEmbedding[]> = (async () => {
     const chunks: CachedEmbedding[] = [];
     const PAGE_SIZE = 1000;
     let page = 0;
+    let skipped = 0;
 
-    while (true) {
-      const { data, error } = await supabase
-        .from("docs_embeddings")
-        .select("id, embedding")
-        .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
+    try {
+      while (true) {
+        const { data, error } = await supabase
+          .from("docs_embeddings")
+          .select("id, embedding")
+          .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
 
-      if (error) {
-        console.error("[vectorSearch] cache: fetch error:", error.message);
-        break;
-      }
-      if (!data || data.length === 0) break;
-
-      for (const row of data) {
-        const arr: number[] =
-          typeof row.embedding === "string"
-            ? JSON.parse(row.embedding as string)
-            : (row.embedding as number[]);
-
-        if (Array.isArray(arr) && arr.length === EMBEDDING_DIMENSIONS) {
-          chunks.push({ id: row.id as string, embedding: new Float32Array(arr) });
+        if (error) {
+          console.error("[vectorSearch] cache: fetch error:", error.message);
+          _cache.retryAfter = Date.now() + CACHE_RETRY_BACKOFF_MS;
+          return [];
         }
-      }
+        if (!data || data.length === 0) break;
 
-      page++;
-      if (data.length < PAGE_SIZE) break;
+        for (const row of data) {
+          const vec = parseEmbedding(row.embedding);
+          if (vec) {
+            chunks.push({ id: row.id as string, embedding: vec });
+          } else {
+            skipped++;
+          }
+        }
+
+        page++;
+        if (data.length < PAGE_SIZE) break;
+      }
+    } catch (err) {
+      console.error("[vectorSearch] cache: unexpected load error:", err);
+      _cache.retryAfter = Date.now() + CACHE_RETRY_BACKOFF_MS;
+      return [];
+    }
+
+    if (skipped > 0) {
+      console.warn(`[vectorSearch] cache: skipped ${skipped} invalid embedding row(s)`);
+    }
+
+    if (chunks.length === 0) {
+      console.warn("[vectorSearch] cache: no valid embeddings loaded; retrying after backoff");
+      _cache.retryAfter = Date.now() + CACHE_RETRY_BACKOFF_MS;
+      return [];
     }
 
     console.log(
       `[vectorSearch] cache: loaded ${chunks.length} embeddings in ${Date.now() - loadStart}ms`
     );
     _cache.data = chunks;
+    _cache.retryAfter = 0;
     return chunks;
-  })();
+  })().finally(() => {
+    if (_cache.promise === pending) {
+      _cache.promise = null;
+    }
+  });
 
-  return _cache.promise;
+  _cache.promise = pending;
+  return pending;
 }
 
 function cosineSimilarity(a: Float32Array, b: number[]): number {
+  if (a.length !== b.length) return 0;
   let dot = 0, na = 0, nb = 0;
   for (let i = 0; i < a.length; i++) {
     dot += a[i] * b[i];
@@ -89,7 +151,7 @@ function cosineSimilarity(a: Float32Array, b: number[]): number {
     nb += b[i] * b[i];
   }
   const denom = Math.sqrt(na) * Math.sqrt(nb);
-  return denom > 0 ? dot / denom : 0;
+  return Number.isFinite(denom) && denom > 0 ? dot / denom : 0;
 }
 
 async function searchDocsJS(
@@ -112,8 +174,9 @@ async function searchDocsJS(
   }));
 
   scored.sort((a, b) => b.similarity - a.similarity);
-  const candidates = scored.slice(0, topK * 3).map((s) => s.id);
-  const simMap = new Map(scored.map((s) => [s.id, s.similarity]));
+  const topScored = scored.slice(0, topK * 3);
+  const candidates = topScored.map((s) => s.id);
+  const simMap = new Map(topScored.map((s) => [s.id, s.similarity]));
 
   console.log(
     `[vectorSearch] JS cosine computed in ${Date.now() - t0}ms | top similarity=${scored[0]?.similarity.toFixed(3)}`
@@ -196,6 +259,11 @@ export async function searchDocs(
     return { chunks: [], searchAvailable: null, outOfScope: false };
   }
 
+  if (!hasSupabaseEnv()) {
+    console.warn("[vectorSearch] Supabase env missing; skipping semantic search");
+    return { chunks: [], searchAvailable: null, outOfScope: false };
+  }
+
   let queryEmbedding: number[];
   const embedStart = Date.now();
   try {
@@ -206,8 +274,8 @@ export async function searchDocs(
       dimensions: EMBEDDING_DIMENSIONS,
     });
     const vec = embeddingRes.data[0]?.embedding;
-    if (!vec) {
-      console.error("[vectorSearch] no embedding vector returned from OpenAI");
+    if (!Array.isArray(vec) || vec.length !== EMBEDDING_DIMENSIONS) {
+      console.error("[vectorSearch] invalid embedding vector returned from OpenAI");
       return { chunks: [], searchAvailable: null, outOfScope: false };
     }
     queryEmbedding = vec;
