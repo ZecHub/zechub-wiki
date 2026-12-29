@@ -89,7 +89,7 @@ export default function MediaArchivePage({
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-8 md:py-12">
       <header className="mb-8">
         <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-brand dark:text-brand-soft">
           {eyebrow}
