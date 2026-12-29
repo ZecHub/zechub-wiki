@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 /** Dec 1 – Jan 6 (local time). Adjust to taste. */
 export function isChristmasSeason(date = new Date()): boolean {
-  const m = date.getMonth(); // 0 = Jan
-  const d = date.getDate();
-  return m === 11 || (m === 0 && d <= 6);
+  return date.getMonth() === 11 && date.getDate() <= 26;
 }
 
 /** Set to false to switch all navbar Christmas decorations off. */
