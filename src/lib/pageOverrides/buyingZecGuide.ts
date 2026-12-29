@@ -99,7 +99,7 @@ You need a receiving address before you can withdraw. These wallets are a good p
 ## Before you buy
 
 1. **Check the wallet you chose.** Prefer one that lists Ironwood under Pools.
-2. **Copy a unified address (u1...) if the service accepts it.** It keeps the withdrawal private. Since NU8, new ZEC can't go to a Sapling address (zs...).
+2. **Copy a unified address (u1...) if the service accepts it.** The withdrawal is private if the service pays to the shielded part of that address; some pay to its transparent part. Since NU8, new ZEC can't go to a Sapling address (zs...).
 3. **Otherwise use a transparent address** and shield the funds afterwards. A transparent address is public, so the deposit is visible on-chain until you shield it.
 
 ## After you receive ZEC
