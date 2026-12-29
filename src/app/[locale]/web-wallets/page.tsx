@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { genMetadata, getBanner } from "@/lib/helpers";
 import { Metadata } from "next";
 
@@ -10,6 +10,11 @@ export const metadata: Metadata = genMetadata({
   image: getBanner("using-zcash") || "/content-banners/usingzcash.png",
 });
 
-export default async function Page() {
-  redirect("/wallets?device=Web");
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  redirect({ href: "/wallets?device=Web", locale });
 }

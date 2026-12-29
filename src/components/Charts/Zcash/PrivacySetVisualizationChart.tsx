@@ -169,7 +169,7 @@ function PrivacySetVisualizationChart({
 
   return (
     <ErrorBoundary fallback="Failed to load privacy set chart">
-      <ChartHeader title="Shielded Outputs by Year">
+      <ChartHeader title="Shielded Transactions by Year">
         <button
           onClick={() =>
             setViewMode(viewMode === "linear" ? "circular" : "linear")
@@ -181,7 +181,8 @@ function PrivacySetVisualizationChart({
       </ChartHeader>
 
       <p className="dark:text-slate-400 mt-[-20px] mb-12 text-sm font-light self-start">
-        Cumulative count of fully shielded outputs in each pool over time
+        Cumulative count of transactions that use each pool. One transaction can
+        use more than one pool.
       </p>
 
       {viewMode === "linear" ? (
