@@ -36,6 +36,7 @@ import FaqItem from "./FaqItem";
 import FaqGlance from "./FaqGlance";
 import OrgLinks from "./OrgLinks";
 import DvpnDiagram from "./DvpnDiagram";
+import GlossaryWord from "./GlossaryWord";
 import { mirroredContentImage } from "@/lib/mirroredContentImage";
 
 // Pull a YouTube video id out of any embed/watch/short/v/youtu.be URL form.
@@ -73,6 +74,7 @@ const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-5 py-2.5 text-center text-[15px] font-semibold !text-on-brand no-underline transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:border-brand/40 dark:bg-brand/15 dark:!text-brand-soft dark:hover:border-brand/70 dark:hover:bg-brand/25 dark:hover:!text-white dark:focus-visible:ring-offset-slate-900";
 
 const MdxComponents = {
+  glossaryword: GlossaryWord,
   exchangevideo: ExchangeVideoCard,
   exchangelink: ExchangeLinkCard,
   exchangegrid: ({ children }: { children?: React.ReactNode }) => (
