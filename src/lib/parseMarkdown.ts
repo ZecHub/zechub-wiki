@@ -4,6 +4,17 @@ import {
   type WalletNetworkUpgrade,
 } from "./walletFilterInfo";
 
+// Keep in sync with scripts/check-wallet-filter-info.mjs.
+function splitWalletValues(value: string): string[] {
+  return value
+    // Preserve compound labels that use a pipe inside the label itself.
+    .replace(/Linux \(x86_64\s*\|\s*aarch64\)/gi, "Linux (x86_64 / aarch64)")
+    .replace(/Bitcoin Core-style\s*\|\s*JSON-RPC/gi, "Bitcoin Core-style JSON-RPC")
+    .split(/\s*\|\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 export function parseMarkdown(md: string) {
   const cleanedMd = md
     .split('\n')
@@ -49,23 +60,23 @@ export function parseMarkdown(md: string) {
       }
       else if (line.startsWith('- Devices:')) {
         const value = line.split(': ')[1];
-        if (value) devices.push(...value.split(' | ').map(s => s.trim()));
+        if (value) devices.push(...splitWalletValues(value));
       }
       else if (line.startsWith('- Operating System:')) {
         const value = line.split(': ')[1];
-        if (value) operatingSystem.push(...value.split(' | ').map(s => s.trim()));
+        if (value) operatingSystem.push(...splitWalletValues(value));
       }
       else if (line.startsWith('- Pools:')) {
         const value = line.split(': ')[1];
-        if (value) pools.push(...value.split(' | ').map(s => s.trim()));
+        if (value) pools.push(...splitWalletValues(value));
       }
       else if (line.startsWith('- Wallet Support:')) {
         const value = line.split(': ')[1];
-        if (value) walletSupport.push(...value.split(' | ').map(s => s.trim()));
+        if (value) walletSupport.push(...splitWalletValues(value));
       }
       else if (line.startsWith('- Features:')) {
         const value = line.split(': ')[1];
-        if (value) features.push(...value.split(' | ').map(s => s.trim()));
+        if (value) features.push(...splitWalletValues(value));
       }
       else if (/^- NU\d+(?:\.\d+)?:/i.test(line)) {
         const match = line.match(/^- (NU\d+(?:\.\d+)?):\s*(.+)$/i);

@@ -6,7 +6,8 @@ const ALLOWED_PATHS = [
   `/site/Using_Zcash/Wallets.md`,
 ];
 
-export const revalidate = 300; // 5 minutes
+// Shared by every visitor and the file changes rarely: cache at the CDN for 5 minutes.
+const CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=900";
 
 async function getOctokit(token: string) {
   const { Octokit } = await import("octokit");
@@ -44,8 +45,13 @@ export async function GET(req: NextRequest) {
       ref: BRANCH,
     });
 
-    return NextResponse.json(res.data);
+    return NextResponse.json(res.data, {
+      headers: { "Cache-Control": CACHE_CONTROL },
+    });
   } catch (error) {
+    if ((error as { status?: number })?.status === 404) {
+      return NextResponse.json({ error: "File not found" }, { status: 404 });
+    }
     return NextResponse.json(
       {
         error: `Failed to fetch ${OWNER}/${REPO}`,
