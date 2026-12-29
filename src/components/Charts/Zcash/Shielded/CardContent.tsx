@@ -16,6 +16,7 @@ import { HalvingMeter } from "@/components/HalvingMeter/halving-meter";
 import BlockFeesChart from "../BlockFeesChart";
 import NetworkSolpsChart from "../NetworkSolpsChart";
 import MiningPoolsDominanceChart from "../MiningPoolsDominanceChart";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 
 type ZcashChartProps = {
   divChartRef: RefObject<HTMLDivElement | null>;
@@ -30,6 +31,7 @@ type ZcashChartProps = {
 
 const CardContentShielded = (props: ZcashChartProps) => {
   const { activeTab, onTabChange } = props;   // receive from parent
+  const [network] = useNetworkParam();
 
   return (
     <CardContent>
@@ -53,6 +55,7 @@ const CardContentShielded = (props: ZcashChartProps) => {
         imgLabel={activeTab}
         handleSaveToPng={props.handleSaveToPng}
         lastUpdatedDate={activeTab}
+        network={network}
       />
     </CardContent>
   );
