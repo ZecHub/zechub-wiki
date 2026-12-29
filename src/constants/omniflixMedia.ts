@@ -5,7 +5,7 @@ export const omniflixMedia = [
       "Fast exchange with the support of NEAR. Make deposits, sell, swap including popular TRUMP, MELANIA, BERA and other memes",
     url: "https://omniflix.tv/iv/68657afa72f25e1b0ae3c550",
     poster:
-      "https://imagedelivery.net/-N7cPU9vJaN2bV17tdfWHA/4c3d0c7c-5db2-4177-0ad7-5258e5c57700/standard",
+      "/content-images/omniflix/zechub-x-omniflix-spaces-06f5b392c4.webp",
   },
   {
     title: "Zcash Workshop 3",
@@ -13,7 +13,7 @@ export const omniflixMedia = [
       "Trustless decentralized swaps using atomic swaps with FiroDEX!.",
     url: "https://omniflix.tv/iv/6864596da332ec1b2777ca2a",
     poster:
-      "https://imagedelivery.net/-N7cPU9vJaN2bV17tdfWHA/0e3c1388-bdd1-471d-6d2d-0103990ebb00/standard",
+      "/content-images/omniflix/zcash-workshop-3-ee9e07710e.webp",
   },
   {
     title: "Zcash Workshop 2",
@@ -21,6 +21,6 @@ export const omniflixMedia = [
       "Trustless decentralized swaps using atomic swaps with FiroDEX!.",
     url: "https://omniflix.tv/iv/6864596da332ec1b2777ca2a",
     poster:
-      "https://imagedelivery.net/-N7cPU9vJaN2bV17tdfWHA/03aa641d-f47d-4d6f-ceee-ffe12b60ac00/standard",
+      "/content-images/omniflix/zcash-workshop-2-4a3aa18f73.webp",
   },
 ];
