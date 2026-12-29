@@ -197,6 +197,7 @@ export function getDataUrlsForTab(tabLabel: string): string[] {
     "network solps": DATA_URL.networkSolpsUrl,
     "block fees": DATA_URL.blockFeesUrl,
     ironwood: DATA_URL.ironwoodUrl,
+    nsm: DATA_URL.nsmUrl,
   };
   const v = map[tabLabel];
   if (!v) return [];

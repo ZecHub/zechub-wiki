@@ -8,10 +8,10 @@ import { Area, AreaChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis, Line } f
 import ChartHeader from "../ChartHeader";
 import ChartContainer from "./ChartContainer";
 import { useInMobile } from "@/hooks/useInMobile";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 import DefaultSelect from "@/components/DefaultSelect";
 
 type PoolKey = "all" | "sprout" | "sapling" | "orchard" | "ironwood";
-type Network = "mainnet" | "testnet";
 
 type ShieldedSupplyChartProps = {
   chartRef: RefObject<HTMLDivElement | null>;
@@ -26,7 +26,7 @@ export default function ShieldedSupplyChart({ chartRef, ...props }: ShieldedSupp
   const [loading, setLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedPool, setSelectedPool] = useState<PoolKey>("all");
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useNetworkParam();
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
 

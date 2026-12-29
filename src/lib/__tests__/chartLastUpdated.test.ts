@@ -63,4 +63,18 @@ describe("getLatestDataDateForTab", () => {
       `${isoDay(last)}T00:00:00.000Z`,
     );
   });
+
+  it("dates the NSM tab from its own file", async () => {
+    const last = Date.now() - 12 * DAY;
+    serve([
+      { Date: mdy(last - DAY), nsm: 415.84761494 },
+      { Date: mdy(last), nsm: 416.66032452 },
+    ]);
+
+    // null would make the footer show when shielded_supply.json was committed.
+    await expect(getLatestDataDateForTab("nsm")).resolves.toBe(
+      `${isoDay(last)}T00:00:00.000Z`,
+    );
+    expect(global.fetch).toHaveBeenCalledWith("/data/zcash/nsm.json", expect.anything());
+  });
 });

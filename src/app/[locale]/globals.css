@@ -1172,3 +1172,19 @@ main table tbody tr:hover {
   --nav-fg: #cbd5e1;
   --nav-hover: rgb(255 255 255 / 0.08);
 }
+
+/* ---------------------------------------------------------------------------
+   New year (27 Dec - 6 Jan): the blue accent turns gold, unless the visitor
+   picked a colour theme. SeasonTheme sets the attribute.
+   --------------------------------------------------------------------------- */
+:root[data-season="newyear"]:not([data-color-theme]) {
+  --color-brand: #8f6200;
+  --color-brand-hover: #764f00;
+  --color-brand-soft: #e8b245;
+}
+:root.dark[data-season="newyear"]:not([data-color-theme]) {
+  --color-brand: #e8b245;
+  --color-brand-hover: #c99524;
+  --color-brand-soft: #f3cf7f;
+  --color-on-brand: #1a1305;
+}

@@ -383,7 +383,8 @@ async function main() {
         const md = await fetchText(
           `${RAW}/${OWNER}/${REPO}/${BRANCH}/translations/${locale}/site/${keyUrl}`,
         );
-        return md ? { title: p.title, url: `/${locale}${path}`, markdown: md } : null;
+        // Without the language, the site's links add it.
+        return md ? { title: p.title, url: path, markdown: md } : null;
       },
       CONCURRENCY,
     );

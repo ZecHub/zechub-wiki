@@ -1,6 +1,6 @@
 "use client";
 import '@/components/Donation/donation.css';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 
 const DonationBtn = () => {

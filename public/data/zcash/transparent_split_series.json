@@ -4541,5 +4541,148 @@
     "pq_spent_zec": 1188.97535579,
     "pq_outputs_seen": 666,
     "pq_inputs_seen": 403
+  },
+  {
+    "height": 3725582,
+    "close": "12/28/2026",
+    "transparent_total_zec": 12116160.40809543,
+    "classic_zec": 12108917.421201741,
+    "pq_zec": 7242.98689369,
+    "pq_created_zec": 8431.96224948,
+    "pq_spent_zec": 1188.97535579,
+    "pq_outputs_seen": 666,
+    "pq_inputs_seen": 403
+  },
+  {
+    "height": 3725682,
+    "close": "12/28/2026",
+    "transparent_total_zec": 12116493.70609081,
+    "classic_zec": 12109250.71290955,
+    "pq_zec": 7242.993181259999,
+    "pq_created_zec": 8432.96853705,
+    "pq_spent_zec": 1189.97535579,
+    "pq_outputs_seen": 668,
+    "pq_inputs_seen": 404
+  },
+  {
+    "height": 3725782,
+    "close": "12/28/2026",
+    "transparent_total_zec": 12116660.72370095,
+    "classic_zec": 12109417.73051969,
+    "pq_zec": 7242.993181259999,
+    "pq_created_zec": 8432.96853705,
+    "pq_spent_zec": 1189.97535579,
+    "pq_outputs_seen": 668,
+    "pq_inputs_seen": 404
+  },
+  {
+    "height": 3725882,
+    "close": "12/28/2026",
+    "transparent_total_zec": 12116851.34043881,
+    "classic_zec": 12109608.34777518,
+    "pq_zec": 7242.99266363,
+    "pq_created_zec": 8432.98837614,
+    "pq_spent_zec": 1189.99571251,
+    "pq_outputs_seen": 669,
+    "pq_inputs_seen": 405
+  },
+  {
+    "height": 3725982,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117170.06519553,
+    "classic_zec": 12109927.18237424,
+    "pq_zec": 7242.882821290001,
+    "pq_created_zec": 8438.61714614,
+    "pq_spent_zec": 1195.73432485,
+    "pq_outputs_seen": 672,
+    "pq_inputs_seen": 417
+  },
+  {
+    "height": 3726082,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117375.61814989,
+    "classic_zec": 12110132.7353286,
+    "pq_zec": 7242.88282129,
+    "pq_created_zec": 8439.66622614,
+    "pq_spent_zec": 1196.78340485,
+    "pq_outputs_seen": 673,
+    "pq_inputs_seen": 418
+  },
+  {
+    "height": 3726182,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117463.74326831,
+    "classic_zec": 12110220.85311826,
+    "pq_zec": 7242.890150050001,
+    "pq_created_zec": 8439.6735549,
+    "pq_spent_zec": 1196.78340485,
+    "pq_outputs_seen": 675,
+    "pq_inputs_seen": 418
+  },
+  {
+    "height": 3726282,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117579.70649201,
+    "classic_zec": 12110335.43603822,
+    "pq_zec": 7244.27045379,
+    "pq_created_zec": 8441.05385864,
+    "pq_spent_zec": 1196.78340485,
+    "pq_outputs_seen": 676,
+    "pq_inputs_seen": 418
+  },
+  {
+    "height": 3726382,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117645.73670221,
+    "classic_zec": 12110400.98762999,
+    "pq_zec": 7244.749072220001,
+    "pq_created_zec": 8441.53247707,
+    "pq_spent_zec": 1196.78340485,
+    "pq_outputs_seen": 677,
+    "pq_inputs_seen": 418
+  },
+  {
+    "height": 3726482,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117748.79855595,
+    "classic_zec": 12110504.04888373,
+    "pq_zec": 7244.749672219999,
+    "pq_created_zec": 8441.53649178,
+    "pq_spent_zec": 1196.78681956,
+    "pq_outputs_seen": 680,
+    "pq_inputs_seen": 420
+  },
+  {
+    "height": 3726582,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117848.29298068,
+    "classic_zec": 12110602.3021757,
+    "pq_zec": 7245.99080498,
+    "pq_created_zec": 8442.77762454,
+    "pq_spent_zec": 1196.78681956,
+    "pq_outputs_seen": 682,
+    "pq_inputs_seen": 420
+  },
+  {
+    "height": 3726682,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117933.02424255,
+    "classic_zec": 12110687.03343757,
+    "pq_zec": 7245.99080498,
+    "pq_created_zec": 8442.77762454,
+    "pq_spent_zec": 1196.78681956,
+    "pq_outputs_seen": 682,
+    "pq_inputs_seen": 420
+  },
+  {
+    "height": 3726745,
+    "close": "12/29/2026",
+    "transparent_total_zec": 12117890.49696729,
+    "classic_zec": 12110644.505531609,
+    "pq_zec": 7245.99143568,
+    "pq_created_zec": 8442.77825524,
+    "pq_spent_zec": 1196.78681956,
+    "pq_outputs_seen": 683,
+    "pq_inputs_seen": 420
   }
 ]
