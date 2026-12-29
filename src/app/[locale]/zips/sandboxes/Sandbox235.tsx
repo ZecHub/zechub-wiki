@@ -62,11 +62,11 @@ export default function Sandbox235() {
           <>
             <SbCard title="What ZIP 235 Changes">
               <BodyText>
-                Before NU7, every transaction fee went to the miner. Since NU7, ZIP 235 redirects{" "}
-                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">60% of fees</strong> to a burn (removed from circulation), like Ethereum's EIP-1559. Miners still receive the remaining 40%.
+                Before NU7, every transaction fee went to the miner. Since NU7, ZIP 235 takes{" "}
+                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">60% of fees</strong> out of circulation. Ethereum's EIP-1559 burn is permanent; ZIP 235 intends this ZEC to be paid out again through later block subsidies. Miners still receive the remaining 40%.
               </BodyText>
               <BodyText className="mt-2.5">
-                The deflationary pressure scales with network usage: at today's volumes it's almost negligible, but at Ethereum-like activity it would be material.
+                The effect scales with network usage: at today's volumes it's almost negligible, but at Ethereum-like activity it would be material.
               </BodyText>
             </SbCard>
 
