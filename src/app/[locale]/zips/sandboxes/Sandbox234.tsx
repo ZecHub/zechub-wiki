@@ -18,22 +18,36 @@ import {
   BLOCK_SUBSIDY_ZEC,
   ISSUED_NOW_ZEC,
   MAX_MONEY_ZEC,
+  NEXT_HALVING_HEIGHT,
   RESERVE_NOW_ZEC,
   SNAPSHOT_HEIGHT,
   SNAPSHOT_LABEL,
 } from "./shared";
-import { blockSubsidyZats, issuedZec } from "./schedule";
 
 const BLOCKS_PER_YEAR = 1_261_440; // 25s blocks since NU7
-const SUBSIDY_NOW = BLOCK_SUBSIDY_ZEC; // ZEC/block at the snapshot (post-NU7)
+const HALVING_INTERVAL_BLOCKS = 5_040_000; // ~4 years
 const MAX_MONEY = MAX_MONEY_ZEC;
 const ISSUED_NOW = ISSUED_NOW_ZEC;
 const RESERVE_NOW = RESERVE_NOW_ZEC;
+const BLOCKS_TO_NEXT_HALVING = NEXT_HALVING_HEIGHT - SNAPSHOT_HEIGHT;
 
-// Today's halving step-function: the mainnet block subsidy at each height
-// (next halving at block 6,132,390, then every 5,040,000 blocks).
+// Today's halving step-function: the next halving is at NEXT_HALVING_HEIGHT,
+// then the subsidy halves every HALVING_INTERVAL_BLOCKS.
 function todaySubsidy(blocksFromNow: number): number {
-  return blockSubsidyZats(SNAPSHOT_HEIGHT + blocksFromNow) / 1e8;
+  const halvingsAhead =
+    blocksFromNow < BLOCKS_TO_NEXT_HALVING
+      ? 0
+      : 1 + Math.floor((blocksFromNow - BLOCKS_TO_NEXT_HALVING) / HALVING_INTERVAL_BLOCKS);
+  return BLOCK_SUBSIDY_ZEC / Math.pow(2, halvingsAhead);
+}
+
+// Summed from halving to halving: 80 samples would average across the steps.
+function todaySupply(blocksFromNow: number): number {
+  let supply = ISSUED_NOW;
+  for (let from = 0, to = BLOCKS_TO_NEXT_HALVING; from < blocksFromNow; from = to, to += HALVING_INTERVAL_BLOCKS) {
+    supply += (Math.min(to, blocksFromNow) - from) * todaySubsidy(from);
+  }
+  return supply;
 }
 
 // ZIP 234 smoothed issuance: pick decay constant λ so that the ∫₀^∞ subsidy(h) dh
@@ -46,8 +60,8 @@ function todaySubsidy(blocksFromNow: number): number {
 function smoothedSubsidy(blocksFromNow: number, recycledZec: number): number {
   // Recycling boosts the effective reserve, slowing decay.
   const effectiveReserve = RESERVE_NOW + recycledZec;
-  const lambda = SUBSIDY_NOW / effectiveReserve;
-  return SUBSIDY_NOW * Math.exp(-lambda * blocksFromNow);
+  const lambda = BLOCK_SUBSIDY_ZEC / effectiveReserve;
+  return BLOCK_SUBSIDY_ZEC * Math.exp(-lambda * blocksFromNow);
 }
 
 export default function Sandbox234() {
@@ -85,9 +99,7 @@ export default function Sandbox234() {
     return out;
   }
 
-  // Scheduled supply is summed exactly, block by block, so it does not average
-  // across halving steps the way the sampled curve would.
-  const cumToday = xsBlocks.map((b) => issuedZec(SNAPSHOT_HEIGHT + b));
+  const cumToday = xsBlocks.map(todaySupply);
   const cumSmoothed = cumulative(smoothedSubsidies);
 
   const finalSmoothed = cumSmoothed[cumSmoothed.length - 1];
@@ -160,7 +172,7 @@ export default function Sandbox234() {
           <>
             <ChartCard
               caption="Block subsidy over time"
-              title="Scheduled halvings vs smooth decay (ZIP 234)"
+              title="Halvings (today) vs smooth decay (ZIP 234)"
               now={`${smoothedSubsidies[N - 1].toFixed(4)} ZEC/block`}
               delta={{ text: "no cliffs", kind: "good" }}
             >
@@ -181,7 +193,7 @@ export default function Sandbox234() {
               />
               <Legend
                 items={[
-                  { label: "Scheduled (halvings)", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
+                  { label: "Today (halvings)", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
                   { label: "ZIP 234 (smoothed)", color: "stroke-brand dark:stroke-[#3fa3e0]" },
                 ]}
               />
@@ -195,8 +207,8 @@ export default function Sandbox234() {
                 Math.abs(diff) < 1000
                   ? { text: "≈ same long-term", kind: "good" }
                   : diff > 0
-                    ? { text: `+${fmtZec(diff, 1)} vs scheduled`, kind: "neutral" }
-                    : { text: `${fmtZec(diff, 1)} vs scheduled`, kind: "neutral" }
+                    ? { text: `+${fmtZec(diff, 1)} vs today`, kind: "neutral" }
+                    : { text: `${fmtZec(diff, 1)} vs today`, kind: "neutral" }
               }
             >
               <LineChart
@@ -218,7 +230,7 @@ export default function Sandbox234() {
               />
               <Legend
                 items={[
-                  { label: "Scheduled issuance", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
+                  { label: "Today", color: "stroke-zinc-500 dark:stroke-zinc-400", dashed: true },
                   { label: "ZIP 234 + recycled", color: "stroke-brand dark:stroke-[#3fa3e0]" },
                 ]}
               />
@@ -227,7 +239,7 @@ export default function Sandbox234() {
             <Assumptions
               items={[
                 <>
-                  <strong>Scheduled curve:</strong> the post-NU7 subsidy of 0.52083333 ZEC/block halves at block 6,132,390 (about 2 years after the snapshot) and every 5,040,000 blocks (~4 years) after that. It leaves out ZIP 237 reissuance from the NSM, which starts at block 8,939,664.
+                  <strong>Today's curve:</strong> the post-NU7 subsidy of 0.52083333 ZEC/block halves at block 6,132,390 (about 2 years after the snapshot) and every 5,040,000 blocks (~4 years) after that. It leaves out ZIP 237 reissuance from the NSM, which starts at block 8,939,664.
                 </>,
                 <>
                   <strong>ZIP 234 curve:</strong> S(h) = S₀·exp(-λ·h) with λ = S₀ / (reserve + cumulative burn). This integrates to roughly the same total issuance as today's schedule — the spec's stated goal.
