@@ -87,7 +87,7 @@ id,label,aliases,definition
 5.38,Pool Transfer,Pool Transfers|Pool Transfer (Sapling to Ironwood),"**Pool Transfer** – moving ZEC between the transparent and shielded pools (for example, from Transparent to Orchard). Learn more at [Using Zcash / Shielded Pools](https://zechub.wiki/using-zcash/shielded-pools)."
 5.39,QR Payments,QR Code Payments,**QR Payments** – the wallet supports paying by scanning or showing QR codes.
 5.40,Reproducible Build,,"**Reproducible Build** – the wallet's builds are reproducible, so anyone can verify the release matches the source."
-5.41,RPC Interface,Bitcoin Core-style JSON-RPC,**RPC Interface** – the wallet exposes a remote procedure call interface for developers.
+5.41,RPC Interface,Bitcoin Core-style JSON-RPC|JSON-RPC,**RPC Interface** – the wallet exposes a remote procedure call interface for developers.
 5.42,Secure Enclave,,**Secure Enclave** – the wallet stores keys in the device's hardware secure enclave.
 5.43,Security Key Support,,**Security Key Support** – the wallet supports hardware security keys for signing.
 5.44,Shielded Memo,,**Shielded Memo** – the wallet supports private encrypted memos attached to shielded transactions. See [Using Zcash / Memos](https://zechub.wiki/using-zcash/memos).
@@ -104,7 +104,7 @@ id,label,aliases,definition
 5.55,Voting,,**Voting** – the wallet supports on-chain governance voting for Zcash improvement proposals.
 5.56,Wallet Recovery,,**Wallet Recovery** – the wallet can recover your funds from a recovery phrase.
 5.57,X Tipping,,**X Tipping** – the wallet supports tipping on X (Twitter).
-5.58,ZNS Names,.zcash Names,**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).
+5.58,ZNS Names,.zcash Names|ZNS NamesF,**ZNS Names** – the wallet supports human-readable names from the Zcash Name Service. See the [ZNS documentation](https://zns.tech/).
 5.59,Biometric Authentication,,"**Biometric Authentication** – the wallet can unlock or approve actions with a fingerprint, face, or other biometric check."
 5.60,Multi-Chain,,"**Multi-Chain** – the wallet supports assets or transactions on more than one blockchain, not only Zcash."
 5.61,Offline Private Key Storage,,"**Offline Private Key Storage** – the wallet keeps private keys offline, separate from the networked device that signs or broadcasts transactions."
@@ -114,7 +114,7 @@ id,label,aliases,definition
 5.65,Hardware Wallet Signing,,"**Hardware Wallet Signing** – the wallet can sign transactions using a dedicated hardware wallet, keeping your keys offline."
 5.66,Deposit Webhooks,,**Deposit Webhooks** – the wallet or service can notify another application when it detects an incoming deposit.
 5.67,Multi Wallet,,**Multi Wallet** – the software can manage multiple separate wallets.
-5.68,Post-Quantum Transparent Address (Bonsai),Bonsai (Post-Quantum) Addresses,**Post-Quantum Transparent Address (Bonsai)** – the wallet supports creating or managing transparent addresses secured by Bonsai post-quantum signatures. These addresses do not provide shielded transaction privacy.
+5.68,Post-Quantum Transparent Address (Bonsai),Bonsai (Post-Quantum) Addresses|Post-Quantum Transparent Address,**Post-Quantum Transparent Address (Bonsai)** – the wallet supports creating or managing transparent addresses secured by Bonsai post-quantum signatures. These addresses do not provide shielded transaction privacy.
 5.69,Post-Quantum Vault (Bonsai),,**Post-Quantum Vault (Bonsai)** – the wallet provides a vault feature using Bonsai post-quantum transparent addresses.
 5.70,Send to Post-Quantum Address,,**Send to Post-Quantum Address** – the wallet can send funds to a supported post-quantum address; this does not necessarily mean it can create or spend from one.
 5.71,Cross-Chain Payments (NEAR),,**Cross-Chain Payments (NEAR)** – the wallet supports cross-chain payments using NEAR-based infrastructure.
