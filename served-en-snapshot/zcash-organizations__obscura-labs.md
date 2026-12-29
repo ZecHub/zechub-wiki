@@ -30,7 +30,7 @@ Obscura Labs is also building public monitoring and status pages, so that develo
 
 ## ZecFiat
 
-**ZecFiat** is an Obscura Labs initiative to make it easier to move between ZEC and African local currencies and to lower the barriers for people and businesses that want to buy, use or exchange ZEC. Its structure, supported markets and operating model have not yet been published. See [zecfiat.com](https://zecfiat.com).
+**ZecFiat** is an Obscura Labs initiative to make it easier to move between ZEC and African local currencies and to lower the barriers for people and businesses that want to buy, use or exchange ZEC. Its structure, supported markets and operating model have not yet been published. See the [ZECFiat section of the Obscura Labs website](https://www.obscuralabs.org/#products).
 
 ## Areas of focus
 
