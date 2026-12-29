@@ -18,8 +18,6 @@
 //   - LOCALES read translations/<locale>/site/<key> over raw.githubusercontent,
 //     the same CDN path src/lib/authAndFetch.ts uses and for the same reason:
 //     the contents API is capped at 5,000 requests/hour and this needs ~3,700.
-//     An article without a translation is indexed with its English text, because
-//     that is what the site shows there.
 //   - CURATED entries from src/constants/searcher.ts keep their aliases and
 //     carry a ranking boost, so hand-tuned results cannot regress.
 //   - BEST-EFFORT throughout. A page that fails to read is skipped with a
@@ -198,24 +196,6 @@ export function urlToManifestKey(url, manifestKeys) {
   return null;
 }
 
-/**
- * One page of a language's index. `translated` is null for an article nobody has
- * translated yet. The site shows the original English text there (the one from
- * the content repo, not the one src/lib/pageOverrides makes for English readers),
- * so that is what search has to find.
- */
-export function localizedPage(locale, page, translated, original) {
-  const path = toWikiPath(page.url);
-  const markdown = translated ?? original;
-  if (!path || !markdown) return null;
-  return {
-    title: page.title,
-    url: `/${locale}${path}`,
-    markdown,
-    inEnglish: translated === null,
-  };
-}
-
 // ------------------------------------------------------------- index build
 
 /**
@@ -359,8 +339,6 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
 
   const report = [];
-  /** Per language, how many articles are in the index with their English text. */
-  const inEnglish = new Map();
 
   const writeLocale = (locale, pages) => {
     const index = buildIndex(locale, pages, curatedByUrl, tokenize, tokenSet, markdownToText);
@@ -383,39 +361,27 @@ async function main() {
     warn(`${english.length - keyed.length} english page(s) had no manifest key and are English-only`);
   }
 
-  const { withoutComponents } = await importTs("src/lib/servedEnglish.ts");
-  // The original of an untranslated article is the same for every language.
-  const contentRepo = `${RAW}/${OWNER}/${REPO}/${BRANCH}`;
-  const originals = new Map();
-  const originalOf = (keyUrl) => {
-    if (!originals.has(keyUrl)) originals.set(keyUrl, fetchText(`${contentRepo}/site/${keyUrl}`));
-    return originals.get(keyUrl);
-  };
-
   for (const locale of locales) {
     if (locale === "en" || keyed.length === 0) continue;
     const got = await pooled(
       keyed,
       async (p) => {
         const keyUrl = manifestKeyUrl(p.key);
-        if (!keyUrl) return null;
-        const translated =
-          (await fetchText(`${contentRepo}/translations/${locale}/site/${keyUrl}`)) || null;
-        return localizedPage(
-          locale,
-          p,
-          translated && withoutComponents(translated),
-          translated ? null : await originalOf(keyUrl),
+        const path = toWikiPath(p.url);
+        if (!keyUrl || !path) return null;
+        const md = await fetchText(
+          `${RAW}/${OWNER}/${REPO}/${BRANCH}/translations/${locale}/site/${keyUrl}`,
         );
+        // Without the language, the site's links add it.
+        return md ? { title: p.title, url: path, markdown: md } : null;
       },
       CONCURRENCY,
     );
     const pages = got.filter(Boolean);
-    if (pages.every((page) => page.inEnglish)) {
+    if (pages.length === 0) {
       warn(`${locale}: no translated pages found, skipped`);
       continue;
     }
-    inEnglish.set(locale, pages.filter((page) => page.inEnglish).length);
     writeLocale(locale, pages);
   }
 
@@ -431,9 +397,7 @@ async function main() {
   );
   for (const r of report) {
     const cov = manifestKeys.length ? ` ${((r.pages / manifestKeys.length) * 100).toFixed(0)}%` : "";
-    const count = inEnglish.get(r.locale);
-    const note = count ? `  (${count} not translated yet)` : "";
-    info(`  ${r.locale.padEnd(3)} ${String(r.pages).padStart(4)} pages${cov.padStart(5)}  ${(r.gzip / 1024).toFixed(0).padStart(4)} KB gzipped${note}`);
+    info(`  ${r.locale.padEnd(3)} ${String(r.pages).padStart(4)} pages${cov.padStart(5)}  ${(r.gzip / 1024).toFixed(0).padStart(4)} KB gzipped`);
   }
 }
 

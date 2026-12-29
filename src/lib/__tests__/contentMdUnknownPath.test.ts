@@ -90,24 +90,6 @@ describe("/api/content-md unknown paths", () => {
     expect(res.status).toBe(200);
   });
 
-  it("serves the text the page shows: some English pages are rewritten", async () => {
-    read.mockResolvedValue('<Gallery set="infographics" />');
-    const { GET } = await loadRoute();
-    const english = await GET(get("/glossary-and-faqs/gallery/infographics.md"));
-    expect(await english.text()).toContain("# Zcash Infographics");
-    // Without a translation, other languages show the original.
-    const spanish = await GET(get("/es/glossary-and-faqs/gallery/infographics.md"));
-    expect(await spanish.text()).not.toContain("# Zcash Infographics");
-  });
-
-  it("writes the page's components as Markdown, in translations too", async () => {
-    read.mockResolvedValue('## Lo básico\n\n<FaqItem q="¿Qué es Zcash?">\n\nUna moneda.\n\n</FaqItem>');
-    const { GET } = await loadRoute();
-    const text = await (await GET(get("/es/using-zcash/shielded-pools.md"))).text();
-    expect(text).toContain("### ¿Qué es Zcash?\n\nUna moneda.");
-    expect(text).not.toContain("FaqItem");
-  });
-
   it("still serves a section root, whose folder is the site root", async () => {
     const { GET } = await loadRoute();
     await GET(get("/using-zcash.md"));

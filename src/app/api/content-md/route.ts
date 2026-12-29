@@ -10,15 +10,13 @@ import {
   resolveContentPath,
 } from "@/lib/helpers";
 import { keyToWikiPath, toWikiUrl } from "@/lib/localeCoverage";
-import { servedEnglish, withoutComponents } from "@/lib/servedEnglish";
 import { routing } from "@/i18n/routing";
 
 // Raw-markdown endpoint for LLM/crawler discovery. Every content page is also
 // reachable at its `.md` URL (wired via a rewrite in next.config.mjs), e.g.
 // /using-zcash/shielded-pools.md and /es/using-zcash/shielded-pools.md. This
 // returns the SAME localized markdown the HTML page renders from
-// (getLocalizedFileContentCached, and servedEnglish for the English pages that
-// src/lib/pageOverrides rewrites), served as text/markdown, so bots get clean
+// (getLocalizedFileContentCached), served as text/markdown, so bots get clean
 // text instead of the JS-rendered page.
 const CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
 // Short negative-cache for misses. Without it, a flood of random `.md` paths
@@ -189,14 +187,7 @@ export async function GET(req: NextRequest) {
   // empty-string handling.
   if (markdown === null) return notFound();
 
-  // Only the English page is rewritten. Other languages without a translation
-  // show the original English text.
-  const shown =
-    locale === routing.defaultLocale
-      ? await servedEnglish(slugArray.join("/"), markdown)
-      : withoutComponents(markdown);
-
-  return new NextResponse(withFrontMatter(shown, locale, slugArray), {
+  return new NextResponse(withFrontMatter(markdown, locale, slugArray), {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
