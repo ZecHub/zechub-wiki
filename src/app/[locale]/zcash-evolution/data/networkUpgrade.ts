@@ -308,7 +308,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
   {
     id: "nu7",
     notice: {
-      message: "Sprout holders: NU7 disables v4 transactions, which current Sprout transfers require. Remaining Sprout funds are unspendable.Review any recovery options promptly.",
+      message: "Sprout holders: NU7 disables v4 transactions, which current Sprout transfers require. Remaining Sprout funds are unspendable. Review any recovery options promptly.",
       guidance: "Community-maintained guidance for supported wallets and recovery material; recovery is not guaranteed.",
       links: [
         { title: "ZecHub wallet recovery guide", href: "https://zechub.wiki/using-zcash/recovering-funds" },
@@ -318,10 +318,11 @@ export const networkUpgrades: NetworkUpgrade[] = [
     name: "NU7",
     title: "NU7 — Shorter block intervals and network sustainability",
     subtitle: "Faster Blocks & Network Sustainability",
-    date: "November 5 2026",
+    date: "November 6, 2026",
     networkRollout: [
       { network: "Testnet", state: "activated", date: "October 4, 2026", activationHeight: 4465026 },
-      { network: "Mainnet", state: "activated", date: "November 5, 2026", activationHeight: 3543405 },
+      // Block 3,543,405 was mined at 02:34 UTC on November 6 (the evening of November 5 in US time zones).
+      { network: "Mainnet", state: "activated", date: "November 6, 2026", activationHeight: 3543405 },
     ],
     blockHeight: 3543405,
     comparison: {
@@ -332,7 +333,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
         "Scheduled issuance over time is preserved by lowering each block subsidy and lengthening the halving interval.",
     },
     description:
-      "The current NU7 reduces target block spacing to 25 seconds, adds shielded action limits and the Network Sustainability Mechanism, removes 60% of transaction fees from circulation, and disables v4 transactions.",
+      "NU7 reduced target block spacing to 25 seconds, added shielded action limits and the Network Sustainability Mechanism, began removing 60% of transaction fees from circulation, and disabled v4 transactions.",
     features: [
       "Shielded action limits and 25-second target block spacing (ZIP 218)",
       "Network Sustainability Mechanism (ZIP 237)",
