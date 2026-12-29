@@ -131,7 +131,7 @@ export function AnalyticsDashboard({ proposals }: AnalyticsDashboardProps) {
   }, [sorted]);
 
   const approvalData = useMemo(() => {
-    const byMonth = new Map<string, { totalApproval: number; count: number }>();
+    const byMonth = new Map<string, { yes: number; total: number }>();
     sorted
       .filter(
         (p) =>
@@ -143,19 +143,17 @@ export function AnalyticsDashboard({ proposals }: AnalyticsDashboardProps) {
         const yes = parseInt(p.proposal.votes.yes, 10);
         const no = parseInt(p.proposal.votes.no, 10);
         const abstain = parseInt(p.proposal.votes.abstain, 10);
-        const total = yes + no + abstain;
-        const approval = total > 0 ? (yes / total) * 100 : 0;
         const key = formatMonth(p.createdAt);
-        const existing = byMonth.get(key) ?? { totalApproval: 0, count: 0 };
+        const existing = byMonth.get(key) ?? { yes: 0, total: 0 };
         byMonth.set(key, {
-          totalApproval: existing.totalApproval + approval,
-          count: existing.count + 1,
+          yes: existing.yes + yes,
+          total: existing.total + yes + no + abstain,
         });
       });
     return Array.from(byMonth.entries()).map(
-      ([month, { totalApproval, count }]) => ({
+      ([month, { yes, total }]) => ({
         month,
-        approval: Math.round((totalApproval / count) * 10) / 10,
+        approval: total > 0 ? Math.round((yes / total) * 1000) / 10 : 0,
       }),
     );
   }, [sorted]);

@@ -50,7 +50,7 @@ const chip =
 
 // Logos that replace the image coming from the wallet list in the content repo.
 const walletLogoOverrides: { [key: string]: { src: string; keepColors?: boolean } } = {
-  zallet: { src: "/dex-logos/zebra-icon.png", keepColors: true }, // Zcash Foundation zebra
+  zallet: { src: "/Logo/zcash-logo.png", keepColors: true }, // Zcash logo
   noirwallet: { src: "/dex-logos/noirwallet-text.png" }, // wordmark only, no grey backdrop
   atomicwallet: { src: "/content-images/wallets/atomic.webp", keepColors: true }, // preserve dark blue circle in dark mode
 };

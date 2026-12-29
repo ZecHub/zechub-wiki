@@ -48,6 +48,8 @@ function entry(block: string): string {
     const m = lines[li].match(/^!\[logo\]\((\/content-images\/wallets\/[^\s)]+)\.webp\s+"([^"]*)"\)/);
     // Some entries already link the "-icon" file (onekey-icon.webp); do not add the suffix twice.
     if (m) icon = `<img src="${m[1].replace(/-icon$/, "")}-icon.webp" alt="${m[2]} logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> `;
+    // The Zcash logo is already a standalone icon in the wiki public assets.
+    else if (lines[li] === '![logo](/Logo/zcash-logo.png "Zallet")') icon = '<img src="/Logo/zcash-logo.png" alt="Zallet logo" width="40" height="40" className="!inline-block !m-0 mr-4 align-middle" /> ';
     else return block;
   }
   const bullets = lines.filter((l, k) => k > hi && k !== li && /^- /.test(l));

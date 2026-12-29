@@ -1,34 +1,26 @@
 {
-  "generatedAt": "2026-12-07T17:14:19.087Z",
-  "filesScanned": 253,
-  "linksFound": 4730,
-  "uniqueExternalChecked": 1750,
-  "retriedAfterNetworkFailure": 32,
+  "generatedAt": "2026-12-28T21:05:02.986Z",
+  "filesScanned": 263,
+  "linksFound": 5252,
+  "uniqueExternalChecked": 1889,
+  "retriedAfterNetworkFailure": 64,
   "allowlistEntries": 6,
   "totals": {
-    "dns": 3,
-    "broken": 8,
-    "route": 2,
-    "asset": 3,
+    "dns": 1,
+    "broken": 22,
+    "route": 0,
+    "asset": 0,
     "tls": 2,
-    "timeout": 0,
-    "error": 7,
+    "timeout": 1,
+    "error": 5,
     "invalid": 0,
-    "blocked": 198,
-    "redirect": 217,
-    "duplicate": 333,
+    "blocked": 234,
+    "redirect": 230,
+    "duplicate": 395,
     "revived": 0
   },
-  "serious": 16,
+  "serious": 23,
   "findings": [
-    {
-      "kind": "dns",
-      "url": "https://plisio.net/",
-      "file": "site/Using_Zcash/Payment_Processors.md",
-      "line": 21,
-      "alsoIn": 3,
-      "detail": "EAI_AGAIN"
-    },
     {
       "kind": "dns",
       "url": "https://www.poolin.com/",
@@ -38,12 +30,13 @@
       "detail": "ENOTFOUND"
     },
     {
-      "kind": "dns",
-      "url": "https://www.zallet.io/",
-      "file": "site/Zcash_Tech/Zallet.md",
-      "line": 203,
-      "alsoIn": 0,
-      "detail": "ENOTFOUND"
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/",
+      "file": "site/Glossary_and_FAQs/FAQ.md",
+      "line": 71,
+      "alsoIn": 6,
+      "status": 503,
+      "detail": "HTTP 503"
     },
     {
       "kind": "broken",
@@ -56,30 +49,111 @@
     },
     {
       "kind": "broken",
-      "url": "https://www.imf.org/en/about",
-      "file": "site/Research/Navigating_the_Central_Bank_Digital_Currency.md",
-      "line": 104,
+      "url": "https://raw.githubusercontent.com/akash-network/console/refs/heads/main/apps/deploy-web/public/images/deploy-with-akash-btn.svg",
+      "file": "site/guides/Akash_Network_Zakura.md",
+      "line": 31,
+      "alsoIn": 1,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/transactions/8dd212847a97c5eb9cee5e7e58c4d9e739f4156273ae3b2da1a4ff79ad95ff82",
+      "file": "site/guides/Blockchain_Explorers.md",
+      "line": 20,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/transactions/19a4be270089490ece2e5fe7a6c9b9804af3c7ed43e1fb1b744b0fb29070fa5d",
+      "file": "site/guides/Blockchain_Explorers.md",
+      "line": 22,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://shieldedlabs.github.io/crosslink_book/branches/main/crosslink-design-overview-20260914.html",
+      "file": "site/guides/Crosslink_Feature_Net.md",
+      "line": 249,
       "alsoIn": 0,
       "status": 404,
       "detail": "HTTP 404"
     },
     {
       "kind": "broken",
-      "url": "https://testnet.zcashexplorer.app/",
-      "file": "site/Start_Here/Developer_Resources.md",
-      "line": 79,
+      "url": "https://raw.githubusercontent.com/ZecHub/zechub/main/site/guides/assets/ledger-zec-04-device-verify-addresses.png",
+      "file": "site/guides/Ledger_Shielded_ZEC.md",
+      "line": 70,
       "alsoIn": 0,
-      "status": 500,
-      "detail": "HTTP 500"
+      "status": 503,
+      "detail": "HTTP 503"
     },
     {
       "kind": "broken",
-      "url": "https://bsky.app/profile/zcashesp.bsky.social",
-      "file": "site/Zcash_Community/Community_Links.md",
-      "line": 27,
+      "url": "https://raw.githubusercontent.com/ZecHub/zechub/main/site/guides/assets/ledger-zec-06-device-review-shielding.png",
+      "file": "site/guides/Ledger_Shielded_ZEC.md",
+      "line": 81,
       "alsoIn": 0,
-      "status": 404,
-      "detail": "HTTP 404"
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://raw.githubusercontent.com/ZecHub/zechub/main/site/guides/assets/ledger-zec-08-private-send.png",
+      "file": "site/guides/Ledger_Shielded_ZEC.md",
+      "line": 92,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/nodes",
+      "file": "site/guides/Visualizing_the_Zcash_Network.md",
+      "line": 125,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://raw.githubusercontent.com/ZecHub/zechub/main/site/Zcash_Tech/assets/nu7-block-timing.png",
+      "file": "site/Research/What_25_Second_Blocks_Actually_Change.md",
+      "line": 19,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://raw.githubusercontent.com/particl/whitepaper/master/Particl%20Whitepaper%20Draft%20v0.3.pdf",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 80,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/ua/u17sawf3pdh7z6tsy83vhjd2z7sztpy9y87wyyqz4vqshn3yhch28q3ud3lr0etadl3flz4c9zdrtn9lwlf23vzmjnll97efxzg9h0rjzn9qvhvqr8p3394ysnfhg560xxxc66yxzh8r548myxn3l2qrc9pfrt8nrzhxvlpuuykv7czjsm",
+      "file": "site/Start_Here/What_is_ZecHub.md",
+      "line": 54,
+      "alsoIn": 1,
+      "status": 503,
+      "detail": "HTTP 503"
+    },
+    {
+      "kind": "broken",
+      "url": "https://mainnet.zcashexplorer.app/transactions/28d6da27d74dc91e45175a7aff6023bc85578603dd77f1b49782a28f8f481034",
+      "file": "site/Using_Zcash/Solana_ZEC_to_Shielded.md",
+      "line": 144,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
     },
     {
       "kind": "broken",
@@ -101,12 +175,48 @@
     },
     {
       "kind": "broken",
-      "url": "https://z.cash/network/?funding=#funding",
-      "file": "site/Zcash_Community/Zcash_Governance.md",
-      "line": 128,
+      "url": "https://zkoy.fun/",
+      "file": "site/Zcash_Community/Community_Projects.md",
+      "line": 347,
       "alsoIn": 0,
-      "status": 520,
-      "detail": "HTTP 520"
+      "status": 530,
+      "detail": "HTTP 530"
+    },
+    {
+      "kind": "broken",
+      "url": "https://electriccoin.co/",
+      "file": "site/Zcash_Organizations/Electric_Coin_Company.md",
+      "line": 6,
+      "alsoIn": 0,
+      "status": 404,
+      "detail": "HTTP 404"
+    },
+    {
+      "kind": "broken",
+      "url": "https://www.financialprivacyfoundation.org/_files/ugd/9ba471_16b6c85b5eb645c9847536d2fdb72434.pdf",
+      "file": "site/Zcash_Organizations/Financial_Privacy_Foundation.md",
+      "line": 35,
+      "alsoIn": 0,
+      "status": 404,
+      "detail": "HTTP 404"
+    },
+    {
+      "kind": "broken",
+      "url": "https://www.financialprivacyfoundation.org/_files/ugd/9ba471_679a364148984518be3b728cf1df04d8.pdf",
+      "file": "site/Zcash_Organizations/Financial_Privacy_Foundation.md",
+      "line": 37,
+      "alsoIn": 1,
+      "status": 404,
+      "detail": "HTTP 404"
+    },
+    {
+      "kind": "broken",
+      "url": "https://pay.frontiercompute.io/protocol/info",
+      "file": "site/Zcash_Tech/ZAP1_Attestation_Protocol.md",
+      "line": 47,
+      "alsoIn": 0,
+      "status": 503,
+      "detail": "HTTP 503"
     },
     {
       "kind": "broken",
@@ -118,45 +228,10 @@
       "detail": "HTTP 520"
     },
     {
-      "kind": "route",
-      "url": "/zcash-tech/zcash-monetary-policy",
-      "file": "site/Using_Zcash/Zcash_Mining_Guide.md",
-      "line": 44,
-      "detail": "no file at site/Zcash_Tech/Zcash_Monetary_Policy.md"
-    },
-    {
-      "kind": "route",
-      "url": "/zcash-tech/zcash-monetary-policy",
-      "file": "site/Using_Zcash/Zcash_Mining_Guide.md",
-      "line": 348,
-      "detail": "no file at site/Zcash_Tech/Zcash_Monetary_Policy.md"
-    },
-    {
-      "kind": "asset",
-      "url": "/content-images/wallets/Cupcake",
-      "file": "site/Using_Zcash/Wallets.md",
-      "line": 583,
-      "detail": "not found in zechub-wiki/public"
-    },
-    {
-      "kind": "asset",
-      "url": "/content-images/wallets/Wizard",
-      "file": "site/Using_Zcash/Wallets.md",
-      "line": 596,
-      "detail": "not found in zechub-wiki/public"
-    },
-    {
-      "kind": "asset",
-      "url": "/content-images/wallets/shapeshift.webp",
-      "file": "site/Using_Zcash/Wallets.md",
-      "line": 609,
-      "detail": "not found in zechub-wiki/public"
-    },
-    {
       "kind": "tls",
-      "url": "https://swarb.co.uk/miller-v-race-1758/",
-      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
-      "line": 84,
+      "url": "https://zavax-oracle.red.dev/",
+      "file": "site/guides/Avalanche_RedBridge.md",
+      "line": 18,
       "alsoIn": 0,
       "detail": "CERT_HAS_EXPIRED"
     },
@@ -165,24 +240,16 @@
       "url": "https://blog.infura.io/post/an-introduction-to-ipfs",
       "file": "site/ZFAV_Club/Guides_for_Creators/Publish_Site_on_IPFS.md",
       "line": 23,
-      "alsoIn": 1,
+      "alsoIn": 0,
       "detail": "ERR_SSL_TLSV1_UNRECOGNIZED_NAME"
     },
     {
-      "kind": "error",
-      "url": "https://zavax-oracle.red.dev/",
-      "file": "site/guides/Avalanche_RedBridge.md",
-      "line": 18,
+      "kind": "timeout",
+      "url": "https://www.cbc.ca/1.5002955",
+      "file": "site/Start_Here/Self_Custody_Explained_Simply.md",
+      "line": 141,
       "alsoIn": 0,
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "kind": "error",
-      "url": "https://zcashfaucet.jinolabs.xyz/",
-      "file": "site/Start_Here/Developer_Resources.md",
-      "line": 81,
-      "alsoIn": 2,
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "detail": "no response in 15s"
     },
     {
       "kind": "error",
@@ -221,7 +288,7 @@
       "url": "https://squirrel.surf/",
       "file": "site/ZFAV_Club/Guides_for_Creators/Publish_Site_on_IPFS.md",
       "line": 29,
-      "alsoIn": 1,
+      "alsoIn": 0,
       "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
@@ -271,6 +338,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20260903010654/https://electriccoin.co/blog/shielded-ecosystem/",
+      "file": "site/Glossary_and_FAQs/FAQ.md",
+      "line": 103,
+      "alsoIn": 2,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/ZecHub/zechub/edit/main/site/Glossary_and_FAQs/FAQ.md",
       "file": "site/Glossary_and_FAQs/FAQ.md",
       "line": 205,
@@ -295,6 +371,15 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20260823181644/https://zavax-oracle.red.dev/",
+      "file": "site/guides/Avalanche_RedBridge.md",
+      "line": 65,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -331,6 +416,15 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20260118172223/https://free2z.cash/docs/category/for-supporters/",
+      "file": "site/guides/Free2z_Live.md",
+      "line": 191,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -399,6 +493,24 @@
       "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/guides/ShapeShift_Zcash.md",
       "file": "site/guides/ShapeShift_Zcash.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20210126180411/https://shapeshift.com/fox-token",
+      "file": "site/guides/ShapeShift_Zcash.md",
+      "line": 170,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
@@ -568,10 +680,64 @@
     },
     {
       "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Privacy_Tools/Arti_Tor.md",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 26,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
       "url": "https://gitlab.torproject.org/tpo/core/arti",
       "file": "site/Privacy_Tools/Arti_Tor.md",
-      "line": 47,
-      "alsoIn": 2,
+      "line": 64,
+      "alsoIn": 1,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://gitlab.torproject.org/tpo/core/arti/-/blob/main/doc/safer-build.md",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 83,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://gitlab.torproject.org/tpo/core/arti/-/blob/main/crates/arti/src/arti-example-config.toml",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 93,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://gitlab.torproject.org/tpo/core/arti/-/blob/main/crates/arti/README.md#using-arti-with-tor-browser",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 100,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CONTRIBUTING.md",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 133,
+      "alsoIn": 0,
       "status": 403,
       "detail": "HTTP 403"
     },
@@ -604,6 +770,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20250319054025/https://www.altcoinbuzz.io/reviews/what-is-shade-protocol/",
+      "file": "site/Privacy_Tools/Shade_Protocol.md",
+      "line": 74,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Privacy_Tools/Tor_and_I2P.md",
       "file": "site/Privacy_Tools/Tor_and_I2P.md",
       "line": 1,
@@ -624,7 +799,7 @@
       "kind": "blocked",
       "url": "https://nordvpn.com/",
       "file": "site/Privacy_Tools/VPN_and_DVPN.md",
-      "line": 79,
+      "line": 92,
       "alsoIn": 0,
       "status": 403,
       "detail": "HTTP 403"
@@ -637,6 +812,15 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://radar.cloudflare.com/post-quantum",
+      "file": "site/Privacy_Tools/Web_Browsers.md",
+      "line": 44,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
     },
     {
       "kind": "blocked",
@@ -730,6 +914,69 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20240616051603/https://app.firn.cash/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 14,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20250617111826/https://firn.cash/whitepaper.pdf",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 15,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20260820131421/https://boltz.exchange/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 27,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20230525142208/https://docs.boltz.exchange/en/latest/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 27,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20251208112713/https://sienna.network/whitepaper/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 35,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20250823165939/https://shield.lightprotocol.com/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 40,
+      "alsoIn": 1,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20240810094007/https://fairyswap.finance:443/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 51,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://penumbra.zone/blog/valetudo-testnet/",
       "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
       "line": 57,
@@ -739,21 +986,21 @@
     },
     {
       "kind": "blocked",
-      "url": "https://ironfish.network/",
+      "url": "https://web.archive.org/web/20251205120607/https://ironfish.network/",
       "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
       "line": 61,
       "alsoIn": 0,
-      "status": 402,
-      "detail": "HTTP 402"
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
-      "url": "https://ironfish.network/learn/whitepaper",
+      "url": "https://web.archive.org/web/20251115204624/https://ironfish.network/learn/whitepaper/introduction",
       "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
       "line": 61,
       "alsoIn": 0,
-      "status": 402,
-      "detail": "HTTP 402"
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -793,17 +1040,26 @@
     },
     {
       "kind": "blocked",
-      "url": "https://www.theblock.co/post/163586/aave-says-on-chain-wallet-address-censorship-will-require-dao-consensus",
-      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
-      "line": 86,
+      "url": "https://github.com/zechub/zechub/edit/main/site/Start_Here/New_User_Guide.md",
+      "file": "site/Start_Here/New_User_Guide.md",
+      "line": 1,
       "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
+      "status": 302,
+      "detail": "GitHub login required"
     },
     {
       "kind": "blocked",
-      "url": "https://github.com/zechub/zechub/edit/main/site/Start_Here/New_User_Guide.md",
-      "file": "site/Start_Here/New_User_Guide.md",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Start_Here/Self_Custody_Explained_Simply.md",
+      "file": "site/Start_Here/Self_Custody_Explained_Simply.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Start_Here/Shielded_Zcash_Explained_Simply.md",
+      "file": "site/Start_Here/Shielded_Zcash_Explained_Simply.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
@@ -898,6 +1154,15 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://tipz.cash/",
+      "file": "site/Using_Zcash/Creators_and_Tips.md",
+      "line": 85,
+      "alsoIn": 1,
+      "status": 402,
+      "detail": "HTTP 402"
     },
     {
       "kind": "blocked",
@@ -1054,6 +1319,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20260823012524/https://electriccoin.co/blog/unified-addresses-in-zcash-explained/#:~:text=The%20unified%20address%20(UA)%20is,within%20the%20broader%20Zcash%20ecosystem.",
+      "file": "site/Using_Zcash/Transactions.md",
+      "line": 206,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Using_Zcash/Transparent_Exchange_Addresses.md",
       "file": "site/Using_Zcash/Transparent_Exchange_Addresses.md",
       "line": 1,
@@ -1065,6 +1339,15 @@
       "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Using_Zcash/Unified_Addresses.md",
       "file": "site/Using_Zcash/Unified_Addresses.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Using_Zcash/Wallet_Birthday_Height.md",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
@@ -1144,21 +1427,30 @@
     },
     {
       "kind": "blocked",
-      "url": "https://zecblock.com/",
-      "file": "site/Zcash_Community/Community_Blogs.md",
-      "line": 22,
-      "alsoIn": 5,
-      "status": 429,
-      "detail": "HTTP 429"
-    },
-    {
-      "kind": "blocked",
       "url": "https://github.com/Zechub/zechub/edit/main/site/Zcash_Community/Community_Links.md",
       "file": "site/Zcash_Community/Community_Links.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20241206041317/https://testnet.exblo.app/",
+      "file": "site/Zcash_Community/Community_Projects.md",
+      "line": 164,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20250309010146/https://zlink.click/",
+      "file": "site/Zcash_Community/Community_Projects.md",
+      "line": 200,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -1261,6 +1553,24 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20230206195124/https://blog.infura.io/post/an-introduction-to-ipfs",
+      "file": "site/Zcash_Community/ZFAV_Club/Guides/Website_On_IPFS.md",
+      "line": 19,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20250719173722/http://www.squirrel.surf/",
+      "file": "site/Zcash_Community/ZFAV_Club/Guides/Website_On_IPFS.md",
+      "line": 27,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Organizations/Electric_Coin_Company.md",
       "file": "site/Zcash_Organizations/Electric_Coin_Company.md",
       "line": 1,
@@ -1324,6 +1634,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://projects.propublica.org/nonprofits/organizations/820707962",
+      "file": "site/Zcash_Organizations/Zcash_Foundation.md",
+      "line": 23,
+      "alsoIn": 0,
+      "status": 403,
+      "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/ZecHub/zechub/edit/main/site/Zcash_Organizations/ZKAV.md",
       "file": "site/Zcash_Organizations/ZKAV.md",
       "line": 1,
@@ -1348,6 +1667,24 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Bonsai.md",
+      "file": "site/Zcash_Tech/Bonsai.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://www.coindesk.com/tech/2026/12/03/zcash-developers-line-up-quantum-resistant-upgrades-as-nsa-urges-faster-shift",
+      "file": "site/Zcash_Tech/Bonsai.md",
+      "line": 99,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -1387,12 +1724,30 @@
     },
     {
       "kind": "blocked",
+      "url": "https://web.archive.org/web/20181229032543/https://z.cash.foundation/blog/statement-on-asics/",
+      "file": "site/Zcash_Tech/Equihash.md",
+      "line": 100,
+      "alsoIn": 1,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
       "url": "https://www.coindesk.com/tech/2018/06/28/zcash-votes-against-asic-resistance-in-boon-for-big-miners/",
       "file": "site/Zcash_Tech/Equihash.md",
       "line": 101,
       "alsoIn": 1,
       "status": 429,
       "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/FROST_Escrow.md",
+      "file": "site/Zcash_Tech/FROST_Escrow.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
     },
     {
       "kind": "blocked",
@@ -1504,15 +1859,6 @@
     },
     {
       "kind": "blocked",
-      "url": "https://zecblock.com/block/3428143",
-      "file": "site/Zcash_Tech/Is_Zcash_Post_Quantum.md",
-      "line": 165,
-      "alsoIn": 0,
-      "status": 429,
-      "detail": "HTTP 429"
-    },
-    {
-      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Lightwallet_Nodes.md",
       "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
       "line": 1,
@@ -1576,6 +1922,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/NU8.md",
+      "file": "site/Zcash_Tech/NU8.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Orchard.md",
       "file": "site/Zcash_Tech/Orchard.md",
       "line": 1,
@@ -1621,6 +1976,15 @@
     },
     {
       "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Post_Quantum_Designs.md",
+      "file": "site/Zcash_Tech/Post_Quantum_Designs.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Post_Quantum_Security.md",
       "file": "site/Zcash_Tech/Post_Quantum_Security.md",
       "line": 1,
@@ -1632,6 +1996,15 @@
       "kind": "blocked",
       "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Project_Tachyon.md",
       "file": "site/Zcash_Tech/Project_Tachyon.md",
+      "line": 1,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "GitHub login required"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://github.com/zechub/zechub/edit/main/site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
       "line": 1,
       "alsoIn": 0,
       "status": 302,
@@ -1882,12 +2255,12 @@
     },
     {
       "kind": "blocked",
-      "url": "https://claude.ai/",
+      "url": "https://www.llama2.ai/",
       "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
-      "line": 19,
+      "line": 22,
       "alsoIn": 0,
-      "status": 403,
-      "detail": "HTTP 403"
+      "status": 451,
+      "detail": "HTTP 451"
     },
     {
       "kind": "blocked",
@@ -1924,6 +2297,24 @@
       "alsoIn": 0,
       "status": 403,
       "detail": "HTTP 403"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20250601174514/https://labs.openai.com/",
+      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
+      "line": 51,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
+    },
+    {
+      "kind": "blocked",
+      "url": "https://web.archive.org/web/20260310162301/https://play.ht/",
+      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
+      "line": 85,
+      "alsoIn": 0,
+      "status": 429,
+      "detail": "HTTP 429"
     },
     {
       "kind": "blocked",
@@ -2224,6 +2615,15 @@
     },
     {
       "kind": "redirect",
+      "url": "https://age-encryption.org/",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "line": 60,
+      "alsoIn": 1,
+      "status": 302,
+      "detail": "→ https://github.com/FiloSottile/age"
+    },
+    {
+      "kind": "redirect",
       "url": "https://app.near-intents.org/",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
       "line": 10,
@@ -2282,7 +2682,7 @@
       "file": "site/guides/Using_ZEC_in_DeFi.md",
       "line": 325,
       "alsoIn": 0,
-      "status": 307,
+      "status": 301,
       "detail": "→ /"
     },
     {
@@ -2386,15 +2786,6 @@
     },
     {
       "kind": "redirect",
-      "url": "https://age-encryption.org/",
-      "file": "site/guides/Zcash_Devtool.md",
-      "line": 53,
-      "alsoIn": 0,
-      "status": 302,
-      "detail": "→ https://github.com/FiloSottile/age"
-    },
-    {
-      "kind": "redirect",
       "url": "https://sslip.io/",
       "file": "site/guides/Zcash_Stack.md",
       "line": 46,
@@ -2433,25 +2824,43 @@
       "kind": "redirect",
       "url": "https://www.rust-lang.org/",
       "file": "site/Privacy_Tools/Arti_Tor.md",
-      "line": 30,
+      "line": 47,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://rust-lang.org/"
     },
     {
       "kind": "redirect",
+      "url": "https://www.torproject.org/download/",
+      "file": "site/Privacy_Tools/Arti_Tor.md",
+      "line": 100,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "→ https://download.torproject.org/"
+    },
+    {
+      "kind": "redirect",
       "url": "https://mailvelope.com/",
       "file": "site/Privacy_Tools/PGP_Encryption.md",
-      "line": 15,
+      "line": 27,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /en"
     },
     {
       "kind": "redirect",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-openpgp-pqc/",
+      "file": "site/Privacy_Tools/PGP_Encryption.md",
+      "line": 97,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "→ /doc/rfc9980/"
+    },
+    {
+      "kind": "redirect",
       "url": "https://bisonrelay.org/download",
       "file": "site/Privacy_Tools/Secure_Messengers.md",
-      "line": 44,
+      "line": 62,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://bisonrelay.org/download/"
@@ -2602,15 +3011,6 @@
     },
     {
       "kind": "redirect",
-      "url": "https://docs.zkbob.com/zkbob-overview/basic-concepts",
-      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
-      "line": 65,
-      "alsoIn": 0,
-      "status": 307,
-      "detail": "→ https://app.gitbook.com/o/-Loxl4rmid_XZStTXG0U/sites/site_WqcZo/zkbob-overview/basic-concepts"
-    },
-    {
-      "kind": "redirect",
       "url": "https://docs.oxen.io/",
       "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
       "line": 77,
@@ -2620,12 +3020,30 @@
     },
     {
       "kind": "redirect",
+      "url": "https://docs.scrt.network/",
+      "file": "site/Research/ZK_Shielded_Asset_Platforms.md",
+      "line": 92,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://secret.zone/docs/"
+    },
+    {
+      "kind": "redirect",
       "url": "https://discord.gg/6AK7keWFaK",
       "file": "site/Start_Here/Developer_Resources.md",
-      "line": 97,
+      "line": 93,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://discord.com/invite/6AK7keWFaK"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://www.theblock.co/post/163586/aave-says-on-chain-wallet-address-censorship-will-require-dao-consensus",
+      "file": "site/Start_Here/Fungibility_Explained_Simply.md",
+      "line": 86,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ /news/regulation/2022-08-15-aave-says-on-chain-wallet-address-censorship-will-require-dao-consensus-163586"
     },
     {
       "kind": "redirect",
@@ -2635,6 +3053,15 @@
       "alsoIn": 6,
       "status": 301,
       "detail": "→ https://discord.com/invite/zcash"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://www.zingolabs.org/",
+      "file": "site/Start_Here/Shielded_Zcash_Explained_Simply.md",
+      "line": 73,
+      "alsoIn": 3,
+      "status": 301,
+      "detail": "→ https://zingolabs.org/"
     },
     {
       "kind": "redirect",
@@ -2674,15 +3101,6 @@
     },
     {
       "kind": "redirect",
-      "url": "https://www.zingolabs.org/",
-      "file": "site/Start_Here/Who_Can_See_Your_Zcash_Payment.md",
-      "line": 67,
-      "alsoIn": 2,
-      "status": 301,
-      "detail": "→ https://zingolabs.org/"
-    },
-    {
-      "kind": "redirect",
       "url": "https://electriccoin.co/blog/explaining-viewing-keys/",
       "file": "site/Start_Here/Who_Can_See_Your_Zcash_Payment.md",
       "line": 76,
@@ -2703,7 +3121,7 @@
       "kind": "redirect",
       "url": "https://z.cash/support/faq/#:~:text=Zcash's%20monetary%20base%20is%20the,3.125%20ZEC%20comes%20into%20circulation.",
       "file": "site/Start_Here/Zcash_Monetary_Policy.md",
-      "line": 69,
+      "line": 74,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /learn"
@@ -2743,6 +3161,15 @@
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://zodl.com/zooko-and-a-new-focus-for-zcash-resilience/"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://zec.suprnova.cc/StartMining",
+      "file": "site/Using_Zcash/Buying_ZEC.md",
+      "line": 19,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://zec.suprnova.cc/StartMining.html"
     },
     {
       "kind": "redirect",
@@ -2926,11 +3353,38 @@
     },
     {
       "kind": "redirect",
+      "url": "https://youtu.be/jcuecUCiOBs",
+      "file": "site/Using_Zcash/Spend_Zcash/Top_10_Places_to_spend_ZEC.md",
+      "line": 368,
+      "alsoIn": 0,
+      "status": 303,
+      "detail": "→ https://www.youtube.com/watch?v=jcuecUCiOBs&feature=youtu.be"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://youtu.be/y-TijLXQ3G8",
+      "file": "site/Using_Zcash/Spend_Zcash/Top_10_Places_to_spend_ZEC.md",
+      "line": 372,
+      "alsoIn": 0,
+      "status": 303,
+      "detail": "→ https://www.youtube.com/watch?v=y-TijLXQ3G8&feature=youtu.be"
+    },
+    {
+      "kind": "redirect",
       "url": "https://sspwallet.io/",
       "file": "site/Using_Zcash/Wallets.md",
-      "line": 225,
+      "line": 230,
       "alsoIn": 0,
       "status": 307,
+      "detail": "→ /en"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://p.cash/",
+      "file": "site/Using_Zcash/Wallets.md",
+      "line": 651,
+      "alsoIn": 0,
+      "status": 302,
       "detail": "→ /en"
     },
     {
@@ -2991,16 +3445,16 @@
       "kind": "redirect",
       "url": "https://openzcash.org/",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 164,
+      "line": 168,
       "alsoIn": 0,
       "status": 307,
-      "detail": "→ /zcg"
+      "detail": "→ /news"
     },
     {
       "kind": "redirect",
       "url": "https://free2z.cash/zCat/zpage/zecsite-static-javascript-free-website-generator-in-java-for-zcash-news",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 205,
+      "line": 209,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ /zCat/zecsite-static-javascript-free-website-generator-in-java-for-zcash-news"
@@ -3009,7 +3463,7 @@
       "kind": "redirect",
       "url": "https://forum.zcashcommunity.com/t/rhea-finance-zcash-gateway-browser-wallet-cross-chain-defi/55073",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 294,
+      "line": 323,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://forum.zcashcommunity.com/t/zcash-gateway-browser-wallet-cross-chain-defi/55073"
@@ -3018,16 +3472,16 @@
       "kind": "redirect",
       "url": "https://nano-gpt.com/conversation/new",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 310,
+      "line": 339,
       "alsoIn": 0,
       "status": 307,
-      "detail": "→ /chat"
+      "detail": "→ https://nano-gpt.com/chat"
     },
     {
       "kind": "redirect",
       "url": "https://cypherpunk.com/",
       "file": "site/Zcash_Community/Community_Projects.md",
-      "line": 330,
+      "line": 359,
       "alsoIn": 1,
       "status": 308,
       "detail": "→ https://www.cypherpunk.com/"
@@ -3142,6 +3596,33 @@
     },
     {
       "kind": "redirect",
+      "url": "https://www.financialprivacyfoundation.org/post/partnership-announcement-zechub",
+      "file": "site/Zcash_Organizations/Financial_Privacy_Foundation.md",
+      "line": 16,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ /#programs"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://www.financialprivacyfoundation.org/grants",
+      "file": "site/Zcash_Organizations/Financial_Privacy_Foundation.md",
+      "line": 35,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ /#programs"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://shieldedlabs.net/governance/",
+      "file": "site/Zcash_Organizations/Shielded_Labs.md",
+      "line": 72,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://governance.shieldedlabs.net/"
+    },
+    {
+      "kind": "redirect",
       "url": "https://forum.zcashcommunity.com/t/nu7-token-holder-vote/56912",
       "file": "site/Zcash_Organizations/Valar_Group.md",
       "line": 188,
@@ -3219,7 +3700,7 @@
       "line": 100,
       "alsoIn": 2,
       "status": 302,
-      "detail": "→ https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20"
+      "detail": "→ https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v23"
     },
     {
       "kind": "redirect",
@@ -3227,7 +3708,7 @@
       "file": "site/Zcash_Tech/Crosslink_Protocol.md",
       "line": 105,
       "alsoIn": 0,
-      "status": 308,
+      "status": 301,
       "detail": "→ /crosslink/"
     },
     {
@@ -3288,7 +3769,7 @@
       "kind": "redirect",
       "url": "https://docs.coinmetrics.io/network-data/network-data-overview",
       "file": "site/Zcash_Tech/Full_Nodes.md",
-      "line": 105,
+      "line": 82,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://kb.talostrading.com/coinmetrics/network-data/network-data-overview"
@@ -3333,7 +3814,7 @@
       "kind": "redirect",
       "url": "https://tpo.pages.torproject.net/core/arti/",
       "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
-      "line": 72,
+      "line": 80,
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://arti.torproject.org/core/arti/"
@@ -3346,6 +3827,33 @@
       "alsoIn": 0,
       "status": 301,
       "detail": "→ https://zodl.com/new-release-5-0-0/"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://forum.zcashcommunity.com/t/60258",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "line": 40,
+      "alsoIn": 1,
+      "status": 301,
+      "detail": "→ https://forum.zcashcommunity.com/t/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/60258"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://forum.zcashcommunity.com/t/59915",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "line": 62,
+      "alsoIn": 1,
+      "status": 301,
+      "detail": "→ https://forum.zcashcommunity.com/t/zcash-s-transition-to-post-quantum-security/59915"
+    },
+    {
+      "kind": "redirect",
+      "url": "https://forum.zcashcommunity.com/t/60255",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "line": 114,
+      "alsoIn": 0,
+      "status": 301,
+      "detail": "→ https://forum.zcashcommunity.com/t/engineering-behind-ironwood-and-beyond/60255"
     },
     {
       "kind": "redirect",
@@ -3781,6 +4289,15 @@
     },
     {
       "kind": "redirect",
+      "url": "https://claude.ai/",
+      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
+      "line": 19,
+      "alsoIn": 0,
+      "status": 302,
+      "detail": "→ https://claude.ai/login"
+    },
+    {
+      "kind": "redirect",
       "url": "https://chat.openai.com/",
       "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
       "line": 20,
@@ -3796,15 +4313,6 @@
       "alsoIn": 0,
       "status": 302,
       "detail": "→ /chat?q=Bing+AI&showconv=1&FORM=hpcodx"
-    },
-    {
-      "kind": "redirect",
-      "url": "https://www.llama2.ai/",
-      "file": "site/ZFAV_Club/Guides_for_Creators/AI_tools.md",
-      "line": 22,
-      "alsoIn": 0,
-      "status": 301,
-      "detail": "→ https://juditoto.best/"
     },
     {
       "kind": "redirect",
@@ -4164,6 +4672,76 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://zcash.github.io/zallet/",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-2005",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0326",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0219",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0321",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0318",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0218",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0315",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0203",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0316",
+      "file": "site/guides/Shielded_Payment_Processing_Developer_Guide.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://thorchain.org/",
       "file": "site/guides/Using_ZEC_in_DeFi.md",
       "count": 5,
@@ -4376,8 +4954,8 @@
       "kind": "duplicate",
       "url": "https://gitlab.torproject.org/tpo/core/arti",
       "file": "site/Privacy_Tools/Arti_Tor.md",
-      "count": 3,
-      "detail": "appears 3 times in this file"
+      "count": 2,
+      "detail": "appears 2 times in this file"
     },
     {
       "kind": "duplicate",
@@ -4535,13 +5113,6 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/zcash/lightwalletd",
-      "file": "site/Start_Here/Developer_Resources.md",
-      "count": 2,
-      "detail": "appears 2 times in this file"
-    },
-    {
-      "kind": "duplicate",
       "url": "https://github.com/zcash/librustzcash",
       "file": "site/Start_Here/Developer_Resources.md",
       "count": 2,
@@ -4571,6 +5142,13 @@
     {
       "kind": "duplicate",
       "url": "https://zips.z.cash/zip-1016",
+      "file": "site/Start_Here/Development_Fund.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-1018",
       "file": "site/Start_Here/Development_Fund.md",
       "count": 3,
       "detail": "appears 3 times in this file"
@@ -4661,7 +5239,7 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://zips.z.cash/zip-1015",
+      "url": "https://zips.z.cash/zip-1018",
       "file": "site/Start_Here/Zcash_Monetary_Policy.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -4829,6 +5407,13 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://www.petrapay.xyz",
+      "file": "site/Using_Zcash/Payment_Processors.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://zgo.cash/",
       "file": "site/Using_Zcash/Payment_Processors.md",
       "count": 3,
@@ -4850,13 +5435,6 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://plisio.net/",
-      "file": "site/Using_Zcash/Payment_Processors.md",
-      "count": 4,
-      "detail": "appears 4 times in this file"
-    },
-    {
-      "kind": "duplicate",
       "url": "https://pay.binance.com/en",
       "file": "site/Using_Zcash/Payment_Processors.md",
       "count": 3,
@@ -4866,6 +5444,13 @@
       "kind": "duplicate",
       "url": "https://zips.z.cash/zip-0321",
       "file": "site/Using_Zcash/Payment_Request_URIs.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/sovright/argos/releases/tag/v2.0.0",
+      "file": "site/Using_Zcash/Recovering_Funds.md",
       "count": 3,
       "detail": "appears 3 times in this file"
     },
@@ -4936,6 +5521,97 @@
       "kind": "duplicate",
       "url": "https://zips.z.cash/zip-0316",
       "file": "site/Using_Zcash/Unified_Addresses.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0326",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zechub.wiki/tools?tool=wallet-birthday",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 5,
+      "detail": "appears 5 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0307",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://docs.rs/zcash_client_backend/latest/zcash_client_backend/data_api/struct.AccountBirthday.html",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://support.zodl.com/article/12-backing-up-zodl",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://support.zodl.com/article/13-recovering-your-zodl-wallet",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://hhanh00.github.io/zkool2/recipe/account.html",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zcash.github.io/zallet/guide/backup.html",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0032",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://support.zodl.com/article/31-rescanning-an-existing-keystone-wallet",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/zingolabs/zingolib/blob/dev/bin/cli/README.md",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zcash.github.io/zallet/cli/migrate-zcashd-wallet.html",
+      "file": "site/Using_Zcash/Wallet_Birthday_Height.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
@@ -5032,6 +5708,13 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://minezec.org/",
+      "file": "site/Using_Zcash/Zcash_Mining_Pools.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://zecmap.com/",
       "file": "site/Using_Zcash/Zecmap.md",
       "count": 4,
@@ -5109,14 +5792,28 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://zips.z.cash/zip-1016",
+      "url": "https://zips.z.cash/zip-1018",
+      "file": "site/Zcash_Community/Zcash_Governance.md",
+      "count": 4,
+      "detail": "appears 4 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-1015",
       "file": "site/Zcash_Community/Zcash_Governance.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
     {
       "kind": "duplicate",
-      "url": "https://zips.z.cash/zip-1015",
+      "url": "https://zips.z.cash/zip-1016",
+      "file": "site/Zcash_Community/Zcash_Governance.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash",
       "file": "site/Zcash_Community/Zcash_Governance.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -5333,6 +6030,13 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://shieldedlabs.net/crosslink-faq/",
+      "file": "site/Zcash_Tech/Crosslink_Protocol.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://github.com/ShieldedLabs/crosslink_monolith/releases",
       "file": "site/Zcash_Tech/Crosslink_Protocol.md",
       "count": 2,
@@ -5438,7 +6142,7 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://web.archive.org/web/20180624193812/https://z.cash.foundation/blog/statement-on-asics/",
+      "url": "https://web.archive.org/web/20181229032543/https://z.cash.foundation/blog/statement-on-asics/",
       "file": "site/Zcash_Tech/Equihash.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -5466,14 +6170,21 @@
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/zcash/zallet",
-      "file": "site/Zcash_Tech/Full_Nodes.md",
+      "url": "https://zips.z.cash/zip-0312",
+      "file": "site/Zcash_Tech/FROST_Escrow.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
     {
       "kind": "duplicate",
-      "url": "https://github.com/zcash/lightwalletd",
+      "url": "https://zips.z.cash/zip-2005",
+      "file": "site/Zcash_Tech/FROST_Escrow.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/zcash/zallet",
       "file": "site/Zcash_Tech/Full_Nodes.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -5613,6 +6324,13 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://fastz.cash",
+      "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://github.com/zcashlabs/ztreamer",
       "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
       "count": 3,
@@ -5624,6 +6342,34 @@
       "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
       "count": 3,
       "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zingolabs.org/zingod/",
+      "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://status.zec.global",
+      "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/ShieldedLabs/zero-indexer",
+      "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zecblock.com/network/attestations",
+      "file": "site/Zcash_Tech/Lightwallet_Nodes.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
     },
     {
       "kind": "duplicate",
@@ -5788,6 +6534,90 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0280",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://cryptobriefing.com/zcash-bonsai-quantum-resistant-upgrade/",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0274",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0273",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0219",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0248",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://x.com/ZakuraZcash/status/2129364079995478024",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://coinmarketcap.com/academy/article/zcash-holders-vote-quantum-security-measures",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://forum.zcashcommunity.com/t/zodls-position-on-the-independent-coinholder-poll/59952",
+      "file": "site/Zcash_Tech/NU8.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://www.rfc-editor.org/rfc/rfc9458.html",
+      "file": "site/Zcash_Tech/Oblivious_HTTP.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/zodl-inc/zodl-ohttp",
+      "file": "site/Zcash_Tech/Oblivious_HTTP.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://zips.z.cash/zip-0224",
       "file": "site/Zcash_Tech/Orchard.md",
       "count": 2,
@@ -5900,6 +6730,20 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://zcash.github.io/pqzcash/",
+      "file": "site/Zcash_Tech/Post_Quantum_Designs.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://github.com/zcash/pqzcash",
+      "file": "site/Zcash_Tech/Post_Quantum_Designs.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://zechub.wiki/zcash-tech/the-turnstile",
       "file": "site/Zcash_Tech/Project_Tachyon.md",
       "count": 2,
@@ -5928,6 +6772,62 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0219",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 4,
+      "detail": "appears 4 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0274",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://forum.zcashcommunity.com/t/60258",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-2005",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://forum.zcashcommunity.com/t/59915",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0280",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://tachyon.z.cash/",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://seanbowe.com/blog/tachyon-scaling-zcash-oblivious-synchronization/",
+      "file": "site/Zcash_Tech/Road_To_Quantum_Safe_ZEC.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.30.0",
       "file": "site/Zcash_Tech/Shielded_Cold_Signing.md",
       "count": 2,
@@ -5936,6 +6836,27 @@
     {
       "kind": "duplicate",
       "url": "https://zips.z.cash/zip-0316",
+      "file": "site/Zcash_Tech/Unified_Addresses.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0326",
+      "file": "site/Zcash_Tech/Unified_Addresses.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0219",
+      "file": "site/Zcash_Tech/Unified_Addresses.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0273",
       "file": "site/Zcash_Tech/Unified_Addresses.md",
       "count": 2,
       "detail": "appears 2 times in this file"
@@ -6180,6 +7101,13 @@
     },
     {
       "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0032",
+      "file": "site/Zero_to_Zero_Knowledge/Mnemonic_Seed_Phrases.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
       "url": "https://x.com/AnnaRRose",
       "file": "site/Zero_to_Zero_Knowledge/Podcasts/Podcasts.md",
       "count": 6,
@@ -6238,6 +7166,20 @@
       "kind": "duplicate",
       "url": "https://youtu.be/nrtoRgb7g28?si=jVOri_8TfykI4ufq",
       "file": "site/Zero_to_Zero_Knowledge/Podcasts/Podcasts.md",
+      "count": 2,
+      "detail": "appears 2 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0316",
+      "file": "site/Zero_to_Zero_Knowledge/Zcash_Addresses.md",
+      "count": 3,
+      "detail": "appears 3 times in this file"
+    },
+    {
+      "kind": "duplicate",
+      "url": "https://zips.z.cash/zip-0229",
+      "file": "site/Zero_to_Zero_Knowledge/Zcash_Addresses.md",
       "count": 2,
       "detail": "appears 2 times in this file"
     },
