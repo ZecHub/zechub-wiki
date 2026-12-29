@@ -734,9 +734,10 @@ const ZingolibTab = () => {
             Not ready for NU8:
           </strong>{" "}
           v8.0.0, the latest stable release, stops at NU7. It can&apos;t read
-          transactions mined since NU8 activated (block 3,685,000 on Mainnet, 17
-          December 2026; block 4,726,000 on Testnet), and the network rejects
-          the transactions it builds. NU8 support comes with v9.0.0, now a
+          NU8 transactions, in use since block 3,685,000 on Mainnet (17
+          December 2026) and block 4,726,000 on Testnet. Sync stops with an
+          error, even for a new, empty wallet, and the network rejects the
+          transactions it builds. NU8 support comes with v9.0.0, now a
           release candidate. Check the{" "}
           <a
             href="https://github.com/zingolabs/zingolib/releases"
@@ -806,7 +807,7 @@ cp target/release/nym-proxy ~/.cargo/bin/`}
 
       <InfoBox>
         {qs?.zingoNetworkNote ??
-          "Zingolib has no Mainnet/Testnet switch of its own \u2014 it follows whichever network the lightwalletd or Zaino instance you point --server at is running on."}
+          "Zingo CLI uses Mainnet unless you add --chain testnet or --chain regtest. The lightwalletd or Zaino instance you point --server at must be on the same network, and each network needs its own --data-dir."}
       </InfoBox>
 
       <ResourcesSection />
