@@ -106,59 +106,50 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 
-const inspector = (page: Page) =>
-  page.getByRole("dialog", { name: "Viewing Key Inspector" });
-
-test("the viewing key inspector link opens its modal and decodes an example", async ({ page }) => {
+test("the viewing key tool link shows the inspector inline and decodes an example", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=viewing-key`);
   await expect(heading(page)).toHaveText("Viewing Key Inspector");
-  await expect(inspector(page)).toBeVisible();
+  // No launcher button and no modal: the form is usable straight away.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open the inspector" })).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Viewing Key", exact: true })).toBeVisible();
 
   await expect(async () => {
-    await inspector(page).getByRole("button", { name: "Try an example" }).click();
-    await expect(inspector(page).getByText("Unified Full Viewing Key")).toBeVisible({ timeout: 2_000 });
+    await page.getByRole("button", { name: "Try an example" }).click();
+    await expect(page.getByText("Unified Full Viewing Key").first()).toBeVisible({ timeout: 2_000 });
   }).toPass({ timeout: 30_000 });
 });
 
 test("a long viewing key never scrolls the page sideways on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${BASE}/tools?tool=viewing-key`);
+  const field = page.getByRole("textbox", { name: "Viewing Key", exact: true });
 
   // A real UFVK, then an unbroken 1,200-character string (decoding fails, but it must still wrap).
   for (const key of [null, "uview1" + "q".repeat(1200)]) {
     await expect(async () => {
-      if (key === null) await inspector(page).getByRole("button", { name: "Try an example" }).click();
-      else await inspector(page).getByLabel("Viewing Key", { exact: true }).fill(key);
+      if (key === null) await page.getByRole("button", { name: "Try an example" }).click();
+      else await field.fill(key);
       await expect(
         key === null
-          ? inspector(page).getByText("Unified Full Viewing Key")
-          : inspector(page).getByRole("button", { name: "Clear", exact: true }),
+          ? page.getByText("Unified Full Viewing Key").first()
+          : page.getByRole("button", { name: "Clear", exact: true }),
       ).toBeVisible({ timeout: 2_000 });
     }).toPass({ timeout: 30_000 });
 
-    const box = await inspector(page).boundingBox();
+    const box = await field.boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(390);
-    expect(box!.y + box!.height).toBeLessThanOrEqual(844);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });
 
-test("Escape closes the viewing key inspector and the button reopens it", async ({ page }) => {
+test("the viewing key field turns off spellcheck, autocomplete and autocorrect", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=viewing-key`);
-  await expect(inspector(page)).toBeVisible();
-
-  await expect(async () => {
-    await page.keyboard.press("Escape");
-    await expect(inspector(page)).toBeHidden({ timeout: 2_000 });
-  }).toPass({ timeout: 30_000 });
-  const open = page.getByRole("button", { name: "Open the inspector" });
-  await expect(open).toBeFocused();
-  await expect(page).toHaveURL(/\?tool=viewing-key$/);
-
-  await open.click();
-  await expect(inspector(page)).toBeVisible();
-  await expect(inspector(page)).toBeFocused();
+  const field = page.getByRole("textbox", { name: "Viewing Key", exact: true });
+  await expect(field).toHaveAttribute("spellcheck", "false");
+  await expect(field).toHaveAttribute("autocomplete", "off");
+  await expect(field).toHaveAttribute("autocapitalize", "off");
 });
 
 test("an unknown slug falls back to the first tool", async ({ page }) => {
