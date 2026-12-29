@@ -37,6 +37,8 @@ export class ViewingKeyError extends Error {
   }
 }
 
+const enc = new TextEncoder();
+
 // ---------- Unified viewing keys (ZIP 316) ----------
 
 const UVK_HRPS: Record<string, { kind: 'ufvk' | 'uivk'; network: Network; revision: 0 | 2 }> = {
@@ -89,7 +91,7 @@ const NAMES: Record<number, string> = {
   0xe1: 'Expiry time',
 };
 
-export function readCompactSize(b: Uint8Array, pos: number): [number, number] {
+function readCompactSize(b: Uint8Array, pos: number): [number, number] {
   const first = b[pos];
   if (first === undefined) throw new ViewingKeyError('Truncated item');
   if (first < 0xfd) return [first, pos + 1];
@@ -102,7 +104,7 @@ export function readCompactSize(b: Uint8Array, pos: number): [number, number] {
   return [v, pos + 1 + size];
 }
 
-export function readLE(b: Uint8Array) {
+function readLE(b: Uint8Array) {
   let v = 0;
   for (let k = b.length - 1; k >= 0; k--) v = v * 256 + b[k];
   return v;
@@ -125,7 +127,7 @@ function inspectUnified(hrp: string, words: number[]): KeyInspection {
     throw new ViewingKeyError('Invalid encoded length');
   }
   const pad = new Uint8Array(16);
-  pad.set(Uint8Array.from(hrp, (c) => c.charCodeAt(0)));
+  pad.set(enc.encode(hrp));
   if (!raw.subarray(raw.length - 16).every((v, k) => v === pad[k])) {
     throw new ViewingKeyError('Padding check failed: the key is corrupted or was made for another network');
   }

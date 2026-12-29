@@ -6,7 +6,6 @@ import {
   zip321AmountToZatoshis,
 } from "../zip321Inspect";
 import { buildZip321Uri, SAPLING_CLOSED_NOTE } from "../zip321";
-import revision2 from "./fixtures/revision2-addresses.json";
 
 if (typeof globalThis.TextEncoder === "undefined") {
   globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
@@ -228,6 +227,17 @@ describe("inspectZip321Uri: other parameters, networks and warnings", () => {
     ]);
   });
 
+  it.each([
+    ["zu1vwlpny68nkeeltp20e6sxyhkh34uf30yctn4pk4jmucqaw9tj4j4c05czhk9hs3y8jw907az65uedwvh7u2vsyns2st8rukef5zmmx36", "mainnet"],
+    ["tu1y9xmxqf57nx9puzezv72ktwuppt49az5zswpjhr3uj7695werkearnejf64xu6qa25x", "mainnet"],
+    ["zutest1xudymsnvqz3ad73nqckt2sdzp3t0zzsvkqmlguj9dn7keedsklqlq6et8l8eu5qyeux4276gqxz20fp7t7042w299w4l6dn6dyzak6hj", "testnet"],
+    ["tutest14mjxupp9nz7u3k0dzx3u27nptl72yqf0s6ptr6fxa0vk8ft0j5yvywhkrvqlaxlysu5603jrmqjtl9mjtqyw5e6t8crr8ye3cd8yagflv6uc2vhs0zjhp6egnfrjrzfxcrdy7t8c4qf", "testnet"],
+  ])("knows the zu and tu prefixes: %s", (address, network) => {
+    const r = inspectZip321Uri(`zcash:${address}?amount=1`);
+    expect(r.issues).toEqual([]);
+    expect(r.payments[0]).toMatchObject({ addressKind: "unified", network });
+  });
+
   it("warns that + in a label is a literal plus sign", () => {
     const r = inspectZip321Uri(`zcash:${TRANSPARENT}?label=Coffee+shop`);
     expect(r.valid).toBe(true);
@@ -308,47 +318,5 @@ describe("amount helpers", () => {
     expect(classifyZip321Address("t3abc")).toEqual({ kind: "transparent", network: "mainnet" });
     expect(classifyZip321Address("textest1abc")).toEqual({ kind: "tex", network: "testnet" });
     expect(classifyZip321Address("ztabc")).toEqual({ kind: "sprout", network: "testnet" });
-  });
-});
-
-describe("inspectZip321Uri: Revision 2 Unified Addresses (zu1, tu1)", () => {
-  it.each([
-    ["zu", revision2.shieldedOnly, "mainnet"],
-    ["tu", revision2.transparentAndOrchard, "mainnet"],
-    ["zutest", revision2.testnetShieldedOnly, "testnet"],
-    ["tutest", revision2.testnetTransparent, "testnet"],
-  ])("recognises a %s address and accepts a memo", (_prefix, address, network) => {
-    expect(classifyZip321Address(address)).toEqual({ kind: "unified", network });
-    expect(inspectZip321Uri(`zcash:${address}?amount=1&memo=YQ`)).toMatchObject({ valid: true, network, issues: [] });
-  });
-
-  it("rejects a memo when the address has only transparent receivers", () => {
-    expect(errors(`zcash:${revision2.postQuantum}?memo=YQ`).join()).toMatch(/transparent address/);
-    expect(errors(`zcash:${revision2.transparentOnly}?memo=YQ`).join()).toMatch(/transparent address/);
-  });
-
-  it("warns on a Sapling-only zu address", () => {
-    expect(inspectZip321Uri(`zcash:${revision2.saplingOnly}`).issues.map((i) => i.message)).toEqual([SAPLING_CLOSED_NOTE]);
-  });
-
-  it("rejects an address with an item wallets must understand", () => {
-    expect(errors(`zcash:${revision2.unknownRequired}?amount=1`)).toEqual([
-      "This address has a required item (type 0xe5) that this tool doesn't know, so it can't be used here.",
-    ]);
-  });
-
-  it("reports an address that has expired, or that expires after a block", () => {
-    expect(errors(`zcash:${revision2.expiredTime}?amount=1`)).toEqual([
-      "This address expired on 1 July 2026, so wallets must not pay it. Ask for a new one.",
-    ]);
-    const byHeight = inspectZip321Uri(`zcash:${revision2.expiryHeight}?amount=1`);
-    expect(byHeight.valid).toBe(true);
-    expect(byHeight.issues.map((i) => i.message)).toEqual([
-      "This address expires after block 50,000,000. Wallets must not pay it after that.",
-    ]);
-    expect(inspectZip321Uri(`zcash:${revision2.futureTime}?amount=1`)).toMatchObject({
-      valid: true,
-      issues: [{ level: "warning", message: "This address expires on 1 January 2100. Wallets must not pay it after that." }],
-    });
   });
 });

@@ -1,4 +1,3 @@
-import { addressNotices } from "@/lib/zip316/unifiedAddress";
 import type { ZaddrModuleAny } from "../hooks/useWasm";
 
 export type ZcashNetwork = "mainnet" | "testnet" | "unknown";
@@ -20,9 +19,6 @@ export function validateZcashAddress(
   }
 
   try {
-    const blocked = addressNotices(address).find((notice) => notice.blocked);
-    if (blocked) return { valid: false, error: blocked.message };
-
     if (!validate(address)) {
       return { valid: false, error: "Not a valid Zcash address" };
     }

@@ -5,7 +5,6 @@ import {
   SAPLING_CLOSED_NOTE,
   SPROUT_CLOSED_NOTE,
   buildZip321Uri,
-  addressNote,
   closedPoolNote,
   closedPoolOf,
   decodeZip321Memo,
@@ -16,7 +15,6 @@ import {
   parseZip321Uri,
   validateZip321Payment,
 } from "../zip321";
-import revision2 from "./fixtures/revision2-addresses.json";
 
 if (typeof globalThis.TextEncoder === "undefined") {
   globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
@@ -133,6 +131,15 @@ describe("ZIP-321 Address Types & Memo Restrictions", () => {
     expect(isShieldedAddress(shieldedSapling)).toBe(true);
     expect(isShieldedAddress(shieldedUnified)).toBe(true);
     expect(isShieldedAddress(transparentT1)).toBe(false);
+  });
+
+  it("reads zu as shielded, and tu as neither: its prefix doesn't say", () => {
+    const zu = "zu1vwlpny68nkeeltp20e6sxyhkh34uf30yctn4pk4jmucqaw9tj4j4c05czhk9hs3y8jw907az65uedwvh7u2vsyns2st8rukef5zmmx36";
+    const tu = "tu1y9xmxqf57nx9puzezv72ktwuppt49az5zswpjhr3uj7695werkearnejf64xu6qa25x";
+    expect(isShieldedAddress(zu)).toBe(true);
+    expect(isTransparentAddress(zu)).toBe(false);
+    expect(isShieldedAddress(tu)).toBe(false);
+    expect(isTransparentAddress(tu)).toBe(false);
   });
 
   it("strictly rejects memos attached to transparent addresses", () => {
@@ -482,51 +489,5 @@ describe("closedPoolOf / closedPoolNote (NU8 closed Sapling, Canopy closed Sprou
   it("uses no em dashes in the notes", () => {
     expect(SAPLING_CLOSED_NOTE).not.toMatch(/\u2014/);
     expect(SPROUT_CLOSED_NOTE).not.toMatch(/\u2014/);
-  });
-});
-
-describe("Revision 2 Unified Addresses (zu1, tu1)", () => {
-  it.each([
-    ["zu with Orchard", revision2.shieldedOnly],
-    ["tu with Orchard only", revision2.orchardOnlyTu],
-    ["tu with P2PKH and Orchard", revision2.transparentAndOrchard],
-    ["tu with Orchard and a post-quantum receiver", revision2.postQuantumAndOrchard],
-    ["zutest", revision2.testnetShieldedOnly],
-  ])("can receive a memo: %s", (_name, address) => {
-    expect(isShieldedAddress(address)).toBe(true);
-    expect(isTransparentAddress(address)).toBe(false);
-    expect(validateZip321Payment({ address, amount: "1", memo: "hi" })).toEqual({ valid: true });
-  });
-
-  it.each([
-    ["P2PKH", revision2.transparentOnly],
-    ["post-quantum", revision2.postQuantum],
-  ])("can't receive a memo when the only receiver is %s", (_name, address) => {
-    expect(isShieldedAddress(address)).toBe(false);
-    expect(isTransparentAddress(address)).toBe(true);
-    expect(validateZip321Payment({ address, amount: "1", memo: "hi" }).error).toMatch(/transparent addresses/i);
-    expect(validateZip321Payment({ address, amount: "1" })).toEqual({ valid: true });
-  });
-
-  it("flags a Sapling-only zu address as closed, like zs1", () => {
-    expect(closedPoolOf(revision2.saplingOnly)).toBe("sapling");
-    expect(closedPoolOf(revision2.shieldedOnly)).toBeNull();
-    expect(closedPoolOf(revision2.transparentAndOrchard)).toBeNull();
-  });
-
-  it("notes a coming expiry and a closed pool, one line each", () => {
-    expect(addressNote(revision2.expiryHeight)).toBe(
-      "This address expires after block 50,000,000. Wallets must not pay it after that.",
-    );
-    expect(addressNote(revision2.saplingOnly)).toBe(SAPLING_CLOSED_NOTE);
-    expect(addressNote(revision2.shieldedOnly)).toBeNull();
-  });
-
-  it("refuses to request a payment to an address past its expiry time", () => {
-    expect(validateZip321Payment({ address: revision2.expiredTime, amount: "1" })).toEqual({
-      valid: false,
-      error: "This address expired on 1 July 2026, so wallets must not pay it. Ask for a new one.",
-    });
-    expect(validateZip321Payment({ address: revision2.futureTime, amount: "1" })).toEqual({ valid: true });
   });
 });

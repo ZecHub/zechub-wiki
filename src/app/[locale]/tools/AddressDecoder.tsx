@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { addressNotices, readRevision2Address, type AddressNotice } from '@/lib/zip316/unifiedAddress';
 
 /*
  * UNIFIED ADDRESS DECODER
@@ -96,26 +95,20 @@ const LABEL_CLASS =
 const WASM_URL = '/wasm/zaddr_wasm_parser_bg.wasm';
 const WASM_IMPORT_MODULE = './zaddr_wasm_parser_bg.js';
 
-/**
- * Type badge for a Revision 2 address (zu1, tu1). It comes from the receivers,
- * not the prefix: zu is always shielded-only, and only some tu are post-quantum.
- */
-function revision2Label(addr: string): string | null {
-  const info = readRevision2Address(addr);
-  if (!info) return null;
-  const { network, receivers, shieldedOnly } = info;
-  let label = 'Unified';
-  if (shieldedOnly) label += ', shielded only';
-  else if (receivers.includes('pq')) label += ', post-quantum transparent receiver';
-  else if (receivers.includes('p2pkh') || receivers.includes('p2sh')) label += ', can be paid transparently';
-  return network === 'mainnet' ? label : `${label} (${network})`;
+/** Classify HRP for clearer type badges on NU8 addresses. */
+function classifyHrp(addr: string): string | null {
+  const lower = addr.toLowerCase();
+  if (lower.startsWith('tutest1')) return 'Unified, transparent allowed (testnet)';
+  if (lower.startsWith('tu1')) return 'Unified, transparent allowed';
+  if (lower.startsWith('zutest1')) return 'Unified, shielded only (testnet)';
+  if (lower.startsWith('zu1')) return 'Unified, shielded only';
+  return null;
 }
 
 export default function AddressDecoder() {
   const [input, setInput] = useState('');
   const [receivers, setReceivers] = useState<Array<{ key: string; address: string }>>([]);
   const [addressType, setAddressType] = useState<string | null>(null);
-  const [notices, setNotices] = useState<AddressNotice[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [wasmReady, setWasmReady] = useState(false);
   const [wasmError, setWasmError] = useState<string | null>(null);
@@ -185,7 +178,6 @@ export default function AddressDecoder() {
     setError(null);
     setReceivers([]);
     setAddressType(null);
-    setNotices([]);
     setSelectedQR(null);
 
     const addr = input.trim();
@@ -205,15 +197,15 @@ export default function AddressDecoder() {
       }
 
       if (!validateFn(addr)) {
-        setError(addressNotices(addr).find((notice) => notice.blocked)?.message ?? 'Not a valid Zcash address');
+        setError('Not a valid Zcash address');
         setLoading(false);
         return;
       }
 
-      const label = revision2Label(addr);
-      if (label) {
-        setAddressType(label);
-        setNotices(addressNotices(addr));
+      // Prefer a more specific label when the HRP indicates it
+      const hrpLabel = classifyHrp(addr);
+      if (hrpLabel) {
+        setAddressType(hrpLabel);
       } else if (typeFn) {
         setAddressType(typeFn(addr));
       }
@@ -225,14 +217,8 @@ export default function AddressDecoder() {
       if (result.sapling) list.push({ key: 'sapling', address: result.sapling });
       if (result.orchard) list.push({ key: 'orchard', address: result.orchard });
       if (result.tex) list.push({ key: 'tex', address: result.tex });
-      // The parser returns a receiver it doesn't know in the pq field, as "unknown:0x05".
-      const unknown = readRevision2Address(addr)?.unknown.map((typecode) => `unknown:0x${typecode.toString(16).padStart(2, '0')}`) ?? [];
-      if (result.pq?.startsWith('unknown:')) {
-        if (unknown.length === 0) unknown.push(result.pq);
-      } else if (result.pq) {
-        list.push({ key: 'pq', address: result.pq });
-      }
-      if (unknown.length > 0) list.push({ key: 'unknown', address: unknown.join(', ') });
+      // The parser also returns a receiver it doesn't know here, as "unknown:0x05".
+      if (result.pq) list.push({ key: result.pq.startsWith('unknown:') ? 'unknown' : 'pq', address: result.pq });
       list.push({ key: 'full', address: addr });
       setReceivers(list);
     } catch (err: unknown) {
@@ -324,11 +310,6 @@ export default function AddressDecoder() {
           >
             {addressType}
           </span>
-          {notices.map(({ blocked, message }) => (
-            <p key={message} className={`mt-2 text-[13px] ${blocked ? 'text-red-400' : 'text-amber-700 dark:text-amber-300'}`}>
-              {message}
-            </p>
-          ))}
         </div>
       )}
 

@@ -6,14 +6,13 @@ import {
   fetchZecPrice,
   resolveQRCode,
   type ZcashNetwork,
-  validateZcashAddress,
 } from "../helper";
 import { useWasm } from "../hooks/useWasm";
 import { GeneratedConfig } from "../ToolTabs";
 import WasmInitStatus from "../WasmInitStatus";
 import WidgetButtonTrigger from "./WidgetButtonTrigger";
 import { config } from "./config";
-import { addressNote, formatZecAmount, isShieldedAddress } from "@/lib/zip321";
+import { closedPoolNote, formatZecAmount, isShieldedAddress, isTransparentAddress } from "@/lib/zip321";
 
 const INPUT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
@@ -100,9 +99,22 @@ export default function PaymentRequestWidget() {
       try {
         const mod = wasmMmoduleRef.current;
 
-        const result = validateZcashAddress(addr, mod);
-        if (!result.valid) return Validation.invalid(result.error ?? "Validation failed");
-        return Validation.valid(result.addressType, detectZcashNetwork(addr));
+        const validateAddress =
+          mod.isZcashAddressValid ?? mod.is_valid_zcash_address;
+        const typeFn = mod.getZcashAddressType ?? mod.get_zcash_address_type;
+
+        if (!validateAddress) {
+          return Validation.invalid("WASM validation functions missing");
+        }
+
+        if (!validateAddress(addr)) {
+          return Validation.invalid("Not a valid Zcash address");
+        }
+
+        return Validation.valid(
+          typeFn ? typeFn(addr) : undefined,
+          detectZcashNetwork(addr),
+        );
       } catch (err: unknown) {
         return Validation.invalid(
           err instanceof Error ? err.message : "Validation failed",
@@ -246,18 +258,18 @@ export default function PaymentRequestWidget() {
                 <p className="mt-1.5 ml-1 text-[11px] font-mono text-[#5a6a7e]">
                   {isShielded
                     ? "✦ Shielded tx"
-                    : payment.address.startsWith("t")
+                    : isTransparentAddress(payment.address)
                       ? "◇ Transparent tx"
                       : ""}
                 </p>
               )}
 
-              {payment.validation.status === "valid" && addressNote(payment.address) && (
+              {payment.validation.status === "valid" && closedPoolNote(payment.address) && (
                 <p
                   role="note"
                   className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-[13px] text-amber-700 dark:text-amber-300"
                 >
-                  {addressNote(payment.address)}
+                  {closedPoolNote(payment.address)}
                 </p>
               )}
 

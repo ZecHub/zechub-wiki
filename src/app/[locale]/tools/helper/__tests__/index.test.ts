@@ -55,6 +55,15 @@ describe("detectZcashNetwork", () => {
     );
   });
 
+  it.each([
+    ["zu1", "mainnet"],
+    ["tu1", "mainnet"],
+    ["zutest1", "testnet"],
+    ["tutest1", "testnet"],
+  ])("detects %s addresses (ZIP 316 Revision 2) as %s", (prefix, network) => {
+    expect(detectZcashNetwork(`${prefix}p0906hsww2yq77l249qj4swj72n9q3t0a6k9d7a2y29`)).toBe(network);
+  });
+
   it("returns unknown for unrecognized or empty input", () => {
     expect(detectZcashNetwork("")).toBe("unknown");
     expect(detectZcashNetwork("not-a-zcash-address")).toBe("unknown");

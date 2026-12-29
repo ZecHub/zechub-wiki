@@ -37,7 +37,6 @@ import type { ZaddrModuleAny } from "./hooks/useWasm";
 import WasmInitStatus from "./WasmInitStatus";
 import {
   MAX_MEMO_BYTES,
-  addressNote,
   buildZip321Uri,
   isShieldedAddress,
   isTransparentAddress,
@@ -220,7 +219,6 @@ export default function GetPaid({
   const addressValid = addressState.status === "valid" && deferredAddress === address;
   const shielded = addressValid && isShieldedAddress(trimmedAddress);
   const transparent = addressValid && isTransparentAddress(trimmedAddress);
-  const note = addressValid ? addressNote(trimmedAddress) : null;
   const memoFits = text !== "" && utf8Length(text) <= MAX_MEMO_BYTES;
   const memo = includeMemo && shielded && memoFits ? text : undefined;
   const message = memo ? undefined : text || undefined;
@@ -537,11 +535,6 @@ export default function GetPaid({
               )}
               {addressState.status === "idle" && (
                 <p className={HINT_CLASS}>Paste an address from your own wallet. Use a shielded address (u1…) for privacy.</p>
-              )}
-              {note && (
-                <p role="note" className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
-                  {note}
-                </p>
               )}
               {transparent && (
                 <p className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
