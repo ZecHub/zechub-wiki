@@ -127,7 +127,7 @@ A merged pull request is not the same as an approved or paid reward.
 
 To make payouts, ZecHub requires every contributor to complete a declaration form with their **name** and a **shielded address**. The form accepts a Zcash, Namada, Penumbra or Ycash address.
 
-<LinkButton href="https://noteforms.com/forms/zechub-contributor-form-yomcwt" label="Open the contributor declaration form" emphasis="strong" />
+[Open the contributor declaration form](https://noteforms.com/forms/zechub-contributor-form-yomcwt)
 
 
 ## Related pages

@@ -2,7 +2,7 @@
 // organized as a TL;DR, a table of ways to help (cards on phones), how rewards work, and the contributor form that is
 // required before a payout. The workflow details stay on the Contributing Guide. Kept from the original: every link,
 // the ZecBounties video and image, the contributor-form requirement (name and shielded address) and the form (same
-// form URL, now a button because the site's CSP does not allow framing noteforms.com). Skipped if the H1 is missing.
+// URL, but as a link, because the site's CSP does not allow framing noteforms.com). Skipped if the H1 is missing.
 
 const frame = (id: string, title: string) => `<div className="my-8 w-full aspect-video max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-lg bg-black">
   <iframe
@@ -109,6 +109,7 @@ A merged pull request is not the same as an approved or paid reward.
 
 To make payouts, ZecHub requires every contributor to complete a declaration form with their **name** and a **shielded address**. The form accepts a Zcash, Namada, Penumbra or Ycash address.
 
+[Open the contributor declaration form](https://noteforms.com/forms/zechub-contributor-form-yomcwt)
 `;
 
 const AFTER_FORM = `
@@ -124,6 +125,5 @@ const AFTER_FORM = `
 export function rewriteHelpBuildGuide(original: string): string {
   const h1 = original.match(/^# Help Build ZecHub\s*$/m);
   if (!h1 || h1.index === undefined) return original;
-  const formBlock = `<LinkButton href="https://noteforms.com/forms/zechub-contributor-form-yomcwt" label="Open the contributor declaration form" emphasis="strong" />`;
-  return original.slice(0, h1.index + h1[0].length) + "\n\n" + BEFORE_FORM + formBlock + "\n" + AFTER_FORM;
+  return original.slice(0, h1.index + h1[0].length) + "\n\n" + BEFORE_FORM + AFTER_FORM;
 }

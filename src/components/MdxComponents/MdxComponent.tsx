@@ -36,7 +36,6 @@ import FaqGlance from "./FaqGlance";
 import OrgLinks from "./OrgLinks";
 import DvpnDiagram from "./DvpnDiagram";
 import { mirroredContentImage } from "@/lib/mirroredContentImage";
-import { blockedFrameUrl } from "@/lib/blockedFrameUrl";
 
 // Pull a YouTube video id out of any embed/watch/short/v/youtu.be URL form.
 // Requires a YouTube host first (no over-match of unrelated iframes).
@@ -350,8 +349,7 @@ const MdxComponents = {
     );
   },
   // Raw <iframe> in content markdown: route YouTube through the click-to-load
-  // facade so a page doesn't contact Google on render, and link to a page the
-  // CSP won't let us frame; other iframes pass through.
+  // facade so a page doesn't contact Google on render; other iframes pass through.
   iframe: (props: HTMLProps<HTMLIFrameElement>): JSX.Element => {
     const src = String(props.src || "");
     const id = youTubeId(src);
@@ -363,10 +361,6 @@ const MdxComponents = {
           className="rounded-lg my-4 w-full aspect-video"
         />
       );
-    }
-    const blocked = blockedFrameUrl(src);
-    if (blocked) {
-      return <LinkButton href={blocked.href} label={props.title?.trim() || blocked.host} />;
     }
     // Non-YouTube iframes: sandbox without allow-scripts so an injected
     // <iframe> can't execute script (srcdoc is already stripped upstream).
