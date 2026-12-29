@@ -16,6 +16,7 @@ import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
 import RawTransactionDecoder from "./RawTransactionDecoder";
 import MemoDecryptor from "./MemoDecryptor";
+import RpcMigrationLookup from "./RpcMigrationLookup";
 import type { ToolsPageMessages } from "./tool-messages";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
@@ -35,6 +36,7 @@ type TabId =
   | "deposit-check"
   | "raw-tx-decoder"
   | "memo-decryptor"
+  | "rpc-migration"
   | "crosslink";
 
 interface Tab {
@@ -160,6 +162,15 @@ const TABS: Tab[] = [
     subtitle: "Decrypt Orchard and Ironwood memos with your viewing key",
   },
   {
+    id: "rpc-migration",
+    label: "RPC Migration",
+    shortLabel: "RPCs",
+    badge: "Z3 Stack",
+    title: "Z3 RPC Migration Lookup",
+    subtitle:
+      "Look up where legacy zcashd RPCs, ZMQ topics, and hooks moved in Zebra, Zaino, and Zallet",
+  },
+  {
     id: "crosslink",
     label: "Crosslink",
     shortLabel: "Xlink",
@@ -280,6 +291,7 @@ export default function ToolTabs({
           {active === "memo-decryptor" && (
             <MemoDecryptor messages={messages.memoDecryptor} locale={locale} />
           )}
+          {active === "rpc-migration" && <RpcMigrationLookup />}
           {active === "crosslink" && <CrosslinkTools />}
         </div>
       </div>
