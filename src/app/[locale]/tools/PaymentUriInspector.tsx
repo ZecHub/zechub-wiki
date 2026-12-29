@@ -249,7 +249,7 @@ export default function PaymentUriInspector() {
               <p className="mb-0 mt-2 text-xs text-zinc-400 dark:text-[#5a6a7e]">
                 {inspection.canonical === input.trim()
                   ? "Identical to the URI above."
-                  : "Same payments in the builder's form; differences are only in order, number formatting or index numbers."}
+                  : "Same payments in the builder's form; differences are only in order, number formatting, index numbers or an empty memo that is left out."}
               </p>
             </div>
           )}
