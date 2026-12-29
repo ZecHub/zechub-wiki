@@ -98,7 +98,7 @@ const slides = [
     color: "from-indigo-500 to-violet-600",
     steps: [
       "Coinholders vote with ZEC holdings (no lockup needed)",
-      "Orchard pool holdings are eligible to vote",
+      "Only ZEC spendable in the Ironwood pool at the snapshot block counts",
       "Requires ≥420,000 ZEC quorum + simple majority",
       "Voting period: ~1-2 weeks after review",
       "Public, transparent results with decentralized polling",
