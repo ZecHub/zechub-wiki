@@ -127,6 +127,26 @@ describe("MDX links to other content files", () => {
     expect(a).not.toHaveAttribute("target");
   });
 
+  // On GitHub, where the content is written, "/newsletter/newsletterbasics.md" names a file at the repository root.
+  // Outside site/ that file has no wiki page, so the link opens it on GitHub instead of a 404 under the locale.
+  it.each([
+    ["/newsletter/newsletterbasics.md", "https://github.com/ZecHub/zechub/blob/main/newsletter/newsletterbasics.md"],
+    ["/newsletter/newslettertemplate.md#format", "https://github.com/ZecHub/zechub/blob/main/newsletter/newslettertemplate.md#format"],
+    ["/README.md", "https://github.com/ZecHub/zechub/blob/main/README.md"],
+  ])("opens the repository file %s on GitHub", (href, target) => {
+    const a = link(href);
+    expect(a).toHaveAttribute("href", target);
+    expect(a).toHaveAttribute("target", "_blank");
+    expect(a).not.toHaveAttribute("data-internal");
+  });
+
+  it.each(["/site/Zcash_Tech/FROST.md", "/zcash-tech/sprout", "/\\evil.example/x.md", "//evil.example/x.md", "/a/../x.md"])(
+    "does not send %j to GitHub",
+    (href) => {
+      expect(link(href).getAttribute("href")).not.toMatch(/^https:\/\/github\.com/);
+    },
+  );
+
   it("leaves /\\evil.example/x.md to the locale-aware Link, unchanged", () => {
     const a = link("/\\evil.example/x.md");
     expect(a).toHaveAttribute("href", "/\\evil.example/x.md");

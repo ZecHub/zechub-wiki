@@ -72,6 +72,9 @@ const LINK =
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-5 py-2.5 text-center text-[15px] font-semibold !text-on-brand no-underline transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:border-brand/40 dark:bg-brand/15 dark:!text-brand-soft dark:hover:border-brand/70 dark:hover:bg-brand/25 dark:hover:!text-white dark:focus-visible:ring-offset-slate-900";
 
+// A root-relative link to a Markdown file: ASCII word segments only, so no "..", host, backslash or scheme.
+const REPO_ROOT_FILE = /^(?:\/[\w-]+)+\.md(?:#[\w-]*)?$/i;
+
 const MdxComponents = {
   exchangevideo: ExchangeVideoCard,
   exchangelink: ExchangeLinkCard,
@@ -123,9 +126,13 @@ const MdxComponents = {
       );
     }
 
+    // Content is written on GitHub, where "/newsletter/newsletterbasics.md" names a file at the repository root.
+    // Outside site/ such a file has no wiki page (under the locale it is a 404), so it opens on GitHub.
     const resolved = href.startsWith("/site")
       ? transformGithubFilePathToWikiLink(href)
-      : href;
+      : REPO_ROOT_FILE.test(href)
+        ? `https://github.com/ZecHub/zechub/blob/main${href}`
+        : href;
     // Protocol-relative URLs ("//host/...") start with "/" but are external;
     // only single-leading-slash app paths are internal.
     const isInternal = resolved.startsWith("/") && !resolved.startsWith("//");
