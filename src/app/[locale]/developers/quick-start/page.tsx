@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { genMetadata, getBanner } from "@/lib/helpers";
 import { buildAlternatesAllLocales } from "@/lib/localeCoverage";
@@ -36,5 +37,9 @@ export async function generateMetadata({
 }
 
 export default function QuickStartPage() {
-  return <QuickStartClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <QuickStartClient />
+    </Suspense>
+  );
 }
