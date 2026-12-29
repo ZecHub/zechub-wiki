@@ -48,7 +48,7 @@ const walletsPath =
 // The filter categories the UI renders, and the WalletList.tsx field that
 // contributes each category's values. "Source" is not derived from content —
 // it is a fixed pair.
-const NETWORK_UPGRADE_VERSIONS = ["NU7", "NU8"];
+const NETWORK_UPGRADE_VERSIONS = ["NU8"];
 const CATEGORY_FIELDS = [
   ["Devices", "devices"],
   ["Operating System", "operatingSystem"],
@@ -135,11 +135,20 @@ function parseWallets(md) {
     .filter((w) => w.title);
 }
 
+// Keep in sync with src/lib/parseMarkdown.ts.
+function splitWalletValues(value) {
+  return value
+    // Preserve compound labels that use a pipe inside the label itself.
+    .replace(/Linux \(x86_64\s*\|\s*aarch64\)/gi, "Linux (x86_64 / aarch64)")
+    .replace(/Bitcoin Core-style\s*\|\s*JSON-RPC/gi, "Bitcoin Core-style JSON-RPC")
+    .split(/\s*\|\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 const splitValues = (line) => {
   const value = line.split(": ")[1];
-  return value
-    ? [...new Set(value.split(" | ").map((s) => s.trim()).filter(Boolean))]
-    : [];
+  return value ? [...new Set(splitWalletValues(value))] : [];
 };
 
 /** Build the per-category value sets, mirroring WalletList.tsx (excl. deprecated). */
@@ -186,7 +195,7 @@ function collectValueOccurrences(md, deprecatedTitles) {
     for (const [prefix, category] of VALUE_LINES) {
       if (!line.startsWith(prefix)) continue;
       const value = line.slice(prefix.length).trim();
-      for (const item of value.split("|").map((part) => part.trim())) {
+      for (const item of splitWalletValues(value)) {
         if (item)
           occurrences.push({
             category,

@@ -59,8 +59,8 @@ const proposals = [
   }),
 ];
 
-async function openTabAndHover(tab: string) {
-  const { container } = render(<AnalyticsDashboard proposals={proposals} />);
+async function openTabAndHover(tab: string, rows = proposals) {
+  const { container } = render(<AnalyticsDashboard proposals={rows} />);
   fireEvent.click(screen.getByRole("button", { name: tab }));
 
   await act(async () => {
@@ -78,6 +78,28 @@ async function openTabAndHover(tab: string) {
 }
 
 describe("Governance analytics tooltips", () => {
+  it("weights approval by votes cast across the month", async () => {
+    // Vote counts from proposals 85–89 in public/data/juno/zechub.json.
+    // Use mid-month dates so these stay together in every time zone.
+    const may = [
+      proposal(85, "2025-05-21T21:44:29Z", { yes: "13", no: "0", abstain: "1" }),
+      proposal(86, "2025-05-21T22:13:01Z", { yes: "13", no: "0", abstain: "1" }),
+      proposal(87, "2025-05-22T20:48:41Z", { yes: "0", no: "2", abstain: "1" }),
+      proposal(88, "2025-05-22T20:50:20Z", { yes: "0", no: "0", abstain: "0" }),
+      proposal(89, "2025-05-22T21:53:10Z", { yes: "0", no: "7", abstain: "3" }),
+    ];
+    const tooltip = await openTabAndHover("Approval Rate", may);
+    // 26 yes votes out of 41 votes cast, including abstentions.
+    expect(tooltip.textContent).toContain("Approval Rate: 63.4%");
+  });
+
+  it("keeps the zero fallback for a month with no votes", async () => {
+    const tooltip = await openTabAndHover("Approval Rate", [
+      proposal(88, "2025-05-31T20:50:20Z", { yes: "0", no: "0", abstain: "0" }),
+    ]);
+    expect(tooltip.textContent).toContain("Approval Rate: 0%");
+  });
+
   it("shows voting power as a count, not a percentage", async () => {
     const tooltip = await openTabAndHover("Voting Power");
 
@@ -87,7 +109,7 @@ describe("Governance analytics tooltips", () => {
   });
 
   it.each([
-    // (11 / 15 + 15 / 15) / 2 = 86.7% of votes cast were yes
+    // (11 + 15) / (15 + 15) = 86.7% of votes cast were yes
     ["Approval Rate", "Approval Rate: 86.7%"],
     // 15 of 23 voting power cast on both proposals = 65.2%
     ["Voter Turnout", "Avg Turnout: 65.2%"],

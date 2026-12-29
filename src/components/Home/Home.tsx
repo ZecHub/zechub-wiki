@@ -26,6 +26,7 @@ import {
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import ZcashStats from "./ZcashStats";
+import NewYearGreeting from "@/components/Seasonal/NewYearGreeting";
 import LatestArticles from "./LatestArticles";
 import VideoStrip from "./VideoStrip";
 import { useDarkModeContext } from "@/hooks/useDarkModeContext";
@@ -453,6 +454,7 @@ const Home = () => {
             className="mx-auto mb-8 h-auto w-full max-w-2xl hidden dark:block"
           />
           <h1 className="sr-only">ZecHub</h1>
+          <div><NewYearGreeting /></div>
           <p className="mx-auto max-w-xl text-lg text-slate-700 dark:text-slate-200 md:text-xl">
             {brandTagline(h?.hero?.tagline ?? "The community wiki for learning, using and building with Zcash.")}
           </p>

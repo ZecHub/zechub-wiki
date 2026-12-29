@@ -44,21 +44,32 @@ export default function PriceTrend({ compact = false, background = false }: { co
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
+  function changeRange(nextRange: Range) {
+    if (nextRange === range) return;
+    setRange(nextRange);
+    setPoints([]);
+    setError(false);
+    setLoading(true);
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     fetch(`/api/prices/history?days=${range}`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("price history unavailable"))))
       .then((data) => {
+        if (controller.signal.aborted) return;
         const next = Array.isArray(data?.prices)
           ? data.prices.filter((p: unknown): p is Point => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]))
           : [];
         if (!next.length) throw new Error("empty price history");
         setPoints(next);
       })
-      .catch((reason: unknown) => {
-        if ((reason as Error)?.name !== "AbortError") setError(true);
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, [range]);
 
@@ -68,6 +79,7 @@ export default function PriceTrend({ compact = false, background = false }: { co
     price,
   })), [points, range]);
   const latest = data.at(-1)?.price ?? 0;
+  const currentPrice = error ? "Unavailable" : loading ? "Loading…" : formatPrice(latest);
   const first = data[0]?.price ?? 0;
   const change = first ? ((latest - first) / first) * 100 : 0;
   const positive = change >= 0;
@@ -103,7 +115,7 @@ export default function PriceTrend({ compact = false, background = false }: { co
       <section className="rounded-2xl border border-slate-200 bg-white/70 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50 md:p-6" aria-labelledby="price-trend-title">
         <ChartHeader title="ZEC Price Trend" />
         <div className="mb-3 flex items-center justify-between gap-3 text-sm">
-          <span className="font-semibold tabular-nums">{latest ? formatPrice(latest) : "Loading…"}</span>
+          <span className="font-semibold tabular-nums">{currentPrice}</span>
           {data.length ? <span className={positive ? "text-emerald-500" : "text-rose-500"}>{positive ? "+" : ""}{change.toFixed(2)}%</span> : null}
         </div>
         <div className="h-56">{loading ? <div className="h-full animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" /> : error ? <p className="pt-12 text-center text-sm text-slate-500">Price trend unavailable.</p> : <ResponsiveContainer width="100%" height="100%">{chart}</ResponsiveContainer>}</div>
@@ -117,16 +129,20 @@ export default function PriceTrend({ compact = false, background = false }: { co
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
         <div>
           <p className="text-sm text-slate-500 dark:text-slate-400">Current price</p>
-          <p className="text-2xl font-semibold tabular-nums">{latest ? formatPrice(latest) : "Loading…"}</p>
+          <p className="text-2xl font-semibold tabular-nums">{currentPrice}</p>
           {data.length ? <p className={`mt-1 flex items-center gap-1 text-sm font-medium ${positive ? "text-emerald-600" : "text-rose-600"}`}>{positive ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}{positive ? "+" : ""}{change.toFixed(2)}% over {range} days</p> : null}
         </div>
         <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800" role="group" aria-label="Price trend range">
-          {[7, 30].map((days) => <button key={days} type="button" onClick={() => setRange(days as Range)} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${range === days ? "bg-white text-brand shadow-sm dark:bg-slate-700" : "text-slate-500"}`} aria-pressed={range === days}>{days}D</button>)}
+          {([7, 30] as const).map((days) => <button key={days} type="button" onClick={() => changeRange(days)} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${range === days ? "bg-white text-brand shadow-sm dark:bg-slate-700" : "text-slate-500"}`} aria-pressed={range === days}>{days}D</button>)}
         </div>
       </div>
-      <ChartContainer loading={loading}>
-        {error ? <div className="flex h-full items-center justify-center text-sm text-slate-500">Price trend is temporarily unavailable.</div> : chart}
-      </ChartContainer>
+      {error ? (
+        <div className="flex min-h-[480px] items-center justify-center text-sm text-slate-500">
+          Price trend is temporarily unavailable.
+        </div>
+      ) : (
+        <ChartContainer loading={loading}>{chart}</ChartContainer>
+      )}
       <p className="mt-3 px-4 text-xs text-slate-500 dark:text-slate-400 sm:px-8">X-axis: date · Y-axis: ZEC price in USD · Hover the chart for exact coordinates.</p>
     </section>
   );
