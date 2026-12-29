@@ -1,13 +1,28 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import {
   DEFAULT_NETWORK,
   NETWORK_PARAM,
   type Network,
   networkFromParam,
 } from "@/lib/networkParam";
+
+const NETWORK_CHANGE_EVENT = "zechub:network-param-change";
+
+function subscribeLocationSearch(onStoreChange: () => void) {
+  window.addEventListener("popstate", onStoreChange);
+  window.addEventListener(NETWORK_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("popstate", onStoreChange);
+    window.removeEventListener(NETWORK_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getLocationSearch(): string {
+  return typeof window === "undefined" ? "" : window.location.search;
+}
 
 /**
  * Drop-in replacement for `useState<Network>("mainnet")` that keeps the choice
@@ -24,7 +39,16 @@ import {
  */
 export function useNetworkParam(): [Network, (next: Network) => void] {
   const searchParams = useSearchParams();
-  const network = networkFromParam(searchParams);
+  // Outside Next's App Router (e.g. unit tests), useSearchParams() is null;
+  // fall back to window.location.search so pushState updates still propagate.
+  const fallbackSearch = useSyncExternalStore(
+    subscribeLocationSearch,
+    getLocationSearch,
+    () => "",
+  );
+  const network = networkFromParam(
+    searchParams ?? new URLSearchParams(fallbackSearch),
+  );
 
   const setNetwork = useCallback(
     (next: Network) => {
@@ -33,6 +57,7 @@ export function useNetworkParam(): [Network, (next: Network) => void] {
       if (next === DEFAULT_NETWORK) url.searchParams.delete(NETWORK_PARAM);
       else url.searchParams.set(NETWORK_PARAM, next);
       window.history.pushState(null, "", url);
+      window.dispatchEvent(new Event(NETWORK_CHANGE_EVENT));
     },
     [network],
   );

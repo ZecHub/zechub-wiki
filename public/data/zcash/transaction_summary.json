@@ -31579,5 +31579,16 @@
     "ironwood_filter": 1370,
     "transactions": 1374,
     "transactions_filter": 1374
+  },
+  {
+    "height": 3726720,
+    "sapling": 15,
+    "sapling_filter": 15,
+    "orchard": 5,
+    "orchard_filter": 5,
+    "ironwood": 1022,
+    "ironwood_filter": 1022,
+    "transactions": 1032,
+    "transactions_filter": 1032
   }
 ]

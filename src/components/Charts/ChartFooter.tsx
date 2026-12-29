@@ -6,17 +6,25 @@ import {
   getLastUpdatedDate,
   getLatestDataDateForTab,
 } from "@/lib/chart/helpers";
+import type { Network } from "@/lib/networkParam";
 
 type ChartFooterProps = {
   lastUpdatedDate: string;
   handleSaveToPng: any;
   imgLabel: string;
+  network?: Network;
 };
 
 const ChartFooter = (props: ChartFooterProps) => {
   const tab = props.lastUpdatedDate;
-  const [freshness, setFreshness] = useState<{ tab: string; date: Date | null } | null>(null);
-  const lastUpdated = freshness?.tab === tab ? freshness.date : null;
+  const network = props.network ?? "mainnet";
+  const [freshness, setFreshness] = useState<{
+    tab: string;
+    network: Network;
+    date: Date | null;
+  } | null>(null);
+  const lastUpdated =
+    freshness?.tab === tab && freshness.network === network ? freshness.date : null;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -26,7 +34,7 @@ const ChartFooter = (props: ChartFooterProps) => {
       try {
         // Prefer the latest date actually present in the data files for this tab.
         // This updates whenever the local (or remote) JSON is refreshed.
-        const dataDate = await getLatestDataDateForTab(tab, signal);
+        const dataDate = await getLatestDataDateForTab(tab, signal, network);
         if (signal.aborted) return null;
         if (dataDate) {
           const d = new Date(dataDate);
@@ -38,10 +46,9 @@ const ChartFooter = (props: ChartFooterProps) => {
         }
 
         // Fallback: GitHub commit date of the corresponding data file
-        const commitDate = await getLastUpdatedDate(
-          getCommitUrlForTab(tab),
-          signal,
-        );
+        const commitUrl = getCommitUrlForTab(tab, network);
+        if (!commitUrl) return null;
+        const commitDate = await getLastUpdatedDate(commitUrl, signal);
         if (commitDate && commitDate !== "N/A") {
           const date = new Date(commitDate);
           if (!isNaN(date.getTime())) return date;
@@ -53,13 +60,13 @@ const ChartFooter = (props: ChartFooterProps) => {
     };
 
     void fetchFreshness().then((date) => {
-      if (!signal.aborted) setFreshness({ tab, date });
+      if (!signal.aborted) setFreshness({ tab, network, date });
     });
 
     return () => {
       controller.abort();
     };
-  }, [tab]);
+  }, [tab, network]);
 
   return (
     <>

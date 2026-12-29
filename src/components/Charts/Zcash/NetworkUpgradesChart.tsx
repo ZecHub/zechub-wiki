@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
+import type { Network } from "@/lib/networkParam";
 
 interface Upgrade {
   id: string;
@@ -7,8 +9,6 @@ interface Upgrade {
   status: string;
   activationDate?: string;
 }
-
-type Network = "mainnet" | "testnet";
 
 const createSlug = (name: string): string => {
   return name
@@ -19,57 +19,71 @@ const createSlug = (name: string): string => {
 };
 
 export default function NetworkUpgradesChart() {
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useNetworkParam();
   const [upgrades, setUpgrades] = useState<Upgrade[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSwitching, setIsSwitching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
-
-  const fetchUpgrades = async (selectedNetwork: Network, isInitial = false) => {
-    if (!isInitial) setIsSwitching(true);
-    setError(null);
-
-    const file =
-      selectedNetwork === "mainnet"
-        ? "/data/zcash/network_upgrades.json"
-        : "/data/zcash/network_upgrades_testnet.json";
-
-    try {
-      const res = await fetch(file, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Failed to load ${selectedNetwork} data`);
-
-      const json = await res.json();
-
-      let parsedUpgrades: Upgrade[] = [];
-      if (Array.isArray(json)) {
-        parsedUpgrades = json;
-      } else if (json?.upgrades && Array.isArray(json.upgrades)) {
-        parsedUpgrades = json.upgrades;
-        setLastUpdated(json.lastUpdated || null);
-      } else {
-        throw new Error("Invalid JSON structure");
-      }
-
-      setUpgrades(parsedUpgrades);
-    } catch (err: any) {
-      setError(err.message || `Failed to load ${selectedNetwork} upgrades`);
-    } finally {
-      setLoading(false);
-      setIsSwitching(false);
-    }
-  };
+  const hasLoadedRef = useRef(false);
 
   useEffect(() => {
-    // Mount-only: network changes are handled by handleNetworkChange.
-    queueMicrotask(() => fetchUpgrades(network, true));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const controller = new AbortController();
+    const isInitial = !hasLoadedRef.current;
+
+    const fetchUpgrades = async () => {
+      if (!isInitial) setIsSwitching(true);
+      setError(null);
+
+      const file =
+        network === "mainnet"
+          ? "/data/zcash/network_upgrades.json"
+          : "/data/zcash/network_upgrades_testnet.json";
+
+      try {
+        const res = await fetch(file, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`Failed to load ${network} data`);
+
+        const json = await res.json();
+        if (controller.signal.aborted) return;
+
+        let parsedUpgrades: Upgrade[] = [];
+        let parsedLastUpdated: string | null = null;
+        if (Array.isArray(json)) {
+          parsedUpgrades = json;
+        } else if (json?.upgrades && Array.isArray(json.upgrades)) {
+          parsedUpgrades = json.upgrades;
+          parsedLastUpdated = json.lastUpdated || null;
+        } else {
+          throw new Error("Invalid JSON structure");
+        }
+
+        hasLoadedRef.current = true;
+        setUpgrades(parsedUpgrades);
+        setLastUpdated(parsedLastUpdated);
+      } catch (err: any) {
+        if (controller.signal.aborted || err?.name === "AbortError") return;
+        setUpgrades([]);
+        setLastUpdated(null);
+        setError(err?.message || `Failed to load ${network} upgrades`);
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          setIsSwitching(false);
+        }
+      }
+    };
+
+    fetchUpgrades();
+    return () => controller.abort();
+  }, [network]);
 
   const handleNetworkChange = (newNetwork: Network) => {
-    if (newNetwork !== network && !isSwitching) {
+    if (newNetwork !== network) {
       setNetwork(newNetwork);
-      fetchUpgrades(newNetwork);
     }
   };
 
@@ -107,8 +121,7 @@ export default function NetworkUpgradesChart() {
         <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1 shadow-sm">
           <button
             onClick={() => handleNetworkChange("mainnet")}
-            disabled={isSwitching}
-            className={`px-5 py-1.5 text-sm font-medium rounded-full transition-all disabled:opacity-60 ${
+            className={`px-5 py-1.5 text-sm font-medium rounded-full transition-all ${
               network === "mainnet"
                 ? "bg-brand text-white shadow"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -118,8 +131,7 @@ export default function NetworkUpgradesChart() {
           </button>
           <button
             onClick={() => handleNetworkChange("testnet")}
-            disabled={isSwitching}
-            className={`px-5 py-1.5 text-sm font-medium rounded-full transition-all disabled:opacity-60 ${
+            className={`px-5 py-1.5 text-sm font-medium rounded-full transition-all ${
               network === "testnet"
                 ? "bg-brand text-white shadow"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
