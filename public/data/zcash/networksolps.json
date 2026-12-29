@@ -1,1822 +1,2114 @@
 [
   {
-    "Date": "11/13/2016",
-    "Networksolps": 15216539
+    "Date": "11/14/2016",
+    "Networksolps": 15216539.0
   },
   {
-    "Date": "11/27/2016",
-    "Networksolps": 39396067
+    "Date": "11/21/2016",
+    "Networksolps": 25755171.0
   },
   {
-    "Date": "12/11/2016",
-    "Networksolps": 34010420
+    "Date": "11/28/2016",
+    "Networksolps": 39396067.0
+  },
+  {
+    "Date": "12/05/2016",
+    "Networksolps": 31412445.0
+  },
+  {
+    "Date": "12/12/2016",
+    "Networksolps": 34010420.0
+  },
+  {
+    "Date": "12/19/2016",
+    "Networksolps": 54508982.0
   },
   {
     "Date": "12/26/2016",
-    "Networksolps": 46994814
+    "Networksolps": 46994814.0
+  },
+  {
+    "Date": "01/02/2017",
+    "Networksolps": 81732171.0
   },
   {
     "Date": "01/09/2017",
-    "Networksolps": 53646871
+    "Networksolps": 53646871.0
+  },
+  {
+    "Date": "01/16/2017",
+    "Networksolps": 62828248.0
   },
   {
     "Date": "01/23/2017",
-    "Networksolps": 57706257
+    "Networksolps": 57706257.0
+  },
+  {
+    "Date": "01/30/2017",
+    "Networksolps": 49074713.0
   },
   {
     "Date": "02/06/2017",
-    "Networksolps": 31299079
+    "Networksolps": 31299079.0
+  },
+  {
+    "Date": "02/13/2017",
+    "Networksolps": 73554193.0
   },
   {
     "Date": "02/20/2017",
-    "Networksolps": 51742049
+    "Networksolps": 51742049.0
+  },
+  {
+    "Date": "02/27/2017",
+    "Networksolps": 71229765.0
   },
   {
     "Date": "03/06/2017",
-    "Networksolps": 98210059
+    "Networksolps": 98210059.0
+  },
+  {
+    "Date": "03/13/2017",
+    "Networksolps": 53636719.0
   },
   {
     "Date": "03/20/2017",
-    "Networksolps": 76514766
+    "Networksolps": 76514766.0
+  },
+  {
+    "Date": "03/27/2017",
+    "Networksolps": 52752924.0
   },
   {
     "Date": "04/03/2017",
-    "Networksolps": 48456636
+    "Networksolps": 48456636.0
+  },
+  {
+    "Date": "04/10/2017",
+    "Networksolps": 75663429.0
   },
   {
     "Date": "04/17/2017",
-    "Networksolps": 81782168
+    "Networksolps": 81782168.0
   },
   {
-    "Date": "05/01/2017",
-    "Networksolps": 59228989
+    "Date": "04/24/2017",
+    "Networksolps": 58773635.0
   },
   {
-    "Date": "05/15/2017",
-    "Networksolps": 95017311
+    "Date": "05/02/2017",
+    "Networksolps": 59228989.0
   },
   {
-    "Date": "05/29/2017",
-    "Networksolps": 151975442
+    "Date": "05/09/2017",
+    "Networksolps": 84886257.0
   },
   {
-    "Date": "06/12/2017",
-    "Networksolps": 129887206
+    "Date": "05/16/2017",
+    "Networksolps": 95017311.0
   },
   {
-    "Date": "06/26/2017",
-    "Networksolps": 240772723
+    "Date": "05/23/2017",
+    "Networksolps": 103247953.0
   },
   {
-    "Date": "07/10/2017",
-    "Networksolps": 257712706
+    "Date": "05/30/2017",
+    "Networksolps": 151975442.0
+  },
+  {
+    "Date": "06/06/2017",
+    "Networksolps": 161606092.0
+  },
+  {
+    "Date": "06/13/2017",
+    "Networksolps": 129887206.0
+  },
+  {
+    "Date": "06/20/2017",
+    "Networksolps": 145871525.0
+  },
+  {
+    "Date": "06/27/2017",
+    "Networksolps": 240772723.0
+  },
+  {
+    "Date": "07/04/2017",
+    "Networksolps": 220104899.0
+  },
+  {
+    "Date": "07/11/2017",
+    "Networksolps": 257712706.0
+  },
+  {
+    "Date": "07/18/2017",
+    "Networksolps": 286919242.0
   },
   {
     "Date": "07/25/2017",
-    "Networksolps": 227744640
+    "Networksolps": 227744640.0
+  },
+  {
+    "Date": "08/01/2017",
+    "Networksolps": 177142007.0
   },
   {
     "Date": "08/08/2017",
-    "Networksolps": 296875129
+    "Networksolps": 296875129.0
+  },
+  {
+    "Date": "08/15/2017",
+    "Networksolps": 258763588.0
   },
   {
     "Date": "08/22/2017",
-    "Networksolps": 270367612
+    "Networksolps": 270367612.0
+  },
+  {
+    "Date": "08/29/2017",
+    "Networksolps": 439819884.0
   },
   {
     "Date": "09/05/2017",
-    "Networksolps": 320640118
+    "Networksolps": 320640118.0
+  },
+  {
+    "Date": "09/12/2017",
+    "Networksolps": 204883842.0
   },
   {
     "Date": "09/19/2017",
-    "Networksolps": 376377637
+    "Networksolps": 376377637.0
+  },
+  {
+    "Date": "09/26/2017",
+    "Networksolps": 218811687.0
   },
   {
     "Date": "10/03/2017",
-    "Networksolps": 317222861
+    "Networksolps": 317222861.0
+  },
+  {
+    "Date": "10/10/2017",
+    "Networksolps": 470418001.0
   },
   {
     "Date": "10/17/2017",
-    "Networksolps": 379358464
+    "Networksolps": 379358464.0
+  },
+  {
+    "Date": "10/24/2017",
+    "Networksolps": 373981975.0
   },
   {
     "Date": "10/31/2017",
-    "Networksolps": 287471435
+    "Networksolps": 287471435.0
+  },
+  {
+    "Date": "11/07/2017",
+    "Networksolps": 305944342.0
   },
   {
     "Date": "11/14/2017",
-    "Networksolps": 300179792
+    "Networksolps": 300179792.0
   },
   {
-    "Date": "11/28/2017",
-    "Networksolps": 232833214
+    "Date": "11/21/2017",
+    "Networksolps": 290900337.0
   },
   {
-    "Date": "12/12/2017",
-    "Networksolps": 287613847
+    "Date": "11/29/2017",
+    "Networksolps": 232833214.0
   },
   {
-    "Date": "12/26/2017",
-    "Networksolps": 517419035
+    "Date": "12/06/2017",
+    "Networksolps": 206051508.0
   },
   {
-    "Date": "01/09/2018",
-    "Networksolps": 409472655
+    "Date": "12/13/2017",
+    "Networksolps": 287613847.0
   },
   {
-    "Date": "01/23/2018",
-    "Networksolps": 437010285
+    "Date": "12/20/2017",
+    "Networksolps": 380553304.0
+  },
+  {
+    "Date": "12/27/2017",
+    "Networksolps": 517419035.0
+  },
+  {
+    "Date": "01/03/2018",
+    "Networksolps": 368300642.0
+  },
+  {
+    "Date": "01/10/2018",
+    "Networksolps": 409472655.0
+  },
+  {
+    "Date": "01/17/2018",
+    "Networksolps": 321091680.0
+  },
+  {
+    "Date": "01/24/2018",
+    "Networksolps": 437010285.0
+  },
+  {
+    "Date": "01/31/2018",
+    "Networksolps": 406736494.0
   },
   {
     "Date": "02/07/2018",
-    "Networksolps": 373708012
+    "Networksolps": 373708012.0
+  },
+  {
+    "Date": "02/14/2018",
+    "Networksolps": 766736284.0
   },
   {
     "Date": "02/21/2018",
-    "Networksolps": 718044180
+    "Networksolps": 718044180.0
+  },
+  {
+    "Date": "02/28/2018",
+    "Networksolps": 670113493.0
   },
   {
     "Date": "03/07/2018",
-    "Networksolps": 730842229
+    "Networksolps": 730842229.0
+  },
+  {
+    "Date": "03/14/2018",
+    "Networksolps": 438727709.0
   },
   {
     "Date": "03/21/2018",
-    "Networksolps": 826921231
+    "Networksolps": 826921231.0
+  },
+  {
+    "Date": "03/28/2018",
+    "Networksolps": 501786163.0
   },
   {
     "Date": "04/04/2018",
-    "Networksolps": 343856442
+    "Networksolps": 343856442.0
+  },
+  {
+    "Date": "04/11/2018",
+    "Networksolps": 414440214.0
   },
   {
     "Date": "04/18/2018",
-    "Networksolps": 649318293
+    "Networksolps": 649318293.0
+  },
+  {
+    "Date": "04/25/2018",
+    "Networksolps": 391992808.0
   },
   {
     "Date": "05/02/2018",
-    "Networksolps": 528418279
+    "Networksolps": 528418279.0
+  },
+  {
+    "Date": "05/09/2018",
+    "Networksolps": 350434357.0
   },
   {
     "Date": "05/16/2018",
-    "Networksolps": 379854437
+    "Networksolps": 379854437.0
   },
   {
-    "Date": "05/30/2018",
-    "Networksolps": 725638984
+    "Date": "05/23/2018",
+    "Networksolps": 466139760.0
   },
   {
-    "Date": "06/13/2018",
-    "Networksolps": 889690910
+    "Date": "05/31/2018",
+    "Networksolps": 725638984.0
   },
   {
-    "Date": "06/27/2018",
-    "Networksolps": 596681532
+    "Date": "06/07/2018",
+    "Networksolps": 414152976.0
   },
   {
-    "Date": "07/11/2018",
-    "Networksolps": 868274385
+    "Date": "06/14/2018",
+    "Networksolps": 889690910.0
   },
   {
-    "Date": "07/25/2018",
-    "Networksolps": 581679080
+    "Date": "06/21/2018",
+    "Networksolps": 508851366.0
+  },
+  {
+    "Date": "06/28/2018",
+    "Networksolps": 596681532.0
+  },
+  {
+    "Date": "07/05/2018",
+    "Networksolps": 662763415.0
+  },
+  {
+    "Date": "07/12/2018",
+    "Networksolps": 868274385.0
+  },
+  {
+    "Date": "07/19/2018",
+    "Networksolps": 759033967.0
+  },
+  {
+    "Date": "07/26/2018",
+    "Networksolps": 581679080.0
+  },
+  {
+    "Date": "08/02/2018",
+    "Networksolps": 1442173350.0
   },
   {
     "Date": "08/09/2018",
-    "Networksolps": 1003356782
+    "Networksolps": 1003356782.0
+  },
+  {
+    "Date": "08/16/2018",
+    "Networksolps": 743423003.0
   },
   {
     "Date": "08/23/2018",
-    "Networksolps": 799159209
+    "Networksolps": 799159209.0
+  },
+  {
+    "Date": "08/30/2018",
+    "Networksolps": 743271614.0
   },
   {
     "Date": "09/06/2018",
-    "Networksolps": 1576210716
+    "Networksolps": 1576210716.0
+  },
+  {
+    "Date": "09/13/2018",
+    "Networksolps": 962317864.0
   },
   {
     "Date": "09/20/2018",
-    "Networksolps": 2893576000
+    "Networksolps": 2893576000.0
+  },
+  {
+    "Date": "09/27/2018",
+    "Networksolps": 1404893719.0
   },
   {
     "Date": "10/04/2018",
-    "Networksolps": 1473383575
+    "Networksolps": 1473383575.0
+  },
+  {
+    "Date": "10/11/2018",
+    "Networksolps": 1673344040.0
   },
   {
     "Date": "10/18/2018",
-    "Networksolps": 1733714856
+    "Networksolps": 1733714856.0
+  },
+  {
+    "Date": "10/25/2018",
+    "Networksolps": 3288361307.0
   },
   {
     "Date": "11/01/2018",
-    "Networksolps": 2350138883
+    "Networksolps": 2350138883.0
+  },
+  {
+    "Date": "11/08/2018",
+    "Networksolps": 1960497274.0
   },
   {
     "Date": "11/15/2018",
-    "Networksolps": 2631095909
+    "Networksolps": 2631095909.0
+  },
+  {
+    "Date": "11/22/2018",
+    "Networksolps": 3125741637.0
   },
   {
     "Date": "11/29/2018",
-    "Networksolps": 2851427780
+    "Networksolps": 2851427780.0
+  },
+  {
+    "Date": "12/06/2018",
+    "Networksolps": 3218779833.0
   },
   {
     "Date": "12/13/2018",
-    "Networksolps": 2121840823
+    "Networksolps": 2121840823.0
+  },
+  {
+    "Date": "12/20/2018",
+    "Networksolps": 3144318533.0
   },
   {
     "Date": "12/27/2018",
-    "Networksolps": 4411533392
+    "Networksolps": 4411533392.0
   },
   {
-    "Date": "01/10/2019",
-    "Networksolps": 2680929254
+    "Date": "01/03/2019",
+    "Networksolps": 2081881493.0
   },
   {
-    "Date": "01/24/2019",
-    "Networksolps": 3750637859
+    "Date": "01/11/2019",
+    "Networksolps": 2680929254.0
   },
   {
-    "Date": "02/07/2019",
-    "Networksolps": 3158436060
+    "Date": "01/18/2019",
+    "Networksolps": 1927747564.0
   },
   {
-    "Date": "02/21/2019",
-    "Networksolps": 3232618818
+    "Date": "01/25/2019",
+    "Networksolps": 3750637859.0
   },
   {
-    "Date": "03/07/2019",
-    "Networksolps": 2109656250
+    "Date": "02/01/2019",
+    "Networksolps": 4380188110.0
+  },
+  {
+    "Date": "02/08/2019",
+    "Networksolps": 3158436060.0
+  },
+  {
+    "Date": "02/15/2019",
+    "Networksolps": 2031975108.0
+  },
+  {
+    "Date": "02/22/2019",
+    "Networksolps": 3232618818.0
+  },
+  {
+    "Date": "03/01/2019",
+    "Networksolps": 2432611375.0
+  },
+  {
+    "Date": "03/08/2019",
+    "Networksolps": 2109656250.0
+  },
+  {
+    "Date": "03/15/2019",
+    "Networksolps": 3204749066.0
   },
   {
     "Date": "03/22/2019",
-    "Networksolps": 4073596031
+    "Networksolps": 4073596031.0
+  },
+  {
+    "Date": "03/29/2019",
+    "Networksolps": 2751136495.0
   },
   {
     "Date": "04/05/2019",
-    "Networksolps": 1969370783
+    "Networksolps": 1969370783.0
+  },
+  {
+    "Date": "04/12/2019",
+    "Networksolps": 2627463336.0
   },
   {
     "Date": "04/19/2019",
-    "Networksolps": 2882652318
+    "Networksolps": 2882652318.0
+  },
+  {
+    "Date": "04/26/2019",
+    "Networksolps": 4064436244.0
   },
   {
     "Date": "05/03/2019",
-    "Networksolps": 4422570387
+    "Networksolps": 4422570387.0
+  },
+  {
+    "Date": "05/10/2019",
+    "Networksolps": 3670507425.0
   },
   {
     "Date": "05/17/2019",
-    "Networksolps": 3540555605
+    "Networksolps": 3540555605.0
+  },
+  {
+    "Date": "05/24/2019",
+    "Networksolps": 4765586990.0
   },
   {
     "Date": "05/31/2019",
-    "Networksolps": 3940215912
+    "Networksolps": 3940215912.0
+  },
+  {
+    "Date": "06/07/2019",
+    "Networksolps": 4292633041.0
   },
   {
     "Date": "06/14/2019",
-    "Networksolps": 3921288931
+    "Networksolps": 3921288931.0
+  },
+  {
+    "Date": "06/21/2019",
+    "Networksolps": 4312305808.0
   },
   {
     "Date": "06/28/2019",
-    "Networksolps": 3828212443
+    "Networksolps": 3828212443.0
+  },
+  {
+    "Date": "07/05/2019",
+    "Networksolps": 4426729922.0
   },
   {
     "Date": "07/12/2019",
-    "Networksolps": 3715156618
+    "Networksolps": 3715156618.0
+  },
+  {
+    "Date": "07/19/2019",
+    "Networksolps": 4433016704.0
   },
   {
     "Date": "07/26/2019",
-    "Networksolps": 4106083903
+    "Networksolps": 4106083903.0
+  },
+  {
+    "Date": "08/02/2019",
+    "Networksolps": 3287450667.0
   },
   {
     "Date": "08/09/2019",
-    "Networksolps": 4273657177
+    "Networksolps": 4273657177.0
   },
   {
-    "Date": "08/23/2019",
-    "Networksolps": 3393125050
+    "Date": "08/17/2019",
+    "Networksolps": 4593615374.0
   },
   {
-    "Date": "09/06/2019",
-    "Networksolps": 4443565362
+    "Date": "08/24/2019",
+    "Networksolps": 3393125050.0
   },
   {
-    "Date": "09/20/2019",
-    "Networksolps": 3989100042
+    "Date": "08/31/2019",
+    "Networksolps": 3247471225.0
   },
   {
-    "Date": "10/04/2019",
-    "Networksolps": 5515704505
+    "Date": "09/07/2019",
+    "Networksolps": 4443565362.0
+  },
+  {
+    "Date": "09/14/2019",
+    "Networksolps": 6519648120.0
+  },
+  {
+    "Date": "09/21/2019",
+    "Networksolps": 3989100042.0
+  },
+  {
+    "Date": "09/28/2019",
+    "Networksolps": 4738498032.0
+  },
+  {
+    "Date": "10/05/2019",
+    "Networksolps": 5515704505.0
+  },
+  {
+    "Date": "10/12/2019",
+    "Networksolps": 4893982688.0
   },
   {
     "Date": "10/19/2019",
-    "Networksolps": 4410527629
+    "Networksolps": 4410527629.0
+  },
+  {
+    "Date": "10/26/2019",
+    "Networksolps": 3497978732.0
   },
   {
     "Date": "11/02/2019",
-    "Networksolps": 6593731250
+    "Networksolps": 6593731250.0
+  },
+  {
+    "Date": "11/09/2019",
+    "Networksolps": 3905542574.0
   },
   {
     "Date": "11/16/2019",
-    "Networksolps": 9042515360
+    "Networksolps": 9042515360.0
+  },
+  {
+    "Date": "11/23/2019",
+    "Networksolps": 6063822115.0
   },
   {
     "Date": "11/30/2019",
-    "Networksolps": 3704171027
+    "Networksolps": 3704171027.0
   },
   {
-    "Date": "12/12/2019",
-    "Networksolps": 4623387039
+    "Date": "12/07/2019",
+    "Networksolps": 5491058380.0
   },
   {
-    "Date": "12/19/2019",
-    "Networksolps": 5993572339
+    "Date": "12/13/2019",
+    "Networksolps": 4623387039.0
   },
   {
-    "Date": "12/26/2019",
-    "Networksolps": 4726074631
+    "Date": "12/20/2019",
+    "Networksolps": 5993572339.0
+  },
+  {
+    "Date": "12/27/2019",
+    "Networksolps": 4726074631.0
   },
   {
     "Date": "01/03/2020",
-    "Networksolps": 4247958948
+    "Networksolps": 4247958948.0
   },
   {
     "Date": "01/10/2020",
-    "Networksolps": 3090834567
+    "Networksolps": 3090834567.0
   },
   {
     "Date": "01/17/2020",
-    "Networksolps": 7128438812
+    "Networksolps": 7128438812.0
   },
   {
     "Date": "01/24/2020",
-    "Networksolps": 5937723195
+    "Networksolps": 5937723195.0
   },
   {
     "Date": "01/31/2020",
-    "Networksolps": 5792533136
+    "Networksolps": 5792533136.0
   },
   {
     "Date": "02/07/2020",
-    "Networksolps": 7638652714
+    "Networksolps": 7638652714.0
   },
   {
     "Date": "02/14/2020",
-    "Networksolps": 4816466562
+    "Networksolps": 4816466562.0
   },
   {
     "Date": "02/21/2020",
-    "Networksolps": 3194395309
+    "Networksolps": 3194395309.0
   },
   {
     "Date": "02/28/2020",
-    "Networksolps": 4846045596
+    "Networksolps": 4846045596.0
   },
   {
     "Date": "03/06/2020",
-    "Networksolps": 5063637535
+    "Networksolps": 5063637535.0
   },
   {
     "Date": "03/13/2020",
-    "Networksolps": 5059488515
+    "Networksolps": 5059488515.0
   },
   {
     "Date": "03/20/2020",
-    "Networksolps": 6472300725
+    "Networksolps": 6472300725.0
   },
   {
     "Date": "03/27/2020",
-    "Networksolps": 6421250157
+    "Networksolps": 6421250157.0
   },
   {
     "Date": "04/03/2020",
-    "Networksolps": 5449992081
+    "Networksolps": 5449992081.0
   },
   {
     "Date": "04/10/2020",
-    "Networksolps": 4484180707
+    "Networksolps": 4484180707.0
   },
   {
     "Date": "04/17/2020",
-    "Networksolps": 4337639560
+    "Networksolps": 4337639560.0
   },
   {
     "Date": "04/24/2020",
-    "Networksolps": 3900146688
+    "Networksolps": 3900146688.0
   },
   {
     "Date": "05/01/2020",
-    "Networksolps": 6497762740
+    "Networksolps": 6497762740.0
   },
   {
     "Date": "05/08/2020",
-    "Networksolps": 6849401345
+    "Networksolps": 6849401345.0
   },
   {
     "Date": "05/15/2020",
-    "Networksolps": 5938953507
+    "Networksolps": 5938953507.0
   },
   {
-    "Date": "05/22/2020",
-    "Networksolps": 4153575373
+    "Date": "05/23/2020",
+    "Networksolps": 4153575373.0
   },
   {
-    "Date": "05/29/2020",
-    "Networksolps": 5500159721
+    "Date": "05/30/2020",
+    "Networksolps": 5500159721.0
   },
   {
-    "Date": "06/05/2020",
-    "Networksolps": 4546035246
+    "Date": "06/06/2020",
+    "Networksolps": 4546035246.0
   },
   {
-    "Date": "06/12/2020",
-    "Networksolps": 5714054935
+    "Date": "06/13/2020",
+    "Networksolps": 5714054935.0
   },
   {
-    "Date": "06/19/2020",
-    "Networksolps": 6789980657
+    "Date": "06/20/2020",
+    "Networksolps": 6789980657.0
   },
   {
-    "Date": "06/26/2020",
-    "Networksolps": 4854083377
+    "Date": "06/27/2020",
+    "Networksolps": 4854083377.0
   },
   {
-    "Date": "07/03/2020",
-    "Networksolps": 5491246843
+    "Date": "07/04/2020",
+    "Networksolps": 5491246843.0
   },
   {
-    "Date": "07/10/2020",
-    "Networksolps": 5349510985
+    "Date": "07/11/2020",
+    "Networksolps": 5349510985.0
   },
   {
     "Date": "07/18/2020",
-    "Networksolps": 5539842718
+    "Networksolps": 5539842718.0
   },
   {
     "Date": "07/25/2020",
-    "Networksolps": 4876208609
+    "Networksolps": 4876208609.0
   },
   {
     "Date": "08/01/2020",
-    "Networksolps": 6615131517
+    "Networksolps": 6615131517.0
   },
   {
     "Date": "08/08/2020",
-    "Networksolps": 7727875151
+    "Networksolps": 7727875151.0
   },
   {
     "Date": "08/15/2020",
-    "Networksolps": 9720847934
+    "Networksolps": 9720847934.0
   },
   {
     "Date": "08/22/2020",
-    "Networksolps": 5186881313
+    "Networksolps": 5186881313.0
   },
   {
     "Date": "08/29/2020",
-    "Networksolps": 6590246841
+    "Networksolps": 6590246841.0
   },
   {
     "Date": "09/05/2020",
-    "Networksolps": 5845804343
+    "Networksolps": 5845804343.0
   },
   {
     "Date": "09/12/2020",
-    "Networksolps": 5767936489
+    "Networksolps": 5767936489.0
   },
   {
     "Date": "09/19/2020",
-    "Networksolps": 6869921900
+    "Networksolps": 6869921900.0
   },
   {
     "Date": "09/26/2020",
-    "Networksolps": 6829749838
+    "Networksolps": 6829749838.0
   },
   {
     "Date": "10/03/2020",
-    "Networksolps": 7145536628
+    "Networksolps": 7145536628.0
   },
   {
     "Date": "10/10/2020",
-    "Networksolps": 7735965299
+    "Networksolps": 7735965299.0
   },
   {
     "Date": "10/17/2020",
-    "Networksolps": 8926010681
+    "Networksolps": 8926010681.0
   },
   {
     "Date": "10/24/2020",
-    "Networksolps": 7816272992
+    "Networksolps": 7816272992.0
   },
   {
     "Date": "10/31/2020",
-    "Networksolps": 11264518401
+    "Networksolps": 11264518401.0
   },
   {
     "Date": "11/07/2020",
-    "Networksolps": 6096132526
+    "Networksolps": 6096132526.0
   },
   {
     "Date": "11/14/2020",
-    "Networksolps": 7329676897
+    "Networksolps": 7329676897.0
   },
   {
     "Date": "11/21/2020",
-    "Networksolps": 4614002478
+    "Networksolps": 4614002478.0
   },
   {
     "Date": "11/28/2020",
-    "Networksolps": 7739194729
+    "Networksolps": 7739194729.0
   },
   {
     "Date": "12/05/2020",
-    "Networksolps": 6116294353
+    "Networksolps": 6116294353.0
   },
   {
-    "Date": "12/12/2020",
-    "Networksolps": 6367692841
+    "Date": "12/13/2020",
+    "Networksolps": 6367692841.0
   },
   {
-    "Date": "12/19/2020",
-    "Networksolps": 5492208485
+    "Date": "12/20/2020",
+    "Networksolps": 5492208485.0
   },
   {
-    "Date": "12/26/2020",
-    "Networksolps": 9037778514
+    "Date": "12/27/2020",
+    "Networksolps": 9037778514.0
   },
   {
-    "Date": "01/02/2021",
-    "Networksolps": 10235148862
+    "Date": "01/03/2021",
+    "Networksolps": 10235148862.0
   },
   {
-    "Date": "01/09/2021",
-    "Networksolps": 8261407638
+    "Date": "01/10/2021",
+    "Networksolps": 8261407638.0
   },
   {
-    "Date": "01/16/2021",
-    "Networksolps": 6183115213
+    "Date": "01/17/2021",
+    "Networksolps": 6183115213.0
   },
   {
-    "Date": "01/23/2021",
-    "Networksolps": 5436613283
+    "Date": "01/24/2021",
+    "Networksolps": 5436613283.0
   },
   {
-    "Date": "01/30/2021",
-    "Networksolps": 10015661958
+    "Date": "01/31/2021",
+    "Networksolps": 10015661958.0
   },
   {
-    "Date": "02/06/2021",
-    "Networksolps": 9107535037
+    "Date": "02/07/2021",
+    "Networksolps": 9107535037.0
   },
   {
     "Date": "02/14/2021",
-    "Networksolps": 9003144563
+    "Networksolps": 9003144563.0
   },
   {
     "Date": "02/21/2021",
-    "Networksolps": 8208784096
+    "Networksolps": 8208784096.0
   },
   {
     "Date": "02/28/2021",
-    "Networksolps": 6674095128
+    "Networksolps": 6674095128.0
   },
   {
     "Date": "03/07/2021",
-    "Networksolps": 9276855856
+    "Networksolps": 9276855856.0
   },
   {
     "Date": "03/14/2021",
-    "Networksolps": 7093938678
+    "Networksolps": 7093938678.0
   },
   {
     "Date": "03/21/2021",
-    "Networksolps": 7549534806
+    "Networksolps": 7549534806.0
   },
   {
     "Date": "03/28/2021",
-    "Networksolps": 8313737681
+    "Networksolps": 8313737681.0
   },
   {
     "Date": "04/04/2021",
-    "Networksolps": 9978978634
+    "Networksolps": 9978978634.0
   },
   {
     "Date": "04/11/2021",
-    "Networksolps": 9423059155
+    "Networksolps": 9423059155.0
   },
   {
     "Date": "04/18/2021",
-    "Networksolps": 7140449799
+    "Networksolps": 7140449799.0
   },
   {
     "Date": "04/25/2021",
-    "Networksolps": 13618377351
+    "Networksolps": 13618377351.0
   },
   {
     "Date": "05/02/2021",
-    "Networksolps": 9367803680
+    "Networksolps": 9367803680.0
   },
   {
     "Date": "05/09/2021",
-    "Networksolps": 5994375307
+    "Networksolps": 5994375307.0
   },
   {
     "Date": "05/16/2021",
-    "Networksolps": 6758958580
+    "Networksolps": 6758958580.0
   },
   {
     "Date": "05/23/2021",
-    "Networksolps": 7298169811
+    "Networksolps": 7298169811.0
   },
   {
     "Date": "05/30/2021",
-    "Networksolps": 8388458514
+    "Networksolps": 8388458514.0
   },
   {
     "Date": "06/06/2021",
-    "Networksolps": 9228671416
+    "Networksolps": 9228671416.0
   },
   {
-    "Date": "06/13/2021",
-    "Networksolps": 5931086426
+    "Date": "06/14/2021",
+    "Networksolps": 5931086426.0
   },
   {
-    "Date": "06/20/2021",
-    "Networksolps": 5203156475
+    "Date": "06/21/2021",
+    "Networksolps": 5203156475.0
   },
   {
-    "Date": "06/27/2021",
-    "Networksolps": 2889994249
+    "Date": "06/28/2021",
+    "Networksolps": 2889994249.0
   },
   {
-    "Date": "07/04/2021",
-    "Networksolps": 3668192827
+    "Date": "07/05/2021",
+    "Networksolps": 3668192827.0
   },
   {
-    "Date": "07/11/2021",
-    "Networksolps": 4258049862
+    "Date": "07/12/2021",
+    "Networksolps": 4258049862.0
   },
   {
-    "Date": "07/18/2021",
-    "Networksolps": 3858755326
+    "Date": "07/19/2021",
+    "Networksolps": 3858755326.0
   },
   {
-    "Date": "07/25/2021",
-    "Networksolps": 6421053117
+    "Date": "07/26/2021",
+    "Networksolps": 6421053117.0
   },
   {
     "Date": "08/02/2021",
-    "Networksolps": 4957784463
+    "Networksolps": 4957784463.0
   },
   {
     "Date": "08/09/2021",
-    "Networksolps": 3206758980
+    "Networksolps": 3206758980.0
   },
   {
     "Date": "08/16/2021",
-    "Networksolps": 12162330141
+    "Networksolps": 12162330141.0
   },
   {
     "Date": "08/23/2021",
-    "Networksolps": 3872557850
+    "Networksolps": 3872557850.0
   },
   {
     "Date": "08/30/2021",
-    "Networksolps": 4342598484
+    "Networksolps": 4342598484.0
   },
   {
     "Date": "09/06/2021",
-    "Networksolps": 7725198024
+    "Networksolps": 7725198024.0
   },
   {
     "Date": "09/13/2021",
-    "Networksolps": 4862291314
+    "Networksolps": 4862291314.0
   },
   {
     "Date": "09/20/2021",
-    "Networksolps": 3396404438
+    "Networksolps": 3396404438.0
   },
   {
     "Date": "09/27/2021",
-    "Networksolps": 7010831928
+    "Networksolps": 7010831928.0
   },
   {
     "Date": "10/04/2021",
-    "Networksolps": 4035295452
+    "Networksolps": 4035295452.0
   },
   {
     "Date": "10/11/2021",
-    "Networksolps": 3501290172
+    "Networksolps": 3501290172.0
   },
   {
     "Date": "10/18/2021",
-    "Networksolps": 3956287119
+    "Networksolps": 3956287119.0
   },
   {
     "Date": "10/25/2021",
-    "Networksolps": 7867276478
+    "Networksolps": 7867276478.0
   },
   {
     "Date": "11/01/2021",
-    "Networksolps": 7799080487
+    "Networksolps": 7799080487.0
   },
   {
     "Date": "11/08/2021",
-    "Networksolps": 5675270511
+    "Networksolps": 5675270511.0
   },
   {
     "Date": "11/15/2021",
-    "Networksolps": 6105337053
+    "Networksolps": 6105337053.0
   },
   {
     "Date": "11/22/2021",
-    "Networksolps": 6755648577
+    "Networksolps": 6755648577.0
   },
   {
     "Date": "11/29/2021",
-    "Networksolps": 3964270069
+    "Networksolps": 3964270069.0
   },
   {
-    "Date": "12/06/2021",
-    "Networksolps": 6752506571
+    "Date": "12/07/2021",
+    "Networksolps": 6752506571.0
   },
   {
-    "Date": "12/13/2021",
-    "Networksolps": 9545453029
+    "Date": "12/14/2021",
+    "Networksolps": 9545453029.0
   },
   {
-    "Date": "12/20/2021",
-    "Networksolps": 7695449873
+    "Date": "12/21/2021",
+    "Networksolps": 7695449873.0
   },
   {
-    "Date": "12/27/2021",
-    "Networksolps": 6889403481
+    "Date": "12/28/2021",
+    "Networksolps": 6889403481.0
   },
   {
-    "Date": "01/03/2022",
-    "Networksolps": 9061184837
+    "Date": "01/04/2022",
+    "Networksolps": 9061184837.0
   },
   {
-    "Date": "01/10/2022",
-    "Networksolps": 7268553872
+    "Date": "01/11/2022",
+    "Networksolps": 7268553872.0
   },
   {
-    "Date": "01/17/2022",
-    "Networksolps": 8499291544
+    "Date": "01/18/2022",
+    "Networksolps": 8499291544.0
   },
   {
-    "Date": "01/24/2022",
-    "Networksolps": 8877104565
+    "Date": "01/25/2022",
+    "Networksolps": 8877104565.0
   },
   {
-    "Date": "01/31/2022",
-    "Networksolps": 11167373103
+    "Date": "02/01/2022",
+    "Networksolps": 11167373103.0
   },
   {
-    "Date": "02/07/2022",
-    "Networksolps": 10421371170
+    "Date": "02/08/2022",
+    "Networksolps": 10421371170.0
   },
   {
     "Date": "02/15/2022",
-    "Networksolps": 8567018019
+    "Networksolps": 8567018019.0
   },
   {
     "Date": "02/22/2022",
-    "Networksolps": 6091243160
+    "Networksolps": 6091243160.0
   },
   {
     "Date": "03/01/2022",
-    "Networksolps": 11916714845
+    "Networksolps": 11916714845.0
   },
   {
     "Date": "03/08/2022",
-    "Networksolps": 10382322786
+    "Networksolps": 10382322786.0
   },
   {
     "Date": "03/15/2022",
-    "Networksolps": 14329887499
+    "Networksolps": 14329887499.0
   },
   {
     "Date": "03/22/2022",
-    "Networksolps": 9368578046
+    "Networksolps": 9368578046.0
   },
   {
     "Date": "03/29/2022",
-    "Networksolps": 10245369635
+    "Networksolps": 10245369635.0
   },
   {
     "Date": "04/05/2022",
-    "Networksolps": 13419998306
+    "Networksolps": 13419998306.0
   },
   {
     "Date": "04/12/2022",
-    "Networksolps": 11194937230
+    "Networksolps": 11194937230.0
   },
   {
     "Date": "04/19/2022",
-    "Networksolps": 8805290889
+    "Networksolps": 8805290889.0
   },
   {
     "Date": "04/26/2022",
-    "Networksolps": 11899114278
+    "Networksolps": 11899114278.0
   },
   {
     "Date": "05/03/2022",
-    "Networksolps": 9792689677
+    "Networksolps": 9792689677.0
   },
   {
     "Date": "05/10/2022",
-    "Networksolps": 9534375159
+    "Networksolps": 9534375159.0
   },
   {
     "Date": "05/17/2022",
-    "Networksolps": 12549153628
+    "Networksolps": 12549153628.0
   },
   {
     "Date": "05/24/2022",
-    "Networksolps": 9413617496
+    "Networksolps": 9413617496.0
   },
   {
     "Date": "05/31/2022",
-    "Networksolps": 9382957906
+    "Networksolps": 9382957906.0
   },
   {
     "Date": "06/07/2022",
-    "Networksolps": 8260019671
+    "Networksolps": 8260019671.0
   },
   {
     "Date": "06/14/2022",
-    "Networksolps": 11551122427
+    "Networksolps": 11551122427.0
   },
   {
-    "Date": "06/21/2022",
-    "Networksolps": 7851834377
+    "Date": "06/22/2022",
+    "Networksolps": 7851834377.0
   },
   {
-    "Date": "06/28/2022",
-    "Networksolps": 6918993524
+    "Date": "06/29/2022",
+    "Networksolps": 6918993524.0
   },
   {
-    "Date": "07/05/2022",
-    "Networksolps": 10894184152
+    "Date": "07/06/2022",
+    "Networksolps": 10894184152.0
   },
   {
-    "Date": "07/12/2022",
-    "Networksolps": 7263878396
+    "Date": "07/13/2022",
+    "Networksolps": 7263878396.0
   },
   {
-    "Date": "07/19/2022",
-    "Networksolps": 6078633395
+    "Date": "07/20/2022",
+    "Networksolps": 6078633395.0
   },
   {
-    "Date": "07/26/2022",
-    "Networksolps": 10247856129
+    "Date": "07/27/2022",
+    "Networksolps": 10247856129.0
   },
   {
-    "Date": "08/02/2022",
-    "Networksolps": 7127541369
+    "Date": "08/03/2022",
+    "Networksolps": 7127541369.0
   },
   {
     "Date": "08/10/2022",
-    "Networksolps": 10081064002
+    "Networksolps": 10081064002.0
   },
   {
     "Date": "08/17/2022",
-    "Networksolps": 8035975452
+    "Networksolps": 8035975452.0
   },
   {
     "Date": "08/24/2022",
-    "Networksolps": 11228958439
+    "Networksolps": 11228958439.0
   },
   {
     "Date": "08/31/2022",
-    "Networksolps": 9717758475
+    "Networksolps": 9717758475.0
   },
   {
     "Date": "09/07/2022",
-    "Networksolps": 13098332809
+    "Networksolps": 13098332809.0
   },
   {
     "Date": "09/14/2022",
-    "Networksolps": 12711002175
+    "Networksolps": 12711002175.0
   },
   {
     "Date": "09/21/2022",
-    "Networksolps": 9767019978
+    "Networksolps": 9767019978.0
   },
   {
     "Date": "09/28/2022",
-    "Networksolps": 11670072139
+    "Networksolps": 11670072139.0
   },
   {
     "Date": "10/05/2022",
-    "Networksolps": 9638093376
+    "Networksolps": 9638093376.0
   },
   {
     "Date": "10/12/2022",
-    "Networksolps": 9216973802
+    "Networksolps": 9216973802.0
   },
   {
     "Date": "10/19/2022",
-    "Networksolps": 13360014118
+    "Networksolps": 13360014118.0
   },
   {
     "Date": "10/26/2022",
-    "Networksolps": 6663224576
+    "Networksolps": 6663224576.0
   },
   {
     "Date": "11/02/2022",
-    "Networksolps": 9687149174
+    "Networksolps": 9687149174.0
   },
   {
     "Date": "11/09/2022",
-    "Networksolps": 9532426530
+    "Networksolps": 9532426530.0
   },
   {
     "Date": "11/16/2022",
-    "Networksolps": 8853840482
+    "Networksolps": 8853840482.0
   },
   {
     "Date": "11/23/2022",
-    "Networksolps": 9234076492
+    "Networksolps": 9234076492.0
   },
   {
     "Date": "11/30/2022",
-    "Networksolps": 9356449327
+    "Networksolps": 9356449327.0
   },
   {
     "Date": "12/07/2022",
-    "Networksolps": 10940019110
+    "Networksolps": 10940019110.0
   },
   {
     "Date": "12/14/2022",
-    "Networksolps": 9916150400
+    "Networksolps": 9916150400.0
   },
   {
     "Date": "12/21/2022",
-    "Networksolps": 11520476011
+    "Networksolps": 11520476011.0
   },
   {
     "Date": "12/28/2022",
-    "Networksolps": 14058819534
+    "Networksolps": 14058819534.0
   },
   {
     "Date": "01/04/2023",
-    "Networksolps": 11601062031
+    "Networksolps": 11601062031.0
   },
   {
-    "Date": "01/11/2023",
-    "Networksolps": 9017476030
+    "Date": "01/12/2023",
+    "Networksolps": 9017476030.0
   },
   {
-    "Date": "01/18/2023",
-    "Networksolps": 11127768495
+    "Date": "01/19/2023",
+    "Networksolps": 11127768495.0
   },
   {
-    "Date": "01/25/2023",
-    "Networksolps": 12799009983
+    "Date": "01/26/2023",
+    "Networksolps": 12799009983.0
   },
   {
-    "Date": "02/01/2023",
-    "Networksolps": 11328968935
+    "Date": "02/02/2023",
+    "Networksolps": 11328968935.0
   },
   {
-    "Date": "02/08/2023",
-    "Networksolps": 8430081150
+    "Date": "02/09/2023",
+    "Networksolps": 8430081150.0
   },
   {
-    "Date": "02/15/2023",
-    "Networksolps": 8409204239
+    "Date": "02/16/2023",
+    "Networksolps": 8409204239.0
   },
   {
-    "Date": "02/22/2023",
-    "Networksolps": 9818564673
+    "Date": "02/23/2023",
+    "Networksolps": 9818564673.0
   },
   {
-    "Date": "03/01/2023",
-    "Networksolps": 11726687251
+    "Date": "03/02/2023",
+    "Networksolps": 11726687251.0
   },
   {
-    "Date": "03/08/2023",
-    "Networksolps": 12192307156
+    "Date": "03/09/2023",
+    "Networksolps": 12192307156.0
   },
   {
     "Date": "03/16/2023",
-    "Networksolps": 11020632391
+    "Networksolps": 11020632391.0
   },
   {
     "Date": "03/23/2023",
-    "Networksolps": 9235496018
+    "Networksolps": 9235496018.0
   },
   {
     "Date": "03/30/2023",
-    "Networksolps": 11804231611
+    "Networksolps": 11804231611.0
   },
   {
     "Date": "04/06/2023",
-    "Networksolps": 8332843802
+    "Networksolps": 8332843802.0
   },
   {
     "Date": "04/13/2023",
-    "Networksolps": 9770811619
+    "Networksolps": 9770811619.0
   },
   {
     "Date": "04/20/2023",
-    "Networksolps": 7108713338
+    "Networksolps": 7108713338.0
   },
   {
     "Date": "04/27/2023",
-    "Networksolps": 7880108237
+    "Networksolps": 7880108237.0
   },
   {
     "Date": "05/04/2023",
-    "Networksolps": 16661403325
+    "Networksolps": 16661403325.0
   },
   {
     "Date": "05/11/2023",
-    "Networksolps": 8337545057
+    "Networksolps": 8337545057.0
   },
   {
     "Date": "05/18/2023",
-    "Networksolps": 7292328192
+    "Networksolps": 7292328192.0
   },
   {
     "Date": "05/25/2023",
-    "Networksolps": 8199451038
+    "Networksolps": 8199451038.0
   },
   {
     "Date": "06/01/2023",
-    "Networksolps": 6954683428
+    "Networksolps": 6954683428.0
   },
   {
     "Date": "06/08/2023",
-    "Networksolps": 14809730856
+    "Networksolps": 14809730856.0
   },
   {
     "Date": "06/15/2023",
-    "Networksolps": 14827543116
+    "Networksolps": 14827543116.0
   },
   {
     "Date": "06/22/2023",
-    "Networksolps": 9441742971
+    "Networksolps": 9441742971.0
   },
   {
     "Date": "06/29/2023",
-    "Networksolps": 8466300303
+    "Networksolps": 8466300303.0
   },
   {
     "Date": "07/06/2023",
-    "Networksolps": 8228699020
+    "Networksolps": 8228699020.0
   },
   {
     "Date": "07/13/2023",
-    "Networksolps": 5076792605
+    "Networksolps": 5076792605.0
   },
   {
     "Date": "07/20/2023",
-    "Networksolps": 10525685532
+    "Networksolps": 10525685532.0
   },
   {
-    "Date": "07/27/2023",
-    "Networksolps": 10353183923
+    "Date": "07/28/2023",
+    "Networksolps": 10353183923.0
   },
   {
-    "Date": "08/03/2023",
-    "Networksolps": 7753741701
+    "Date": "08/04/2023",
+    "Networksolps": 7753741701.0
   },
   {
-    "Date": "08/10/2023",
-    "Networksolps": 8890976883
+    "Date": "08/11/2023",
+    "Networksolps": 8890976883.0
   },
   {
-    "Date": "08/17/2023",
-    "Networksolps": 7369221207
+    "Date": "08/18/2023",
+    "Networksolps": 7369221207.0
   },
   {
-    "Date": "08/24/2023",
-    "Networksolps": 10705059446
+    "Date": "08/25/2023",
+    "Networksolps": 10705059446.0
   },
   {
-    "Date": "08/31/2023",
-    "Networksolps": 9454251217
+    "Date": "09/01/2023",
+    "Networksolps": 9454251217.0
   },
   {
-    "Date": "09/07/2023",
-    "Networksolps": 5905331053
+    "Date": "09/08/2023",
+    "Networksolps": 5905331053.0
   },
   {
     "Date": "09/15/2023",
-    "Networksolps": 8231493984
+    "Networksolps": 8231493984.0
   },
   {
     "Date": "09/22/2023",
-    "Networksolps": 11949666045
+    "Networksolps": 11949666045.0
   },
   {
     "Date": "09/29/2023",
-    "Networksolps": 10744770963
+    "Networksolps": 10744770963.0
   },
   {
     "Date": "10/06/2023",
-    "Networksolps": 11692569356
+    "Networksolps": 11692569356.0
   },
   {
     "Date": "10/13/2023",
-    "Networksolps": 7110425508
+    "Networksolps": 7110425508.0
   },
   {
     "Date": "10/20/2023",
-    "Networksolps": 14146162826
+    "Networksolps": 14146162826.0
   },
   {
     "Date": "10/27/2023",
-    "Networksolps": 9286716191
+    "Networksolps": 9286716191.0
   },
   {
     "Date": "11/03/2023",
-    "Networksolps": 9060636584
+    "Networksolps": 9060636584.0
   },
   {
     "Date": "11/10/2023",
-    "Networksolps": 6379969528
+    "Networksolps": 6379969528.0
   },
   {
     "Date": "11/17/2023",
-    "Networksolps": 8319338281
+    "Networksolps": 8319338281.0
   },
   {
     "Date": "11/24/2023",
-    "Networksolps": 7955188006
+    "Networksolps": 7955188006.0
   },
   {
     "Date": "12/01/2023",
-    "Networksolps": 9761825731
+    "Networksolps": 9761825731.0
   },
   {
     "Date": "12/08/2023",
-    "Networksolps": 8443685842
+    "Networksolps": 8443685842.0
   },
   {
     "Date": "12/15/2023",
-    "Networksolps": 8294042086
+    "Networksolps": 8294042086.0
   },
   {
     "Date": "12/22/2023",
-    "Networksolps": 8440489003
+    "Networksolps": 8440489003.0
   },
   {
     "Date": "12/29/2023",
-    "Networksolps": 8772551461
+    "Networksolps": 8772551461.0
   },
   {
     "Date": "01/05/2024",
-    "Networksolps": 5736262803
+    "Networksolps": 5736262803.0
   },
   {
     "Date": "01/12/2024",
-    "Networksolps": 13759982068
+    "Networksolps": 13759982068.0
   },
   {
     "Date": "01/19/2024",
-    "Networksolps": 9086127244
+    "Networksolps": 9086127244.0
   },
   {
     "Date": "01/26/2024",
-    "Networksolps": 11318618179
+    "Networksolps": 11318618179.0
   },
   {
-    "Date": "02/02/2024",
-    "Networksolps": 17055006678
+    "Date": "02/03/2024",
+    "Networksolps": 17055006678.0
   },
   {
-    "Date": "02/09/2024",
-    "Networksolps": 8925164962
+    "Date": "02/10/2024",
+    "Networksolps": 8925164962.0
   },
   {
-    "Date": "02/16/2024",
-    "Networksolps": 10711916059
+    "Date": "02/17/2024",
+    "Networksolps": 10711916059.0
   },
   {
-    "Date": "02/23/2024",
-    "Networksolps": 6686956710
+    "Date": "02/24/2024",
+    "Networksolps": 6686956710.0
   },
   {
-    "Date": "03/01/2024",
-    "Networksolps": 9699775188
+    "Date": "03/02/2024",
+    "Networksolps": 9699775188.0
   },
   {
-    "Date": "03/08/2024",
-    "Networksolps": 6974391931
+    "Date": "03/09/2024",
+    "Networksolps": 6974391931.0
   },
   {
-    "Date": "03/15/2024",
-    "Networksolps": 11040292070
+    "Date": "03/16/2024",
+    "Networksolps": 11040292070.0
   },
   {
-    "Date": "03/22/2024",
-    "Networksolps": 9501117433
+    "Date": "03/23/2024",
+    "Networksolps": 9501117433.0
   },
   {
     "Date": "03/30/2024",
-    "Networksolps": 8546327953
+    "Networksolps": 8546327953.0
   },
   {
     "Date": "04/06/2024",
-    "Networksolps": 9105157317
+    "Networksolps": 9105157317.0
   },
   {
     "Date": "04/13/2024",
-    "Networksolps": 13705062733
+    "Networksolps": 13705062733.0
   },
   {
     "Date": "04/20/2024",
-    "Networksolps": 7572761061
+    "Networksolps": 7572761061.0
   },
   {
     "Date": "04/27/2024",
-    "Networksolps": 10189387075
+    "Networksolps": 10189387075.0
   },
   {
     "Date": "05/04/2024",
-    "Networksolps": 9192428018
+    "Networksolps": 9192428018.0
   },
   {
     "Date": "05/11/2024",
-    "Networksolps": 10121862214
+    "Networksolps": 10121862214.0
   },
   {
     "Date": "05/18/2024",
-    "Networksolps": 7860161350
+    "Networksolps": 7860161350.0
   },
   {
     "Date": "05/25/2024",
-    "Networksolps": 5554868161
+    "Networksolps": 5554868161.0
   },
   {
     "Date": "06/01/2024",
-    "Networksolps": 14694198831
+    "Networksolps": 14694198831.0
   },
   {
     "Date": "06/08/2024",
-    "Networksolps": 7384656353
+    "Networksolps": 7384656353.0
   },
   {
     "Date": "06/15/2024",
-    "Networksolps": 7130963694
+    "Networksolps": 7130963694.0
   },
   {
     "Date": "06/22/2024",
-    "Networksolps": 8146594734
+    "Networksolps": 8146594734.0
   },
   {
     "Date": "06/29/2024",
-    "Networksolps": 7878950607
+    "Networksolps": 7878950607.0
   },
   {
     "Date": "07/06/2024",
-    "Networksolps": 5357166580
+    "Networksolps": 5357166580.0
   },
   {
     "Date": "07/13/2024",
-    "Networksolps": 6367150966
+    "Networksolps": 6367150966.0
   },
   {
     "Date": "07/20/2024",
-    "Networksolps": 7547694308
+    "Networksolps": 7547694308.0
   },
   {
     "Date": "07/27/2024",
-    "Networksolps": 9809150038
+    "Networksolps": 9809150038.0
   },
   {
     "Date": "08/03/2024",
-    "Networksolps": 7147706740
+    "Networksolps": 7147706740.0
   },
   {
     "Date": "08/10/2024",
-    "Networksolps": 7454603954
+    "Networksolps": 7454603954.0
   },
   {
-    "Date": "08/17/2024",
-    "Networksolps": 5297177794
+    "Date": "08/18/2024",
+    "Networksolps": 5297177794.0
   },
   {
-    "Date": "08/24/2024",
-    "Networksolps": 7824189825
+    "Date": "08/25/2024",
+    "Networksolps": 7824189825.0
   },
   {
-    "Date": "08/31/2024",
-    "Networksolps": 5915396940
+    "Date": "09/01/2024",
+    "Networksolps": 5915396940.0
   },
   {
-    "Date": "09/07/2024",
-    "Networksolps": 8411456304
+    "Date": "09/08/2024",
+    "Networksolps": 8411456304.0
   },
   {
-    "Date": "09/14/2024",
-    "Networksolps": 4691915945
+    "Date": "09/15/2024",
+    "Networksolps": 4691915945.0
   },
   {
-    "Date": "09/21/2024",
-    "Networksolps": 8952569738
+    "Date": "09/22/2024",
+    "Networksolps": 8952569738.0
   },
   {
-    "Date": "09/28/2024",
-    "Networksolps": 13760816387
+    "Date": "09/29/2024",
+    "Networksolps": 13760816387.0
   },
   {
-    "Date": "10/05/2024",
-    "Networksolps": 7254189469
+    "Date": "10/06/2024",
+    "Networksolps": 7254189469.0
   },
   {
-    "Date": "10/12/2024",
-    "Networksolps": 12226770944
+    "Date": "10/13/2024",
+    "Networksolps": 12226770944.0
   },
   {
     "Date": "10/20/2024",
-    "Networksolps": 16329867456
+    "Networksolps": 16329867456.0
   },
   {
     "Date": "10/27/2024",
-    "Networksolps": 15914552754
+    "Networksolps": 15914552754.0
   },
   {
     "Date": "11/03/2024",
-    "Networksolps": 10180004879
+    "Networksolps": 10180004879.0
   },
   {
     "Date": "11/10/2024",
-    "Networksolps": 12219344824
+    "Networksolps": 12219344824.0
   },
   {
     "Date": "11/17/2024",
-    "Networksolps": 7467899376
+    "Networksolps": 7467899376.0
   },
   {
     "Date": "11/24/2024",
-    "Networksolps": 8267476462
+    "Networksolps": 8267476462.0
   },
   {
     "Date": "12/01/2024",
-    "Networksolps": 8325996781
+    "Networksolps": 8325996781.0
   },
   {
     "Date": "12/08/2024",
-    "Networksolps": 6665090828
+    "Networksolps": 6665090828.0
   },
   {
     "Date": "12/15/2024",
-    "Networksolps": 10374200361
+    "Networksolps": 10374200361.0
   },
   {
     "Date": "12/22/2024",
-    "Networksolps": 8100801855
+    "Networksolps": 8100801855.0
   },
   {
     "Date": "12/29/2024",
-    "Networksolps": 9575057384
+    "Networksolps": 9575057384.0
   },
   {
     "Date": "01/05/2025",
-    "Networksolps": 5893650389
+    "Networksolps": 5893650389.0
   },
   {
     "Date": "01/12/2025",
-    "Networksolps": 8511189634
+    "Networksolps": 8511189634.0
   },
   {
     "Date": "01/19/2025",
-    "Networksolps": 7880599563
+    "Networksolps": 7880599563.0
   },
   {
     "Date": "01/26/2025",
-    "Networksolps": 7104848148
+    "Networksolps": 7104848148.0
   },
   {
     "Date": "02/02/2025",
-    "Networksolps": 5343425617
+    "Networksolps": 5343425617.0
   },
   {
     "Date": "02/09/2025",
-    "Networksolps": 9195249763
+    "Networksolps": 9195249763.0
   },
   {
     "Date": "02/16/2025",
-    "Networksolps": 7852531882
+    "Networksolps": 7852531882.0
   },
   {
     "Date": "02/23/2025",
-    "Networksolps": 7637629768
+    "Networksolps": 7637629768.0
   },
   {
     "Date": "03/02/2025",
-    "Networksolps": 7618530460
+    "Networksolps": 7618530460.0
   },
   {
-    "Date": "03/09/2025",
-    "Networksolps": 7079999237
+    "Date": "03/10/2025",
+    "Networksolps": 7079999237.0
   },
   {
-    "Date": "03/16/2025",
-    "Networksolps": 10444029218
+    "Date": "03/17/2025",
+    "Networksolps": 10444029218.0
   },
   {
-    "Date": "03/23/2025",
-    "Networksolps": 9338940422
+    "Date": "03/24/2025",
+    "Networksolps": 9338940422.0
   },
   {
-    "Date": "03/30/2025",
-    "Networksolps": 7213099847
+    "Date": "03/31/2025",
+    "Networksolps": 7213099847.0
   },
   {
-    "Date": "04/06/2025",
-    "Networksolps": 14321809875
+    "Date": "04/07/2025",
+    "Networksolps": 14321809875.0
   },
   {
-    "Date": "04/13/2025",
-    "Networksolps": 8112652140
+    "Date": "04/14/2025",
+    "Networksolps": 8112652140.0
   },
   {
-    "Date": "04/20/2025",
-    "Networksolps": 5120264928
+    "Date": "04/21/2025",
+    "Networksolps": 5120264928.0
   },
   {
-    "Date": "04/27/2025",
-    "Networksolps": 9161966918
+    "Date": "04/28/2025",
+    "Networksolps": 9161966918.0
   },
   {
     "Date": "05/05/2025",
-    "Networksolps": 7330486431
+    "Networksolps": 7330486431.0
   },
   {
     "Date": "05/12/2025",
-    "Networksolps": 8708511077
+    "Networksolps": 8708511077.0
   },
   {
     "Date": "05/19/2025",
-    "Networksolps": 9725809241
+    "Networksolps": 9725809241.0
   },
   {
     "Date": "05/26/2025",
-    "Networksolps": 7521241824
+    "Networksolps": 7521241824.0
   },
   {
     "Date": "06/02/2025",
-    "Networksolps": 11417575348
+    "Networksolps": 11417575348.0
   },
   {
     "Date": "06/09/2025",
-    "Networksolps": 5749014664
+    "Networksolps": 5749014664.0
   },
   {
     "Date": "06/16/2025",
-    "Networksolps": 4997577142
+    "Networksolps": 4997577142.0
   },
   {
     "Date": "06/23/2025",
-    "Networksolps": 6568776182
+    "Networksolps": 6568776182.0
   },
   {
     "Date": "06/30/2025",
-    "Networksolps": 5769479293
+    "Networksolps": 5769479293.0
   },
   {
     "Date": "07/07/2025",
-    "Networksolps": 5453883754
+    "Networksolps": 5453883754.0
   },
   {
     "Date": "07/14/2025",
-    "Networksolps": 7500935727
+    "Networksolps": 7500935727.0
   },
   {
     "Date": "07/21/2025",
-    "Networksolps": 5977021691
+    "Networksolps": 5977021691.0
   },
   {
     "Date": "07/28/2025",
-    "Networksolps": 10590626821
+    "Networksolps": 10590626821.0
   },
   {
     "Date": "08/04/2025",
-    "Networksolps": 8812569501
+    "Networksolps": 8812569501.0
   },
   {
     "Date": "08/11/2025",
-    "Networksolps": 6152401305
+    "Networksolps": 6152401305.0
   },
   {
     "Date": "08/18/2025",
-    "Networksolps": 8131197812
+    "Networksolps": 8131197812.0
   },
   {
     "Date": "08/25/2025",
-    "Networksolps": 7496290901
+    "Networksolps": 7496290901.0
   },
   {
     "Date": "09/01/2025",
-    "Networksolps": 9140830962
+    "Networksolps": 9140830962.0
   },
   {
     "Date": "09/08/2025",
-    "Networksolps": 7085101800
+    "Networksolps": 7085101800.0
   },
   {
     "Date": "09/15/2025",
-    "Networksolps": 11974064754
+    "Networksolps": 11974064754.0
   },
   {
     "Date": "09/22/2025",
-    "Networksolps": 8850826380
+    "Networksolps": 8850826380.0
   },
   {
-    "Date": "09/29/2025",
-    "Networksolps": 6975541338
+    "Date": "09/30/2025",
+    "Networksolps": 6975541338.0
   },
   {
-    "Date": "10/06/2025",
-    "Networksolps": 6887955073
+    "Date": "10/07/2025",
+    "Networksolps": 6887955073.0
   },
   {
-    "Date": "10/13/2025",
-    "Networksolps": 9882419377
+    "Date": "10/14/2025",
+    "Networksolps": 9882419377.0
   },
   {
-    "Date": "10/20/2025",
-    "Networksolps": 11560373945
+    "Date": "10/21/2025",
+    "Networksolps": 11560373945.0
   },
   {
-    "Date": "10/27/2025",
-    "Networksolps": 8424922507
+    "Date": "10/28/2025",
+    "Networksolps": 8424922507.0
   },
   {
-    "Date": "11/03/2025",
-    "Networksolps": 9422166943
+    "Date": "11/04/2025",
+    "Networksolps": 9422166943.0
   },
   {
-    "Date": "11/10/2025",
-    "Networksolps": 9185489843
+    "Date": "11/11/2025",
+    "Networksolps": 9185489843.0
   },
   {
-    "Date": "11/17/2025",
-    "Networksolps": 13080052208
+    "Date": "11/18/2025",
+    "Networksolps": 13080052208.0
   },
   {
-    "Date": "11/24/2025",
-    "Networksolps": 9207124715
+    "Date": "11/25/2025",
+    "Networksolps": 9207124715.0
   },
   {
-    "Date": "12/01/2025",
-    "Networksolps": 9850509855
+    "Date": "12/02/2025",
+    "Networksolps": 9850509855.0
   },
   {
     "Date": "12/09/2025",
-    "Networksolps": 8547336728
+    "Networksolps": 8547336728.0
   },
   {
     "Date": "12/16/2025",
-    "Networksolps": 16671374840
+    "Networksolps": 16671374840.0
   },
   {
     "Date": "12/23/2025",
-    "Networksolps": 13039246820
+    "Networksolps": 13039246820.0
   },
   {
     "Date": "12/30/2025",
-    "Networksolps": 14289715747
+    "Networksolps": 14289715747.0
   },
   {
     "Date": "01/06/2026",
-    "Networksolps": 11719969793
+    "Networksolps": 11719969793.0
   },
   {
     "Date": "01/13/2026",
-    "Networksolps": 14631445185
+    "Networksolps": 14631445185.0
   },
   {
     "Date": "01/20/2026",
-    "Networksolps": 13364553008
+    "Networksolps": 13364553008.0
   },
   {
     "Date": "01/27/2026",
-    "Networksolps": 14807207000
+    "Networksolps": 14807207000.0
   },
   {
     "Date": "02/03/2026",
-    "Networksolps": 20751500434
+    "Networksolps": 20751500434.0
   },
   {
     "Date": "02/10/2026",
-    "Networksolps": 24342082123
+    "Networksolps": 24342082123.0
   },
   {
     "Date": "02/17/2026",
-    "Networksolps": 11299840509
+    "Networksolps": 11299840509.0
   },
   {
     "Date": "02/24/2026",
-    "Networksolps": 11841155029
+    "Networksolps": 11841155029.0
   },
   {
     "Date": "03/03/2026",
-    "Networksolps": 14409320054
+    "Networksolps": 14409320054.0
   },
   {
     "Date": "03/10/2026",
-    "Networksolps": 11054239921
+    "Networksolps": 11054239921.0
   },
   {
     "Date": "03/17/2026",
-    "Networksolps": 15108735418
+    "Networksolps": 15108735418.0
   },
   {
     "Date": "03/24/2026",
-    "Networksolps": 12757640619
+    "Networksolps": 12757640619.0
   },
   {
     "Date": "03/31/2026",
-    "Networksolps": 16290485314
+    "Networksolps": 16290485314.0
   },
   {
     "Date": "04/07/2026",
-    "Networksolps": 12972601945
+    "Networksolps": 12972601945.0
   },
   {
     "Date": "04/14/2026",
-    "Networksolps": 12521709916
+    "Networksolps": 12521709916.0
   },
   {
     "Date": "04/21/2026",
-    "Networksolps": 12304017293
+    "Networksolps": 12304017293.0
   },
   {
-    "Date": "04/28/2026",
-    "Networksolps": 7957410941
+    "Date": "04/29/2026",
+    "Networksolps": 7957410941.0
   },
   {
-    "Date": "05/05/2026",
-    "Networksolps": 16529088505
+    "Date": "05/06/2026",
+    "Networksolps": 16529088505.0
   },
   {
-    "Date": "05/12/2026",
-    "Networksolps": 13039002724
+    "Date": "05/13/2026",
+    "Networksolps": 13039002724.0
   },
   {
-    "Date": "05/19/2026",
-    "Networksolps": 25539243746
+    "Date": "05/20/2026",
+    "Networksolps": 25539243746.0
   },
   {
-    "Date": "05/26/2026",
-    "Networksolps": 16349334130
+    "Date": "05/27/2026",
+    "Networksolps": 16349334130.0
   },
   {
-    "Date": "06/02/2026",
-    "Networksolps": 15032550410
+    "Date": "06/03/2026",
+    "Networksolps": 15032550410.0
   },
   {
-    "Date": "06/09/2026",
-    "Networksolps": 14413693915
+    "Date": "06/10/2026",
+    "Networksolps": 14413693915.0
   },
   {
-    "Date": "06/16/2026",
-    "Networksolps": 21639026216
+    "Date": "06/17/2026",
+    "Networksolps": 21639026216.0
   },
   {
-    "Date": "06/23/2026",
-    "Networksolps": 38775776369
+    "Date": "06/24/2026",
+    "Networksolps": 38775776369.0
   },
   {
     "Date": "07/01/2026",
-    "Networksolps": 19880969175
+    "Networksolps": 19880969175.0
   },
   {
     "Date": "07/08/2026",
-    "Networksolps": 23631019052
+    "Networksolps": 23631019052.0
   },
   {
     "Date": "07/15/2026",
-    "Networksolps": 35619746747
+    "Networksolps": 35619746747.0
   },
   {
     "Date": "07/22/2026",
-    "Networksolps": 21008327772
+    "Networksolps": 21008327772.0
   },
   {
     "Date": "07/29/2026",
-    "Networksolps": 21759236900
+    "Networksolps": 21759236900.0
   },
   {
     "Date": "08/05/2026",
-    "Networksolps": 25639569004
+    "Networksolps": 25639569004.0
   },
   {
     "Date": "08/12/2026",
-    "Networksolps": 26935266437
+    "Networksolps": 26935266437.0
   },
   {
     "Date": "08/19/2026",
-    "Networksolps": 27380338741
+    "Networksolps": 27380338741.0
   },
   {
     "Date": "08/26/2026",
-    "Networksolps": 21658846026
+    "Networksolps": 21658846026.0
   },
   {
     "Date": "09/02/2026",
-    "Networksolps": 31152577484
+    "Networksolps": 31152577484.0
   },
   {
     "Date": "09/09/2026",
-    "Networksolps": 28650528272
+    "Networksolps": 28650528272.0
   },
   {
     "Date": "09/16/2026",
-    "Networksolps": 27652831965
+    "Networksolps": 27652831965.0
   },
   {
     "Date": "09/23/2026",
-    "Networksolps": 24754646920
+    "Networksolps": 24754646920.0
   },
   {
     "Date": "09/30/2026",
-    "Networksolps": 29694900855
+    "Networksolps": 29694900855.0
   },
   {
     "Date": "10/07/2026",
-    "Networksolps": 39769834736
+    "Networksolps": 39769834736.0
   },
   {
     "Date": "10/14/2026",
-    "Networksolps": 28686827609
+    "Networksolps": 28686827609.0
   },
   {
     "Date": "10/21/2026",
-    "Networksolps": 38366666310
+    "Networksolps": 38366666310.0
   },
   {
     "Date": "10/28/2026",
-    "Networksolps": 38474406416
+    "Networksolps": 38474406416.0
   },
   {
     "Date": "11/04/2026",
-    "Networksolps": 37998365505
+    "Networksolps": 37998365505.0
   },
   {
-    "Date": "11/07/2026",
-    "Networksolps": 28593997415
+    "Date": "11/08/2026",
+    "Networksolps": 28593997415.0
   },
   {
-    "Date": "11/10/2026",
-    "Networksolps": 34111984342
+    "Date": "11/15/2026",
+    "Networksolps": 39542080466.0
   },
   {
-    "Date": "11/12/2026",
-    "Networksolps": 26721496320
+    "Date": "11/22/2026",
+    "Networksolps": 38532461648.0
   },
   {
-    "Date": "11/14/2026",
-    "Networksolps": 39542080466
+    "Date": "11/29/2026",
+    "Networksolps": 34830305920.0
   },
   {
-    "Date": "11/17/2026",
-    "Networksolps": 30826343741
+    "Date": "12/06/2026",
+    "Networksolps": 38305410269.0
   },
   {
-    "Date": "11/19/2026",
-    "Networksolps": 32894836276
+    "Date": "12/13/2026",
+    "Networksolps": 42029091673.0
   },
   {
-    "Date": "11/21/2026",
-    "Networksolps": 38532461648
+    "Date": "12/20/2026",
+    "Networksolps": 33612559884.0
   },
   {
-    "Date": "11/24/2026",
-    "Networksolps": 34687118170
+    "Date": "12/27/2026",
+    "Networksolps": 38835542538.0
   },
   {
-    "Date": "11/26/2026",
-    "Networksolps": 34592663168
-  },
-  {
-    "Date": "11/28/2026",
-    "Networksolps": 34830305920
-  },
-  {
-    "Date": "12/01/2026",
-    "Networksolps": 36300856828
-  },
-  {
-    "Date": "12/03/2026",
-    "Networksolps": 34599288611
-  },
-  {
-    "Date": "12/05/2026",
-    "Networksolps": 38305410269
-  },
-  {
-    "Date": "12/08/2026",
-    "Networksolps": 36115947794
-  },
-  {
-    "Date": "12/10/2026",
-    "Networksolps": 37757531966
-  },
-  {
-    "Date": "12/12/2026",
-    "Networksolps": 42029091673
+    "Date": "12/28/2026",
+    "Networksolps": 40263308999.0
   }
 ]

@@ -1,4 +1,8 @@
 import { Wrench } from 'lucide-react'
+import type { Metadata } from 'next'
+import { genMetadata, getBanner } from '@/lib/helpers'
+import { buildAlternatesAllLocales } from '@/lib/localeCoverage'
+import { routing } from '@/i18n/routing'
 import ToolTabs from './ToolTabs'
 import { getDictionary } from '@/lib/getDictionary'
 import type { ToolsPageMessages } from './tool-messages'
@@ -8,15 +12,34 @@ import type { ToolsPageMessages } from './tool-messages'
 // on the right tool instead of flipping to it after hydration.
 export const dynamic = 'force-dynamic'
 
-export const metadata = {
-  title: 'Zcash Developer Tools | ZecHub',
-  description:
-    'ZEC/Zats converter, ZIP-321 payment request builder with Get Paid mode, address and raw transaction decoders, shielded memo decryptor, viewing key inspector, and ZIP-317 fee calculator.',
-  openGraph: {
-    title: 'Zcash Developer Tools',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const localePrefix =
+    locale && locale !== routing.defaultLocale ? `/${locale}` : ''
+
+  const base = genMetadata({
+    title: 'Zcash Developer Tools | ZecHub',
     description:
-      'Convert ZEC ↔ Zats, build ZIP-321 payment links in Advanced or Get Paid mode, and decode Zcash addresses and transactions.',
-  },
+      'ZEC/Zats converter, ZIP-321 payment request builder with Get Paid mode, address and raw transaction decoders, shielded memo decryptor, viewing key inspector, and ZIP-317 fee calculator.',
+    url: `https://zechub.wiki${localePrefix}/tools`,
+    image: getBanner('tools') || '/content-banners/bannertech.jpg',
+    locale,
+    alternates: buildAlternatesAllLocales('/tools', locale),
+  })
+
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      title: 'Zcash Developer Tools',
+      description:
+        'Convert ZEC ↔ Zats, build ZIP-321 payment links in Advanced or Get Paid mode, and decode Zcash addresses and transactions.',
+    },
+  }
 }
 
 export default async function ToolsPage({

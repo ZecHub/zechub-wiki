@@ -111,4 +111,16 @@ describe("parseMarkdown", () => {
       { version: "NU8", status: "In Progress" },
     ]);
   });
+
+  it("preserves compound filter values and handles compact separators", () => {
+    const [wallet] = parseMarkdown(`
+## [Server](https://server.example)
+- Devices: Server (CLI / JSON-RPC API)
+- Operating System: Linux (x86_64 | aarch64)
+- Features: Batch Payouts | Bitcoin Core-style |JSON-RPC |Testnet Support
+`);
+    expect(wallet.devices).toEqual(["Server (CLI / JSON-RPC API)"]);
+    expect(wallet.operatingSystem).toEqual(["Linux (x86_64 / aarch64)"]);
+    expect(wallet.features).toEqual(["Batch Payouts", "Bitcoin Core-style JSON-RPC", "Testnet Support"]);
+  });
 });

@@ -352,7 +352,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
 
       {/* NU8 note */}
       <InfoBox>
-        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on public Testnet at height 4,726,000. Use Zebra 8.0.0-rc.0 (or later) to follow the NU8 Testnet. Mainnet activation is expected shortly after. Zakura 1.9.2+ also supports it.
+        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> is live on Mainnet since block 3,685,000 (Dec 17, 2026) and on public Testnet since height 4,726,000. Mainnet Zebra nodes need Zebra 8.0.0 or later. Zakura users: check the Zakura release notes for the release that follows NU8 on Mainnet.
       </InfoBox>
 
       {/* Step 1 — Installing */}

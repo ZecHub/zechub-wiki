@@ -94,17 +94,17 @@ export default function TransactionsSummaryChart( { chartRef, ...props }: Transa
       };
     });
 
-    const last = cumData[cumData.length - 1];
     const inRange = (height: number) =>
       height >= startHeight && height <= endHeight;
-    // Each bar ends at the first sample of a new week (see blockHeightToWeek).
+    // Close the final partial week at the last sample inside the selection.
     const isPlotted = (i: number) => {
       const height = chartData[i].height;
       const prevHeight = i > 0 ? chartData[i - 1].height : height - 1;
       return (
         inRange(height) &&
         (blockHeightToWeek(height) > blockHeightToWeek(prevHeight) ||
-          height === last.height)
+          i === chartData.length - 1 ||
+          chartData[i + 1].height > endHeight)
       );
     };
 

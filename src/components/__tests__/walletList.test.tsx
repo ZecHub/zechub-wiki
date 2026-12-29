@@ -270,52 +270,72 @@ describe("WalletList", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("orders NU7-compatible wallets first, whatever their position in the file", () => {
+  it("sorts by rating first, NU8 compatibility second, and ignores NU7", async () => {
     const list = parseMarkdown(`
 ## [NoStatus](https://a.example)
 - Devices: Mobile
 
 ---
 
-## [Late](https://b.example)
-- Devices: Mobile
-- NU7: Not Ready
-
----
-
-## [Transp](https://c.example)
-- Devices: Mobile
-- NU7: Compatible for Transparent ZEC
-
----
-
-## [Early](https://d.example)
+## [Legacy](https://b.example)
 - Devices: Mobile
 - NU7: Compatible
 
 ---
 
-## [Busy](https://e.example)
+## [Transparent](https://c.example)
 - Devices: Mobile
-- NU7: In Progress
+- NU8: Compatible for Transparent ZEC
 
 ---
 
-## [Unverified](https://f.example)
+## [BetaReady](https://d.example)
 - Devices: Mobile
-- NU7: Not Verified
+- NU8: Ready
+
+---
+
+## [AlphaReady](https://e.example)
+- Devices: Mobile
+- NU8: Compatible
+
+---
+
+## [HighRating](https://f.example)
+- Devices: Mobile
+- NU8: Not Ready
+
+---
+
+## [NegativeRating](https://g.example)
+- Devices: Mobile
+- NU8: Compatible
 `);
+    global.fetch = jest.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        HighRating: 50,
+        Legacy: 10,
+        Transparent: 10,
+        BetaReady: 10,
+        AlphaReady: 10,
+        NegativeRating: -1,
+      }),
+    })) as any;
     render(<WalletList allWallets={list} />);
 
-    const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(titles).toEqual([
-      "Early",
-      "Transp",
-      "Busy",
-      "Late",
-      "Unverified",
-      "NoStatus",
-    ]);
+    await waitFor(() => {
+      const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+      expect(titles).toEqual([
+        "HighRating",
+        "AlphaReady",
+        "BetaReady",
+        "Transparent",
+        "Legacy",
+        "NoStatus",
+        "NegativeRating",
+      ]);
+    });
   });
 
   it("filters by network upgrade version, not compatibility status", async () => {
