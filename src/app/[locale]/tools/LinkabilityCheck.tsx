@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { Coins, ExternalLink, Hourglass, Lock, ShieldAlert, ShieldCheck, ShieldQuestion, Sparkles, Split } from "lucide-react";
 import { AMILINKABLE_ORIGIN } from "@/lib/amilinkable/snapshot";
 import { decodeShields, type ShieldsPayload } from "@/lib/amilinkable/shields";
-import { ShieldIndex, checkWithdrawal, describeAge, type CheckResult, type Risk } from "@/lib/amilinkable/match";
+import { COMMON_SET_SIZE, RECENT_MS, ShieldIndex, checkWithdrawal, describeAge, type CheckResult, type Risk } from "@/lib/amilinkable/match";
 import { pickCommonExample, pickRiskyExample } from "@/lib/amilinkable/examples";
 import { formatZec, parseZecToZat } from "@/lib/amilinkable/zat";
 
@@ -33,6 +33,10 @@ function verdict(r: Extract<CheckResult, { kind: "result" }>): string {
   if (r.anonymitySet === 0) return "No recent deposit matches this amount.";
   if (r.risk === "high") return "This withdrawal may be linkable to a recent deposit.";
   if (r.risk === "medium") return "This withdrawal may be linkable, though the link is weaker.";
+  // Low also covers a handful of older deposits, which is no crowd to blend in with.
+  if (r.anonymitySet < COMMON_SET_SIZE) {
+    return `Only ${r.anonymitySet} deposits match this amount, but none in the last ${RECENT_MS / 86_400_000} days.`;
+  }
   return "This withdrawal blends in with many recent deposits.";
 }
 
