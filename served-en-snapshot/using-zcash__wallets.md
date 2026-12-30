@@ -11,7 +11,7 @@
 
 | If you want | Look for |
 | --- | --- |
-| Private everyday payments on a phone | A mobile wallet with Shielded Memo, Ironwood under Pools and NU8 marked Compatible, such as ZODL, Zingo!, Zkool, Cake, Edge or Unstoppable |
+| Private everyday payments on a phone | A mobile wallet with Shielded Memo, Ironwood under Pools and NU8 marked Compatible, such as ZODL, Zingo!, Zkool, Cake or Edge |
 | To keep funds on a hardware device | A wallet with Hardware under Wallet Support, or a hardware wallet entry such as Keystone or Ledger |
 | To run your own node | Full Node under Wallet Support, such as Zallet, which runs with a Zebra node |
 | To hold many coins in one app | Multi Coin, but check the Pools line: many multi-coin apps support only the transparent pool |
