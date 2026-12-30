@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { ProposalCard } from "@/components/Proposals/proposal-card";
 import { AnalyticsDashboard } from "@/components/Proposals/analytics-dashboard";
+import { isRejected } from "@/components/Proposals/proposal-status";
 import { cn } from "@/lib/util";
 import { Search, X } from "lucide-react";
 import { ipfsToHttp } from "@/lib/chart/helpers";
@@ -125,9 +126,7 @@ function applyFilters(
   }
 
   if (filter === "Rejected") {
-    list = list.filter(
-      (p) => p.proposal.status.toLowerCase() === "rejected"
-    );
+    list = list.filter((p) => isRejected(p.proposal.status));
   }
 
   // ── NEW: "Passed" filter = proposals that actually met quorum + threshold
