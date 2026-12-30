@@ -420,7 +420,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
               {qs?.dependencies ?? "Dependencies"}
             </SubLabel>
             <CodeBlock
-              code={`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsudo apt update\nsudo apt install libclang-dev clang pkg-config openssl protobuf-compiler npm`}
+              code={`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nxcode-select --install\nbrew install protobuf`}
             />
             <SubLabel className="mt-[14px]">
               {qs?.manualDownload ?? "Manual Download"}
@@ -1006,7 +1006,7 @@ const ResourcesSection = () => {
             <ResourceLink href="https://github.com/zcash/zcash/issues">
               {qs?.githubIssues ?? "GitHub Issues"}
             </ResourceLink>
-            <ResourceLink href="https://zcash.readthedocs.io/en/latest/rtd_pages/troubleshooting.html">
+            <ResourceLink href="https://zebra.zfnd.org/user/troubleshooting.html">
               {qs?.troubleshootingGuide ?? "Troubleshooting Guide"}
             </ResourceLink>
             <ResourceLink href="https://stackoverflow.com/questions/tagged/zcash">
