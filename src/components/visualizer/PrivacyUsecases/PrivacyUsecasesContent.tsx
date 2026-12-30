@@ -548,8 +548,8 @@ const RiskComparisonAnimation = () => {
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3 md:gap-4">
         <div className="p-3 md:p-4 rounded-lg bg-card/50 border border-border text-center">
-          <div className="text-lg md:text-2xl font-bold text-green-400">&gt;5M ZEC</div>
-          <div className="text-[10px] md:text-sm text-muted-foreground">Orchard Pool</div>
+          <div className="text-lg md:text-2xl font-bold text-green-400">&gt;4M ZEC</div>
+          <div className="text-[10px] md:text-sm text-muted-foreground">Ironwood Pool</div>
         </div>
         <div className="p-3 md:p-4 rounded-lg bg-card/50 border border-border text-center">
           <div className="text-lg md:text-2xl font-bold text-blue-400">zk-SNARKs</div>
