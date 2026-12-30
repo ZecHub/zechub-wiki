@@ -2431,12 +2431,16 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       // Commands that were pasted as code screenshots become real, copyable code blocks (text read from the images / their SVG source).
       const SHOTS: Record<string, string> = {
         "SJ_0mUtTxg": "cp ~/.zcash/wallet.dat ~/wallet_backup.dat",
-        "HJhYu8Y6el": "curl -L https://get.zebra.zfnd.org | bash",
+        // The screenshot's `curl -L https://get.zebra.zfnd.org | bash` fails: that host does not exist (NXDOMAIN).
+        // Zebra's install page offers `cargo binstall zebrad`, which fetches the release binary (https://zebra.zfnd.org/user/install.html).
+        "HJhYu8Y6el": "# needs cargo-binstall: https://github.com/cargo-bins/cargo-binstall\ncargo binstall zebrad",
         "Syg8FUK6eg": "git clone https://github.com/ZcashFoundation/zebra.git\ncd zebra\ncargo build --release",
         "BJ0zjLY6ll": "sudo mv target/release/zebrad /usr/local/bin/",
         "HJV1C8tTxx": "zebrad generate-config > ~/.config/zebra/zebrad.toml",
         "H1KPkvt6gl": "zebrad start",
-        "SyUFxvFTex": "git clone https://github.com/ZcashFoundation/zallet.git\ncd zallet\ncargo build --release",
+        // Zallet lives at github.com/zcash/zallet (ZcashFoundation/zallet is a 404). Commands from the Zallet book's
+        // "Building from source with a chosen backend": the zebra backend with the zcashd import commands, then the launcher.
+        "SyUFxvFTex": "cargo install --locked --git https://github.com/zcash/zallet.git zallet-zebra --features rpc-cli,zcashd-import\ncargo install --locked --git https://github.com/zcash/zallet.git zallet",
         "SyIyVDY6xl": "zebrad metrics",
         "r1HfVPF6gg": "tail -f ~/.local/share/zebra/zebrad.log",
       };
