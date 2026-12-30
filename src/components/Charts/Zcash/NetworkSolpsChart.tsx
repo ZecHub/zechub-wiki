@@ -60,6 +60,10 @@ export default function NetworkSolpsChart({ chartRef, ...props }: NetworkSolpsCh
         dateFns.parse(d.Date, "MM/dd/yyyy", new Date()),
         "MMM yyyy"
       ),
+      day: dateFns.format(
+        dateFns.parse(d.Date, "MM/dd/yyyy", new Date()),
+        "MMM d, yyyy"
+      ),
       networkSolps: parseFloat(d.Networksolps),
     }));
   }, [networkSolps]);
@@ -104,11 +108,11 @@ export default function NetworkSolpsChart({ chartRef, ...props }: NetworkSolpsCh
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null;
 
-              const { date, block } = payload[0].payload;
+              const { day } = payload[0].payload;
 
               return (
                 <div className="rounded-md px-3 py-2 shadow-md border text-sm bg-slate-800 border-slate-700 text-slate-100">
-                  <p className="font-semibold">{date}</p>
+                  <p className="font-semibold">{day}</p>
 
                   {payload.map((entry, idx) => (
                     <div
@@ -117,15 +121,14 @@ export default function NetworkSolpsChart({ chartRef, ...props }: NetworkSolpsCh
                       style={{ color: entry.color }}
                     >
                       <span>{entry.name}</span>
-                      <span className="text-slate-50">{entry.value}</span>
+                      <span className="text-slate-50">
+                        {Number(entry.value ?? 0).toLocaleString("en-US")}
+                      </span>
                     </div>
                   ))}
                 </div>
               );
             }}
-            formatter={(value: any) =>
-              typeof value === "number" ? value.toLocaleString() : value
-            }
           />
 
           <Legend

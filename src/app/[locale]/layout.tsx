@@ -24,6 +24,8 @@ import { getMenuTitlesCached } from "@/lib/authAndFetch";
 import { searcher } from "@/constants/searcher";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { ChristmasBackground } from "@/components/Christmas/ChristmasBackground";
+import NewYearEffect from "@/components/Seasonal/NewYearEffect";
+import SeasonTheme from "@/components/Seasonal/SeasonTheme";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 // Headings use JetBrains Mono (same choice as the Nym docs); body stays Inter.
@@ -180,6 +182,8 @@ export default async function RootLayout({
           >
             <AuroraBackground />
             <ChristmasBackground intensity="medium" footerMode="stop" />
+            <NewYearEffect />
+            <SeasonTheme />
             <LanguageProvider
               initialLocale={locale}
               initialDictionary={initialDictionary}

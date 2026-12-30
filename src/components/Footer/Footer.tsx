@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import NewYearToggle from "@/components/Seasonal/NewYearToggle";
 import {
   FooterChristmasTop,
   FooterChristmasBottom,
@@ -42,6 +43,7 @@ const Footer = () => {
             >
               {t.footer?.privacy || "Privacy"}
             </Link>
+            <NewYearToggle />
           </span>
         </div>
         <FooterChristmasBottom textClassName="text-sm text-slate-500 dark:text-slate-400" />

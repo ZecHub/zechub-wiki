@@ -2,6 +2,7 @@ import React, { RefObject, useState } from "react";
 import { CardContent } from "@/components/UI/shadcn/card";
 import TotalSupplyChart from "./TotalSupplyChart";
 import ChartFooter from "../../ChartFooter";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 
 type ZcashChartProps = {
   divChartRef: RefObject<HTMLDivElement | null>;
@@ -19,6 +20,8 @@ type ZcashChartProps = {
 };
 
 const CardContentSupply = (props: ZcashChartProps) => {
+  const [network] = useNetworkParam();
+
   return (
     <div>
       <CardContent>
@@ -27,6 +30,7 @@ const CardContentSupply = (props: ZcashChartProps) => {
           imgLabel={"activeTab"}
           handleSaveToPng={props.handleSaveToPng}
           lastUpdatedDate={"total supply"}
+          network={network}
         />
       </CardContent>
     </div>

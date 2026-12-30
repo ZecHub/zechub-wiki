@@ -6,6 +6,8 @@ import { FcLinux } from "react-icons/fc";
 import { PiAppleLogoDuotone } from "react-icons/pi";
 import { BsWindows } from "react-icons/bs";
 import { useLanguage } from "@/context/LanguageContext";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
+import type { Network } from "@/lib/networkParam";
 
 // Self-hosted at build time by next/font (no runtime request to Google).
 const spaceMono = Space_Mono({
@@ -16,8 +18,6 @@ const spaceMono = Space_Mono({
 });
 
 // ── Types ────────────────────────────────────────────────────────────────────
-
-type Network = "mainnet" | "testnet";
 
 interface CodeBlockProps {
   code: string;
@@ -352,7 +352,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
 
       {/* NU8 note */}
       <InfoBox>
-        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> activates on public Testnet at height 4,726,000. Use Zebra 8.0.0-rc.0 (or later) to follow the NU8 Testnet. Mainnet activation is expected shortly after. Zakura 1.9.2+ also supports it.
+        <strong className="text-indigo-400 dark:text-indigo-300">NU8 / Bonsai</strong> is live on Mainnet since block 3,685,000 (Dec 17, 2026) and on public Testnet since height 4,726,000. Mainnet Zebra nodes need Zebra 8.0.0 or later. Zakura users: check the Zakura release notes for the release that follows NU8 on Mainnet.
       </InfoBox>
 
       {/* Step 1 — Installing */}
@@ -1228,7 +1228,7 @@ export default function QuickStartClient() {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
   const [activeTab, setActiveTab] = useState<Tab>("Zebrad");
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useNetworkParam();
 
   const tabContent: Record<Tab, ReactNode> = {
     Compare: <StackComparison network={network} />,

@@ -63,6 +63,10 @@ export default function DifficultyChart({ chartRef, ...props }: DifficultyChartP
         dateFns.parse(d.Date, "MM/dd/yyyy", new Date()),
         "MMM yyyy",
       ),
+      day: dateFns.format(
+        dateFns.parse(d.Date, "MM/dd/yyyy", new Date()),
+        "MMM d, yyyy",
+      ),
       difficulty: parseFloat(d.Difficulty),
     }));
   }, [difficulty]);
@@ -117,11 +121,11 @@ export default function DifficultyChart({ chartRef, ...props }: DifficultyChartP
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null;
 
-              const { date } = payload[0].payload;
+              const { day } = payload[0].payload;
 
               return (
                 <div className="rounded-md px-3 py-2 shadow-md border text-sm bg-slate-800 border-slate-700 text-slate-100">
-                  <p className="font-semibold">{date}</p>
+                  <p className="font-semibold">{day}</p>
 
                   {payload.map((entry, idx) => (
                     <div

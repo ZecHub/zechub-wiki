@@ -28,7 +28,7 @@ const transactionSummary = [
   { height: 3617280, sapling: 500, orchard: 600, ironwood: 2000 }, // Nov 27, 2026 UTC
 ];
 
-describe("Shielded outputs by year", () => {
+describe("Shielded transactions by year", () => {
   const originalFetch = global.fetch;
 
   beforeEach(() => {
@@ -69,6 +69,22 @@ describe("Shielded outputs by year", () => {
     expect(screen.getByText("1.0k")).toBeInTheDocument();
     // Cumulative Ironwood: 0, 0, 2000.
     expect(screen.getByText("2.0k")).toBeInTheDocument();
+  });
+
+  // transaction_summary.json counts transactions. A transaction can have many
+  // outputs, so calling these totals outputs understates the outputs.
+  it("says that the totals are transactions, not outputs", async () => {
+    render(
+      <PrivacySetVisualizationChart chartRef={createRef<HTMLDivElement>()} />,
+    );
+
+    expect(
+      await screen.findByText("Shielded Transactions by Year"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/count of transactions that use each pool/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/outputs/i)).not.toBeInTheDocument();
   });
 
   it("labels tooltip values as transaction counts, not ZEC", async () => {

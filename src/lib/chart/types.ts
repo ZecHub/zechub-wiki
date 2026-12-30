@@ -105,9 +105,12 @@ export type totalSupply = {
 };
 
 export type BlockFees = {
-  Block: string;
-  Fees: string;
+  Block: number;
+  Fees: number;
   Date: string;
+  MinerFees?: number;
+  NsmContribution?: number;
+  TxCount?: number;
 };
 
 export type DaoProps = {

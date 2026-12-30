@@ -112,4 +112,15 @@ describe("Chain State page", () => {
       .mock.calls.filter(([h]) => h === histogram);
     expect(ranked).toHaveLength(1);
   });
+
+  it("zooms Day to the newest day, not the middle of the chain", async () => {
+    const user = userEvent.setup();
+    render(<ChainStatePage />);
+
+    await user.click(await screen.findByRole("button", { name: "Day" }));
+
+    // The range labels: one day of 150 s blocks (576) up to the last block, 1,727.
+    expect(screen.getByText("1,151").tagName).toBe("SPAN");
+    expect(screen.getByText("1,727").tagName).toBe("SPAN");
+  });
 });

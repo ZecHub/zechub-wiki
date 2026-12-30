@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { BookOpen } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import WalletItem from "@/components/Wallet/WalletItem";
@@ -64,21 +64,21 @@ const sourceStatus = (w: Wallet) => {
 
 const isBeta = (w: Wallet) => w.stage?.trim().toLowerCase() === "beta";
 
-// NU7 compatibility sorting order.
-const NU7_ORDER = [
+// NU8 compatibility breaks rating ties; older upgrades do not affect rank.
+const NU8_ORDER = [
   "compatible",
   "compatible for transparent zec",
   "in progress",
   "not ready",
   "not verified",
 ];
-const nu7Index = (value?: string) => {
-  const i = NU7_ORDER.indexOf(value?.trim().toLowerCase() ?? "");
-  return i === -1 ? NU7_ORDER.length : i;
+const nu8Rank = (w: Wallet) => {
+  const status = w.networkUpgrades
+    ?.find((upgrade) => upgrade.version.trim().toUpperCase() === "NU8")
+    ?.status.trim().toLowerCase();
+  const i = NU8_ORDER.indexOf(status === "ready" ? "compatible" : status ?? "");
+  return i === -1 ? NU8_ORDER.length : i;
 };
-const walletNu7Status = (w: Wallet) =>
-  w.nu7 ?? w.networkUpgrades?.find((upgrade) => upgrade.version === "NU7")?.status;
-const nu7Rank = (w: Wallet) => nu7Index(walletNu7Status(w));
 
 const splitFilterKey = (filter: string): [string, string] => {
   const separator = filter.indexOf(":");
@@ -466,12 +466,12 @@ const WalletList: React.FC<Props> = ({ allWallets }) => {
   // lists deprecated wallets that don't match; the section hides when none do.
   const filteredDeprecated = deprecatedWallets.filter(matchesFilters);
 
-  // NU7-compatible wallets first, then In Progress, Not Ready and Not verified;
-  // the rating orders wallets within each group.
+  // Community rating first, then NU8 compatibility and a stable name tie-break.
   const sortedWallets = [...filteredWallets].sort(
     (a, b) =>
-      nu7Rank(a) - nu7Rank(b) ||
-      (likes[b.title] ?? 0) - (likes[a.title] ?? 0),
+      (likes[b.title] ?? 0) - (likes[a.title] ?? 0) ||
+      nu8Rank(a) - nu8Rank(b) ||
+      a.title.localeCompare(b.title),
   );
 
   const productionWallets = sortedWallets.filter((wallet) => !isBeta(wallet));

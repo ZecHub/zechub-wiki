@@ -1,11 +1,10 @@
 import React, { RefObject, useState } from "react";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
 import ChartFooter from "../../ChartFooter";
 import { CardContent } from "@/components/UI/shadcn/card";
 import TransparentSupplyChart from "./TransparentSupplyChart";
 import TransparentSplitChart from "./TransparentSplitChart";
 import PqActivityChart from "./PqActivityChart";
-
-type Network = "mainnet" | "testnet";
 
 type ZcashChartProps = {
   divChartRef: RefObject<HTMLDivElement | null>;
@@ -23,7 +22,7 @@ type ZcashChartProps = {
 };
 
 const CardContentTxn = (props: ZcashChartProps) => {
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useNetworkParam();
   const [showSplit, setShowSplit] = useState(false);
   const [pqView, setPqView] = useState<"value" | "activity">("value");
 
@@ -130,7 +129,8 @@ const CardContentTxn = (props: ZcashChartProps) => {
       <ChartFooter
         imgLabel="supply"
         handleSaveToPng={props.handleSaveToPng}
-        lastUpdatedDate={"transparent"}
+        lastUpdatedDate={showSplit ? "transparent split" : "transparent"}
+        network={network}
       />
     </CardContent>
   );
