@@ -42,10 +42,10 @@ const ZIP_TO_UPGRADES: Record<number, NetworkUpgradeId[]> = {
   250: ["heartwood"],
 
   // Canopy
-  207: ["canopy", "nu6", "nu7"],
+  207: ["canopy", "nu6", "nu7", "nu8"],
   211: ["canopy"],
   212: ["canopy"],
-  214: ["canopy", "nu6", "nu6_1", "nu7"],
+  214: ["canopy", "nu6", "nu6_1", "nu7", "nu8"],
   215: ["canopy"],
   251: ["canopy"],
   1014: ["canopy"],
