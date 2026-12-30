@@ -14,10 +14,10 @@ export default function SlideCentralized(props: SlideProps) {
   return (
     <SlideFrame
       eyebrow="Chapter 01"
-      title="Centralize Databases"
+      title="Centralized Databases"
       subtitle="One authoritative server. All reads and writes flow through a single source of truth."
       bullets={[
-        "Strong consistencey, simple model",
+        "Strong consistency, simple model",
         "Easy to secure and audit",
         "Single Point of Failure (SPOF)",
         "Vertical scaling ceiling",

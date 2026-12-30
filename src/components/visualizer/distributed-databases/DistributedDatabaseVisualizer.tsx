@@ -241,7 +241,8 @@ export default function DistributedDatabaseVisualizer({
           overflow-hidden
           bg-[var(--viz-bg)]
           text-[var(--viz-ink)]
-          p-8
+          px-3 pb-3 pt-14
+          lg:p-8
         "
         style={{
           fontFamily: "Inter, system-ui, sans-serif",
@@ -282,8 +283,8 @@ export default function DistributedDatabaseVisualizer({
         />
 
         {/* Visualization */}
-        <div className="relative flex min-h-[640px] w-full items-center justify-center p-6">
-          <div className="relative aspect-video w-full max-w-[1600px]">
+        <div className="relative flex w-full items-center justify-center lg:min-h-[640px] lg:p-6">
+          <div className="relative w-full max-w-[1600px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -303,7 +304,7 @@ export default function DistributedDatabaseVisualizer({
                   duration: 0.5,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="absolute inset-0"
+                className="relative"
               >
                 <Slide progress={progress} isPlaying={false} />
               </motion.div>

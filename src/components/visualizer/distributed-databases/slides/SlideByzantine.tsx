@@ -132,7 +132,7 @@ export default function SlideByzantine(props: SlideProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
-        className="absolute bottom-4 left-4 right-4 flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 p-4 backdrop-blur text-center md:-bottom-2.5 flex-col md:flex-row w-full"
+        className="mt-4 flex flex-wrap items-center justify-center gap-4 rounded-2xl border border-white/10 bg-black/30 p-4 backdrop-blur text-center lg:absolute lg:-bottom-2.5 lg:left-4 lg:right-4 lg:mt-0"
       >
         <div className="flex items-center gap-2 text-xs">
           <span className="h-2 w-2 rounded-full bg-[var(--viz-emerald)]" />{" "}
@@ -140,9 +140,9 @@ export default function SlideByzantine(props: SlideProps) {
           <span className="ml-3 h-2 w-2 rounded-full bg-[var(--viz-amber)]" />{" "}
           Traitor
         </div>
-        <div className="ml-auto flex items-center gap-3 text-xs text-white/70">
+        <div className="flex min-w-48 flex-1 items-center justify-center gap-3 text-xs text-white/70">
           <span>Agreement</span>
-          <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 w-full max-w-40 overflow-hidden rounded-full bg-white/10">
             <motion.div
               className="h-full bg-[var(--viz-emerald)]"
               animate={{ width: `${agreement}%` }}

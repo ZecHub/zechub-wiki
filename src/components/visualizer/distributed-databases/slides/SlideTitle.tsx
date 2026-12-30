@@ -12,11 +12,11 @@ export default function SlideTitle(props: SlideProps) {
   });
 
   return (
-    <div className="relative grid h-full place-items-center overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent">
+    <div className="relative grid min-h-[420px] place-items-center lg:min-h-[560px] overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent">
       <div className="relative grid place-items-center">
         <svg
           viewBox="0 0 100 100"
-          className="absolute h-[420px] w-[420px] opacity-70"
+          className="absolute h-[320px] w-[320px] opacity-70 lg:h-[420px] lg:w-[420px]"
         >
           {nodes.map((n, i) =>
             nodes.map((m, j) =>
@@ -44,7 +44,7 @@ export default function SlideTitle(props: SlideProps) {
               cx={n.x}
               cy={n.y}
               r="1.6"
-              fill={"var(--viz-cyan"}
+              fill={"var(--viz-cyan)"}
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: [0, 1.4, 1], opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.1 + i * 0.06 }}
@@ -68,10 +68,10 @@ export default function SlideTitle(props: SlideProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="md:text-7xl text-5xl font-semibold tracking-tight"
+            className="text-4xl lg:text-7xl font-semibold tracking-tight"
           >
             Distributed <br />
-            <span className="bg-gradient-to-r from-[var(--viz-cyan)] via-[var(--viz-violet)] to-[var(--viz-violet)] to-[var(--viz-emerald)] bg-clip-text text-transparent md:text-6xl text-[48px]">
+            <span className="bg-gradient-to-r from-[var(--viz-cyan)] via-[var(--viz-violet)] to-[var(--viz-violet)] to-[var(--viz-emerald)] bg-clip-text text-transparent text-4xl lg:text-6xl">
               Databases
             </span>
           </motion.h1>
