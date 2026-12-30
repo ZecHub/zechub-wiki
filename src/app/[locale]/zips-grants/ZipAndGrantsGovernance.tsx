@@ -11,6 +11,7 @@ import * as config from "@/config";
 import { getZCGrantsData } from "../actions/google-sheets.action";
 import { ZipAndGrantsChart } from "@/components/ZipsGrants/charts";
 import { GrantList } from "@/components/ZipsGrants/GrantList";
+import { GrantsStatus } from "@/components/ZipsGrants/GrantsStatus";
 import ZipTracker from "../zips/ZipTracker";
 import type { Zip } from "../zips/types";
 import { Grant } from "@/types/grants";
@@ -37,19 +38,18 @@ export const ZipAndGrantsGovernance = ({ zipsData }: ZipAndGrantsGovernanceProps
 
 function ZipAndGrants({ zipsData }: ZipAndGrantsGovernanceProps) {
   const [grants, setGrants] = useState<Grant[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [grantError, setGrantError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [activeTab, setActiveTab] = useState("zips");
 
   useEffect(() => {
     const handleFetchZCGrants = async () => {
-      setIsLoading(true);
-
       try {
         const data = await getZCGrantsData();
-        if (data) {
-          setGrants(data);
-        }
+        // The action catches a failed sheet request and returns undefined.
+        if (!data) throw new Error("No grants data returned");
+        setGrants(data);
       } catch (err: any) {
         console.error("handleFetchZCGrants:", err);
         setGrantError(err);
@@ -59,7 +59,13 @@ function ZipAndGrants({ zipsData }: ZipAndGrantsGovernanceProps) {
     };
 
     handleFetchZCGrants();
-  }, []);
+  }, [attempt]);
+
+  const handleRetry = () => {
+    setGrantError("");
+    setIsLoading(true);
+    setAttempt((n) => n + 1);
+  };
 
   const tabLabels = ["ZIPs", "Grants", "Charts"];
 
@@ -111,11 +117,20 @@ function ZipAndGrants({ zipsData }: ZipAndGrantsGovernanceProps) {
                   isLoading={isLoading}
                   setError={setGrantError}
                   setIsLoading={setIsLoading}
+                  onRetry={handleRetry}
                 />
               </TabsContent>
 
               <TabsContent value="charts" activeTab={activeTab}>
-                <ZipAndGrantsChart grants={grants} />
+                {isLoading || grantError ? (
+                  <GrantsStatus
+                    isLoading={isLoading}
+                    error={grantError}
+                    onRetry={handleRetry}
+                  />
+                ) : (
+                  <ZipAndGrantsChart grants={grants} />
+                )}
               </TabsContent>
             </div>
           </>
