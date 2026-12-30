@@ -46,7 +46,7 @@ function buildResults() {
   per_day.push({ day: day++, start: 3_542_304, end: 3_543_455, shielded: { nsm_value_balance: SEED_ZATS } });
   start = 3_543_456;
   for (let i = 0; i < 20; i++) {
-    per_day.push({ day: day++, start, end: start + 3455, shielded: { nsm_value_balance: FEE_ZATS } });
+    per_day.push({ day: day++, start, end: start + 3455, shielded: { nsm_value_balance: SEED_ZATS + (i + 1) * FEE_ZATS } });
     start += 3456;
   }
   const zeros = (keys: string[]) => Object.fromEntries(keys.map((k) => [k, 0]));
@@ -112,6 +112,13 @@ describe("Chain State NSM chart", () => {
       const windowsSoFar = Math.round((row.day - 3_543_456) / 3456) + 1;
       expect(row.nsm_cumul).toBeCloseTo((SEED_ZATS + windowsSoFar * FEE_ZATS) / 1e8, 4);
     }
+  });
+
+  it("shows the fee added in each window after the seed", async () => {
+    await openChart("nsm");
+    const bars: Array<{ nsm_vb: number }> = JSON.parse(screen.getByTestId("bar-chart").textContent || "[]");
+    expect(bars.length).toBe(20);
+    for (const row of bars) expect(row.nsm_vb).toBeCloseTo(FEE_ZATS / 1e8, 6);
   });
 
   it("does not go blank when a pre-NU7 zoom from another chart is carried over", async () => {
