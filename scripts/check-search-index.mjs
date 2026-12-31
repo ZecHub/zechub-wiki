@@ -163,7 +163,11 @@ async function contentRepo() {
     const raw = readFileSync(join(dir, f));
     const gz = gzipSync(raw).length;
     worst = Math.max(worst, gz);
-    const line = `${f.replace(/\.json$/, "").padEnd(3)} ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`;
+    const locale = f.replace(/\.json$/, "");
+    if (JSON.parse(raw).docs.some(([, url]) => url.startsWith(`/${locale}/`))) {
+      fail(`${locale}: the addresses have the language in front, and the site's links add it again`);
+    }
+    const line = `${locale.padEnd(3)} ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`;
     if (gz > BUDGET_GZIP) fail(`${line} — over the ${BUDGET_GZIP / 1024} KB budget`);
     else pass(line);
   }

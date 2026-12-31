@@ -1,4 +1,5 @@
-import { getLatestDataDateForTab } from "@/lib/chart/helpers";
+import { DATE_URL } from "@/lib/chart/data-url";
+import { getCommitUrlForTab, getLatestDataDateForTab } from "@/lib/chart/helpers";
 
 const DAY = 24 * 60 * 60 * 1000;
 const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
@@ -63,4 +64,51 @@ describe("getLatestDataDateForTab", () => {
       `${isoDay(last)}T00:00:00.000Z`,
     );
   });
+
+  it("dates the NSM tab from its own file", async () => {
+    const last = Date.now() - 12 * DAY;
+    serve([
+      { Date: mdy(last - DAY), nsm: 415.84761494 },
+      { Date: mdy(last), nsm: 416.66032452 },
+    ]);
+
+    // null would make the footer show when shielded_supply.json was committed.
+    await expect(getLatestDataDateForTab("nsm")).resolves.toBe(
+      `${isoDay(last)}T00:00:00.000Z`,
+    );
+    expect(global.fetch).toHaveBeenCalledWith("/data/zcash/nsm.json", expect.anything());
+  });
+
+  // Each list is what the tab's chart loads after switching to testnet.
+  it.each([
+    [
+      "supply",
+      ["sprout_supply", "sapling_supply", "orchard_supply", "ironwood_supply"],
+    ],
+    ["total supply", ["total_supply"]],
+    ["transparent", ["transparent_supply"]],
+    ["transparent split", ["transparent_split_series"]],
+  ])("dates the %s tab from its testnet files on testnet", async (tab, files) => {
+    const last = Date.now() - 12 * DAY;
+    serve([{ supply: 1, close: mdy(last) }]);
+
+    await expect(getLatestDataDateForTab(tab, undefined, "testnet")).resolves.toBe(
+      `${isoDay(last)}T00:00:00.000Z`,
+    );
+    expect((global.fetch as jest.Mock).mock.calls.map(([url]) => url)).toEqual(
+      files.map((file) => `/data/zcash/testnet/${file}.json`),
+    );
+  });
+
+  it("keeps the mainnet file for a tab that has no testnet data", async () => {
+    serve([{ Date: mdy(Date.now() - DAY), Difficulty: "1" }]);
+
+    await getLatestDataDateForTab("difficulty", undefined, "testnet");
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(global.fetch).toHaveBeenCalledWith("/data/zcash/difficulty.json", expect.anything());
+  });
+});
+
+it("falls back to the commit date of the PQ / TU file for the PQ / TU view", () => {
+  expect(getCommitUrlForTab("transparent split")).toBe(DATE_URL.transparentSplitUrl);
 });

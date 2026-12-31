@@ -6,6 +6,8 @@ import { FcLinux } from "react-icons/fc";
 import { PiAppleLogoDuotone } from "react-icons/pi";
 import { BsWindows } from "react-icons/bs";
 import { useLanguage } from "@/context/LanguageContext";
+import { useNetworkParam } from "@/hooks/useNetworkParam";
+import type { Network } from "@/lib/networkParam";
 
 // Self-hosted at build time by next/font (no runtime request to Google).
 const spaceMono = Space_Mono({
@@ -16,8 +18,6 @@ const spaceMono = Space_Mono({
 });
 
 // ── Types ────────────────────────────────────────────────────────────────────
-
-type Network = "mainnet" | "testnet";
 
 interface CodeBlockProps {
   code: string;
@@ -1228,7 +1228,7 @@ export default function QuickStartClient() {
   const { t } = useLanguage();
   const qs = t?.pages?.developersQuickStart;
   const [activeTab, setActiveTab] = useState<Tab>("Zebrad");
-  const [network, setNetwork] = useState<Network>("mainnet");
+  const [network, setNetwork] = useNetworkParam();
 
   const tabContent: Record<Tab, ReactNode> = {
     Compare: <StackComparison network={network} />,
