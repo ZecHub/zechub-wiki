@@ -15,7 +15,7 @@ Zallet is currently in **beta**. It has not been fully reviewed. Breaking change
 - Zallet is a **full-node RPC wallet**, not a mobile light wallet and not a consensus node.
 - It replaces the wallet half of `zcashd`. The node half is [Zebra](/zcash-tech/zebra-full-node) or [Zakura](/zcash-tech/zakura-node).
 - Written in **Rust**, dual-licensed MIT / Apache-2.0, maintained in [zcash/zallet](https://github.com/zcash/zallet).
-- Latest published release: **v0.1.0-beta.5** (17 December 2026). It follows [NU8](/zcash-tech/nu8) and needs `zebrad` **8.0.0 or later**.
+- Latest published release: **v0.1.0-beta.6** (30 December 2026). It follows [NU8](/zcash-tech/nu8) and needs `zebrad` **8.0.0 or later**.
 - Reads chain data through one backend, **zebra**: `ReadStateService` against the state directory of a `zebrad` on the same host, plus Zebra's JSON-RPC. The Zaino backend was removed in v0.1.0-beta.4.
 - Exposes a **zcashd-compatible JSON-RPC** subset. Some methods changed; some were omitted on purpose.
 - Key material is always encrypted with **age**. Transaction history, addresses, and viewing keys sit in the clear in `wallet.db`.
