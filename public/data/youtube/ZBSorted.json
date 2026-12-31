@@ -140,7 +140,7 @@
     {
       "title": "Zcash na Cake Wallet - Tutorial Completo",
       "video_id": "ngzYYqcRa84",
-      "views": 633
+      "views": 634
     },
     {
       "title": "O futuro distópico da moeda digital",
@@ -198,14 +198,14 @@
       "views": 480
     },
     {
+      "title": "Noir Wallet do zero: instalar, blindar e enviar ZEC",
+      "video_id": "csSW8_3pBUw",
+      "views": 474
+    },
+    {
       "title": "Zcash UX & Monero",
       "video_id": "y8facw4Gd10",
       "views": 472
-    },
-    {
-      "title": "Noir Wallet do zero: instalar, blindar e enviar ZEC",
-      "video_id": "csSW8_3pBUw",
-      "views": 468
     },
     {
       "title": "Key Derivation na Zcash: Como Sua Spending Key Vira Endereço Shielded",
@@ -270,7 +270,7 @@
     {
       "title": "Vitalik Buterin - Privacidade  LEGENDADO",
       "video_id": "iqIzkQI8HeU",
-      "views": 344
+      "views": 345
     },
     {
       "title": "Tutorial Ywallet - Carteira para Zcash",
@@ -548,14 +548,14 @@
       "views": 207
     },
     {
-      "title": "NFTs em 2026: o que realmente sobrou?",
-      "video_id": "MqkVt0nHfSw",
+      "title": "Como usar ZEC como garantia na RHEA Finance",
+      "video_id": "p6rLMOPPyBk",
       "views": 206
     },
     {
-      "title": "Como usar ZEC como garantia na RHEA Finance",
-      "video_id": "p6rLMOPPyBk",
-      "views": 204
+      "title": "NFTs em 2026: o que realmente sobrou?",
+      "video_id": "MqkVt0nHfSw",
+      "views": 206
     },
     {
       "title": "Como o Zcash usa provas de conhecimento zero para privacidade.",
@@ -763,13 +763,13 @@
       "views": 159
     },
     {
-      "title": "Adoção crescente da privacidade por meio da Zcash Shielded Pool.",
-      "video_id": "YqhigOJhfHE",
-      "views": 158
-    },
-    {
       "title": "Como Fazer Bridge de ZEC Para Solana",
       "video_id": "78NKlajioL8",
+      "views": 159
+    },
+    {
+      "title": "Adoção crescente da privacidade por meio da Zcash Shielded Pool.",
+      "video_id": "YqhigOJhfHE",
       "views": 158
     },
     {
@@ -1803,6 +1803,11 @@
       "views": 71
     },
     {
+      "title": "O lugar do Bitcoin num mundo com Zcash",
+      "video_id": "TXpXbmND5KU",
+      "views": 71
+    },
+    {
       "title": "AMA Zooko Wilcox LEGENDADO Pt1",
       "video_id": "AcxuGfdkkv4",
       "views": 70
@@ -1848,11 +1853,6 @@
       "views": 69
     },
     {
-      "title": "O lugar do Bitcoin num mundo com Zcash",
-      "video_id": "TXpXbmND5KU",
-      "views": 69
-    },
-    {
       "title": "CEX X DEX - A importância da privacidade.",
       "video_id": "DvrEVKRVKoY",
       "views": 68
@@ -1878,6 +1878,11 @@
       "views": 68
     },
     {
+      "title": "Zcash Inside: Mineração, Dev Fund e Governança Híbrida.",
+      "video_id": "HY2-Eoo1DhM",
+      "views": 68
+    },
+    {
       "title": "Protocol Study 9 | Hashes Curves and PRFs httpst",
       "video_id": "-3LaLTL4RFY",
       "views": 68
@@ -1885,11 +1890,6 @@
     {
       "title": "Da Web 2 para a Web 3 - Responsabilidade e Autonomia.",
       "video_id": "MAoVY-xstgI",
-      "views": 67
-    },
-    {
-      "title": "Zcash Inside: Mineração, Dev Fund e Governança Híbrida.",
-      "video_id": "HY2-Eoo1DhM",
       "views": 67
     },
     {
@@ -2013,6 +2013,11 @@
       "views": 59
     },
     {
+      "title": "Retrospectiva 2026 da Zcash Brasil: eventos, upgrades e desafios",
+      "video_id": "0UGwag6RUA8",
+      "views": 59
+    },
+    {
       "title": "O Medo e suas Consequências",
       "video_id": "00aBZOaIoMw",
       "views": 58
@@ -2028,6 +2033,11 @@
       "views": 58
     },
     {
+      "title": "Zcash e Paradex: Casos Reais de Privacidade em Cripto",
+      "video_id": "Rl0z0irDlMo",
+      "views": 58
+    },
+    {
       "title": "Zcash Brasil no Blockchain Rio 2026 | Privacy Is Normal",
       "video_id": "GV357YejpFg",
       "views": 58
@@ -2035,11 +2045,6 @@
     {
       "title": "Votação da NU7.1, mineradores e ETF da Bitwise | Zec Insider",
       "video_id": "Y5GNjcxX7no",
-      "views": 58
-    },
-    {
-      "title": "Retrospectiva 2026 da Zcash Brasil: eventos, upgrades e desafios",
-      "video_id": "0UGwag6RUA8",
       "views": 58
     },
     {
@@ -2055,11 +2060,6 @@
     {
       "title": "Como Criar sua Foto de Perfil da Zcash com o Gerador de PFP | Zcash Brasil",
       "video_id": "R7WJPUt2zaY",
-      "views": 57
-    },
-    {
-      "title": "Zcash e Paradex: Casos Reais de Privacidade em Cripto",
-      "video_id": "Rl0z0irDlMo",
       "views": 57
     },
     {
@@ -2338,6 +2338,11 @@
       "views": 49
     },
     {
+      "title": "Como votar na NU7.1 da Zcash com a ZODL",
+      "video_id": "vYgm0bdwGPA",
+      "views": 49
+    },
+    {
       "title": "A correção: um endereço novo a cada swap",
       "video_id": "UQOd2zWI5SE",
       "views": 49
@@ -2370,11 +2375,6 @@
     {
       "title": "Near Intents na Zodl: a integração que elevou a privacidade",
       "video_id": "fAxGVjKioIE",
-      "views": 48
-    },
-    {
-      "title": "Como votar na NU7.1 da Zcash com a ZODL",
-      "video_id": "vYgm0bdwGPA",
       "views": 48
     },
     {
@@ -2638,6 +2638,11 @@
       "views": 42
     },
     {
+      "title": "Zcash Protocol Study #11: Network Upgrades, Sprout to NU7",
+      "video_id": "dH7vbAxGgX4",
+      "views": 42
+    },
+    {
       "title": "Modular Crypto X Zcash Brasil -Twitter Spaces",
       "video_id": "uGG-_Ge_Nq8",
       "views": 41
@@ -2680,11 +2685,6 @@
     {
       "title": "IA 100% no celular: liga o modo avião e nada sai dali",
       "video_id": "XHojP3fjz8s",
-      "views": 41
-    },
-    {
-      "title": "Zcash Protocol Study #11: Network Upgrades, Sprout to NU7",
-      "video_id": "dH7vbAxGgX4",
       "views": 41
     },
     {
@@ -2998,6 +2998,11 @@
       "views": 35
     },
     {
+      "title": "IA, vigilância e o case para Zcash",
+      "video_id": "63zi-fGz56M",
+      "views": 35
+    },
+    {
       "title": "Como Zakura Remove Gargalos da Sincronização",
       "video_id": "Z2f1B7bB_78",
       "views": 35
@@ -3055,11 +3060,6 @@
     {
       "title": "Se Atacam Sua Privacidade, Querem Atacar Sua Liberdade",
       "video_id": "UUq4YI2f4VQ",
-      "views": 34
-    },
-    {
-      "title": "IA, vigilância e o case para Zcash",
-      "video_id": "63zi-fGz56M",
       "views": 34
     },
     {
@@ -3190,6 +3190,11 @@
     {
       "title": "Como aceitar Zcash na sua loja com a CipherPay",
       "video_id": "_KdSIi5L0ho",
+      "views": 32
+    },
+    {
+      "title": "Eli Ben-Sasson: o que mudou para a Zcash desde o lançamento",
+      "video_id": "ggce7xVK8nI",
       "views": 32
     },
     {
@@ -3343,11 +3348,6 @@
       "views": 29
     },
     {
-      "title": "Eli Ben-Sasson: o que mudou para a Zcash desde o lançamento",
-      "video_id": "ggce7xVK8nI",
-      "views": 29
-    },
-    {
       "title": "Feliz aniversário #Zcash - 7 anos",
       "video_id": "sU0Dsqu769o",
       "views": 28
@@ -3473,6 +3473,11 @@
       "views": 27
     },
     {
+      "title": "Privacidade não é para esconder, diz Iogy na Zcon7",
+      "video_id": "mC_LI2lIf3o",
+      "views": 27
+    },
+    {
       "title": "Zooko - O Visionário por trás da #Zcash",
       "video_id": "ekCUOdqyLyg",
       "views": 26
@@ -3503,13 +3508,13 @@
       "views": 26
     },
     {
-      "title": "Bitcoin para instituições, Zcash para indivíduos",
-      "video_id": "mxY-uD5aj6Q",
+      "title": "Como Buscar Seu Saldo Sem Revelar Quem Você é",
+      "video_id": "1xsqkbg_8r4",
       "views": 26
     },
     {
-      "title": "Privacidade não é para esconder, diz Iogy na Zcon7",
-      "video_id": "mC_LI2lIf3o",
+      "title": "Bitcoin para instituições, Zcash para indivíduos",
+      "video_id": "mxY-uD5aj6Q",
       "views": 26
     },
     {
@@ -3570,11 +3575,6 @@
     {
       "title": "Coinholder Voting NU7 🗳️ | Como votar usando ZEC em menos de 1 minuto com a Zodl.",
       "video_id": "TZ1FKv8qvXc",
-      "views": 25
-    },
-    {
-      "title": "Como Buscar Seu Saldo Sem Revelar Quem Você é",
-      "video_id": "1xsqkbg_8r4",
       "views": 25
     },
     {
@@ -3640,6 +3640,11 @@
     {
       "title": "É ilegal minerar no Brasil? Fecoxa foi atrás",
       "video_id": "5fXia8itiQ0",
+      "views": 24
+    },
+    {
+      "title": "Camila Nikolaus: tem gente com medo da IA que aceita todos os cookies",
+      "video_id": "78iT9oGVc4E",
       "views": 24
     },
     {
@@ -3938,6 +3943,11 @@
       "views": 20
     },
     {
+      "title": "Onde o Estado termina e você começa, diz Tyler Winklevoss",
+      "video_id": "8jctCbrlPfM",
+      "views": 20
+    },
+    {
       "title": "WEEKLYCALL #2  - Compliance APROVADO ?",
       "video_id": "tMSHCAHAImo",
       "views": 19
@@ -4003,11 +4013,6 @@
       "views": 19
     },
     {
-      "title": "Camila Nikolaus: tem gente com medo da IA que aceita todos os cookies",
-      "video_id": "78iT9oGVc4E",
-      "views": 19
-    },
-    {
       "title": "A Jornada no Software Livre",
       "video_id": "juMrmUX1JkI",
       "views": 18
@@ -4035,11 +4040,6 @@
     {
       "title": "Zeugh: não existe servidor do BOAR, os dados são teus",
       "video_id": "PRwqGwTTHsw",
-      "views": 18
-    },
-    {
-      "title": "Onde o Estado termina e você começa, diz Tyler Winklevoss",
-      "video_id": "8jctCbrlPfM",
       "views": 18
     },
     {
@@ -4458,6 +4458,11 @@
       "views": 8
     },
     {
+      "title": "Quem vê o seu pagamento: dinheiro vivo, banco ou blockchain?",
+      "video_id": "6nVrHTQ0jyg",
+      "views": 8
+    },
+    {
       "title": "WEEKLYCALL #18 - Eleição para o Comitê + ZCAP",
       "video_id": "CixY2m3Gaow",
       "views": 7
@@ -4521,11 +4526,6 @@
       "title": "WEEKLYCALL #21 - Votação Blindada para Holders",
       "video_id": "XgtJXKqv-ZE",
       "views": 3
-    },
-    {
-      "title": "Quem vê o seu pagamento: dinheiro vivo, banco ou blockchain?",
-      "video_id": "6nVrHTQ0jyg",
-      "views": 2
     }
   ]
 }
