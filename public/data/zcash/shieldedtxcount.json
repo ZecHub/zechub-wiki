@@ -6137,5 +6137,12 @@
     "orchard": 72,
     "ironwood": 4331,
     "timestamp": "12/30/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 41,
+    "orchard": 42,
+    "ironwood": 4792,
+    "timestamp": "12/30/2026"
   }
 ]
