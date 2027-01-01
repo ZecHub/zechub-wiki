@@ -115,15 +115,14 @@ export const MigrationFlow = () => {
     buildNotes("immediate")
   );
 
-  const replay = useCallback(() => setRunId((id) => id + 1), []);
-
-  const selectMode = useCallback((next: MigrationMode) => {
+  // Every run starts with all the notes back in Orchard.
+  const startRun = useCallback((next: MigrationMode) => {
     setMode(next);
     setRunId((id) => id + 1);
     setNotes(buildNotes(next));
   }, []);
 
-  // notes rebuilt in selectMode
+  const replay = useCallback(() => startRun(mode), [mode, startRun]);
 
   const allMigrated = notes.every((note) => note.phase === "ironwood");
 
@@ -183,7 +182,7 @@ export const MigrationFlow = () => {
             return (
               <button
                 key={key}
-                onClick={() => selectMode(key)}
+                onClick={() => startRun(key)}
                 aria-pressed={mode === key}
                 className={cn(
                   "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
