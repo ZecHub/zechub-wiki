@@ -59,8 +59,8 @@ export default function PaymentRequestWidget() {
   const [theme, setTheme] = useState("light");
   const [loading, setLoading] = useState(false);
   const { wasmMmoduleRef, wasmReady } = useWasm();
-  const [isValidating, setIsValidating] = useState(false);
   const [currency, setCurrency] = useState("usd");
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [priceFeedDataSource, setPriceFeedDataSource] = useState({
     rate: "",
     source: "",
@@ -95,7 +95,6 @@ export default function PaymentRequestWidget() {
         return Validation.idle();
       }
 
-      setLoading(true);
       try {
         const mod = wasmMmoduleRef.current;
 
@@ -119,8 +118,6 @@ export default function PaymentRequestWidget() {
         return Validation.invalid(
           err instanceof Error ? err.message : "Validation failed",
         );
-      } finally {
-        setLoading(false);
       }
     },
     [wasmMmoduleRef],
@@ -149,6 +146,7 @@ export default function PaymentRequestWidget() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setLoading(true);
 
     try {
@@ -164,7 +162,7 @@ export default function PaymentRequestWidget() {
 
       const { data } = await res.json();
 
-      if (!data.amount) {
+      if (!data?.amount) {
         throw new Error("PriceConversion: Invalid price data");
       }
 
@@ -175,7 +173,15 @@ export default function PaymentRequestWidget() {
         payment.label,
       );
 
+      if (!qrRes.ok) {
+        throw new Error("QRCode: QR code generation failed!");
+      }
+
       const qrData = await qrRes.json();
+
+      if (!qrData?.data) {
+        throw new Error("QRCode: Invalid QR code data");
+      }
 
       setPriceFeedDataSource({
         rate: data.rate,
@@ -192,11 +198,11 @@ export default function PaymentRequestWidget() {
         disabled: data.amount <= 0,
         apiBase: WIDGET_API_BASE_URL,
         validation: payment.validation,
-        target: config.ZCASH_PAYMENT_WIDGET_TARGET
+        target: config.ZCASH_PAYMENT_WIDGET_TARGET,
       });
     } catch (err) {
       console.error("handleSubmit::error:", err);
-      alert("Failed to generate. Check inputs or API connection.");
+      setSubmitError("Failed to generate. Check inputs or API connection.");
     } finally {
       setLoading(false);
     }
@@ -206,7 +212,7 @@ export default function PaymentRequestWidget() {
   const isShielded = isShieldedAddress(payment.address);
 
   useEffect(() => {
-    if (!payment.address) return;
+    if (!payment.address.trim() || !wasmReady) return;
 
     const timer = setTimeout(() => {
       const result = validateAddr(payment.address);
@@ -215,12 +221,10 @@ export default function PaymentRequestWidget() {
         ...p,
         validation: result,
       }));
-
-      setIsValidating(false);
     }, 300); // debounce delay
 
     return () => clearTimeout(timer);
-  }, [payment.address, validateAddr]);
+  }, [payment.address, wasmReady, validateAddr]);
 
   return (
     <>
@@ -232,7 +236,9 @@ export default function PaymentRequestWidget() {
               className={`transition-all duration-300 ease-in-out overflow-hidden`}
             >
               <div className="flex justify-between">
-                <label className={LABEL_CLASS}>Recipient Address:</label>
+                <label htmlFor="payment-widget-address" className={LABEL_CLASS}>
+                  Recipient Address:
+                </label>
                 {payment.validation.status === "valid" && (
                   <span className={LABEL_CLASS}>
                     {payment.validation.network === "mainnet"
@@ -243,12 +249,18 @@ export default function PaymentRequestWidget() {
                 )}
               </div>
               <input
+                id="payment-widget-address"
                 type="text"
                 value={payment.address}
                 onChange={(e) => {
+                  const nextAddress = e.target.value;
+                  setSubmitError(null);
                   setPayment((p) => ({
                     ...p,
-                    address: e.target.value,
+                    address: nextAddress,
+                    validation: nextAddress.trim()
+                      ? Validation.validating()
+                      : Validation.idle(),
                   }));
                 }}
                 placeholder="u1..., utest..., t1..., or tm... address"
@@ -281,9 +293,12 @@ export default function PaymentRequestWidget() {
                 </div>
               )}
 
-              {isValidating && (
-                <div className="mt-1.5 rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3">
-                  <p className="text-[13px] text-red-500 font-medium">
+              {isLoading && (
+                <div
+                  role="status"
+                  className="mt-1.5 rounded-xl bg-zinc-500/5 border border-zinc-500/15 px-4 py-3"
+                >
+                  <p className="text-[13px] text-zinc-500 dark:text-zinc-400 font-medium">
                     Validating…
                   </p>
                 </div>
@@ -293,8 +308,11 @@ export default function PaymentRequestWidget() {
             {/* Label & Theme */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={LABEL_CLASS}>Label</label>
+                <label htmlFor="payment-widget-label" className={LABEL_CLASS}>
+                  Label
+                </label>
                 <input
+                  id="payment-widget-label"
                   disabled={!isValid}
                   type="text"
                   value={payment.label}
@@ -310,10 +328,13 @@ export default function PaymentRequestWidget() {
               </div>
 
               <div>
-                <label className={LABEL_CLASS}>Theme</label>
+                <label htmlFor="payment-widget-theme" className={LABEL_CLASS}>
+                  Theme
+                </label>
                 <select
+                  id="payment-widget-theme"
                   value={theme}
-                  disabled={loading || payment.label === ""}
+                  disabled={!isValid || loading}
                   onChange={(e) => setTheme(e.target.value)}
                   className={`${INPUT_CLASS} disabled:text-slate-600`}
                 >
@@ -326,12 +347,16 @@ export default function PaymentRequestWidget() {
             {/* Amount and Currency Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={LABEL_CLASS}>Amount </label>
+                <label htmlFor="payment-widget-amount" className={LABEL_CLASS}>
+                  Amount{" "}
+                </label>
                 <input
+                  id="payment-widget-amount"
                   disabled={!isValid}
                   type="number"
                   value={payment.amount}
                   onChange={(e) => {
+                    setSubmitError(null);
                     setPayment((p) => ({
                       ...p,
                       amount: e.target.value,
@@ -357,10 +382,16 @@ export default function PaymentRequestWidget() {
               </div>
 
               <div>
-                <label className={LABEL_CLASS}>Currency</label>
+                <label
+                  htmlFor="payment-widget-currency"
+                  className={LABEL_CLASS}
+                >
+                  Currency
+                </label>
                 <select
+                  id="payment-widget-currency"
                   value={currency}
-                  disabled={loading || parseFloat(currency) < 0 || !allValid}
+                  disabled={!isValid || loading}
                   onChange={(e) => setCurrency(e.target.value)}
                   className={`${INPUT_CLASS} disabled:text-slate-600`}
                 >
@@ -370,6 +401,17 @@ export default function PaymentRequestWidget() {
               </div>
             </div>
           </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3"
+            >
+              <p className="text-[13px] text-red-500 font-medium">
+                {submitError}
+              </p>
+            </div>
+          )}
 
           <button
             disabled={loading || !allValid}
