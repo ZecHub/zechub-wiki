@@ -5,8 +5,8 @@ import { useNetworkParam } from "@/hooks/useNetworkParam";
 import { useResponsiveFontSize } from "@/hooks/useResponsiveFontSize";
 import { DATA_URL } from "@/lib/chart/data-url";
 import { formatNumberShort, getTotalSupplyData } from "@/lib/chart/helpers";
-import { totalSupply } from "@/lib/chart/types";
-import { RefObject, useCallback, useEffect, useMemo, useState } from "react";
+import { RefObject } from "react";
+import { useSupplyHistory } from "../useSupplyHistory";
 import {
   Area,
   AreaChart,
@@ -23,58 +23,14 @@ type TotalSupplyChartProps = {
 };
 
 export default function TotalSupplyChart({ chartRef, ...props }: TotalSupplyChartProps) {
-  const [loading, setLoading] = useState(true);
-  const [selectedYear, setSelectedYear] = useState("all");
-  const [totalSupplyData, setTotalSupplyData] = useState<totalSupply[]>([]);
   // `?network=` is the source of truth, so the chosen network is linkable and
   // survives a reload; mainnet stays the default. See useNetworkParam.
   const [network, setNetwork] = useNetworkParam();
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const fetchSupplyData = async () => {
-      setLoading(true);
-      try {
-        const mainUrl = DATA_URL.totalSupplyUrl;
-        const url =
-          network === "mainnet"
-            ? mainUrl
-            : mainUrl.replace("/zcash/", "/zcash/testnet/");
-        const supply = await getTotalSupplyData(url, controller.signal);
-        setTotalSupplyData(supply || []);
-      } catch (err) {
-        console.error("Error fetching total supply data:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchSupplyData();
-    return () => controller.abort();
-  }, [network]);
-
-  const extractYear = useCallback((dateStr: string) => {
-    const parsed = new Date(dateStr);
-    return parsed.getFullYear().toString();
-  }, []);
-
-  const getAvailableYears = useCallback(() => {
-    const validData = totalSupplyData.filter(
-      (d) => d && d.close && !isNaN(new Date(d.close).getTime())
-    );
-    if (validData.length === 0) return ["all"];
-    const years = [...new Set(validData.map((d) => extractYear(d.close)))].sort();
-    return ["all", ...years];
-  }, [totalSupplyData, extractYear]);
-
-  const filteredData = useMemo(() => {
-    return selectedYear === "all"
-      ? totalSupplyData
-      : totalSupplyData.filter((d) => extractYear(d.close) === selectedYear);
-  }, [totalSupplyData, selectedYear, extractYear]);
-
-  const latestSupply = filteredData[filteredData.length - 1]?.supply || 0;
+  const { loading, years, selectedYear, setSelectedYear, filteredData, latestSupply } =
+    useSupplyHistory(network, DATA_URL.totalSupplyUrl, getTotalSupplyData);
 
   const chartTitle = `${network === "testnet" ? "Testnet " : ""}Total Supply Overview`;
 
@@ -113,7 +69,7 @@ export default function TotalSupplyChart({ chartRef, ...props }: TotalSupplyChar
             <DefaultSelect
               value={selectedYear}
               onChange={setSelectedYear}
-              options={getAvailableYears().map((year) => year.toString())}
+              options={years}
               className="w-28 dark:border-slate-700"
               optionClassName="hover:cursor-pointer bg-slate-50 dark:bg-slate-800"
               renderOption={(year) => (year === "all" ? "All" : year)}
@@ -121,7 +77,7 @@ export default function TotalSupplyChart({ chartRef, ...props }: TotalSupplyChar
           </div>
           <div className="text-sm">
             <span className="font-medium">Total Supply:</span>{" "}
-            {latestSupply.toLocaleString()} ZEC
+            {latestSupply == null ? "—" : `${latestSupply.toLocaleString()} ZEC`}
           </div>
         </div>
       </ChartHeader>
