@@ -149,6 +149,22 @@ const numberFormat = new Intl.NumberFormat("en-US");
 const formatNumber = (value: number | null | undefined) =>
   value == null ? "—" : numberFormat.format(value);
 
+// Snapshot dates are bare YYYY-MM-DD calendar days (parsed as UTC midnight by
+// Date), so format them in UTC to keep chart ticks and tooltips aligned with
+// the snapshot day in timezones west of UTC.
+function formatSnapshotDate(
+  date: unknown,
+  options: Intl.DateTimeFormatOptions,
+): string {
+  const raw = String(date);
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return parsed.toLocaleDateString(undefined, {
+    ...options,
+    timeZone: "UTC",
+  });
+}
+
 const percentChange = (current: number, previous: number | undefined) =>
   previous == null || previous === 0
     ? null
@@ -565,7 +581,7 @@ export default function CodePulse() {
                     dataKey="date"
                     height={36}
                     tickFormatter={(date) =>
-                      new Date(String(date)).toLocaleDateString(undefined, {
+                      formatSnapshotDate(date, {
                         month: "short",
                         day: "numeric",
                       })
@@ -583,7 +599,7 @@ export default function CodePulse() {
                   />
                   <Tooltip
                     labelFormatter={(date) =>
-                      new Date(String(date)).toLocaleDateString(undefined, {
+                      formatSnapshotDate(date, {
                         dateStyle: "medium",
                       })
                     }
@@ -743,7 +759,7 @@ export default function CodePulse() {
                       dataKey="date"
                       height={36}
                       tickFormatter={(date) =>
-                        new Date(String(date)).toLocaleDateString(undefined, {
+                        formatSnapshotDate(date, {
                           month: "short",
                           day: "numeric",
                         })
@@ -761,7 +777,7 @@ export default function CodePulse() {
                     />
                     <Tooltip
                       labelFormatter={(date) =>
-                        new Date(String(date)).toLocaleDateString(undefined, {
+                        formatSnapshotDate(date, {
                           dateStyle: "medium",
                         })
                       }
