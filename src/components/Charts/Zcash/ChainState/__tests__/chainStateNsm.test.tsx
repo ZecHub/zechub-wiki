@@ -134,6 +134,24 @@ describe("Chain State NSM chart", () => {
   });
 });
 
+describe("Chain State log scale", () => {
+  it("keeps withdrawals negative on Value balances when Log is ticked", async () => {
+    const results = buildResults();
+    // 691.204 ZEC left the Sapling pool in the first window.
+    Object.assign(results.per_day[0].shielded, { sapling_value_balance: 69_120_400_000 });
+    global.fetch = jest.fn().mockResolvedValue({ json: () => Promise.resolve(results) }) as unknown as typeof fetch;
+    const firstRow = () => JSON.parse(screen.getByTestId("line-chart").textContent || "[]")[0];
+
+    await openChart("value");
+    fireEvent.click(screen.getByRole("checkbox", { name: /Log/ }));
+    expect(firstRow().sapling_vb).toBeCloseTo(-691.204, 3);
+
+    // Log still applies to charts without negative values: zeros are raised to 0.1.
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "txs" } });
+    expect(firstRow().txs).toBe(0.1);
+  });
+});
+
 describe("Chain State zoom", () => {
   function shownSeries(): unknown[] {
     const chart =
