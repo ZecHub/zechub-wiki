@@ -22,6 +22,7 @@ export type RawData = Record<
 export interface StoreEntry {
   id: string;
   brand: string;
+  brandAlias: string;
   state: string;
   city: string;
   address: string;
@@ -72,6 +73,8 @@ export default function SPEDNMap() {
 
       return (
         s.brand.toLowerCase().includes(q) ||
+        s.brandAlias.toLowerCase().includes(q) ||
+        s.country.toLowerCase().includes(q) ||
         s.city.toLowerCase().includes(q) ||
         s.state.toLowerCase().includes(q) ||
         s.address.toLowerCase().includes(q)

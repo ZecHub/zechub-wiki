@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SPEDNMap from "../SpednMap";
+import { getBrandColor, parseStores } from "../helpers";
 import fs from "fs";
 import path from "path";
 
@@ -64,6 +65,56 @@ beforeEach(() => {
 afterEach(() => {
   jest.restoreAllMocks();
   jest.clearAllMocks();
+});
+
+describe("SPEDN store labels", () => {
+  it.each([
+    ["BancoAgricola", "BancoAgricola"],
+    ["BarnesAndNoble", "Barnes & Noble"],
+    ["BaskinRobbins", "Baskin-Robbins"],
+    ["CoCoBubbleTea", "CoCo Bubble Tea"],
+    ["TheCoffeeBean", "The Coffee Bean & Tea Leaf"],
+    ["GameStop", "GameStop"],
+    ["Kiehls", "Kiehl's"],
+  ])("matches %s to the pin legend", (key, label) => {
+    const location = {
+      address: "Dallas, TX, USA",
+      coordinates: { latitude: 32.78, longitude: -96.8 },
+    };
+    const [store] = parseStores({ [key]: { Texas: { Dallas: [location] } } });
+    expect(store.brand).toBe(label);
+    expect(getBrandColor(store.brand)).not.toBe(getBrandColor("Unlisted"));
+  });
+
+  it("uses the country suffix even when a US address contains Mexico", () => {
+    const coordinates = { latitude: 0, longitude: 0 };
+    const stores = parseStores({
+      ExampleShop: {
+        region: {
+          city: [
+            "London, ON, Canada",
+            "New Mexico, USA",
+            "Oax., Mexico",
+            "Castillo, Dominican Republic",
+          ].map((address) => ({ address, coordinates })),
+        },
+      },
+    });
+    expect(stores.map((store) => store.country)).toEqual([
+      "Canada", "United States", "Mexico", "Dominican Republic",
+    ]);
+    expect(stores[0].brand).toBe("Example Shop");
+  });
+
+  it("finds a brand by its legend label and its previous search spelling", async () => {
+    render(<SPEDNMap />);
+    const input = await screen.findByPlaceholderText("Search brand, city, state...");
+    await screen.findByRole("listitem");
+    for (const value of ["Barnes & Noble", "Barnes And Noble"]) {
+      fireEvent.change(input, { target: { value } });
+      expect(screen.getByRole("listitem")).toHaveTextContent("Barnes & Noble");
+    }
+  });
 });
 
 describe("SPEDNMap base map loading", () => {

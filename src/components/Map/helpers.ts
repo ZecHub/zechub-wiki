@@ -23,6 +23,26 @@ export const BRAND_COLORS: Record<string, string> = {
 
 const DEFAULT_PIN_COLOR = "#888780";
 
+// The feed uses compact IDs. Use the same labels as the legend for pins,
+// search results and the brand picker, including punctuation and casing.
+const BRAND_LABELS: Record<string, string> = {
+  BancoAgricola: "BancoAgricola",
+  BarnesAndNoble: "Barnes & Noble",
+  BaskinRobbins: "Baskin-Robbins",
+  CoCoBubbleTea: "CoCo Bubble Tea",
+  TheCoffeeBean: "The Coffee Bean & Tea Leaf",
+  GameStop: "GameStop",
+  Kiehls: "Kiehl's",
+};
+
+function storeCountry(address: string) {
+  const suffix = address.split(",").pop()?.trim().toLowerCase();
+  if (suffix === "canada") return "Canada";
+  if (suffix === "mexico") return "Mexico";
+  if (suffix === "dominican republic") return "Dominican Republic";
+  return "United States";
+}
+
 export function getBrandColor(brand: string) {
   return BRAND_COLORS[brand] ?? DEFAULT_PIN_COLOR;
 }
@@ -33,25 +53,22 @@ export function parseStores(raw: RawData): StoreEntry[] {
   let seq = 0;
 
   for (const brand in raw) {
+    const spaced = brand.replace(/([A-Z])/g, " $1").trim();
     for (const state in raw[brand]) {
       for (const city in raw[brand][state]) {
         for (const loc of raw[brand][state][city]) {
           const addr = loc.address;
-          const country = /Mexico/i.test(addr)
-            ? "Mexico"
-            : /Dominican Republic/i.test(addr)
-              ? "Dominican Republic"
-              : "United States";
 
           out.push({
             id: `store-${seq++}`,
-            brand: brand.replace(/([A-Z])/g, " $1").trim(),
+            brand: BRAND_LABELS[brand] ?? spaced,
+            brandAlias: spaced,
             state,
             city,
             address: addr,
             lat: loc.coordinates.latitude,
             lng: loc.coordinates.longitude,
-            country,
+            country: storeCountry(addr),
           });
         }
       }
