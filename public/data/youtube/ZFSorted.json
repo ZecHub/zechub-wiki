@@ -5,17 +5,17 @@
     {
       "title": "Peter Van Valkenburgh, of Coin Center, on the OFAC Tornado Cash SDN listing at Zcon3",
       "video_id": "XpTrCA3tEKM",
-      "views": 7724
+      "views": 7725
     },
     {
       "title": "ZK Rollup: Ethereum Scalability with ZKPs - Alex Gluchowski",
       "video_id": "QyM9qdFKsEA",
-      "views": 3714
+      "views": 3715
     },
     {
       "title": "Post-Quantum Zcash with Daira-Emma Hopwood - ZconVI #zcash",
       "video_id": "T2B5f297d-Y",
-      "views": 2529
+      "views": 2534
     },
     {
       "title": "Coda Protocol: Using ZK-SNARKs for a Constant-Size Blockchain at Zcon0 (2018) by Izaak Meckler",
@@ -35,12 +35,12 @@
     {
       "title": "From Zerocoin To Zcash at Zcon0 (2018) by Matthew Green",
       "video_id": "sDeDNDh-1ko",
-      "views": 1646
+      "views": 1648
     },
     {
       "title": "Zcash Scalability with Sean Bowe - ZconVI #zcash",
       "video_id": "-m3JCgi3kiU",
-      "views": 1574
+      "views": 1577
     },
     {
       "title": "Envisioning Zcash at Global Scale - Nathan Wilcox",
@@ -53,14 +53,14 @@
       "views": 1540
     },
     {
-      "title": "Privacy is Crucial",
-      "video_id": "8VNLwt_VPrg",
+      "title": "Explaining the Security of Zcash - Daira Hopwood at Zcon3",
+      "video_id": "f6UToqiIdeY",
       "views": 1495
     },
     {
-      "title": "Explaining the Security of Zcash - Daira Hopwood at Zcon3",
-      "video_id": "f6UToqiIdeY",
-      "views": 1494
+      "title": "Privacy is Crucial",
+      "video_id": "8VNLwt_VPrg",
+      "views": 1495
     },
     {
       "title": "Motivations of Proof of Stake: Zooko Wilcox at Zcon3",
@@ -95,7 +95,7 @@
     {
       "title": "The State of Privacy in Cryptocurrencies - Ian Miers",
       "video_id": "AJGLhaUV8QM",
-      "views": 1274
+      "views": 1276
     },
     {
       "title": "O(1) Labs Presents Snarky, a DSL for Writing SNARKs",
@@ -125,7 +125,7 @@
     {
       "title": "A History of Zcash at Zcon0 (2018) by Nathan Wilcox",
       "video_id": "Mi4IUEzTyVw",
-      "views": 1133
+      "views": 1135
     },
     {
       "title": "User Defined Assets (UDAs): #Zcon2Lite",
@@ -145,12 +145,12 @@
     {
       "title": "The State of Zcash in 2025 with Jack Gavigan - ZconVI 2025 #zcash",
       "video_id": "El59GnEA1FY",
-      "views": 1001
+      "views": 1002
     },
     {
       "title": "The Orchard Shielded Pool, feat. Halo2: #Zcon2Lite",
       "video_id": "acl_RjBUoRE",
-      "views": 954
+      "views": 955
     },
     {
       "title": "Tooling for building zkEVM: PIL and Circom - Jordi Baylina at Zcon3",
@@ -195,7 +195,7 @@
     {
       "title": "Auditing Cryptography: #Zcon2Lite",
       "video_id": "g7VwzTRWNZM",
-      "views": 800
+      "views": 804
     },
     {
       "title": "The State of the STARK - Eli Ben-Sasson",
@@ -215,7 +215,7 @@
     {
       "title": "Proof of Stake Panel with Shielded Labs, Ethereum Foundation, ECC, Penumbra & Namada - ZconVI #zcash",
       "video_id": "jAcvrKa5hiw",
-      "views": 750
+      "views": 752
     },
     {
       "title": "Ethereum's Governance Model",
@@ -305,7 +305,7 @@
     {
       "title": "Arti: ZF + ZCG Call w/ the Tor Project",
       "video_id": "E7g9dKBOYEI",
-      "views": 563
+      "views": 565
     },
     {
       "title": "ZconV: Trailer May 6-10, 2024 #Zcash #ZEC #ZconV",
@@ -325,7 +325,7 @@
     {
       "title": "Zcash and the Regulatory/Policy Environment Sessions - ZconV: Zcash Unified 2024 #Zcash #ZEC",
       "video_id": "pfd6yi54kqU",
-      "views": 505
+      "views": 507
     },
     {
       "title": "Decoupling the Zcash Memo Field from the Economic Outputs (Draft ZIP-231)",
@@ -470,7 +470,7 @@
     {
       "title": "Zconnaissance - Sketching a Shielded Assets Future by Vivek Arte: Zcon4",
       "video_id": "VFQHJGqO_bY",
-      "views": 388
+      "views": 389
     },
     {
       "title": "Semaphore Roadmap for Ethereum - Barry Whitehat",
@@ -480,7 +480,7 @@
     {
       "title": "ZLiTE: Lightweight Clients for Shielded Zcash Transactions Using Trusted Execution - Karl Wüst",
       "video_id": "tN_CwuYBu_k",
-      "views": 382
+      "views": 383
     },
     {
       "title": "Zcash Ecosystem Updates with Zooko Wilcox, Jon Rouach, Jason McGee, Jack Gavigan: Zcon4",
@@ -660,7 +660,7 @@
     {
       "title": "Advancing Human Rights With Tor - Isabela Fernandes at Zcon3",
       "video_id": "qWcoO1LmsZo",
-      "views": 310
+      "views": 311
     },
     {
       "title": "State of Legislation, Regulation and Policy with Paul, Kurt, Peter & Jack at Zcon3",
@@ -693,13 +693,13 @@
       "views": 295
     },
     {
-      "title": "HSMs and Hardware Wallets: #Zcon2Lite",
-      "video_id": "PescZy3QZTI",
-      "views": 293
-    },
-    {
       "title": "Regulatory Perspective-Peter Van Valkenburgh, Paul Brigner, Kurt Opsahl, JW Verret, & Michele Korver",
       "video_id": "vYfSO14UP5o",
+      "views": 295
+    },
+    {
+      "title": "HSMs and Hardware Wallets: #Zcon2Lite",
+      "video_id": "PescZy3QZTI",
       "views": 293
     },
     {
@@ -778,23 +778,23 @@
       "views": 269
     },
     {
+      "title": "Protecting Civil Liberties With Privacy-Enhancing Technology - Kurt Opsahl at Zcon3",
+      "video_id": "d5dvlkWflsE",
+      "views": 268
+    },
+    {
       "title": "Zebra Showcase w/ ZFND Engineering Team",
       "video_id": "WLzywPoFwsM",
       "views": 268
     },
     {
-      "title": "Protecting Civil Liberties With Privacy-Enhancing Technology - Kurt Opsahl at Zcon3",
-      "video_id": "d5dvlkWflsE",
+      "title": "Zcash Arborist Call 10-30-2025",
+      "video_id": "8c_6UiciAuU",
       "views": 266
     },
     {
       "title": "SNARKs on Other Ecosystems: #Zcon2Lite",
       "video_id": "flPJEfyN5Rw",
-      "views": 265
-    },
-    {
-      "title": "Zcash Arborist Call 10-30-2025",
-      "video_id": "8c_6UiciAuU",
       "views": 265
     },
     {
@@ -815,7 +815,7 @@
     {
       "title": "The Zcash UniFFI Library by Luca Campobasso: Zcon4",
       "video_id": "hzUdmwq23ac",
-      "views": 255
+      "views": 256
     },
     {
       "title": "Keep Your Coins Act",
@@ -833,14 +833,14 @@
       "views": 253
     },
     {
-      "title": "ZF Engineering Update w/ FROST demo with Zcash Foundation Engineers & Manager - ZconVI #zcash",
-      "video_id": "lfXIHxx5P5s",
-      "views": 251
-    },
-    {
       "title": "Zebra",
       "video_id": "142IudaOXUU",
-      "views": 249
+      "views": 252
+    },
+    {
+      "title": "ZF Engineering Update w/ FROST demo with Zcash Foundation Engineers & Manager - ZconVI #zcash",
+      "video_id": "lfXIHxx5P5s",
+      "views": 252
     },
     {
       "title": "Zcash Community Call: Meet the ZCG Candidates",
@@ -850,7 +850,7 @@
     {
       "title": "ZecHub: An Education Hub for the Shielded Ecosystem - ZconVI #zcash",
       "video_id": "65GdSSlDG3A",
-      "views": 245
+      "views": 246
     },
     {
       "title": "Zcash Arborist Call 06-11-2026",
@@ -923,13 +923,13 @@
       "views": 229
     },
     {
-      "title": "Building a world class UX for ZEC - Josh Swihart at Zcon3",
-      "video_id": "yJ91V6_k5oo",
-      "views": 228
-    },
-    {
       "title": "Zcomm: Building Online Communities Around Privacy and Shared Values #nbtv",
       "video_id": "he_j9O5INVk",
+      "views": 229
+    },
+    {
+      "title": "Building a world class UX for ZEC - Josh Swihart at Zcon3",
+      "video_id": "yJ91V6_k5oo",
       "views": 228
     },
     {
@@ -980,7 +980,7 @@
     {
       "title": "Zcash Arborist Call 01-22-2026",
       "video_id": "zVu2yxxUMCs",
-      "views": 220
+      "views": 221
     },
     {
       "title": "ZconV Recap at Zcash Global Lounge - Zcash Unified 2024 #Zcash #ZEC",
@@ -1243,6 +1243,11 @@
       "views": 163
     },
     {
+      "title": "Zcash Arborist Call 11-13-2025",
+      "video_id": "ksuYg_kmalE",
+      "views": 163
+    },
+    {
       "title": "Zcash Arborist Call 02-19-2026",
       "video_id": "63K9NUXicfI",
       "views": 163
@@ -1255,11 +1260,6 @@
     {
       "title": "Presentations Of Day 2 Workshops",
       "video_id": "BWpOmqSz3is",
-      "views": 162
-    },
-    {
-      "title": "Zcash Arborist Call 11-13-2025",
-      "video_id": "ksuYg_kmalE",
       "views": 162
     },
     {
@@ -1388,19 +1388,19 @@
       "views": 144
     },
     {
-      "title": "Zcash Arborist Call 04-03-2025",
-      "video_id": "XxQx6vt7OmE",
-      "views": 143
-    },
-    {
       "title": "How to Build a Shielded Address Zcash Mobile App by Paul Puey: Zcon4",
       "video_id": "JkxgQkrlyxM",
-      "views": 142
+      "views": 143
     },
     {
       "title": "red·bridge (ZavaX) with Kit Sturgeon - ZconVI #zcash",
       "video_id": "O6RxGsNJx2A",
-      "views": 142
+      "views": 143
+    },
+    {
+      "title": "Zcash Arborist Call 04-03-2025",
+      "video_id": "XxQx6vt7OmE",
+      "views": 143
     },
     {
       "title": "Zcash Arborist Call 10-16-2025",
@@ -1410,6 +1410,11 @@
     {
       "title": "Arborist Call 09-17-2026",
       "video_id": "5Vgq0sXJ_Co",
+      "views": 141
+    },
+    {
+      "title": "Arborist Call 11-12-2026",
+      "video_id": "O16Szrjy35Q",
       "views": 141
     },
     {
@@ -1430,11 +1435,6 @@
     {
       "title": "Zcomm: Designing Engaging Workshops & Roundtables: Tools for Inclusive, Action-Driven Sessions #DWeb",
       "video_id": "m20tP1iqBRQ",
-      "views": 139
-    },
-    {
-      "title": "Arborist Call 11-12-2026",
-      "video_id": "O16Szrjy35Q",
       "views": 139
     },
     {
@@ -1553,6 +1553,11 @@
       "views": 122
     },
     {
+      "title": "Zcash Global Ambassador Lightning Talks: Zcon4",
+      "video_id": "7nn0gq7PG9I",
+      "views": 122
+    },
+    {
       "title": "Wallets Working Session with Aditya Bharadwaj, Pacu & Joël: Zcon4",
       "video_id": "mGV_d5IqDvk",
       "views": 122
@@ -1565,11 +1570,6 @@
     {
       "title": "Zcash Protocol Hangout Major Grants Review Committee Q&A 2020-08-18",
       "video_id": "Ipb2ENV_REs",
-      "views": 121
-    },
-    {
-      "title": "Zcash Global Ambassador Lightning Talks: Zcon4",
-      "video_id": "7nn0gq7PG9I",
       "views": 121
     },
     {
@@ -1588,6 +1588,11 @@
       "views": 119
     },
     {
+      "title": "Zcash Arborist Call 5/30/24",
+      "video_id": "bZvWrKnSszM",
+      "views": 116
+    },
+    {
       "title": "Zcash Arborist Call 02-20-2025",
       "video_id": "TmHv3_qhzQo",
       "views": 116
@@ -1595,11 +1600,6 @@
     {
       "title": "Zcash Grants Committee (ZCG) Panel: Past, Present, and Future at Zcon3",
       "video_id": "V7pFnzbg2-E",
-      "views": 115
-    },
-    {
-      "title": "Zcash Arborist Call 5/30/24",
-      "video_id": "bZvWrKnSszM",
       "views": 115
     },
     {
@@ -1790,7 +1790,7 @@
     {
       "title": "Zcash Arborist Call 5/2/24",
       "video_id": "2K_hmx3obf4",
-      "views": 72
+      "views": 73
     },
     {
       "title": "Arborist Call 10-15-2026",
@@ -1860,7 +1860,7 @@
     {
       "title": "Communities Have Power: Zcash en Español '20-'24 - English Dubbed - ZconVI #zcash",
       "video_id": "Up27HEVsRe8",
-      "views": 38
+      "views": 39
     },
     {
       "title": "State of Legislation, Regulation and Policy with Jack Gavigan, Paul Brigner, and Kurt Opsahl: Zcon4",
