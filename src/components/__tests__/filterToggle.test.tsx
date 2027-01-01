@@ -24,8 +24,62 @@ const filters = {
   Source: new Set(["Open Source"]),
 };
 
+// Filter categories start collapsed, so a test has to open one to reach its options.
+const openCategory = async (
+  user: ReturnType<typeof userEvent.setup>,
+  category: string,
+) => {
+  const header = await screen.findByRole("button", { name: category });
+  if (header.getAttribute("aria-expanded") !== "true") await user.click(header);
+};
+
 beforeEach(() => {
   mockLanguage = { t: { wallets: en.wallets } };
+});
+
+describe("FilterToggle categories", () => {
+  const renderToggle = (activeFilters: string[] = []) =>
+    render(
+      <FilterToggle
+        filters={filters}
+        activeFilters={activeFilters}
+        toggleFilter={jest.fn()}
+        handleToggleFilter={jest.fn()}
+      />,
+    );
+
+  it("starts collapsed, opens on click and collapses again", async () => {
+    const user = userEvent.setup();
+    renderToggle();
+
+    const header = screen.getByRole("button", { name: "Pools" });
+    expect(header).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+
+    await user.click(header);
+    expect(header).toHaveAttribute("aria-expanded", "true");
+    // Only the clicked category opens.
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    expect(screen.getByRole("checkbox", { name: "Orchard" })).toBeInTheDocument();
+
+    await user.click(header);
+    expect(header).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+  });
+
+  it("opens a category that already has an active filter", () => {
+    renderToggle(["Pools:Orchard"]);
+
+    expect(screen.getByRole("button", { name: "Pools" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(screen.getByRole("checkbox", { name: "Orchard" })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Features" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
 });
 
 describe("FilterToggle info dialog", () => {
@@ -64,6 +118,7 @@ describe("FilterToggle info dialog", () => {
     );
     await waitFor(() => expect(info).toHaveFocus());
 
+    await openCategory(user, "Features");
     await user.click(
       screen.getByRole("checkbox", { name: "Automatic Shielding" }),
     );
@@ -103,6 +158,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await openCategory(user, "Features");
     const info = screen.getByRole("button", {
       name: "About Automatic Shielding",
     });
@@ -136,6 +192,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await openCategory(user, "Pools");
     await user.click(
       screen.getByRole("button", { name: "About Orchard" }),
     );
@@ -176,6 +233,7 @@ describe("FilterToggle info dialog", () => {
       />,
     );
 
+    await openCategory(user, "Pools");
     await user.click(screen.getByRole("button", { name: "About Orchard" }));
 
     const dialog = await screen.findByRole("dialog", { name: "About Orchard" });
@@ -204,6 +262,7 @@ describe("FilterToggle info dialog", () => {
       screen.getByRole("button", { name: "Acerca del filtro Features" }),
     ).toBeInTheDocument();
 
+    await openCategory(user, "Pools");
     await user.click(
       screen.getByRole("button", { name: "Acerca de Orchard" }),
     );
