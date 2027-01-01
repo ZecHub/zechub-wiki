@@ -44,7 +44,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-function getQuorumPercent(p: FlatProposal["proposal"]) {
+function getParticipationPercent(p: FlatProposal["proposal"]) {
   const yes = parseInt(p.votes.yes, 10);
   const no = parseInt(p.votes.no, 10);
   const abstain = parseInt(p.votes.abstain, 10);
@@ -85,12 +85,15 @@ function getProposalOutcome(proposal: FlatProposal["proposal"]) {
 export function ProposalCard({ data }: { data: FlatProposal }) {
   const [expanded, setExpanded] = useState(false);
   const { proposal } = data;
-  const quorum = getQuorumPercent(proposal);
+  const participation = getParticipationPercent(proposal);
   const outcome = getProposalOutcome(proposal);
   const yes = parseInt(proposal.votes.yes, 10);
   const no = parseInt(proposal.votes.no, 10);
   const abstain = parseInt(proposal.votes.abstain, 10);
 
+  const quorumPct = proposal.threshold?.threshold_quorum?.quorum?.percent
+    ? Math.round(parseFloat(proposal.threshold.threshold_quorum.quorum.percent) * 100)
+    : null;
   const thresholdPct = proposal.threshold?.threshold_quorum?.threshold?.percent
     ? Math.round(parseFloat(proposal.threshold.threshold_quorum.threshold.percent) * 100)
     : null;
@@ -161,9 +164,11 @@ export function ProposalCard({ data }: { data: FlatProposal }) {
                 Completed: <span className="text-accent-background">{formatDate(data.completedAt)}</span>
               </span>
             )}
-            <span>
-              Quorum: <span className="font-medium text-accent-background">{quorum}%</span>
-            </span>
+            {quorumPct !== null && (
+              <span>
+                Quorum: <span className="font-medium text-accent-background">{quorumPct}%</span>
+              </span>
+            )}
             {thresholdPct !== null && (
               <span>
                 Threshold: <span className="font-medium text-accent-background">{thresholdPct}%</span>
@@ -183,10 +188,10 @@ export function ProposalCard({ data }: { data: FlatProposal }) {
             <div className="h-1 flex-1 overflow-hidden rounded-full bg-slate-300 dark:bg-muted">
               <div
                 className="h-full rounded-full bg-yellow-500 transition-all dark:bg-primary/60"
-                style={{ width: `${quorum}%` }}
+                style={{ width: `${participation}%` }}
               />
             </div>
-            <span className="font-mono text-sm text-muted-foreground">{quorum}%</span>
+            <span className="font-mono text-sm text-muted-foreground">{participation}%</span>
           </div>
         </div>
       )}
