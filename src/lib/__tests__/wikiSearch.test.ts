@@ -2,6 +2,33 @@ import { searchWiki } from "@/lib/wikiSearch";
 import type { Searcher } from "@/types";
 
 describe("searchWiki", () => {
+  it.each([
+    ["钱包", "Zcash 轻钱包节点"],
+    ["取引", "カストディアル取引所"],
+    ["指南", "Zcash 新手指南"],
+    ["ツー", "開発ツール"],
+  ])("finds %s inside an unsegmented title", (query, name) => {
+    const page: Searcher = { name, desc: "", url: "/guide" };
+
+    expect(searchWiki([page], query)).toEqual([page]);
+  });
+
+  it("still ignores short Latin and single-character infixes", () => {
+    const page: Searcher = { name: "Credit 轻钱包节点", desc: "", url: "/guide" };
+
+    expect(searchWiki([page], "it")).toEqual([]);
+    expect(searchWiki([page], "钱")).toEqual([]);
+  });
+
+  it("keeps the full match for a mixed-language query", () => {
+    const pages: Searcher[] = [
+      { name: "Zcash", desc: "", url: "/start" },
+      { name: "Zcash 轻钱包节点", desc: "", url: "/lightwallet" },
+    ];
+
+    expect(searchWiki(pages, "Zcash 钱包")).toEqual([pages[1]]);
+  });
+
   it("prefers complete multiword matches over stronger partial matches", () => {
     const items: Searcher[] = [
       {
