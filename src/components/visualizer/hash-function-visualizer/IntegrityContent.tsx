@@ -29,7 +29,7 @@ export function IntegrityContent() {
           <div className="flex items-center gap-2">
             <ArrowRight className="w-4 h-4 text-muted-foreground" />
             <code className="text-xs font-mono text-emerald-500 break-all">
-              a7f3b2c...8d4e1f
+              6efe614...c8b25d
             </code>
           </div>
           <p className="text-sm text-emerald-500 mt-3 flex items-center gap-2">
@@ -66,7 +66,7 @@ export function IntegrityContent() {
           <div className="flex items-center gap-2">
             <ArrowRight className="w-4 h-4 text-muted-foreground" />
             <code className="text-xs font-mono text-destructive break-all">
-              f2e9a1d...7c8b3a
+              8f92ab9...c27777
             </code>
           </div>
           <p className="text-sm text-destructive mt-3 flex items-center gap-2">
