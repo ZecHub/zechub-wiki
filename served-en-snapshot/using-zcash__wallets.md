@@ -2,16 +2,16 @@
 
 ## TL;DR
 
-- Pick a wallet that lists **Sapling** or **Ironwood** under Pools. Those are the shielded pools, so your balance and payments stay private.
+- Pick a wallet that lists **Ironwood** under Pools. That is the shielded pool that takes new funds, so your balance and payments stay private.
 - A wallet that lists only **Transparent** works like Bitcoin: everything is public on the blockchain.
-- Each entry shows the devices it runs on, what it supports, which pools it can use, and whether it is ready for Ironwood.
+- Each entry shows the devices it runs on, what it supports, which pools it can use, and whether it works with NU8.
 - Wallets marked **Deprecated** (YWallet, eZcash, zcashd, Zend) no longer follow the network. Do not use them for new funds.
 
 ## How to choose
 
 | If you want | Look for |
 | --- | --- |
-| Private everyday payments on a phone | A mobile wallet with Shielded Memo and Ironwood marked Ready, such as ZODL, Zingo!, Zkool, Cake, Edge or Unstoppable |
+| Private everyday payments on a phone | A mobile wallet with Shielded Memo, Ironwood under Pools and NU8 marked Compatible, such as ZODL, Zingo!, Zkool, Cake or Edge |
 | To keep funds on a hardware device | A wallet with Hardware under Wallet Support, or a hardware wallet entry such as Keystone or Ledger |
 | To run your own node | Full Node under Wallet Support, such as Zallet, which runs with a Zebra node |
 | To hold many coins in one app | Multi Coin, but check the Pools line: many multi-coin apps support only the transparent pool |
@@ -77,7 +77,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Android | iOS | Windows | Linux | macOS
 - Wallet Support: Seed Phrase | Viewing Keys | Unified Address | 24-Word Seed Phrase | Self-Custodial
 - Pools: Transparent | Sapling | Ironwood
-- Features: Address Book | Financial Insights | Batch Payments (desktop only) | Payment Request | PepperSync | Shielded Memo | Swaps | TEX Address | Testnet Support | Send to Post-Quantum Address
+- Features: Address Book | Financial Insights | Batch Payments (desktop only) | Payment Request | PepperSync | Shielded Memo | Swaps | TEX Address | Testnet Support | Send to Post-Quantum Address | ZNS NamesF
 - Nym Mixnet: Supported
 - NU8: Compatible
 - Source: Open Source
@@ -718,8 +718,8 @@ Before you send a large amount, send a small test payment first. Wallet details 
 
  - Operating System: Android | iOS | macOS
  - Wallet Support: Seed Phrase | 24-Word Seed Phrase | Self-Custodial | Secure Key Storage
- - Pools: Transparent | Shielded (Pool Specification Not Disclosed)
- - Features: Private Payments | Shielded Transactions | Payment Requests | QR Code Payments | .zcash Names | Payment Notifications | Biometric Authentication
+ - Pools: Transparent | Ironwood
+ - Features: Private Payments | Shielded Transactions | Payment Requests | QR Code Payments | ZNS Names | Payment Notifications | Biometric Authentication
  - Stage: Beta
  - Source: Closed Source
 
@@ -792,7 +792,7 @@ Before you send a large amount, send a small test payment first. Wallet details 
 - Operating System: Linux (x86_64 | aarch64)
 - Wallet Support: Seed Phrase | Wallet Import | Viewing Keys | Cold Signing | Self-Custodial | Unified Address | 24-Word Seed Phrase
 - Pools: Transparent | Orchard | Ironwood
-- Features: Shielded Transactions | Offline Signing (PCZT) | Watch-Only Wallet | Multi Wallet | Pool Transfer (Sapling to Ironwood) | Batch Payouts | Deposit Webhooks | Bitcoin Core-style |JSON-RPC | Testnet Support | Voting | Post-Quantum Transparent Address (Bonsai)  
+- Features: Shielded Transactions | Offline Signing (PCZT) | Watch-Only Wallet | Multi Wallet | Pool Transfer | Batch Payouts | Deposit Webhooks | JSON-RPC | Testnet Support | Voting | Post-Quantum Transparent Address
 - NU8: Compatible
 - Source: Open Source
 
