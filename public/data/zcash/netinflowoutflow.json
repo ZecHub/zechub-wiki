@@ -1,668 +1,668 @@
 [
   {
     "Date": "2024-11-17",
-    "Net Sapling Flow": "70655.9",
-    "Net Orchard Flow": "297273.7",
+    "Net Sapling Flow": "6638.24876712",
+    "Net Orchard Flow": "119065.31554531",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-11-24",
-    "Net Sapling Flow": "42988.3",
-    "Net Orchard Flow": "-6249.9",
+    "Net Sapling Flow": "1678.37578742",
+    "Net Orchard Flow": "-33892.16223244",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-12-01",
-    "Net Sapling Flow": "-4982",
-    "Net Orchard Flow": "-15568",
+    "Net Sapling Flow": "-22017.44348123",
+    "Net Orchard Flow": "-18581.65223829",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-12-08",
-    "Net Sapling Flow": "11848",
-    "Net Orchard Flow": "-3828",
+    "Net Sapling Flow": "13381.42929152",
+    "Net Orchard Flow": "-6570.03091976",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-12-15",
-    "Net Sapling Flow": "835",
-    "Net Orchard Flow": "-18126",
+    "Net Sapling Flow": "9.98372728",
+    "Net Orchard Flow": "-19352.15291807",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-12-22",
-    "Net Sapling Flow": "-12170",
-    "Net Orchard Flow": "-63404",
+    "Net Sapling Flow": "-11855.21285687",
+    "Net Orchard Flow": "-65669.06548959",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2024-12-29",
-    "Net Sapling Flow": "36776",
-    "Net Orchard Flow": "-134778",
+    "Net Sapling Flow": "38001.91430394",
+    "Net Orchard Flow": "-132539.59060024",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-01-05",
-    "Net Sapling Flow": "5716",
-    "Net Orchard Flow": "-9908",
+    "Net Sapling Flow": "11599.48696072",
+    "Net Orchard Flow": "-17041.61217936",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-01-12",
-    "Net Sapling Flow": "3743",
-    "Net Orchard Flow": "-19902",
+    "Net Sapling Flow": "7742.88854275",
+    "Net Orchard Flow": "-22766.42418992",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-01-19",
-    "Net Sapling Flow": "14580",
-    "Net Orchard Flow": "-12705",
+    "Net Sapling Flow": "14494.32095779",
+    "Net Orchard Flow": "-11412.26244578",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-01-26",
-    "Net Sapling Flow": "4571",
-    "Net Orchard Flow": "-15231",
+    "Net Sapling Flow": "99729.50562737",
+    "Net Orchard Flow": "-15024.30662091",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-02-02",
-    "Net Sapling Flow": "5769",
-    "Net Orchard Flow": "-20276",
+    "Net Sapling Flow": "11421.84886155",
+    "Net Orchard Flow": "-27717.95222354",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-02-09",
-    "Net Sapling Flow": "-11413",
-    "Net Orchard Flow": "-7598",
+    "Net Sapling Flow": "-3824.53951705",
+    "Net Orchard Flow": "-4803.21415863",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-02-16",
-    "Net Sapling Flow": "-1760",
-    "Net Orchard Flow": "-13960",
+    "Net Sapling Flow": "191.2197417",
+    "Net Orchard Flow": "-13439.05366167",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-02-23",
-    "Net Sapling Flow": "3826",
-    "Net Orchard Flow": "-75977",
+    "Net Sapling Flow": "4694.35577233",
+    "Net Orchard Flow": "-74678.55069242",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-03-02",
-    "Net Sapling Flow": "-19634",
-    "Net Orchard Flow": "-84113",
+    "Net Sapling Flow": "-23741.36748904",
+    "Net Orchard Flow": "-64525.62333954",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-03-09",
-    "Net Sapling Flow": "-6164",
-    "Net Orchard Flow": "46",
+    "Net Sapling Flow": "-2304.64109931",
+    "Net Orchard Flow": "-17503.90908944",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-03-16",
-    "Net Sapling Flow": "1262",
-    "Net Orchard Flow": "-421597",
+    "Net Sapling Flow": "12406.31389151",
+    "Net Orchard Flow": "-429060.35366478",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-03-23",
-    "Net Sapling Flow": "-6071",
-    "Net Orchard Flow": "-34446",
+    "Net Sapling Flow": "-9591.42206286",
+    "Net Orchard Flow": "-35183.81455097",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-03-30",
-    "Net Sapling Flow": "-7954",
-    "Net Orchard Flow": "-142783",
+    "Net Sapling Flow": "-8400.53634718",
+    "Net Orchard Flow": "-140575.46385092",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-04-06",
-    "Net Sapling Flow": "25963",
-    "Net Orchard Flow": "-105184",
+    "Net Sapling Flow": "23290.57659667",
+    "Net Orchard Flow": "-95261.9959712",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-04-13",
-    "Net Sapling Flow": "14792",
-    "Net Orchard Flow": "-18201",
+    "Net Sapling Flow": "6932.21168353",
+    "Net Orchard Flow": "-16850.14687096",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-04-20",
-    "Net Sapling Flow": "8185",
-    "Net Orchard Flow": "-80741",
+    "Net Sapling Flow": "10198.97228161",
+    "Net Orchard Flow": "-11716.18300845",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-04-27",
-    "Net Sapling Flow": "-29",
-    "Net Orchard Flow": "-33056",
+    "Net Sapling Flow": "-733.41337952",
+    "Net Orchard Flow": "16514.77610377",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-05-04",
-    "Net Sapling Flow": "241",
-    "Net Orchard Flow": "-71742",
+    "Net Sapling Flow": "2861.77992656",
+    "Net Orchard Flow": "-29676.67128703",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-05-11",
-    "Net Sapling Flow": "4998",
-    "Net Orchard Flow": "-124196",
+    "Net Sapling Flow": "6673.6798646",
+    "Net Orchard Flow": "-133589.17877148",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-05-18",
-    "Net Sapling Flow": "-2775",
-    "Net Orchard Flow": "-42505",
+    "Net Sapling Flow": "-4580.44758535",
+    "Net Orchard Flow": "-44412.02857149",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-05-25",
-    "Net Sapling Flow": "5287",
-    "Net Orchard Flow": "-84936",
+    "Net Sapling Flow": "7022.27430312",
+    "Net Orchard Flow": "-85839.33849867",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-06-01",
-    "Net Sapling Flow": "434",
-    "Net Orchard Flow": "-108374",
+    "Net Sapling Flow": "-32.62303311",
+    "Net Orchard Flow": "-55285.62469702",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-06-08",
-    "Net Sapling Flow": "-3578",
-    "Net Orchard Flow": "-25135",
+    "Net Sapling Flow": "-788.87491358",
+    "Net Orchard Flow": "-25466.35784616",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-06-15",
-    "Net Sapling Flow": "-8778",
-    "Net Orchard Flow": "-2926",
+    "Net Sapling Flow": "-8469.76300046",
+    "Net Orchard Flow": "-10451.38178377",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-06-22",
-    "Net Sapling Flow": "-394",
-    "Net Orchard Flow": "15838",
+    "Net Sapling Flow": "-1849.7291731",
+    "Net Orchard Flow": "10057.17388441",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-06-29",
-    "Net Sapling Flow": "-4968",
-    "Net Orchard Flow": "-526",
+    "Net Sapling Flow": "4647.65449699",
+    "Net Orchard Flow": "-7307.98077107",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-07-06",
-    "Net Sapling Flow": "-11023",
-    "Net Orchard Flow": "3793",
+    "Net Sapling Flow": "-7547.1135297",
+    "Net Orchard Flow": "5837.99753279",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-07-13",
-    "Net Sapling Flow": "-3110",
-    "Net Orchard Flow": "-8858",
+    "Net Sapling Flow": "2111.81830603",
+    "Net Orchard Flow": "-13367.54257488",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-07-20",
-    "Net Sapling Flow": "-6528",
-    "Net Orchard Flow": "228.07",
+    "Net Sapling Flow": "-2682.20470564",
+    "Net Orchard Flow": "-1482.93199953",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-07-27",
-    "Net Sapling Flow": "-11035",
-    "Net Orchard Flow": "-10037",
+    "Net Sapling Flow": "-2790.31855858",
+    "Net Orchard Flow": "-10216.13024397",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-08-03",
-    "Net Sapling Flow": "-31129",
-    "Net Orchard Flow": "-4129",
+    "Net Sapling Flow": "-25165.39351783",
+    "Net Orchard Flow": "-5101.04901573",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-08-10",
-    "Net Sapling Flow": "-3846",
-    "Net Orchard Flow": "-215970",
+    "Net Sapling Flow": "1731.39312709",
+    "Net Orchard Flow": "-213556.86010565",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-08-17",
-    "Net Sapling Flow": "-4658",
-    "Net Orchard Flow": "-131808",
+    "Net Sapling Flow": "-3778.38806033",
+    "Net Orchard Flow": "-132219.81899791",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-08-24",
-    "Net Sapling Flow": "-90506",
-    "Net Orchard Flow": "-252518",
+    "Net Sapling Flow": "-29246.02042383",
+    "Net Orchard Flow": "-128433.64626257",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-08-31",
-    "Net Sapling Flow": "481",
-    "Net Orchard Flow": "-30961",
+    "Net Sapling Flow": "29211.64411559",
+    "Net Orchard Flow": "-45702.39541293",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-09-07",
-    "Net Sapling Flow": "17885",
-    "Net Orchard Flow": "-84787",
+    "Net Sapling Flow": "18955.82036925",
+    "Net Orchard Flow": "-86217.78226664",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-09-14",
-    "Net Sapling Flow": "2052",
-    "Net Orchard Flow": "-291",
+    "Net Sapling Flow": "1092.05072303",
+    "Net Orchard Flow": "668.66804795",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-09-21",
-    "Net Sapling Flow": "-3401",
-    "Net Orchard Flow": "8799",
+    "Net Sapling Flow": "-1556.37675747",
+    "Net Orchard Flow": "7224.14679125",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-09-28",
-    "Net Sapling Flow": "822",
-    "Net Orchard Flow": "-37502",
+    "Net Sapling Flow": "1437.11892566",
+    "Net Orchard Flow": "-38593.87167302",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-10-05",
-    "Net Sapling Flow": "45183",
-    "Net Orchard Flow": "-11770",
+    "Net Sapling Flow": "46953.58506542",
+    "Net Orchard Flow": "-19416.2436213",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-10-12",
-    "Net Sapling Flow": "20693",
-    "Net Orchard Flow": "-430639",
+    "Net Sapling Flow": "25763.417031",
+    "Net Orchard Flow": "-380446.23572144",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-10-19",
-    "Net Sapling Flow": "11897",
-    "Net Orchard Flow": "-435377",
+    "Net Sapling Flow": "12268.91320395",
+    "Net Orchard Flow": "-433730.02334782",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-10-26",
-    "Net Sapling Flow": "-2330",
-    "Net Orchard Flow": "-351223",
+    "Net Sapling Flow": "1047.15773059",
+    "Net Orchard Flow": "-349629.78476894",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-11-02",
-    "Net Sapling Flow": "15127",
-    "Net Orchard Flow": "-26438",
+    "Net Sapling Flow": "21377.34004504",
+    "Net Orchard Flow": "-18789.70645673",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-11-09",
-    "Net Sapling Flow": "29715",
-    "Net Orchard Flow": "50834",
+    "Net Sapling Flow": "38578.72455796",
+    "Net Orchard Flow": "45089.63067044",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-11-16",
-    "Net Sapling Flow": "53855",
-    "Net Orchard Flow": "-20192",
+    "Net Sapling Flow": "54197.77286782",
+    "Net Orchard Flow": "-20676.06379957",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-11-23",
-    "Net Sapling Flow": "420",
-    "Net Orchard Flow": "-89407",
+    "Net Sapling Flow": "6862.3729949",
+    "Net Orchard Flow": "-34761.60694277",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-11-30",
-    "Net Sapling Flow": "841",
-    "Net Orchard Flow": "26942",
+    "Net Sapling Flow": "890.06133661",
+    "Net Orchard Flow": "26987.84039804",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-12-07",
-    "Net Sapling Flow": "3909",
-    "Net Orchard Flow": "-9097",
+    "Net Sapling Flow": "4694.43879319",
+    "Net Orchard Flow": "-9835.5152174",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-12-14",
-    "Net Sapling Flow": "-24",
-    "Net Orchard Flow": "-11987",
+    "Net Sapling Flow": "1580.05902219",
+    "Net Orchard Flow": "-14247.12148141",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-12-21",
-    "Net Sapling Flow": "3560",
-    "Net Orchard Flow": "-7310",
+    "Net Sapling Flow": "3578.93673648",
+    "Net Orchard Flow": "-9364.4963528",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2025-12-28",
-    "Net Sapling Flow": "9596",
-    "Net Orchard Flow": "-232994",
+    "Net Sapling Flow": "9040.70868481",
+    "Net Orchard Flow": "-231547.56798593",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-01-03",
-    "Net Sapling Flow": "-705.52605926",
-    "Net Orchard Flow": "194981.09935078",
+    "Net Sapling Flow": "-405.06203639",
+    "Net Orchard Flow": "195248.06832585",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-01-10",
-    "Net Sapling Flow": "5393.66760561",
-    "Net Orchard Flow": "-21897.64655481",
+    "Net Sapling Flow": "4955.6308339",
+    "Net Orchard Flow": "-28987.97619713",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-01-17",
-    "Net Sapling Flow": "1370.93878379",
-    "Net Orchard Flow": "-52539.35739942",
+    "Net Sapling Flow": "1982.49762909",
+    "Net Orchard Flow": "-54268.71395093",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-01-24",
-    "Net Sapling Flow": "1175.26407868",
-    "Net Orchard Flow": "-58411.86433839",
+    "Net Sapling Flow": "1147.65728854",
+    "Net Orchard Flow": "-45602.99902455",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-01-31",
-    "Net Sapling Flow": "728.40155985",
-    "Net Orchard Flow": "-58080.91295305",
+    "Net Sapling Flow": "787.6519921",
+    "Net Orchard Flow": "-64981.38873642",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-02-07",
-    "Net Sapling Flow": "-3145.34755225",
-    "Net Orchard Flow": "24616.86696508",
+    "Net Sapling Flow": "-3275.21270232",
+    "Net Orchard Flow": "20374.31508706",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-02-14",
-    "Net Sapling Flow": "2782.95187143",
-    "Net Orchard Flow": "-22511.68516262",
+    "Net Sapling Flow": "2648.40567376",
+    "Net Orchard Flow": "-21650.58659797",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-02-22",
-    "Net Sapling Flow": "-1826.39908778",
-    "Net Orchard Flow": "-392.35012443",
+    "Net Sapling Flow": "-587.33899269",
+    "Net Orchard Flow": "11978.21871009",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-02-28",
-    "Net Sapling Flow": "553.43992377",
-    "Net Orchard Flow": "-11620.31968458",
+    "Net Sapling Flow": "-621.80972339",
+    "Net Orchard Flow": "-9376.98505168",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-03-07",
-    "Net Sapling Flow": "2590.45347454",
-    "Net Orchard Flow": "1220.58498752",
+    "Net Sapling Flow": "3633.69772744",
+    "Net Orchard Flow": "546.19195274",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-03-14",
-    "Net Sapling Flow": "3968.27889744",
-    "Net Orchard Flow": "-53110.39386983",
+    "Net Sapling Flow": "3908.00424632",
+    "Net Orchard Flow": "-53504.08974965",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-03-21",
-    "Net Sapling Flow": "-4240.12225529",
-    "Net Orchard Flow": "-42473.28081634",
+    "Net Sapling Flow": "-4102.92778993",
+    "Net Orchard Flow": "-59852.17717876",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-03-28",
-    "Net Sapling Flow": "1600.98301785",
-    "Net Orchard Flow": "2736.79834826",
+    "Net Sapling Flow": "1551.82125228",
+    "Net Orchard Flow": "3895.12632103",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-04-04",
-    "Net Sapling Flow": "2867.89471825",
-    "Net Orchard Flow": "-24644.83686593",
+    "Net Sapling Flow": "2895.69369559",
+    "Net Orchard Flow": "-23623.75441707",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-04-11",
-    "Net Sapling Flow": "3155.66912501",
-    "Net Orchard Flow": "-6143.94362494",
+    "Net Sapling Flow": "2753.525841",
+    "Net Orchard Flow": "-9750.7448997",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-04-18",
-    "Net Sapling Flow": "9960.66194857",
-    "Net Orchard Flow": "-4689.23328047",
+    "Net Sapling Flow": "10172.52510671",
+    "Net Orchard Flow": "-4371.61926583",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-04-25",
-    "Net Sapling Flow": "502.9325775",
-    "Net Orchard Flow": "-6353.81675986",
+    "Net Sapling Flow": "536.35169382",
+    "Net Orchard Flow": "-911.13374243",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-05-02",
-    "Net Sapling Flow": "-646.12557833",
-    "Net Orchard Flow": "-7169.29293708",
+    "Net Sapling Flow": "-412.14387696",
+    "Net Orchard Flow": "-6174.26443786",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-05-09",
-    "Net Sapling Flow": "-793.98523883",
-    "Net Orchard Flow": "4427.5895893",
+    "Net Sapling Flow": "-489.96245372",
+    "Net Orchard Flow": "31072.13552741",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-05-16",
-    "Net Sapling Flow": "3215.16585845",
-    "Net Orchard Flow": "-8339.7817083",
+    "Net Sapling Flow": "2511.62151009",
+    "Net Orchard Flow": "-11516.67609642",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-05-23",
-    "Net Sapling Flow": "3713.05060468",
-    "Net Orchard Flow": "531.10003091",
+    "Net Sapling Flow": "3819.66267375",
+    "Net Orchard Flow": "243.90693929",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-05-30",
-    "Net Sapling Flow": "1367.72790517",
-    "Net Orchard Flow": "30227.20210701",
+    "Net Sapling Flow": "1301.82404833",
+    "Net Orchard Flow": "37993.82719068",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-06-09",
-    "Net Sapling Flow": "5896.65586374",
-    "Net Orchard Flow": "290530.38342175",
+    "Net Sapling Flow": "7449.26301177",
+    "Net Orchard Flow": "260849.30421456",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-06-13",
-    "Net Sapling Flow": "-44861.63338507",
-    "Net Orchard Flow": "521877.40761272",
+    "Net Sapling Flow": "-19981.89372593",
+    "Net Orchard Flow": "495199.08525679",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-06-20",
-    "Net Sapling Flow": "-16262.50904278",
-    "Net Orchard Flow": "36026.71700432",
+    "Net Sapling Flow": "-20099.54282968",
+    "Net Orchard Flow": "38520.04391823",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-06-27",
-    "Net Sapling Flow": "2593.6426722",
-    "Net Orchard Flow": "-76754.52175714",
+    "Net Sapling Flow": "3673.84247139",
+    "Net Orchard Flow": "-77262.64366203",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-07-04",
-    "Net Sapling Flow": "650.53890927",
-    "Net Orchard Flow": "11249.68314369",
+    "Net Sapling Flow": "475.39874991",
+    "Net Orchard Flow": "13679.68858453",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-07-11",
-    "Net Sapling Flow": "27213.45965263",
-    "Net Orchard Flow": "1182.39267551",
+    "Net Sapling Flow": "27205.18568541",
+    "Net Orchard Flow": "-2647.5269397",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-07-18",
-    "Net Sapling Flow": "2857.6418467",
-    "Net Orchard Flow": "-4069.91073589",
+    "Net Sapling Flow": "3015.81871445",
+    "Net Orchard Flow": "2577.48112958",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-07-25",
-    "Net Sapling Flow": "-1328.03799152",
-    "Net Orchard Flow": "972.87354899",
+    "Net Sapling Flow": "1326.26796536",
+    "Net Orchard Flow": "-4403.91415175",
     "Net Ironwood Flow": "0"
   },
   {
     "Date": "2026-08-01",
-    "Net Sapling Flow": "50682.31009585",
-    "Net Orchard Flow": "773574.79709191",
-    "Net Ironwood Flow": "-762841.36430686"
+    "Net Sapling Flow": "48042.71860729",
+    "Net Orchard Flow": "674219.09316145",
+    "Net Ironwood Flow": "-654753.4041631"
   },
   {
     "Date": "2026-08-08",
-    "Net Sapling Flow": "490.22316832",
-    "Net Orchard Flow": "1221280.01045179",
-    "Net Ironwood Flow": "-1264217.79878009"
+    "Net Sapling Flow": "30.56208084",
+    "Net Orchard Flow": "1074501.05789537",
+    "Net Ironwood Flow": "-1115290.68217145"
   },
   {
     "Date": "2026-08-16",
-    "Net Sapling Flow": "9233.46622439",
-    "Net Orchard Flow": "854849.1925751",
-    "Net Ironwood Flow": "-887849.11413808"
+    "Net Sapling Flow": "11448.13942363",
+    "Net Orchard Flow": "1154017.60079",
+    "Net Ironwood Flow": "-1195242.61182956"
   },
   {
     "Date": "2026-08-23",
-    "Net Sapling Flow": "3158.2688397",
-    "Net Orchard Flow": "302517.07235253",
-    "Net Ironwood Flow": "-599298.86548052"
+    "Net Sapling Flow": "998.44363013",
+    "Net Orchard Flow": "304744.07108225",
+    "Net Ironwood Flow": "-448391.14703136"
   },
   {
     "Date": "2026-08-30",
-    "Net Sapling Flow": "2677.74843189",
-    "Net Orchard Flow": "59188.0278762",
-    "Net Ironwood Flow": "-236837.01748349"
+    "Net Sapling Flow": "3851.83953362",
+    "Net Orchard Flow": "86848.18362814",
+    "Net Ironwood Flow": "-410582.51011228"
   },
   {
     "Date": "2026-09-05",
-    "Net Sapling Flow": "4038.08044486",
-    "Net Orchard Flow": "23900.2040702",
-    "Net Ironwood Flow": "-44572.10664883"
+    "Net Sapling Flow": "3672.98810842",
+    "Net Orchard Flow": "19221.16918759",
+    "Net Ironwood Flow": "-38645.23823518"
   },
   {
     "Date": "2026-09-13",
-    "Net Sapling Flow": "9284.00709968",
-    "Net Orchard Flow": "28660.02433335",
-    "Net Ironwood Flow": "-69339.96126178"
+    "Net Sapling Flow": "9611.0982079",
+    "Net Orchard Flow": "38180.04265221",
+    "Net Ironwood Flow": "-79206.77205531"
   },
   {
     "Date": "2026-09-20",
-    "Net Sapling Flow": "7268.32728393",
-    "Net Orchard Flow": "7560.25062696",
-    "Net Ironwood Flow": "-30377.6899609"
+    "Net Sapling Flow": "4259.2549353",
+    "Net Orchard Flow": "7365.89068633",
+    "Net Ironwood Flow": "-29517.23099524"
   },
   {
     "Date": "2026-09-27",
-    "Net Sapling Flow": "1949.04934741",
-    "Net Orchard Flow": "29732.15394861",
-    "Net Ironwood Flow": "-14880.27970203"
+    "Net Sapling Flow": "4970.80325546",
+    "Net Orchard Flow": "28659.91106606",
+    "Net Ironwood Flow": "-15500.62643789"
   },
   {
     "Date": "2026-10-04",
-    "Net Sapling Flow": "25296.41378058",
-    "Net Orchard Flow": "2981.04454607",
-    "Net Ironwood Flow": "-70979.71333514"
+    "Net Sapling Flow": "25387.77439546",
+    "Net Orchard Flow": "4241.12437497",
+    "Net Ironwood Flow": "-68805.78852139"
   },
   {
     "Date": "2026-10-11",
-    "Net Sapling Flow": "712.93221627",
-    "Net Orchard Flow": "15438.92805075",
-    "Net Ironwood Flow": "-46555.36285051"
+    "Net Sapling Flow": "921.13410275",
+    "Net Orchard Flow": "15506.47737069",
+    "Net Ironwood Flow": "-46983.06188201"
   },
   {
     "Date": "2026-10-18",
-    "Net Sapling Flow": "1883.47022851",
-    "Net Orchard Flow": "11601.63916899",
-    "Net Ironwood Flow": "-11751.94253535"
+    "Net Sapling Flow": "1602.6614521",
+    "Net Orchard Flow": "11600.25950881",
+    "Net Ironwood Flow": "-9166.89110241"
   },
   {
     "Date": "2026-10-25",
-    "Net Sapling Flow": "54237.91099328",
-    "Net Orchard Flow": "4386.44200844",
-    "Net Ironwood Flow": "-61456.68019256"
+    "Net Sapling Flow": "54349.84794468",
+    "Net Orchard Flow": "4389.72081068",
+    "Net Ironwood Flow": "-63855.50970649"
   },
   {
     "Date": "2026-11-01",
-    "Net Sapling Flow": "-8695.23210438",
-    "Net Orchard Flow": "3003.04106483",
-    "Net Ironwood Flow": "-7521.75542713"
+    "Net Sapling Flow": "206.89310384",
+    "Net Orchard Flow": "2828.46697021",
+    "Net Ironwood Flow": "-3224.82758128"
   },
   {
     "Date": "2026-11-08",
-    "Net Sapling Flow": "1444.94450257",
-    "Net Orchard Flow": "397.72509354",
-    "Net Ironwood Flow": "-8010.01579028"
+    "Net Sapling Flow": "-1501.32266788",
+    "Net Orchard Flow": "19795.42927332",
+    "Net Ironwood Flow": "-44771.06981507"
   },
   {
     "Date": "2026-11-14",
-    "Net Sapling Flow": "3351.42735523",
-    "Net Orchard Flow": "2911.96988397",
-    "Net Ironwood Flow": "2076.72789615"
+    "Net Sapling Flow": "2483.14140778",
+    "Net Orchard Flow": "2256.17759613",
+    "Net Ironwood Flow": "46841.83674727"
   },
   {
     "Date": "2026-11-21",
-    "Net Sapling Flow": "364.86471305",
-    "Net Orchard Flow": "821.61560767",
-    "Net Ironwood Flow": "43302.85475182"
+    "Net Sapling Flow": "1025.30254395",
+    "Net Orchard Flow": "1444.05793562",
+    "Net Ironwood Flow": "-1154.4108276"
   },
   {
     "Date": "2026-11-28",
-    "Net Sapling Flow": "112202.34908554",
-    "Net Orchard Flow": "515.62942702",
-    "Net Ironwood Flow": "-58074.9023934"
+    "Net Sapling Flow": "111231.2810445",
+    "Net Orchard Flow": "537.84172252",
+    "Net Ironwood Flow": "-56568.56957602"
   },
   {
     "Date": "2026-12-05",
-    "Net Sapling Flow": "49063.02594581",
-    "Net Orchard Flow": "7650.07743054",
-    "Net Ironwood Flow": "-105422.96801602"
+    "Net Sapling Flow": "50101.8212183",
+    "Net Orchard Flow": "6739.82521247",
+    "Net Ironwood Flow": "-35554.21489335"
   },
   {
     "Date": "2026-12-12",
-    "Net Sapling Flow": "144.49600949",
-    "Net Orchard Flow": "47430.31342863",
-    "Net Ironwood Flow": "-48100.21270631"
+    "Net Sapling Flow": "767.71757974",
+    "Net Orchard Flow": "47874.81592129",
+    "Net Ironwood Flow": "-120380.53835469"
   },
   {
     "Date": "2026-12-20",
-    "Net Sapling Flow": "8773.51363498",
-    "Net Orchard Flow": "19414.60237319",
-    "Net Ironwood Flow": "-11144.93959055"
+    "Net Sapling Flow": "8192.08008006",
+    "Net Orchard Flow": "29671.41889247",
+    "Net Ironwood Flow": "-19954.98671859"
   },
   {
     "Date": "2026-12-27",
-    "Net Sapling Flow": "5965.86583645",
-    "Net Orchard Flow": "4711.95933534",
-    "Net Ironwood Flow": "-10451.13809641"
+    "Net Sapling Flow": "5706.14037543",
+    "Net Orchard Flow": "4948.92438005",
+    "Net Ironwood Flow": "-8214.58998201"
   }
 ]
