@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
 import { Coins, Cpu, Shield } from "lucide-react";
+import { BLOCK_SUBSIDY_ZEC, SUBSIDY_SPLIT } from "../blockSubsidy";
 
 export const Miners = () => {
   const distribution = [
-    { label: "Miners", percentage: 80, color: "bg-primary" },
+    { label: "Miners", percentage: SUBSIDY_SPLIT.miners, color: "bg-primary" },
     {
-      label: "Zcash Community Grants Committee (ZCG)",
-      percentage: 8,
+      label: "Future Dev and Legal Defense Fund Lockbox",
+      percentage: SUBSIDY_SPLIT.futureDevLockbox,
       color: "bg-pool-sapling",
     },
     {
-      label: "Lockbox",
-      percentage: 12,
+      label: "Deferred Dev Fund Lockbox",
+      percentage: SUBSIDY_SPLIT.deferredLockbox,
       color: "bg-pool-orchard",
     },
   ];
@@ -60,7 +61,7 @@ export const Miners = () => {
       >
         <h3 className="font-bold text-foreground mb-4 flex items-center gap-2">
           <Coins className="w-5 h-5 text-primary" />
-          Block Reward Distribution (Current: 1.5625 ZEC)
+          Block Reward Distribution (Current: {BLOCK_SUBSIDY_ZEC} ZEC)
         </h3>
 
         <div className="space-y-4">
