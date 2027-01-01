@@ -16,7 +16,7 @@ export default function WelcomePage() {
   const router = useRouter();
   const [mounted, setMounted] = useState(true);
   const [isDark, setIsDark] = useState(false);
-  const [particles] = useState<
+  const [particles, setParticles] = useState<
     {
       x: number;
       y: number;
@@ -53,9 +53,27 @@ export default function WelcomePage() {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
 
-    // particles initialized once — see useState above
+    // Random positions, so they are created after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setParticles(
+      Array.from({ length: 18 }, () => ({
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 3 + 1,
+        opacity: Math.random() * 0.35 + 0.08,
+        duration: Math.random() * 6 + 4,
+      })),
+    );
 
-    // rising particles initialized in useState
+    // ── 3. Rising particles from bottom ──────────────────────────────────
+    setRisingParticles(
+      Array.from({ length: 18 }, () => ({
+        x: Math.random() * 100,
+        size: Math.random() * 3 + 1,
+        duration: Math.random() * 8 + 6,
+        delay: Math.random() * 8,
+      })),
+    );
 
     return () => {
       observer.disconnect();

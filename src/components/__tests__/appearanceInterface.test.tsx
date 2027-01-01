@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ColorThemePicker from "@/components/ColorThemePicker";
+import { ThemeProvider } from "next-themes";
+import ColorThemePicker, { COLOR_THEME_KEY } from "@/components/ColorThemePicker";
 import { INTERFACE_KEY, applyInterface } from "@/lib/interfaces";
 
 describe("Appearance menu: Interface section", () => {
@@ -109,5 +110,48 @@ describe("Appearance menu: Interface section", () => {
       expect(classic).toHaveAttribute("aria-pressed", "true");
       expect(desktop).toHaveAttribute("aria-pressed", "false");
     });
+  });
+});
+
+describe("Appearance menu: saved choices", () => {
+  const user = userEvent.setup();
+
+  beforeEach(() => {
+    localStorage.clear();
+    // next-themes reads the system preference; jsdom has no matchMedia.
+    window.matchMedia = jest.fn().mockImplementation(() => ({
+      matches: false,
+      addListener: () => {},
+      removeListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+  });
+
+  afterEach(() => {
+    delete (window as { matchMedia?: unknown }).matchMedia;
+  });
+
+  it("shows the saved colour theme as selected", async () => {
+    localStorage.setItem(COLOR_THEME_KEY, "ocean");
+    render(<ColorThemePicker withMode />);
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    expect(screen.getByRole("button", { name: /^Ocean/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /^Default/ })).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("shows the active mode as selected and follows a change", async () => {
+    render(
+      <ThemeProvider attribute="class" defaultTheme="dark">
+        <ColorThemePicker withMode />
+      </ThemeProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    const light = screen.getByRole("button", { name: "Light" });
+    const dark = screen.getByRole("button", { name: "Dark" });
+    expect(dark).toHaveAttribute("aria-pressed", "true");
+    expect(light).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(light);
+    expect(light).toHaveAttribute("aria-pressed", "true");
+    expect(dark).toHaveAttribute("aria-pressed", "false");
   });
 });
