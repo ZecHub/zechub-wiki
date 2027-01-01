@@ -94,7 +94,7 @@ const GROUPS: Array<{ title: string; orgs: Org[] }> = [
     orgs: [
       [
         "Zcash Community Grants",
-        "Funds independent contributors and community projects from a portion of the block reward, spreading work across many teams beyond the core organizations",
+        "Funds independent contributors and community projects from its existing treasury (its 8% share of the block reward ended at NU8), spreading work across many teams beyond the core organizations",
         "Zcash Community Grants",
         "/zcash-organizations/zcash-community-grants",
       ],

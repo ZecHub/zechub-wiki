@@ -20,7 +20,7 @@ NU6.1 is a Zcash [network upgrade](../start-here/network-upgrades), defined in [
 | **Consensus branch id** | 4dec4df0 |
 | **Funding model** | [ZIP 1016](https://zips.z.cash/zip-1016): 8% of the block reward to Zcash Community Grants, 12% to a fund that coin holders control |
 | **Lockbox** | One-time disbursement of its balance, 78,750 ZEC, in the activation block ([ZIP 271](https://zips.z.cash/zip-0271)) |
-| **Duration** | Until the third halving, block 4,406,400 on current block spacing |
+| **Duration** | Until the third halving, now block 6,132,390 after NU7 shortened block times. The 8% part ended early, at [NU8](/zcash-tech/nu8) |
 | **Smaller fixes** | Orchard unshielding in RPC methods; zcashd wallet builds version 5 transactions by default |
 | **Endorsed by** | Electric Coin Company and Zcash Foundation |
 
@@ -43,7 +43,7 @@ NU6.1 splits each block reward into three parts.
 2. 8 percent goes to Zcash Community Grants (ZCG), which funds work by and for the community.
 3. 12 percent goes to a new fund that coin holders control, seeded by the Deferred Dev Fund Lockbox.
 
-The rules of this model are defined in [ZIP 1016](https://zips.z.cash/zip-1016), and they stay in place until the third Zcash halving, which gives the community time to see how it works before making it permanent or changing it. That halving is at block 4,406,400 on current block spacing; the shorter 25-second blocks introduced by NU7 (ZIP 218, active since November 6, 2026) move that height, as ZIP 214 Revision 3 specifies.
+The rules of this model are defined in [ZIP 1016](https://zips.z.cash/zip-1016), and they stay in place until the third Zcash halving, which gives the community time to see how it works before making it permanent or changing it. That halving was planned for block 4,406,400. The shorter 25-second blocks introduced by NU7 (ZIP 218, active since November 6, 2026) moved it to block 6,132,390.
 
 ## Who controls the coin-holder fund
 
@@ -87,7 +87,7 @@ NU6.1 is one step in a longer story about how Zcash pays for its own development
 
 ## Where funding stands today
 
-The model is still being debated. In October 2026 a draft ZIP proposed redirecting the 8% Zcash Community Grants stream to the Network Sustainability Mechanism (ZIP 237). As of October 27, 2026 it was under discussion and no decision had been made ([Unchained](https://unchainedcrypto.com/zcash-developers-split-over-where-grants-programs-8-block-share-should-go/)).
+[NU8](/zcash-tech/nu8) changed the 8% part on December 17, 2026, at block 3,685,000. The Zcash Community Grants stream ended, and the same 8% now goes to the Future Dev and Legal Defense Fund Lockbox until the third halving ([ZIP 1018](https://zips.z.cash/zip-1018)). No rule for spending from that lockbox exists yet. The 12% stream did not change. This followed a debate that began in October 2026 ([Unchained](https://unchainedcrypto.com/zcash-developers-split-over-where-grants-programs-8-block-share-should-go/)).
 
 ## Glossary
 
