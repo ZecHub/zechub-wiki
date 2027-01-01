@@ -95,7 +95,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -117,7 +117,7 @@
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "tailwindcss-animate": "^1.0.7",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "6.0.3"
   },
   "resolutions": {
