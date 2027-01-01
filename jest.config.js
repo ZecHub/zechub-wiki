@@ -44,7 +44,7 @@ const customJestConfig = {
 module.exports = async () => {
   const config = await createJestConfig(customJestConfig)();
   config.transformIgnorePatterns = [
-    "/node_modules/(?!(@noble/hashes)/)",
+    "/node_modules/(?!(@noble/hashes|parse5|entities)/)",
     "^.+\\.module\\.(css|sass|scss)$",
   ];
   return config;
