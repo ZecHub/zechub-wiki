@@ -93,6 +93,22 @@ test("back and forward walk through the tools", async ({ page }) => {
   await expect(heading(page)).toHaveText("Payment Request Builder");
 });
 
+test("the address decoder works again after another tool was open", async ({ page }) => {
+  test.setTimeout(60_000);
+  const address =
+    "zu1vwlpny68nkeeltp20e6sxyhkh34uf30yctn4pk4jmucqaw9tj4j4c05czhk9hs3y8jw907az65uedwvh7u2vsyns2st8rukef5zmmx36";
+  const input = page.getByPlaceholder(/^Paste any Zcash address/);
+
+  await page.goto(`${BASE}/tools?tool=address-decoder`);
+  await input.fill(address);
+  await expect(page.getByText("Full Address")).toBeVisible();
+
+  await clickTab(page, "Block Time", "block-time");
+  await clickTab(page, "Address Decoder", "address-decoder");
+  await input.fill(address);
+  await expect(page.getByText("Full Address")).toBeVisible();
+});
+
 test("the fee calculator can be linked to and prices a payment", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=fee-calculator`);
   await expect(heading(page)).toHaveText("Fee Calculator");
