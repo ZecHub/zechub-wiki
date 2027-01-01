@@ -6,7 +6,7 @@
 const FIXES: Array<[string, string]> = [
   [
     "The Founder reward represents 20 percent of the total block reward and it is deducted from every block's value and transparently distributed to drive protocol development and growth.",
-    "The original 20 percent share of every block reward that went to the founders, ECC and the Zcash Foundation. It ended at the first halving in November 2020 and was replaced by the Dev Fund, which today is the Zcash Community Grants share and the Deferred Dev Fund Lockbox (see NU6).",
+    "The original 20 percent share of every block reward that went to the founders, ECC and the Zcash Foundation. It ended at the first halving in November 2020 and was replaced by the Dev Fund, which since NU8 (December 2026) is 8 percent to the Future Dev and Legal Defense Fund Lockbox and 12 percent to the Coinholder-Controlled Fund. See [NU8](/zcash-tech/nu8).",
   ],
   [
     "Transactions expire after approximately 25 minutes (20 blocks) if unconfirmed; funds return automatically.",

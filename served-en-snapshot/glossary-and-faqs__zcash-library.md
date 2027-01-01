@@ -62,7 +62,7 @@ A comprehensive glossary of key terms, concepts, and resources related to Zcash.
 |------|-----------|
 | Fiat-Shamir | A technique for taking an interactive proof of knowledge and creating a digital signature based on it. This way, some fact (e.g. knowledge of a secret) can be publicly proven without revealing underlying information. |
 | Formal Verification | Proving mathematically that a system behaves exactly as specified, rather than relying on testing alone. The Ironwood Action circuit was verified this way by contributors from zkSecurity and ZODL using the Lean theorem prover, to demonstrate the absence of soundness bugs. |
-| Founders Reward | The original 20 percent share of every block reward that went to the founders, ECC and the Zcash Foundation. It ended at the first halving in November 2020 and was replaced by the Dev Fund, which today is the Zcash Community Grants share and the Deferred Dev Fund Lockbox (see NU6). |
+| Founders Reward | The original 20 percent share of every block reward that went to the founders, ECC and the Zcash Foundation. It ended at the first halving in November 2020 and was replaced by the Dev Fund, which since NU8 (December 2026) is 8 percent to the Future Dev and Legal Defense Fund Lockbox and 12 percent to the Coinholder-Controlled Fund. See [NU8](/zcash-tech/nu8). |
 | Free2Z | A tool for anonymous content and private donations powered by Zcash. [Free2Z](https://free2z.com) |
 | FROST | Flexible Round-Optimized Schnorr Threshold signature scheme. [Research Paper](https://eprint.iacr.org/2020/852) |
 
