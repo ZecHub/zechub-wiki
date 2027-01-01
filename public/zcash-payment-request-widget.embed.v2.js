@@ -330,10 +330,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     if (isDisabled) {
       btn.classList.add("zwg-disabled");
+      btn.disabled = true;
       btn.style.opacity = "0.5";
       btn.style.pointerEvents = "none";
 
-      return;
+      return {
+        open() {},
+        close() {},
+        destroy() {
+          btn.remove();
+        },
+      };
     }
 
     // Create modal overlay (hidden initially)
@@ -576,7 +583,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             body: JSON.stringify({ uri }),
           });
 
-          const { shortUrl } = await res.json();
+          if (res.ok === false) {
+            throw new Error(
+              `[Zcash-Payment-URI-Widget] Shorten failed with HTTP ${res.status}`,
+            );
+          }
+
+          const data = await res.json();
+          const shortUrl =
+            data && typeof data.shortUrl === "string" && data.shortUrl.trim()
+              ? data.shortUrl
+              : "";
+
+          if (!shortUrl) {
+            throw new Error(
+              "[Zcash-Payment-URI-Widget] Shorten response missing shortUrl",
+            );
+          }
+
           shortBtn.replaceChildren(svg(ic.ok), document.createTextNode(" Done"));
 
           const shortInput = el("input", "zwg-fld-inp");
