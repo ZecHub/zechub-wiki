@@ -96,6 +96,68 @@ describe("newsletter QR downloads", () => {
     expect(request.memo).toBe("e0 f0 | UNSUBSCRIBE | Address: u-synthetic-unsubscribe");
   });
 
+  // The memo a wallet would receive if the reader paid the QR on screen.
+  function memoOnScreen(container: HTMLElement) {
+    const open = jest.spyOn(window, "open").mockImplementation(() => null);
+    fireEvent.click(container.querySelector("canvas")!.parentElement!);
+    return parseZip321Uri(open.mock.calls.at(-1)![0] as string)[0].memo;
+  }
+
+  it("drops the subscription QR when the address changes", () => {
+    const { container } = render(<NewsLetter />);
+    subscribe();
+    fireEvent.change(screen.getByPlaceholderText("Enter your Zcash Unified Address"), {
+      target: { value: "u-synthetic-corrected" },
+    });
+
+    expect(container.querySelector("canvas")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Download QR Code" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+    expect(memoOnScreen(container))
+      .toBe("e0 f0 | Subscription: Ecosystem News | Address: u-synthetic-corrected");
+  });
+
+  it("drops the subscription QR when the topic changes", () => {
+    const { container } = render(<NewsLetter />);
+    subscribe();
+    fireEvent.click(screen.getByRole("button", { name: /Network Stats/ }));
+
+    expect(container.querySelector("canvas")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+    expect(memoOnScreen(container))
+      .toBe("e0 f0 | Subscription: Network Stats | Address: u-synthetic-subscription");
+  });
+
+  it("drops the unsubscribe QR when its address changes", () => {
+    const { container } = render(<NewsLetter />);
+    unsubscribe();
+    fireEvent.change(screen.getByPlaceholderText("Enter your Unified Address to unsubscribe"), {
+      target: { value: "u-synthetic-corrected" },
+    });
+
+    expect(container.querySelector("canvas")).toBeNull();
+  });
+
+  it("keeps the QR when the choice it was built from is unchanged", () => {
+    const { container } = render(<NewsLetter />);
+    subscribe();
+    fireEvent.click(screen.getByRole("button", { name: /Ecosystem News/ }));
+    fireEvent.change(screen.getByPlaceholderText("Enter your Zcash Unified Address"), {
+      target: { value: "u-synthetic-subscription " },
+    });
+    // Editing the unsubscribe form must not touch the subscription QR.
+    fireEvent.click(screen.getByRole("button", { name: "Unsubscribe" }));
+    fireEvent.change(screen.getByPlaceholderText("Enter your Unified Address to unsubscribe"), {
+      target: { value: "u-synthetic-other" },
+    });
+
+    expect(container.querySelectorAll("canvas")).toHaveLength(1);
+    expect(memoOnScreen(container))
+      .toBe("e0 f0 | Subscription: Ecosystem News | Address: u-synthetic-subscription");
+  });
+
   it("exports each matching QR when both are visible and another canvas exists", () => {
     const { container } = render(<><canvas data-testid="unrelated" /><NewsLetter /></>);
     subscribe();
