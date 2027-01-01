@@ -8124,7 +8124,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "rejected",
+          "status": "closed",
           "votes": {
             "yes": "3",
             "no": "5",
@@ -8339,7 +8339,7 @@
           },
           "total_power": "24",
           "msgs": [],
-          "status": "rejected",
+          "status": "closed",
           "votes": {
             "yes": "1",
             "no": "8",

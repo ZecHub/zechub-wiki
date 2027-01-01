@@ -6130,5 +6130,33 @@
     "orchard": 32,
     "ironwood": 3141,
     "timestamp": "12/28/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 24,
+    "orchard": 72,
+    "ironwood": 4331,
+    "timestamp": "12/30/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 41,
+    "orchard": 42,
+    "ironwood": 4792,
+    "timestamp": "12/30/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 47,
+    "orchard": 52,
+    "ironwood": 4589,
+    "timestamp": "12/31/2026"
+  },
+  {
+    "sprout": 0,
+    "sapling": 56,
+    "orchard": 64,
+    "ironwood": 3998,
+    "timestamp": "12/31/2026"
   }
 ]
