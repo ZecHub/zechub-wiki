@@ -13,12 +13,21 @@ export const Tabs = ({
   value?: string;
   onValueChange?: (value: string) => void;
 }) => {
-  const [activeTab, setActiveTab] = useState(defaultValue || value || "");
+  const [uncontrolledTab, setUncontrolledTab] = useState(
+    defaultValue || value || ""
+  );
+  const isControlled = value !== undefined && onValueChange !== undefined;
+  const activeTab = isControlled ? value : uncontrolledTab;
 
-  const handleTabChange = useCallback((newValue: string) => {
-    setActiveTab(newValue);
-    onValueChange?.(newValue);
-  }, [onValueChange]);
+  const handleTabChange = useCallback(
+    (newValue: string) => {
+      if (!isControlled) {
+        setUncontrolledTab(newValue);
+      }
+      onValueChange?.(newValue);
+    },
+    [isControlled, onValueChange]
+  );
 
   const tabContent = useMemo(() => {
     return children({ activeTab, setActiveTab: handleTabChange });
