@@ -8,11 +8,8 @@ export type NavShortcut = {
   external?: boolean;
 };
 
-// The four quick shortcuts (Dashboard, Visualizer, Builders, Bounties) share one
-// glyph set everywhere: the mobile drawer tiles and the desktop top-bar IconTabs
-// both draw from NAV_SHORTCUTS, so the icons cannot drift apart again.
-// Glyphs are the lucide paths used by the mobile drawer tiles (LayoutDashboard,
-// Share2, Code, Trophy) inlined as SVG so the desktop bar needs no extra imports.
+// The quick shortcuts share one glyph set everywhere: the mobile drawer tiles
+// and the desktop top-bar IconTabs both draw from NAV_SHORTCUTS.
 export const NAV_SHORTCUTS: NavShortcut[] = [
   {
     href: "/dashboard",
@@ -47,6 +44,17 @@ export const NAV_SHORTCUTS: NavShortcut[] = [
         <path d="m8 7-5 5 5 5" />
         <path d="m16 7 5 5-5 5" />
         <path d="M13.5 5l-3 14" />
+      </svg>
+    ),
+  },
+  {
+    href: "/visual-identity",
+    label: "Visual Identity",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 3h12l4 6-10 13L2 9z" />
+        <path d="M11 3 8 9l4 13 4-13-3-6" />
+        <path d="M2 9h20" />
       </svg>
     ),
   },
