@@ -10,12 +10,12 @@
     {
       "title": "ZK Rollup: Ethereum Scalability with ZKPs - Alex Gluchowski",
       "video_id": "QyM9qdFKsEA",
-      "views": 3714
+      "views": 3715
     },
     {
       "title": "Post-Quantum Zcash with Daira-Emma Hopwood - ZconVI #zcash",
       "video_id": "T2B5f297d-Y",
-      "views": 2531
+      "views": 2535
     },
     {
       "title": "Coda Protocol: Using ZK-SNARKs for a Constant-Size Blockchain at Zcon0 (2018) by Izaak Meckler",
@@ -35,7 +35,7 @@
     {
       "title": "From Zerocoin To Zcash at Zcon0 (2018) by Matthew Green",
       "video_id": "sDeDNDh-1ko",
-      "views": 1646
+      "views": 1648
     },
     {
       "title": "Zcash Scalability with Sean Bowe - ZconVI #zcash",
@@ -50,12 +50,12 @@
     {
       "title": "Zcash Sustainability and Resilience by Zooko Wilcox: Zcon4",
       "video_id": "Cy0rwBhlv10",
-      "views": 1540
+      "views": 1541
     },
     {
       "title": "Explaining the Security of Zcash - Daira Hopwood at Zcon3",
       "video_id": "f6UToqiIdeY",
-      "views": 1495
+      "views": 1496
     },
     {
       "title": "Privacy is Crucial",
@@ -90,12 +90,12 @@
     {
       "title": "Crosslink and Possible Futures of Proof-of-Stake in Zcash with Daira - ZconV: Zcash Unified 2024",
       "video_id": "O4wQi_i7k0I",
-      "views": 1357
+      "views": 1359
     },
     {
       "title": "The State of Privacy in Cryptocurrencies - Ian Miers",
       "video_id": "AJGLhaUV8QM",
-      "views": 1275
+      "views": 1276
     },
     {
       "title": "O(1) Labs Presents Snarky, a DSL for Writing SNARKs",
@@ -125,7 +125,7 @@
     {
       "title": "A History of Zcash at Zcon0 (2018) by Nathan Wilcox",
       "video_id": "Mi4IUEzTyVw",
-      "views": 1133
+      "views": 1135
     },
     {
       "title": "User Defined Assets (UDAs): #Zcon2Lite",
@@ -145,12 +145,12 @@
     {
       "title": "The State of Zcash in 2025 with Jack Gavigan - ZconVI 2025 #zcash",
       "video_id": "El59GnEA1FY",
-      "views": 1001
+      "views": 1002
     },
     {
       "title": "The Orchard Shielded Pool, feat. Halo2: #Zcon2Lite",
       "video_id": "acl_RjBUoRE",
-      "views": 954
+      "views": 955
     },
     {
       "title": "Tooling for building zkEVM: PIL and Circom - Jordi Baylina at Zcon3",
@@ -215,7 +215,7 @@
     {
       "title": "Proof of Stake Panel with Shielded Labs, Ethereum Foundation, ECC, Penumbra & Namada - ZconVI #zcash",
       "video_id": "jAcvrKa5hiw",
-      "views": 750
+      "views": 752
     },
     {
       "title": "Ethereum's Governance Model",
@@ -290,7 +290,7 @@
     {
       "title": "Empirical Analysis of the Zcash Blockchain at Zcon0 (2018) by Mary Maller",
       "video_id": "dP4dH_aHbdM",
-      "views": 603
+      "views": 604
     },
     {
       "title": "Zcon1 Privacy Panel with Monero Konferenco",
@@ -305,7 +305,7 @@
     {
       "title": "Arti: ZF + ZCG Call w/ the Tor Project",
       "video_id": "E7g9dKBOYEI",
-      "views": 564
+      "views": 565
     },
     {
       "title": "ZconV: Trailer May 6-10, 2024 #Zcash #ZEC #ZconV",
@@ -470,7 +470,7 @@
     {
       "title": "Zconnaissance - Sketching a Shielded Assets Future by Vivek Arte: Zcon4",
       "video_id": "VFQHJGqO_bY",
-      "views": 388
+      "views": 389
     },
     {
       "title": "Semaphore Roadmap for Ethereum - Barry Whitehat",
@@ -693,13 +693,13 @@
       "views": 295
     },
     {
-      "title": "HSMs and Hardware Wallets: #Zcon2Lite",
-      "video_id": "PescZy3QZTI",
-      "views": 293
-    },
-    {
       "title": "Regulatory Perspective-Peter Van Valkenburgh, Paul Brigner, Kurt Opsahl, JW Verret, & Michele Korver",
       "video_id": "vYfSO14UP5o",
+      "views": 295
+    },
+    {
+      "title": "HSMs and Hardware Wallets: #Zcon2Lite",
+      "video_id": "PescZy3QZTI",
       "views": 293
     },
     {
@@ -778,14 +778,14 @@
       "views": 269
     },
     {
-      "title": "Zebra Showcase w/ ZFND Engineering Team",
-      "video_id": "WLzywPoFwsM",
+      "title": "Protecting Civil Liberties With Privacy-Enhancing Technology - Kurt Opsahl at Zcon3",
+      "video_id": "d5dvlkWflsE",
       "views": 268
     },
     {
-      "title": "Protecting Civil Liberties With Privacy-Enhancing Technology - Kurt Opsahl at Zcon3",
-      "video_id": "d5dvlkWflsE",
-      "views": 266
+      "title": "Zebra Showcase w/ ZFND Engineering Team",
+      "video_id": "WLzywPoFwsM",
+      "views": 268
     },
     {
       "title": "Zcash Arborist Call 10-30-2025",
@@ -833,14 +833,14 @@
       "views": 253
     },
     {
-      "title": "ZF Engineering Update w/ FROST demo with Zcash Foundation Engineers & Manager - ZconVI #zcash",
-      "video_id": "lfXIHxx5P5s",
-      "views": 251
-    },
-    {
       "title": "Zebra",
       "video_id": "142IudaOXUU",
-      "views": 250
+      "views": 252
+    },
+    {
+      "title": "ZF Engineering Update w/ FROST demo with Zcash Foundation Engineers & Manager - ZconVI #zcash",
+      "video_id": "lfXIHxx5P5s",
+      "views": 252
     },
     {
       "title": "Zcash Community Call: Meet the ZCG Candidates",
@@ -923,13 +923,13 @@
       "views": 229
     },
     {
-      "title": "Building a world class UX for ZEC - Josh Swihart at Zcon3",
-      "video_id": "yJ91V6_k5oo",
-      "views": 228
-    },
-    {
       "title": "Zcomm: Building Online Communities Around Privacy and Shared Values #nbtv",
       "video_id": "he_j9O5INVk",
+      "views": 229
+    },
+    {
+      "title": "Building a world class UX for ZEC - Josh Swihart at Zcon3",
+      "video_id": "yJ91V6_k5oo",
       "views": 228
     },
     {
@@ -1243,6 +1243,11 @@
       "views": 163
     },
     {
+      "title": "Zcash Arborist Call 11-13-2025",
+      "video_id": "ksuYg_kmalE",
+      "views": 163
+    },
+    {
       "title": "Zcash Arborist Call 02-19-2026",
       "video_id": "63K9NUXicfI",
       "views": 163
@@ -1255,11 +1260,6 @@
     {
       "title": "Presentations Of Day 2 Workshops",
       "video_id": "BWpOmqSz3is",
-      "views": 162
-    },
-    {
-      "title": "Zcash Arborist Call 11-13-2025",
-      "video_id": "ksuYg_kmalE",
       "views": 162
     },
     {
@@ -1403,6 +1403,11 @@
       "views": 143
     },
     {
+      "title": "Arborist Call 11-12-2026",
+      "video_id": "O16Szrjy35Q",
+      "views": 143
+    },
+    {
       "title": "Zcash Arborist Call 10-16-2025",
       "video_id": "G6P-k2I-7kU",
       "views": 141
@@ -1420,11 +1425,6 @@
     {
       "title": "Zcash Arborist Call 03-05-2026",
       "video_id": "uBsaOLUepB0",
-      "views": 140
-    },
-    {
-      "title": "Arborist Call 11-12-2026",
-      "video_id": "O16Szrjy35Q",
       "views": 140
     },
     {
