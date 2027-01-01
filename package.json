@@ -131,9 +131,12 @@
     "zod": ">=4.6.6",
     "cross-spawn": ">=7.1.1",
     "ws": ">=8.23.0",
-    "minimatch": ">=11.0.10",
+    "minimatch": ">=11.0.25",
     "glob": ">=13.0.7",
-    "css-what": ">=8.1.0"
+    "css-what": ">=8.1.0",
+    "parse5": ">=8.1.1",
+    "domutils": ">=4.1.0",
+    "@isaacs/nonrecursive-glob-match": ">=1.1.11"
   },
   "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
   "license": "MIT"
