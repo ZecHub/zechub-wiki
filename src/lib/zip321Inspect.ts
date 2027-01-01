@@ -56,7 +56,7 @@ export interface Zip321InspectedMemo {
   raw: string;
   /** Decoded length in bytes; the limit is 512. */
   bytes: number;
-  /** The memo as UTF-8 text, when it is a ZIP 302 text memo. */
+  /** The memo as UTF-8 text, when it is a ZIP 302 text memo; "" for its "no memo" encoding. */
   text?: string;
   /** Hex of the decoded bytes, for memos that are not UTF-8 text. */
   hex?: string;
@@ -171,15 +171,23 @@ function base64UrlToBytes(value: string): Uint8Array | null {
   }
 }
 
+// ZIP 321 version 0x00: version byte, 8-byte amount, 66-byte EncodeAssetId (ZIP 227).
+const ASSET_V0_BYTES = 75;
+
 const toHex = (bytes: Uint8Array) =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 /**
- * ZIP 302: a memo whose first byte is 0xF5..0xFF is not text; a text memo is
- * UTF-8, and trailing zero padding is not part of it.
+ * ZIP 302: 0xF6 followed only by zeros means no memo. Any other memo whose
+ * first byte is 0xF5..0xFF is not text; a text memo is UTF-8, and trailing
+ * zero padding is not part of it.
  */
 function describeMemo(raw: string, bytes: Uint8Array): Zip321InspectedMemo {
   const memo: Zip321InspectedMemo = { raw, bytes: bytes.length };
+  if (bytes[0] === 0xf6 && bytes.subarray(1).every((b) => b === 0)) {
+    memo.text = "";
+    return memo;
+  }
   if (bytes.length > 0 && bytes[0] >= 0xf5) {
     memo.hex = toHex(bytes);
     return memo;
@@ -196,7 +204,7 @@ function describeMemo(raw: string, bytes: Uint8Array): Zip321InspectedMemo {
 
 function describeAsset(raw: string, bytes: Uint8Array): Zip321InspectedAsset {
   const asset: Zip321InspectedAsset = { raw, version: bytes[0] };
-  if (bytes[0] === 0 && bytes.length > 9) {
+  if (bytes[0] === 0 && bytes.length === ASSET_V0_BYTES) {
     let units = BigInt(0);
     for (let i = 8; i >= 1; i--) units = (units << BigInt(8)) | BigInt(bytes[i]);
     asset.units = units.toString();
@@ -438,7 +446,11 @@ export function inspectZip321Uri(input: string): Zip321Inspection {
           if (bytes[0] !== 0) {
             warn(`req-asset uses encoding version ${bytes[0]}, which this inspector does not know.`, index, p.key);
           } else if (!payment.asset.units) {
-            error("req-asset is too short for version 0x00 (version, 8-byte amount, asset id).", index, p.key);
+            error(
+              `req-asset is ${bytes.length} bytes; version 0x00 is ${ASSET_V0_BYTES} (version, 8-byte amount, 66-byte asset id).`,
+              index,
+              p.key,
+            );
           }
           if (group.some((g) => g.name === "amount")) {
             error("'amount' and 'req-asset' cannot be used for the same payment.", index, p.key);

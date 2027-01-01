@@ -163,6 +163,28 @@ describe("inspectZip321Uri: invalid examples from ZIP 321", () => {
     );
   });
 
+  it("accepts a version 0x00 req-asset only at 75 bytes", () => {
+    // The spec's 75-byte example, cut short and with a byte added.
+    const asset = Buffer.from(
+      "AEcnAAAAAAAAAADerb7v3q2-796tvu_erb7v3q2-796tvu_erb7v3q2-7xEiM0RVZneImQCqu8zd7v8AESIzRFVmd4iZqrvM3e7_",
+      "base64url",
+    );
+    const uri = (bytes: Buffer) => `zcash:${UNIFIED}?req-asset=${bytes.toString("base64url")}`;
+    expect(errors(uri(asset))).toEqual([]);
+    for (const bad of [asset.subarray(0, 10), asset.subarray(0, 74), Buffer.concat([asset, Buffer.from([0])])]) {
+      const r = inspectZip321Uri(uri(bad));
+      expect(r.issues).toEqual([
+        {
+          level: "error",
+          message: `req-asset is ${bad.length} bytes; version 0x00 is 75 (version, 8-byte amount, 66-byte asset id).`,
+          index: 0,
+          param: "req-asset",
+        },
+      ]);
+      expect(r.payments[0].asset?.units).toBeUndefined();
+    }
+  });
+
   it("rejects the amount forms the spec lists as invalid", () => {
     for (const bad of ["50,000.00", "50,00", "50.", ".5", "0.123456789", "-1", "1e-8", ""]) {
       const r = inspectZip321Uri(`zcash:${TRANSPARENT}?amount=${bad}`);
@@ -195,6 +217,25 @@ describe("inspectZip321Uri: memos", () => {
     const big = Buffer.alloc(513, "a").toString("base64url");
     expect(inspectZip321Uri(`zcash:${SAPLING}?memo=${ok}`).payments[0].memo?.bytes).toBe(512);
     expect(errors(`zcash:${SAPLING}?memo=${big}`)).toEqual(["The memo is 513 bytes; the limit is 512."]);
+  });
+
+  it("reads 0xF6 followed only by zeros as no memo (ZIP 302)", () => {
+    const padded = Buffer.alloc(512);
+    padded[0] = 0xf6;
+    for (const [memo, bytes] of [
+      ["9g", 1],
+      ["9gAA", 3],
+      [padded.toString("base64url"), 512],
+    ] as const) {
+      const r = inspectZip321Uri(`zcash:${SAPLING}?amount=1&memo=${memo}`);
+      expect(r.valid).toBe(true);
+      expect(r.payments[0].memo).toEqual({ raw: memo, bytes, text: "" });
+    }
+    // A non-zero byte anywhere after 0xF6 makes it a reserved, non-text memo.
+    padded[511] = 1;
+    const reserved = inspectZip321Uri(`zcash:${SAPLING}?memo=${padded.toString("base64url")}`).payments[0].memo;
+    expect(reserved).toMatchObject({ bytes: 512, hex: padded.toString("hex") });
+    expect(reserved?.text).toBeUndefined();
   });
 
   it("shows binary (ZIP 302 non-text) memos as hex", () => {
