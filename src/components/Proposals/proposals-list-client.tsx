@@ -38,6 +38,8 @@ export interface Proposal {
   description: string;
   status: string;
   proposer: string;
+  /** When voting closes: at_time is in nanoseconds since 1970. */
+  expiration?: { at_time?: string };
   votes: ProposalVotes;
   total_power: string;
   threshold: ProposalThreshold;

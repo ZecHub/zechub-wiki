@@ -35,8 +35,8 @@ function truncateAddress(addr: string) {
   return `${addr.slice(0, 10)}...${addr.slice(-4)}`;
 }
 
-function formatDate(dateStr: string) {
-  const d = new Date(dateStr);
+function formatDate(date: string | number) {
+  const d = new Date(date);
   return d.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -153,9 +153,14 @@ export function ProposalCard({ data }: { data: FlatProposal }) {
             <span>
               Proposer: <span className="font-mono text-accent-background">{truncateAddress(proposal.proposer)}</span>
             </span>
-            <span>
-              Created: <span className="text-accent-background">{formatDate(data.createdAt)}</span>
-            </span>
+            {proposal.expiration?.at_time && (
+              <span>
+                Voting deadline:{" "}
+                <span className="text-accent-background">
+                  {formatDate(Number(proposal.expiration.at_time) / 1e6)}
+                </span>
+              </span>
+            )}
             {data.completedAt && (
               <span>
                 Completed: <span className="text-accent-background">{formatDate(data.completedAt)}</span>
