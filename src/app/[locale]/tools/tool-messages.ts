@@ -13,6 +13,11 @@ export interface RawTransactionDecoderMessages {
   transparentOutputs: string;
   orchardActions: string;
   ironwoodActions: string;
+  saplingSpends: string;
+  saplingOutputs: string;
+  sproutJoinSplits: string;
+  postQuantumInputs: string;
+  postQuantumOutputs: string;
   showDecodedFields: string;
   errors: {
     invalidHex: string;
