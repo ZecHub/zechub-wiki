@@ -10,7 +10,7 @@
 * **Zaino** indexes Zebra's chain data and exposes client-facing APIs.
 * **Zallet** is the wallet component in the Z3 stack. In the default Z3 setup, Zallet talks to Zebra directly and does not require the standalone Zaino service.
 * The standalone Zaino service is useful when operators need a lightwalletd-compatible gRPC endpoint, a JSON-RPC proxy, or infrastructure for light wallets, explorers, faucets, and similar services.
-* Zaino added Ironwood (NU6.3) support in version 0.6.0. NU7 is not mentioned in its release notes, so check the latest release before running it.
+* Since NU8 (Mainnet block 3,685,000), Zaino needs version 0.12.0 or later to follow the chain. Upgrade Zebra or Zakura first.
 
 ## Core Explanation
 
@@ -35,7 +35,7 @@ Zaino provides functionality for light clients, full clients or wallets, and blo
 
 The current Z3 stack is built around Zebra, Zallet, and optional Zaino.
 
-In the default Z3 deployment, Zebra and Zallet run together. Zallet embeds Zaino's indexer libraries and connects to Zebra's JSON-RPC, so an operator running only a local wallet stack does not need the standalone Zaino service. See [Z3 Stack](/zcash-tech/z3-stack) and [Zallet](/zcash-tech/zallet).
+In the default Z3 deployment, Zebra and Zallet run together. Zallet gets its chain data from Zebra, so an operator running only a local wallet stack does not need the standalone Zaino service. Since 0.1.0-beta.4, Zallet reads Zebra's state database directly and also uses Zebra's RPC. Versions up to 0.1.0-beta.3 had a Zaino backend, which embedded Zaino's indexer libraries. See [Z3 Stack](/zcash-tech/z3-stack) for the Zallet version Z3 pins, and [Zallet](/zcash-tech/zallet).
 
 Zaino is added when the operator wants to serve external clients. In Z3, it runs behind the `indexer` Compose profile and adds:
 
@@ -47,15 +47,17 @@ This makes Zaino especially relevant for wallet backends, public infrastructure 
 
 ### Release status
 
-The Zaino team publishes release announcements on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The ones relevant to network upgrades:
+Since 0.11.0, Zaino is released from its new home at Umbriel Systems, [umbriel-sys/zaino](https://github.com/umbriel-sys/zaino/releases). Earlier versions came from Zingo Labs, which announced them on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The releases relevant to network upgrades:
 
 | Version | Date | Relevant change |
 |---|---|---|
 | 0.4.0 | June 18, 2026 | NU6.2 support, announced as full parity with lightwalletd |
 | 0.6.0 | July 13, 2026 | Full Ironwood (NU6.3) support, built on Zebra 6.0.0. Operators had to upgrade before block 3,428,143 |
 | 0.8.0 | August 14, 2026 | Mempool upgrade with vulnerability mitigations |
+| 0.11.0 | December 4, 2026 | NU7 and Zebra 7 support |
+| 0.12.0 | December 16, 2026 | NU8 support. Needs zebrad 8.0.0 or Zakura 1.10.0, or later |
 
-None of the announcements mentions NU7. Check the latest release on GitHub before running Zaino across a network upgrade.
+NU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps. Z3's `indexer` profile still pins Zaino 0.6.0 and Zebra 6.2.3, which don't support NU7 or NU8, so its defaults no longer follow Mainnet.
 
 ## Zaino and lightwalletd
 
@@ -99,7 +101,11 @@ docker compose --env-file .env.<network> --profile indexer up -d
 
 Run the normal Z3 setup first and wait for Zebra to sync before starting dependent services on mainnet or testnet.
 
-Zaino exposes two kinds of network services. The gRPC service is the lightwallet-facing API. The JSON-RPC service is intended for loopback or trusted private networks unless an external layer provides protection. Do not expose an unauthenticated or unencrypted JSON-RPC endpoint to the public internet.
+Zaino exposes two kinds of network services. In Z3 the mainnet ports are 8137 for gRPC and 8237 for JSON-RPC.
+
+* **gRPC** is the lightwallet-facing API. It may bind to a public address only with TLS configured.
+* **JSON-RPC** has no transport encryption. It is meant for loopback or trusted private networks, and Zaino rejects public binds unless a build feature explicitly allows them. Do not expose it to the public internet.
+* The optional metrics and admin listener is unauthenticated and unencrypted. Keep it on a private network.
 
 ## Common Mistakes
 
@@ -124,11 +130,10 @@ Zaino exposes two kinds of network services. The gRPC service is the lightwallet
 
 ### Resources
 
-* [Zaino GitHub repository](https://github.com/zingolabs/zaino)
-* [Zaino releases](https://github.com/zingolabs/zaino/releases)
+* [Zaino GitHub repository](https://github.com/umbriel-sys/zaino)
+* [Zaino releases](https://github.com/umbriel-sys/zaino/releases)
 * [Zaino generated documentation](https://zingolabs.github.io/zaino/)
 * [Z3 deployment repository](https://github.com/ZcashFoundation/z3)
 * [Zebra documentation](https://zebra.zfnd.org/)
 * [Zaino grant and project discussion](https://forum.zcashcommunity.com/t/zingo-labs-accelerates-zcashd-deprecation-with-zaino/48545)
 
-**Last updated:** November 2026
