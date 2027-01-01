@@ -728,6 +728,28 @@ const ZingolibTab = () => {
             "is a command-line light wallet for Zcash. v8 builds the Nym mixnet transport by default and bundles nym-proxy beside the binary. This guide covers compiling from source. v8.0.0 adds full NU7 Mainnet support (activation height 3,543,405) and significantly faster sync."}
         </InfoBox>
 
+        {/* NU8 note */}
+        <InfoBox>
+          <strong className="text-indigo-400 dark:text-indigo-300">
+            Not ready for NU8:
+          </strong>{" "}
+          v8.0.0, the latest stable release, stops at NU7. It can&apos;t read
+          NU8 transactions, in use since block 3,685,000 on Mainnet (17
+          December 2026) and block 4,726,000 on Testnet. Sync stops with an
+          error, even for a new, empty wallet, and the network rejects the
+          transactions it builds. NU8 support comes with v9.0.0, now a
+          release candidate. Check the{" "}
+          <a
+            href="https://github.com/zingolabs/zingolib/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-500 dark:text-indigo-300 underline"
+          >
+            zingolib releases
+          </a>{" "}
+          before you use it.
+        </InfoBox>
+
         <div
           className="grid gap-5"
           style={{
@@ -785,7 +807,7 @@ cp target/release/nym-proxy ~/.cargo/bin/`}
 
       <InfoBox>
         {qs?.zingoNetworkNote ??
-          "Zingolib has no Mainnet/Testnet switch of its own \u2014 it follows whichever network the lightwalletd or Zaino instance you point --server at is running on."}
+          "Zingo CLI uses Mainnet unless you add --chain testnet or --chain regtest. The lightwalletd or Zaino instance you point --server at must be on the same network, and each network needs its own --data-dir."}
       </InfoBox>
 
       <ResourcesSection />
