@@ -103,8 +103,8 @@ export const Mining = () => {
           Zcash uses Equihash
         </h4>
         <p className="text-sm text-muted-foreground">
-          Equihash is a memory-hard proof-of-work algorithm, making it
-          ASIC-resistant and promoting decentralization by allowing GPU mining.
+          Equihash is a memory-hard proof-of-work algorithm. Zcash was
+          once mined mostly with GPUs, but ASIC miners now dominate the network.
         </p>
       </motion.div>
     </div>

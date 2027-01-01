@@ -1,5 +1,8 @@
 "use client";
 
+import { DATA_URL } from "@/lib/chart/data-url";
+import { getBlockchainData, getMiningHistory, getMiningPools } from "@/lib/chart/helpers";
+import type { MiningPool } from "@/lib/chart/types";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Pickaxe,
@@ -36,8 +39,8 @@ export const STAGES: Stage[] = [
   {
     id: "equihash-basics",
     title: "Equihash Mining",
-    subtitle: "ASIC-Resistant Algorithm",
-    description: "Memory-hard proof-of-work designed for fair, decentralized mining",
+    subtitle: "Memory-Hard Algorithm",
+    description: "Memory-hard proof-of-work, today mined mostly with specialized ASIC hardware",
     type: "equihash",
     link: "https://zcash.readthedocs.io/en/latest/rtd_pages/zcash_mining_guide.html",
     linkText: "Learn More About Equihash",
@@ -424,16 +427,43 @@ const ShieldedRewardsAnimation = () => {
 
 // Network Stats Animation
 const NetworkStatsAnimation = () => {
-  const [hashrate, setHashrate] = useState(1.05);
-  const [blocks, setBlocks] = useState(3146400);
+  const [hashrate, setHashrate] = useState<number | null>(null);
+  const [blocks, setBlocks] = useState<number | null>(null);
+  const [pools, setPools] = useState<MiningPool[]>([]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setHashrate(prev => prev + (Math.random() - 0.5) * 0.5);
-      setBlocks(prev => prev + 1);
-    }, 2000);
-    return () => clearInterval(interval);
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    getBlockchainData(DATA_URL.blockchainDataUrl, signal).then((data) => {
+      if (!signal.aborted) setBlocks(data?.blocks ?? null);
+    });
+    // The 1w range has one bucket per day; the last one is the latest day.
+    getMiningHistory(DATA_URL.miningHistoryUrl, "1w", signal).then((data) => {
+      const latest = data?.buckets?.[data.buckets.length - 1];
+      if (!signal.aborted) setHashrate(latest?.avg_network_hashrate_gsols ?? null);
+    });
+    getMiningPools(DATA_URL.miningPoolsUrl, "24h", signal).then((data) => {
+      if (!signal.aborted) setPools(data?.pools ?? []);
+    });
+
+    return () => controller.abort();
   }, []);
+
+  const topPools = pools.slice(0, 4);
+  const poolColors = ["bg-blue-500", "bg-green-500", "bg-purple-500", "bg-cyan-500"];
+  const poolRows = [
+    ...topPools.map((pool, idx) => ({
+      name: pool.pool_name ?? "Unknown",
+      percent: pool.share_percentage,
+      color: poolColors[idx],
+    })),
+    {
+      name: "Others",
+      percent: Math.max(0, 100 - topPools.reduce((sum, pool) => sum + pool.share_percentage, 0)),
+      color: "bg-orange-500",
+    },
+  ];
 
   return (
     <div className="space-y-4 md:space-y-6">
@@ -444,7 +474,7 @@ const NetworkStatsAnimation = () => {
         >
           <TrendingUp className="w-6 h-6 md:w-8 md:h-8 text-orange-400 mb-2" />
           <div className="text-2xl md:text-3xl font-bold text-orange-400">
-            {hashrate.toFixed(1)} <span className="text-sm md:text-lg">Gsol/s</span>
+            {hashrate === null ? "—" : hashrate.toFixed(1)} <span className="text-sm md:text-lg">Gsol/s</span>
           </div>
           <div className="text-xs md:text-sm text-muted-foreground">Network Hashrate</div>
         </motion.div>
@@ -463,7 +493,7 @@ const NetworkStatsAnimation = () => {
           whileHover={{ scale: 1.05 }}
         >
           <Box className="w-6 h-6 md:w-8 md:h-8 text-blue-400 mb-2" />
-          <div className="text-2xl md:text-3xl font-bold text-blue-400">{blocks.toLocaleString()}</div>
+          <div className="text-2xl md:text-3xl font-bold text-blue-400">{blocks === null ? "—" : blocks.toLocaleString("en-US")}</div>
           <div className="text-xs md:text-sm text-muted-foreground">Block Height</div>
         </motion.div>
 
@@ -478,22 +508,18 @@ const NetworkStatsAnimation = () => {
       </div>
 
       {/* Mining pool bars */}
+      {pools.length > 0 && (
       <div className="p-4 md:p-6 rounded-xl bg-card/50 border border-border">
         <h4 className="text-sm md:text-base font-semibold text-foreground mb-4 flex items-center gap-2">
           <Pickaxe className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
-          Popular Mining Pools
+          Mining Pools, Last 24 Hours
         </h4>
         <div className="space-y-3">
-          {[
-            { name: "ViaBTC", percent: 35, color: "bg-blue-500" },
-            { name: "F2Pool", percent: 28, color: "bg-green-500" },
-            { name: "2Miners", percent: 22, color: "bg-purple-500" },
-            { name: "Others", percent: 15, color: "bg-orange-500" },
-          ].map((pool, idx) => (
+          {poolRows.map((pool, idx) => (
             <div key={pool.name}>
               <div className="flex justify-between text-xs md:text-sm mb-1">
                 <span className="text-foreground">{pool.name}</span>
-                <span className="text-muted-foreground">{pool.percent}%</span>
+                <span className="text-muted-foreground">{pool.percent.toFixed(1)}%</span>
               </div>
               <div className="h-2 md:h-3 bg-muted/20 rounded-full overflow-hidden">
                 <motion.div
@@ -507,6 +533,7 @@ const NetworkStatsAnimation = () => {
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 };
