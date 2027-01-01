@@ -63,4 +63,10 @@ describe("Arborist call archive filters", () => {
     expect(archive.some((e) => e.label === label && e.date?.startsWith("2026"))).toBe(true);
     expect(screen.getAllByText(label).length).toBeGreaterThan(0);
   });
+
+  // Without a width the box grows to fit the carousel and the page overflows on phones.
+  it("keeps the page box at the width of its parent", () => {
+    const { container } = render(<ArboristCallsPage />);
+    expect(container.firstElementChild).toHaveClass("w-full", "max-w-6xl");
+  });
 });
