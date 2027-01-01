@@ -122,10 +122,6 @@ export const networkUpgrades: NetworkUpgrade[] = [
     zips: [
       { number: 206, title: "Deployment of the Blossom Network Upgrade" },
       { number: 208, title: "Shorter Block Target Spacing" },
-      {
-        number: 211,
-        title: "Disabling Addition of New Value to the Sprout Chain Value Pool",
-      },
     ],
     privacyLevel: 55,
     privacyLabel: "Faster Privacy",
@@ -173,6 +169,10 @@ export const networkUpgrades: NetworkUpgrade[] = [
       "Deprecated Sprout value pool",
     ],
     zips: [
+      {
+        number: 211,
+        title: "Disabling Addition of New Value to the Sprout Chain Value Pool",
+      },
       { number: 214, title: "Consensus Rules for a Zcash Dev Fund" },
       { number: 251, title: "Deployment of the Canopy Network Upgrade" },
       { number: 1014, title: "Establishing a Dev Fund for Zcash" },
