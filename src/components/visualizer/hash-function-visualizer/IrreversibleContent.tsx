@@ -29,7 +29,7 @@ export const IrreversibleContent = () => {
           </motion.div>
           <div className="flex-1 p-4 rounded-lg dark:bg-card/40  bg-emerald-400/30 dark:border border-border text-center">
             <code className="text-xs font-mono dark:text-muted-foreground break-all">
-              ef92b778...2d3f
+              ef92b778...e94f
             </code>
           </div>
         </div>
@@ -50,7 +50,7 @@ export const IrreversibleContent = () => {
           </motion.div>
           <div className="flex-1 p-4 rounded-lg bg-destructive/10 border border-destructive/30 text-center">
             <code className="text-xs font-mono text-foreground break-all">
-              ef92b778...2d3f
+              ef92b778...e94f
             </code>
           </div>
         </div>

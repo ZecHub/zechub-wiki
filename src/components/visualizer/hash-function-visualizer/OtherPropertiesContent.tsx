@@ -45,7 +45,7 @@ export const OtherPropertiesContent = () => {
               </code>
               <ArrowRight className="w-4 h-4 text-muted-foreground" />
               <code className="px-3 py-2 rounded dark:bg-primary/10 bg-primary/20 font-extrabold text-xs font-mono text-primary ">
-                9b4e8f2a7c1d3e5b...
+                f17707cb8e24b55f...
               </code>
             </div>
             <div className="flex items-center gap-4 flex-wrap">
@@ -55,7 +55,7 @@ export const OtherPropertiesContent = () => {
               </code>
               <ArrowRight className="w-4 h-4 text-muted-foreground" />
               <code className="px-3 py-2 rounded bg-destructive/10 font-extrabold text-xs font-mono text-destructive">
-                2f7a1c9e4b8d6a3f...
+                6141eb585acbe497...
               </code>
             </div>
             <p className="text-sm text-muted-foreground mt-2">
