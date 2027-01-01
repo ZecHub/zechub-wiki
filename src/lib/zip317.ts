@@ -123,6 +123,14 @@ export function conventionalFee(
   return logicalActions(tx).billed * marginalFee;
 }
 
+/** The conventional fee in zatoshis for a known logical-action count (ZIP 317 grace window applies). */
+export function feeForActions(
+  logicalActions: number,
+  marginalFee: number = MARGINAL_FEE_ZATOSHIS,
+): number {
+  return Math.max(GRACE_ACTIONS, logicalActions) * marginalFee;
+}
+
 /**
  * The transaction shape behind a one-note transfer: a single note or UTXO is
  * spent in `from`, the recipient is paid in `to`, and change goes back to the

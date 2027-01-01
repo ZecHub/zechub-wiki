@@ -5,6 +5,7 @@ import {
   LIFECYCLE,
   STATUS_ORDER,
   fmtZipNum,
+  sandboxCaption,
   zipGithubUrl,
   zipUrl,
 } from "./zips-data";
@@ -945,9 +946,7 @@ function SandboxModal({
             </div>
             <div className="min-w-0">
               <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 font-semibold mb-0.5">
-                {zip
-                  ? `ZIP ${fmtZipNum(zip.num)} · NU7 candidate · ${zip.status}`
-                  : ""}
+                {zip ? sandboxCaption(zip.num, zip.status) : ""}
               </div>
               <div
                 className="text-[20px] md:text-[22px] font-medium leading-tight tracking-tight text-zinc-900 dark:text-zinc-100 truncate"

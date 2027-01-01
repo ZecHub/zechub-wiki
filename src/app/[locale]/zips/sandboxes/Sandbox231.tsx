@@ -14,35 +14,33 @@ import {
   fmtBytes,
   fmtZats,
 } from "./shared";
-import { MARGINAL_FEE_ZATOSHIS } from "@/lib/zip317";
-
-const BUCKETS = [0, 256, 512, 1024, 2048] as const;
-function bucketize(b: number): number {
-  for (const x of BUCKETS) if (b <= x) return x;
-  return 2048;
-}
+import { MEMO_CHUNK_BYTES, memoChunks, memoFee } from "@/lib/zip231Memo";
 
 export default function Sandbox231() {
   const [size, setSize] = useState(128); // bytes
   const [adopt, setAdopt] = useState(30); // % of txs
   const [vol, setVol] = useState(8000); // tx/day
 
-  // Today: every output carries 512B regardless. Assume 1 output/tx avg.
-  const todayBytesPerTx = 512;
+  // Today: every output carries 512 B regardless, and an ordinary shielded tx is padded
+  // to 2 outputs (ZIP 231, Motivation: 1024 bytes of memo data).
+  const todayBytesPerTx = 2 * 512;
   const todayDailyBytes = todayBytesPerTx * vol;
 
-  // ZIP 231: only adopters carry memos, padded to bucket
-  const padded = bucketize(size);
-  const z231BytesPerTx = (adopt / 100) * padded;
+  // ZIP 231: one bundle per tx, padded to an even number of 256 B chunks (minimum 2).
+  // A tx with shielded outputs but no memo still carries the 2-chunk minimum.
+  const chunks = memoChunks(size);
+  const padded = chunks * MEMO_CHUNK_BYTES;
+  const noMemoBytes = memoChunks(0) * MEMO_CHUNK_BYTES;
+  const z231BytesPerTx = (adopt / 100) * padded + (1 - adopt / 100) * noMemoBytes;
   const z231DailyBytes = z231BytesPerTx * vol;
 
   const savedBytes = todayDailyBytes - z231DailyBytes;
   const savedPct = todayDailyBytes > 0 ? (savedBytes / todayDailyBytes) * 100 : 0;
 
-  // Memo fee: ZIP 317 marginal_fee = 1,000 zats per logical action (ZIP 2009).
-  // Each 256B of memo bundle = +1 logical action under the draft.
+  // Memo fee: ZIP 231 "Changes to ZIP 317": the first 2 chunks are free when the tx has
+  // shielded outputs; each further chunk adds one logical action (1,000 zats).
   const todayMemoFee = 0;
-  const z231MemoFee = padded === 0 ? 0 : Math.ceil(padded / 256) * MARGINAL_FEE_ZATOSHIS;
+  const z231MemoFee = memoFee(chunks);
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-9 pt-7 pb-16">
@@ -70,7 +68,7 @@ export default function Sandbox231() {
               </BodyText>
               <BodyText className="mt-2.5">
                 ZIP 231 introduces{" "}
-                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">memo bundles</strong>: variable-size, attached only when used. Privacy properties are preserved by padding to bucket sizes (e.g. 0 / 256 / 512 / 1024 / 2048&nbsp;B).
+                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">memo bundles</strong>: one variable-size bundle per transaction instead of 512&nbsp;B in every output. Any transaction with shielded outputs carries an even number of 256-byte chunks, at least 2 (512&nbsp;B) and at most 64 (16&nbsp;KiB), so one without a memo looks the same as one with a short memo.
               </BodyText>
             </SbCard>
 
@@ -139,7 +137,7 @@ export default function Sandbox231() {
               delta={
                 z231MemoFee > 0
                   ? { text: `+${z231MemoFee.toLocaleString()} zats per memo`, kind: "neutral" }
-                  : { text: "no memo, no cost", kind: "good" }
+                  : { text: "covered by the 2 free chunks", kind: "good" }
               }
             >
               <CompareBars todayValue={todayMemoFee} newValue={z231MemoFee} fmt={fmtZats} newLabel="ZIP 231" />
@@ -148,13 +146,16 @@ export default function Sandbox231() {
             <Assumptions
               items={[
                 <>
-                  <strong>Bucket padding:</strong> ZIP 231 memo bundles are padded to {"{0, 256, 512, 1024, 2048}"} B buckets to preserve indistinguishability. Cost is computed against the next-larger bucket, not the raw size.
+                  <strong>Chunk padding:</strong> ZIP 231 memo bundles hold an even number of 256 B chunks, minimum 2, so the memo is rounded up to the next even chunk count (ZIP 231, Memo bundle padding). Sizes use the 256 B plaintext chunk; each chunk is 272 B on the wire.
                 </>,
                 <>
-                  <strong>Fee model:</strong> 1,000 zats per logical action (ZIP 317 revision 2, ZIP 2009; 5,000 before Mainnet block 3,590,000). Each 256 B of memo = +1 logical action under the draft proposal.
+                  <strong>Memo bytes today:</strong> 1,024 B per tx, because an ordinary shielded tx is padded to 2 outputs with a 512 B memo field each (ZIP 231, Motivation).
                 </>,
                 <>
-                  <strong>No-memo baseline:</strong> 70% of mainnet shielded txs carry no user memo (anchored to wallet-side telemetry from major wallets, 14-day window).
+                  <strong>Fee model:</strong> 1,000 zats per logical action (ZIP 317 revision 2, ZIP 2009; 5,000 before Mainnet block 3,590,000). The first 2 memo chunks are free when the tx has shielded outputs; each further 256 B chunk is +1 logical action (ZIP 231, Changes to ZIP 317).
+                </>,
+                <>
+                  <strong>No-memo baseline:</strong> 70% of mainnet shielded txs carry no user memo (anchored to wallet-side telemetry from major wallets, 14-day window). Under ZIP 231 they still carry the 2-chunk minimum.
                 </>,
                 <>
                   <strong>Volume held constant:</strong> daily TX count is independent of memo cost. Real-world adoption may shift this; we don't model the feedback loop.
@@ -163,7 +164,7 @@ export default function Sandbox231() {
                   <strong>ZEC price held constant:</strong> all "ZEC" figures are denominated in ZEC, not USD.
                 </>,
                 <>
-                  <strong>Privacy claim:</strong> bucket padding is taken as a given from the draft spec; this sandbox does not analyse anonymity-set effects.
+                  <strong>Privacy claim:</strong> chunk padding is taken as a given from the draft spec; this sandbox does not analyse anonymity-set effects.
                 </>,
               ]}
             />
