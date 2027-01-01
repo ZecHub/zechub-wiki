@@ -12,7 +12,7 @@ import {
   PlusCircle,
   LogIn
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useSlideProgress } from "../useSlideProgress";
 
 const BOUNTIES_URL = "https://bounties.zechub.wiki/home";
 const PROFILE_URL = "https://bounties.zechub.wiki/profile";
@@ -117,43 +117,9 @@ export const ZecHubBountiesContent = ({
   onSlideChange,
   isPlaying 
 }: ZecHubBountiesContentProps) => {
-  const [progress, setProgress] = useState(0);
-
   const slide = slides[currentSlide];
   const Icon = slide.icon;
-
-  // Auto-advance slides when playing
-  useEffect(() => {
-    if (!isPlaying) return;
-
-    const duration = 10000;
-    const interval = 50;
-    const increment = (interval / duration) * 100;
-
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        const newProgress = prev + increment;
-        if (newProgress >= 100) {
-          return 100;
-        }
-        return newProgress;
-      });
-    }, interval);
-
-    return () => clearInterval(timer);
-  }, [isPlaying]);
-
-  // Handle slide change when progress reaches 100
-  useEffect(() => {
-    if (progress >= 100 && isPlaying) {
-      const timer = setTimeout(() => {
-        setProgress(0); onSlideChange(currentSlide + 1);
-      }, 0);
-      return () => clearTimeout(timer);
-    }
-  }, [progress, isPlaying, currentSlide, onSlideChange]);
-
-  // Reset progress when slide changes
+  const progress = useSlideProgress(currentSlide, isPlaying, () => onSlideChange(currentSlide + 1));
 
   return (
     <div className="max-w-5xl mx-auto px-4">
@@ -184,7 +150,7 @@ export const ZecHubBountiesContent = ({
         {slides.map((_, index) => (
           <button
             key={index}
-            onClick={() => { setProgress(0); onSlideChange(index); }}
+            onClick={() => onSlideChange(index)}
             className="relative"
           >
             <div 
