@@ -27,6 +27,9 @@ test("a tool can be linked to directly", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=payment-request`);
   await expect(heading(page)).toHaveText("Payment Request Builder");
 
+  await page.goto(`${BASE}/tools?tool=rpc-migration`);
+  await expect(heading(page)).toHaveText("Z3 RPC Migration Lookup");
+
   await page.goto(`${BASE}/fr/tools?tool=raw-tx-decoder`, { waitUntil: "domcontentloaded" });
   await expect(heading(page)).toHaveText("Decode Raw Transaction");
 
@@ -216,4 +219,22 @@ test("the URI inspector names every problem in a broken link", async ({ page }) 
   }).toPass({ timeout: 30_000 });
   await expect(page.getByText(/uses a comma/)).toBeVisible();
   await expect(page.getByText(/transparent address, which cannot carry one/)).toBeVisible();
+});
+
+test("the RPC migration lookup filters methods and checks a pasted snippet", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=rpc-migration`);
+  await expect(heading(page)).toHaveText("Z3 RPC Migration Lookup");
+
+  const search = page.getByLabel("Search RPC method, hook, or category");
+  await expect(async () => {
+    await search.fill("getblock");
+    await expect(page.getByTestId("rpc-migration-entry").first()).toContainText("getblock");
+  }).toPass({ timeout: 20_000 });
+  await expect(page.getByTestId("rpc-migration-entry").first()).toContainText(
+    "Zebra rejects boolean verbosity",
+  );
+
+  await page.getByRole("button", { name: "Check a script or zcash.conf snippet" }).click();
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByTestId("rpc-scan-summary")).toContainText("Found 6 legacy references");
 });
