@@ -1,12 +1,13 @@
 // Ported from Am I Linkable (github.com/Adeolu05/am-i-linkable, packages/core, MIT,
-// (c) 2026 David Peluola). Kept as close to the original as possible so the two
-// stay easy to compare; see docs/MATCHING.md there for how the scoring works.
+// (c) 2026 David Peluola), as it was in December 2026; see docs/MATCHING.md there
+// for how the scoring works.
 //
-// One difference: the original counts every deposit within the fee band as a
-// crowd to hide in. The fee of a withdrawal is public, though, so anyone can add
-// it and look for deposits of exactly that size. This copy does the same: only
-// deposits equal to the amount plus a usual fee match, and the other close ones
-// only decide how long a match stays telling.
+// That version counted every deposit within the fee band as a crowd to hide in.
+// The fee of a withdrawal is public, though, so anyone can add it and look for
+// deposits of exactly that size. Here only deposits equal to the amount plus a
+// usual fee match, and the original does the same since January 2027. It tries
+// slightly different fees, and here the other close deposits also decide how
+// long a match stays telling.
 
 // "Before you move": how linkable would withdrawing (unshielding) a given amount be?
 //
@@ -26,11 +27,19 @@ import { formatZec } from "./zat";
  */
 export const FEE_BAND_ZAT = 100_000;
 /**
- * Fees to try, besides none (the plan is the whole deposit). These three paid for
- * 72% and 77% of the withdrawals in two samples of five days each, December 2026.
- * Trying more fees adds more accidental matches than real ones.
+ * Fees to try, besides none (the plan is the whole deposit). These four paid for
+ * 74%, 83% and 85% of the withdrawals in three samples of five or six days each,
+ * 13 December 2026 to 2 January 2027. Trying more fees adds more accidental
+ * matches than real ones.
  */
-export const USUAL_FEES_ZAT = [0, 3_000, 6_000, 15_000];
+export const USUAL_FEES_ZAT = [0, 3_000, 5_000, 6_000, 15_000];
+/**
+ * This one is common too (6% in the last two samples), but it only says something
+ * in the first hour. After that, matches are no more common than accidents, and a
+ * single deposit of 3.00004 ZEC would put a warning on everyone who takes out 3 ZEC.
+ */
+export const FIRST_HOUR_FEE_ZAT = 4_000;
+const FEES_TO_TRY = [...USUAL_FEES_ZAT, FIRST_HOUR_FEE_ZAT];
 /** At or above this many candidate deposits, a withdrawal blends in. */
 export const COMMON_SET_SIZE = 10;
 /** Candidates newer than this are "recent". */
@@ -86,7 +95,7 @@ export type CheckResult =
       anonymitySet: number;
       /** Other deposits within [amount, amount + fee band]. They don't match. */
       similar: number;
-      /** Low only because every match is older, not because many deposits match. */
+      /** Old matches that say little: many others are close, or their fee only counts in the first hour. */
       onlyOlder: boolean;
       /** Newest first, at most 10. */
       matches: Match[];
@@ -135,7 +144,7 @@ export class ShieldIndex {
    * leads to just a few of them, because those stand out.
    */
   anonymitySet(p: number) {
-    const standsOut = USUAL_FEES_ZAT.some((fee) => {
+    const standsOut = FEES_TO_TRY.some((fee) => {
       const n = this.countBetween(p + fee, p + fee);
       return n > 0 && n < COMMON_SET_SIZE;
     });
@@ -163,7 +172,7 @@ interface Clock {
 // rare amounts even old matches are more common.
 const RARE_AMOUNT: Clock = { recentMs: RECENT_MS, endsMs: Infinity };
 const IN_A_CROWD: Clock = { recentMs: DAY, endsMs: RECENT_MS };
-const NO_USUAL_FEE: Clock = { recentMs: HOUR, endsMs: HOUR };
+const FIRST_HOUR: Clock = { recentMs: HOUR, endsMs: HOUR };
 
 /** The core rule, in one place. */
 export function riskFor(anonymitySet: number, newestAgeMs: number | null, clock: Clock = RARE_AMOUNT): Risk {
@@ -190,18 +199,21 @@ const SEVERITY: Record<Risk, number> = { low: 0, medium: 1, high: 2 };
  * `candidates`: deposits in [p, p + fee band], newest first.
  */
 function findMatch(candidates: ShieldEvent[], p: number, at: number): Finding {
-  const findings = USUAL_FEES_ZAT.map((feeZat): Finding => {
+  const fits = FEES_TO_TRY.map((feeZat): Finding => {
     const deposits = candidates.filter((e) => e.amountZat === p + feeZat);
-    const clock = candidates.length - deposits.length >= COMMON_SET_SIZE ? IN_A_CROWD : RARE_AMOUNT;
+    const inACrowd = candidates.length - deposits.length >= COMMON_SET_SIZE;
+    const clock = feeZat === FIRST_HOUR_FEE_ZAT ? FIRST_HOUR : inACrowd ? IN_A_CROWD : RARE_AMOUNT;
     return { risk: riskFor(deposits.length, deposits.length > 0 ? at - deposits[0]!.time : null, clock), deposits, feeZat };
   }).filter((f) => f.deposits.length > 0);
+  // After its hour, that one fee only has a say if nothing else fits.
+  const findings = fits.filter((f) => f.feeZat !== FIRST_HOUR_FEE_ZAT || f.risk !== "low");
   // Nothing fits a usual fee, but a rare amount that comes this close is telling for a short time.
   if (findings.length === 0 && candidates.length > 0) {
-    const risk = riskFor(candidates.length, at - candidates[0]!.time, NO_USUAL_FEE);
+    const risk = riskFor(candidates.length, at - candidates[0]!.time, FIRST_HOUR);
     if (risk !== "low") return { risk, deposits: candidates, feeZat: null };
   }
   findings.sort((a, b) => SEVERITY[b.risk] - SEVERITY[a.risk] || a.deposits.length - b.deposits.length || b.deposits[0]!.time - a.deposits[0]!.time);
-  return findings[0] ?? { risk: "low", deposits: [], feeZat: null };
+  return findings[0] ?? fits[0] ?? { risk: "low", deposits: [], feeZat: null };
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -339,7 +351,7 @@ export function checkWithdrawal(amountZat: bigint, now: number, shields: ShieldE
   const n = deposits.length;
   const similar = candidates.length - n;
   const newestAge = n > 0 ? now - deposits[0]!.time : null;
-  const onlyOlder = risk === "low" && n > 0 && n < COMMON_SET_SIZE && similar >= COMMON_SET_SIZE;
+  const onlyOlder = risk === "low" && n > 0 && n < COMMON_SET_SIZE && (similar >= COMMON_SET_SIZE || feeZat === FIRST_HOUR_FEE_ZAT);
 
   const amount = `${formatZec(p)} ZEC`;
   const withFee = feeZat ? ` plus a typical fee (${formatZec(feeZat)} ZEC)` : "";
@@ -361,8 +373,7 @@ export function checkWithdrawal(amountZat: bigint, now: number, shields: ShieldE
     }
     if (risk === "high") reasons.push(`Withdrawing ${amount} soon may be linkable to ${n === 1 ? "that deposit" : "those deposits"} by amount and timing.`);
     else if (risk === "medium") reasons.push(`A withdrawal of ${amount} may be linkable to ${n === 1 ? "it" : "them"}, though ${n > 2 ? "the small crowd" : "the time gap"} weakens the link.`);
-    else if (onlyOlder) reasons.push(`With ${similar} other deposits this close, older matches are often a coincidence, so ${n === 1 ? "this one says" : "these say"} little.`);
-    else reasons.push(`The time gap and the number of similar deposits make a link weaker.`);
+    else reasons.push(`${similar >= COMMON_SET_SIZE ? `With ${similar} other deposits this close, older` : "Older"} matches are often a coincidence, so ${n === 1 ? "this one says" : "these say"} little.`);
   }
   // Someone who just made the deposit would be a fresh match, but the list can't know it yet.
   if (risk === "low" && n < COMMON_SET_SIZE) {

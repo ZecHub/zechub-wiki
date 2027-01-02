@@ -1,7 +1,7 @@
 // Am I Linkable's own matching tests (packages/core/src/match.test.ts), adapted
 // where this copy looks for exact fits, plus tests for that rule.
 import { decodeShields, type Pool, type ShieldEvent } from "../shields";
-import { checkWithdrawal, COMMON_SET_SIZE, decimals, FEE_BAND_ZAT, riskFor, ShieldIndex } from "../match";
+import { checkWithdrawal, COMMON_SET_SIZE, decimals, FEE_BAND_ZAT, FIRST_HOUR_FEE_ZAT, riskFor, ShieldIndex, USUAL_FEES_ZAT } from "../match";
 import { DUST_MESSAGE } from "../dust";
 import { formatZec, parseZecToZat } from "../zat";
 
@@ -196,7 +196,7 @@ describe("an exact fit in a crowd of similar amounts", () => {
   const similar = Array.from({ length: 39 }, (_, i) => shield(deposit + 20_011 + i * 1_013, (i + 1) * 5 * HOUR));
   const fits = (count: number, ageMs: number) => Array.from({ length: count }, (_, i) => shield(deposit, ageMs + i * MINUTE));
 
-  it.each([0, 3_000, 6_000, 15_000])("is high risk half an hour after the deposit, with a fee of %i zatoshis", (fee) => {
+  it.each([0, 3_000, 4_000, 5_000, 6_000, 15_000])("is high risk half an hour after the deposit, with a fee of %i zatoshis", (fee) => {
     const r = result(deposit - fee, [...noise, ...similar, ...fits(1, 30 * MINUTE)]);
     expect(r.risk).toBe("high");
     expect(r.anonymitySet).toBe(1);
@@ -256,6 +256,15 @@ describe("an exact fit in a crowd of similar amounts", () => {
     ]);
   });
 
+  it("says why three old matches of a rare amount are low, without a crowd that isn't there", () => {
+    expect(result(deposit - 15_000, [...noise, ...fits(3, 8 * DAY)]).reasons).toEqual([
+      "Only 3 deposits in the last 30 days match 4.99985 ZEC plus a typical fee (0.00015 ZEC).",
+      "The most recent was 8 days ago.",
+      "Older matches are often a coincidence, so these say little.",
+      NOT_COUNTED_YET,
+    ]);
+  });
+
   it("warns that a deposit from the last minutes may be missing, unless many deposits match anyway", () => {
     const last = (events: ShieldEvent[]) => result(deposit - 15_000, [...noise, ...events]).reasons.at(-1);
     expect(last([])).toBe(NOT_COUNTED_YET);
@@ -281,6 +290,49 @@ describe("an exact fit in a crowd of similar amounts", () => {
   it("does not count similar deposits from the future", () => {
     const later = Array.from({ length: 20 }, () => ({ ...shield(deposit + 40_000, 0), time: NOW + HOUR }));
     expect(result(deposit - 15_000, [...noise, ...later, ...fits(1, 2 * DAY)])).toMatchObject({ risk: "high", similar: 0 });
+  });
+});
+
+describe("a fee that only counts in the first hour", () => {
+  const MINUTE = 60_000;
+  const amount = 3 * ZEC;
+  const fits = (count: number, ageMs: number) => Array.from({ length: count }, (_, i) => shield(amount + FIRST_HOUR_FEE_ZAT, ageMs + i * MINUTE));
+  const similar = Array.from({ length: 39 }, (_, i) => shield(amount + 20_011 + i * 1_013, (i + 2) * 5 * HOUR));
+
+  it.each([
+    [1, 59 * MINUTE, "high"],
+    [3, 50 * MINUTE, "medium"],
+    [1, 61 * MINUTE, "low"],
+    [3, 61 * MINUTE, "low"],
+    [COMMON_SET_SIZE, 20 * MINUTE, "low"],
+  ])("%i fitting deposits, the newest %i ms old: %s", (count, age, risk) => {
+    for (const others of [[], similar]) expect(result(amount, [...noise, ...others, ...fits(count, age)]).risk).toBe(risk);
+  });
+
+  it("doesn't warn everyone who takes out 3 ZEC because of one deposit of 3.00004 ZEC, but shows it", () => {
+    const r = result(amount, [...noise, ...similar, ...fits(1, 2 * HOUR)]);
+    expect(r).toMatchObject({ risk: "low", anonymitySet: 1, similar: 39, onlyOlder: true, matches: [{ differenceZat: FIRST_HOUR_FEE_ZAT }] });
+    expect(r.reasons).toEqual([
+      "Only 1 deposit in the last 30 days matches 3.0 ZEC plus a typical fee (0.00004 ZEC).",
+      "The most recent was 2 hours ago.",
+      "With 39 other deposits this close, older matches are often a coincidence, so this one says little.",
+      NOT_COUNTED_YET,
+    ]);
+  });
+
+  it("shows a crowd that fits another fee instead of its own old match", () => {
+    const crowd = Array.from({ length: 12 }, (_, i) => shield(amount, (i + 1) * 7 * HOUR));
+    expect(result(amount, [...noise, ...crowd, ...fits(1, 2 * HOUR)])).toMatchObject({ risk: "low", anonymitySet: 12, similar: 1, onlyOlder: false });
+  });
+
+  it("leaves the result to another fee, or to a fresh close deposit, when its own match is too old", () => {
+    const old = fits(1, 2 * HOUR);
+    expect(result(amount, [...noise, ...similar, ...old, shield(amount + 15_000, 3 * HOUR)])).toMatchObject({ risk: "high", matches: [{ differenceZat: 15_000 }] });
+    expect(result(amount, [...noise, ...old, shield(amount + 20_000, 20 * MINUTE)]).risk).toBe("high");
+  });
+
+  it("says that waiting a day is enough", () => {
+    expect(result(amount, [...noise, ...similar, ...fits(1, 30 * MINUTE)]).suggestions.wait?.[0]).toEqual({ afterDays: 1, risk: "low" });
   });
 });
 
@@ -321,19 +373,19 @@ describe("advice", () => {
     expect(r.suggestions.leaveZat).toBe(25_000_000);
   });
 
-  it("never suggests an amount that one deposit fits, or one within 5% of the plan", () => {
+  it.each([FIRST_HOUR_FEE_ZAT, 15_000])("never suggests an amount that one deposit fits (fee %i), or one within 5%% of the plan", (oneFee) => {
     const deposit = 5 * ZEC + 1_234_567;
     // Two crowds: one around 4.5 ZEC with a single deposit fitting the round amount, one just under the plan.
     const around = Array.from({ length: 30 }, (_, i) => shield(450_010_011 + i * 1_013, (i + 1) * HOUR));
     const justUnder = Array.from({ length: 30 }, (_, i) => shield(495_010_011 + i * 1_013, (i + 1) * HOUR));
-    const events = [...noise, ...around, ...justUnder, shield(450_000_000 + 15_000, HOUR), shield(deposit, HOUR)];
+    const events = [...noise, ...around, ...justUnder, shield(450_000_000 + oneFee, HOUR), shield(deposit, HOUR)];
     const index = new ShieldIndex(events);
     const picks = result(deposit, events).suggestions.commonAmounts ?? [];
     expect(picks.length).toBeGreaterThan(0);
     for (const { amountZat } of picks) {
       expect(amountZat).toBeLessThanOrEqual(deposit * 0.95);
       expect(result(amountZat, events).risk).toBe("low");
-      for (const fee of [0, 3_000, 6_000, 15_000]) {
+      for (const fee of [...USUAL_FEES_ZAT, FIRST_HOUR_FEE_ZAT]) {
         const n = index.countBetween(amountZat + fee, amountZat + fee);
         expect(n === 0 || n >= COMMON_SET_SIZE).toBe(true);
       }

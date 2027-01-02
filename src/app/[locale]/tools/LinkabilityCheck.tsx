@@ -29,7 +29,8 @@ const RISK: Record<Risk, { label: string; text: string; badge: string; icon: typ
 const POOL: Record<string, string> = { sprout: "Sprout", sapling: "Sapling", orchard: "Orchard", ironwood: "Ironwood" };
 
 function verdict(r: Extract<CheckResult, { kind: "result" }>): string {
-  if (r.onlyOlder) return "Only older deposits match this amount.";
+  // Not "only older": with another usual fee, newer deposits may match too.
+  if (r.onlyOlder) return `${r.anonymitySet === 1 ? "An older deposit matches" : "Older deposits match"} this amount, but that says little.`;
   if (r.anonymitySet === 0) return "No recent deposit matches this amount.";
   if (r.risk === "high") return "This withdrawal may be linkable to a recent deposit.";
   if (r.risk === "medium") return "This withdrawal may be linkable, though the link is weaker.";

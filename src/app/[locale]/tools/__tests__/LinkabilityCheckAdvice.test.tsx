@@ -67,11 +67,22 @@ describe("LinkabilityCheck result", () => {
     expect(tips()[1]).toBe("Wait at least 7 days: the risk drops to medium.");
   });
 
-  it("does not call older matches in a crowd many recent deposits", async () => {
-    await check("4.99985", [...crowd, [8 * DAY, FIVE_ZEC]]);
+  it.each([
+    [1, "An older deposit matches this amount, but that says little."],
+    [3, "Older deposits match this amount, but that says little."],
+  ])("does not call older matches in a crowd many recent deposits (%i)", async (count, headline) => {
+    await check("4.99985", [...crowd, ...Array.from({ length: count }, (_, i): [number, number] => [(8 + i) * DAY, FIVE_ZEC])]);
 
     expect(screen.getByText("Low risk")).toBeInTheDocument();
-    expect(screen.getByText("Only older deposits match this amount.")).toBeInTheDocument();
+    expect(screen.getByText(headline)).toBeInTheDocument();
+  });
+
+  it("does not say only older ones match when newer ones fit another usual fee", async () => {
+    const newer = Array.from({ length: 12 }, (_, i): [number, number] => [(i + 1) * 5 * HOUR, FIVE_ZEC]);
+    await check("4.99985", [...newer, [8 * DAY, FIVE_ZEC - 12_000]]);
+
+    expect(screen.getByText("Newest match").nextSibling).toHaveTextContent("8 days ago");
+    expect(screen.getByText("An older deposit matches this amount, but that says little.")).toBeInTheDocument();
   });
 
   it("does not call close deposits a match", async () => {
