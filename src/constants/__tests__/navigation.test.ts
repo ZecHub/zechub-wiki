@@ -32,6 +32,13 @@ describe("navigation section entry points", () => {
     );
   });
 
+  it("links the practice wallet near the start of the Learn Zcash menu", () => {
+    expect(findSection("Learn Zcash")?.links).toContainEqual(
+      expect.objectContaining({ name: "Practice Wallet", path: "/practice" }),
+    );
+    expect(menuSections["Learn Zcash"][0].items).toContain("Practice Wallet");
+  });
+
   it("keeps both section entry points unique across the navigation tree", () => {
     const allLinks = flattenLinks(navigations);
 

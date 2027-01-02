@@ -12,10 +12,9 @@ import {
   GRACE_ACTIONS,
   MARGINAL_FEE_ZATOSHIS,
   type Pool,
-  conventionalFee,
-  logicalActions,
-  simpleTransfer,
 } from "@/lib/zip317";
+import { estimateFee, transferShape } from "@/lib/zip317-calculator";
+import { POOLS, canPay, poolsPayableFrom } from "@/lib/poolPayments";
 import { VisualizerModuleLink } from "../VisualizerModuleLink";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -114,7 +113,7 @@ export const POOL_META: Record<Pool, {
     bg: "bg-amber-500/10",
     glow: "rgba(251,191,36,0.15)",
     privacy: 70,
-    desc: "Shielded via Groth16 zk-SNARKs. Amounts & memos encrypted.",
+    desc: "Shielded via Groth16 zk-SNARKs. Since NU8 it takes no new funds: only Sapling funds can still pay a Sapling address.",
   },
   orchard: {
     label: "Orchard",
@@ -1365,9 +1364,7 @@ export const BuilderStage = () => {
 
   // ZIP 317 prices a transaction by its logical actions, one contribution per
   // pool, so the pools chosen above decide the fee.
-  const tx = simpleTransfer(fromPool, toPool);
-  const actions = logicalActions(tx);
-  const feeZat = conventionalFee(tx);
+  const { actions, feeZats: feeZat } = estimateFee(transferShape(fromPool, toPool), MARGINAL_FEE_ZATOSHIS);
   const feeZEC = (feeZat / 100_000_000).toFixed(8);
   const actionsByPool = [
     actions.transparent > 0 && `${actions.transparent} transparent`,
@@ -1377,14 +1374,14 @@ export const BuilderStage = () => {
   ]
     .filter(Boolean)
     .join(" + ");
-  const change = Math.max(0, amount - parseFloat(feeZEC)).toFixed(5);
+  const total = (Math.max(0, amount) + feeZat / 100_000_000).toFixed(8);
   const usd = zecPrice ? (amount * zecPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null;
 
-  const pools: Pool[] = ["transparent", "sapling", "orchard", "ironwood"];
-  // Since NU6.3 (ZIP 229) an Orchard output may only go to an address the
-  // sender can spend from, so a payment to someone else can't target Orchard;
-  // wallets send it to Ironwood instead. Orchard stays a valid source.
-  const toPools: Pool[] = pools.filter((p) => p !== "orchard");
+  const toPools = poolsPayableFrom(fromPool);
+  const chooseFrom = (pool: Pool) => {
+    setFromPool(pool);
+    if (!canPay(pool, toPool)) setToPool("ironwood");
+  };
   const circumference = 2 * Math.PI * 44;
 
   return (
@@ -1398,8 +1395,8 @@ export const BuilderStage = () => {
             <div>
               <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest block mb-2">From Pool</label>
               <div className="flex gap-2">
-                {pools.map((p) => (
-                  <motion.button key={p} onClick={() => setFromPool(p)}
+                {POOLS.map((p) => (
+                  <motion.button key={p} onClick={() => chooseFrom(p)}
                     whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                     className={`flex-1 py-2 rounded-xl text-[10px] font-semibold border transition-all ${fromPool === p
                       ? `${POOL_META[p].borderColor} ${POOL_META[p].color} ${POOL_META[p].bg}`
@@ -1532,7 +1529,7 @@ export const BuilderStage = () => {
             <div className="grid grid-cols-2 gap-2">
               {[
                 { label: "Est. Fee", value: feeZEC + " ZEC", sub: `ZIP 317 · ${actions.billed} actions` },
-                { label: "Change",   value: change + " ZEC", sub: "returned to sender" },
+                { label: "Total",    value: total + " ZEC",  sub: "leaves your wallet" },
                 { label: "From pool",value: POOL_META[fromPool].label, sub: POOL_META[fromPool].tag },
                 { label: "To pool",  value: POOL_META[toPool].label,   sub: POOL_META[toPool].tag },
               ].map((s) => (

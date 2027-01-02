@@ -87,6 +87,7 @@ export const SITE_LINKS: SiteLinkSection[] = [
       { label: "Developers", href: "/developers" },
       { label: "Brand", href: "/zcash-organizations/brand" },
       { label: "Wallets", href: "/wallets" },
+      { label: "Practice Wallet", href: "/practice" },
       { label: "Sitemap", href: "/sitemap/" },
       {
         label: "Tutorials",

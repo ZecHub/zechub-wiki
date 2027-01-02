@@ -1,0 +1,161 @@
+/* The colour theme's own colour, dark or light enough to be seen on this page
+   in every theme. */
+:root {
+  --practice-fill: color-mix(in srgb, var(--color-brand) 75%, black);
+  --practice-accent: var(--practice-fill);
+}
+
+:root.dark {
+  --practice-accent: var(--color-brand-soft);
+}
+
+/* The server always sends the first exercise, because browsers don't tell it what
+   comes after the "#". If a link asks for another one, the first stays out of
+   sight until React has opened the right one. */
+.practice-early:has(> :target) > section > * {
+  visibility: hidden;
+}
+
+/* The practice wallet's one visual idea: what everyone can see is marked like
+   with a highlighter, and what they can't see is blacked out. */
+
+.practice-shown {
+  padding: 0.1em 0.4em;
+  border-radius: 0.2rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: #3b2a00;
+  /* The plain colour stays where background images are switched off, as in the
+     Text interface. The gradient is what moves when a record comes in. */
+  background: #ffe08a linear-gradient(#ffe08a, #ffe08a) no-repeat 0 0 / 100% 100%;
+}
+
+.dark .practice-shown {
+  color: #1a1200;
+  background-color: #f4b728;
+  background-image: linear-gradient(#f4b728, #f4b728);
+}
+
+[dir="rtl"] .practice-shown {
+  background-position: 100% 0;
+}
+
+.practice-hidden {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.2rem;
+}
+
+.practice-hidden > span {
+  position: relative;
+  display: block;
+  padding: 0.1em 0.75em;
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+.dark .practice-hidden > span {
+  color: #f1f5f9;
+  background: #3b4a60;
+}
+
+/* Windows' high contrast mode draws no fills and no shadows, and puts a bar in
+   the page's colour behind words. Without these rules readers there don't see
+   where the focus is, which option is chosen, or what the marker marks. */
+@media (forced-colors: active) {
+  .practice :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  .practice :is([type="checkbox"], [type="radio"]) {
+    appearance: auto;
+  }
+
+  .practice [type="radio"]::before,
+  .practice [type="radio"]::after {
+    content: none;
+  }
+
+  .practice .practice-shown {
+    forced-color-adjust: none;
+    color: MarkText;
+    background: Mark;
+  }
+
+  /* Its words turn dark before the marker is there. */
+  .practice .practice-new .practice-shown {
+    animation: none;
+  }
+
+  /* Icons with a colour of their own keep it, and can be too pale. */
+  .practice svg {
+    color: inherit;
+  }
+
+  .practice-hidden > span {
+    border: 1px solid;
+  }
+}
+
+/* A record that just came in: the reader's own details are there for a moment,
+   then the bar closes over them. Nobody else's screen would ever show them. */
+.practice-hidden::before {
+  content: attr(data-under);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 0.1em 0.75em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practice-new .practice-hidden::before {
+    animation: practice-under 700ms linear both;
+  }
+
+  .practice-new .practice-hidden > span {
+    animation: practice-close 250ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both;
+  }
+
+  [dir="rtl"] .practice-new .practice-hidden > span {
+    animation-name: practice-close-rtl;
+  }
+
+  .practice-new .practice-shown {
+    animation: practice-mark 250ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both;
+  }
+}
+
+@keyframes practice-under {
+  0%,
+  99% {
+    visibility: visible;
+  }
+}
+
+@keyframes practice-close {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes practice-close-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes practice-mark {
+  0% {
+    color: inherit;
+    background-size: 0% 100%;
+  }
+  0%,
+  99% {
+    background-color: transparent;
+  }
+}

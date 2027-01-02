@@ -38,6 +38,14 @@ const GLOBAL_ROUTES = [
   "/using-zcash/blockchain-explorers",
 ];
 
+// App routes with every text in every language, so each version gets listed.
+const TRANSLATED_ROUTES = ["/practice"];
+
+const inEveryLocale = (path: string): Record<string, string> =>
+  Object.fromEntries(
+    routing.locales.map((locale) => [locale, toUrl(locale, path)]),
+  );
+
 // Top-level app / bespoke routes plus wiki-content links harvested from
 // SITE_LINKS.
 const collectSiteLinkPaths = (): string[] => {
@@ -124,13 +132,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * --------------------------------------------------------------------------
    */
 
-  const homeLanguages: Record<string, string> = {};
-
-  for (const locale of routing.locales) {
-    homeLanguages[locale] = toUrl(locale, "/");
-  }
-
-  pushEntry("/", homeLanguages);
+  pushEntry("/", inEveryLocale("/"));
 
   /*
    * --------------------------------------------------------------------------
@@ -145,6 +147,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const path of GLOBAL_ROUTES) {
     pushEntry(path);
+  }
+
+  for (const path of TRANSLATED_ROUTES) {
+    pushEntry(path, inEveryLocale(path));
   }
 
   /*

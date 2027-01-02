@@ -1,13 +1,8 @@
 import { cn } from "@/lib/util";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Lock, Minus, Shield, X } from "lucide-react";
+import { POOLS, poolsPayableFrom } from "@/lib/poolPayments";
 import { PoolType } from "./types";
-
-type TransactionType = {
-  from: "T" | "S" | "O";
-  to: "T" | "S" | "O";
-  label: string;
-};
 
 type PrivacyLevel = "visible" | "hidden" | "partial";
 
@@ -19,19 +14,17 @@ interface TransactionPrivacy {
   overallPrivacy: "none" | "low" | "medium" | "high" | "maximum";
 }
 
-const transactionTypes: TransactionType[] = [
-  { from: "T", to: "T", label: "T → T" },
-  { from: "T", to: "S", label: "T → S" },
-  { from: "T", to: "O", label: "T → O" },
-  { from: "S", to: "T", label: "S → T" },
-  { from: "S", to: "S", label: "S → S" },
-  { from: "S", to: "O", label: "S → O" },
-  { from: "O", to: "T", label: "O → T" },
-  { from: "O", to: "S", label: "O → S" },
-  { from: "O", to: "O", label: "O → O" },
-];
+const LETTERS = { transparent: "T", sapling: "S", orchard: "O", ironwood: "I" } as const;
+type Pool = (typeof LETTERS)[PoolType];
 
-type Pool = "T" | "S" | "O";
+// Only the payments nodes accept: Orchard and Sapling take no new funds.
+const transactionTypes = POOLS.flatMap((from) =>
+  poolsPayableFrom(from).map((to) => ({
+    from: LETTERS[from] as Pool,
+    to: LETTERS[to] as Pool,
+    label: `${LETTERS[from]} → ${LETTERS[to]}`,
+  })),
+);
 
 // Privacy data for each tx type
 const getTransactionPrivacy = (from: Pool, to: Pool): TransactionPrivacy => {
@@ -46,8 +39,8 @@ const getTransactionPrivacy = (from: Pool, to: Pool): TransactionPrivacy => {
     };
   }
 
-  // T -> Shielded (S or O): Sender visible, receiver hidden, amount visible on entry
-  if (from === "T" && (to === "S" || to === "O")) {
+  // T -> Shielded: Sender visible, receiver hidden, amount visible on entry
+  if (from === "T") {
     return {
       sender: "visible",
       receiver: "hidden",
@@ -58,7 +51,7 @@ const getTransactionPrivacy = (from: Pool, to: Pool): TransactionPrivacy => {
   }
 
   // Shielded -> T:Sender hidden, receiver visible,amount visible on exit
-  if ((from === "S" || from === "O") && to === "T") {
+  if (to === "T") {
     return {
       sender: "hidden",
       receiver: "visible",
@@ -68,8 +61,8 @@ const getTransactionPrivacy = (from: Pool, to: Pool): TransactionPrivacy => {
     };
   }
 
-  // Same pool shieelded (S -> S or O -> O): Maximun privacy
-  if (from === to && from !== "T") {
+  // Same pool shielded (S -> S or I -> I): Maximum privacy
+  if (from === to) {
     return {
       sender: "hidden",
       receiver: "hidden",
@@ -79,23 +72,13 @@ const getTransactionPrivacy = (from: Pool, to: Pool): TransactionPrivacy => {
     };
   }
 
-  // Cross-pool shielded (S <-> O):Amount revealed due to pool boundry
-  if ((from === "S" && to === "O") || (from === "O" && to === "S")) {
-    return {
-      sender: "hidden",
-      receiver: "hidden",
-      amount: "visible",
-      memo: "hidden",
-      overallPrivacy: "high",
-    };
-  }
-
+  // Cross-pool shielded (S -> I or O -> I): Amount revealed at the pool boundary
   return {
-    sender: "visible",
-    receiver: "visible",
+    sender: "hidden",
+    receiver: "hidden",
     amount: "visible",
-    memo: "visible",
-    overallPrivacy: "none",
+    memo: "hidden",
+    overallPrivacy: "high",
   };
 };
 
@@ -106,6 +89,7 @@ const getPoolColor = (pool: Pool) => {
     case "S":
       return `text-pool-sapling`;
     case "O":
+    case "I":
       return `text-pool-orchard`;
   }
 };
@@ -117,6 +101,7 @@ const getPoolBg = (pool: Pool) => {
     case "S":
       return "bg-pool-sapling/10 border-pool-sapling/30";
     case "O":
+    case "I":
       return "bg-pool-orchard/10 border-pool-orchard/30";
   }
 };
@@ -293,21 +278,21 @@ export const ComparisonView = () => {
             <Lock className="w-4 h-4 text-pool-orchard shrink-0 mt-0.5" />
             <span>
               <strong className="text-pool-orchard">Same-pool shielded</strong>{" "}
-              (S→S, O→O): Maximum privacy - all details encrypted
+              (S→S, I→I): Maximum privacy - all details encrypted
             </span>
           </div>
           <div className="flex items-start gap-2">
             <Shield className="w-4 h-4 text-pool-sapling shrink-0 mt-0.5" />
             <span>
               <strong className="text-pool-sapling">Cross-pool shielded</strong>{" "}
-              (S↔O): High privacy but amount visible at pool boundary
+              (S→I, O→I): High privacy but amount visible at pool boundary
             </span>
           </div>
           <div className="flex items-start gap-2">
             <Eye className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
             <span>
               <strong className="text-orange-500">Shielding/Deshielding</strong>{" "}
-              (T↔S/O): One address visible, amount visible
+              (T→I, S/O/I→T): One address visible, amount visible
             </span>
           </div>
           <div className="flex items-start gap-2">

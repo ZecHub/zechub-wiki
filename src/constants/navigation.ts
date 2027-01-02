@@ -38,6 +38,7 @@ import {
   Cpu,
   ShieldCheck as PrivacyShield,
   FlaskConical,
+  WalletMinimal,
 } from "lucide-react";
 import { FaUserAstronaut } from "react-icons/fa";
 
@@ -129,6 +130,7 @@ export const navigations: Array<NavigationItem> = [
       { name: "Zcash Basics", path: "/start-here/what-is-zec-and-zcash", icon: Info },
       { name: "Who Can See Your Payment?", path: "/start-here/who-can-see-your-zcash-payment", icon: Eye },
       { name: "New User Guide", path: "/start-here/new-user-guide", icon: Users },
+      { name: "Practice Wallet", path: "/practice", icon: WalletMinimal },
       { name: "Monetary Policy", path: "/start-here/zcash-monetary-policy", icon: Gem },
       { name: "How Zcash Is Organized", path: "/start-here/how-zcash-is-organized", icon: Building2 },
       { name: "Zcash Evolution", path: "/zcash-evolution", icon: Activity },
@@ -624,6 +626,7 @@ export const menuSections: Record<string, MenuSection[]> = {
         "Zcash Basics",
         "Who Can See Your Payment?",
         "New User Guide",
+        "Practice Wallet",
         "Zero to Zero Knowledge",
         "My First Zcash Workbook",
       ],

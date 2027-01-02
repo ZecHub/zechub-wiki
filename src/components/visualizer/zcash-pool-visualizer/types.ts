@@ -50,7 +50,7 @@ export const POOLS: Record<PoolType, PoolData> = {
     type: "ironwood",
     name: "Ironwood",
     description:
-      "Zcash Ironwood (NU6.3) is the latest and  critical network upgrade that replaced the vulnerable Orchard shielded pool with a new, formally verified pool to eliminate the risk of undetectable counterfeiting ",
+      "The shielded pool for payments today. NU6.3 opened it to replace Orchard with a new, formally verified pool and remove the risk of undetectable counterfeiting.",
     exampleAddress: "u1rl84p7l9xq3cxu2yh2cks9v8qcgrpf25h4hgn0...unified",
     addressPrefix: "u1",
     privacyLevel: "full",

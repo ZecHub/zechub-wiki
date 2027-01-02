@@ -125,6 +125,9 @@ export default async function RootLayout({
     ],
   );
 
+  // Only its own page needs these texts, so the other pages don't carry them.
+  const { practice: _practice, ...chromeDictionary } = initialDictionary;
+
   const searchItems = buildSearchIndex({
     englishTitles,
     localizedTitles,
@@ -168,7 +171,7 @@ export default async function RootLayout({
             (initialDictionary as Record<string, any>)?.common?.skipToContent
           }
         />
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={chromeDictionary}>
           <ThemeProvider
             // next-themes injects an inline anti-FOUC <script>; it needs the
             // request nonce once script-src drops 'unsafe-inline', or the
@@ -186,7 +189,7 @@ export default async function RootLayout({
             <SeasonTheme />
             <LanguageProvider
               initialLocale={locale}
-              initialDictionary={initialDictionary}
+              initialDictionary={chromeDictionary}
             >
               <DarkModeProvider>
                 <MotionProvider>
