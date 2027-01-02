@@ -76,14 +76,15 @@ function sheetsDateToISO(bCell: GvizCell | null): string | null {
 const DEFAULT_TREASURY_SPREADSHEET_ID =
     "19Zy5hp3dMix8pyP8_PxMF32vkl-OyNWU07jrlCTFfso";
 
-/** gviz `sheet=` query value (tab name as shown in the Sheets UI, e.g. `2026`) */
-const DEFAULT_TREASURY_GVIZ_SHEET = "2026";
-
-function getTreasurySheetGvizUrl(): string {
+/**
+ * The workbook has one tab per year, named after it ("2025", "2026"), so the tab to read follows the calendar.
+ * Asking for a tab that does not exist yet is not an error: Google answers with the workbook's first tab, the newest.
+ */
+function getTreasurySheetGvizUrl(year = new Date().getUTCFullYear()): string {
     const id =
         process.env.NEXT_PUBLIC_TREASURY_SPREADSHEET_ID?.trim() ||
         DEFAULT_TREASURY_SPREADSHEET_ID;
-    return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DEFAULT_TREASURY_GVIZ_SHEET)}`;
+    return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:json&sheet=${year}`;
 }
 
 /**
@@ -106,8 +107,8 @@ function parseGvizResponseText(rawText: string): GvizResponse {
     return JSON.parse(jsonStr);
 }
 
-async function fetchTreasuryFromSheet(): Promise<unknown[]> {
-    const res = await fetch(getTreasurySheetGvizUrl(), {
+async function fetchTreasuryYear(year: number): Promise<any[]> {
+    const res = await fetch(getTreasurySheetGvizUrl(year), {
         headers: { Accept: "application/json,text/plain,*/*" },
         signal: AbortSignal.timeout(8000),
         next: { revalidate: 300 },
@@ -120,6 +121,14 @@ async function fetchTreasuryFromSheet(): Promise<unknown[]> {
         throw new Error("Treasury sheet response is missing rows.");
     }
     return parseTreasuryDashboard(gviz);
+}
+
+async function fetchTreasuryFromSheet(): Promise<unknown[]> {
+    const year = new Date().getUTCFullYear();
+    const rows = await fetchTreasuryYear(year);
+    if (rows.some((row) => row["Last Updated"])) return rows;
+    // In early January the new year's tab can exist before anyone fills it in. Keep showing last year's until then.
+    return fetchTreasuryYear(year - 1);
 }
 
 /**
