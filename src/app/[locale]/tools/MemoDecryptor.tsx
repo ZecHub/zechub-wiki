@@ -1,27 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { decryptMemos, MemoDecryptError, type DecryptedMemo } from "@/lib/memoDecoder";
 import type { MemoDecryptorMessages } from "./tool-messages";
 
 type InputMode = "hex" | "txid";
-type Decoder = {
-  decryptMemo: (hex: string, key: string) => Promise<{ memo: string; amount: number }>;
-  detectKeyType: (key: string) => string;
-};
 
-let decoderPromise: Promise<Decoder> | undefined;
-
-function getDecoder() {
-  if (!decoderPromise) {
-    decoderPromise = import("@cipherscan/zcash-decoder")
-      .then(({ ZcashWASM }) => ZcashWASM.init())
-      .catch((error: unknown) => {
-        decoderPromise = undefined;
-        throw error;
-      });
-  }
-  return decoderPromise;
-}
+const POOL_NAMES: Record<DecryptedMemo["pool"], string> = { orchard: "Orchard", ironwood: "Ironwood" };
 
 const INPUT_CLASS =
   "w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-3 text-sm text-zinc-900 outline-none focus:border-[#F4B728] focus:ring-2 focus:ring-[#F4B728]/15 dark:border-[#243040] dark:bg-[#0f1720] dark:text-white";
@@ -40,16 +25,14 @@ export default function MemoDecryptor({
   const [txid, setTxid] = useState("");
   const [rawHex, setRawHex] = useState("");
   const [viewingKey, setViewingKey] = useState("");
-  const [memo, setMemo] = useState<string | null>(null);
-  const [amount, setAmount] = useState<number | null>(null);
+  const [memos, setMemos] = useState<DecryptedMemo[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function decrypt(event: FormEvent) {
     event.preventDefault();
     setError(null);
-    setMemo(null);
-    setAmount(null);
+    setMemos([]);
 
     const key = viewingKey.trim();
     if (!key) {
@@ -84,17 +67,12 @@ export default function MemoDecryptor({
         hex = body.hex;
       }
 
-      const decoder = await getDecoder();
-      const keyType = decoder.detectKeyType(key);
-      if (keyType === "unknown") {
-        throw new Error(messages.errors.invalidKey);
-      }
-      const result = await decoder.decryptMemo(hex.replace(/\s/g, ""), key);
-      setMemo(result.memo);
-      setAmount(result.amount);
+      setMemos(await decryptMemos(hex, key));
       setViewingKey("");
     } catch (reason) {
-      const message = reason instanceof Error ? reason.message : "";
+      const message = reason instanceof MemoDecryptError
+        ? messages.errors[reason.code]
+        : reason instanceof Error ? reason.message : "";
       setError(Object.values(messages.errors).includes(message)
         ? message
         : messages.errors.decryptFailed);
@@ -174,18 +152,21 @@ export default function MemoDecryptor({
       </button>
 
       {error && <p role="alert" className="text-sm leading-relaxed text-red-600 dark:text-red-400">{error}</p>}
-      {memo !== null && (
-        <section aria-label={messages.decryptedMemoLabel} className="space-y-2 rounded-xl border border-[#F4B728]/20 bg-[#F4B728]/5 p-4">
-          {amount !== null && amount > 0 && (
-            <p className="m-0 text-sm text-zinc-700 dark:text-[#c5d0dc]">
-              {messages.amountReceived}: <strong>{amount.toLocaleString(locale)} ZEC</strong>
-            </p>
-          )}
+      {memos.map(({ memo, zatoshis, pool }, index) => (
+        <section
+          key={index}
+          aria-label={memos.length > 1 ? `${messages.decryptedMemoLabel} ${index + 1}` : messages.decryptedMemoLabel}
+          className="space-y-2 rounded-xl border border-[#F4B728]/20 bg-[#F4B728]/5 p-4"
+        >
+          <p className="m-0 text-sm text-zinc-700 dark:text-[#c5d0dc]">
+            {messages.amountReceived}:{" "}
+            <strong>{(zatoshis / 1e8).toLocaleString(locale, { maximumFractionDigits: 8 })} ZEC</strong> ({POOL_NAMES[pool]})
+          </p>
           <p className="m-0 whitespace-pre-wrap break-words font-mono text-sm leading-relaxed text-zinc-900 dark:text-white">
-            {memo || messages.emptyMemo}
+            {memo}
           </p>
         </section>
-      )}
+      ))}
     </form>
   );
 }
