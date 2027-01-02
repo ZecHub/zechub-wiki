@@ -4,6 +4,16 @@ import React, { useId, useState } from 'react';
 
 const ZEC_TO_ZATS = 100_000_000;
 
+// Check pasted text before onChange strips display commas. A decimal comma
+// ("1,5") must not turn into 15 Zats. Check only the clipboard, since normal
+// typing and deletion can temporarily disrupt grouping in the input itself.
+function validateZatsPaste(event: React.ClipboardEvent<HTMLInputElement>) {
+  const text = event.clipboardData.getData('text/plain');
+  if (text.includes(',') && !/^\d{1,3}(,\d{3})+$/.test(text)) {
+    event.preventDefault();
+  }
+}
+
 export default function ZecToZatsConverter() {
   const topInputId = useId();
   const bottomInputId = useId();
@@ -97,6 +107,7 @@ export default function ZecToZatsConverter() {
             inputMode={topUnit === 'ZEC' ? 'decimal' : 'numeric'}
             value={displayTop}
             onChange={handleTopChange}
+            onPaste={topUnit === 'Zats' ? validateZatsPaste : undefined}
             className="w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]
                        focus:border-brand focus:ring-2 focus:ring-brand/15
                        rounded-xl px-5 py-4 pr-16 text-2xl sm:text-3xl font-bold outline-none
@@ -146,6 +157,7 @@ export default function ZecToZatsConverter() {
             inputMode={bottomUnit === 'ZEC' ? 'decimal' : 'numeric'}
             value={displayBottom}
             onChange={handleBottomChange}
+            onPaste={bottomUnit === 'Zats' ? validateZatsPaste : undefined}
             className="w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]
                        focus:border-brand focus:ring-2 focus:ring-brand/15
                        rounded-xl px-5 py-4 pr-16 text-2xl sm:text-3xl font-bold outline-none
