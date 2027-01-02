@@ -28,9 +28,31 @@ export const ZcashInfrastructureVisualizer = ({
   const audioContextRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    audioContextRef.current = new (
-      window.AudioContext || (window as any).webkitAudioContext
-    )();
+    const AudioContextConstructor =
+      window.AudioContext ||
+      (window as Window & { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+
+    if (AudioContextConstructor) {
+      try {
+        audioContextRef.current = new AudioContextConstructor();
+      } catch {
+        audioContextRef.current = null;
+      }
+    }
+
+    return () => {
+      const audioContext = audioContextRef.current;
+      audioContextRef.current = null;
+
+      if (audioContext && audioContext.state !== "closed") {
+        try {
+          void audioContext.close().catch(() => undefined);
+        } catch {
+          // The browser may reject closing an unavailable audio device.
+        }
+      }
+    };
   }, []);
 
   const stage = STAGES[currentStage];
@@ -40,20 +62,30 @@ export const ZcashInfrastructureVisualizer = ({
       if (isMuted || !audioContextRef.current) return;
 
       const ctx = audioContextRef.current;
-      const oscillator = ctx.createOscillator();
-      const gainNode = ctx.createGain();
+      if (ctx.state === "closed") return;
 
-      oscillator.connect(gainNode);
-      gainNode.connect(ctx.destination);
+      try {
+        if (ctx.state === "suspended") {
+          void ctx.resume().catch(() => undefined);
+        }
 
-      oscillator.frequency.value = frequency;
-      oscillator.type = "sine";
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
 
-      gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
 
-      oscillator.start(ctx.currentTime);
-      oscillator.stop(ctx.currentTime + 0.3);
+        oscillator.frequency.value = frequency;
+        oscillator.type = "sine";
+
+        gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+
+        oscillator.start(ctx.currentTime);
+        oscillator.stop(ctx.currentTime + 0.3);
+      } catch {
+        // Audio is an optional enhancement; playback must not block controls.
+      }
     },
     [isMuted],
   );
@@ -62,20 +94,30 @@ export const ZcashInfrastructureVisualizer = ({
     if (isMuted || !audioContextRef.current) return;
 
     const ctx = audioContextRef.current;
-    const oscillator = ctx.createOscillator();
-    const gainNode = ctx.createGain();
+    if (ctx.state === "closed") return;
 
-    oscillator.connect(gainNode);
-    gainNode.connect(ctx.destination);
+    try {
+      if (ctx.state === "suspended") {
+        void ctx.resume().catch(() => undefined);
+      }
 
-    oscillator.frequency.value = 800;
-    oscillator.type = "triangle";
+      const oscillator = ctx.createOscillator();
+      const gainNode = ctx.createGain();
 
-    gainNode.gain.setValueAtTime(0.05, ctx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+      oscillator.connect(gainNode);
+      gainNode.connect(ctx.destination);
 
-    oscillator.start(ctx.currentTime);
-    oscillator.stop(ctx.currentTime + 0.5);
+      oscillator.frequency.value = 800;
+      oscillator.type = "triangle";
+
+      gainNode.gain.setValueAtTime(0.05, ctx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+
+      oscillator.start(ctx.currentTime);
+      oscillator.stop(ctx.currentTime + 0.5);
+    } catch {
+      // Audio is an optional enhancement; playback must not block controls.
+    }
   }, [isMuted]);
 
   const goToNext = useCallback(() => {
