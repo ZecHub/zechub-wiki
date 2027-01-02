@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 // (first batch, up to 100 videos) with the playlist RSS feed (latest 15) as fallback.
 // No API key; cached for an hour. Only playlist ids are accepted.
 const LIST_RE = /^PL[A-Za-z0-9_-]{10,40}$/;
+const VIDEO_ID_RE = /^[\w-]{11}$/;
+const MAX_VIDEOS = 100;
 const CACHE = "public, s-maxage=3600, stale-while-revalidate=86400";
 
 type Video = { id: string; title: string; length?: string; published?: string; when?: string; ageDays?: number };
@@ -30,14 +32,14 @@ function fromPage(html: string): Video[] {
     if (n.playlistVideoRenderer?.videoId) {
       const r = n.playlistVideoRenderer;
       const title = r.title?.runs?.map((x: any) => x.text).join("") || r.title?.simpleText || "";
-      if (!seen.has(r.videoId) && title) {
+      if (VIDEO_ID_RE.test(r.videoId) && !seen.has(r.videoId) && title) {
         seen.add(r.videoId);
         out.push({ id: r.videoId, title, length: r.lengthText?.simpleText });
       }
       return;
     }
     // Current YouTube layout: playlist rows are lockupViewModel entries.
-    if (n.lockupViewModel?.contentId && /^[\w-]{11}$/.test(n.lockupViewModel.contentId)) {
+    if (n.lockupViewModel?.contentId && VIDEO_ID_RE.test(n.lockupViewModel.contentId)) {
       const l = n.lockupViewModel;
       const title = l.metadata?.lockupMetadataViewModel?.title?.content || "";
       if (!seen.has(l.contentId) && title) {
@@ -73,7 +75,9 @@ function fromPage(html: string): Video[] {
     const idx = new Map(out.map((v, i) => [v.id, i]));
     out.sort((a, b) => (a.ageDays ?? Infinity) - (b.ageDays ?? Infinity) || (idx.get(a.id) as number) - (idx.get(b.id) as number));
   }
-  return out;
+  // The header promises "up to 100 videos"; enforce it so a large playlist
+  // cannot grow this response (and the carousel DOM) without bound.
+  return out.slice(0, MAX_VIDEOS);
 }
 
 function fromFeed(xml: string): Video[] {
@@ -84,6 +88,7 @@ function fromFeed(xml: string): Video[] {
     const title = e.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const published = e.match(/<published>([^<]+)<\/published>/)?.[1];
     if (id && title) out.push({ id, title: decode(title.trim()), published });
+    if (out.length >= MAX_VIDEOS) break;
   }
   return out;
 }
