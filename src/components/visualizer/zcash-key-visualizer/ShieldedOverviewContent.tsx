@@ -13,14 +13,14 @@ export const ShieldedOverviewContent = () => {
     {
       name: "Sapling",
       era: "2018",
-      status: "Active",
+      status: "Exit-only since NU8",
       color: "text-pool-sapling",
       bgColor: "bg-pool-sapling/10",
     },
     {
       name: "Orchard",
       era: "2022",
-      status: "Latest",
+      status: "Spend-only since NU6.3",
       color: "text-pool-orchard",
       bgColor: "bg-pool-orchard/10",
     },

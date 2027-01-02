@@ -77,8 +77,8 @@ export const SproutKeyContent = () => {
               <p className="text-sm text-destructive flex items-center gap-2">
                 <span>⚠️</span>
                 <span>
-                  Sprout is deprecated. Funds should be migrated to Sapling or
-                  Orchard.
+                  Sprout is retired. Since NU7, funds left in it can no longer
+                  be moved on Mainnet.
                 </span>
               </p>
             </div>

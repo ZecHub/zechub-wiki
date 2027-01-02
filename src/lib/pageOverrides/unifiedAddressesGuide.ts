@@ -13,7 +13,7 @@ const INTRO = [
   "## TL;DR",
   "",
   "- A Unified Address (UA) bundles several receivers, such as shielded and transparent, into one string.",
-  "- The sender's wallet picks the most private receiver it supports. The order is Orchard, then Sapling, then transparent.",
+  "- The sender's wallet picks the most private receiver it supports. The order is Orchard, then Sapling, then transparent. Since NU8, a Sapling receiver can only be paid from funds already in Sapling ([ZIP 219](https://zips.z.cash/zip-0219)).",
   "- A UA must contain at least one shielded receiver (ZIP 316, revision 0).",
   "- Mainnet UAs start with `u1`. A draft revision of the ZIP would change this, so check the ZIP if you rely on prefixes.",
   "",
