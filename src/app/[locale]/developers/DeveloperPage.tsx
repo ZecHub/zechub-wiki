@@ -468,9 +468,9 @@ export default function DeveloperPage() {
       label: "SDKs",
       resources: sdks,
       groups: [
-        { label: "Core libraries", indexes: [5, 0, 10] },
-        { label: "Mobile", indexes: [3, 4, 8, 9] },
-        { label: "Web and JavaScript", indexes: [1, 2, 6, 7] },
+        { label: "Core libraries", indexes: [6, 0, 11] },
+        { label: "Mobile", indexes: [3, 5, 9, 10] },
+        { label: "Web and JavaScript", indexes: [1, 2, 4, 7, 8] },
       ],
     },
     {
@@ -479,7 +479,7 @@ export default function DeveloperPage() {
       groups: [
         { label: "Community and protocol", indexes: [0, 3, 4] },
         { label: "Agents and custody", indexes: [1, 2] },
-        { label: "Reference applications", indexes: [5, 6, 7] },
+        { label: "Reference applications", indexes: [5, 6, 7, 8] },
       ],
     },
   ];
