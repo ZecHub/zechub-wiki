@@ -51,6 +51,19 @@ afterEach(() => {
   delete (navigator as any).clipboard;
 });
 
+async function expandCategory(
+  user: ReturnType<typeof userEvent.setup>,
+  sidebar: HTMLElement,
+  name: string,
+) {
+  const button = await within(sidebar).findByRole("button", {
+    name: new RegExp(`^${name}`),
+  });
+  if (button.getAttribute("aria-expanded") !== "true") {
+    await user.click(button);
+  }
+}
+
 describe("WalletList", () => {
   it("lists a deprecated wallet only in the bottom section, with its reason", async () => {
     render(<WalletList allWallets={wallets} />);
@@ -73,11 +86,13 @@ describe("WalletList", () => {
     const deprecatedHeading = /Deprecated \/ no longer supports Zcash/;
 
     // Both wallets have Orchard: the deprecated one stays listed.
+    await expandCategory(user, sidebar, "Pools");
     const orchard = await within(sidebar).findByRole("checkbox", { name: "Orchard" });
     await user.click(orchard);
     expect(screen.getByText(/Deprecated \/ no longer supports Zcash \(1\)/)).toBeInTheDocument();
 
     // Only the active wallet is Mobile: the section disappears.
+    await expandCategory(user, sidebar, "Devices");
     await user.click(within(sidebar).getByRole("checkbox", { name: "Mobile" }));
     expect(screen.queryByText(deprecatedHeading)).not.toBeInTheDocument();
     expect(screen.queryByText("Gone")).not.toBeInTheDocument();
@@ -89,11 +104,12 @@ describe("WalletList", () => {
   });
 
   it("builds the filters from active wallets only", async () => {
+    const user = userEvent.setup();
     render(<WalletList allWallets={wallets} />);
 
     // "Mobile" comes from the active wallet; "Desktop" only from the deprecated one.
-    await waitFor(() => expect(screen.getAllByText("Mobile").length).toBeGreaterThan(1));
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Devices");
     expect(within(sidebar).getByText("Mobile")).toBeInTheDocument();
     expect(within(sidebar).queryByText("Desktop")).not.toBeInTheDocument();
   });
@@ -172,6 +188,7 @@ describe("WalletList", () => {
     render(<WalletList allWallets={list} />);
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Nym Mixnet");
     const supported = await within(sidebar).findByRole("checkbox", {
       name: "Supported",
     });
@@ -221,6 +238,7 @@ describe("WalletList", () => {
     expect(within(closedCard).getByText("Closed Source")).toBeInTheDocument();
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Source");
     const openSource = await within(sidebar).findByRole("checkbox", {
       name: "Open Source",
     });
@@ -258,6 +276,7 @@ describe("WalletList", () => {
     expect(within(openCard).getByText("Open Source")).toBeInTheDocument();
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Source");
     await user.click(
       await within(sidebar).findByRole("checkbox", { name: "Open Source" })
     );
@@ -364,6 +383,7 @@ describe("WalletList", () => {
     render(<WalletList allWallets={list} />);
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Network Upgrades");
     const nu7 = await within(sidebar).findByRole("checkbox", { name: "NU7" });
     const nu8 = within(sidebar).getByRole("checkbox", { name: "NU8" });
 
@@ -439,6 +459,8 @@ describe("WalletList", () => {
     render(<WalletList allWallets={list} />);
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Features");
+    await expandCategory(user, sidebar, "Wallet Support");
     const poolTransfer = await within(sidebar).findByRole("checkbox", {
       name: "Pool Transfer",
     });
@@ -462,6 +484,7 @@ describe("WalletList", () => {
   });
 
   it("drops values that belong to a different category", async () => {
+    const user = userEvent.setup();
     const list = parseMarkdown(`
 ## [Misfiled wallet](https://misfiled.example)
 - Devices: Mobile
@@ -472,6 +495,7 @@ describe("WalletList", () => {
     render(<WalletList allWallets={list} />);
 
     const sidebar = document.querySelector(".wl-sidebar") as HTMLElement;
+    await expandCategory(user, sidebar, "Features");
     expect(
       await within(sidebar).findByRole("checkbox", {
         name: "Biometric Authentication",

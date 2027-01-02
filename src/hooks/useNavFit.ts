@@ -40,6 +40,11 @@ export function useNavFit(
   const onBarFitsRef = useRef(onBarFits);
   useEffect(() => { onBarFitsRef.current = onBarFits; }, [onBarFits]);
   const [level, setLevel] = useState(0);
+  const [prevLabels, setPrevLabels] = useState(labels);
+  if (prevLabels !== labels) {
+    setPrevLabels(labels);
+    if (level !== 0) setLevel(0);
+  }
   // needed[l] = content width of level l, recorded when it overflowed.
   const neededRef = useRef<number[]>([]);
   const labelsRef = useRef(labels);
@@ -49,15 +54,11 @@ export function useNavFit(
   const fallbackRowRef = useRef(0);
 
   useLayoutEffect(() => {
-    // New labels: start again from the full bar so every level is re-measured.
+    // New labels: clear cached overflow widths so every level is re-measured.
     if (labelsRef.current !== labels) {
       labelsRef.current = labels;
       neededRef.current = [];
       fallbackRowRef.current = 0;
-      if (level !== 0) {
-        queueMicrotask(() => setLevel(0));
-        return;
-      }
     }
     const row = rowRef.current;
     const nav = navRef.current;
