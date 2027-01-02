@@ -14,7 +14,9 @@ export const InfrastructureDiagram: React.FC<InfrastructureDiagramProps> = ({
 }) => {
   const isHighlighted = (id: string) => stage.highlight.includes(id);
 
-  const showLayer1 = stage.highlight.includes("zebra");
+  const showLayer1 = stage.highlight.some(
+    (h) => h === "zebra" || h === "zakura",
+  );
   const showLayer2 = stage.highlight.some(
     (h) => h === "zaino" || h === "lightwalletd",
   );
@@ -43,7 +45,8 @@ export const InfrastructureDiagram: React.FC<InfrastructureDiagramProps> = ({
     );
   }
 
-  if (stage.id === 7) {
+  // The complete ecosystem is the only stage with both full nodes and wallets.
+  if (showLayer1 && showLayer3) {
     return (
       <div className="w-full flex justify-center">
         <div className="w-full max-w-5xl space-y-2">
@@ -124,6 +127,21 @@ export const InfrastructureDiagram: React.FC<InfrastructureDiagramProps> = ({
           exit={{ opacity: 0, y: -16 }}
           className="w-full max-w-4xl space-y-4"
         >
+          {showLayer1 && !showLayer2 && (
+            <div className="flex flex-row">
+              <ComponentBox
+                id="zebra"
+                component={COMPONENTS.zebra}
+                highlighted={isHighlighted("zebra")}
+              />
+              <ComponentBox
+                id="zakura"
+                component={COMPONENTS.zakura}
+                highlighted={isHighlighted("zakura")}
+              />
+            </div>
+          )}
+
           {showLayer2 && !showLayer3 && (
             <>
               <div className="flex flex-row">
