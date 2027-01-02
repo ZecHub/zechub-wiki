@@ -4917,7 +4917,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ]),
         P([txt("Based on ZIPs 229, 257, 258, 316 and 326, the Zcash Foundation\u2019s NU6.2 announcement, Zodl\u2019s Ironwood documentation and BlockSec\u2019s technical analysis of the Orchard bug.")], note),
       ];
-      const srcAt = rows.findIndex((x) => isEl(x, "h2") && /^sources$/i.test(textOf(x).replace(/#$/, "").trim()));
+      const srcAt = rows.findIndex((x) => isEl(x, "h2") && /^(sources|resources)$/i.test(textOf(x).replace(/#$/, "").trim()));
       rows.splice(srcAt > -1 ? srcAt : rows.length, 0, ...ironwood);
       // Note under the unified address receiver cards.
       const grids = rows.map((x, i) => (isEl(x, "addressgrid") ? i : -1)).filter((i) => i >= 0);
@@ -4944,11 +4944,11 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
       const first = rows.findIndex((x) => isEl(x, "h2"));
       if (first > -1) {
         const items = [
-          { label: "Address Types", hint: "Transparent, Sapling, unified", href: "#types-of-zcash-addresses" },
-          { label: "UA Receivers", hint: "Combinations of receivers", href: "#unified-address-receivers" },
+          { label: "Address Types", hint: "Transparent, Sapling, unified", href: "#three-main-address-types" },
+          { label: "UA Receivers", hint: "Combinations of receivers", href: "#the-same-receivers-in-different-combinations" },
           { label: "Ironwood", hint: "What changes for addresses", href: "#ironwood-and-zcash-addresses" },
           { label: "Why Ironwood?", hint: "The Orchard vulnerability", href: "#why-was-ironwood-introduced" },
-          { label: "Sources", hint: "Further reading", href: "#sources" },
+          { label: "Sources", hint: "Further reading", href: "#resources" },
         ];
         rows.splice(first, 0, { type: "element", tagName: "jumpnav", properties: { title: "Jump to", items: JSON.stringify(items) }, children: [] });
       }
