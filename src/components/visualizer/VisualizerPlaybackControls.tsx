@@ -38,8 +38,9 @@ export function VisualizerPlaybackControls({
         <RotateCcw className="h-4 w-4" />
       </button>
 
-      {/* Previous / counter / next */}
-      <div className="flex items-center gap-2">
+      {/* Previous / counter / next. The counter keeps the two buttons apart on
+          wide screens and shrinks on small ones, so Next and Play stay in view. */}
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
         <button
           type="button"
           onClick={onPrevious}
@@ -51,7 +52,7 @@ export function VisualizerPlaybackControls({
         </button>
 
         <div
-          className="min-w-[720px] text-center text-sm font-medium tabular-nums text-muted-foreground"
+          className="min-w-0 max-w-[720px] flex-1 text-center text-sm font-medium tabular-nums text-muted-foreground"
           aria-live="polite"
         >
           {currentStep + 1} / {totalSteps}
