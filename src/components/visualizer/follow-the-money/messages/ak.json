@@ -1,0 +1,112 @@
+{
+  "title": "Di Sika No Akyi",
+  "description": "Wo ne ɔkwansrafo no. Dɛn na wubetumi ahu afa Alice ho?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Paanoo fie",
+    "bikeShop": "Sakre sotɔɔ",
+    "doctor": "Dɔkota Stern",
+    "landlord": "Ofiewura"
+  },
+  "record": {
+    "title": "Baguam nwoma",
+    "day": "Da {number}",
+    "line": "Nsensanee {number}",
+    "fee": "Fee: {amount}",
+    "hidden": "ahintaw",
+    "pool": "Kokoam pool",
+    "wentIn": "Nea ɛkɔɔ mu (ZEC)",
+    "cameOut": "Nea efii mu bae (ZEC)",
+    "tap": "Mia address bi so na di akyi.",
+    "follow": "Di {address} akyi",
+    "lines": "Nsensanee dodow: {number}",
+    "received": "Nea onyae: {amount}",
+    "handedOver": "Nea ɔde mae: {amount}"
+  },
+  "play": {
+    "cases": "Nsɛm",
+    "case": "Asɛm {number}: {title}",
+    "right": "ɛyɛ nokware",
+    "wrong": "ɛnyɛ nokware",
+    "nobody": "Obiara ntumi nhu",
+    "withdrawal": "{amount} kɔ {address}",
+    "answer": "Eyi ne me mmuae",
+    "hint": "Ma me akwankyerɛ",
+    "anotherHint": "Akwankyerɛ foforo",
+    "next": "Asɛm a edi hɔ",
+    "again": "Agoru foforo, nsɛm foforo",
+    "madeUp": "Alice, sotɔɔ ahorow no ne address a ɛwɔ ha nyinaa yɛ nea wɔabɔ ano. Agoru foforo biara wɔ nsɛm foforo."
+  },
+  "verdict": {
+    "solved": "Woasiesie asɛm no.",
+    "notThatOne": "Ɛnyɛ ɛno.",
+    "canBeTold": "Wobetumi ahu, na sɛnea wɔyɛ no ni.",
+    "nobody": "Ɛyɛ nokware. Obiara ntumi nhu, wo nso wuntumi.",
+    "luckyGuess": "Ɛno ara ni! Nanso wusii gyinae kwa, na anka wuntumi nkyerɛ obiara sɛ ɛyɛ nokware.",
+    "unluckyGuess": "Na ɛnyɛ ɛno, na na ɔkwan biara nni hɔ a wobɛfa so ahu."
+  },
+  "cases": {
+    "salary": {
+      "title": "Bosome akatua",
+      "story": "Alice tɔn ne sakre dedaw maa wo, enti wunim n’address: {alice}. Obiara nim paanoo fie a ɔyɛ adwuma wɔ hɔ no address. Biribiara a ɛwɔ chain yi so da adi.",
+      "question": "Sɛn na Alice nya ɔsram biara?",
+      "hint1": "Mia Alice address no so na di akyi wɔ nwoma no mu.",
+      "hint2": "Hwehwɛ sika dodow bi a ɛba mpɛn pii fi obi koro no ara hɔ.",
+      "why": "Paanoo fie no tua no {amount} ɔsram biara. Na esiane sɛ etua obiara ka bere koro mu nti, afei wunim nea n’adwumayɛfo nso nya.",
+      "lesson": "Obiara a onim ne address no betumi akenkan eyi: ne fiewura, ne dɔfo dedaw, ne adwumawura a odi hɔ."
+    },
+    "change": {
+      "title": "Nsesa",
+      "story": "Alice tɔɔ nneɛma mprɛnsa, na ofii ase wɔ {alice}. Ne wallet de sika no nyinaa ma bere biara, na egye nea aka no wɔ address foforo koraa so. Osusuw sɛ ɛno de no sie.",
+      "question": "Address bɛn na Alice sika wɔ so seesei?",
+      "hint1": "Akatua biara wɔ afã abien. Biako kɔɔ sotɔɔ, na biako san baa Alice nkyɛn.",
+      "hint2": "Sotɔɔ biara nnye {amount}. Sika dodow a edi mu no ne bo no.",
+      "why": "Sika dodow a enni mu no yɛ ne nsesa bere nyinaa. Di akyi mprɛnsa na wubedu {answer}.",
+      "lesson": "Address foforo ma akatua biara te sɛ nea ɛyɛ kokoam. Nsesa no na eyi adi."
+    },
+    "together": {
+      "title": "Address a ɛto so abien",
+      "story": "Wunim Alice address {alice}. Ɔwɔ nea ɛto so abien nso, na ɔnkaa ho asɛm nkyerɛɛ obiara da.",
+      "question": "Address foforo bɛn na ɛyɛ Alice de?",
+      "hint1": "Hwehwɛ akatua bi a efi address abien so bae bere koro mu.",
+      "hint2": "Obiara a otua ka fi address abien so no wɔ abien no nyinaa nsafe.",
+      "why": "Otuaa ne fiewura ka fii address abien no nyinaa so bere koro mu, enti {answer} nso yɛ ne de. Afei hwɛ nea ɛno tuaa ho ka bio: wunim sɛ okohu dɔkota, na wunim nea ɔyɛ.",
+      "lesson": "Akatua biako a wɔanhwɛ yiye kyekyere address abien bom daa."
+    },
+    "shortcut": {
+      "title": "Ɔkwan tiatia",
+      "story": "Alice ahu kokoam pool no. Ɔde {amount} kɔ mu na osan yi fi mu gu address foforo so. Wɔ pool no mu no, obiara ntumi nni n’akyi.",
+      "question": "Sika a woyii bɛn na ɛyɛ ne de?",
+      "hint1": "Fee no da adi: {fee} na wɔde kɔ mu, na saa ara na wɔde fi mu.",
+      "hint2": "Fa sika dodow no toto ho kosi nɔma a etwa to no so.",
+      "why": "Yi fee no mprenu na sika a woyii biako pɛ na ɛne no hyia, na ankyɛ na ɛbae. Pool no de biribiara siei gye sika dodow no, na ɛno ara dɔɔso.",
+      "lesson": "Sika dodow koro a ɛkɔ mu na efi mu ntɛm so: saa na nnipa yi wɔn ho adi."
+    },
+    "patient": {
+      "title": "Nea ɔwɔ abotare",
+      "story": "Afei Alice yɛ no yiye. Ogyaw fã bi wɔ kokoam pool no mu, oyi sika dodow a edi mu a nnipa pii de di dwuma, na ɔtwɛn nna kakra.",
+      "question": "Sika a woyii bɛn na ɛyɛ ne de?",
+      "hint1": "So sika a woyii bi ne nea ɔde kɔɔ mu no hyia kosi nɔma a etwa to no so?",
+      "hint2": "Sika a woyii dodow sɛn na ebetumi ayɛ ne de saa ara?",
+      "why": "Sika a woyii a wɔahyɛ no nsow biara betumi ayɛ ne de, na biribiara nni nwoma no mu a ɛkyerɛ nsonsonoe a ɛda ntam.",
+      "lesson": "Sika dodow foforo ne abotare kakra: kokoam pool koro no ara, nanso saa bere yi ɛyɛɛ adwuma."
+    },
+    "private": {
+      "title": "Ne nyinaa yɛ kokoam",
+      "story": "Alice wɔ kokoam address afei, na obiara a otua no ka nso wɔ bi. Nsensanee yi mu biako yɛ n’akatua.",
+      "question": "Nsensanee bɛn na ɛyɛ Alice de?",
+      "hint1": "So biribi wɔ hɔ a ɛma nsensanee biako yɛ soronko wɔ nkae no ho?",
+      "hint2": "Obiara nni hɔ a ɔde kɔe, obiara nni hɔ a ogyee, sika dodow biara nni hɔ. Dɛn na aka?",
+      "why": "Ɔkwansrafo betumi ahu sɛ biribi asi, ne bere a esii. Ɛnyɛ onipa ko, ɛnyɛ nea ogyee, na ɛnyɛ dodow.",
+      "lesson": "Biribiara nni hɔ a ɛsɛ sɛ woyɛ no yiye, na biribiara nni hɔ a wubedi ho mfomso. Kokoam akatua nnyaw anamɔn biara a obi betumi adi akyi."
+    }
+  },
+  "end": {
+    "score": "Woasiesie nsɛm {total} a wobetumi asiesie mu {number}. Obiara ntumi nsiesie abien a aka no, sɛnea ne ho akokwaw biara.",
+    "how": "Sɛnea wobɛyɛ Alice a ɔwɔ awiei no, na ɛnyɛ nea ɔwɔ mfiase no:",
+    "wallet": "Fa <link>wallet a ɛwɔ kokoam address</link> di dwuma, na fa ɛno nkutoo ma nkurɔfo.",
+    "pay": "Tua ka kɔ kokoam address so baabiara a wubetumi.",
+    "takeOut": "Sɛ wuyi ZEC fi kokoam pool no mu a, paw sika dodow foforo na twɛn. <link>Linkability Check</link> ka sɛnea wode wo ho asie yiye kyerɛ wo."
+  }
+}

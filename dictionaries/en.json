@@ -537,6 +537,10 @@
       "title": "Zcash Exchanges (DEX)",
       "description": "Permissionless, censorship-resistant access to ZEC using decentralized exchanges"
     },
+    "followTheMoney": {
+      "title": "Follow the Money",
+      "description": "A game: you are the spy, and you have six cases to solve"
+    },
     "hashFunction": {
       "title": "Hash Functions",
       "description": "What is a Hash Function?"

@@ -468,6 +468,10 @@
       "title": "Zcash取引所（DEX）",
       "description": "分散型取引所を使った、許可不要で検閲耐性のあるZECへのアクセス"
     },
+    "followTheMoney": {
+      "title": "お金を追え",
+      "description": "ゲームです。あなたはスパイになり、六つの事件に挑みます"
+    },
     "hashFunction": {
       "title": "ハッシュ関数",
       "description": "ハッシュ関数とは何ですか？"

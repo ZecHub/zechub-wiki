@@ -1,0 +1,112 @@
+{
+  "title": "Dze Ga la Yome",
+  "description": "Wòe nye ŋkutsalawo. Nu nenie nàte ŋu anya tso Alice ŋu?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Aboloƒe",
+    "bikeShop": "Gasɔfiase",
+    "doctor": "Ðɔkta Stern",
+    "landlord": "Xɔtɔ"
+  },
+  "record": {
+    "title": "Dutoƒo nuŋlɔɖi",
+    "day": "Ŋkeke {number}",
+    "line": "Fli {number}",
+    "fee": "Adzɔ: {amount}",
+    "hidden": "le ɣaɣla",
+    "pool": "Gaƒuƒoƒo ɣaɣla",
+    "wentIn": "Ge ɖe eme (ZEC)",
+    "cameOut": "Do go (ZEC)",
+    "tap": "Zi adrɛs aɖe dzi nàdze eyome.",
+    "follow": "Dze {address} yome",
+    "lines": "Fliwo: {number}",
+    "received": "Exɔ: {amount}",
+    "handedOver": "Ena: {amount}"
+  },
+  "play": {
+    "cases": "Nyawo",
+    "case": "Nya {number}: {title}",
+    "right": "esɔ",
+    "wrong": "mesɔ o",
+    "nobody": "Ame aɖeke mate ŋu anya o",
+    "withdrawal": "{amount} yi {address}",
+    "answer": "Esiae nye nye ŋuɖoɖo",
+    "hint": "Na mɔfiamem",
+    "anotherHint": "Mɔfiame bubu",
+    "next": "Nya si kplɔe ɖo",
+    "again": "Fefe yeye, nya yeyewo",
+    "madeUp": "Alice, fiaseawo kple adrɛs siwo katã le afisia la nye nu siwo wotsɔ susu wɔe. Nya yeyewo le fefe yeye ɖe sia ɖe me."
+  },
+  "verdict": {
+    "solved": "Wokpɔ nya la gbɔ.",
+    "notThatOne": "Menye emae o.",
+    "canBeTold": "Woate ŋu anya, eye ale si wowɔnɛ nye esi.",
+    "nobody": "Esɔ. Ame aɖeke mate ŋu anya o, wò hã màte ŋui o.",
+    "luckyGuess": "Eyae nye ema vavã! Gake ɖe nèsusui ko, eye màte ŋu aɖo kpe edzi na ame aɖeke o.",
+    "unluckyGuess": "Menye eyae o, eye mɔ aɖeke meli woato anya o."
+  },
+  "cases": {
+    "salary": {
+      "title": "Fetu",
+      "story": "Alice dzra eƒe gasɔ xoxo na wò, eya ta ènya eƒe adrɛs: {alice}. Amesiame nya aboloƒe si wòwɔa dɔ le ƒe adrɛs. Nu sia nu si le chain sia dzi le dutoƒo.",
+      "question": "Ga nenie Alice xɔna le ɣleti me?",
+      "hint1": "Zi Alice ƒe adrɛs dzi nàdze eyome le nuŋlɔɖia me.",
+      "hint2": "Di ga home si vana edziedzi tso ame ɖeka ma ke gbɔ.",
+      "why": "Aboloƒea xea {amount} nɛ ɣleti sia ɣleti. Eye esi wòxea fe na amesiame zi ɖeka ta la, fifia ènya nu si eƒe hadɔwɔlawo hã xɔna.",
+      "lesson": "Ame sia ame si nya eƒe adrɛs la ate ŋu axlẽ esia: eƒe xɔtɔ, eƒe lɔlɔ̃tɔ xoxo, eƒe dɔtɔ si gbɔna."
+    },
+    "change": {
+      "title": "Ga susɔea",
+      "story": "Alice ƒle nu zi etɔ̃, eye wòdze egɔme tso {alice}. Eƒe gakotoku tsɔa ga la katã naa ɣesiaɣi, eye wòxɔa esi susɔ ɖe adrɛs yeye kura dzi. Esusu be ema ɣla ye.",
+      "question": "Adrɛs ka dzie Alice ƒe ga le fifia?",
+      "hint1": "Fexexe ɖe sia ɖe ƒe akpa eve li. Ðeka yi fiase me, eye evelia trɔ va Alice gbɔ.",
+      "hint2": "Fiase aɖeke mexɔa {amount} o. Ga home si de blibo lae nye asia.",
+      "why": "Ga home si mede blibo o lae nye eƒe ga susɔea ɣesiaɣi. Dze eyome zi etɔ̃, eye nàɖo {answer}.",
+      "lesson": "Adrɛs yeye na fexexe ɖe sia ɖe dze abe nu ɣaɣla ene. Ga susɔea ɖenɛ ɖe go."
+    },
+    "together": {
+      "title": "Adrɛs evelia",
+      "story": "Ènya Alice ƒe adrɛs {alice}. Evelia hã le esi, eye megblɔe na ame aɖeke kpɔ o.",
+      "question": "Adrɛs bubu kae nye Alice tɔ?",
+      "hint1": "Di fexexe si tso adrɛs eve dzi zi ɖeka.",
+      "hint2": "Ame si xea fe tso adrɛs eve dzi la, evea siaa ƒe safuiwo le esi.",
+      "why": "Exe fe na eƒe xɔtɔ tso adrɛs eveawo dzi zi ɖeka, eya ta {answer} hã nye etɔ. Azɔ kpɔ nu bubu si ta ema xe fe ɖo: ènya be eyina ɖɔkta gbɔ, eye nènya amekae.",
+      "lesson": "Fexexe ɖeka si me womekpɔ nyuie o la blaa adrɛs eve ɖekae tegbee."
+    },
+    "shortcut": {
+      "title": "Mɔ kpuia",
+      "story": "Alice ke ɖe gaƒuƒoƒo ɣaɣla la ŋu. Edea {amount} eme, eye wògaɖenɛ dana ɖe adrɛs yeye dzi. Le ƒuƒoƒoa me la, ame aɖeke mate ŋu adze eyome o.",
+      "question": "Ga ɖeɖe kae nye etɔ?",
+      "hint1": "Adzɔa le dutoƒo: {fee} na gege ɖe eme, eye nenema ke na dodo.",
+      "hint2": "Tsɔ ga homeawo sɔ kple wo nɔewo vaseɖe xexlẽdzesi mamlɛa dzi.",
+      "why": "Ðe adzɔa ɖa zi eve, eye ga ɖeɖe ɖeka koe sɔ, eye medidi hafi wòva o. Ƒuƒoƒoa ɣla nu sia nu negbe ga homea ko, eye ema de.",
+      "lesson": "Ga home ɖeka ma ke si ge ɖe eme eye wòdo go le ɣeyiɣi kpui aɖe me: alea amewo ɖea wo ɖokui ɖe goe."
+    },
+    "patient": {
+      "title": "Dzigbɔɖitɔ",
+      "story": "Azɔ Alice wɔe nyuie. Egblẽa akpa aɖe ɖe gaƒuƒoƒo ɣaɣla la me, eɖea ga home blibo si ame geɖewo zãna, eye wòlalana ŋkeke ʋee aɖewo.",
+      "question": "Ga ɖeɖe kae nye etɔ?",
+      "hint1": "Ðe ga ɖeɖe aɖe sɔ kple ga si wòde eme vaseɖe xexlẽdzesi mamlɛa dzia?",
+      "hint2": "Ga ɖeɖe nenie ate ŋu anye etɔ nenema ke?",
+      "why": "Ga ɖeɖe ɖe sia ɖe si wode dzesii la ate ŋu anye etɔ, eye naneke mele nuŋlɔɖia me si ma wo ɖe vovo o.",
+      "lesson": "Ga home bubu kple dzigbɔɖi vi aɖe: gaƒuƒoƒo ɣaɣla ma ke, gake fifia la, edze edzi."
+    },
+    "private": {
+      "title": "Wo katã le ɣaɣla",
+      "story": "Adrɛs ɣaɣla le Alice si fifia, eye nenema ke wòle na ame sia ame si wòxea fe na. Fli siawo dometɔ ɖeka nye eƒe fexexe.",
+      "question": "Fli kae nye Alice tɔ?",
+      "hint1": "Ðe nane li si na fli ɖeka to vovo na bubuawoa?",
+      "hint2": "Ame aɖeke meli si ɖoe ɖa o, ame aɖeke meli si xɔe o, ga home aɖeke meli o. Nu kae susɔ?",
+      "why": "Ŋkutsalawo ate ŋu akpɔe be nane dzɔ, kple ɣeyiɣi si me wòdzɔ. Menye ame si wɔe o, menye ame si wowɔe na o, eye menye ga home nenie o.",
+      "lesson": "Naneke meli wòle be nàwɔ nyuie o, eye naneke meli nàda vo le eŋu o. Fexexe ɣaɣlawo megblẽa afɔtoƒe aɖeke si yome woate ŋu adze la ɖi o."
+    }
+  },
+  "end": {
+    "score": "Èkpɔ nya {number} gbɔ le nya {total} siwo gbɔ woate ŋu akpɔ dome. Ame aɖeke mekpɔa eve mamlɛawo gbɔ o, aleke kee wòɖanya nui o.",
+    "how": "Ale si nànye Alice si le nuwuwua, ke menye esi le gɔmedzedzea o:",
+    "wallet": "Zã <link>gakotoku si me adrɛs ɣaɣlawo le</link>, eye nàtsɔ mawo ko ana amewo.",
+    "pay": "Xe fe ɖe adrɛs ɣaɣlawo dzi le afi sia afi si nàte ŋui.",
+    "takeOut": "Ne èɖe ZEC le gaƒuƒoƒo ɣaɣla la me la, tia ga home bubu eye nàlala. <link>Linkability Check</link> agblɔ ale si nèɣla ɖokuiwòe nyuie na wò."
+  }
+}

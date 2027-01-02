@@ -468,6 +468,10 @@
       "title": "Corretoras Zcash (DEX)",
       "description": "Acesso sem permissão e resistente à censura a ZEC usando corretoras descentralizadas"
     },
+    "followTheMoney": {
+      "title": "Siga o dinheiro",
+      "description": "Um jogo: você é o espião e tem seis casos para resolver"
+    },
     "hashFunction": {
       "title": "Funções hash",
       "description": "O que é uma função hash?"

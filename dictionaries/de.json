@@ -468,6 +468,10 @@
       "title": "Zcash-Börsen (DEX)",
       "description": "Erlaubnisfreier, zensurresistenter Zugang zu ZEC über dezentrale Börsen"
     },
+    "followTheMoney": {
+      "title": "Folge dem Geld",
+      "description": "Ein Spiel: Du bist der Spion und hast sechs Fälle zu lösen"
+    },
     "hashFunction": {
       "title": "Hash-Funktionen",
       "description": "Was ist eine Hash-Funktion?"

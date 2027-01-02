@@ -1,0 +1,112 @@
+{
+  "title": "Paranın İzini Sür",
+  "description": "Casus sizsiniz. Alice hakkında ne kadar şey öğrenebilirsiniz?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Fırın",
+    "bikeShop": "Bisikletçi",
+    "doctor": "Dr. Stern",
+    "landlord": "Ev sahibi"
+  },
+  "record": {
+    "title": "Herkese açık kayıt",
+    "day": "Gün {number}",
+    "line": "Satır {number}",
+    "fee": "Ücret: {amount}",
+    "hidden": "gizli",
+    "pool": "Gizli havuz",
+    "wentIn": "Giren (ZEC)",
+    "cameOut": "Çıkan (ZEC)",
+    "tap": "Takip etmek için bir adrese dokunun.",
+    "follow": "Takip et: {address}",
+    "lines": "Satır sayısı: {number}",
+    "received": "Alınan: {amount}",
+    "handedOver": "Verilen: {amount}"
+  },
+  "play": {
+    "cases": "Vakalar",
+    "case": "Vaka {number}: {title}",
+    "right": "doğru",
+    "wrong": "yanlış",
+    "nobody": "Bunu kimse bilemez",
+    "withdrawal": "{amount}, adres {address}",
+    "answer": "Cevabım bu",
+    "hint": "Bana bir ipucu ver",
+    "anotherHint": "Bir ipucu daha",
+    "next": "Sonraki vaka",
+    "again": "Yeni oyun, yeni vakalar",
+    "madeUp": "Alice, dükkânlar ve buradaki tüm adresler uydurmadır. Her yeni oyunda yeni vakalar olur."
+  },
+  "verdict": {
+    "solved": "Vaka çözüldü.",
+    "notThatOne": "O değil.",
+    "canBeTold": "Bu öğrenilebilir, işte böyle.",
+    "nobody": "Doğru. Bunu kimse bilemez, siz bile.",
+    "luckyGuess": "Gerçekten oydu! Ama tahmin ettiniz ve bunu kimseye kanıtlayamazdınız.",
+    "unluckyGuess": "O değildi ve bilmenin bir yolu yoktu."
+  },
+  "cases": {
+    "salary": {
+      "title": "Maaş",
+      "story": "Alice size eski bisikletini sattı, bu yüzden adresini biliyorsunuz: {alice}. Çalıştığı fırının adresini herkes bilir. Bu zincirdeki her şey herkese açık.",
+      "question": "Alice ayda ne kadar kazanıyor?",
+      "hint1": "Kayıt boyunca takip etmek için Alice'in adresine dokunun.",
+      "hint2": "Aynı kişiden tekrar tekrar gelen bir tutar arayın.",
+      "why": "Fırın ona her ay {amount} ödüyor. Herkese aynı anda ödediği için artık iş arkadaşlarının ne kazandığını da biliyorsunuz.",
+      "lesson": "Adresini bilen herkes bunu okuyabilir: ev sahibi, eski sevgilisi, bir sonraki işvereni."
+    },
+    "change": {
+      "title": "Para üstü",
+      "story": "Alice, {alice} adresinden başlayarak üç kez alışveriş yaptı. Cüzdanı her zaman paranın tamamını verir ve kalanını yepyeni bir adrese geri alır. Alice bunun kendisini gizlediğini sanıyor.",
+      "question": "Alice'in parası şimdi hangi adreste?",
+      "hint1": "Her ödemenin iki parçası var. Biri dükkâna gitti, diğeri Alice'e geri döndü.",
+      "hint2": "Hiçbir dükkân {amount} istemez. Yuvarlak tutar fiyattır.",
+      "why": "Küsuratlı tutar her zaman onun para üstüdür. Onu üç kez takip ederseniz şuraya varırsınız: {answer}.",
+      "lesson": "Her ödemeye yeni bir adres gizli görünür. Para üstü onu ele verir."
+    },
+    "together": {
+      "title": "İkinci adres",
+      "story": "Alice'in adresini biliyorsunuz: {alice}. Bir de ikinci adresi var ve bundan kimseye söz etmedi.",
+      "question": "Başka hangi adres Alice'e ait?",
+      "hint1": "Aynı anda iki adresten çıkan bir ödeme arayın.",
+      "hint2": "İki adresten ödeme yapan, ikisinin de anahtarlarına sahiptir.",
+      "why": "Ev sahibine iki adresten birden ödeme yaptı, demek ki bu adres de onun: {answer}. Şimdi oradan başka neye ödeme yapıldığına bakın: doktora gittiğini ve hangisine gittiğini biliyorsunuz.",
+      "lesson": "Tek bir dikkatsiz ödeme iki adresi sonsuza dek birbirine bağlar."
+    },
+    "shortcut": {
+      "title": "Kestirme yol",
+      "story": "Alice gizli havuzu keşfetti. İçeri {amount} gönderiyor ve yeni bir adrese geri çekiyor. Havuzun içinde onu kimse takip edemez.",
+      "question": "Hangi çekim onun?",
+      "hint1": "Ücret herkese açık: girerken {fee}, çıkarken de bir o kadar.",
+      "hint2": "Tutarları son basamağına kadar karşılaştırın.",
+      "why": "Ücreti iki kez çıkarın: yalnızca bir çekim uyuyor ve o da kısa süre sonra yapılmış. Havuz tutar dışında her şeyi gizledi ve bu yetti.",
+      "lesson": "Kısa arayla giren ve çıkan aynı tutar: insanlar kendilerini böyle ele verir."
+    },
+    "patient": {
+      "title": "Sabırlı olan",
+      "story": "Alice bu kez doğru yapıyor. Bir kısmını gizli havuzda bırakıyor, birçok kişinin kullandığı yuvarlak bir tutar çekiyor ve birkaç gün bekliyor.",
+      "question": "Hangi çekim onun?",
+      "hint1": "Yatırdığı tutara son basamağına kadar uyan bir çekim var mı?",
+      "hint2": "Kaç çekim aynı şekilde onun olabilir?",
+      "why": "İşaretli çekimlerin her biri onun olabilir ve kayıtta onları ayıran hiçbir şey yok.",
+      "lesson": "Farklı bir tutar ve biraz sabır: aynı gizli havuz, ama bu kez işe yarıyor."
+    },
+    "private": {
+      "title": "Her şey gizli",
+      "story": "Alice'in artık gizli bir adresi var, ödeme yaptığı herkesin de öyle. Bu satırlardan biri onun ödemesi.",
+      "question": "Hangi satır Alice'in?",
+      "hint1": "Bir satırı diğerlerinden farklı kılan bir şey var mı?",
+      "hint2": "Gönderen yok, alıcı yok, tutar yok. Geriye ne kaldı?",
+      "why": "Bir casus bir şeyin olduğunu ve ne zaman olduğunu görür. Kimin, kime ve ne kadar gönderdiğini göremez.",
+      "lesson": "Doğru yapılacak ya da yanlış yapılacak bir şey yok. Gizli ödemeler takip edilebilecek bir iz bırakmaz."
+    }
+  },
+  "end": {
+    "score": "Çözülebilen {total} vakadan {number} tanesini çözdünüz. Diğer ikisini ne kadar zeki olursa olsun kimse çözemez.",
+    "how": "Baştaki değil, sondaki Alice olmak için:",
+    "wallet": "<link>Gizli adresleri olan bir cüzdan</link> kullanın ve yalnızca o adresleri verin.",
+    "pay": "Mümkün olan her yerde gizli adreslere ödeme yapın.",
+    "takeOut": "Gizli havuzdan ZEC çekerseniz başka bir tutar seçin ve bekleyin. <link>Linkability Check</link> ne kadar göze batmadığınızı söyler."
+  }
+}

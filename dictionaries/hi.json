@@ -468,6 +468,10 @@
       "title": "Zcash Exchanges (DEX)",
       "description": "decentralized exchanges का उपयोग करके ZEC तक permissionless, censorship-resistant पहुँच"
     },
+    "followTheMoney": {
+      "title": "पैसे का पीछा करें",
+      "description": "एक खेल: जासूस आप हैं, और आपको छह मामले सुलझाने हैं"
+    },
     "hashFunction": {
       "title": "हैश फ़ंक्शंस",
       "description": "हैश फ़ंक्शन क्या है?"

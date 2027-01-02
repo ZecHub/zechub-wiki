@@ -1,0 +1,112 @@
+{
+  "title": "Soro Ego Ahụ",
+  "description": "Ị bụ onye nledo. Ihe ole ka ị ga-achọpụtali gbasara Alice?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Ụlọ achịcha",
+    "bikeShop": "Ụlọ ahịa igwe",
+    "doctor": "Dọkịta Stern",
+    "landlord": "Onye nwe ụlọ"
+  },
+  "record": {
+    "title": "Ndekọ ọha",
+    "day": "Ụbọchị {number}",
+    "line": "Ahịrị {number}",
+    "fee": "Ụgwọ: {amount}",
+    "hidden": "ezoro ezo",
+    "pool": "Pool nzuzo",
+    "wentIn": "Batara (ZEC)",
+    "cameOut": "Pụrụ (ZEC)",
+    "tap": "Pịa adreesị ka ị soro ya.",
+    "follow": "Soro {address}",
+    "lines": "Ahịrị ole: {number}",
+    "received": "Natara: {amount}",
+    "handedOver": "Nyere: {amount}"
+  },
+  "play": {
+    "cases": "Ikpe",
+    "case": "Ikpe {number}: {title}",
+    "right": "ziri ezi",
+    "wrong": "ezighi ezi",
+    "nobody": "Ọ dịghị onye nwere ike ịma",
+    "withdrawal": "{amount} gaa {address}",
+    "answer": "Nke a bụ azịza m",
+    "hint": "Nye m ndụmọdụ",
+    "anotherHint": "Ndụmọdụ ọzọ",
+    "next": "Ikpe na-esote",
+    "again": "Egwuregwu ọhụrụ, ikpe ọhụrụ",
+    "madeUp": "Alice, ụlọ ahịa ndị ahụ na adreesị niile dị ebe a bụ akụkọ ifo. Egwuregwu ọhụrụ ọ bụla nwere ikpe ọhụrụ."
+  },
+  "verdict": {
+    "solved": "Edozila ikpe ahụ.",
+    "notThatOne": "Ọ bụghị nke ahụ.",
+    "canBeTold": "Enwere ike ịmata ya, ma otu a ka e si eme ya.",
+    "nobody": "Ọ dị mma. Ọ dịghị onye nwere ike ịma, gị onwe gị kwa.",
+    "luckyGuess": "Ọ bụ ya n'eziokwu! Mana ị tụrụ ya atụ, ị gaghịkwa enwe ike igosi onye ọ bụla na ọ bụ ya.",
+    "unluckyGuess": "Ọ bụghị ya, e nweghịkwa ụzọ a ga-esi mara."
+  },
+  "cases": {
+    "salary": {
+      "title": "Ụgwọ ọnwa",
+      "story": "Alice rere gị igwe ochie ya, ya mere ị maara adreesị ya: {alice}. Onye ọ bụla maara adreesị ụlọ achịcha ebe ọ na-arụ ọrụ. Ihe niile dị na chain a bụ nke ọha.",
+      "question": "Ego ole ka Alice na-enweta n'ọnwa?",
+      "hint1": "Pịa adreesị Alice ka ị soro ya na ndekọ ahụ.",
+      "hint2": "Chọọ ego na-abata ugboro ugboro site n'aka otu onye ahụ.",
+      "why": "Ụlọ achịcha ahụ na-akwụ ya {amount} kwa ọnwa. Ebe ọ na-akwụ mmadụ niile n'otu oge, ị maaralarị ihe ndị ọrụ ibe ya na-enwetakwa.",
+      "lesson": "Onye ọ bụla maara adreesị ya nwere ike ịgụ nke a: onye nwe ụlọ ya, onye ya na ya hụbụrụ n'anya, onye ga-ewe ya n'ọrụ ọzọ."
+    },
+    "change": {
+      "title": "Ego fọdụrụ",
+      "story": "Alice zụrụ ahịa ugboro atọ, malite na {alice}. E-akpa ego ya na-enyefe ego niile mgbe niile wee nata nke fọdụrụ n'adreesị ọhụrụ kpamkpam. O chere na nke ahụ na-ezo ya.",
+      "question": "Kedu adreesị ego Alice dị ugbu a?",
+      "hint1": "Ịkwụ ụgwọ ọ bụla nwere akụkụ abụọ. Otu gara ụlọ ahịa, nke ọzọ laghachikwutere Alice.",
+      "hint2": "Ọ dịghị ụlọ ahịa na-ana {amount}. Ego zuru ezu bụ ọnụ ahịa ya.",
+      "why": "Ego na-ezughị ezu bụ ego fọdụụrụ ya mgbe niile. Soro ya ugboro atọ, ị ga-erute {answer}.",
+      "lesson": "Adreesị ọhụrụ maka ịkwụ ụgwọ ọ bụla yiri ihe nzuzo. Ego fọdụrụ na-ekpughe ya."
+    },
+    "together": {
+      "title": "Adreesị nke abụọ",
+      "story": "Ị maara adreesị Alice, {alice}. O nwekwara nke abụọ, ọ gwabeghịkwa onye ọ bụla banyere ya.",
+      "question": "Kedu adreesị ọzọ bụ nke Alice?",
+      "hint1": "Chọọ ịkwụ ụgwọ si n'adreesị abụọ n'otu oge.",
+      "hint2": "Onye na-akwụ ụgwọ site n'adreesị abụọ nwere igodo ha abụọ.",
+      "why": "O si n'adreesị abụọ ahụ kwụọ onye nwe ụlọ ya n'otu oge, ya mere {answer} bụkwa nke ya. Ugbu a lee ihe ọzọ nke ahụ kwụrụ ụgwọ ya: ị maara na ọ na-ahụ dọkịta, marakwa onye ọ bụ.",
+      "lesson": "Otu ịkwụ ụgwọ nlegharị anya na-ejikọ adreesị abụọ ruo mgbe ebighị ebi."
+    },
+    "shortcut": {
+      "title": "Ụzọ mkpirisi",
+      "story": "Alice achọpụtala pool nzuzo. Ọ na-etinye {amount} ma wepụtakwa ya n'adreesị ọhụrụ. N'ime pool ahụ, ọ dịghị onye nwere ike iso ya.",
+      "question": "Kedu nwepụta bụ nke ya?",
+      "hint1": "Ụgwọ ahụ bụ nke ọha: {fee} iji banye, otu ego ahụkwa iji pụta.",
+      "hint2": "Jiri ego ndị ahụ tụnyere ruo na nọmba ikpeazụ.",
+      "why": "Wepụ ụgwọ ahụ ugboro abụọ, naanị otu nwepụta dabara, ọ bịakwara n'oge na-adịghị anya. Pool ahụ zoro ihe niile ma e wezụga ego ole ọ bụ, nke ahụ zukwara.",
+      "lesson": "Otu ego ahụ na-abanye ma na-apụta n'obere oge: otu a ka ndị mmadụ si ekpughe onwe ha."
+    },
+    "patient": {
+      "title": "Onye nwere ndidi",
+      "story": "Ugbu a Alice mere ya nke ọma. Ọ hapụrụ otu akụkụ na pool nzuzo, wepụta ego zuru ezu ọtụtụ mmadụ na-eji, ma chere ụbọchị ole na ole.",
+      "question": "Kedu nwepụta bụ nke ya?",
+      "hint1": "Ọ dị nwepụta dabara na ego o tinyere ruo na nọmba ikpeazụ?",
+      "hint2": "Nwepụta ole nwekwara ike ịbụ nke ya?",
+      "why": "Nwepụta ọ bụla e kara akara nwere ike ịbụ nke ya, ọ dịghịkwa ihe dị na ndekọ ahụ na-egosi ọdịiche ha.",
+      "lesson": "Ego ọzọ na ntakịrị ndidi: otu pool nzuzo ahụ, mana oge a ọ rụrụ ọrụ."
+    },
+    "private": {
+      "title": "Ihe niile bụ nzuzo",
+      "story": "Alice nwere adreesị nzuzo ugbu a, otú ahụkwa ka onye ọ bụla ọ na-akwụ dị. Otu n'ime ahịrị ndị a bụ ịkwụ ụgwọ ya.",
+      "question": "Kedu ahịrị bụ nke Alice?",
+      "hint1": "Ọ dị ihe mere otu ahịrị ji dị iche na ndị ọzọ?",
+      "hint2": "Enweghị onye zitere, enweghị onye natara, enweghị ego ole. Gịnị fọdụrụ?",
+      "why": "Onye nledo nwere ike ịhụ na ihe mere, na mgbe o mere. Ọ bụghị onye, ọ bụghị onye e nyere, ọ bụghịkwa ego ole.",
+      "lesson": "Ọ dịghị ihe ị ga-eme nke ọma, ọ dịghịkwa ihe ị ga-emehie. Ịkwụ ụgwọ nzuzo anaghị ahapụ akara ụkwụ mmadụ ga-eso."
+    }
+  },
+  "end": {
+    "score": "Ị doziri {number} n'ime ikpe {total} e nwere ike idozi. Ọ dịghị onye na-edozi abụọ ndị ọzọ, n'agbanyeghị otú o si mara ihe.",
+    "how": "Otu ị ga-esi bụrụ Alice nke ọgwụgwụ, ọ bụghị nke mmalite:",
+    "wallet": "Jiri <link>e-akpa ego nwere adreesị nzuzo</link>, nyekwa naanị ndị ahụ.",
+    "pay": "Kwụọ ụgwọ n'adreesị nzuzo ebe ọ bụla i nwere ike.",
+    "takeOut": "Ọ bụrụ na i wepụta ZEC na pool nzuzo, họrọ ego ọzọ ma chere. <link>Linkability Check</link> na-agwa gị otu i si zoo nke ọma."
+  }
+}

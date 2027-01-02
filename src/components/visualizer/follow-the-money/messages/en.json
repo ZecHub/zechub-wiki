@@ -1,0 +1,112 @@
+{
+  "title": "Follow the Money",
+  "description": "You are the spy. How much can you find out about Alice?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Bakery",
+    "bikeShop": "Bike shop",
+    "doctor": "Dr. Stern",
+    "landlord": "Landlord"
+  },
+  "record": {
+    "title": "The public record",
+    "day": "Day {number}",
+    "line": "Line {number}",
+    "fee": "Fee: {amount}",
+    "hidden": "hidden",
+    "pool": "Private pool",
+    "wentIn": "Went in (ZEC)",
+    "cameOut": "Came out (ZEC)",
+    "tap": "Tap an address to follow it.",
+    "follow": "Follow {address}",
+    "lines": "Lines: {number}",
+    "received": "Received: {amount}",
+    "handedOver": "Handed over: {amount}"
+  },
+  "play": {
+    "cases": "Cases",
+    "case": "Case {number}: {title}",
+    "right": "right",
+    "wrong": "wrong",
+    "nobody": "Nobody can tell",
+    "withdrawal": "{amount} to {address}",
+    "answer": "That's my answer",
+    "hint": "Give me a hint",
+    "anotherHint": "Another hint",
+    "next": "Next case",
+    "again": "New game, new cases",
+    "madeUp": "Alice, the shops and every address here are made up. Each new game has new cases."
+  },
+  "verdict": {
+    "solved": "Case solved.",
+    "notThatOne": "Not that one.",
+    "canBeTold": "It can be told, and here's how.",
+    "nobody": "Right. Nobody can tell, not even you.",
+    "luckyGuess": "That's really the one! But you guessed, and you couldn't prove it to anybody.",
+    "unluckyGuess": "That wasn't it, and there was no way to know."
+  },
+  "cases": {
+    "salary": {
+      "title": "The salary",
+      "story": "Alice sold you her old bike, so you know her address: {alice}. Everybody knows the address of the bakery where she works. Everything on this chain is public.",
+      "question": "How much does Alice earn a month?",
+      "hint1": "Tap Alice's address to follow it through the record.",
+      "hint2": "Look for an amount that comes in again and again from the same payer.",
+      "why": "The bakery pays her {amount} every month. And because it pays everybody at once, you now know what her colleagues earn too.",
+      "lesson": "Anyone who knows her address can read this: her landlord, her ex, her next employer."
+    },
+    "change": {
+      "title": "The change",
+      "story": "Alice went shopping three times, starting from {alice}. Her wallet always hands over all the money and gets the rest back on a brand new address. She thinks that hides her.",
+      "question": "Which address has Alice's money now?",
+      "hint1": "Each payment has two parts. One went to a shop, the other came back to Alice.",
+      "hint2": "No shop charges {amount}. The round amount is the price.",
+      "why": "The odd amount is always her change. Follow it three times and you end up at {answer}.",
+      "lesson": "A new address for every payment looks private. The change gives it away."
+    },
+    "together": {
+      "title": "The second address",
+      "story": "You know Alice's address {alice}. She also has a second one, and she's never told anybody about it.",
+      "question": "Which address belongs to Alice too?",
+      "hint1": "Look for a payment that came from two addresses at once.",
+      "hint2": "Whoever pays from two addresses has the keys to both.",
+      "why": "She paid her landlord from both addresses at once, so {answer} is hers as well. Now look what that one paid for: you know that she sees a doctor, and which one.",
+      "lesson": "One careless payment connects two addresses for good."
+    },
+    "shortcut": {
+      "title": "The shortcut",
+      "story": "Alice has discovered the private pool. She sends in {amount} and takes it out again on a new address. Inside the pool, nobody can follow her.",
+      "question": "Which withdrawal is hers?",
+      "hint1": "The fee is public: {fee} to go in, and the same to come out.",
+      "hint2": "Compare the amounts down to the last digit.",
+      "why": "Take the fee off twice and only one withdrawal fits, and it came soon after. The pool hid everything except the amount, and that was enough.",
+      "lesson": "The same amount in and out, soon after each other: that's how people give themselves away."
+    },
+    "patient": {
+      "title": "The patient one",
+      "story": "Now Alice does it right. She leaves a part in the private pool, takes out a round amount that many people use, and gives it a few days.",
+      "question": "Which withdrawal is hers?",
+      "hint1": "Does any withdrawal fit her deposit to the last digit?",
+      "hint2": "How many withdrawals could be hers just as well?",
+      "why": "Every marked withdrawal could be hers, and nothing on the record tells them apart.",
+      "lesson": "Another amount and a little patience: the same private pool, but this time it works."
+    },
+    "private": {
+      "title": "All private",
+      "story": "Alice has a private address now, and so does everyone she pays. One of these lines is her payment.",
+      "question": "Which line is Alice's?",
+      "hint1": "Is there anything that makes one line different from the others?",
+      "hint2": "No sender, no receiver, no amount. What's left?",
+      "why": "A spy can see that something happened, and when. Not who, not to whom and not how much.",
+      "lesson": "Nothing to get right and nothing to get wrong. Private payments simply leave no trail to follow."
+    }
+  },
+  "end": {
+    "score": "You solved {number} of the {total} cases that can be solved. Nobody solves the other two, however clever they are.",
+    "how": "How to be the Alice from the end, and not the one from the beginning:",
+    "wallet": "Use a <link>wallet with private addresses</link>, and give out only those.",
+    "pay": "Pay to private addresses where you can.",
+    "takeOut": "If you take ZEC out of the private pool, choose another amount and wait. The <link>Linkability Check</link> tells you how well it blends in."
+  }
+}

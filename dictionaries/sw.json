@@ -468,6 +468,10 @@
       "title": "Kubadilishana Zcash (DEX)",
       "description": "Kibali, upinzani-censorship upatikanaji wa ZEC kutumia kubadilishana madaraka"
     },
+    "followTheMoney": {
+      "title": "Fuata Pesa",
+      "description": "Mchezo: wewe ni jasusi, na una kesi sita za kutatua"
+    },
     "hashFunction": {
       "title": "Kazi za Hash",
       "description": "Ni nini kazi Hash?"

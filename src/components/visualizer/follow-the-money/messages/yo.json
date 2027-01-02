@@ -1,0 +1,112 @@
+{
+  "title": "Tẹ̀lé Owó Náà",
+  "description": "Ìwọ ni amí. Báwo ni ohun tí o lè mọ̀ nípa Alice ṣe pọ̀ tó?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Ilé búrẹ́dì",
+    "bikeShop": "Ṣọ́ọ̀bù kẹ̀kẹ́",
+    "doctor": "Dókítà Stern",
+    "landlord": "Onílé"
+  },
+  "record": {
+    "title": "Àkọsílẹ̀ gbangba",
+    "day": "Ọjọ́ {number}",
+    "line": "Ìlà {number}",
+    "fee": "Owó nẹ́tíwọ́ọ̀kì: {amount}",
+    "hidden": "ó farasin",
+    "pool": "Púùlù ìkọ̀kọ̀",
+    "wentIn": "Ó wọlé (ZEC)",
+    "cameOut": "Ó jáde (ZEC)",
+    "tap": "Tẹ àdírẹ́sì kan láti tẹ̀lé e.",
+    "follow": "Tẹ̀lé {address}",
+    "lines": "Iye ìlà: {number}",
+    "received": "Ó gbà: {amount}",
+    "handedOver": "Ó fi sílẹ̀: {amount}"
+  },
+  "play": {
+    "cases": "Àwọn ẹjọ́",
+    "case": "Ẹjọ́ {number}: {title}",
+    "right": "ó tọ̀nà",
+    "wrong": "kò tọ̀nà",
+    "nobody": "Kò sí ẹni tó lè mọ̀",
+    "withdrawal": "{amount} sí {address}",
+    "answer": "Ìdáhùn mi nìyí",
+    "hint": "Fún mi ní ìtọ́sọ́nà",
+    "anotherHint": "Ìtọ́sọ́nà mìíràn",
+    "next": "Ẹjọ́ tó kàn",
+    "again": "Eré tuntun, ẹjọ́ tuntun",
+    "madeUp": "Àròsọ ni Alice, àwọn ṣọ́ọ̀bù àti gbogbo àdírẹ́sì tó wà níbí. Eré tuntun kọ̀ọ̀kan ní àwọn ẹjọ́ tuntun."
+  },
+  "verdict": {
+    "solved": "O ti yanjú ẹjọ́ náà.",
+    "notThatOne": "Kì í ṣe ìyẹn.",
+    "canBeTold": "Ó ṣeé mọ̀, bí ó sì ṣe rí nìyí.",
+    "nobody": "Ó tọ̀nà. Kò sí ẹni tó lè mọ̀, ìwọ náà kò lè mọ̀.",
+    "luckyGuess": "Òun gan-an ni! Ṣùgbọ́n ìméfò ni o ṣe, o kò sì lè fi hàn ẹnikẹ́ni.",
+    "unluckyGuess": "Kì í ṣe òun, kò sì sí ọ̀nà láti mọ̀."
+  },
+  "cases": {
+    "salary": {
+      "title": "Owó oṣù",
+      "story": "Alice ta kẹ̀kẹ́ rẹ̀ àtijọ́ fún ọ, nítorí náà o mọ àdírẹ́sì rẹ̀: {alice}. Gbogbo ènìyàn mọ àdírẹ́sì ilé búrẹ́dì tó ti ń ṣiṣẹ́. Gbogbo ohun tó wà lórí chain yìí ló hàn sí gbangba.",
+      "question": "Èló ni Alice ń gbà lóṣù?",
+      "hint1": "Tẹ àdírẹ́sì Alice láti tẹ̀lé e nínú àkọsílẹ̀ náà.",
+      "hint2": "Wá iye kan tó ń wọlé léraléra láti ọ̀dọ̀ ẹni kan náà.",
+      "why": "Ilé búrẹ́dì náà ń san {amount} fún un lóṣooṣù. Nítorí pé ó ń san fún gbogbo wọn lẹ́ẹ̀kan náà, o ti mọ ohun tí àwọn ẹlẹgbẹ́ rẹ̀ ń gbà pẹ̀lú.",
+      "lesson": "Ẹnikẹ́ni tó mọ àdírẹ́sì rẹ̀ lè ka èyí: onílé rẹ̀, olólùfẹ́ rẹ̀ àtijọ́, ẹni tí yóò gbà á síṣẹ́ lọ́la."
+    },
+    "change": {
+      "title": "Ṣéńjì",
+      "story": "Alice ra nǹkan nígbà mẹ́ta, ó bẹ̀rẹ̀ láti {alice}. Gbogbo owó ni àpò owó rẹ̀ máa ń fi sílẹ̀, tí yóò sì gba èyí tó kù sí àdírẹ́sì tuntun pátápátá. Ó rò pé ìyẹn ń fi òun pamọ́.",
+      "question": "Àdírẹ́sì wo ni owó Alice wà báyìí?",
+      "hint1": "Ìsanwó kọ̀ọ̀kan ní apá méjì. Ọ̀kan lọ sí ṣọ́ọ̀bù, èkejì padà sọ́dọ̀ Alice.",
+      "hint2": "Kò sí ṣọ́ọ̀bù tó ń gba {amount}. Iye tó pé ni iye owó ọjà.",
+      "why": "Iye tí kò pé ni ṣéńjì rẹ̀ nígbà gbogbo. Tẹ̀lé e nígbà mẹ́ta, wàá dé {answer}.",
+      "lesson": "Àdírẹ́sì tuntun fún ìsanwó kọ̀ọ̀kan dà bí ìkọ̀kọ̀. Ṣéńjì ló ń tú àṣírí rẹ̀."
+    },
+    "together": {
+      "title": "Àdírẹ́sì kejì",
+      "story": "O mọ àdírẹ́sì Alice, {alice}. Ó tún ní èkejì, kò sì tíì sọ fún ẹnikẹ́ni rí.",
+      "question": "Àdírẹ́sì mìíràn wo ló jẹ́ ti Alice?",
+      "hint1": "Wá ìsanwó tó wá láti àdírẹ́sì méjì lẹ́ẹ̀kan náà.",
+      "hint2": "Ẹni tó bá sanwó láti àdírẹ́sì méjì ní kọ́kọ́rọ́ méjèèjì.",
+      "why": "Ó san owó onílé rẹ̀ láti àdírẹ́sì méjèèjì lẹ́ẹ̀kan náà, nítorí náà tirẹ̀ ni {answer} pẹ̀lú. Wo ohun mìíràn tí ìyẹn sanwó fún: o ti mọ̀ pé ó ń rí dókítà, o sì mọ dókítà náà.",
+      "lesson": "Ìsanwó àìbìkítà kan ṣoṣo ń so àdírẹ́sì méjì pọ̀ títí láé."
+    },
+    "shortcut": {
+      "title": "Ọ̀nà àbùjá",
+      "story": "Alice ti ṣàwárí púùlù ìkọ̀kọ̀. Ó fi {amount} sínú rẹ̀, ó sì tún yọ ọ́ sí àdírẹ́sì tuntun. Nínú púùlù náà, kò sí ẹni tó lè tẹ̀lé e.",
+      "question": "Ìyọwó wo ni tirẹ̀?",
+      "hint1": "Owó nẹ́tíwọ́ọ̀kì hàn sí gbangba: {fee} láti wọlé, iye kan náà láti jáde.",
+      "hint2": "Fi àwọn iye náà wéra títí dé nọ́ńbà tó kẹ́yìn.",
+      "why": "Yọ owó nẹ́tíwọ́ọ̀kì kúrò lẹ́ẹ̀mejì, ìyọwó kan ṣoṣo ló bá a mu, kò sì pẹ́ tó fi wáyé. Púùlù náà fi ohun gbogbo pamọ́ àfi iye rẹ̀, ìyẹn sì ti tó.",
+      "lesson": "Iye kan náà tó wọlé tó sì jáde láìpẹ́ síra: bẹ́ẹ̀ ni àwọn ènìyàn ṣe ń tú àṣírí ara wọn."
+    },
+    "patient": {
+      "title": "Onísùúrù",
+      "story": "Báyìí Alice ṣe é bó ṣe yẹ. Ó fi apá kan sílẹ̀ nínú púùlù ìkọ̀kọ̀, ó yọ iye tó pé tí ọ̀pọ̀ ènìyàn ń lò, ó sì dúró fún ọjọ́ díẹ̀.",
+      "question": "Ìyọwó wo ni tirẹ̀?",
+      "hint1": "Ǹjẹ́ ìyọwó kankan bá iye tó fi sínú rẹ̀ mu títí dé nọ́ńbà tó kẹ́yìn?",
+      "hint2": "Ìyọwó mélòó ló tún lè jẹ́ tirẹ̀ bákan náà?",
+      "why": "Ìyọwó kọ̀ọ̀kan tí a sàmì sí lè jẹ́ tirẹ̀, kò sì sí ohunkóhun nínú àkọsílẹ̀ tó fi ìyàtọ̀ wọn hàn.",
+      "lesson": "Iye mìíràn àti sùúrù díẹ̀: púùlù ìkọ̀kọ̀ kan náà ni, ṣùgbọ́n ó ṣiṣẹ́ lọ́tẹ̀ yìí."
+    },
+    "private": {
+      "title": "Gbogbo rẹ̀ ní ìkọ̀kọ̀",
+      "story": "Alice ti ní àdírẹ́sì ìkọ̀kọ̀ báyìí, bẹ́ẹ̀ náà ni gbogbo ẹni tó ń sanwó fún. Ọ̀kan nínú àwọn ìlà wọ̀nyí ni ìsanwó rẹ̀.",
+      "question": "Ìlà wo ni ti Alice?",
+      "hint1": "Ǹjẹ́ ohunkóhun wà tó mú kí ìlà kan yàtọ̀ sí àwọn tó kù?",
+      "hint2": "Kò sí olùfiránṣẹ́, kò sí olùgbà, kò sí iye. Kí ló kù?",
+      "why": "Amí lè rí i pé ohun kan ṣẹlẹ̀, àti ìgbà tó ṣẹlẹ̀. Kò lè rí ẹni tó ṣe é, ẹni tó ṣe é fún, tàbí iye rẹ̀.",
+      "lesson": "Kò sí ohun tí o ní láti ṣe dáadáa, kò sì sí ohun tí o lè ṣe ní àṣìṣe. Ìsanwó ìkọ̀kọ̀ kì í fi ipasẹ̀ tí ẹnikẹ́ni lè tẹ̀lé sílẹ̀."
+    }
+  },
+  "end": {
+    "score": "O yanjú {number} nínú ẹjọ́ {total} tó ṣeé yanjú. Kò sí ẹni tó lè yanjú méjì tó kù, bó ti wù kó gbọ́n tó.",
+    "how": "Bí o ṣe lè jẹ́ Alice ti ìparí, tí kì í ṣe ti ìbẹ̀rẹ̀:",
+    "wallet": "Lo <link>àpò owó tó ní àdírẹ́sì ìkọ̀kọ̀</link>, kí o sì fúnni ní ìwọ̀nyẹn nìkan.",
+    "pay": "Sanwó sí àdírẹ́sì ìkọ̀kọ̀ níbikíbi tó bá ti ṣeé ṣe.",
+    "takeOut": "Bí o bá yọ ZEC kúrò nínú púùlù ìkọ̀kọ̀, yan iye mìíràn kí o sì dúró. <link>Linkability Check</link> máa sọ bí o ṣe farasin tó fún ọ."
+  }
+}

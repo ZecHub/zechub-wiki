@@ -1,0 +1,112 @@
+{
+  "title": "Ikuti Uangnya",
+  "description": "Anda mata-matanya. Seberapa banyak yang bisa Anda ketahui tentang Alice?",
+  "decimal": ",",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Toko roti",
+    "bikeShop": "Toko sepeda",
+    "doctor": "Dr. Stern",
+    "landlord": "Pemilik kontrakan"
+  },
+  "record": {
+    "title": "Catatan publik",
+    "day": "Hari {number}",
+    "line": "Baris {number}",
+    "fee": "Biaya: {amount}",
+    "hidden": "tersembunyi",
+    "pool": "Pool privat",
+    "wentIn": "Masuk (ZEC)",
+    "cameOut": "Keluar (ZEC)",
+    "tap": "Ketuk sebuah alamat untuk mengikutinya.",
+    "follow": "Ikuti {address}",
+    "lines": "Baris: {number}",
+    "received": "Diterima: {amount}",
+    "handedOver": "Diserahkan: {amount}"
+  },
+  "play": {
+    "cases": "Kasus",
+    "case": "Kasus {number}: {title}",
+    "right": "benar",
+    "wrong": "salah",
+    "nobody": "Tidak ada yang bisa tahu",
+    "withdrawal": "{amount} ke {address}",
+    "answer": "Ini jawabanku",
+    "hint": "Beri saya petunjuk",
+    "anotherHint": "Petunjuk lagi",
+    "next": "Kasus berikutnya",
+    "again": "Permainan baru, kasus baru",
+    "madeUp": "Alice, toko-toko, dan semua alamat di sini hanya karangan. Setiap permainan baru berisi kasus baru."
+  },
+  "verdict": {
+    "solved": "Kasus terpecahkan.",
+    "notThatOne": "Bukan yang itu.",
+    "canBeTold": "Ini bisa diketahui, dan begini caranya.",
+    "nobody": "Benar. Tidak ada yang bisa tahu, Anda pun tidak.",
+    "luckyGuess": "Memang itu! Tapi Anda hanya menebak, dan tidak bisa membuktikannya kepada siapa pun.",
+    "unluckyGuess": "Bukan itu, dan memang tidak ada cara untuk tahu."
+  },
+  "cases": {
+    "salary": {
+      "title": "Gajinya",
+      "story": "Alice menjual sepeda lamanya kepada Anda, jadi Anda tahu alamatnya: {alice}. Semua orang tahu alamat toko roti tempat ia bekerja. Semua yang ada di chain ini bersifat publik.",
+      "question": "Berapa penghasilan Alice sebulan?",
+      "hint1": "Ketuk alamat Alice untuk mengikutinya di seluruh catatan.",
+      "hint2": "Cari jumlah yang berulang kali masuk dari pembayar yang sama.",
+      "why": "Toko roti membayarnya {amount} setiap bulan. Dan karena semua dibayar sekaligus, sekarang Anda juga tahu gaji rekan-rekannya.",
+      "lesson": "Siapa pun yang tahu alamatnya bisa membaca ini: pemilik kontrakannya, mantannya, calon majikannya."
+    },
+    "change": {
+      "title": "Uang kembalian",
+      "story": "Alice berbelanja tiga kali, dimulai dari {alice}. Dompetnya selalu menyerahkan semua uang dan menerima sisanya di alamat yang benar-benar baru. Ia mengira itu menyembunyikannya.",
+      "question": "Alamat mana yang sekarang menyimpan uang Alice?",
+      "hint1": "Setiap pembayaran punya dua bagian. Satu ke toko, satu lagi kembali ke Alice.",
+      "hint2": "Tidak ada toko yang meminta {amount}. Jumlah yang bulat adalah harganya.",
+      "why": "Jumlah yang tidak bulat selalu uang kembaliannya. Ikuti tiga kali dan Anda sampai di {answer}.",
+      "lesson": "Alamat baru untuk setiap pembayaran terlihat privat. Uang kembaliannya membocorkannya."
+    },
+    "together": {
+      "title": "Alamat kedua",
+      "story": "Anda tahu alamat Alice, {alice}. Ia juga punya alamat kedua, dan tidak pernah memberi tahu siapa pun.",
+      "question": "Alamat mana yang juga milik Alice?",
+      "hint1": "Cari pembayaran yang berasal dari dua alamat sekaligus.",
+      "hint2": "Siapa pun yang membayar dari dua alamat memegang kunci keduanya.",
+      "why": "Ia membayar pemilik kontrakan dari kedua alamat sekaligus, jadi {answer} juga miliknya. Lihat apa lagi yang dibayar dari sana: Anda tahu ia pergi ke dokter, dan dokter yang mana.",
+      "lesson": "Satu pembayaran yang ceroboh menghubungkan dua alamat untuk selamanya."
+    },
+    "shortcut": {
+      "title": "Jalan pintas",
+      "story": "Alice menemukan pool privat. Ia memasukkan {amount} lalu mengeluarkannya lagi ke alamat baru. Di dalam pool, tidak ada yang bisa mengikutinya.",
+      "question": "Penarikan mana yang miliknya?",
+      "hint1": "Biayanya publik: {fee} untuk masuk, dan sama besar untuk keluar.",
+      "hint2": "Bandingkan jumlahnya sampai angka terakhir.",
+      "why": "Kurangi biayanya dua kali dan hanya satu penarikan yang cocok, dan itu terjadi tidak lama kemudian. Pool menyembunyikan semuanya kecuali jumlahnya, dan itu sudah cukup.",
+      "lesson": "Jumlah yang sama masuk dan keluar dalam waktu berdekatan: begitulah orang membuka rahasianya sendiri."
+    },
+    "patient": {
+      "title": "Yang sabar",
+      "story": "Sekarang Alice melakukannya dengan benar. Ia meninggalkan sebagian di pool privat, menarik jumlah bulat yang dipakai banyak orang, dan menunggu beberapa hari.",
+      "question": "Penarikan mana yang miliknya?",
+      "hint1": "Adakah penarikan yang cocok dengan setorannya sampai angka terakhir?",
+      "hint2": "Berapa banyak penarikan yang sama-sama mungkin miliknya?",
+      "why": "Setiap penarikan yang ditandai bisa jadi miliknya, dan tidak ada apa pun di catatan yang membedakannya.",
+      "lesson": "Jumlah yang lain dan sedikit kesabaran: pool privat yang sama, tapi kali ini berhasil."
+    },
+    "private": {
+      "title": "Semuanya privat",
+      "story": "Sekarang Alice punya alamat privat, begitu juga semua orang yang ia bayar. Salah satu baris ini adalah pembayarannya.",
+      "question": "Baris mana yang milik Alice?",
+      "hint1": "Adakah sesuatu yang membedakan satu baris dari yang lain?",
+      "hint2": "Tanpa pengirim, tanpa penerima, tanpa jumlah. Apa yang tersisa?",
+      "why": "Mata-mata melihat bahwa sesuatu terjadi, dan kapan. Bukan siapa, bukan kepada siapa, dan bukan berapa.",
+      "lesson": "Tidak ada yang harus dilakukan dengan benar dan tidak ada yang bisa salah. Pembayaran privat memang tidak meninggalkan jejak yang bisa diikuti."
+    }
+  },
+  "end": {
+    "score": "Anda memecahkan {number} dari {total} kasus yang bisa dipecahkan. Dua lainnya tidak bisa dipecahkan siapa pun, sepintar apa pun.",
+    "how": "Cara menjadi Alice yang di akhir, bukan yang di awal:",
+    "wallet": "Gunakan <link>dompet dengan alamat privat</link>, dan bagikan hanya alamat itu.",
+    "pay": "Bayarlah ke alamat privat kapan pun bisa.",
+    "takeOut": "Jika Anda mengeluarkan ZEC dari pool privat, pilih jumlah lain dan tunggu. <link>Linkability Check</link> memberi tahu seberapa baik Anda membaur."
+  }
+}

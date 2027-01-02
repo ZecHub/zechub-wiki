@@ -45,6 +45,7 @@ import { ZcashKeyVisualizer } from "./zcash-key-visualizer";
 import { ZcashPoolVisualizer } from "./zcash-pool-visualizer";
 import { WalletVisualizer } from "./zcash-wallet";
 import ZKSNARKProofVisualizer from "./zk-SNARK-proof/ZK-SNARKProofVisualizer";
+import { FollowTheMoneyVisualizer } from "./follow-the-money";
 import { WalletScanningVisualizer } from "./wallet-scanning";
 import { ZkavClubVisualizer } from "./zkav-club";
 
@@ -65,6 +66,7 @@ const VISUALIZER_COMPONENTS: Record<
   pool: ZcashPoolVisualizer,
   "pay-with-zcash": PayWithZcashVisualizer,
   "zcash-dex": ZcashDexVisualizer,
+  "follow-the-money": FollowTheMoneyVisualizer,
   "hash-function": HashFunctionVisualizer,
   "blockchain-foundation": BlockchainFoundationVisualizer,
   "distributed-database": DistributedDatabaseVisualize,

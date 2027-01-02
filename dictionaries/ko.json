@@ -468,6 +468,10 @@
       "title": "Zcash 거래소 (DEX)",
       "description": "탈중앙화 거래소를 사용해 허가 없이 검열 저항적으로 ZEC에 접근"
     },
+    "followTheMoney": {
+      "title": "돈을 따라가라",
+      "description": "게임: 당신은 스파이이고, 풀어야 할 사건이 여섯 개 있습니다"
+    },
     "hashFunction": {
       "title": "해시 함수",
       "description": "해시 함수란 무엇인가?"

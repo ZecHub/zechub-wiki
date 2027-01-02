@@ -1,0 +1,112 @@
+{
+  "title": "Bi Sawun Kuɗi",
+  "description": "Ku ne ɗan leƙen asirin. Nawa za ku iya ganowa game da Alice?",
+  "decimal": ".",
+  "names": {
+    "alice": "Alice",
+    "bakery": "Gidan burodi",
+    "bikeShop": "Shagon kekuna",
+    "doctor": "Dr. Stern",
+    "landlord": "Mai gidan haya"
+  },
+  "record": {
+    "title": "Littafin jama'a",
+    "day": "Rana ta {number}",
+    "line": "Layi na {number}",
+    "fee": "Kuɗin sarrafa mu'amala: {amount}",
+    "hidden": "a ɓoye",
+    "pool": "Pool na sirri",
+    "wentIn": "Sun shiga (ZEC)",
+    "cameOut": "Sun fita (ZEC)",
+    "tap": "Ku taɓa adireshi don bin sawunsa.",
+    "follow": "Bi sawun {address}",
+    "lines": "Layuka: {number}",
+    "received": "An karɓa: {amount}",
+    "handedOver": "An bayar: {amount}"
+  },
+  "play": {
+    "cases": "Shari'o'i",
+    "case": "Shari'a ta {number}: {title}",
+    "right": "daidai",
+    "wrong": "ba daidai ba",
+    "nobody": "Babu wanda zai iya sani",
+    "withdrawal": "{amount} zuwa {address}",
+    "answer": "Wannan ce amsata",
+    "hint": "Ba ni shawara",
+    "anotherHint": "Wata shawarar",
+    "next": "Shari'a ta gaba",
+    "again": "Sabon wasa, sababbin shari'o'i",
+    "madeUp": "Alice, shagunan da duk adireshin da ke nan ƙirƙirarru ne. Kowane sabon wasa yana da sababbin shari'o'i."
+  },
+  "verdict": {
+    "solved": "An warware shari'ar.",
+    "notThatOne": "Ba wannan ba ne.",
+    "canBeTold": "Ana iya ganowa, kuma ga yadda.",
+    "nobody": "Daidai. Babu wanda zai iya sani, har da ku.",
+    "luckyGuess": "Lallai shi ne! Amma hasashe kuka yi, kuma ba za ku iya tabbatar wa kowa ba.",
+    "unluckyGuess": "Ba shi ba ne, kuma babu yadda za a sani."
+  },
+  "cases": {
+    "salary": {
+      "title": "Albashi",
+      "story": "Alice ta sayar muku da tsohon kekenta, don haka kun san adireshinta: {alice}. Kowa ya san adireshin gidan burodin da take aiki. Komai a wannan chain a bayyane yake.",
+      "question": "Nawa Alice take samu a wata?",
+      "hint1": "Ku taɓa adireshin Alice don bin sawunsa a cikin littafin.",
+      "hint2": "Ku nemi adadin da ke shigowa akai-akai daga mai biya ɗaya.",
+      "why": "Gidan burodin yana biyanta {amount} kowane wata. Kuma tun da yana biyan kowa a lokaci guda, yanzu kun san abin da abokan aikinta suke samu ma.",
+      "lesson": "Duk wanda ya san adireshinta zai iya karanta wannan: mai gidan hayarta, tsohon saurayinta, mai ɗaukar ta aiki na gaba."
+    },
+    "change": {
+      "title": "Canji",
+      "story": "Alice ta yi siyayya sau uku, ta fara daga {alice}. Wallet ɗinta koyaushe yana bayar da duk kuɗin sannan ya karɓi saura a sabon adireshi gaba ɗaya. Tana tsammani hakan yana ɓoye ta.",
+      "question": "Wane adireshi ne yake da kuɗin Alice yanzu?",
+      "hint1": "Kowane biya yana da ɓangare biyu. Ɗaya ya tafi shago, ɗayan ya koma wurin Alice.",
+      "hint2": "Babu shagon da ke neman {amount}. Cikakken adadi shi ne farashin.",
+      "why": "Adadin da ba cikakke ba koyaushe canjinta ne. Ku bi sawunsa sau uku, za ku isa {answer}.",
+      "lesson": "Sabon adireshi ga kowane biya yana kama da na sirri. Canjin ne yake tona shi."
+    },
+    "together": {
+      "title": "Adireshi na biyu",
+      "story": "Kun san adireshin Alice {alice}. Tana da na biyu ma, kuma ba ta taɓa gaya wa kowa ba.",
+      "question": "Wane adireshi kuma na Alice ne?",
+      "hint1": "Ku nemi biyan da ya fito daga adireshi biyu a lokaci guda.",
+      "hint2": "Wanda ya biya daga adireshi biyu yana da makullan duka biyun.",
+      "why": "Ta biya mai gidan hayarta daga adireshin biyu a lokaci guda, don haka {answer} ma nata ne. Yanzu ku dubi abin da wancan ya biya kuma: kun san tana zuwa wurin likita, kuma kun san wane ne.",
+      "lesson": "Biya ɗaya na rashin kula yana haɗa adireshi biyu har abada."
+    },
+    "shortcut": {
+      "title": "Gajeriyar hanya",
+      "story": "Alice ta gano pool na sirri. Ta shigar da {amount} sannan ta sake fitar da su zuwa sabon adireshi. A cikin pool ɗin, babu wanda zai iya bin ta.",
+      "question": "Wane cire kuɗi ne nata?",
+      "hint1": "Kuɗin sarrafa mu'amala a bayyane yake: {fee} don shiga, haka ma don fita.",
+      "hint2": "Ku kwatanta adadin har zuwa lamba ta ƙarshe.",
+      "why": "Ku cire kuɗin sarrafa mu'amala sau biyu, cire kuɗi ɗaya ne kawai zai dace, kuma an yi shi ba da daɗewa ba. Pool ɗin ya ɓoye komai sai adadin, kuma hakan ya isa.",
+      "lesson": "Adadi iri ɗaya ya shiga ya fita cikin ɗan lokaci: haka mutane suke tona kansu."
+    },
+    "patient": {
+      "title": "Mai haƙuri",
+      "story": "Yanzu Alice ta yi daidai. Ta bar wani ɓangare a pool na sirri, ta fitar da cikakken adadi da mutane da yawa suke amfani da shi, sannan ta jira 'yan kwanaki.",
+      "question": "Wane cire kuɗi ne nata?",
+      "hint1": "Akwai cire kuɗin da ya dace da abin da ta saka har zuwa lamba ta ƙarshe?",
+      "hint2": "Cire kuɗi nawa ne za su iya zama nata haka nan?",
+      "why": "Kowane cire kuɗi da aka yi wa alama zai iya zama nata, kuma babu abin da ke cikin littafin da ya bambanta su.",
+      "lesson": "Wani adadi daban da ɗan haƙuri: pool na sirri ɗaya ne, amma wannan karon ya yi aiki."
+    },
+    "private": {
+      "title": "Komai a sirrance",
+      "story": "Yanzu Alice tana da adireshin sirri, haka ma duk wanda take biya. Ɗaya daga cikin waɗannan layukan biyanta ne.",
+      "question": "Wane layi ne na Alice?",
+      "hint1": "Akwai abin da ya sa wani layi ya bambanta da sauran?",
+      "hint2": "Babu mai aikawa, babu mai karɓa, babu adadi. Me ya rage?",
+      "why": "Ɗan leƙen asiri yana ganin cewa wani abu ya faru, da lokacin. Ba wane ne ba, ba zuwa ga wa ba, ba kuma nawa ba.",
+      "lesson": "Babu abin da za a yi daidai kuma babu abin da za a yi kuskure. Biyan sirri ba ya barin sawun da za a iya bi."
+    }
+  },
+  "end": {
+    "score": "Kun warware {number} daga cikin shari'o'i {total} da za a iya warwarewa. Sauran biyun babu mai warware su, komai wayonsa.",
+    "how": "Yadda za ku zama Alice ta ƙarshe, ba ta farko ba:",
+    "wallet": "Ku yi amfani da <link>wallet mai adireshin sirri</link>, kuma ku ba da waɗannan kaɗai.",
+    "pay": "Ku biya zuwa adireshin sirri duk inda za ku iya.",
+    "takeOut": "Idan kun fitar da ZEC daga pool na sirri, ku zaɓi wani adadi daban ku jira. <link>Linkability Check</link> yana gaya muku yadda kuka ɓace cikin sauran."
+  }
+}
