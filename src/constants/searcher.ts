@@ -586,7 +586,12 @@ export const searcher: Searcher[] = [
     desc: "ZecHub brand assets, logos, and guidelines.",
     url: "/zcash-organizations/brand",
   },
-  { name: "Dashboard", desc: "Check the charts for ZEC", url: "/dashboard" },
+  {
+    name: "Dashboard",
+    desc: "Check the charts for ZEC",
+    url: "/dashboard",
+    aliases: ["how much ZEC is shielded", "percentage", "price", "market cap", "statistics"],
+  },
   { name: "DAO", desc: "List of ZecHub DAO members", url: "/dao" },
   {
     name: "DEX / Exchanges",

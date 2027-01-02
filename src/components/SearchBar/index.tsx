@@ -1,5 +1,5 @@
 "use client";
-import { SearchBarProps } from "@/types";
+import type { SearchBarProps, Searcher } from "@/types";
 import { Dialog, Transition } from "@headlessui/react";
 import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
@@ -31,7 +31,7 @@ const SearchBar = ({
   setOpenSearch,
   searchItems,
 }: SearchBarProps) => {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const router = useRouter();
   const [searchInput, setSearchInput] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -47,10 +47,20 @@ const SearchBar = ({
   const trimmedQuery = searchInput.trim();
   const hasQuery = trimmedQuery.length > 0;
 
+  // English only: in the translations, the sections they lead to have other names.
+  const canAsk = locale === "en";
+  const [questions, setQuestions] = useState<Searcher[]>([]);
+  useEffect(() => {
+    if (!openSearch || !canAsk) return;
+    import("@/constants/commonQuestions")
+      .then(({ commonQuestions }) => setQuestions(commonQuestions))
+      .catch(() => {}); // The search works without them, too.
+  }, [openSearch, canAsk]);
+
   const titleResults = useMemo(() => {
     if (!hasQuery) return [];
-    return searchWiki(searchItems, trimmedQuery);
-  }, [trimmedQuery, hasQuery, searchItems]);
+    return searchWiki(canAsk ? [...questions, ...searchItems] : searchItems, trimmedQuery);
+  }, [trimmedQuery, hasQuery, canAsk, questions, searchItems]);
 
   // Pages whose body matches but whose title does not. Appended below the
   // existing results and never reordered into them, so no query that works
@@ -286,6 +296,7 @@ const SearchBar = ({
                       searchInput={searchInput}
                       handleSearch={handleChange}
                       onKeyDown={handleKeyDown}
+                      placeholder={canAsk ? "Search or ask a question…" : undefined}
                     />
                   </div>
                 )}

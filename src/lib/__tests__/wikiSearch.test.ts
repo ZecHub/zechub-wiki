@@ -1,4 +1,4 @@
-import { searchWiki } from "@/lib/wikiSearch";
+import { searchWiki, tokenizeQuery } from "@/lib/wikiSearch";
 import type { Searcher } from "@/types";
 
 describe("searchWiki", () => {
@@ -86,5 +86,34 @@ describe("searchWiki", () => {
     ];
 
     expect(searchWiki(items, "sovright")).toEqual([items[0]]);
+  });
+
+  it("goes by what a question is about, not by its other words", () => {
+    const items: Searcher[] = [
+      {
+        name: "What is the Orchard pool?",
+        desc: "How it works, and when it was opened.",
+        url: "/zcash-tech/orchard",
+      },
+      {
+        name: "Monetary Policy",
+        desc: "Supply and halving.",
+        url: "/start-here/monetary-policy",
+      },
+    ];
+
+    expect(searchWiki(items, "When is the next halving?")).toEqual([items[1]]);
+    expect(searchWiki(items, "what is the orchard pool")[0]).toBe(items[0]);
+  });
+
+  it("still finds a title made of nothing but such words", () => {
+    const items: Searcher[] = [
+      { name: "Wallets", desc: "Every wallet for Zcash.", url: "/wallets" },
+      { name: "What is Zcash?", desc: "The basics.", url: "/what-is-zcash" },
+    ];
+
+    expect(searchWiki(items, "what is zcash")[0]).toBe(items[1]);
+    expect(tokenizeQuery("What's Zcash?")).toEqual(["what", "s", "zcash"]);
+    expect(tokenizeQuery("Who's sending ZEC to my wallet?")).toEqual(["sending", "wallet"]);
   });
 });
