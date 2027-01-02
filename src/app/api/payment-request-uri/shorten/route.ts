@@ -1,8 +1,22 @@
 import { config } from "@/app/[locale]/tools/zcash-payment-widget/config";
 import { readBoundedJsonBody } from "@/lib/apiRequestGuards";
 import { NextRequest, NextResponse } from "next/server";
-import { generateShortId, storeUri } from "./store";
+import { generateShortId, storeUri, checkWriteRateLimit } from "./store";
 import { isValidZcashPaymentUri, MAX_URI_LENGTH } from "./validate";
+
+// Identify the caller by the hop appended by our own proxy, never the raw
+// (client-supplied, spoofable) leftmost x-forwarded-for entry. TRUSTED_PROXY_HOPS
+// is how many proxies sit in front of the app (default 1, e.g. the platform edge).
+function getCallerIp(req: NextRequest): string {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) {
+    const parts = xff.split(",").map((p) => p.trim()).filter(Boolean);
+    const hops = Math.max(1, Number(process.env.TRUSTED_PROXY_HOPS ?? "1") || 1);
+    const idx = parts.length - hops;
+    if (idx >= 0 && parts[idx]) return parts[idx];
+  }
+  return req.headers.get("x-real-ip")?.trim() ?? "unknown";
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": `${config.env.ACCESS_CONTROL_ALLOW_ORIGIN}`,
@@ -25,6 +39,12 @@ export async function OPTIONS(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  // Unauthenticated write: throttle per trusted client IP so one caller cannot
+  // create short links without limit and inflate storage/Upstash cost.
+  if (!(await checkWriteRateLimit(getCallerIp(req)))) {
+    return jsonWithCors({ error: "Too many requests. Please slow down." }, 429);
+  }
+
   const result = await readBoundedJsonBody<{ uri?: unknown }>(req);
   if (!result.ok) {
     return jsonWithCors({ error: result.error }, result.status);
