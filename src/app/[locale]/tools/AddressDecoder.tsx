@@ -116,6 +116,11 @@ export default function AddressDecoder() {
   const [selectedQR, setSelectedQR] = useState<string | null>(null);
 
   const moduleRef = useRef<ZaddrModuleAny | null>(null);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -232,11 +237,18 @@ export default function AddressDecoder() {
     return () => clearTimeout(t);
   }, [input, decode, wasmReady]);
 
-  const copy = (text: string, id: string) => {
-    navigator.clipboard.writeText(text).then(() => {
+  const copy = async (text: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
       setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
-    });
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopiedId(null);
+        copyTimeoutRef.current = null;
+      }, 2000);
+    } catch {
+      // Clipboard access can be unavailable or denied by the browser.
+    }
   };
 
   const getMeta = (key: string) =>
