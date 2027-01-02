@@ -1,0 +1,149 @@
+{
+  "ak": {
+    "Shielded Address": ["address a wɔabɔ ho ban", "address ahorow a wɔabɔ ho ban"],
+    "Shielded Transaction": ["nnwuma a wɔabɔ ho ban"],
+    "Transparent Address": ["address a ɛda adi", "address ahorow a ɛda adi"],
+    "Unified Address": ["address a wɔaka abom", "address ahorow a wɔaka abom"],
+    "Recovery Phrase": [],
+    "Multisignature": [],
+    "Founders Reward": []
+  },
+  "ar": {
+    "Shielded Address": ["عناوين محمية"],
+    "Shielded Transaction": ["معاملات محمية"],
+    "Transparent Address": ["عناوين شفافة"],
+    "Transparent Transaction": ["معاملات شفافة"],
+    "Unified Address": ["عناوين موحدة"],
+    "Viewing Key": ["مفتاح عرض", "مفاتيح عرض"],
+    "Encrypted Memos": ["مذكرة", "مذكرات"],
+    "Recovery Phrase": ["عبارة البذور"]
+  },
+  "de": {
+    "Shielded Address": ["abgeschirmte Adresse"],
+    "Shielded Transaction": ["abgeschirmte Transaktion"],
+    "Transparent Address": ["t-Adresse"],
+    "Unified Address": ["einheitliche Adresse"]
+  },
+  "ee": {
+    "Deshielding": [],
+    "Shielded Address": ["ɣaɣla gaɖoƒe", "ɣaɣla gaɖoƒewo", "gaɖoƒe ƒe dzesi ɣaɣla", "gaɖoƒe ƒe dzesi ɣaɣlawo"],
+    "Shielded Transaction": ["ɣaɣla gaɖoɖo", "ɣaɣla gaɖoɖowo", "gaɖoɖo ɣaɣla", "gaɖoɖo ɣaɣlawo"],
+    "Transparent Address": ["nuwo ƒe ʋuʋuɖi gaɖoƒe", "nuwo ƒe ʋuʋuɖi gaɖoƒewo"],
+    "Viewing Key": ["nukpɔsafui", "nukpɔsafuiwo"],
+    "Encrypted Memos": ["nya kpui", "nya kpuiwo"],
+    "Recovery Phrase": ["gadzraɖoɖi nya"]
+  },
+  "el": {
+    "Encrypted Memos": ["σημείωμα"]
+  },
+  "es": {
+    "Shielded Address": ["dirección protegida"],
+    "Shielded Transaction": ["transacción protegida"],
+    "Transparent Address": ["dirección t"],
+    "Viewing Key": ["clave de visualización"],
+    "Recovery Phrase": ["frase semilla"]
+  },
+  "fa": {
+    "Viewing Key": ["کلید مشاهده"],
+    "Encrypted Memos": ["یادداشت رمزنگاری‌شده"]
+  },
+  "fr": {
+    "Transparent Address": ["adresse t"],
+    "Viewing Key": ["clé pour lecture seule"],
+    "Encrypted Memos": ["mémo"]
+  },
+  "ha": {
+    "Shielded Address": ["adireshin mai kariya ta sirri", "adireshoshin masu kariya ta sirri"],
+    "Shielded Transaction": ["mu'amalar kudi mai kariya ta sirri", "mu'amalolin kudi masu kariya ta sirri"],
+    "Transparent Address": ["adireshin bayyane", "adireshoshin bayyane"],
+    "Unified Address": ["adireshin haɗaka", "adireshoshin haɗaka"],
+    "Encrypted Memos": ["sakon sirri", "sakonnin sirri"],
+    "Recovery Phrase": ["jumlolin dawowa da wallet"]
+  },
+  "hi": {
+    "Transparent Address": ["t-एड्रेस"],
+    "Unified Address": ["यूनिफाइड एड्रेस"],
+    "Viewing Key": ["व्यूइंग की"],
+    "Encrypted Memos": ["मेमो"],
+    "Recovery Phrase": ["सीड फ्रेज़"]
+  },
+  "id": {
+    "Unified Address": ["alamat terpadu"]
+  },
+  "ig": {
+    "Shielded Address": ["adreesị akpa ego nke e chebere echebe", "adreesị nke e chebere echebe"],
+    "Shielded Transaction": ["azụmahia nke e chebere echebe"],
+    "Transparent Address": ["adreesị akpa ego oha", "adreesị nke oha"],
+    "Unified Address": ["adreesị jikọtara ọnụ", "adreesị akpa ego jikọtara ọnụ"],
+    "Recovery Phrase": ["mkpuru mgbake"]
+  },
+  "it": {
+    "Viewing Key": ["chiave di visualizzazione"],
+    "Recovery Phrase": ["frase mnemonica", "frase seed"]
+  },
+  "ja": {
+    "Transparent Address": ["tアドレス"],
+    "Viewing Key": ["ビューイングキー"],
+    "Encrypted Memos": ["暗号化されたメモ", "メモ欄"],
+    "Recovery Phrase": ["シードフレーズ"]
+  },
+  "pt": {
+    "Shielded Address": ["endereço protegido"],
+    "Shielded Transaction": ["transação protegida"],
+    "Unified Address": ["endereço unificado"],
+    "Viewing Key": ["chave de visualização"],
+    "Encrypted Memos": ["memorando"],
+    "Recovery Phrase": ["frase semente"]
+  },
+  "ru": {
+    "Unified Address": ["единый адрес"],
+    "Viewing Key": ["ключ просмотра"],
+    "Encrypted Memos": ["мемо"],
+    "Recovery Phrase": ["сид-фраза"]
+  },
+  "sw": {
+    "Shielded Address": ["anwani za faragha"],
+    "Shielded Transaction": ["miamala ya faragha"],
+    "Transparent Address": ["anwani za uwazi"],
+    "Transparent Transaction": ["miamala ya uwazi"],
+    "Unified Address": ["anwani zilizounganishwa", "anwani ya pamoja"],
+    "Viewing Key": ["ufunguo wa kutazama", "funguo za kutazama"],
+    "Recovery Phrase": ["maneno ya kurejesha pochi"]
+  },
+  "tr": {
+    "Shielded Address": ["korumalı adres", "korumalı bir adres"],
+    "Shielded Transaction": ["korumalı işlem", "korumalı bir işlem"],
+    "Transparent Address": ["şeffaf adres", "şeffaf bir adres"],
+    "Transparent Transaction": ["şeffaf işlem"],
+    "Unified Address": ["birleşik adres", "birleşik bir adres"],
+    "Spending Key": ["harcama anahtarı"],
+    "Viewing Key": ["görüntüleme anahtarı"],
+    "Recovery Phrase": [],
+    "Multisignature": [],
+    "Founders Reward": [],
+    "Turnstile": ["turnike"]
+  },
+  "uk": {
+    "Shielded Address": ["екранована адреса"],
+    "Shielded Transaction": ["екранована транзакція"],
+    "Transparent Address": ["t-адреса"],
+    "Viewing Key": ["ключ перегляду"],
+    "Encrypted Memos": ["зашифрована примітка", "поле примітки"],
+    "Recovery Phrase": ["seed-фраза"]
+  },
+  "yo": {
+    "Shielded Address": ["àdírẹ́sì tí a dáàbò bò"],
+    "Shielded Transaction": ["ìṣípò owó tí a dáàbò bò"],
+    "Transparent Address": ["àdírẹ́sì gbangba"],
+    "Transparent Transaction": ["ìṣípò owó gbangba"],
+    "Unified Address": ["àdírẹ́sì àpapọ̀"],
+    "Viewing Key": ["kọ́kọ́rọ́ ìwòran"],
+    "Encrypted Memos": ["ọ̀rọ̀ ìfiránṣẹ́"],
+    "Recovery Phrase": ["ọ̀rọ̀ ìmúpadàbọ̀"],
+    "ZSA (Zcash Shielded Assets)": []
+  },
+  "zh": {
+    "Encrypted Memos": ["备忘录"],
+    "Recovery Phrase": ["助记词"]
+  }
+}

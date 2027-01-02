@@ -21,6 +21,10 @@ const FIXES: Array<[string, string]> = [
     "Native multisig scripts work only with transparent addresses. Shielded threshold signing is being built with FROST.",
   ],
   [
+    "| Shielded Address | Also called zaddr. Starts with z. Hides",
+    "| Shielded Address | Also called zaddr. Usually starts with u1, older ones with zs1. Hides",
+  ],
+  [
     "[Twitter](https://x.com/zcash)",
     "[X](https://x.com/zcash)",
   ],

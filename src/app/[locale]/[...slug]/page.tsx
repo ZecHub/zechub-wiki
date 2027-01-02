@@ -49,6 +49,9 @@ import { rewriteGovernanceGuide } from "@/lib/pageOverrides/governanceGuide";
 import { rewriteZipListGuide } from "@/lib/pageOverrides/zipListGuide";
 import { rewriteTransactionsGuide } from "@/lib/pageOverrides/transactionsGuide";
 import { rehypeLinkCardGrids } from "@/lib/rehypeLinkCardGrids";
+import { LIBRARY_PATH } from "@/lib/glossary/glossary";
+import { loadGlossary } from "@/lib/glossary/loadGlossary";
+import { rehypeGlossary } from "@/lib/glossary/rehypeGlossary";
 import { unicodeSlugify } from "@/lib/unicodeSlug";
 import { rewriteHelpBuildGuide } from "@/lib/pageOverrides/helpBuildGuide";
 import { rewriteUsingThisWikiPage } from "@/lib/pageOverrides/usingThisWikiPage";
@@ -6939,6 +6942,8 @@ export default async function Page(props: {
   }
 
   const mdxSource = normalizeMdx(bulletizeLinkParagraphs(stripFrontmatter(processedMarkdown)));
+  // The Zcash Library explains the hard words of every other article.
+  const glossary = `/${slug.join("/")}` === LIBRARY_PATH ? null : await loadGlossary(locale);
   const mdxCompileOptions: NonNullable<React.ComponentProps<typeof MDXRemote>["options"]>["mdxOptions"] = {
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
@@ -7035,6 +7040,7 @@ export default async function Page(props: {
         ],
         rehypeLinkCardGrids,
         rehypePruneShortJumpNav,
+        [rehypeGlossary, glossary],
       ],
   };
 

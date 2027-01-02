@@ -168,7 +168,7 @@ A comprehensive glossary of key terms, concepts, and resources related to Zcash.
 |------|-----------|
 | Sapling | A major network upgrade that introduced significant efficiency improvements for shielded transactions and paved the way for mobile adoption. Activated at block 419200. |
 | Selective Disclosure | Allows the owner of a shielded address to selectively share viewing keys or payment disclosures with third parties while keeping data private from everyone else. |
-| Shielded Address | Also called zaddr. Starts with z. Hides sender, receiver, amount, and memo using zk-SNARKs. |
+| Shielded Address | Also called zaddr. Usually starts with u1, older ones with zs1. Hides sender, receiver, amount, and memo using zk-SNARKs. |
 | Shielded Labs | An independent organization working on Zcash protocol economics and consensus. Currently leads Crosslink and the Network Sustainability Mechanism. [GitHub](https://github.com/ShieldedLabs) |
 | Shielded Transaction | A transaction exclusively between shielded addresses. Fully private on the blockchain. |
 | Sol/s | Solutions per second - measures Equihash mining performance. |
