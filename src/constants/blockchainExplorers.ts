@@ -252,4 +252,23 @@ export const blockchainExplorers = [
     thumbnailImageLight: "/explorer/atlas_zec_logo_light.png",
     thumbnailImageDark: "/explorer/atlas_zec_logo_dark.png",
   },
+  {
+    title: "Tx.Town",
+    badge: "Multi-chain",
+    description:
+      "Live Zcash mempool visualizer and block explorer (alongside Bitcoin, Ethereum, Litecoin with MWEB, and Monero) built on open-source TxStreet v3. Watch transparent and shielded transactions queue by fee and board 75-second blocks, inspect blocks, transactions, transparent addresses, fee estimates, and charts in 10 languages with no account required.",
+    features: [
+      "Mainnet",
+      "Blocks & transactions",
+      "Address lookup",
+      "Mempool",
+      "Shielded pool data",
+      "Fee estimates",
+      "Charts & analytics",
+    ],
+    url: "https://tx.town/v/zec",
+    thumbnailImage: "/explorer/txtown.png",
+    thumbnailImageLight: "/explorer/txtown-light.png",
+    thumbnailImageDark: "/explorer/txtown-dark.png",
+  },
 ];
