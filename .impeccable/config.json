@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/components/AIAssistant.tsx"
+        ],
+        "createdAt": "2027-01-02T06:11:09.358Z",
+        "reason": "The warning paragraph pairs amber-700 text on amber-50 in light mode and amber-300 text on amber-900 in dark mode; this is a contrast-safe warning treatment and the rule misclassifies the paired palette."
+      }
+    ]
+  }
+}
