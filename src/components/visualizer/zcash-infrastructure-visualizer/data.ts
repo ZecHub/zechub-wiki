@@ -93,7 +93,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_40px_rgba(251,191,36,0.4),0_0_80px_rgba(251,191,36,0.2)]",
     icon: Server,
-    docs: "https://zechub.wiki/developers/quick-start#zebrad",
+    docs: "https://zechub.wiki/developers/quick-start",
     layer: 1,
   },
   zakura: {
@@ -104,7 +104,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_40px_rgba(52,211,153,0.4),0_0_80px_rgba(52,211,153,0.2)]",
     icon: Database,
-    docs: "https://zechub.wiki/developers/quick-start#zakura",
+    docs: "https://zechub.wiki/zcash-tech/zakura-node",
     layer: 2,
   },
   zaino: {
@@ -116,7 +116,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_40px_rgba(52,211,153,0.4),0_0_80px_rgba(52,211,153,0.2)]",
     icon: Database,
-    docs: "https://zechub.wiki/developers/quick-start#zaino",
+    docs: "https://zechub.wiki/zcash-tech/zaino",
     layer: 2,
   },
   lightwalletd: {
@@ -127,7 +127,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_40px_rgba(34,211,238,0.4),0_0_80px_rgba(34,211,238,0.2)]",
     icon: Layers,
-    docs: "https://zechub.wiki/developers/quick-start#zebrad",
+    docs: "https://zechub.wiki/developers/quick-start#connecting-lightwalletd",
     layer: 2,
   },
   mobile: {
@@ -138,7 +138,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_30px_rgba(192,132,252,0.4),0_0_60px_rgba(192,132,252,0.2)]",
     icon: Smartphone,
-    docs: "https://zechub.wiki/developers/quick-start",
+    docs: "https://zechub.wiki/mobile-wallets",
     layer: 3,
   },
   desktop: {
@@ -150,7 +150,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_30px_rgba(167,139,250,0.4),0_0_60px_rgba(167,139,250,0.2)]",
     icon: Monitor,
-    docs: "https://zechub.wiki/developers/quick-start#zingolib",
+    docs: "https://zechub.wiki/desktop-wallets",
     layer: 3,
   },
   web: {
@@ -161,7 +161,7 @@ export const COMPONENTS: ComponentsMap = {
     glowColor:
       "shadow-[0_0_30px_rgba(96,165,250,0.4),0_0_60px_rgba(96,165,250,0.2)]",
     icon: Globe,
-    docs: "https://zechub.wiki/developers/quick-start",
+    docs: "https://zechub.wiki/web-wallets",
     layer: 3,
   },
 };
