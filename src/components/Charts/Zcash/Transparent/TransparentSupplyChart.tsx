@@ -4,8 +4,8 @@ import { useInMobile } from "@/hooks/useInMobile";
 import { useResponsiveFontSize } from "@/hooks/useResponsiveFontSize";
 import { DATA_URL } from "@/lib/chart/data-url";
 import { formatNumberShort, getSupplyData } from "@/lib/chart/helpers";
-import { SupplyData } from "@/lib/chart/types";
-import { RefObject, useCallback, useEffect, useMemo, useState } from "react";
+import { RefObject } from "react";
+import { useSupplyHistory } from "../useSupplyHistory";
 import {
   Area,
   AreaChart,
@@ -28,55 +28,11 @@ export default function TransparentSupplyChart({
   chartRef,
   network,
 }: TransparentSupplyChartProps) {
-  const [loading, setLoading] = useState(true);
-  const [selectedYear, setSelectedYear] = useState("all");
-  const [supplyData, setSupplyData] = useState<SupplyData[]>([]);
   const fontSize = useResponsiveFontSize();
   const isMobile = useInMobile();
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const fetchSupplyData = async () => {
-      setLoading(true);
-      try {
-        const mainUrl = DATA_URL.transparentSupplyUrl;
-        const url =
-          network === "mainnet"
-            ? mainUrl
-            : mainUrl.replace("/zcash/", "/zcash/testnet/");
-        const supply = await getSupplyData(url, controller.signal);
-        setSupplyData(supply || []);
-      } catch (err) {
-        console.error("Error fetching supply data:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchSupplyData();
-    return () => controller.abort();
-  }, [network]);
-
-  const extractYear = useCallback((dateStr: string) => {
-    const parsed = new Date(dateStr);
-    return parsed.getFullYear().toString();
-  }, []);
-
-  const getAvailableYears = useCallback(() => {
-    const validData = supplyData.filter(
-      (d) => d && d.close && !isNaN(new Date(d.close).getTime())
-    );
-    if (validData.length === 0) return ["all"];
-    const years = [...new Set(validData.map((d) => extractYear(d.close)))].sort();
-    return ["all", ...years];
-  }, [supplyData, extractYear]);
-
-  const filteredData = useMemo(() => {
-    return selectedYear === "all"
-      ? supplyData
-      : supplyData.filter((d) => extractYear(d.close) === selectedYear);
-  }, [supplyData, selectedYear, extractYear]);
-
-  const latestSupply = filteredData[filteredData.length - 1]?.supply || 0;
+  const { loading, years, selectedYear, setSelectedYear, filteredData, latestSupply } =
+    useSupplyHistory(network, DATA_URL.transparentSupplyUrl, getSupplyData);
 
   const chartTitle = `${network === "testnet" ? "Testnet " : ""}Transparent Supply Overview`;
 
@@ -89,7 +45,7 @@ export default function TransparentSupplyChart({
             <DefaultSelect
               value={selectedYear}
               onChange={setSelectedYear}
-              options={getAvailableYears().map((year) => year.toString())}
+              options={years}
               className="w-28 dark:border-slate-700"
               optionClassName="hover:cursor-pointer bg-slate-50 dark:bg-slate-800"
               renderOption={(year) => (year === "all" ? "All" : year)}
@@ -97,7 +53,7 @@ export default function TransparentSupplyChart({
           </div>
           <div className="text-sm">
             <span className="font-medium">Total Transparent:</span>{" "}
-            {latestSupply.toLocaleString()} ZEC
+            {latestSupply == null ? "—" : `${latestSupply.toLocaleString()} ZEC`}
           </div>
         </div>
       </ChartHeader>
