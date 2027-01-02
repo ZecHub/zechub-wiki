@@ -17,6 +17,7 @@ import {
   Legend,
 } from "recharts";
 import { cn } from "@/lib/util";
+import { isPassed, isRejected } from "@/components/Proposals/proposal-status";
 import {
   MetricCard,
   MetricCardSkeleton,
@@ -228,11 +229,9 @@ export function AnalyticsDashboard({ proposals }: AnalyticsDashboardProps) {
     const executed = proposals.filter(
       (p) => p.proposal.status.toLowerCase() === "executed",
     ).length;
-    const passed = proposals.filter(
-      (p) => p.proposal.status.toLowerCase() === "passed",
-    ).length;
-    const rejected = proposals.filter(
-      (p) => p.proposal.status.toLowerCase() === "rejected",
+    const passed = proposals.filter((p) => isPassed(p.proposal.status)).length;
+    const rejected = proposals.filter((p) =>
+      isRejected(p.proposal.status),
     ).length;
 
     const avgApproval =

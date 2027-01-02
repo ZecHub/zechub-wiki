@@ -119,3 +119,28 @@ describe("Governance analytics tooltips", () => {
     expect(tooltip.textContent).toContain(expected);
   });
 });
+
+describe("Governance metrics", () => {
+  it("counts executed proposals as passed and closed ones as rejected", () => {
+    const votes = { yes: "0", no: "0", abstain: "0" };
+    const rows = [
+      "executed",
+      "executed",
+      "passed",
+      "rejected",
+      "closed",
+      "closed",
+      "open",
+    ].map((status, i) => {
+      const row = proposal(i + 1, "2026-09-11T07:07:04.890Z", votes);
+      return { ...row, proposal: { ...row.proposal, status } };
+    });
+    render(<AnalyticsDashboard proposals={rows} />);
+
+    const card = (label: string) =>
+      screen.getByText(label).parentElement!.textContent;
+    expect(card("Executed")).toBe("Executed2");
+    expect(card("Passed")).toBe("Passed3");
+    expect(card("Rejected")).toBe("Rejected3");
+  });
+});

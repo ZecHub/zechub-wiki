@@ -8,6 +8,57 @@ export const PoolsType = {
   ord: "orchard",
 };
 
+const MODERN_COLOR = /\b(?:lab|lch|oklab|oklch|color)\([^()]*\)/g;
+
+// The CSS properties html2canvas reads colors from.
+const COLOR_PROPERTIES = [
+  "color",
+  "background-color",
+  "background-image",
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+  "box-shadow",
+  "text-shadow",
+  "text-decoration-color",
+  "-webkit-text-stroke-color",
+];
+
+/// Replaces lab(), oklab() and similar colors with the rgba() value the browser paints
+const convertModernColors = (elements: Element[]) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return;
+
+  const converted = new Map<string, string>();
+  const toRgba = (color: string) => {
+    let rgba = converted.get(color);
+    if (!rgba) {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      rgba = `rgba(${r}, ${g}, ${b}, ${a / 255})`;
+      converted.set(color, rgba);
+    }
+    return rgba;
+  };
+
+  for (const element of elements) {
+    const computed = element.ownerDocument.defaultView?.getComputedStyle(element);
+    if (!computed) continue;
+    for (const property of COLOR_PROPERTIES) {
+      const value = computed.getPropertyValue(property);
+      const rgbaValue = value.replace(MODERN_COLOR, toRgba);
+      if (rgbaValue !== value) {
+        (element as HTMLElement).style.setProperty(property, rgbaValue, "important");
+      }
+    }
+  }
+};
+
 /// This hook is used to handle the export of the dashboard chart
 const useExportDashboardAsPNG = () => {
   const divChartRef = useRef<HTMLDivElement>(null);
@@ -36,36 +87,15 @@ const useExportDashboardAsPNG = () => {
         height: divChartRef.current.offsetHeight,
         logging: false,
 
-        // 🔥 STRONG FIX for Tailwind v4 lab()/oklab() colors
-        onclone: (clonedDoc) => {
-          // 1. Inject global style override with !important to neutralize ALL modern color functions
-          const style = clonedDoc.createElement("style");
-          style.textContent = `
-            * {
-              color: ${isDark ? "#e2e8f0" : "#111827"} !important;
-              background-color: ${isDark ? "#0f172a" : "#ffffff"} !important;
-              border-color: ${isDark ? "#334155" : "#e5e7eb"} !important;
-            }
-            .recharts-text,
-            .recharts-label,
-            text,
-            .recharts-cartesian-axis-tick-value {
-              fill: ${isDark ? "#e2e8f0" : "#111827"} !important;
-            }
-          `;
-          clonedDoc.head.appendChild(style);
-
-          // 2. Additional cleanup for any remaining inline lab/oklab styles
-          const elements = clonedDoc.querySelectorAll("*");
-          elements.forEach((el) => {
-            const element = el as HTMLElement;
-            if (element.style.color?.includes("lab") || element.style.color?.includes("oklab")) {
-              element.style.color = isDark ? "#e2e8f0" : "#111827";
-            }
-            if (element.style.backgroundColor?.includes("lab") || element.style.backgroundColor?.includes("oklab")) {
-              element.style.backgroundColor = isDark ? "#0f172a" : "#ffffff";
-            }
-          });
+        // html2canvas can't parse Tailwind v4's lab()/oklab() colors. Rewrite only
+        // those, so legend swatches and other colored elements keep their color.
+        onclone: (clonedDoc, clonedChart) => {
+          convertModernColors([
+            clonedDoc.documentElement,
+            clonedDoc.body,
+            clonedChart,
+            ...clonedChart.querySelectorAll("*"),
+          ]);
         },
       });
 

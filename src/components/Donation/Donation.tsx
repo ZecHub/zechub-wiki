@@ -139,15 +139,16 @@ const DonationComp = () => {
             <BsQrCodeScan color="white" size={18} />
           </div>
 
-          <div className="mt-2 mb-1">
+          {/* Dark on white in both themes: many scanners can't read an inverted code. */}
+          <div className="mt-2 mb-1 max-w-full rounded-xl bg-white p-3">
             <QRCode
               value={getDonationAddress() || " "}
               size={280}
               level="M"
               includeMargin={false}
-              bgColor="transparent"
-              fgColor="currentColor"
-              className="text-gray-900 dark:text-white"
+              bgColor="#ffffff"
+              fgColor="#151e29"
+              className="h-auto max-w-full"
             />
           </div>
 

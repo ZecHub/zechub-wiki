@@ -1,8 +1,9 @@
-import { Coins, Loader2 } from "lucide-react";
+import { Coins } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Grant } from "@/types/grants";
 import { FilterButton } from "./FilterButton";
 import { GrantCard } from "./grants/GrantCard";
+import { GrantsStatus } from "./GrantsStatus";
 import { SearchFilter } from "./SearchFilter";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   setError: (err: string | any) => void;
   isLoading: boolean;
   setIsLoading: (l: boolean) => void;
+  onRetry?: () => void;
 }
 
 export function GrantList(props: Props) {
@@ -112,20 +114,11 @@ export function GrantList(props: Props) {
         ))}
       </SearchFilter>
 
-      {props.isLoading && (
-        <div className="flex items-center justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <span className="ml-2 text-muted-foreground text-sm">
-            Loading Grants...
-          </span>
-        </div>
-      )}
-
-      {props.error && (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 mt-4">
-          <p className="text-sm text-destructive">Failed to load Grants!</p>
-        </div>
-      )}
+      <GrantsStatus
+        isLoading={props.isLoading}
+        error={props.error}
+        onRetry={props.onRetry}
+      />
 
       {props.grants.length > 0 && (
         <div className="my-8">

@@ -48,4 +48,58 @@ describe("useExportDashboardAsPNG", () => {
     );
     expect(click).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps legend colors and converts only the ones html2canvas can't parse", async () => {
+    const { result } = renderHook(() => useExportDashboardAsPNG());
+    jest
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => undefined);
+    // jsdom has no canvas: paint every converted color as the same blue.
+    const context = {
+      clearRect: jest.fn(),
+      fillRect: jest.fn(),
+      getImageData: () => ({ data: [43, 127, 255, 255] }),
+    };
+    jest
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockReturnValue(context as unknown as null);
+    Object.defineProperty(result.current.divChartRef, "current", {
+      value: document.createElement("div"),
+      writable: true,
+    });
+
+    const exportPromise = result.current.handleSaveToPng("lockbox");
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(350);
+      await exportPromise;
+    });
+
+    const chart = document.createElement("div");
+    chart.innerHTML = `
+      <span id="legend" style="background-color: #ef4444"></span>
+      <div id="progress"></div>`;
+    document.body.appendChild(chart);
+    const legend = chart.querySelector<HTMLElement>("#legend")!;
+    const progress = chart.querySelector<HTMLElement>("#progress")!;
+    // jsdom drops lab() values, so report one the way Chrome does.
+    const computedStyle = window.getComputedStyle;
+    jest.spyOn(window, "getComputedStyle").mockImplementation((element) => {
+      const style = computedStyle(element);
+      if (element !== progress || progress.style.backgroundColor) return style;
+      return {
+        getPropertyValue: (property: string) =>
+          property === "background-color"
+            ? "lab(54.1736 13.3369 -74.6839)"
+            : style.getPropertyValue(property),
+      } as CSSStyleDeclaration;
+    });
+
+    mockHtml2canvas.mock.lastCall![1]!.onclone!(document, chart);
+
+    // No blanket stylesheet that would paint over every inline color.
+    expect(document.querySelector("style")).toBeNull();
+    expect(getComputedStyle(legend).backgroundColor).toBe("rgb(239, 68, 68)");
+    expect(getComputedStyle(progress).backgroundColor).toBe("rgb(43, 127, 255)");
+    chart.remove();
+  });
 });

@@ -51,9 +51,10 @@ export default function ZcashUAZArt() {
             value={ua}
             size={240}
             level="H"
-            fgColor="#00FF9F" //FFCC00 or F4B400 or 00A3FF or 00FF9F
-            bgColor="#111"
-            style={{ display: 'inline-block', padding: '22px', background: '#111', borderRadius: '12px', border: '6px solid #F4B400' }}
+            // Dark modules on a light background: many scanners can't read an inverted code.
+            fgColor="#111"
+            bgColor="#00FF9F" //FFCC00 or F4B400 or 00A3FF or 00FF9F
+            style={{ display: 'inline-block', padding: '22px', background: '#00FF9F', borderRadius: '12px', border: '6px solid #F4B400' }}
           />
         </div>
 

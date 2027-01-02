@@ -248,4 +248,32 @@ describe("DAO proposal outcome", () => {
 
     expect(screen.queryByText("Early yes votes")).not.toBeInTheDocument();
   });
+
+  it("lists rejected proposals that were closed under the Rejected filter", () => {
+    const noVotes = { yes: 1, no: 5, abstain: 0 };
+    const dao = {
+      dao_data: {
+        dao_address: "juno1core",
+        name: "ZecHub",
+        description: "",
+        member_count: 17,
+        proposal_count: 3,
+        config: { name: "ZecHub", image_url: "" },
+        proposals: [
+          proposal("Just rejected", "rejected", noVotes, 10),
+          proposal("Rejected and closed", "closed", noVotes, 10),
+          proposal("Paid out", "executed", { yes: 9, no: 0, abstain: 0 }, 10),
+        ].map((raw, i) => ({ id: i + 1, proposal: raw })),
+      },
+      subdao_count: 0,
+      subdao_data: [],
+    } as unknown as DaoJsonSchema;
+
+    render(<ProposalsListClient proposals={dao} />);
+    fireEvent.click(screen.getByRole("button", { name: "Rejected" }));
+
+    expect(screen.getByText("Just rejected")).toBeInTheDocument();
+    expect(screen.getByText("Rejected and closed")).toBeInTheDocument();
+    expect(screen.queryByText("Paid out")).not.toBeInTheDocument();
+  });
 });
