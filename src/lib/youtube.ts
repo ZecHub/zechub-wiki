@@ -9,3 +9,10 @@ export const youTubeId = (src: string): string | null => {
   const q = src.match(/[?&]v=([A-Za-z0-9_-]{6,})/i); // watch?v= (v anywhere)
   return q ? q[1] : null;
 };
+
+// Playlist id of a playlist player (`/embed/videoseries?list=PL...`), else null.
+// youTubeId() reads such a src as the video id "videoseries".
+export const youTubePlaylistId = (src: string): string | null =>
+  youTubeId(src) === "videoseries"
+    ? (src.match(/[?&]list=([A-Za-z0-9_-]+)/)?.[1] ?? null)
+    : null;
