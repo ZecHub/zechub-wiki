@@ -11,6 +11,7 @@ import PaymentUriInspector from "./PaymentUriInspector";
 import Faucet from "./Faucet";
 import BlockTime from "./BlockTime";
 import WalletBirthday from "./WalletBirthday";
+import NodeSupportCheck from "./NodeSupportCheck";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
@@ -35,6 +36,7 @@ type TabId =
   | "deposit-check"
   | "raw-tx-decoder"
   | "memo-decryptor"
+  | "node-support"
   | "crosslink";
 
 interface Tab {
@@ -160,6 +162,14 @@ const TABS: Tab[] = [
     subtitle: "Decrypt Orchard and Ironwood memos with your viewing key",
   },
   {
+    id: "node-support",
+    label: "Node Support",
+    shortLabel: "Node",
+    badge: "Zebra and Zakura",
+    title: "Node Support Check",
+    subtitle: "See when your Zebra or Zakura release stops running",
+  },
+  {
     id: "crosslink",
     label: "Crosslink",
     shortLabel: "Xlink",
@@ -280,6 +290,7 @@ export default function ToolTabs({
           {active === "memo-decryptor" && (
             <MemoDecryptor messages={messages.memoDecryptor} locale={locale} />
           )}
+          {active === "node-support" && <NodeSupportCheck />}
           {active === "crosslink" && <CrosslinkTools />}
         </div>
       </div>
