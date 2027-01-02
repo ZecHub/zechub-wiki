@@ -340,6 +340,10 @@ function SectionHeader({
   );
 }
 
+// The artwork fills about a third of its card. The source files are 2400px wide, so let next/image send a copy that
+// matches the space.
+const cardArtSizes = "(max-width: 640px) 130px, 240px";
+
 // Faint artwork behind a card: whole picture, right side, fading out towards
 // the text. `place` controls where it sits inside the card.
 function CardArt({
@@ -360,7 +364,7 @@ function CardArt({
         aria-hidden="true"
         width={240}
         height={240}
-        unoptimized
+        sizes={cardArtSizes}
         className={`${base} hidden opacity-45 group-hover:opacity-60 dark:block`}
       />
       <Image
@@ -369,7 +373,7 @@ function CardArt({
         aria-hidden="true"
         width={240}
         height={240}
-        unoptimized
+        sizes={cardArtSizes}
         className={`${base} opacity-30 group-hover:opacity-45 dark:hidden`}
       />
     </>

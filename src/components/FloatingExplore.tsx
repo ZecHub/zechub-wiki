@@ -45,18 +45,6 @@ export default function FloatingExplore() {
   }), [folder]);
 
 
-  //Preload Icons for performance
-  useEffect(() => {
-    const iconsToPreload = Object.values(iconMap);
-    iconsToPreload.forEach((src) => {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.as = "image";
-      link.href = src;
-      document.head.appendChild(link);
-    });
-  }, [folder, iconMap]); // re-preload if theme changes
-
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
@@ -198,6 +186,9 @@ export default function FloatingExplore() {
                       onClick={handleLinkClick}
                       className="flex items-center gap-4 px-4 py-3 rounded-2xl transition-all hover:bg-brand/10 hover:text-brand dark:hover:bg-brand/20 dark:hover:text-white active:bg-brand/20 active:scale-[0.98] font-medium text-foreground touch-manipulation"
                     >
+                      {/* next/image serves 24px copies (about 17 KB for the whole menu) when the
+                          menu opens. Don't preload the 2400px originals: they are 3.8 MB and the
+                          menu never uses them. */}
                       <Image
                         src={iconSrc}
                         alt={item.label}
