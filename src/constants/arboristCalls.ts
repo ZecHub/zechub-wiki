@@ -318,7 +318,7 @@ export const arboristCalls = [
     id: 99,
     date: "17 April 2025",
     agenda: "",
-    notes: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/AllArboristCallNotes/update%20Arborist%20call%2099%20Notes.md#arborist-call-99-notes",
+    notes: "https://github.com/ZcashCommunityGrants/arboretum-notes/blob/main/Arborist%20Call%2099%20-%20notes.md",
     twitter: "https://x.com/ZcashNigeria/status/1913846099372110009",
     video: "https://www.youtube.com/watch?v=MBU-wfZM2a4",
     status: "Completed",
