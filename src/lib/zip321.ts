@@ -52,6 +52,8 @@ export function isShieldedAddress(address: string): boolean {
     trimmed.startsWith("zs") ||
     trimmed.startsWith("u1") ||
     trimmed.startsWith("utest1") ||
+    trimmed.startsWith("zu1") ||
+    trimmed.startsWith("zutest1") ||
     trimmed.startsWith("ztestsapling") ||
     trimmed.startsWith("zc")
   );

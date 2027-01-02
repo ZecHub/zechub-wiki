@@ -133,6 +133,15 @@ describe("ZIP-321 Address Types & Memo Restrictions", () => {
     expect(isShieldedAddress(transparentT1)).toBe(false);
   });
 
+  it("reads zu as shielded, and tu as neither: its prefix doesn't say", () => {
+    const zu = "zu1vwlpny68nkeeltp20e6sxyhkh34uf30yctn4pk4jmucqaw9tj4j4c05czhk9hs3y8jw907az65uedwvh7u2vsyns2st8rukef5zmmx36";
+    const tu = "tu1y9xmxqf57nx9puzezv72ktwuppt49az5zswpjhr3uj7695werkearnejf64xu6qa25x";
+    expect(isShieldedAddress(zu)).toBe(true);
+    expect(isTransparentAddress(zu)).toBe(false);
+    expect(isShieldedAddress(tu)).toBe(false);
+    expect(isTransparentAddress(tu)).toBe(false);
+  });
+
   it("strictly rejects memos attached to transparent addresses", () => {
     expect(() => encodeZip321Memo("Invoice payment", transparentT1)).toThrow(
       /Memos are not supported for transparent addresses in ZIP 321/i,

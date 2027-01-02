@@ -62,7 +62,7 @@ function getBarcodeDetector(): BarcodeDetectorCtor | null {
   return (window as unknown as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector ?? null;
 }
 
-type AddressCheck = { valid: boolean; orchard?: boolean } | undefined;
+type AddressCheck = { valid: boolean; orchard?: boolean; shielded?: boolean } | undefined;
 
 function checkAddress(mod: ZaddrModuleAny | null, address: string): AddressCheck {
   if (!mod) return undefined;
@@ -71,8 +71,10 @@ function checkAddress(mod: ZaddrModuleAny | null, address: string): AddressCheck
   if (!isValid) return undefined;
   try {
     if (!isValid(address)) return { valid: false };
-    if (!address.startsWith("u")) return { valid: true };
-    return { valid: true, orchard: receivers ? Boolean(receivers(address)?.orchard) : undefined };
+    if (!/^(u|zu|tu)/.test(address)) return { valid: true };
+    if (!receivers) return { valid: true };
+    const found = receivers(address);
+    return { valid: true, orchard: Boolean(found?.orchard), shielded: Boolean(found?.orchard || found?.sapling) };
   } catch {
     return { valid: false };
   }
@@ -110,6 +112,9 @@ export default function PaymentUriInspector() {
       const check = addressChecks.get(p.index);
       if (check && !check.valid && p.addressKind !== "unknown") {
         extra.push({ level: "error", index: p.index, message: "The address fails its checksum; it is mistyped or corrupted." });
+      }
+      if (p.memo && check?.valid && check.shielded === false) {
+        extra.push({ level: "error", index: p.index, message: "This Unified Address has no shielded receiver, so it cannot receive a memo." });
       }
       if (p.asset && check?.valid && check.orchard === false) {
         extra.push({ level: "error", index: p.index, message: "This Unified Address has no Orchard receiver, so it cannot receive a custom asset." });

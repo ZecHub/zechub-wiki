@@ -12,7 +12,7 @@ import { GeneratedConfig } from "../ToolTabs";
 import WasmInitStatus from "../WasmInitStatus";
 import WidgetButtonTrigger from "./WidgetButtonTrigger";
 import { config } from "./config";
-import { closedPoolNote, formatZecAmount, isShieldedAddress } from "@/lib/zip321";
+import { closedPoolNote, formatZecAmount, isShieldedAddress, isTransparentAddress } from "@/lib/zip321";
 
 const INPUT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
@@ -258,7 +258,7 @@ export default function PaymentRequestWidget() {
                 <p className="mt-1.5 ml-1 text-[11px] font-mono text-[#5a6a7e]">
                   {isShielded
                     ? "✦ Shielded tx"
-                    : payment.address.startsWith("t")
+                    : isTransparentAddress(payment.address)
                       ? "◇ Transparent tx"
                       : ""}
                 </p>

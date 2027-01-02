@@ -78,6 +78,7 @@ const RECEIVER_META: Record<string, { label: string; icon: string; accent: strin
   orchard: { label: 'Orchard', icon: '❋', accent: '#a78bfa' },
   tex: { label: 'TEX (P2PKH wrapped)', icon: '⬡', accent: '#fb923c' },
   pq: { label: 'Post-quantum transparent (Bonsai)', icon: "bonsai", accent: '#22c55e' },
+  unknown: { label: 'Not recognised by this tool', icon: '?', accent: '#64748b' },
   full: { label: 'Full Address', icon: '⬡', accent: '#147DF6' },
 };
 
@@ -97,10 +98,10 @@ const WASM_IMPORT_MODULE = './zaddr_wasm_parser_bg.js';
 /** Classify HRP for clearer type badges on NU8 addresses. */
 function classifyHrp(addr: string): string | null {
   const lower = addr.toLowerCase();
-  if (lower.startsWith('tutest1')) return 'Post-quantum (TU testnet)';
-  if (lower.startsWith('tu1')) return 'Post-quantum (TU)';
-  if (lower.startsWith('zutest1')) return 'Post-quantum (ZU testnet)';
-  if (lower.startsWith('zu1')) return 'Post-quantum (ZU)';
+  if (lower.startsWith('tutest1')) return 'Unified, transparent allowed (testnet)';
+  if (lower.startsWith('tu1')) return 'Unified, transparent allowed';
+  if (lower.startsWith('zutest1')) return 'Unified, shielded only (testnet)';
+  if (lower.startsWith('zu1')) return 'Unified, shielded only';
   return null;
 }
 
@@ -201,7 +202,7 @@ export default function AddressDecoder() {
         return;
       }
 
-      // Prefer a specific PQ label when the HRP indicates it
+      // Prefer a more specific label when the HRP indicates it
       const hrpLabel = classifyHrp(addr);
       if (hrpLabel) {
         setAddressType(hrpLabel);
@@ -216,7 +217,8 @@ export default function AddressDecoder() {
       if (result.sapling) list.push({ key: 'sapling', address: result.sapling });
       if (result.orchard) list.push({ key: 'orchard', address: result.orchard });
       if (result.tex) list.push({ key: 'tex', address: result.tex });
-      if (result.pq) list.push({ key: 'pq', address: result.pq });
+      // The parser also returns a receiver it doesn't know here, as "unknown:0x05".
+      if (result.pq) list.push({ key: result.pq.startsWith('unknown:') ? 'unknown' : 'pq', address: result.pq });
       list.push({ key: 'full', address: addr });
       setReceivers(list);
     } catch (err: unknown) {
@@ -331,7 +333,7 @@ export default function AddressDecoder() {
             generate individual QR codes.
           </p>
           <p className="text-xs text-zinc-400 dark:text-[#3d4e60] mt-2 font-mono">
-            Supports: t1 · t3 · zs1 · u1 · tu1 / tutest1 (PQ) · zu1 / zutest1 (PQ) · tex1
+            Supports: t1 · t3 · zs1 · u1 · zu1 (shielded only) · tu1 (may be post-quantum) · tex1
           </p>
         </div>
       )}

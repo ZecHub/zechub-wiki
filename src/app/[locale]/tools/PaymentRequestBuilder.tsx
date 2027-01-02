@@ -348,7 +348,7 @@ export default function PaymentRequestBuilder() {
                       <p className="mt-1.5 ml-1 text-[11px] font-mono text-[#5a6a7e]">
                         {isShielded
                           ? "✦ Shielded — encrypted memo enabled"
-                          : p.address.startsWith("t")
+                          : isTransparentAddress(p.address)
                             ? "◇ Transparent address"
                             : ""}
                       </p>

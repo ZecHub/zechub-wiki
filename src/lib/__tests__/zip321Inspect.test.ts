@@ -227,6 +227,17 @@ describe("inspectZip321Uri: other parameters, networks and warnings", () => {
     ]);
   });
 
+  it.each([
+    ["zu1vwlpny68nkeeltp20e6sxyhkh34uf30yctn4pk4jmucqaw9tj4j4c05czhk9hs3y8jw907az65uedwvh7u2vsyns2st8rukef5zmmx36", "mainnet"],
+    ["tu1y9xmxqf57nx9puzezv72ktwuppt49az5zswpjhr3uj7695werkearnejf64xu6qa25x", "mainnet"],
+    ["zutest1xudymsnvqz3ad73nqckt2sdzp3t0zzsvkqmlguj9dn7keedsklqlq6et8l8eu5qyeux4276gqxz20fp7t7042w299w4l6dn6dyzak6hj", "testnet"],
+    ["tutest14mjxupp9nz7u3k0dzx3u27nptl72yqf0s6ptr6fxa0vk8ft0j5yvywhkrvqlaxlysu5603jrmqjtl9mjtqyw5e6t8crr8ye3cd8yagflv6uc2vhs0zjhp6egnfrjrzfxcrdy7t8c4qf", "testnet"],
+  ])("knows the zu and tu prefixes: %s", (address, network) => {
+    const r = inspectZip321Uri(`zcash:${address}?amount=1`);
+    expect(r.issues).toEqual([]);
+    expect(r.payments[0]).toMatchObject({ addressKind: "unified", network });
+  });
+
   it("warns that + in a label is a literal plus sign", () => {
     const r = inspectZip321Uri(`zcash:${TRANSPARENT}?label=Coffee+shop`);
     expect(r.valid).toBe(true);
