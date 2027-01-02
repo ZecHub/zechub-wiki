@@ -26,6 +26,7 @@ interface CodeBlockProps {
 }
 
 interface SectionCardProps {
+  id?: string;
   title: string;
   children: ReactNode;
   className?: string;
@@ -207,8 +208,9 @@ const CodeBlock = ({
   );
 };
 
-const SectionCard = ({ title, children, className = "" }: SectionCardProps) => (
+const SectionCard = ({ id, title, children, className = "" }: SectionCardProps) => (
   <div
+    id={id}
     className={`${className} p-4 rounded-xl border border-black/8 dark:border-white/8 bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-sm`}
   >
     <h4
@@ -329,7 +331,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {[
             [
-              "#installing-zcash",
+              "#installing-zebrad",
               qs?.tocInstallingZebrad ?? "Installing Zebrad",
             ],
             ["#running-zebrad", qs?.tocRunningZebrad ?? "Running zebrad"],
@@ -356,7 +358,11 @@ const ZebradTab = ({ network }: { network: Network }) => {
       </InfoBox>
 
       {/* Step 1 — Installing */}
-      <SectionCard title={qs?.installation ?? "Installation"}>
+      <SectionCard
+        id="installing-zebrad"
+        title={qs?.installation ?? "Installation"}
+        className="scroll-mt-28"
+      >
         {/* OS Tab bar */}
         <div className="grid grid-cols-2 imd:flex gap-1 border-b border-black/8 dark:border-white/8 mb-6">
           {(
@@ -470,7 +476,7 @@ const ZebradTab = ({ network }: { network: Network }) => {
       <Divider />
 
       {/* Step 2 — Running */}
-      <section id="running-zebrad">
+      <section id="running-zebrad" className="scroll-mt-28">
         <div className="flex items-center gap-[14px] mb-7">
           <StepBadge number={2} />
           <h2 className="text-slate-900 dark:text-slate-100 text-[22px] font-bold m-0">
@@ -563,7 +569,7 @@ use_color = true`}
       <Divider />
 
       {/* Step 3 — lightwalletd */}
-      <section id="connecting-lightwalletd">
+      <section id="connecting-lightwalletd" className="scroll-mt-28">
         <div className="flex items-center gap-[14px] mb-7">
           <StepBadge number={3} />
           <h2 className="text-slate-900 dark:text-slate-100 text-[22px] font-bold m-0">
