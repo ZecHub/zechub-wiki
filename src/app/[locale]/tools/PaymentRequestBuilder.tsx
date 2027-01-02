@@ -162,7 +162,7 @@ export default function PaymentRequestBuilder() {
       const v = validateZip321Payment({
         address: p.address,
         amount: p.amount || undefined,
-        memo: p.memo || undefined,
+        memo: isTransparentAddress(p.address) ? undefined : p.memo || undefined,
         label: p.label || undefined,
         message: p.message || undefined,
       });
@@ -179,7 +179,7 @@ export default function PaymentRequestBuilder() {
           amount: p.amount || undefined,
           label: p.label || undefined,
           message: p.message || undefined,
-          memo: p.memo || undefined,
+          memo: isTransparentAddress(p.address) ? undefined : p.memo || undefined,
         })),
       );
     } catch {
@@ -481,7 +481,7 @@ export default function PaymentRequestBuilder() {
                   ) : p.address && isTransparentAddress(p.address) && p.memo ? (
                     <div className="mt-2 rounded-xl bg-amber-500/10 border border-amber-500/20 px-4 py-3">
                       <p className="text-[13px] text-amber-500 font-medium">
-                        Memos are not supported for transparent addresses in ZIP 321.
+                        Transparent addresses can&apos;t receive memos, so your memo is left out of this request.
                       </p>
                     </div>
                   ) : null}
