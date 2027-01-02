@@ -1,19 +1,28 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import React, { HTMLProps, useRef, useState } from "react";
+import React, { HTMLProps, useEffect, useRef, useState } from "react";
 
 // Code block with a one-click copy button (top-right, always visible on touch, on hover otherwise).
 export default function CodeBlock(props: HTMLProps<HTMLPreElement>) {
   const ref = useRef<HTMLPreElement>(null);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+  }, []);
 
   const copy = async () => {
     const text = ref.current?.textContent ?? "";
     try {
       await navigator.clipboard.writeText(text.replace(/\n$/, ""));
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 1800);
     } catch {}
   };
 
