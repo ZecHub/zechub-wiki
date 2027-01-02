@@ -46,7 +46,7 @@ export function pickCommonExample(index: ShieldIndex, now: number, random: () =>
     .map(([amount]) => amount)
     .filter((a) => {
       const r = checkWithdrawal(BigInt(a), now, index);
-      return r.kind === "result" && r.risk === "low";
+      return r.kind === "result" && r.risk === "low" && !r.onlyOlder;
     });
   return pick(top, random);
 }
