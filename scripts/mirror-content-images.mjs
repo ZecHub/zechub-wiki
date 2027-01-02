@@ -526,6 +526,18 @@ async function main() {
   await pool(writeQueue, async ({ rel, src, repoPath }) => {
     try {
       const target = resolveInsideDir(outDir, rel);
+      // Refuse symlinks at target or any existing intermediate directory inside outDir.
+      let walk = path.resolve(outDir);
+      for (const seg of rel.split("/")) {
+        walk = path.join(walk, seg);
+        try {
+          const st = await fs.lstat(walk);
+          if (st.isSymbolicLink()) throw new Error(`refusing symlink output path: ${rel}`);
+        } catch (err) {
+          if (err?.code !== "ENOENT") throw err;
+          break;
+        }
+      }
       const buf = await readImg(repoPath, src);
       if (!hasSignature(buf)) throw new Error("not a PNG/JPEG/WebP file");
       const webp = await sharp(buf, { limitInputPixels: 40_000_000 })
