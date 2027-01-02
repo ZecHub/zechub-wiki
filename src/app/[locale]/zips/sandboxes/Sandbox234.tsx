@@ -15,6 +15,7 @@ import {
   Slider,
   fmtZec,
   fmtMillions,
+  BLOCK_SUBSIDY_ZEC,
   ISSUED_NOW_ZEC,
   MAX_MONEY_ZEC,
   NEXT_HALVING_HEIGHT,
@@ -23,9 +24,8 @@ import {
   SNAPSHOT_LABEL,
 } from "./shared";
 
-const BLOCKS_PER_YEAR = 420_480; // 75s blocks
-const HALVING_INTERVAL_BLOCKS = 1_680_000; // ~4 years
-const POST_NU6_SUBSIDY = 1.5625; // ZEC/block (post-NU6 halving)
+const BLOCKS_PER_YEAR = 1_261_440; // 25s blocks since NU7
+const HALVING_INTERVAL_BLOCKS = 5_040_000; // ~4 years
 const MAX_MONEY = MAX_MONEY_ZEC;
 const ISSUED_NOW = ISSUED_NOW_ZEC;
 const RESERVE_NOW = RESERVE_NOW_ZEC;
@@ -38,7 +38,16 @@ function todaySubsidy(blocksFromNow: number): number {
     blocksFromNow < BLOCKS_TO_NEXT_HALVING
       ? 0
       : 1 + Math.floor((blocksFromNow - BLOCKS_TO_NEXT_HALVING) / HALVING_INTERVAL_BLOCKS);
-  return POST_NU6_SUBSIDY / Math.pow(2, halvingsAhead);
+  return BLOCK_SUBSIDY_ZEC / Math.pow(2, halvingsAhead);
+}
+
+// Summed from halving to halving: 80 samples would average across the steps.
+function todaySupply(blocksFromNow: number): number {
+  let supply = ISSUED_NOW;
+  for (let from = 0, to = BLOCKS_TO_NEXT_HALVING; from < blocksFromNow; from = to, to += HALVING_INTERVAL_BLOCKS) {
+    supply += (Math.min(to, blocksFromNow) - from) * todaySubsidy(from);
+  }
+  return supply;
 }
 
 // ZIP 234 smoothed issuance: pick decay constant λ so that the ∫₀^∞ subsidy(h) dh
@@ -51,8 +60,8 @@ function todaySubsidy(blocksFromNow: number): number {
 function smoothedSubsidy(blocksFromNow: number, recycledZec: number): number {
   // Recycling boosts the effective reserve, slowing decay.
   const effectiveReserve = RESERVE_NOW + recycledZec;
-  const lambda = POST_NU6_SUBSIDY / effectiveReserve;
-  return POST_NU6_SUBSIDY * Math.exp(-lambda * blocksFromNow);
+  const lambda = BLOCK_SUBSIDY_ZEC / effectiveReserve;
+  return BLOCK_SUBSIDY_ZEC * Math.exp(-lambda * blocksFromNow);
 }
 
 export default function Sandbox234() {
@@ -90,7 +99,7 @@ export default function Sandbox234() {
     return out;
   }
 
-  const cumToday = cumulative(todaySubsidies);
+  const cumToday = xsBlocks.map(todaySupply);
   const cumSmoothed = cumulative(smoothedSubsidies);
 
   const finalSmoothed = cumSmoothed[cumSmoothed.length - 1];
@@ -100,7 +109,7 @@ export default function Sandbox234() {
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-9 pt-7 pb-16">
       <SandboxDisclaim>
-        ZIP 234 replaces Bitcoin-style halving cliffs with a smooth exponential decay reaching the same 21M cap. With ZIP 233 burns, recycled ZEC re-enters the future issuance schedule.
+        ZIP 234 replaces Bitcoin-style halving cliffs with a smooth exponential decay reaching the same 21M cap. ZIP 234 is hypothetical now: NU7 deployed ZIP 237 instead, which keeps the halvings and reissues burned ZEC on top of them.
       </SandboxDisclaim>
 
       <PeerReviewNotice>
@@ -112,8 +121,8 @@ export default function Sandbox234() {
           { value: "21,000,000", caption: "MAX_MONEY (ZEC)" },
           { value: fmtMillions(ISSUED_NOW), caption: `issued by ${SNAPSHOT_LABEL}` },
           { value: fmtMillions(RESERVE_NOW), caption: "in money reserve" },
-          { value: "1.5625", caption: "ZEC/block (post-NU6)" },
-          { value: "75 s", caption: "block target time" },
+          { value: "0.52083333", caption: "ZEC/block (post-NU7)" },
+          { value: "25 s", caption: "block target time" },
         ]}
       />
 
@@ -123,7 +132,7 @@ export default function Sandbox234() {
             <SbCard title="What ZIP 234 Changes">
               <BodyText>
                 Today the block subsidy{" "}
-                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">halves every 1,680,000 blocks</strong> (~4 years). Each halving is a sharp drop, creating economic & operational discontinuities for miners and wallets.
+                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">halves every 5,040,000 blocks</strong> (~4 years). Each halving is a sharp drop, creating economic & operational discontinuities for miners and wallets.
               </BodyText>
               <BodyText className="mt-2.5">
                 ZIP 234 replaces this step-function with a{" "}
@@ -230,7 +239,7 @@ export default function Sandbox234() {
             <Assumptions
               items={[
                 <>
-                  <strong>Today's curve:</strong> the post-NU6 subsidy of 1.5625 ZEC/block halves at block 4,406,400 (about 2 years after the snapshot) and every 1,680,000 blocks (~4 years) after that.
+                  <strong>Today's curve:</strong> the post-NU7 subsidy of 0.52083333 ZEC/block halves at block 6,132,390 (about 2 years after the snapshot) and every 5,040,000 blocks (~4 years) after that. It leaves out ZIP 237 reissuance from the NSM, which starts at block 8,939,664.
                 </>,
                 <>
                   <strong>ZIP 234 curve:</strong> S(h) = S₀·exp(-λ·h) with λ = S₀ / (reserve + cumulative burn). This integrates to roughly the same total issuance as today's schedule — the spec's stated goal.
@@ -239,7 +248,7 @@ export default function Sandbox234() {
                   <strong>Recycling:</strong> ZIP 233 burns at rate <em>b</em> ZEC/year are added linearly to the effective reserve, which slows the decay (more left to issue).
                 </>,
                 <>
-                  <strong>Block time:</strong> 75 s post-Blossom = 420,480 blocks/year. Block-time variance is ignored.
+                  <strong>Block time:</strong> 25 s since NU7 = 1,261,440 blocks/year. Block-time variance is ignored.
                 </>,
                 <>
                   <strong>Hard cap respected:</strong> cumulative supply is clipped at MAX_MONEY (21M ZEC).
