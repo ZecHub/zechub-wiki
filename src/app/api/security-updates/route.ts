@@ -29,21 +29,26 @@ function headers() {
   return h;
 }
 
-async function getJson(url: string): Promise<any[]> {
+async function getJson(url: string): Promise<{ rows: any[]; ok: boolean }> {
   try {
-    const r = await fetch(url, { headers: headers(), next: { revalidate: 3600 } });
-    if (!r.ok) return [];
+    const r = await fetch(url, {
+      headers: headers(),
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) return { rows: [], ok: false };
     const j = await r.json();
-    return Array.isArray(j) ? j : [];
+    return Array.isArray(j) ? { rows: j, ok: true } : { rows: [], ok: false };
   } catch {
-    return [];
+    return { rows: [], ok: false };
   }
 }
 
 export async function GET() {
   const jobs = REPOS.flatMap(({ repo, label }) => [
-    getJson(`https://api.github.com/repos/${repo}/releases?per_page=8`).then((rows) =>
-      rows
+    getJson(`https://api.github.com/repos/${repo}/releases?per_page=8`).then(({ rows, ok }) => ({
+      ok,
+      items: rows
         .filter((r) => !r.draft && !r.prerelease && r.published_at)
         .map<Item>((r) => ({
           id: `${repo}#${r.tag_name}`,
@@ -54,9 +59,10 @@ export async function GET() {
           date: r.published_at,
           url: r.html_url,
         })),
-    ),
-    getJson(`https://api.github.com/repos/${repo}/security-advisories?state=published&per_page=8`).then((rows) =>
-      rows
+    })),
+    getJson(`https://api.github.com/repos/${repo}/security-advisories?state=published&per_page=8`).then(({ rows, ok }) => ({
+      ok,
+      items: rows
         .filter((a) => a.published_at)
         .map<Item>((a) => ({
           id: a.ghsa_id,
@@ -67,9 +73,11 @@ export async function GET() {
           date: a.published_at,
           url: a.html_url,
         })),
-    ),
+    })),
   ]);
-  const all = (await Promise.all(jobs)).flat();
+  const results = await Promise.all(jobs);
+  const all = results.flatMap((r) => r.items);
+  const okCount = results.filter((r) => r.ok).length;
   // Releases only count when they mention security; advisories always do.
   const items = all
     .filter((i) => i.security)
@@ -77,5 +85,14 @@ export async function GET() {
   // At most 4 per project so one burst of advisories does not hide the rest.
   const perSource: Record<string, number> = {};
   const trimmed = items.filter((i) => (perSource[i.source] = (perSource[i.source] || 0) + 1) <= 4).slice(0, 8);
-  return NextResponse.json({ items: trimmed }, { headers: { "Cache-Control": CACHE_CONTROL } });
+  // A total upstream failure is not an empty feed: caching it for an hour
+  // (plus a day of stale-while-revalidate) would hide security updates long
+  // after GitHub recovers. Partial failures get only a short cache.
+  const cacheControl =
+    okCount === results.length
+      ? CACHE_CONTROL
+      : okCount === 0
+        ? "no-store"
+        : "public, s-maxage=60";
+  return NextResponse.json({ items: trimmed }, { headers: { "Cache-Control": cacheControl } });
 }
