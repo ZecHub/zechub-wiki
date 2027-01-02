@@ -292,15 +292,14 @@ export default function ChainStatePage() {
     cumul.set(d.start, { sap: sapC, orch: orchC, iron: ironC, sprout: sproutC });
   }
   const filtered = days.filter((d) => d.end >= zoomStart && d.start <= zoomEnd);
-  // The reserve is cumulative from NU7, so sum every NSM window, not only the
-  // zoomed ones: a zoom must not drop the NU7 seed and earlier fees.
-  let nsmCumul = 0;
-  const nsmCumulMap = new Map<number, number>();
+  // nsm_value_balance is the reserve at the end of each window, so the fee added
+  // in a window is the change since the one before it, also when zoomed in.
+  let nsmReserve = 0;
+  const nsmFeeMap = new Map<number, number>();
   for (const d of data.per_day || []) {
-    if (d.end >= NU7_HEIGHT) {
-      nsmCumul += n(d.shielded?.nsm_value_balance) / 1e8;
-    }
-    nsmCumulMap.set(d.start, nsmCumul);
+    const reserve = n(d.shielded?.nsm_value_balance) / 1e8;
+    nsmFeeMap.set(d.start, reserve - nsmReserve);
+    nsmReserve = reserve;
   }
   const rawSeries = filtered.map((d) => ({
     day: d.start,
@@ -315,8 +314,8 @@ export default function ChainStatePage() {
     sapling_vb: -n(d.shielded?.sapling_value_balance) / 1e8,
     orchard_vb: -n(d.shielded?.orchard_value_balance) / 1e8,
     ironwood_vb: -n(d.shielded?.ironwood_value_balance) / 1e8,
-    nsm_vb: n(d.shielded?.nsm_value_balance) / 1e8,
-    nsm_cumul: nsmCumulMap.get(d.start) ?? 0,
+    nsm_vb: nsmFeeMap.get(d.start) ?? 0,
+    nsm_cumul: n(d.shielded?.nsm_value_balance) / 1e8,
     tx_bytes: n(d.blocks?.total_tx_bytes),
     sapling_anchors: n(d.anchors?.sapling),
     orchard_anchors: n(d.anchors?.orchard),
