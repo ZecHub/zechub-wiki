@@ -216,4 +216,120 @@ describe("/api/prices/simple", () => {
     expect(coingeckoNameFor("Atom")).toBe("Cosmos Hub");
     expect(coingeckoNameFor("Usdc")).toBe("Usdc");
   });
+
+  it.each([
+    ["two allowed names", "namada,penumbra"],
+    ["three allowed names", "cosmos%20hub,celestia,osmosis"],
+    ["a repeated allowed name", "namada,namada"],
+    ["a trailing comma", "namada,"],
+    ["a comma-only list", ","],
+    ["an empty name", ""],
+  ])("rejects multi-name or malformed names (%s) without calling CoinGecko", async (_label, names) => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    const res = await GET(get(`names=${names}&vs_currencies=usd`));
+    expect(res.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("canonicalises case and whitespace for a single allowed name into one cache key", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+    for (const raw of ["cosmos%20hub", "Cosmos%20Hub", "%20COSMOS%20HUB%20"]) {
+      expect((await GET(get(`names=${raw}&vs_currencies=usd`))).status).toBe(200);
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const upstream = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(upstream.searchParams.get("names")).toBe("cosmos hub");
+  });
+
+  it("cannot evict cached entries by cycling subsets of allowed names", async () => {
+    const fetchMock = mockUpstream();
+    const { GET } = await loadRoute();
+
+    // Prime a real chart entry.
+    expect((await GET(get("ids=zcash&vs_currencies=usd"))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Every multi-name combination of allowed names must be rejected before
+    // reaching memo or CoinGecko.
+    const allowed = [...ALLOWED_COINGECKO_NAMES];
+    let subsetCount = 0;
+    for (let i = 0; i < allowed.length; i++) {
+      for (let j = i + 1; j < allowed.length; j++) {
+        const pair = `${encodeURIComponent(allowed[i])},${encodeURIComponent(allowed[j])}`;
+        const res = await GET(get(`names=${pair}&vs_currencies=usd`));
+        expect(res.status).toBe(400);
+        subsetCount++;
+      }
+    }
+    expect(subsetCount).toBeGreaterThanOrEqual(55);
+
+    // Original zcash entry is still served from memo with zero extra upstream calls.
+    expect((await GET(get("ids=zcash&vs_currencies=usd"))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("serves stale last-good data and backs off retries during an upstream outage/429", async () => {
+    jest.useFakeTimers();
+    try {
+      jest.setSystemTime(new Date("2026-12-29T12:00:00Z"));
+      const fetchMock = jest
+        .fn()
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ zcash: { usd: 42 } }), { status: 200 }),
+        )
+        .mockResolvedValueOnce(new Response("rate limited", { status: 429 }))
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ zcash: { usd: 43 } }), { status: 200 }),
+        );
+      (global as unknown as { fetch: jest.Mock }).fetch = fetchMock;
+      const { GET } = await loadRoute();
+
+      // Initial fetch populates memo.
+      const first = await GET(get("ids=zcash&vs_currencies=usd"));
+      expect(first.status).toBe(200);
+      expect(await first.json()).toEqual({ zcash: { usd: 42 } });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      // Advance past the 60s memo TTL; upstream returns 429.
+      jest.advanceTimersByTime(61_000);
+      const stale = await GET(get("ids=zcash&vs_currencies=usd"));
+      expect(stale.status).toBe(200);
+      expect(await stale.json()).toEqual({ zcash: { usd: 42 } });
+      expect(stale.headers.get("cache-control")).toBe("public, s-maxage=30");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      // Repeated requests within the 30s backoff serve stale without hammering upstream.
+      for (let i = 0; i < 5; i++) {
+        jest.advanceTimersByTime(4_000);
+        const duringBackoff = await GET(get("ids=zcash&vs_currencies=usd"));
+        expect(duringBackoff.status).toBe(200);
+        expect(await duringBackoff.json()).toEqual({ zcash: { usd: 42 } });
+      }
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      // Once the 30s backoff elapses, upstream is retried and fresh data replaces stale.
+      jest.advanceTimersByTime(11_000);
+      const recovered = await GET(get("ids=zcash&vs_currencies=usd"));
+      expect(recovered.status).toBe(200);
+      expect(await recovered.json()).toEqual({ zcash: { usd: 43 } });
+      expect(recovered.headers.get("cache-control")).toBe(
+        "public, s-maxage=60, stale-while-revalidate=300",
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("returns 502 with Cache-Control: no-store when upstream fails on a cold cache", async () => {
+    const fetchMock = jest.fn(async () => new Response("down", { status: 503 }));
+    (global as unknown as { fetch: jest.Mock }).fetch = fetchMock;
+    const { GET } = await loadRoute();
+
+    const res = await GET(get("ids=zcash&vs_currencies=usd"));
+    expect(res.status).toBe(502);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+  });
 });

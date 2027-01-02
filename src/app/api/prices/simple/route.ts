@@ -30,15 +30,17 @@ const BOOL_PARAMS = [
   "include_last_updated_at", // lets the DAO chart date prices CoinGecko froze
 ];
 const CACHE_CONTROL = "public, s-maxage=60, stale-while-revalidate=300";
+const STALE_CACHE_CONTROL = "public, s-maxage=30";
 const MEMO_TTL_MS = 60_000;
+const FAIL_BACKOFF_MS = 30_000;
 // Must cover the whole allowed key space, or an attacker cycling through more
 // valid shapes than the cap evicts every entry before reuse and each request
 // misses again. Space: ids (absent|zcash|DAO set) × names (absent + ≤15
-// allowed) × vs_currencies (3) × booleans (2^4) = 3 × 16 × 3 × 16 = 2304.
+// single names) × vs_currencies (3) × booleans (2^4) = 3 × 16 × 3 × 16 = 2304.
 // Entries are small.
 const MEMO_MAX_KEYS = 4096;
 
-type Entry = { at: number; data: unknown };
+type Entry = { at: number; data: unknown; retryAfter?: number };
 const memo = new Map<string, Entry>();
 const inflight = new Map<string, Promise<unknown>>();
 
@@ -66,13 +68,13 @@ export async function GET(req: NextRequest) {
 
   const namesRaw = sp.get("names");
   if (namesRaw != null) {
-    // Value allow-list like ids: a free-form name gave an unbounded key space,
-    // and every new name was a guaranteed upstream call (the memo and the edge
-    // cache are both keyed by it).
-    const names = [...new Set(csv(namesRaw))];
-    if (!names.length || names.some((n) => !ALLOWED_COINGECKO_NAMES.has(n)))
-      return bad("invalid names");
-    out.set("names", names.sort().join(","));
+    // Single allowed coin name only: Metric.tsx requests one coin at a time,
+    // and accepting comma-separated subsets expands N names into 2^N - 1 valid
+    // keys (exceeding MEMO_MAX_KEYS and letting a caller evict the whole memo
+    // to force upstream CoinGecko calls).
+    const name = namesRaw.trim().toLowerCase();
+    if (!ALLOWED_COINGECKO_NAMES.has(name)) return bad("invalid names");
+    out.set("names", name);
   }
 
   const vsRaw = sp.get("vs_currencies");
@@ -107,6 +109,11 @@ export async function GET(req: NextRequest) {
       headers: { "Cache-Control": CACHE_CONTROL },
     });
   }
+  if (cached?.retryAfter != null && now < cached.retryAfter) {
+    return NextResponse.json(cached.data, {
+      headers: { "Cache-Control": STALE_CACHE_CONTROL },
+    });
+  }
 
   const fetchOnce = async () => {
     const headers: Record<string, string> = { accept: "application/json" };
@@ -137,12 +144,17 @@ export async function GET(req: NextRequest) {
       headers: { "Cache-Control": CACHE_CONTROL },
     });
   } catch {
-    // Serve last-good rather than hammering CoinGecko during an outage/429.
+    // Serve last-good and pause retries rather than hammering CoinGecko during
+    // an outage/429.
     if (cached) {
+      cached.retryAfter = Date.now() + FAIL_BACKOFF_MS;
       return NextResponse.json(cached.data, {
-        headers: { "Cache-Control": "public, s-maxage=30" },
+        headers: { "Cache-Control": STALE_CACHE_CONTROL },
       });
     }
-    return NextResponse.json({ error: "upstream unavailable" }, { status: 502 });
+    return NextResponse.json(
+      { error: "upstream unavailable" },
+      { status: 502, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }
