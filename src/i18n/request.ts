@@ -1,6 +1,7 @@
 import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
 
+import { getCompleteDictionary } from "@/lib/completeDictionary";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -12,6 +13,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`../../dictionaries/${locale}.json`)).default,
+    // The same object the layout sends, so the texts are in the page only once.
+    messages: await getCompleteDictionary(locale),
   };
 });

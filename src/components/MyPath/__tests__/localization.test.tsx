@@ -17,6 +17,13 @@ it("localizes path labels while preserving stable routes", () => {
   expect(formatPathText(result.current.copy.completeCount, { done: 1, total: 4 })).toContain("1");
 });
 
+it("doesn't break the page while there are no texts yet", () => {
+  mockMessages = {};
+  const { result } = renderHook(() => usePathCopy());
+  expect(result.current.paths[0].title).not.toBe("");
+  expect(formatPathText(result.current.copy.completeCount, { done: 1, total: 4 })).toBe("");
+});
+
 it("has the same nonempty keys and placeholders in every routed dictionary", () => {
   const flatten = (value: unknown, prefix = ""): Record<string, string> => {
     if (typeof value === "string") return { [prefix]: value };

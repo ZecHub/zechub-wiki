@@ -56,13 +56,7 @@ export function QuizCard({
       : description;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.1 }}
-      tabIndex={-1}
-      className={`h-full ${className}`}
-    >
+    <div tabIndex={-1} className={`h-full ${className}`}>
       <div className="group relative h-full">
         <div className="flex h-full min-h-[150px] flex-col rounded-xl border border-brand/40 bg-brand/10 p-5 transition-colors group-hover:border-brand group-hover:bg-brand/15 dark:border-brand/40 dark:bg-brand/10">
           <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand dark:text-brand-soft">
@@ -86,7 +80,7 @@ export function QuizCard({
           className="absolute inset-0 h-full w-full cursor-pointer rounded-xl border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         />
       </div>
-    </motion.div>
+    </div>
   );
 }
 

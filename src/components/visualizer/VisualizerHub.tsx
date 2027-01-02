@@ -382,12 +382,10 @@ export const VisualizerHub: React.FC = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex w-full max-w-6xl flex-col px-5 py-10 imd:px-4 md:px-6 md:py-14">
-        <motion.header
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="max-w-3xl"
-        >
+        {/* No fade-in for the title and the cards: the server would send them
+            invisible, and on a slow phone they'd stay so until the code of all
+            lessons is loaded. */}
+        <header className="max-w-3xl">
           <h1 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
             {t.visualizer?.title || "Zcash Visualizers"}
           </h1>
@@ -403,7 +401,7 @@ export const VisualizerHub: React.FC = () => {
             <Play aria-hidden="true" className="h-4 w-4" />
             {t.visualizer?.playAll || "Play All Visualizers"}
           </button>
-        </motion.header>
+        </header>
 
         {sections.map((sec, n) => (
           <section key={sec.key} id={sec.id} className="mt-14 md:mt-20">
@@ -417,7 +415,7 @@ export const VisualizerHub: React.FC = () => {
               </div>
             </div>
             <div className="grid w-full grid-cols-1 gap-4 imd:grid-cols-2 lg:grid-cols-3">
-              <VisualizerCard data={sec.data} goToVisualizer={goToVisualizer} startDelay={0.1} />
+              <VisualizerCard data={sec.data} goToVisualizer={goToVisualizer} />
               {openQuiz !== sec.key && (
                 <QuizCard title={sec.quizTitle} className="w-full" onOpen={() => setOpenQuiz(sec.key)} />
               )}
@@ -441,23 +439,16 @@ export const VisualizerHub: React.FC = () => {
 type CardProps = {
   data: VisualizerInfo[];
   goToVisualizer: (id: VisualizerType) => void;
-  startDelay?: number;
 };
 
 function VisualizerCard(props: CardProps) {
-  const { data, goToVisualizer, startDelay = 0.1 } = props;
+  const { data, goToVisualizer } = props;
   const { t } = useLanguage();
 
-  return data.map((v, index) => {
+  return data.map((v) => {
     const copy = visualizerCardCopy(t, v);
     return (
-      <motion.div
-        key={v.id}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: startDelay + index * 0.04 }}
-        className="h-full"
-      >
+      <div key={v.id} className="h-full">
         <button
           type="button"
           onClick={() => goToVisualizer(v.id)}
@@ -473,7 +464,7 @@ function VisualizerCard(props: CardProps) {
             <ArrowRight className="h-4 w-4" />
           </span>
         </button>
-      </motion.div>
+      </div>
     );
   });
 }

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { VisualizerHub } from "@/components/visualizer/VisualizerHub";
 import {
   buildVisualizerMetadata,
@@ -31,11 +30,12 @@ export async function generateMetadata({
 export default function VisualizerPage() {
   return (
     <div className="min-h-screen w-full">
-      {/* The hub reads its selected module from the query string, and
-          useSearchParams needs a Suspense boundary on a prerendered page. */}
-      <Suspense fallback={<div className="min-h-screen w-full" />}>
-        <VisualizerHub />
-      </Suspense>
+      {/* No <Suspense> around the hub: on a slow connection the menu starts
+          before the code of the lessons is here, and the first change of theme
+          or language then replaces the finished page with the fallback. The
+          page isn't prerendered (the layout reads the request's headers), so
+          useSearchParams doesn't need one. */}
+      <VisualizerHub />
     </div>
   );
 }

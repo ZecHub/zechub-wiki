@@ -3,11 +3,11 @@
 "use client";
 
 import {
-  createContext, useContext, useState,
+  createContext, useContext, useState, useRef,
   useEffect, useCallback, useMemo, ReactNode,
 } from 'react';
 import { useLocale } from 'next-intl';
-import { getDictionary } from '@/lib/getDictionary';
+import { getCompleteDictionary } from '@/lib/completeDictionary';
 
 export interface Language {
   code: string;
@@ -52,56 +52,6 @@ interface LanguageContextType {
   t: Record<string, any>;
 }
 
-/** In-memory English dictionary; merged under every locale so partial locale files keep full keys. */
-let enDictionarySingleton: Record<string, any> | null = null;
-
-function deepMerge(base: unknown, override: unknown): any {
-  if (override === undefined || override === null) {
-    return base;
-  }
-  if (Array.isArray(override)) {
-    return override;
-  }
-  if (typeof override !== 'object') {
-    return override;
-  }
-  const b =
-    base !== undefined &&
-    base !== null &&
-    typeof base === 'object' &&
-    !Array.isArray(base)
-      ? (base as Record<string, unknown>)
-      : {};
-  const o = override as Record<string, unknown>;
-  const out: Record<string, unknown> = { ...b };
-  for (const key of Object.keys(o)) {
-    const bv = b[key];
-    const ov = o[key];
-    if (
-      ov !== undefined &&
-      ov !== null &&
-      typeof ov === 'object' &&
-      !Array.isArray(ov)
-    ) {
-      out[key] = deepMerge(bv, ov);
-    } else if (ov !== undefined) {
-      out[key] = ov;
-    }
-  }
-  return out;
-}
-
-async function loadDictionaryForLocale(locale: Locale): Promise<Record<string, any>> {
-  if (!enDictionarySingleton) {
-    enDictionarySingleton = ((await getDictionary('en')) || {}) as Record<string, any>;
-  }
-  if (locale === 'en') {
-    return enDictionarySingleton;
-  }
-  const localized = ((await getDictionary(locale)) || {}) as Record<string, any>;
-  return deepMerge(enDictionarySingleton, localized);
-}
-
 // ── Context ───────────────────────────────────────────────────────────────────
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -118,6 +68,13 @@ export function LanguageProvider({
   const [locale, setLocaleState] = useState<Locale>(initialLocale ?? 'en');
   const [dictionary, setDictionary] = useState<Record<string, any>>(
     initialDictionary ?? {},
+  );
+  // The language of the texts above. The server sends them complete, so nothing
+  // is loaded until somebody switches: loading them here as well would cost every
+  // visitor a download, redraw the whole page when it arrives, and turn a
+  // translated page English if it gets lost on a bad connection.
+  const dictionaryLocale = useRef(
+    Object.keys(initialDictionary ?? {}).length > 0 ? initialLocale ?? 'en' : null,
   );
 
   // The URL is the SOLE source of truth for the locale: every language ships a
@@ -140,16 +97,15 @@ export function LanguageProvider({
   }, [urlLocale]);
 
   useEffect(() => {
+    if (dictionaryLocale.current === locale) return;
     let cancelled = false;
 
-    (async () => {
-      try {
-        const dict = await loadDictionaryForLocale(locale);
-        if (!cancelled) setDictionary(dict || {});
-      } catch {
-        if (!cancelled) setDictionary(enDictionarySingleton || {});
-      }
-    })();
+    void getCompleteDictionary(locale).then((texts) => {
+      // Nothing arrived (offline): the texts already here are better than none.
+      if (cancelled || Object.keys(texts).length === 0) return;
+      dictionaryLocale.current = locale;
+      setDictionary(texts);
+    });
 
     return () => {
       cancelled = true;

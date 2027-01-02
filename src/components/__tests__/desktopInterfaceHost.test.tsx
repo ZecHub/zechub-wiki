@@ -7,7 +7,7 @@ const mockSetTheme = jest.fn();
 jest.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "dark", setTheme: mockSetTheme }),
 }));
-jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: {} }) }));
+jest.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ t: jest.requireActual("../../../dictionaries/en.json") }) }));
 jest.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...props }: React.ComponentProps<"a">) => (
     <a href={href} {...props}>
