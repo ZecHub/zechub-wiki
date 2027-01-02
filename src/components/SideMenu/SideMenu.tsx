@@ -115,7 +115,7 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
   );
 
   return (
-    <div className="relative min-w-0 w-full flex flex-wrap items-center lg:items-start order-1 justify-between lg:flex-col">
+    <div className="relative min-w-0 w-full flex flex-wrap items-center lg:h-full lg:flex-1 lg:items-start order-1 justify-between lg:flex-col">
       <button onClick={toggleMenu} className="lg:hidden flex cursor-pointer">
         <BurgerMenuIcon size={24} />{" "}
         <h3 className="ms-2 font-bold">{t?.sideMenu?.navigation ?? "Navigation"}</h3>
@@ -127,7 +127,7 @@ const SideMenu = ({ folder, roots, titles = {}, enTitles = {} }: MenuProps) => {
 
       <nav
         aria-label={chromeLabel(fold)}
-        className={`w-full shrink-0 px-3 py-4 order-3 lg:order-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto ${
+        className={`w-full shrink-0 px-3 py-4 order-3 lg:order-2 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${
           isMenuOpen ? "block mt-7" : "hidden lg:block"
         }`}
       >

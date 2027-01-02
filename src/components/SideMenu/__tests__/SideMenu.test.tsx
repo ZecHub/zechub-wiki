@@ -47,4 +47,11 @@ describe("sidebar title fallback", () => {
     expect(screen.getByRole("link", { name: title })).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
   });
+  it("gives the sticky desktop nav a full-height containing wrapper", () => {
+    const { container } = render(<SideMenu folder="guides" roots={[item + ".md"]} />);
+    const wrapper = container.firstElementChild as HTMLElement;
+    const nav = screen.getByRole("navigation");
+    expect(wrapper).toHaveClass("lg:h-full", "lg:flex-1");
+    expect(nav).toHaveClass("lg:sticky", "lg:top-24", "lg:max-h-[calc(100vh-7rem)]", "lg:overflow-y-auto");
+  });
 });
