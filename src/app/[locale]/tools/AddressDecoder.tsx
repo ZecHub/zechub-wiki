@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { useWasm, type AddressReceivers } from './hooks/useWasm';
 
 /*
  * UNIFIED ADDRESS DECODER
@@ -9,28 +10,9 @@ import { QRCodeSVG } from 'qrcode.react';
  * Browser equivalent of: zcash-cli z_listunifiedreceivers <address>
  *
  * Do not import the package root. That file statically imports the .wasm and
- * hits a Turbopack/Vercel URL bug. Load bg.js + public/wasm ourselves.
+ * hits a Turbopack/Vercel URL bug. useWasm loads bg.js + public/wasm, once for
+ * all tools: a second start would leave bg.js reading the first one's memory.
  */
-
-interface AddressReceivers {
-  p2pkh: string | null;
-  p2sh: string | null;
-  sapling: string | null;
-  orchard: string | null;
-  tex: string | null;
-  pq: string | null;
-}
-
-interface ZaddrModuleAny {
-  __wbg_set_wasm?: (val: unknown) => void;
-  isZcashAddressValid?: (addr: string) => boolean;
-  getZcashAddressType?: (addr: string) => string;
-  getAddressReceivers?: (addr: string) => AddressReceivers;
-  is_valid_zcash_address?: (addr: string) => boolean;
-  get_zcash_address_type?: (addr: string) => string;
-  get_address_receivers?: (addr: string) => AddressReceivers;
-  [key: string]: unknown;
-}
 
 function QRCode({ value, size = 176 }: { value: string; size?: number }) {
   return (
@@ -91,9 +73,6 @@ const INPUT_CLASS = [
 const LABEL_CLASS =
   'block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400 dark:text-[#5a6a7e] mb-1.5 ml-1';
 
-const WASM_URL = '/wasm/zaddr_wasm_parser_bg.wasm';
-const WASM_IMPORT_MODULE = './zaddr_wasm_parser_bg.js';
-
 /** Classify HRP for clearer type badges on NU8 addresses. */
 function classifyHrp(addr: string): string | null {
   const lower = addr.toLowerCase();
@@ -109,69 +88,11 @@ export default function AddressDecoder() {
   const [receivers, setReceivers] = useState<Array<{ key: string; address: string }>>([]);
   const [addressType, setAddressType] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [wasmReady, setWasmReady] = useState(false);
-  const [wasmError, setWasmError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedQR, setSelectedQR] = useState<string | null>(null);
 
-  const moduleRef = useRef<ZaddrModuleAny | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadWasm() {
-      try {
-        const res = await fetch(WASM_URL);
-        if (!res.ok) {
-          throw new Error(`wasm fetch ${res.status} ${WASM_URL}`);
-        }
-        const bytes = await res.arrayBuffer();
-
-        const bg: ZaddrModuleAny = await import(
-          '@dismad/zaddr-wasm-parser/zaddr_wasm_parser_bg.js'
-        );
-        if (typeof bg.__wbg_set_wasm !== 'function') {
-          throw new Error('zaddr_wasm_parser_bg.js missing __wbg_set_wasm');
-        }
-
-        const compiled = await WebAssembly.compile(bytes);
-        const importMods = [
-          ...new Set(WebAssembly.Module.imports(compiled).map((i) => i.module)),
-        ];
-        const importObject: Record<string, ZaddrModuleAny> = {};
-        for (const name of importMods) {
-          importObject[name] = bg;
-        }
-        if (importMods.length === 0) {
-          importObject[WASM_IMPORT_MODULE] = bg;
-        }
-
-        const instance = await WebAssembly.instantiate(
-          compiled,
-          importObject as unknown as WebAssembly.Imports,
-        );
-        bg.__wbg_set_wasm(instance.exports);
-        const start = (instance.exports as { __wbindgen_start?: () => void }).__wbindgen_start;
-        if (typeof start === 'function') start();
-
-        if (!cancelled) {
-          moduleRef.current = bg;
-          setWasmReady(true);
-        }
-      } catch (err: unknown) {
-        console.error('[AddressDecoder] WASM load failed:', err);
-        if (!cancelled) {
-          setWasmError(err instanceof Error ? err.message : 'Failed to load WASM module');
-        }
-      }
-    }
-
-    loadWasm();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { wasmReady, wasmError, wasmModule } = useWasm();
 
   const decode = useCallback(() => {
     setError(null);
@@ -180,14 +101,13 @@ export default function AddressDecoder() {
     setSelectedQR(null);
 
     const addr = input.trim();
-    if (!addr || !moduleRef.current) return;
+    if (!addr || !wasmModule) return;
 
     setLoading(true);
     try {
-      const mod = moduleRef.current;
-      const validateFn = mod.isZcashAddressValid ?? mod.is_valid_zcash_address;
-      const typeFn = mod.getZcashAddressType ?? mod.get_zcash_address_type;
-      const receiversFn = mod.getAddressReceivers ?? mod.get_address_receivers;
+      const validateFn = wasmModule.isZcashAddressValid ?? wasmModule.is_valid_zcash_address;
+      const typeFn = wasmModule.getZcashAddressType ?? wasmModule.get_zcash_address_type;
+      const receiversFn = wasmModule.getAddressReceivers ?? wasmModule.get_address_receivers;
 
       if (!validateFn || !receiversFn) {
         setError('WASM module loaded but expected functions not found');
@@ -224,7 +144,7 @@ export default function AddressDecoder() {
     } finally {
       setLoading(false);
     }
-  }, [input]);
+  }, [input, wasmModule]);
 
   useEffect(() => {
     if (!wasmReady) return;
