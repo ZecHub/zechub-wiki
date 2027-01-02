@@ -5,11 +5,11 @@
 import { blake2b } from '@noble/hashes/blake2.js';
 
 const L_H = 64;
-const enc = new TextEncoder();
+const ascii = (s: string) => Uint8Array.from(s, (c) => c.charCodeAt(0));
 
 function H(i: number, u: Uint8Array, len: number) {
   const p = new Uint8Array(16);
-  p.set(enc.encode('UA_F4Jumble_H'));
+  p.set(ascii('UA_F4Jumble_H'));
   p[13] = i;
   return blake2b(u, { dkLen: len, personalization: p });
 }
@@ -17,7 +17,7 @@ function H(i: number, u: Uint8Array, len: number) {
 function G(i: number, u: Uint8Array, len: number) {
   const out = new Uint8Array(Math.ceil(len / L_H) * L_H);
   const p = new Uint8Array(16);
-  p.set(enc.encode('UA_F4Jumble_G'));
+  p.set(ascii('UA_F4Jumble_G'));
   p[13] = i;
   for (let j = 0; j * L_H < len; j++) {
     p[14] = j & 0xff;
@@ -32,7 +32,7 @@ function xor(a: Uint8Array, b: Uint8Array) {
 }
 
 function rounds(m: Uint8Array, inverse: boolean) {
-  if (m.length < 48 || m.length > 4194368) throw new Error('Invalid encoded length');
+  if (m.length < 38 || m.length > 4194368) throw new Error('Invalid encoded length');
   const lL = Math.min(L_H, m.length >> 1);
   const lR = m.length - lL;
   let left = m.subarray(0, lL);
