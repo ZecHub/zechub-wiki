@@ -58,8 +58,9 @@ export const CompleteVisualization = () => (
       transition={{ delay: 0.8 }}
       className="text-xs text-center text-muted-foreground max-w-md"
     >
-      Bob can now see and spend his received note using his viewing key, while
-      the network has no knowledge of the transaction details.
+      Bob&apos;s viewing key lets him see the note he received, and only his
+      spending key can spend it. The network does not learn the sender, the
+      receiver or the amount.
     </motion.p>
   </div>
 );
