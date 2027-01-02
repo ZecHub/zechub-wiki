@@ -11,8 +11,8 @@ type SlideFrameProps = {
 export function SlideFrame(props: SlideFrameProps) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent">
-      <div className="grid grid-cols-12 mx-auto gap-10 p-18">
-        <div className="col-span-6 flex flex-col justify-center ">
+      <div className="mx-auto grid grid-cols-1 gap-8 p-5 lg:grid-cols-12 lg:gap-10 lg:p-18">
+        <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
           {props.eyebrow && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -27,7 +27,7 @@ export function SlideFrame(props: SlideFrameProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="md:text-5xl text-[38px] font-semibold leading-[1.05] tracking-tight"
+            className="text-3xl lg:text-5xl font-semibold leading-[1.05] tracking-tight"
           >
             {props.title}
           </motion.h1>
@@ -59,7 +59,7 @@ export function SlideFrame(props: SlideFrameProps) {
             </ul>
           )}
         </div>
-        <div className="relative col-span-6">{props.children}</div>
+        <div className="relative min-w-0 lg:col-span-6">{props.children}</div>
       </div>
     </div>
   );

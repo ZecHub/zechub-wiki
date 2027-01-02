@@ -28,11 +28,11 @@ const ROWS = [
 
 export default function SlideCompare(props: SlideProps) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent p-10">
+    <div className="relative w-full overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent p-5 lg:p-10">
       <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--viz-cyan)]">
         Chapter 04
       </div>
-      <h1 className="md:text-5xl text-[38px] font-semibold tracking-tight">
+      <h1 className="text-3xl lg:text-5xl font-semibold tracking-tight">
         Centralized DB <span className="text-[var(--viz-mute)]">vs</span>{" "}
         <span className="bg-gradient-to-r from-[var(--viz-violet)] to-[var(--viz-emerald)] bg-clip-text text-transparent">
           Blockchain
@@ -43,13 +43,13 @@ export default function SlideCompare(props: SlideProps) {
         allowed, and what happens when actors misbehave.
       </p>
 
-      <div className="mt-8 grid grid-cols-12 gap-6">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left visual */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="col-span-3 rounded-2xl border border-white/10 bg-black/20 p-5"
+          className="rounded-2xl lg:col-span-3 border border-white/10 bg-black/20 p-5"
         >
           <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--viz-cyan)]">
             Centralized DB
@@ -91,7 +91,7 @@ export default function SlideCompare(props: SlideProps) {
         </motion.div>
 
         {/* Comparison table */}
-        <div className="col-span-6 rounded-2xl border border-white/10 bg-black/20 p-2">
+        <div className="rounded-2xl lg:col-span-6 border border-white/10 bg-black/20 p-2">
           {ROWS.map((r, i) => (
             <motion.div
               key={r.label}
@@ -116,7 +116,7 @@ export default function SlideCompare(props: SlideProps) {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="col-span-3 rounded-2xl border border-white/10 bg-black/20 p-5"
+          className="rounded-2xl lg:col-span-3 border border-white/10 bg-black/20 p-5"
         >
           <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--viz-emerald)]">
             Blockchain
