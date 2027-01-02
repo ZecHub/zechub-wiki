@@ -1290,6 +1290,7 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         ["Zcash_SA", "Zcash South Africa community"],
         ["ZcashIND", "Zcash India community"],
         ["ZcashGH", "Zcash Ghana community"],
+        ["ZcashAfrique", "Zcash Afrique - Francophone Zcash community across Africa"],
         ["zec_forge", "ZecForge - creator program spreading privacy-focused Zcash content"],
       ];
       for (const tr of findAll({ children: rows }, "tr")) {
@@ -1351,6 +1352,36 @@ function rehypeWikiPatterns(opts: { pools?: boolean; prq?: boolean; ncex?: boole
         let j = rg + 1;
         while (j < rows.length && !isEl(rows[j], "ul")) j++;
         if (j < rows.length) {
+          const regionalItems: any[] = rows[j].children || [];
+          if (
+            !regionalItems.some(
+              (item) =>
+                isEl(item, "li") && /Zcash Afrique/i.test(textOf(item)),
+            )
+          ) {
+            regionalItems.push({
+              type: "element",
+              tagName: "li",
+              properties: {},
+              children: [
+                {
+                  type: "element",
+                  tagName: "a",
+                  properties: {
+                    href: "https://x.com/ZcashAfrique",
+                  },
+                  children: [
+                    {
+                      type: "text",
+                      value:
+                        "Zcash Afrique - Francophone Zcash community bringing together people across Africa",
+                    },
+                  ],
+                },
+              ],
+            });
+          }
+          rows[j].children = regionalItems;
           const cards = (rows[j].children || [])
             .filter((li: any) => isEl(li, "li"))
             .map((li: any) => {

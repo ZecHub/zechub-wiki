@@ -43,21 +43,23 @@ export function PinDetails(props: PinDetailsProps) {
         }}
       >
         {/* Gradient overlay on image */}
-        <Image
-          src={ambassador.image}
-          alt={ambassador.name}
-          width={100}
-          height={100}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "brightness(0.55)",
-          }}
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
-          }}
-        />
+        {ambassador.image && (
+          <Image
+            src={ambassador.image}
+            alt={ambassador.name}
+            width={100}
+            height={100}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              filter: "brightness(0.55)",
+            }}
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+            }}
+          />
+        )}
         <div
           style={{
             position: "absolute",
@@ -221,7 +223,14 @@ export function PinDetails(props: PinDetailsProps) {
             gap: 8,
           }}
         >
-          <MetaRow label="Country" value={ambassador.country_code} />
+          <MetaRow
+            label="Country"
+            value={
+              ambassador.country_code === "TG"
+                ? "Togo"
+                : ambassador.country_code
+            }
+          />
           <MetaRow label="Pin" value={ambassador.pin_note} />
           <MetaRow
             label="Coords source"

@@ -5,6 +5,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 FALLBACK_COORDS: dict[str, tuple[float, float]] = {
+    "TG": (0.8248, 8.6195),  # Togo
     "KR": (127.7669, 35.9078),  # South Korea
     "RU": (37.6156, 55.7522),  # Russia — Moscow as representative pin
     "SA": (45.0792, 23.8859),  # Saudi Arabia
